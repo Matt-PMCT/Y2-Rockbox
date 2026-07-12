@@ -1,0 +1,60 @@
+# Operating system / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.temp
+*.log.tmp
+
+# Codex / local scratch
+.codex/sessions/
+.codex/tmp/
+
+# Firmware images and dumps
+08_vendor_firmware_raw/
+10_device_dumps/
+*.img
+*.bin
+*.mbn
+*.rom
+*.scatter.bak
+*.apk
+*.dex
+*.odex
+*.vdex
+*.oat
+*.so
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+# Local tools
+00_tools/
+
+# Large/generated extraction outputs
+09_vendor_firmware_extracted/**
+!09_vendor_firmware_extracted/
+!09_vendor_firmware_extracted/*.md
+!09_vendor_firmware_extracted/*.txt
+!09_vendor_firmware_extracted/*.csv
+!09_vendor_firmware_extracted/*.py
+
+# Build products
+12_build_outputs/
+build/
+out/
+dist/
+.gradle/
+.idea/
+local.properties
+
+# Keep source and docs trackable
+!README.md
+!CODEX.md
+!00_project_docs/
+!04_theme_analysis/
+!11_rockbox_android/
+!13_patches/
+!Progress logs/

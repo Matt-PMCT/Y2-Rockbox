@@ -1,0 +1,14 @@
+* text=auto
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.py text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.img binary
+*.bin binary
+*.apk binary
+*.dex binary
+*.so binary
+*.zip binary
+*.7z binary

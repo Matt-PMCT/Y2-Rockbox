@@ -1,0 +1,1849 @@
+﻿
+
+================================================================================
+com\innioasis\y1\ui\receiver\PlayControllerReceiver.java
+================================================================================
+package com.innioasis.y1.ui.receiver;
+
+import B.i;
+import C.c;
+import F.o;
+import G0.f;
+import G0.g;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.view.KeyEvent;
+import kotlin.Metadata;
+import timber.log.Timber;
+
+/* JADX INFO: loaded from: classes.dex */
+@Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u0000 \u00042\u00020\u0001:\u0001\u0005B\u0007Â¢\u0006\u0004\b\u0002\u0010\u0003Â¨\u0006\u0006"}, d2 = {"Lcom/innioasis/y1/ui/receiver/PlayControllerReceiver;", "Landroid/content/BroadcastReceiver;", "<init>", "()V", "Companion", "G0/g", "ui_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
+public final class PlayControllerReceiver extends BroadcastReceiver {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public static int f1841a;
+    public static boolean b;
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    public static boolean f1842c;
+    public static final g Companion = new g();
+    public static final f d = new f(0);
+
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        KeyEvent keyEvent = intent != null ? (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT") : null;
+        int action = keyEvent != null ? keyEvent.getAction() : 0;
+        int keyCode = keyEvent != null ? keyEvent.getKeyCode() : 0;
+        Timber.Companion companion = Timber.INSTANCE;
+        StringBuilder sb = new StringBuilder("æ¯å±æŒ‰é”®  count: ");
+        sb.append(keyEvent != null ? Integer.valueOf(keyEvent.getRepeatCount()) : null);
+        sb.append(" action:");
+        sb.append(action);
+        sb.append("  keyCode:");
+        sb.append(keyCode);
+        companion.i(sb.toString(), new Object[0]);
+        companion.i("æ¯å±æŒ‰é”®  isEq: " + i.f18g, new Object[0]);
+        if ((o.c() || o.a()) && !i.f18g) {
+            if (action == 0) {
+                companion.i("2æ¯å±æŒ‰é”®  count:", new Object[0]);
+                f1841a = keyEvent != null ? keyEvent.getRepeatCount() : 0;
+            }
+            companion.i("3æ¯å±æŒ‰é”®  count:" + f1841a, new Object[0]);
+            if (action != 1 || f1841a != 0) {
+                if (action == 0 && f1841a > 0 && keyCode == 85) {
+                    c cVar = c.f25a;
+                    c.e();
+                    return;
+                }
+                return;
+            }
+            companion.i("4æ¯å±æŒ‰é”®  count:" + f1841a, new Object[0]);
+            f fVar = d;
+            fVar.cancel();
+            fVar.start();
+            if (!f1842c) {
+                c cVar2 = c.f25a;
+                b = c.d();
+                f1842c = true;
+            }
+            c cVar3 = c.f25a;
+            c.f();
+            if (keyCode == 21 || keyCode == 88) {
+                c.i();
+                return;
+            }
+            if (keyCode == 22 || keyCode == 87) {
+                c.h();
+            } else if (keyCode == 85 || keyCode == 79) {
+                c.o();
+            }
+        }
+    }
+}
+
+================================================================================
+com\innioasis\y1\settings\screenOffKey\ScreenOffKeySwitchActivity.java
+================================================================================
+package com.innioasis.y1.settings.screenOffKey;
+
+import B0.i;
+import C0.d;
+import J0.l;
+import V0.s;
+import V0.t;
+import a0.c;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.viewbinding.ViewBinding;
+import com.innioasis.y1.ui.base.BaseActivity;
+import com.innioasis.y1.ui.base.BaseBindingAdapter;
+import com.innioasis.y1.ui.databinding.ActivityScreenOffKeySwitchBinding;
+import com.innioasis.y1.ui.databinding.ItemScreenOffKeyOptionBinding;
+import com.innioasis.y1.ui.theme.ThemeConfig;
+import java.io.IOException;
+import java.util.List;
+import kotlin.Metadata;
+
+/* JADX INFO: loaded from: classes.dex */
+@Metadata(d1 = {"\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0001\u0005B\u0007Â¢\u0006\u0004\b\u0003\u0010\u0004Â¨\u0006\u0006"}, d2 = {"Lcom/innioasis/y1/settings/screenOffKey/ScreenOffKeySwitchActivity;", "Lcom/innioasis/y1/ui/base/BaseActivity;", "Lcom/innioasis/y1/ui/databinding/ActivityScreenOffKeySwitchBinding;", "<init>", "()V", "com/innioasis/y1/settings/screenOffKey/a", "settings_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
+public final class ScreenOffKeySwitchActivity extends BaseActivity<ActivityScreenOffKeySwitchBinding> {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public final List f1552a = t.p(new a(i.screen_off_option_media_mode_title, i.screen_off_option_media_mode_subtitle), new a(i.screen_off_option_full_lock_title, i.screen_off_option_full_lock_subtitle));
+    public int b;
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    public AnonymousClass1 f1553c;
+
+    public ScreenOffKeySwitchActivity() {
+        c.f527a.getClass();
+        this.b = c.y() ? 1 : 0;
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public final void antiClockwise() {
+        setMark(getMark() > 0 ? getMark() - 1 : 0);
+        AnonymousClass1 anonymousClass1 = this.f1553c;
+        if (anonymousClass1 == null) {
+            t.z("adapter");
+            throw null;
+        }
+        anonymousClass1.notifyDataSetChanged();
+        getVb().b.smoothScrollToPosition(getMark());
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public final void clockwise() {
+        setMark(getMark() < this.f1552a.size() + (-1) ? getMark() + 1 : r1.size() - 1);
+        AnonymousClass1 anonymousClass1 = this.f1553c;
+        if (anonymousClass1 == null) {
+            t.z("adapter");
+            throw null;
+        }
+        anonymousClass1.notifyDataSetChanged();
+        getVb().b.smoothScrollToPosition(getMark());
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public final void confirm() throws IOException {
+        this.b = getMark();
+        c cVar = c.f527a;
+        boolean z2 = getMark() == 1;
+        cVar.getClass();
+        c.H(z2);
+        AnonymousClass1 anonymousClass1 = this.f1553c;
+        if (anonymousClass1 != null) {
+            anonymousClass1.notifyDataSetChanged();
+        } else {
+            t.z("adapter");
+            throw null;
+        }
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public final void direction(d dVar) {
+        if (b.f1555a[dVar.ordinal()] == 1) {
+            finish();
+        }
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public final ViewBinding getViewBinding() {
+        ActivityScreenOffKeySwitchBinding activityScreenOffKeySwitchBindingInflate = ActivityScreenOffKeySwitchBinding.inflate(getLayoutInflater());
+        t.f(activityScreenOffKeySwitchBindingInflate, "inflate(...)");
+        return activityScreenOffKeySwitchBindingInflate;
+    }
+
+    /* JADX WARN: Type inference failed for: r0v3, types: [com.innioasis.y1.settings.screenOffKey.ScreenOffKeySwitchActivity$initView$1] */
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public final void initView() {
+        String string = getString(i.page_screen_off_key_switch);
+        t.f(string, "getString(...)");
+        setStateBarLeftText(string);
+        setMark(this.b);
+        this.f1553c = new BaseBindingAdapter<a, ItemScreenOffKeyOptionBinding>() { // from class: com.innioasis.y1.settings.screenOffKey.ScreenOffKeySwitchActivity.initView.1
+            @Override // com.innioasis.y1.ui.base.BaseBindingAdapter
+            public void init(ItemScreenOffKeyOptionBinding binding, a bean, int pos) {
+                t.g(binding, "binding");
+                ImageView imageView = binding.b;
+                t.g(bean, "bean");
+                TextView textView = binding.f1804e;
+                textView.setText(bean.f1554a);
+                TextView textView2 = binding.d;
+                textView2.setText(bean.b);
+                ThemeConfig themeConfig = l.f139a;
+                LinearLayout linearLayout = binding.f1803c;
+                t.f(linearLayout, "layout");
+                l.r(linearLayout, pos == ScreenOffKeySwitchActivity.this.getMark() ? B0.d.item_selected_no_arrow : B0.d.item_no_selected, pos == ScreenOffKeySwitchActivity.this.getMark());
+                if (l.q()) {
+                    if (pos == ScreenOffKeySwitchActivity.this.getMark()) {
+                        textView.setTextColor(ScreenOffKeySwitchActivity.this.getResources().getColor(B0.b.selected_text_color));
+                        textView2.setTextColor(ScreenOffKeySwitchActivity.this.getResources().getColor(B0.b.selected_text_color));
+                    } else {
+                        textView.setTextColor(ScreenOffKeySwitchActivity.this.getResources().getColor(B0.b.not_selected_text_color));
+                        textView2.setTextColor(ScreenOffKeySwitchActivity.this.getResources().getColor(B0.b.not_selected_text_color));
+                    }
+                }
+                if (l.q()) {
+                    imageView.setImageResource(pos == ScreenOffKeySwitchActivity.this.b ? B0.d.icon_option_default_select : B0.d.icon_option_default_normal);
+                } else {
+                    imageView.setImageResource(pos == ScreenOffKeySwitchActivity.this.b ? B0.d.icon_option_select : B0.d.icon_option_normal);
+                }
+            }
+        };
+        RecyclerView recyclerView = getVb().b;
+        AnonymousClass1 anonymousClass1 = this.f1553c;
+        if (anonymousClass1 == null) {
+            t.z("adapter");
+            throw null;
+        }
+        recyclerView.setAdapter(anonymousClass1);
+        getVb().b.setLayoutManager(new LinearLayoutManager(getContext()));
+        getVb().b.setItemAnimator(null);
+        AnonymousClass1 anonymousClass12 = this.f1553c;
+        if (anonymousClass12 == null) {
+            t.z("adapter");
+            throw null;
+        }
+        anonymousClass12.setList(s.n0(this.f1552a));
+        getVb().b.smoothScrollToPosition(getMark());
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public final void longConfirm() {
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public final void quit() {
+    }
+}
+
+================================================================================
+com\innioasis\y1\ui\base\BaseActivity.java
+================================================================================
+package com.innioasis.y1.ui.base;
+
+import B.f;
+import C0.c;
+import C0.d;
+import C0.e;
+import F.q;
+import I0.b;
+import J0.l;
+import U0.g;
+import U0.p;
+import V0.t;
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.res.Configuration;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.os.Bundle;
+import android.support.v4.media.i;
+import android.view.KeyEvent;
+import android.view.WindowManager;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.viewbinding.ViewBinding;
+import com.blankj.utilcode.util.AppUtils;
+import com.innioasis.y1.music.service.C0171h;
+import com.innioasis.y1.ui.databinding.ActivityBaseBinding;
+import com.innioasis.y1.ui.receiver.MediaUnmountableReceiver;
+import com.innioasis.y1.ui.theme.ThemeConfig;
+import i1.a;
+import kotlin.Metadata;
+import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.GlobalScope;
+import kotlinx.coroutines.sync.Mutex;
+import kotlinx.coroutines.sync.MutexKt;
+import timber.log.Timber;
+
+/* JADX INFO: loaded from: classes.dex */
+@Metadata(d1 = {"\u0000\u0090\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u001b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u001c\n\u0002\u0018\u0002\n\u0002\b\f\b&\u0018\u0000 \u0097\u0001*\b\b\u0000\u0010\u0002*\u00020\u00012\u00020\u0003:\u0004\u0098\u0001\u0099\u0001B\u0007Â¢\u0006\u0004\b\u0004\u0010\u0005J\u0019\u0010\t\u001a\u00020\b2\b\u0010\u0007\u001a\u0004\u0018\u00010\u0006H\u0014Â¢\u0006\u0004\b\t\u0010\nJ\u000f\u0010\u000b\u001a\u00020\bH\u0014Â¢\u0006\u0004\b\u000b\u0010\u0005J\u000f\u0010\f\u001a\u00020\bH\u0014Â¢\u0006\u0004\b\f\u0010\u0005J\u000f\u0010\u000e\u001a\u00020\rH\u0016Â¢\u0006\u0004\b\u000e\u0010\u000fJ\u000f\u0010\u0010\u001a\u00020\bH\u0015Â¢\u0006\u0004\b\u0010\u0010\u0005J\r\u0010\u0011\u001a\u00020\bÂ¢\u0006\u0004\b\u0011\u0010\u0005J\u0017\u0010\u0014\u001a\u00020\b2\b\b\u0002\u0010\u0013\u001a\u00020\u0012Â¢\u0006\u0004\b\u0014\u0010\u0015J\r\u0010\u0017\u001a\u00020\u0016Â¢\u0006\u0004\b\u0017\u0010\u0018J\u0015\u0010\u001a\u001a\u00020\b2\u0006\u0010\u0019\u001a\u00020\rÂ¢\u0006\u0004\b\u001a\u0010\u001bJ\r\u0010\u001c\u001a\u00020\bÂ¢\u0006\u0004\b\u001c\u0010\u0005J\r\u0010\u001d\u001a\u00020\rÂ¢\u0006\u0004\b\u001d\u0010\u000fJ\u0019\u0010 \u001a\u00020\b2\n\u0010\u001f\u001a\u0006\u0012\u0002\b\u00030\u001eÂ¢\u0006\u0004\b \u0010!J)\u0010 \u001a\u00020\b2\n\u0010\u001f\u001a\u0006\u0012\u0002\b\u00030\u001e2\u0006\u0010\"\u001a\u00020\r2\u0006\u0010$\u001a\u00020#Â¢\u0006\u0004\b \u0010%J1\u0010 \u001a\u00020\b2\n\u0010\u001f\u001a\u0006\u0012\u0002\b\u00030\u001e2\u0006\u0010\"\u001a\u00020\r2\u0006\u0010$\u001a\u00020#2\u0006\u0010'\u001a\u00020&Â¢\u0006\u0004\b \u0010(J\u0015\u0010*\u001a\u00020\b2\u0006\u0010)\u001a\u00020&Â¢\u0006\u0004\b*\u0010+J\u000f\u0010,\u001a\u00020\bH\u0016Â¢\u0006\u0004\b,\u0010\u0005J\r\u0010-\u001a\u00020\bÂ¢\u0006\u0004\b-\u0010\u0005J\r\u0010.\u001a\u00020\bÂ¢\u0006\u0004\b.\u0010\u0005J\u0015\u00100\u001a\u00020\b2\u0006\u0010/\u001a\u00020&Â¢\u0006\u0004\b0\u0010+J\u0015\u00102\u001a\u00020\b2\u0006\u00101\u001a\u00020\rÂ¢\u0006\u0004\b2\u0010\u001bJ\u0019\u00105\u001a\u00020\u00122\b\u00104\u001a\u0004\u0018\u000103H\u0016Â¢\u0006\u0004\b5\u00106J\u0015\u00108\u001a\u00020\b2\u0006\u00107\u001a\u00020\rÂ¢\u0006\u0004\b8\u0010\u001bJ\u0017\u0010;\u001a\u00020\b2\u0006\u0010:\u001a\u000209H\u0014Â¢\u0006\u0004\b;\u0010<R\"\u0010=\u001a\u00028\u00008\u0006@\u0006X\u0086.Â¢\u0006\u0012\n\u0004\b=\u0010>\u001a\u0004\b?\u0010@\"\u0004\bA\u0010BR\u0016\u0010D\u001a\u00020C8\u0002@\u0002X\u0082.Â¢\u0006\u0006\n\u0004\bD\u0010ER\"\u0010F\u001a\u0002098\u0006@\u0006X\u0086.Â¢\u0006\u0012\n\u0004\bF\u0010G\u001a\u0004\bH\u0010I\"\u0004\bJ\u0010<R\"\u0010L\u001a\u00020K8\u0006@\u0006X\u0086.Â¢\u0006\u0012\n\u0004\bL\u0010M\u001a\u0004\bN\u0010O\"\u0004\bP\u0010QR\"\u0010R\u001a\u00020&8\u0006@\u0006X\u0086\u000eÂ¢\u0006\u0012\n\u0004\bR\u0010S\u001a\u0004\bT\u0010U\"\u0004\bV\u0010+R\u0016\u0010W\u001a\u00020\u00128\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\bW\u0010XR\"\u0010Y\u001a\u00020\u00128\u0006@\u0006X\u0086\u000eÂ¢\u0006\u0012\n\u0004\bY\u0010X\u001a\u0004\bZ\u0010[\"\u0004\b\\\u0010\u0015R\u0016\u0010]\u001a\u00020&8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\b]\u0010SR\u0016\u0010^\u001a\u00020&8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\b^\u0010SR\u0016\u0010_\u001a\u00020&8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\b_\u0010SR\u0016\u0010`\u001a\u00020&8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\b`\u0010SR\u0016\u0010a\u001a\u00020&8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\ba\u0010SR\"\u0010b\u001a\u00020&8\u0006@\u0006X\u0086\u000eÂ¢\u0006\u0012\n\u0004\bb\u0010S\u001a\u0004\bc\u0010U\"\u0004\bd\u0010+R\u001a\u0010e\u001a\u00020\u00128\u0016X\u0096DÂ¢\u0006\f\n\u0004\be\u0010X\u001a\u0004\bf\u0010[R\u0014\u0010h\u001a\u00020g8\u0002X\u0082\u0004Â¢\u0006\u0006\n\u0004\bh\u0010iR(\u0010k\u001a\b\u0012\u0004\u0012\u00020\b0j8\u0006@\u0006X\u0086\u000eÂ¢\u0006\u0012\n\u0004\bk\u0010l\u001a\u0004\bm\u0010n\"\u0004\bo\u0010pR\u001b\u0010v\u001a\u00020q8BX\u0082\u0084\u0002Â¢\u0006\f\n\u0004\br\u0010s\u001a\u0004\bt\u0010uR\"\u0010w\u001a\u00020\r8\u0006@\u0006X\u0086\u000eÂ¢\u0006\u0012\n\u0004\bw\u0010x\u001a\u0004\by\u0010\u000f\"\u0004\bz\u0010\u001bR\"\u0010{\u001a\u00020\u00128\u0006@\u0006X\u0086\u000eÂ¢\u0006\u0012\n\u0004\b{\u0010X\u001a\u0004\b{\u0010[\"\u0004\b|\u0010\u0015R\u0016\u0010}\u001a\u00020\u00128\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\b}\u0010XR\u001c\u0010\u0080\u0001\u001a\u00020q8BX\u0082\u0084\u0002Â¢\u0006\f\n\u0004\b~\u0010s\u001a\u0004\b\u007f\u0010uR\u001e\u0010\u0083\u0001\u001a\u00020q8BX\u0082\u0084\u0002Â¢\u0006\u000e\n\u0005\b\u0081\u0001\u0010s\u001a\u0005\b\u0082\u0001\u0010uR\u001e\u0010\u0086\u0001\u001a\u00020q8BX\u0082\u0084\u0002Â¢\u0006\u000e\n\u0005\b\u0084\u0001\u0010s\u001a\u0005\b\u0085\u0001\u0010uR\u0018\u0010\u0087\u0001\u001a\u00020&8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0007\n\u0005\b\u0087\u0001\u0010SR\u0018\u0010\u0088\u0001\u001a\u00020\u00128\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0007\n\u0005\b\u0088\u0001\u0010XR\u0016\u0010\u0089\u0001\u001a\u00020\u00128\u0002X\u0082DÂ¢\u0006\u0007\n\u0005\b\u0089\u0001\u0010XR\u001d\u0010\u008a\u0001\u001a\u00020\u00128\u0016X\u0096DÂ¢\u0006\u000e\n\u0005\b\u008a\u0001\u0010X\u001a\u0005\b\u008b\u0001\u0010[R\u001d\u0010\u008c\u0001\u001a\u00020\u00128\u0016X\u0096DÂ¢\u0006\u000e\n\u0005\b\u008c\u0001\u0010X\u001a\u0005\b\u008d\u0001\u0010[R \u0010\u0092\u0001\u001a\u00030\u008e\u00018BX\u0082\u0084\u0002Â¢\u0006\u000f\n\u0005\b\u008f\u0001\u0010s\u001a\u0006\b\u0090\u0001\u0010\u0091\u0001R \u0010\u0095\u0001\u001a\u00030\u008e\u00018BX\u0082\u0084\u0002Â¢\u0006\u000f\n\u0005\b\u0093\u0001\u0010s\u001a\u0006\b\u0094\u0001\u0010\u0091\u0001R\u001d\u0010\u0096\u0001\u001a\u00020\u00128\u0016X\u0096DÂ¢\u0006\u000e\n\u0005\b\u0096\u0001\u0010X\u001a\u0005\b\u0096\u0001\u0010[Â¨\u0006\u009a\u0001"}, d2 = {"Lcom/innioasis/y1/ui/base/BaseActivity;", "Landroidx/viewbinding/ViewBinding;", "VB", "Landroidx/appcompat/app/AppCompatActivity;", "<init>", "()V", "Landroid/os/Bundle;", "savedInstanceState", "LU0/t;", "onCreate", "(Landroid/os/Bundle;)V", "onStop", "onDestroy", "", "setTitle", "()Ljava/lang/String;", "onResume", "updateBaseWallpaper", "", "forced", "updateTime", "(Z)V", "Landroid/widget/ImageView;", "getPhotos", "()Landroid/widget/ImageView;", "str", "setStateBarLeftText", "(Ljava/lang/String;)V", "enableTitleEllipsizeStart", "getStateBarLeftText", "Ljava/lang/Class;", "cls", "toActivity", "(Ljava/lang/Class;)V", "key", "", "value", "(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Object;)V", "", "requestCode", "(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Object;I)V", "visibility", "setStateBarVisible", "(I)V", "onBackPressed", "showNone", "hideNone", "count", "showOrHideNone", "op", "showOrHideDialog", "Landroid/view/KeyEvent;", "event", "dispatchKeyEvent", "(Landroid/view/KeyEvent;)Z", "message", "showToast", "Landroid/content/Context;", "newBase", "attachBaseContext", "(Landroid/content/Context;)V", "vb", "Landroidx/viewbinding/ViewBinding;", "getVb", "()Landroidx/viewbinding/ViewBinding;", "setVb", "(Landroidx/viewbinding/ViewBinding;)V", "Lcom/innioasis/y1/ui/databinding/ActivityBaseBinding;", "baseBinding", "Lcom/innioasis/y1/ui/databinding/ActivityBaseBinding;", "context", "Landroid/content/Context;", "getContext", "()Landroid/content/Context;", "setContext", "Landroid/app/Activity;", "activity", "Landroid/app/Activity;", "getActivity", "()Landroid/app/Activity;", "setActivity", "(Landroid/app/Activity;)V", "mark", "I", "getMark", "()I", "setMark", "allowUpdateTime", "Z", "transparent", "getTransparent", "()Z", "setTransparent", "isLeftPress", "isRightPress", "isTopPress", "isBottomPress", "isCenterPress", "backHashCode", "getBackHashCode", "setBackHashCode", "checkConfigIsLoaded", "getCheckConfigIsLoaded", "Lcom/innioasis/y1/ui/receiver/MediaUnmountableReceiver;", "mediaUnmountableReceiver", "Lcom/innioasis/y1/ui/receiver/MediaUnmountableReceiver;", "Lkotlin/Function0;", "longConfirmShutDown", "Li1/a;", "getLongConfirmShutDown", "()Li1/a;", "setLongConfirmShutDown", "(Li1/a;)V", "LL0/i;", "dialog$delegate", "LU0/g;", "getDialog", "()LL0/i;", "dialog", "stateBarTitle", "Ljava/lang/String;", "getStateBarTitle", "setStateBarTitle", "isTitleEllipsizeStart", "setTitleEllipsizeStart", "temp", "deletingDialog$delegate", "getDeletingDialog", "deletingDialog", "addPlaylistDialog$delegate", "getAddPlaylistDialog", "addPlaylistDialog", "loadingDialog$delegate", "getLoadingDialog", "loadingDialog", "downRepeatCount", "wasDown", "canShowShutdownDialog", "interceptMediaButton", "getInterceptMediaButton", "enableSpeedClockwise", "getEnableSpeedClockwise", "LF/q;", "clockwiseSpeedUtil$delegate", "getClockwiseSpeedUtil", "()LF/q;", "clockwiseSpeedUtil", "antiClockwiseSpeedUtil$delegate", "getAntiClockwiseSpeedUtil", "antiClockwiseSpeedUtil", "isFontScale", "Companion", "C0/d", "C0/c", "ui_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
+public abstract class BaseActivity<VB extends ViewBinding> extends AppCompatActivity {
+    public static final c Companion = new c();
+    private static final Mutex runCheckThemeValid = MutexKt.Mutex$default(false, 1, null);
+    public Activity activity;
+    private int backHashCode;
+    private ActivityBaseBinding baseBinding;
+    private final boolean canShowShutdownDialog;
+    public Context context;
+    private int downRepeatCount;
+    private final boolean interceptMediaButton;
+    private int isBottomPress;
+    private int isCenterPress;
+    private int isLeftPress;
+    private int isRightPress;
+    private boolean isTitleEllipsizeStart;
+    private int isTopPress;
+    private int mark;
+    private boolean temp;
+    private boolean transparent;
+    public VB vb;
+    private boolean wasDown;
+    private boolean allowUpdateTime = true;
+    private final boolean checkConfigIsLoaded = true;
+    private final MediaUnmountableReceiver mediaUnmountableReceiver = new MediaUnmountableReceiver();
+    private a longConfirmShutDown = new A0.a(1);
+
+    /* JADX INFO: renamed from: dialog$delegate, reason: from kotlin metadata */
+    private final g dialog = new p(new C0.a(this, 2));
+    private String stateBarTitle = "";
+
+    /* JADX INFO: renamed from: deletingDialog$delegate, reason: from kotlin metadata */
+    private final g deletingDialog = new p(new C0.a(this, 3));
+
+    /* JADX INFO: renamed from: addPlaylistDialog$delegate, reason: from kotlin metadata */
+    private final g addPlaylistDialog = new p(new C0.a(this, 4));
+
+    /* JADX INFO: renamed from: loadingDialog$delegate, reason: from kotlin metadata */
+    private final g loadingDialog = new p(new C0.a(this, 5));
+    private final boolean enableSpeedClockwise = true;
+
+    /* JADX INFO: renamed from: clockwiseSpeedUtil$delegate, reason: from kotlin metadata */
+    private final g clockwiseSpeedUtil = new p(new A0.a(2));
+
+    /* JADX INFO: renamed from: antiClockwiseSpeedUtil$delegate, reason: from kotlin metadata */
+    private final g antiClockwiseSpeedUtil = new p(new A0.a(3));
+    private final boolean isFontScale = true;
+
+    public static /* synthetic */ void updateTime$default(BaseActivity baseActivity, boolean z2, int i2, Object obj) {
+        if (obj != null) {
+            throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: updateTime");
+        }
+        if ((i2 & 1) != 0) {
+            z2 = false;
+        }
+        baseActivity.updateTime(z2);
+    }
+
+    public abstract void antiClockwise();
+
+    @Override // androidx.appcompat.app.AppCompatActivity, android.app.Activity, android.view.ContextThemeWrapper, android.content.ContextWrapper
+    public void attachBaseContext(Context newBase) {
+        float fontScale;
+        t.g(newBase, "newBase");
+        Configuration configuration = newBase.getResources().getConfiguration();
+        t.f(configuration, "getConfiguration(...)");
+        if (getIsFontScale()) {
+            ThemeConfig themeConfig = l.f139a;
+            ThemeConfig themeConfig2 = l.f139a;
+            fontScale = themeConfig2 != null ? themeConfig2.getFontScale() : 1.1f;
+        } else {
+            fontScale = 1.0f;
+        }
+        configuration.fontScale = fontScale;
+        super.attachBaseContext(newBase.createConfigurationContext(configuration));
+    }
+
+    public abstract void clockwise();
+
+    public abstract void confirm();
+
+    public abstract void direction(d dVar);
+
+    @Override // androidx.appcompat.app.AppCompatActivity, androidx.core.app.ComponentActivity, android.app.Activity, android.view.Window.Callback
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        int i2 = 1;
+        if (event != null) {
+            int action = event.getAction();
+            int keyCode = event.getKeyCode();
+            int i3 = 0;
+            if (keyCode == 24 || keyCode == 25) {
+                return false;
+            }
+            Timber.Companion companion = Timber.INSTANCE;
+            companion.v(i.c(keyCode, action, "keycode:", " action(0=down):"), new Object[0]);
+            if (action == 0) {
+                int repeatCount = event.getRepeatCount();
+                this.downRepeatCount = repeatCount;
+                this.wasDown = true;
+                if (repeatCount == 3) {
+                    if (keyCode == 21) {
+                        companion.d("é•¿æŒ‰ å·¦", new Object[0]);
+                        if (!getF1475a()) {
+                            C.c cVar = C.c.f25a;
+                            C.c.l();
+                        }
+                    } else if (keyCode == 22) {
+                        companion.d("é•¿æŒ‰ å³", new Object[0]);
+                        if (!getF1475a()) {
+                            C.c cVar2 = C.c.f25a;
+                            C.c.k();
+                        }
+                    } else if (keyCode == 4) {
+                        companion.d("é•¿æŒ‰ ä¸Š", new Object[0]);
+                        longConfirm();
+                    } else if (keyCode == 85) {
+                        companion.d("é•¿æŒ‰ ä¸‹", new Object[0]);
+                        if (!getF1475a()) {
+                            C.c cVar3 = C.c.f25a;
+                            C.c.e();
+                        }
+                        direction(d.f34g);
+                    } else if (keyCode == 66) {
+                        companion.d("é•¿æŒ‰ ä¸­", new Object[0]);
+                    }
+                }
+            } else if (action == 1) {
+                if (this.downRepeatCount >= 3 || !this.wasDown) {
+                    if (keyCode == 21) {
+                        if (!getF1475a()) {
+                            C.c cVar4 = C.c.f25a;
+                            C.c.m();
+                        }
+                    } else if (keyCode == 22 && !getF1475a()) {
+                        C.c cVar5 = C.c.f25a;
+                        C.c.m();
+                    }
+                } else if (keyCode == 19) {
+                    companion.d("çŸ­æŒ‰ é€†æ—¶é’ˆ  ä¸Š", new Object[0]);
+                    antiClockwise();
+                    if (getEnableSpeedClockwise()) {
+                        ((q) this.antiClockwiseSpeedUtil.getValue()).a(new C0.a(this, i3));
+                    }
+                } else if (keyCode == 20) {
+                    companion.d("çŸ­æŒ‰ é¡ºæ—¶é’ˆ   ä¸‹", new Object[0]);
+                    clockwise();
+                    if (getEnableSpeedClockwise()) {
+                        ((q) this.clockwiseSpeedUtil.getValue()).a(new C0.a(this, i2));
+                    }
+                } else if (keyCode == 21) {
+                    companion.d("çŸ­æŒ‰ å·¦", new Object[0]);
+                    if (!getF1475a()) {
+                        C.c cVar6 = C.c.f25a;
+                        C.c.f();
+                        C.c.i();
+                    }
+                    direction(d.f30a);
+                } else if (keyCode == 22) {
+                    companion.d("çŸ­æŒ‰ å³", new Object[0]);
+                    if (!getF1475a()) {
+                        C.c cVar7 = C.c.f25a;
+                        C.c.f();
+                        C.c.h();
+                    }
+                    direction(d.b);
+                } else if (keyCode == 4) {
+                    companion.d("çŸ­æŒ‰ ä¸Š", new Object[0]);
+                    direction(d.d);
+                } else if (keyCode == 85) {
+                    companion.d("çŸ­æŒ‰ ä¸‹", new Object[0]);
+                    if (!getF1475a()) {
+                        C.c cVar8 = C.c.f25a;
+                        C.c.f();
+                        C.c.o();
+                    }
+                    direction(d.f31c);
+                } else if (keyCode == 66) {
+                    companion.d("çŸ­æŒ‰ ä¸­", new Object[0]);
+                    confirm();
+                }
+                this.downRepeatCount = 0;
+                this.wasDown = false;
+            }
+            if (!f.f11a.contains(Integer.valueOf(keyCode))) {
+                return super.dispatchKeyEvent(event);
+            }
+        }
+        return true;
+    }
+
+    public final void enableTitleEllipsizeStart() {
+        this.isTitleEllipsizeStart = true;
+        I0.f.b(new I0.c(1, true));
+    }
+
+    public final Activity getActivity() {
+        Activity activity = this.activity;
+        if (activity != null) {
+            return activity;
+        }
+        t.z("activity");
+        throw null;
+    }
+
+    public final int getBackHashCode() {
+        return this.backHashCode;
+    }
+
+    public boolean getCheckConfigIsLoaded() {
+        return this.checkConfigIsLoaded;
+    }
+
+    public final Context getContext() {
+        Context context = this.context;
+        if (context != null) {
+            return context;
+        }
+        t.z("context");
+        throw null;
+    }
+
+    public boolean getEnableSpeedClockwise() {
+        return this.enableSpeedClockwise;
+    }
+
+    /* JADX INFO: renamed from: getInterceptMediaButton, reason: from getter */
+    public boolean getF1475a() {
+        return this.interceptMediaButton;
+    }
+
+    public final a getLongConfirmShutDown() {
+        return this.longConfirmShutDown;
+    }
+
+    public final int getMark() {
+        return this.mark;
+    }
+
+    public final ImageView getPhotos() {
+        ActivityBaseBinding activityBaseBinding = this.baseBinding;
+        if (activityBaseBinding == null) {
+            t.z("baseBinding");
+            throw null;
+        }
+        ImageView imageView = activityBaseBinding.d;
+        t.f(imageView, "photosImage");
+        return imageView;
+    }
+
+    public final String getStateBarLeftText() {
+        WindowManager windowManager = I0.f.f109a;
+        return I0.f.f112f;
+    }
+
+    public final String getStateBarTitle() {
+        return this.stateBarTitle;
+    }
+
+    public final boolean getTransparent() {
+        return this.transparent;
+    }
+
+    public final VB getVb() {
+        VB vb = this.vb;
+        if (vb != null) {
+            return vb;
+        }
+        t.z("vb");
+        throw null;
+    }
+
+    public abstract ViewBinding getViewBinding();
+
+    public final void hideNone() {
+        ActivityBaseBinding activityBaseBinding = this.baseBinding;
+        if (activityBaseBinding != null) {
+            activityBaseBinding.f1613c.setVisibility(4);
+        } else {
+            t.z("baseBinding");
+            throw null;
+        }
+    }
+
+    public abstract void initView();
+
+    /* JADX INFO: renamed from: isFontScale, reason: from getter */
+    public boolean getIsFontScale() {
+        return this.isFontScale;
+    }
+
+    /* JADX INFO: renamed from: isTitleEllipsizeStart, reason: from getter */
+    public final boolean getIsTitleEllipsizeStart() {
+        return this.isTitleEllipsizeStart;
+    }
+
+    public abstract void longConfirm();
+
+    @Override // android.view.ComponentActivity, android.app.Activity
+    public void onBackPressed() {
+        Timber.INSTANCE.i("onBackPressed", new Object[0]);
+        super.onBackPressed();
+        quit();
+    }
+
+    @Override // androidx.fragment.app.FragmentActivity, android.view.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
+    public void onCreate(Bundle savedInstanceState) {
+        requestWindowFeature(1);
+        getWindow().setFlags(1024, 1024);
+        super.onCreate(savedInstanceState);
+        setVb(getViewBinding());
+        this.baseBinding = ActivityBaseBinding.inflate(getLayoutInflater());
+        setContext(this);
+        setActivity(this);
+        ActivityBaseBinding activityBaseBinding = this.baseBinding;
+        if (activityBaseBinding == null) {
+            t.z("baseBinding");
+            throw null;
+        }
+        setContentView(activityBaseBinding.f1612a);
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -1);
+        if (this.transparent) {
+            layoutParams.topMargin = 0;
+        } else {
+            layoutParams.topMargin = (int) getResources().getDimension(B0.c.status_bar_height);
+        }
+        ActivityBaseBinding activityBaseBinding2 = this.baseBinding;
+        if (activityBaseBinding2 == null) {
+            t.z("baseBinding");
+            throw null;
+        }
+        activityBaseBinding2.b.addView(getVb().getRoot(), layoutParams);
+        Bitmap bitmap = M0.d.f220f;
+        this.backHashCode = bitmap != null ? bitmap.hashCode() : 0;
+        getWindow().getDecorView().setBackground(new BitmapDrawable(getResources(), M0.d.f220f));
+        MediaUnmountableReceiver mediaUnmountableReceiver = this.mediaUnmountableReceiver;
+        IntentFilter intentFilter = new IntentFilter();
+        intentFilter.addAction("com.innioasis.y1.ACTION_MEDIA_UNMOUNTABLE");
+        registerReceiver(mediaUnmountableReceiver, intentFilter);
+        initView();
+        if (!getCheckConfigIsLoaded() || l.d) {
+            return;
+        }
+        AppUtils.relaunchApp(true);
+    }
+
+    @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
+    public void onDestroy() {
+        super.onDestroy();
+        boolean z2 = false;
+        Timber.INSTANCE.tag("gg").d("--------------destroy", new Object[0]);
+        try {
+            L0.i iVar = (L0.i) this.dialog.getValue();
+            if (iVar != null) {
+                iVar.dismiss();
+            }
+        } catch (Exception unused) {
+        }
+        unregisterReceiver(this.mediaUnmountableReceiver);
+        if (this.isTitleEllipsizeStart) {
+            I0.f.b(new I0.c(1, z2));
+        }
+    }
+
+    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
+    @SuppressLint({"DiscouragedPrivateApi"})
+    public void onResume() {
+        super.onResume();
+        Timber.INSTANCE.i("onResume", new Object[0]);
+        WindowManager windowManager = I0.f.f109a;
+        String str = this.stateBarTitle;
+        t.g(str, "str");
+        I0.f.f112f = str;
+        I0.f.b(new G0.d(str, 3));
+        BuildersKt__Builders_commonKt.launch$default(GlobalScope.INSTANCE, null, null, new e(null), 3, null);
+        int i2 = this.backHashCode;
+        Bitmap bitmap = M0.d.f220f;
+        if (i2 != (bitmap != null ? bitmap.hashCode() : 0)) {
+            updateBaseWallpaper();
+        }
+    }
+
+    @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
+    public void onStop() {
+        E.a aVar;
+        super.onStop();
+        Timber.INSTANCE.e("save state successful", new Object[0]);
+        C.c cVar = C.c.f25a;
+        C.a aVar2 = C.c.f26c;
+        C.a aVar3 = C.a.f22c;
+        if (aVar2 == aVar3 && C.c.f26c == aVar3 && (aVar = C.c.d) != null) {
+            ((C0171h) aVar).f1332a.L(null, null);
+        }
+    }
+
+    public abstract void quit();
+
+    public final void setActivity(Activity activity) {
+        t.g(activity, "<set-?>");
+        this.activity = activity;
+    }
+
+    public final void setBackHashCode(int i2) {
+        this.backHashCode = i2;
+    }
+
+    public final void setContext(Context context) {
+        t.g(context, "<set-?>");
+        this.context = context;
+    }
+
+    public final void setLongConfirmShutDown(a aVar) {
+        t.g(aVar, "<set-?>");
+        this.longConfirmShutDown = aVar;
+    }
+
+    public final void setMark(int i2) {
+        this.mark = i2;
+    }
+
+    public final void setStateBarLeftText(String str) {
+        t.g(str, "str");
+        this.stateBarTitle = str;
+        WindowManager windowManager = I0.f.f109a;
+        I0.f.f112f = str;
+        I0.f.b(new G0.d(str, 3));
+    }
+
+    public final void setStateBarTitle(String str) {
+        t.g(str, "<set-?>");
+        this.stateBarTitle = str;
+    }
+
+    public final void setStateBarVisible(int visibility) {
+        I0.f.b(new b(visibility, 3));
+    }
+
+    public String setTitle() {
+        return "";
+    }
+
+    public final void setTitleEllipsizeStart(boolean z2) {
+        this.isTitleEllipsizeStart = z2;
+    }
+
+    public final void setTransparent(boolean z2) {
+        this.transparent = z2;
+    }
+
+    public final void setVb(VB vb) {
+        t.g(vb, "<set-?>");
+        this.vb = vb;
+    }
+
+    public final void showNone() {
+        ActivityBaseBinding activityBaseBinding = this.baseBinding;
+        if (activityBaseBinding != null) {
+            activityBaseBinding.f1613c.setVisibility(0);
+        } else {
+            t.z("baseBinding");
+            throw null;
+        }
+    }
+
+    public final void showOrHideDialog(String op) {
+        t.g(op, "op");
+        try {
+            Timber.INSTANCE.i("showOrHideDialog  ".concat(op), new Object[0]);
+            int iHashCode = op.hashCode();
+            if (iHashCode == 3321) {
+                if (op.equals("ha")) {
+                    ((L0.i) this.addPlaylistDialog.getValue()).hide();
+                    return;
+                }
+                return;
+            }
+            if (iHashCode == 3324) {
+                if (op.equals("hd")) {
+                    ((L0.i) this.deletingDialog.getValue()).hide();
+                    return;
+                }
+                return;
+            }
+            if (iHashCode == 3332) {
+                if (op.equals("hl")) {
+                    ((L0.i) this.loadingDialog.getValue()).hide();
+                }
+            } else if (iHashCode == 3662) {
+                if (op.equals("sa")) {
+                    ((L0.i) this.addPlaylistDialog.getValue()).show();
+                }
+            } else if (iHashCode == 3665) {
+                if (op.equals("sd")) {
+                    ((L0.i) this.deletingDialog.getValue()).show();
+                }
+            } else {
+                if (iHashCode == 3673 && op.equals("sl")) {
+                    ((L0.i) this.loadingDialog.getValue()).show();
+                }
+            }
+        } catch (Exception e2) {
+            Timber.Companion companion = Timber.INSTANCE;
+            StringBuilder sb = new StringBuilder("showOrHideDialog  -> ");
+            e2.printStackTrace();
+            sb.append(U0.t.f372a);
+            companion.d(sb.toString(), new Object[0]);
+        }
+    }
+
+    public final void showOrHideNone(int count) {
+        if (count <= 0) {
+            ActivityBaseBinding activityBaseBinding = this.baseBinding;
+            if (activityBaseBinding != null) {
+                activityBaseBinding.f1613c.setVisibility(0);
+                return;
+            } else {
+                t.z("baseBinding");
+                throw null;
+            }
+        }
+        ActivityBaseBinding activityBaseBinding2 = this.baseBinding;
+        if (activityBaseBinding2 != null) {
+            activityBaseBinding2.f1613c.setVisibility(4);
+        } else {
+            t.z("baseBinding");
+            throw null;
+        }
+    }
+
+    public final void showToast(String message) {
+        t.g(message, "message");
+        Toast.makeText(this, message, 0).show();
+    }
+
+    public final void toActivity(Class<?> cls) {
+        t.g(cls, "cls");
+        startActivity(new Intent(getContext(), cls));
+    }
+
+    public final void updateBaseWallpaper() {
+        p pVar = M0.d.f217a;
+        Bitmap bitmap = M0.d.f220f;
+        this.backHashCode = bitmap != null ? bitmap.hashCode() : 0;
+        getWindow().getDecorView().setBackground(new BitmapDrawable(getResources(), M0.d.f220f));
+    }
+
+    public final void updateTime(boolean forced) {
+        I0.f.b(new I0.c(0, forced));
+    }
+
+    public final void toActivity(Class<?> cls, String key, Object value) {
+        t.g(cls, "cls");
+        t.g(key, "key");
+        t.g(value, "value");
+        Intent intent = new Intent(getContext(), cls);
+        if (value instanceof String) {
+            intent.putExtra(key, (String) value);
+        } else if (value instanceof Boolean) {
+            intent.putExtra(key, ((Boolean) value).booleanValue());
+        } else if (value instanceof Integer) {
+            intent.putExtra(key, ((Number) value).intValue());
+        }
+        startActivity(intent);
+    }
+
+    public final void toActivity(Class<?> cls, String key, Object value, int requestCode) {
+        t.g(cls, "cls");
+        t.g(key, "key");
+        t.g(value, "value");
+        Intent intent = new Intent(getContext(), cls);
+        if (value instanceof String) {
+            intent.putExtra(key, (String) value);
+        } else if (value instanceof Boolean) {
+            intent.putExtra(key, ((Boolean) value).booleanValue());
+        } else if (value instanceof Integer) {
+            intent.putExtra(key, ((Number) value).intValue());
+        }
+        startActivityForResult(intent, requestCode);
+    }
+}
+
+================================================================================
+com\innioasis\y1\activity\MainActivity.java
+================================================================================
+package com.innioasis.y1.activity;
+
+import B0.d;
+import B0.i;
+import C.c;
+import J0.l;
+import U0.t;
+import Z0.h;
+import a.AbstractC0058a;
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.app.ProgressDialog;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.media.AudioManager;
+import android.os.PowerManager;
+import android.provider.Settings;
+import android.view.KeyEvent;
+import android.view.LifecycleOwnerKt;
+import android.view.MutableLiveData;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import b1.e;
+import b1.j;
+import com.innioasis.filemanager.ui.FileManagerActivity;
+import com.innioasis.y1.Y1Application;
+import com.innioasis.y1.calculator.ui.CalculatorActivity;
+import com.innioasis.y1.calendar.ui.CalendarActivity;
+import com.innioasis.y1.data.database.music.dao.SongDao;
+import com.innioasis.y1.fm.FMMainActivity;
+import com.innioasis.y1.gallery.PhotosActivity;
+import com.innioasis.y1.music.service.C0171h;
+import com.innioasis.y1.music.ui.audiobook.AudiobookMainActivity;
+import com.innioasis.y1.music.ui.music.MusicMainActivity;
+import com.innioasis.y1.music.ui.player.AudioPlayerActivity;
+import com.innioasis.y1.music.ui.player.MusicPlayerActivity;
+import com.innioasis.y1.settings.SettingActivity;
+import com.innioasis.y1.settings.language.SetLanguageActivity;
+import com.innioasis.y1.ui.base.BaseActivity;
+import com.innioasis.y1.ui.base.BaseBindingAdapter;
+import com.innioasis.y1.ui.databinding.ActivityMainBinding;
+import com.innioasis.y1.ui.databinding.ItemMainBinding;
+import com.innioasis.y1.ui.theme.ThemeConfig;
+import com.innioasis.y1.video.VideoListActivity;
+import i1.p;
+import java.io.File;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.util.Date;
+import java.util.List;
+import java.util.Random;
+import kotlin.Metadata;
+import kotlin.jvm.internal.D;
+import kotlin.jvm.internal.I;
+import kotlinx.coroutines.BuildersKt;
+import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.Dispatchers;
+import kotlinx.coroutines.GlobalScope;
+import org.mozilla.universalchardet.prober.HebrewProber;
+import org.mozilla.universalchardet.prober.contextanalysis.SJISContextAnalysis;
+import p1.n;
+import timber.log.Timber;
+import w.C0535c;
+
+/* JADX INFO: loaded from: classes.dex */
+@Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010!\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0007Â¢\u0006\u0004\b\u0003\u0010\u0004J\u000f\u0010\u0006\u001a\u00020\u0005H\u0002Â¢\u0006\u0004\b\u0006\u0010\u0004J\u000f\u0010\u0007\u001a\u00020\u0005H\u0002Â¢\u0006\u0004\b\u0007\u0010\u0004J\u000f\u0010\b\u001a\u00020\u0005H\u0002Â¢\u0006\u0004\b\b\u0010\u0004J\u000f\u0010\t\u001a\u00020\u0005H\u0002Â¢\u0006\u0004\b\t\u0010\u0004J\u000f\u0010\n\u001a\u00020\u0005H\u0002Â¢\u0006\u0004\b\n\u0010\u0004J\u000f\u0010\u000b\u001a\u00020\u0002H\u0016Â¢\u0006\u0004\b\u000b\u0010\fJ\u000f\u0010\r\u001a\u00020\u0005H\u0017Â¢\u0006\u0004\b\r\u0010\u0004J\u0019\u0010\u0010\u001a\u00020\u00052\b\u0010\u000f\u001a\u0004\u0018\u00010\u000eH\u0014Â¢\u0006\u0004\b\u0010\u0010\u0011J\u000f\u0010\u0012\u001a\u00020\u0005H\u0014Â¢\u0006\u0004\b\u0012\u0010\u0004J\u000f\u0010\u0013\u001a\u00020\u0005H\u0017Â¢\u0006\u0004\b\u0013\u0010\u0004J\u000f\u0010\u0014\u001a\u00020\u0005H\u0017Â¢\u0006\u0004\b\u0014\u0010\u0004J\u000f\u0010\u0015\u001a\u00020\u0005H\u0016Â¢\u0006\u0004\b\u0015\u0010\u0004J\u000f\u0010\u0016\u001a\u00020\u0005H\u0016Â¢\u0006\u0004\b\u0016\u0010\u0004J\u000f\u0010\u0017\u001a\u00020\u0005H\u0016Â¢\u0006\u0004\b\u0017\u0010\u0004J\u0017\u0010\u001a\u001a\u00020\u00052\u0006\u0010\u0019\u001a\u00020\u0018H\u0016Â¢\u0006\u0004\b\u001a\u0010\u001bJ\u000f\u0010\u001c\u001a\u00020\u0005H\u0016Â¢\u0006\u0004\b\u001c\u0010\u0004R\u001a\u0010\u001e\u001a\u00020\u001d8\u0016X\u0096DÂ¢\u0006\f\n\u0004\b\u001e\u0010\u001f\u001a\u0004\b \u0010!R\u001c\u0010$\u001a\b\u0012\u0004\u0012\u00020#0\"8\u0002@\u0002X\u0082.Â¢\u0006\u0006\n\u0004\b$\u0010%R\"\u0010(\u001a\u000e\u0012\u0004\u0012\u00020#\u0012\u0004\u0012\u00020'0&8\u0002@\u0002X\u0082.Â¢\u0006\u0006\n\u0004\b(\u0010)R\u0016\u0010+\u001a\u00020*8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\b+\u0010,R\u0016\u0010-\u001a\u00020\u001d8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\b-\u0010\u001fR\u0014\u0010/\u001a\u00020.8\u0002X\u0082\u0004Â¢\u0006\u0006\n\u0004\b/\u00100Â¨\u00061"}, d2 = {"Lcom/innioasis/y1/activity/MainActivity;", "Lcom/innioasis/y1/ui/base/BaseActivity;", "Lcom/innioasis/y1/ui/databinding/ActivityMainBinding;", "<init>", "()V", "LU0/t;", "test", "randomPlay", "initRecycler", "selItem", "toFmActivity", "getViewBinding", "()Lcom/innioasis/y1/ui/databinding/ActivityMainBinding;", "initView", "Landroid/content/Intent;", "intent", "onNewIntent", "(Landroid/content/Intent;)V", "onResume", "clockwise", "antiClockwise", "quit", "onBackPressed", "confirm", "LC0/d;", "d", "direction", "(LC0/d;)V", "longConfirm", "", "enableSpeedClockwise", "Z", "getEnableSpeedClockwise", "()Z", "", "", "itemList", "Ljava/util/List;", "Lcom/innioasis/y1/ui/base/BaseBindingAdapter;", "Lcom/innioasis/y1/ui/databinding/ItemMainBinding;", "adapter", "Lcom/innioasis/y1/ui/base/BaseBindingAdapter;", "", "desktopBitmapCode", "I", "lock", "Ljava/util/Random;", "random", "Ljava/util/Random;", "app_enGeneralRelease"}, k = 1, mv = {2, 0, 0}, xi = 48)
+public final class MainActivity extends BaseActivity<ActivityMainBinding> {
+    private BaseBindingAdapter<String, ItemMainBinding> adapter;
+    private int desktopBitmapCode;
+    private final boolean enableSpeedClockwise;
+    private List<String> itemList;
+    private boolean lock;
+    private final Random random = new Random(new Date().getTime());
+
+    @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
+    public /* synthetic */ class WhenMappings {
+        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+        static {
+            int[] iArr = new int[C.a.values().length];
+            try {
+                C.a aVar = C.a.f21a;
+                iArr[2] = 1;
+            } catch (NoSuchFieldError unused) {
+            }
+            try {
+                C.a aVar2 = C.a.f21a;
+                iArr[1] = 2;
+            } catch (NoSuchFieldError unused2) {
+            }
+            $EnumSwitchMapping$0 = iArr;
+        }
+    }
+
+    /* JADX INFO: renamed from: com.innioasis.y1.activity.MainActivity$confirm$1, reason: invalid class name */
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0002\u001a\u00020\u0001*\u00020\u0000H\nÂ¢\u0006\u0004\b\u0002\u0010\u0003"}, d2 = {"Lkotlinx/coroutines/CoroutineScope;", "LU0/t;", "<anonymous>", "(Lkotlinx/coroutines/CoroutineScope;)V"}, k = 3, mv = {2, 0, 0})
+    @e(c = "com.innioasis.y1.activity.MainActivity$confirm$1", f = "MainActivity.kt", l = {328, 331, 335, 339}, m = "invokeSuspend")
+    public static final class AnonymousClass1 extends j implements p {
+        int I$0;
+        int label;
+
+        /* JADX INFO: renamed from: com.innioasis.y1.activity.MainActivity$confirm$1$1, reason: invalid class name and collision with other inner class name */
+        @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0002\u001a\u00020\u0001*\u00020\u0000H\nÂ¢\u0006\u0004\b\u0002\u0010\u0003"}, d2 = {"Lkotlinx/coroutines/CoroutineScope;", "LU0/t;", "<anonymous>", "(Lkotlinx/coroutines/CoroutineScope;)V"}, k = 3, mv = {2, 0, 0})
+        @e(c = "com.innioasis.y1.activity.MainActivity$confirm$1$1", f = "MainActivity.kt", l = {}, m = "invokeSuspend")
+        public static final class C00311 extends j implements p {
+            int label;
+            final /* synthetic */ MainActivity this$0;
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public C00311(MainActivity mainActivity, h hVar) {
+                super(2, hVar);
+                this.this$0 = mainActivity;
+            }
+
+            @Override // b1.a
+            public final h create(Object obj, h hVar) {
+                return new C00311(this.this$0, hVar);
+            }
+
+            @Override // b1.a
+            public final Object invokeSuspend(Object obj) {
+                a1.a aVar = a1.a.f537a;
+                if (this.label != 0) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                AbstractC0058a.G(obj);
+                this.this$0.showOrHideDialog("sl");
+                return t.f372a;
+            }
+
+            @Override // i1.p
+            public final Object invoke(CoroutineScope coroutineScope, h hVar) {
+                return ((C00311) create(coroutineScope, hVar)).invokeSuspend(t.f372a);
+            }
+        }
+
+        /* JADX INFO: renamed from: com.innioasis.y1.activity.MainActivity$confirm$1$2, reason: invalid class name */
+        @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0002\u001a\u00020\u0001*\u00020\u0000H\nÂ¢\u0006\u0004\b\u0002\u0010\u0003"}, d2 = {"Lkotlinx/coroutines/CoroutineScope;", "LU0/t;", "<anonymous>", "(Lkotlinx/coroutines/CoroutineScope;)V"}, k = 3, mv = {2, 0, 0})
+        @e(c = "com.innioasis.y1.activity.MainActivity$confirm$1$2", f = "MainActivity.kt", l = {}, m = "invokeSuspend")
+        public static final class AnonymousClass2 extends j implements p {
+            int label;
+            final /* synthetic */ MainActivity this$0;
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public AnonymousClass2(MainActivity mainActivity, h hVar) {
+                super(2, hVar);
+                this.this$0 = mainActivity;
+            }
+
+            @Override // b1.a
+            public final h create(Object obj, h hVar) {
+                return new AnonymousClass2(this.this$0, hVar);
+            }
+
+            @Override // b1.a
+            public final Object invokeSuspend(Object obj) {
+                a1.a aVar = a1.a.f537a;
+                if (this.label != 0) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                AbstractC0058a.G(obj);
+                this.this$0.showOrHideDialog("hl");
+                return t.f372a;
+            }
+
+            @Override // i1.p
+            public final Object invoke(CoroutineScope coroutineScope, h hVar) {
+                return ((AnonymousClass2) create(coroutineScope, hVar)).invokeSuspend(t.f372a);
+            }
+        }
+
+        /* JADX INFO: renamed from: com.innioasis.y1.activity.MainActivity$confirm$1$3, reason: invalid class name */
+        @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0002\u001a\u00020\u0001*\u00020\u0000H\nÂ¢\u0006\u0004\b\u0002\u0010\u0003"}, d2 = {"Lkotlinx/coroutines/CoroutineScope;", "LU0/t;", "<anonymous>", "(Lkotlinx/coroutines/CoroutineScope;)V"}, k = 3, mv = {2, 0, 0})
+        @e(c = "com.innioasis.y1.activity.MainActivity$confirm$1$3", f = "MainActivity.kt", l = {}, m = "invokeSuspend")
+        public static final class AnonymousClass3 extends j implements p {
+            int label;
+            final /* synthetic */ MainActivity this$0;
+
+            /* JADX INFO: renamed from: com.innioasis.y1.activity.MainActivity$confirm$1$3$WhenMappings */
+            @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
+            public /* synthetic */ class WhenMappings {
+                public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+                static {
+                    int[] iArr = new int[C.a.values().length];
+                    try {
+                        C.a aVar = C.a.f21a;
+                        iArr[0] = 1;
+                    } catch (NoSuchFieldError unused) {
+                    }
+                    try {
+                        C.a aVar2 = C.a.f21a;
+                        iArr[1] = 2;
+                    } catch (NoSuchFieldError unused2) {
+                    }
+                    try {
+                        C.a aVar3 = C.a.f21a;
+                        iArr[2] = 3;
+                    } catch (NoSuchFieldError unused3) {
+                    }
+                    try {
+                        C.a aVar4 = C.a.f21a;
+                        iArr[3] = 4;
+                    } catch (NoSuchFieldError unused4) {
+                    }
+                    $EnumSwitchMapping$0 = iArr;
+                }
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public AnonymousClass3(MainActivity mainActivity, h hVar) {
+                super(2, hVar);
+                this.this$0 = mainActivity;
+            }
+
+            @Override // b1.a
+            public final h create(Object obj, h hVar) {
+                return new AnonymousClass3(this.this$0, hVar);
+            }
+
+            @Override // b1.a
+            public final Object invokeSuspend(Object obj) {
+                a1.a aVar = a1.a.f537a;
+                if (this.label != 0) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                AbstractC0058a.G(obj);
+                c cVar = c.f25a;
+                int iOrdinal = c.f26c.ordinal();
+                if (iOrdinal != 0) {
+                    if (iOrdinal == 1) {
+                        this.this$0.toActivity(MusicPlayerActivity.class, "from_now_PlaybackDispatcher.currentSource", Boolean.TRUE);
+                    } else if (iOrdinal == 2) {
+                        this.this$0.toActivity(AudioPlayerActivity.class, "from_now_PlaybackDispatcher.currentSource", Boolean.TRUE);
+                    } else {
+                        if (iOrdinal != 3) {
+                            throw new U0.c();
+                        }
+                        Toast.makeText(this.this$0.getActivity(), this.this$0.getResources().getString(i.no_content), 0).show();
+                    }
+                }
+                return t.f372a;
+            }
+
+            @Override // i1.p
+            public final Object invoke(CoroutineScope coroutineScope, h hVar) {
+                return ((AnonymousClass3) create(coroutineScope, hVar)).invokeSuspend(t.f372a);
+            }
+        }
+
+        public AnonymousClass1(h hVar) {
+            super(2, hVar);
+        }
+
+        @Override // b1.a
+        public final h create(Object obj, h hVar) {
+            return MainActivity.this.new AnonymousClass1(hVar);
+        }
+
+        /* JADX WARN: Code restructure failed: missing block: B:23:0x0081, code lost:
+        
+            if (kotlinx.coroutines.BuildersKt.withContext(r14, r1, r13) == r0) goto L39;
+         */
+        /* JADX WARN: Code restructure failed: missing block: B:29:0x0093, code lost:
+        
+            if (kotlinx.coroutines.DelayKt.delay(100, r13) == r0) goto L39;
+         */
+        /* JADX WARN: Code restructure failed: missing block: B:34:0x00ac, code lost:
+        
+            if (kotlinx.coroutines.BuildersKt.withContext(r14, r1, r13) == r0) goto L39;
+         */
+        /* JADX WARN: Removed duplicated region for block: B:28:0x0089  */
+        /* JADX WARN: Removed duplicated region for block: B:33:0x009b  */
+        /* JADX WARN: Removed duplicated region for block: B:39:0x00cc A[RETURN] */
+        /* JADX WARN: Removed duplicated region for block: B:40:0x00cd A[RETURN] */
+        /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:29:0x0093 -> B:31:0x0096). Please report as a decompilation issue!!! */
+        @Override // b1.a
+        /*
+            Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
+        */
+        public final java.lang.Object invokeSuspend(java.lang.Object r14) {
+            /*
+                Method dump skipped, instruction units count: 206
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.innioasis.y1.activity.MainActivity.AnonymousClass1.invokeSuspend(java.lang.Object):java.lang.Object");
+        }
+
+        @Override // i1.p
+        public final Object invoke(CoroutineScope coroutineScope, h hVar) {
+            return ((AnonymousClass1) create(coroutineScope, hVar)).invokeSuspend(t.f372a);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.innioasis.y1.activity.MainActivity$onResume$1, reason: invalid class name and case insensitive filesystem */
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0002\u001a\u00020\u0001*\u00020\u0000H\nÂ¢\u0006\u0004\b\u0002\u0010\u0003"}, d2 = {"Lkotlinx/coroutines/CoroutineScope;", "LU0/t;", "<anonymous>", "(Lkotlinx/coroutines/CoroutineScope;)V"}, k = 3, mv = {2, 0, 0})
+    @e(c = "com.innioasis.y1.activity.MainActivity$onResume$1", f = "MainActivity.kt", l = {244, HebrewProber.NORMAL_TSADI}, m = "invokeSuspend")
+    public static final class C01431 extends j implements p {
+        Object L$0;
+        int label;
+
+        /* JADX INFO: renamed from: com.innioasis.y1.activity.MainActivity$onResume$1$1, reason: invalid class name and collision with other inner class name */
+        @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0002\u001a\u00020\u0001*\u00020\u0000H\nÂ¢\u0006\u0004\b\u0002\u0010\u0003"}, d2 = {"Lkotlinx/coroutines/CoroutineScope;", "LU0/t;", "<anonymous>", "(Lkotlinx/coroutines/CoroutineScope;)V"}, k = 3, mv = {2, 0, 0})
+        @e(c = "com.innioasis.y1.activity.MainActivity$onResume$1$1", f = "MainActivity.kt", l = {}, m = "invokeSuspend")
+        public static final class C00321 extends j implements p {
+            final /* synthetic */ D $view;
+            int label;
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public C00321(D d, h hVar) {
+                super(2, hVar);
+                this.$view = d;
+            }
+
+            @Override // b1.a
+            public final h create(Object obj, h hVar) {
+                return new C00321(this.$view, hVar);
+            }
+
+            @Override // b1.a
+            public final Object invokeSuspend(Object obj) {
+                a1.a aVar = a1.a.f537a;
+                if (this.label != 0) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                AbstractC0058a.G(obj);
+                ((View) this.$view.f2259a).setFocusable(true);
+                ((View) this.$view.f2259a).setFocusableInTouchMode(true);
+                ((View) this.$view.f2259a).requestFocus(SJISContextAnalysis.HIRAGANA_HIGHBYTE);
+                return t.f372a;
+            }
+
+            @Override // i1.p
+            public final Object invoke(CoroutineScope coroutineScope, h hVar) {
+                return ((C00321) create(coroutineScope, hVar)).invokeSuspend(t.f372a);
+            }
+        }
+
+        public C01431(h hVar) {
+            super(2, hVar);
+        }
+
+        @Override // b1.a
+        public final h create(Object obj, h hVar) {
+            return MainActivity.this.new C01431(hVar);
+        }
+
+        /* JADX WARN: Code restructure failed: missing block: B:30:0x0092, code lost:
+        
+            if (kotlinx.coroutines.BuildersKt.withContext(r7, r3, r6) == r0) goto L31;
+         */
+        /* JADX WARN: Removed duplicated region for block: B:22:0x0052  */
+        @Override // b1.a
+        /*
+            Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
+        */
+        public final java.lang.Object invokeSuspend(java.lang.Object r7) {
+            /*
+                r6 = this;
+                a1.a r0 = a1.a.f537a
+                int r1 = r6.label
+                r2 = 2
+                r3 = 1
+                if (r1 == 0) goto L21
+                if (r1 == r3) goto L19
+                if (r1 != r2) goto L11
+                a.AbstractC0058a.G(r7)
+                goto L95
+            L11:
+                java.lang.IllegalStateException r7 = new java.lang.IllegalStateException
+                java.lang.String r0 = "call to 'resume' before 'invoke' with coroutine"
+                r7.<init>(r0)
+                throw r7
+            L19:
+                java.lang.Object r1 = r6.L$0
+                kotlin.jvm.internal.D r1 = (kotlin.jvm.internal.D) r1
+                a.AbstractC0058a.G(r7)
+                goto L2a
+            L21:
+                a.AbstractC0058a.G(r7)
+                kotlin.jvm.internal.D r7 = new kotlin.jvm.internal.D
+                r7.<init>()
+                r1 = r7
+            L2a:
+                java.lang.Object r7 = r1.f2259a
+                r4 = 0
+                if (r7 != 0) goto L81
+                com.innioasis.y1.activity.MainActivity r7 = com.innioasis.y1.activity.MainActivity.this
+                int r7 = r7.getMark()
+                if (r7 < 0) goto L52
+                com.innioasis.y1.activity.MainActivity r7 = com.innioasis.y1.activity.MainActivity.this
+                int r7 = r7.getMark()
+                com.innioasis.y1.activity.MainActivity r5 = com.innioasis.y1.activity.MainActivity.this
+                com.innioasis.y1.ui.base.BaseBindingAdapter r5 = com.innioasis.y1.activity.MainActivity.access$getAdapter$p(r5)
+                if (r5 == 0) goto L4c
+                int r5 = r5.getItemCount()
+                if (r7 < r5) goto L58
+                goto L52
+            L4c:
+                java.lang.String r7 = "adapter"
+                V0.t.z(r7)
+                throw r4
+            L52:
+                com.innioasis.y1.activity.MainActivity r7 = com.innioasis.y1.activity.MainActivity.this
+                r5 = 0
+                r7.setMark(r5)
+            L58:
+                com.innioasis.y1.activity.MainActivity r7 = com.innioasis.y1.activity.MainActivity.this
+                androidx.viewbinding.ViewBinding r7 = r7.getVb()
+                com.innioasis.y1.ui.databinding.ActivityMainBinding r7 = (com.innioasis.y1.ui.databinding.ActivityMainBinding) r7
+                androidx.recyclerview.widget.RecyclerView r7 = r7.d
+                androidx.recyclerview.widget.RecyclerView$LayoutManager r7 = r7.getLayoutManager()
+                if (r7 == 0) goto L72
+                com.innioasis.y1.activity.MainActivity r4 = com.innioasis.y1.activity.MainActivity.this
+                int r4 = r4.getMark()
+                android.view.View r4 = r7.findViewByPosition(r4)
+            L72:
+                r1.f2259a = r4
+                r6.L$0 = r1
+                r6.label = r3
+                r4 = 200(0xc8, double:9.9E-322)
+                java.lang.Object r7 = kotlinx.coroutines.DelayKt.delay(r4, r6)
+                if (r7 != r0) goto L2a
+                goto L94
+            L81:
+                kotlinx.coroutines.MainCoroutineDispatcher r7 = kotlinx.coroutines.Dispatchers.getMain()
+                com.innioasis.y1.activity.MainActivity$onResume$1$1 r3 = new com.innioasis.y1.activity.MainActivity$onResume$1$1
+                r3.<init>(r1, r4)
+                r6.L$0 = r4
+                r6.label = r2
+                java.lang.Object r7 = kotlinx.coroutines.BuildersKt.withContext(r7, r3, r6)
+                if (r7 != r0) goto L95
+            L94:
+                return r0
+            L95:
+                U0.t r7 = U0.t.f372a
+                return r7
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.innioasis.y1.activity.MainActivity.C01431.invokeSuspend(java.lang.Object):java.lang.Object");
+        }
+
+        @Override // i1.p
+        public final Object invoke(CoroutineScope coroutineScope, h hVar) {
+            return ((C01431) create(coroutineScope, hVar)).invokeSuspend(t.f372a);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.innioasis.y1.activity.MainActivity$onResume$2, reason: invalid class name */
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0002\u001a\u00020\u0001*\u00020\u0000H\nÂ¢\u0006\u0004\b\u0002\u0010\u0003"}, d2 = {"Lkotlinx/coroutines/CoroutineScope;", "LU0/t;", "<anonymous>", "(Lkotlinx/coroutines/CoroutineScope;)V"}, k = 3, mv = {2, 0, 0})
+    @e(c = "com.innioasis.y1.activity.MainActivity$onResume$2", f = "MainActivity.kt", l = {269}, m = "invokeSuspend")
+    public static final class AnonymousClass2 extends j implements p {
+        Object L$0;
+        int label;
+
+        public AnonymousClass2(h hVar) {
+            super(2, hVar);
+        }
+
+        @Override // b1.a
+        public final h create(Object obj, h hVar) {
+            return new AnonymousClass2(hVar);
+        }
+
+        @Override // b1.a
+        public final Object invokeSuspend(Object obj) {
+            PowerManager.WakeLock wakeLock;
+            a1.a aVar = a1.a.f537a;
+            int i2 = this.label;
+            t tVar = t.f372a;
+            if (i2 == 0) {
+                AbstractC0058a.G(obj);
+                if (l.f142f) {
+                    return tVar;
+                }
+                Y1Application.Companion.getClass();
+                Object systemService = C0535c.a().getSystemService("power");
+                V0.t.e(systemService, "null cannot be cast to non-null type android.os.PowerManager");
+                PowerManager.WakeLock wakeLockNewWakeLock = ((PowerManager) systemService).newWakeLock(1, "com.innioasis.y1:checkThemeDirExist");
+                wakeLockNewWakeLock.setReferenceCounted(false);
+                wakeLockNewWakeLock.acquire(1200000L);
+                Timber.INSTANCE.d("start theme copy", new Object[0]);
+                this.L$0 = wakeLockNewWakeLock;
+                this.label = 1;
+                Object objWithContext = BuildersKt.withContext(Dispatchers.getIO(), new J0.e(null), this);
+                if (objWithContext != aVar) {
+                    objWithContext = tVar;
+                }
+                if (objWithContext == aVar) {
+                    return aVar;
+                }
+                wakeLock = wakeLockNewWakeLock;
+            } else {
+                if (i2 != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                wakeLock = (PowerManager.WakeLock) this.L$0;
+                AbstractC0058a.G(obj);
+            }
+            Timber.INSTANCE.d("end theme copy", new Object[0]);
+            wakeLock.release();
+            return tVar;
+        }
+
+        @Override // i1.p
+        public final Object invoke(CoroutineScope coroutineScope, h hVar) {
+            return ((AnonymousClass2) create(coroutineScope, hVar)).invokeSuspend(t.f372a);
+        }
+    }
+
+    private final void initRecycler() {
+        ThemeConfig themeConfig = l.f139a;
+        final int i2 = l.q() ? (int) (9 * getResources().getDisplayMetrics().density) : 0;
+        this.adapter = new BaseBindingAdapter<String, ItemMainBinding>() { // from class: com.innioasis.y1.activity.MainActivity.initRecycler.1
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            /* JADX WARN: Multi-variable type inference failed */
+            {
+                super(null, 1, 0 == true ? 1 : 0);
+            }
+
+            @Override // com.innioasis.y1.ui.base.BaseBindingAdapter
+            public void init(ItemMainBinding binding, String bean, int pos) {
+                V0.t.g(binding, "binding");
+                ImageView imageView = binding.b;
+                LinearLayout linearLayout = binding.f1796c;
+                V0.t.g(bean, "bean");
+                TextView textView = binding.d;
+                if (!V0.t.a(textView.getText(), bean)) {
+                    textView.setText(bean);
+                }
+                linearLayout.setPadding(i2, linearLayout.getPaddingTop(), linearLayout.getPaddingRight(), linearLayout.getPaddingBottom());
+                if (this.getMark() != pos) {
+                    makeItNormal(textView);
+                    ThemeConfig themeConfig2 = l.f139a;
+                    l.r(linearLayout, d.item_no_selected, false);
+                    this.getResources().getColor(B0.b.white);
+                    l.t(textView, false);
+                    imageView.setVisibility(4);
+                    return;
+                }
+                makeItMarquee(textView);
+                ThemeConfig themeConfig3 = l.f139a;
+                l.r(linearLayout, d.item_setting_sel, true);
+                this.getResources().getColor(B0.b.selected_text_color);
+                l.t(textView, true);
+                l.s(imageView, d.right_arrow);
+                imageView.setVisibility(0);
+            }
+        };
+        RecyclerView recyclerView = getVb().d;
+        BaseBindingAdapter<String, ItemMainBinding> baseBindingAdapter = this.adapter;
+        if (baseBindingAdapter == null) {
+            V0.t.z("adapter");
+            throw null;
+        }
+        recyclerView.setAdapter(baseBindingAdapter);
+        getVb().d.setLayoutManager(new LinearLayoutManager(getContext()));
+        ViewGroup.LayoutParams layoutParams = getVb().d.getLayoutParams();
+        ViewGroup.MarginLayoutParams marginLayoutParams = layoutParams instanceof ViewGroup.MarginLayoutParams ? (ViewGroup.MarginLayoutParams) layoutParams : null;
+        if (marginLayoutParams != null) {
+            marginLayoutParams.leftMargin = l.q() ? 0 : (int) (9 * getResources().getDisplayMetrics().density);
+            getVb().d.setLayoutParams(marginLayoutParams);
+        }
+        BaseBindingAdapter<String, ItemMainBinding> baseBindingAdapter2 = this.adapter;
+        if (baseBindingAdapter2 == null) {
+            V0.t.z("adapter");
+            throw null;
+        }
+        List<String> list = this.itemList;
+        if (list == null) {
+            V0.t.z("itemList");
+            throw null;
+        }
+        baseBindingAdapter2.setList(list);
+        getVb().d.post(new F0.a(this, 6));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initRecycler$lambda$6(MainActivity mainActivity) {
+        mainActivity.getVb().d.scrollToPosition(mainActivity.getMark());
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final boolean initView$lambda$0(DialogInterface dialogInterface, int i2, KeyEvent keyEvent) {
+        return true;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final t initView$lambda$1(MainActivity mainActivity, ProgressDialog progressDialog) {
+        Timber.INSTANCE.i("initView loadBitmap", new Object[0]);
+        U0.p pVar = M0.d.f217a;
+        Bitmap bitmap = M0.d.d;
+        mainActivity.desktopBitmapCode = bitmap != null ? bitmap.hashCode() : 0;
+        mainActivity.getWindow().getDecorView().setBackground(new BitmapDrawable(mainActivity.getResources(), M0.d.d));
+        try {
+            progressDialog.dismiss();
+            progressDialog.cancel();
+        } catch (Exception unused) {
+        }
+        return t.f372a;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final boolean initView$lambda$3$lambda$2(String str) {
+        V0.t.g(str, "it");
+        return n.Y(str);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final t onNewIntent$lambda$4(MainActivity mainActivity) {
+        U0.p pVar = M0.d.f217a;
+        Bitmap bitmap = M0.d.d;
+        mainActivity.desktopBitmapCode = bitmap != null ? bitmap.hashCode() : 0;
+        mainActivity.getWindow().getDecorView().setBackground(new BitmapDrawable(mainActivity.getResources(), M0.d.d));
+        return t.f372a;
+    }
+
+    private final void randomPlay() {
+        SongDao songDao = S.d.f304a;
+        List listT = S.d.t(0);
+        V0.t.e(listT, "null cannot be cast to non-null type kotlin.collections.MutableList<com.innioasis.y1.data.database.music.entity.Song>");
+        List listA = I.a(listT);
+        if (listA.isEmpty()) {
+            Toast.makeText(getActivity(), getResources().getString(i.no_content), 0).show();
+            return;
+        }
+        int iNextFloat = (int) (this.random.nextFloat() * listA.size());
+        E.a aVar = c.d;
+        if (aVar != null) {
+            ((C0171h) aVar).f1332a.C(iNextFloat, listA);
+        }
+        startActivity(new Intent(this, (Class<?>) MusicPlayerActivity.class));
+    }
+
+    private final void selItem() {
+        BaseBindingAdapter<String, ItemMainBinding> baseBindingAdapter = this.adapter;
+        if (baseBindingAdapter == null) {
+            V0.t.z("adapter");
+            throw null;
+        }
+        String str = baseBindingAdapter.getData().get(getMark());
+        V0.t.f(str, "get(...)");
+        String str2 = str;
+        if (str2.equals(getResources().getString(i.main_now))) {
+            ThemeConfig themeConfig = l.f139a;
+            l.f(getVb().f1667c, d.main_now_playing);
+            return;
+        }
+        if (str2.equals(getResources().getString(i.main_photos))) {
+            ThemeConfig themeConfig2 = l.f139a;
+            l.f(getVb().f1667c, d.main_photos);
+            return;
+        }
+        if (str2.equals(getResources().getString(i.main_music))) {
+            ThemeConfig themeConfig3 = l.f139a;
+            l.f(getVb().f1667c, d.main_music);
+            return;
+        }
+        if (str2.equals(getResources().getString(i.main_audiobook))) {
+            ThemeConfig themeConfig4 = l.f139a;
+            l.f(getVb().f1667c, d.main_audiobook);
+            return;
+        }
+        if (str2.equals(getResources().getString(i.main_book))) {
+            ThemeConfig themeConfig5 = l.f139a;
+            l.f(getVb().f1667c, d.main_book);
+            return;
+        }
+        if (str2.equals(getResources().getString(i.main_calc))) {
+            ThemeConfig themeConfig6 = l.f139a;
+            l.f(getVb().f1667c, d.main_calc);
+            return;
+        }
+        if (str2.equals(getResources().getString(i.main_calendar))) {
+            ThemeConfig themeConfig7 = l.f139a;
+            l.f(getVb().f1667c, d.main_calendar);
+            return;
+        }
+        if (str2.equals(getResources().getString(i.main_setting))) {
+            ThemeConfig themeConfig8 = l.f139a;
+            l.f(getVb().f1667c, d.main_setting);
+            return;
+        }
+        if (str2.equals(getResources().getString(i.main_random))) {
+            ThemeConfig themeConfig9 = l.f139a;
+            l.f(getVb().f1667c, d.main_shuffle);
+            return;
+        }
+        if (str2.equals(getResources().getString(i.main_bluetooth))) {
+            ThemeConfig themeConfig10 = l.f139a;
+            l.f(getVb().f1667c, d.main_bluetooth);
+        } else if (str2.equals(getString(i.main_video))) {
+            ThemeConfig themeConfig11 = l.f139a;
+            l.f(getVb().f1667c, d.main_video);
+        } else if (str2.equals(getResources().getString(i.main_file_manager))) {
+            ThemeConfig themeConfig12 = l.f139a;
+            l.f(getVb().f1667c, d.main_file_manager);
+        }
+    }
+
+    private final void test() {
+        try {
+            Method method = Activity.class.getMethod("getSystemService", String.class);
+            V0.t.f(method, "getMethod(...)");
+            Field declaredField = Context.class.getDeclaredField("AUDIOPROFILE_SERVICE");
+            V0.t.f(declaredField, "getDeclaredField(...)");
+            Object objInvoke = method.invoke(getActivity(), declaredField.get(Integer.TYPE));
+            V0.t.d(objInvoke);
+            Method method2 = objInvoke.getClass().getMethod("setSoundEffectEnabled", String.class, Boolean.TYPE);
+            V0.t.f(method2, "getMethod(...)");
+            method2.invoke(objInvoke, "mtk_audioprofile_general", Boolean.TRUE);
+        } catch (Exception e2) {
+            Timber.INSTANCE.e(e2);
+        }
+        a0.c.f527a.getClass();
+        SharedPreferences.Editor editor = a0.c.d;
+        if (editor == null) {
+            V0.t.z("editor");
+            throw null;
+        }
+        editor.putInt("musicRepeatMode", 1);
+        SharedPreferences.Editor editor2 = a0.c.d;
+        if (editor2 == null) {
+            V0.t.z("editor");
+            throw null;
+        }
+        editor2.commit();
+        ContentResolver contentResolver = getContext().getContentResolver();
+        try {
+            if (Settings.System.getInt(contentResolver, "screen_brightness_mode") == 1) {
+                Settings.System.putInt(contentResolver, "screen_brightness_mode", 0);
+            }
+        } catch (Settings.SettingNotFoundException e3) {
+            e3.printStackTrace();
+        }
+        Settings.System.putInt(contentResolver, "screen_brightness", 255);
+        Object systemService = getSystemService("audio");
+        V0.t.e(systemService, "null cannot be cast to non-null type android.media.AudioManager");
+        AudioManager audioManager = (AudioManager) systemService;
+        audioManager.setStreamVolume(3, audioManager.getStreamMaxVolume(3), 0);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    private final void toFmActivity() {
+        MutableLiveData mutableLiveData = B.i.b;
+        if (mutableLiveData.getValue() != 0) {
+            B.h hVar = (B.h) mutableLiveData.getValue();
+            Boolean boolValueOf = hVar != null ? Boolean.valueOf(hVar.f13a) : null;
+            V0.t.d(boolValueOf);
+            if (boolValueOf.booleanValue()) {
+                int iOrdinal = c.f26c.ordinal();
+                if (iOrdinal == 1 || iOrdinal == 2) {
+                    c.n();
+                }
+                toActivity(FMMainActivity.class);
+                return;
+            }
+        }
+        Timber.INSTANCE.i("è€³æœºæœªè¿žæŽ¥   ä¸å…è®¸æ‰“å¼€æ”¶éŸ³æœº", new Object[0]);
+        Toast.makeText(getContext(), getResources().getString(i.no_headphones), 0).show();
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    @SuppressLint({"NotifyDataSetChanged"})
+    public void antiClockwise() {
+        if (getMark() > 0) {
+            setMark(getMark() - 1);
+        } else {
+            if (this.itemList == null) {
+                V0.t.z("itemList");
+                throw null;
+            }
+            setMark(r0.size() - 1);
+        }
+        BaseBindingAdapter<String, ItemMainBinding> baseBindingAdapter = this.adapter;
+        if (baseBindingAdapter == null) {
+            V0.t.z("adapter");
+            throw null;
+        }
+        baseBindingAdapter.notifyDataSetChanged();
+        getVb().d.smoothScrollToPosition(getMark());
+        selItem();
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    @SuppressLint({"NotifyDataSetChanged"})
+    public void clockwise() {
+        int mark = getMark();
+        if (this.itemList == null) {
+            V0.t.z("itemList");
+            throw null;
+        }
+        if (mark < r1.size() - 1) {
+            setMark(getMark() + 1);
+        } else {
+            setMark(0);
+        }
+        BaseBindingAdapter<String, ItemMainBinding> baseBindingAdapter = this.adapter;
+        if (baseBindingAdapter == null) {
+            V0.t.z("adapter");
+            throw null;
+        }
+        baseBindingAdapter.notifyDataSetChanged();
+        getVb().d.smoothScrollToPosition(getMark());
+        selItem();
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public void confirm() {
+        BaseBindingAdapter<String, ItemMainBinding> baseBindingAdapter = this.adapter;
+        if (baseBindingAdapter == null) {
+            V0.t.z("adapter");
+            throw null;
+        }
+        String str = baseBindingAdapter.getData().get(getMark());
+        if (V0.t.a(str, getResources().getString(i.main_now))) {
+            BuildersKt__Builders_commonKt.launch$default(GlobalScope.INSTANCE, Dispatchers.getIO(), null, new AnonymousClass1(null), 2, null);
+            return;
+        }
+        if (V0.t.a(str, getResources().getString(i.main_video))) {
+            c cVar = c.f25a;
+            c.f();
+            toActivity(VideoListActivity.class);
+            return;
+        }
+        if (V0.t.a(str, getResources().getString(i.main_music))) {
+            c cVar2 = c.f25a;
+            c.f();
+            toActivity(MusicMainActivity.class);
+            return;
+        }
+        if (V0.t.a(str, getResources().getString(i.main_audiobook))) {
+            c cVar3 = c.f25a;
+            c.f();
+            toActivity(AudiobookMainActivity.class);
+            return;
+        }
+        if (V0.t.a(str, getResources().getString(i.main_book))) {
+            toActivity(com.innioasis.y1.ebook.ui.main.MainActivity.class);
+            return;
+        }
+        if (V0.t.a(str, getResources().getString(i.main_calc))) {
+            toActivity(CalculatorActivity.class);
+            return;
+        }
+        if (V0.t.a(str, getResources().getString(i.main_calendar))) {
+            toActivity(CalendarActivity.class);
+            return;
+        }
+        if (V0.t.a(str, getResources().getString(i.main_setting))) {
+            c cVar4 = c.f25a;
+            c.f();
+            toActivity(SettingActivity.class);
+            return;
+        }
+        if (V0.t.a(str, getResources().getString(i.main_random))) {
+            c cVar5 = c.f25a;
+            c.f();
+            randomPlay();
+        } else if (V0.t.a(str, getResources().getString(i.main_photos))) {
+            c cVar6 = c.f25a;
+            c.f();
+            toActivity(PhotosActivity.class);
+        } else if (V0.t.a(str, getResources().getString(i.main_file_manager))) {
+            c cVar7 = c.f25a;
+            c.f();
+            toActivity(FileManagerActivity.class);
+        }
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public void direction(C0.d d) {
+        V0.t.g(d, "d");
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public boolean getEnableSpeedClockwise() {
+        return this.enableSpeedClockwise;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x010a  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x012d  */
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    @android.annotation.SuppressLint({"ResourceType"})
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    public void initView() {
+        /*
+            Method dump skipped, instruction units count: 476
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.innioasis.y1.activity.MainActivity.initView():void");
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public void longConfirm() {
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity, android.view.ComponentActivity, android.app.Activity
+    public void onBackPressed() {
+    }
+
+    @Override // androidx.fragment.app.FragmentActivity, android.view.ComponentActivity, android.app.Activity
+    public void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        Timber.INSTANCE.i("NewIntent loadBitmap", new Object[0]);
+        U0.p pVar = M0.d.f217a;
+        Bitmap bitmap = M0.d.d;
+        if (bitmap == null) {
+            M0.d.i(this, new G0.d(this, 14));
+        } else if (this.desktopBitmapCode != bitmap.hashCode()) {
+            Bitmap bitmap2 = M0.d.d;
+            this.desktopBitmapCode = bitmap2 != null ? bitmap2.hashCode() : 0;
+            getWindow().getDecorView().setBackground(new BitmapDrawable(getResources(), M0.d.d));
+        }
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
+    public void onResume() {
+        super.onResume();
+        a0.c.f527a.getClass();
+        if (!a0.c.w()) {
+            String string = getResources().getString(i.page_home);
+            V0.t.f(string, "getString(...)");
+            setStateBarLeftText(string);
+        }
+        Timber.INSTANCE.i("æ¸²æŸ“mian å£çº¸", new Object[0]);
+        getWindow().getDecorView().setBackground(new BitmapDrawable(getResources(), M0.d.d));
+        File file = new File("/storage/sdcard0/Audiobooks");
+        if (!file.exists()) {
+            file.mkdir();
+        }
+        try {
+            BuildersKt__Builders_commonKt.launch$default(GlobalScope.INSTANCE, Dispatchers.getIO(), null, new C01431(null), 2, null);
+        } catch (Exception unused) {
+        }
+        BuildersKt__Builders_commonKt.launch$default(LifecycleOwnerKt.getLifecycleScope(this), null, null, new AnonymousClass2(null), 3, null);
+        a0.c.f527a.getClass();
+        SharedPreferences sharedPreferences = a0.c.f528c;
+        if (sharedPreferences == null) {
+            V0.t.z("settings");
+            throw null;
+        }
+        if (sharedPreferences.getBoolean("isSetSystemLanguage", false)) {
+            return;
+        }
+        startActivity(new Intent(this, (Class<?>) SetLanguageActivity.class));
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public void quit() {
+    }
+
+    @Override // com.innioasis.y1.ui.base.BaseActivity
+    public ActivityMainBinding getViewBinding() {
+        setTransparent(true);
+        ActivityMainBinding activityMainBindingInflate = ActivityMainBinding.inflate(getLayoutInflater());
+        V0.t.f(activityMainBindingInflate, "inflate(...)");
+        return activityMainBindingInflate;
+    }
+}

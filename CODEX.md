@@ -1,0 +1,67 @@
+# Codex Working Instructions
+
+This project is a safety-first Android-hosted Rockbox port for the Innioasis Y2.
+
+## Non-Negotiable Safety Rules
+
+Do not run, write, generate, or recommend commands that modify the real Y2 unless the user explicitly approves the action and a verified backup/recovery path exists.
+
+Forbidden until explicitly approved:
+
+- Flashing
+- Partition writes
+- Partition erases
+- Formatting
+- Bootloader unlocks
+- eMMC writes
+- Y1 firmware/installers/updaters on the Y2
+- Writing to `/proc/tpd_keys_enable` on the real device
+
+Preferred safe work:
+
+- Offline firmware analysis
+- Decompiled APK analysis
+- Read-only source comparison
+- Android app/test APK work
+- Documentation and patch drafting
+
+## Working Style
+
+- Keep latest notes at the top of `00_project_docs/PROGRESS.md`.
+- Keep roadmap updates near the top of `00_project_docs/ROADMAP.md`.
+- Before changing code, read the relevant local source and existing notes.
+- Prefer minimal, reversible patches.
+- Do not add large generated artifacts to git.
+- Do not assume Y1 packages are compatible with Y2.
+
+## Technical Baseline
+
+```text
+Target: Innioasis Y2
+Firmware: 3.1.7
+Android: 4.4.2 / SDK 19
+SoC: MT6582 family
+Board: eastaeon82_wet_kk
+Strategy: Android-hosted Rockbox app first
+```
+
+Keycodes to target:
+
+```text
+19 up/wheel anticlockwise
+20 down/wheel clockwise
+21 left/previous
+22 right/next
+4 back
+85 play/pause
+66 OK/center
+24 volume up
+25 volume down
+```
+
+Storage roots to consider:
+
+```text
+/storage/sdcard0
+/storage/sdcard1
+```

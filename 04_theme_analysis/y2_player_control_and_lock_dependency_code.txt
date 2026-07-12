@@ -1,0 +1,1569 @@
+﻿
+
+================================================================================
+C\c.java
+================================================================================
+package C;
+
+import V0.t;
+import a.AbstractC0058a;
+import a.AbstractC0059b;
+import a0.AbstractC0061b;
+import android.content.Context;
+import android.content.Intent;
+import com.innioasis.y1.Y1Application;
+import com.innioasis.y1.data.database.music.entity.Song;
+import com.innioasis.y1.fm.F;
+import com.innioasis.y1.fm.FmRadioService;
+import com.innioasis.y1.music.service.C0168e;
+import com.innioasis.y1.music.service.C0171h;
+import com.innioasis.y1.music.service.PlayerService;
+import com.innioasis.y1.music.service.i;
+import java.util.Iterator;
+import l0.AbstractC0383a;
+import timber.log.Timber;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class c {
+    public static volatile Context b;
+    public static E.a d;
+
+    /* JADX INFO: renamed from: e, reason: collision with root package name */
+    public static D.a f27e;
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public static final c f25a = new c();
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    public static a f26c = a.d;
+
+    public static void a() {
+        int iOrdinal = f26c.ordinal();
+        if (iOrdinal != 0) {
+            if (iOrdinal != 1 && iOrdinal != 2) {
+                if (iOrdinal != 3) {
+                    throw new U0.c();
+                }
+                return;
+            }
+            E.a aVar = d;
+            if (aVar != null) {
+                PlayerService playerService = ((C0171h) aVar).f1332a;
+                i iVar = playerService.f1301K;
+                if (f26c == a.b && playerService.f1310k != null) {
+                    playerService.f1302L = "";
+                    return;
+                }
+                int i2 = 0;
+                if (playerService.d().isEmpty()) {
+                    iVar.sendEmptyMessage(0);
+                    playerService.E(0);
+                } else {
+                    Iterator it = playerService.d().iterator();
+                    while (true) {
+                        if (!it.hasNext()) {
+                            i2 = -1;
+                            break;
+                        } else if (t.a(((Song) it.next()).getPath(), playerService.f1302L)) {
+                            break;
+                        } else {
+                            i2++;
+                        }
+                    }
+                    if (i2 < 0) {
+                        iVar.sendEmptyMessage(1);
+                    } else {
+                        playerService.E(i2);
+                    }
+                }
+                playerService.f1302L = "";
+            }
+        }
+    }
+
+    public static PlayerService b() {
+        E.a aVar = d;
+        if (aVar != null) {
+            return ((C0171h) aVar).f1332a;
+        }
+        return null;
+    }
+
+    public static void c(Y1Application y1Application) {
+        b = y1Application.getApplicationContext();
+    }
+
+    public static boolean d() {
+        int iOrdinal = f26c.ordinal();
+        if (iOrdinal == 0) {
+            D.a aVar = f27e;
+            if (aVar != null) {
+                return ((F) aVar).f1041a.f1060i;
+            }
+        } else if (iOrdinal == 1 || iOrdinal == 2) {
+            E.a aVar2 = d;
+            if (aVar2 != null) {
+                PlayerService playerService = ((C0171h) aVar2).f1332a;
+                int iOrdinal2 = f26c.ordinal();
+                if (iOrdinal2 == 1) {
+                    Song songH = playerService.h();
+                    if (songH != null) {
+                        return playerService.k(songH.getPath()) ? playerService.e().isPlaying() : playerService.f().isPlaying();
+                    }
+                } else if (iOrdinal2 == 2) {
+                    playerService.e().isPlaying();
+                    return false;
+                }
+            }
+        } else if (iOrdinal != 3) {
+            throw new U0.c();
+        }
+        return false;
+    }
+
+    public static void e() {
+        E.a aVar = d;
+        if (aVar != null) {
+            ((C0171h) aVar).f1332a.l();
+        }
+    }
+
+    public static void f() {
+        E.a aVar = d;
+        if (aVar != null) {
+            ((C0171h) aVar).f1332a.n(false);
+        }
+    }
+
+    public static void g() {
+        int iOrdinal = f26c.ordinal();
+        if (iOrdinal == 0) {
+            D.a aVar = f27e;
+            if (aVar != null) {
+                AbstractC0059b.B(aVar);
+                return;
+            }
+            return;
+        }
+        if (iOrdinal != 1 && iOrdinal != 2) {
+            if (iOrdinal != 3) {
+                throw new U0.c();
+            }
+        } else {
+            E.a aVar2 = d;
+            if (aVar2 != null) {
+                PlayerService.q(((C0171h) aVar2).f1332a, 0, 3);
+            }
+        }
+    }
+
+    public static void h() {
+        int iOrdinal = f26c.ordinal();
+        if (iOrdinal == 0) {
+            D.a aVar = f27e;
+            if (aVar != null) {
+                float fC = AbstractC0383a.c(AbstractC0061b.e(), 1);
+                Timber.INSTANCE.i("åˆ‡æ¢ä¸‹ä¸€ä¸ªé¢‘æ®µ   " + fC, new Object[0]);
+                AbstractC0061b.j(fC);
+                FmRadioService fmRadioService = ((F) aVar).f1041a;
+                if (fmRadioService.f1060i) {
+                    fmRadioService.s(fC);
+                } else {
+                    fmRadioService.k(fC);
+                }
+            }
+        } else if (iOrdinal == 1 || iOrdinal == 2) {
+            E.a aVar2 = d;
+            if (aVar2 != null) {
+                ((C0171h) aVar2).f1332a.o();
+            }
+        } else if (iOrdinal != 3) {
+            throw new U0.c();
+        }
+        Context context = b;
+        if (context != null) {
+            Intent intent = new Intent();
+            intent.setAction("android.intent.action.MY_PLAY_SONG");
+            context.sendBroadcast(intent);
+        }
+    }
+
+    public static void i() {
+        int iOrdinal = f26c.ordinal();
+        if (iOrdinal == 0) {
+            D.a aVar = f27e;
+            if (aVar != null) {
+                float fC = AbstractC0383a.c(AbstractC0061b.e(), -1);
+                Timber.INSTANCE.i("åˆ‡æ¢ä¸Šä¸€ä¸ªé¢‘æ®µ   " + fC, new Object[0]);
+                AbstractC0061b.j(fC);
+                FmRadioService fmRadioService = ((F) aVar).f1041a;
+                if (fmRadioService.f1060i) {
+                    fmRadioService.s(fC);
+                } else {
+                    fmRadioService.k(fC);
+                }
+            }
+        } else if (iOrdinal == 1 || iOrdinal == 2) {
+            E.a aVar2 = d;
+            if (aVar2 != null) {
+                ((C0171h) aVar2).f1332a.u();
+            }
+        } else if (iOrdinal != 3) {
+            throw new U0.c();
+        }
+        Context context = b;
+        if (context != null) {
+            Intent intent = new Intent();
+            intent.setAction("android.intent.action.MY_PLAY_SONG");
+            context.sendBroadcast(intent);
+        }
+    }
+
+    public static void j() {
+        String path;
+        int iOrdinal = f26c.ordinal();
+        if (iOrdinal != 0) {
+            if (iOrdinal != 1 && iOrdinal != 2) {
+                if (iOrdinal != 3) {
+                    throw new U0.c();
+                }
+                return;
+            }
+            E.a aVar = d;
+            if (aVar != null) {
+                PlayerService playerService = ((C0171h) aVar).f1332a;
+                Song songI = playerService.i();
+                if (songI == null || (path = songI.getPath()) == null) {
+                    path = "";
+                }
+                playerService.f1302L = path;
+            }
+        }
+    }
+
+    public static void k() {
+        int iOrdinal = f26c.ordinal();
+        if (iOrdinal != 0) {
+            if (iOrdinal != 1 && iOrdinal != 2) {
+                if (iOrdinal != 3) {
+                    throw new U0.c();
+                }
+                return;
+            }
+            E.a aVar = d;
+            if (aVar != null) {
+                PlayerService playerService = ((C0171h) aVar).f1332a;
+                if (playerService.f1297E || f26c == a.f21a || f26c == a.d) {
+                    return;
+                }
+                playerService.f1297E = true;
+                PlayerService.q(playerService, 16, 2);
+                AbstractC0058a.F(new C0168e(playerService, 2), 31);
+            }
+        }
+    }
+
+    public static void l() {
+        int iOrdinal = f26c.ordinal();
+        if (iOrdinal != 0) {
+            if (iOrdinal != 1 && iOrdinal != 2) {
+                if (iOrdinal != 3) {
+                    throw new U0.c();
+                }
+                return;
+            }
+            E.a aVar = d;
+            if (aVar != null) {
+                PlayerService playerService = ((C0171h) aVar).f1332a;
+                if (playerService.f1297E || f26c == a.f21a || f26c == a.d) {
+                    return;
+                }
+                playerService.f1297E = true;
+                PlayerService.q(playerService, 17, 2);
+                AbstractC0058a.F(new C0168e(playerService, 1), 31);
+            }
+        }
+    }
+
+    public static void m() {
+        int iOrdinal = f26c.ordinal();
+        if (iOrdinal != 0) {
+            if (iOrdinal != 1 && iOrdinal != 2) {
+                if (iOrdinal != 3) {
+                    throw new U0.c();
+                }
+                return;
+            }
+            E.a aVar = d;
+            if (aVar != null) {
+                PlayerService playerService = ((C0171h) aVar).f1332a;
+                playerService.f1297E = false;
+                playerService.r(true);
+            }
+        }
+    }
+
+    public static void n() {
+        int iOrdinal = f26c.ordinal();
+        if (iOrdinal == 0) {
+            D.a aVar = f27e;
+            if (aVar != null) {
+                AbstractC0059b.B(aVar);
+            }
+        } else if (iOrdinal == 1 || iOrdinal == 2) {
+            E.a aVar2 = d;
+            if (aVar2 != null) {
+                ((C0171h) aVar2).f1332a.H();
+            }
+        } else if (iOrdinal != 3) {
+            throw new U0.c();
+        }
+        B.i.b(3);
+    }
+
+    public static void o() {
+        int iOrdinal = f26c.ordinal();
+        if (iOrdinal == 0) {
+            D.a aVar = f27e;
+            if (aVar != null) {
+                FmRadioService fmRadioService = ((F) aVar).f1041a;
+                if (fmRadioService.f1060i) {
+                    AbstractC0059b.B(aVar);
+                    return;
+                } else {
+                    fmRadioService.k(AbstractC0061b.e());
+                    return;
+                }
+            }
+            return;
+        }
+        if (iOrdinal != 1 && iOrdinal != 2) {
+            if (iOrdinal != 3) {
+                throw new U0.c();
+            }
+        } else {
+            E.a aVar2 = d;
+            if (aVar2 != null) {
+                ((C0171h) aVar2).f1332a.s();
+            }
+        }
+    }
+}
+
+================================================================================
+F\o.java
+================================================================================
+package F;
+
+import com.blankj.utilcode.util.FileUtils;
+import java.io.File;
+import kotlinx.coroutines.flow.MutableStateFlow;
+import kotlinx.coroutines.flow.StateFlowKt;
+import timber.log.Timber;
+
+/* JADX INFO: loaded from: classes.dex */
+public abstract class o {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public static final MutableStateFlow f82a = StateFlowKt.MutableStateFlow(Boolean.valueOf(c()));
+    public static final MutableStateFlow b = StateFlowKt.MutableStateFlow(Boolean.valueOf(a()));
+
+    public static boolean a() {
+        boolean zB = b("/storage/sdcard0");
+        Timber.INSTANCE.d("internalIsValid: /storage/sdcard0  isValid " + zB, new Object[0]);
+        return zB;
+    }
+
+    public static boolean b(String str) {
+        try {
+            File file = new File(str);
+            if (FileUtils.getFsTotalSize(str) <= 0 || !file.exists()) {
+                return false;
+            }
+            return file.canRead();
+        } catch (Exception unused) {
+            return false;
+        }
+    }
+
+    public static boolean c() {
+        boolean zB = b("/storage/sdcard1");
+        Timber.INSTANCE.d("sdcardIsValid: /storage/sdcard1  isValid " + zB, new Object[0]);
+        return zB;
+    }
+}
+
+================================================================================
+B\i.java
+================================================================================
+package B;
+
+import android.view.MutableLiveData;
+import timber.log.Timber;
+
+/* JADX INFO: loaded from: classes.dex */
+public abstract class i {
+
+    /* JADX INFO: renamed from: g, reason: collision with root package name */
+    public static boolean f18g;
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public static final MutableLiveData f14a = new MutableLiveData();
+    public static final MutableLiveData b = new MutableLiveData();
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    public static final MutableLiveData f15c = new MutableLiveData();
+    public static final MutableLiveData d = new MutableLiveData();
+
+    /* JADX INFO: renamed from: e, reason: collision with root package name */
+    public static final MutableLiveData f16e = new MutableLiveData(Boolean.FALSE);
+
+    /* JADX INFO: renamed from: f, reason: collision with root package name */
+    public static final MutableLiveData f17f = new MutableLiveData();
+
+    /* JADX INFO: renamed from: h, reason: collision with root package name */
+    public static final MutableLiveData f19h = new MutableLiveData(0);
+
+    public static void a(int i2) {
+        d.setValue(Integer.valueOf(i2));
+    }
+
+    public static void b(int i2) {
+        f17f.setValue(Integer.valueOf(i2));
+        Timber.INSTANCE.i(android.support.v4.media.i.d(i2, "setPlayValue  "), new Object[0]);
+    }
+}
+
+================================================================================
+a0\c.java
+================================================================================
+package a0;
+
+import F.l;
+import V0.t;
+import X.d;
+import a.AbstractC0058a;
+import android.content.SharedPreferences;
+import java.io.File;
+import java.io.IOException;
+import kotlin.jvm.internal.E;
+import kotlin.jvm.internal.F;
+import kotlin.jvm.internal.q;
+import kotlin.reflect.KProperty;
+import p1.n;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class c {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public static final c f527a;
+    public static final /* synthetic */ KProperty[] b;
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    public static SharedPreferences f528c;
+    public static SharedPreferences.Editor d;
+
+    /* JADX INFO: renamed from: e, reason: collision with root package name */
+    public static final F.a f529e;
+
+    /* JADX INFO: renamed from: f, reason: collision with root package name */
+    public static final F.a f530f;
+
+    /* JADX INFO: renamed from: g, reason: collision with root package name */
+    public static final l f531g;
+
+    /* JADX INFO: renamed from: h, reason: collision with root package name */
+    public static final l f532h;
+
+    /* JADX INFO: renamed from: i, reason: collision with root package name */
+    public static final F.a f533i;
+    public static final F.a j;
+
+    /* JADX INFO: renamed from: k, reason: collision with root package name */
+    public static final F.a f534k;
+
+    /* JADX INFO: renamed from: l, reason: collision with root package name */
+    public static final F.a f535l;
+
+    /* JADX INFO: renamed from: m, reason: collision with root package name */
+    public static final F.a f536m;
+
+    static {
+        q qVar = new q(c.class, "musicSongNameSource", "getMusicSongNameSource()Z");
+        F f2 = E.f2260a;
+        b = new KProperty[]{f2.mutableProperty1(qVar), f2.mutableProperty1(new q(c.class, "audiobookSongNameSource", "getAudiobookSongNameSource()Z")), f2.mutableProperty1(new q(c.class, "musicSort", "getMusicSort()I")), f2.mutableProperty1(new q(c.class, "audiobookSort", "getAudiobookSort()I")), f2.mutableProperty1(new q(c.class, "musicArtistView", "getMusicArtistView()Z")), f2.mutableProperty1(new q(c.class, "audiobookArtistView", "getAudiobookArtistView()Z")), f2.mutableProperty1(new q(c.class, "musicAlbumView", "getMusicAlbumView()Z")), f2.mutableProperty1(new q(c.class, "audiobookAlbumView", "getAudiobookAlbumView()Z")), f2.mutableProperty1(new q(c.class, "pendingScanAfterRelaunch", "getPendingScanAfterRelaunch()Z"))};
+        f527a = new c();
+        f529e = new F.a(true);
+        f530f = new F.a(true);
+        f531g = new l();
+        f532h = new l();
+        f533i = new F.a(true);
+        j = new F.a(true);
+        f534k = new F.a(true);
+        f535l = new F.a(true);
+        f536m = new F.a(false);
+    }
+
+    public static boolean A() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getBoolean("isSortByName", true);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static boolean B() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getBoolean("isSortLogic", true);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static String C(String str) {
+        int iB0;
+        t.g(str, "<this>");
+        if (v() || (iB0 = n.b0(str, '.')) <= 0) {
+            return str;
+        }
+        String strSubstring = str.substring(0, iB0);
+        t.f(strSubstring, "substring(...)");
+        return strSubstring;
+    }
+
+    public static void D(long j2) {
+        SharedPreferences.Editor editor = d;
+        if (editor == null) {
+            t.z("editor");
+            throw null;
+        }
+        editor.putLong("audiobookPlayTime", j2);
+        SharedPreferences.Editor editor2 = d;
+        if (editor2 != null) {
+            editor2.commit();
+        } else {
+            t.z("editor");
+            throw null;
+        }
+    }
+
+    public static void E(int i2) {
+        SharedPreferences.Editor editor = d;
+        if (editor == null) {
+            t.z("editor");
+            throw null;
+        }
+        editor.putInt("bookFontSize", i2);
+        SharedPreferences.Editor editor2 = d;
+        if (editor2 != null) {
+            editor2.commit();
+        } else {
+            t.z("editor");
+            throw null;
+        }
+    }
+
+    public static void F(String str) {
+        t.g(str, "i");
+        SharedPreferences.Editor editor = d;
+        if (editor == null) {
+            t.z("editor");
+            throw null;
+        }
+        editor.putString("DesktopWallpaper", str);
+        SharedPreferences.Editor editor2 = d;
+        if (editor2 != null) {
+            editor2.commit();
+        } else {
+            t.z("editor");
+            throw null;
+        }
+    }
+
+    public static void G(String str) {
+        t.g(str, "i");
+        SharedPreferences.Editor editor = d;
+        if (editor == null) {
+            t.z("editor");
+            throw null;
+        }
+        editor.putString("GlobalWallpaper", str);
+        SharedPreferences.Editor editor2 = d;
+        if (editor2 != null) {
+            editor2.commit();
+        } else {
+            t.z("editor");
+            throw null;
+        }
+    }
+
+    public static void H(boolean z2) throws IOException {
+        AbstractC0058a.L(new File("/proc/tpd_keys_enable"), z2 ? "0" : "1");
+        SharedPreferences.Editor editor = d;
+        if (editor == null) {
+            t.z("editor");
+            throw null;
+        }
+        editor.putBoolean("com_innioasis_y1_key_lock", z2);
+        SharedPreferences.Editor editor2 = d;
+        if (editor2 != null) {
+            editor2.commit();
+        } else {
+            t.z("editor");
+            throw null;
+        }
+    }
+
+    public static void I(long j2) {
+        SharedPreferences.Editor editor = d;
+        if (editor == null) {
+            t.z("editor");
+            throw null;
+        }
+        editor.putLong("musicPlayTime", j2);
+        SharedPreferences.Editor editor2 = d;
+        if (editor2 != null) {
+            editor2.commit();
+        } else {
+            t.z("editor");
+            throw null;
+        }
+    }
+
+    public static void K(boolean z2) {
+        SharedPreferences.Editor editor = d;
+        if (editor == null) {
+            t.z("editor");
+            throw null;
+        }
+        editor.putBoolean("isShutdown", z2);
+        SharedPreferences.Editor editor2 = d;
+        if (editor2 != null) {
+            editor2.commit();
+        } else {
+            t.z("editor");
+            throw null;
+        }
+    }
+
+    public static boolean a() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getBoolean("audiobookIsShuffle", false);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static float b() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getFloat("audiobookPlayRate", 1.0f);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static long c() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getLong("audiobookPlayTime", -1L);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static int d() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getInt("audiobookRepeatMode", 0);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static boolean g() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getBoolean("batteryPercentage", true);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static int h() {
+        int i2;
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences == null) {
+            t.z("settings");
+            throw null;
+        }
+        if (n.N(t.b, "en", false)) {
+            i2 = 1;
+        } else if (n.N(t.b, "es", false)) {
+            i2 = 2;
+        } else if (n.N(t.b, "de", false)) {
+            i2 = 7;
+        } else if (n.N(t.b, "fr", false)) {
+            i2 = 6;
+        } else {
+            if (!n.N(t.b, "ru", false)) {
+                throw new IllegalStateException("ä½ æ˜¯ä¸æ˜¯å¿˜äº†å•¥");
+            }
+            i2 = 4;
+        }
+        return sharedPreferences.getInt("language", i2);
+    }
+
+    public static boolean i() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getBoolean("musicIsShuffle", false);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static long j() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getLong("musicPlayTime", -1L);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static int k() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getInt("musicRepeatMode", 0);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static boolean o() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getBoolean("ringtone", true);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static long p() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getLong("sdcardAvailSize", -1L);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static long q() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getLong("sdcardTotalSize", -1L);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static boolean r() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getBoolean("vibrator", false);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static int s() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            X.c cVar = d.Companion;
+            return sharedPreferences.getInt("videoSort", 1);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static boolean t() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getBoolean("WallpaperBlur", false);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static boolean u() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getBoolean("is24", false);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static boolean v() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getBoolean("isFileExtensions", true);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static boolean w() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getBoolean("isInTitle", false);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static boolean x() {
+        return n.N(AbstractC0058a.C(new File("/proc/tpd_keys_enable"), p1.a.UTF_8), "0", false);
+    }
+
+    public static boolean y() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getBoolean("com_innioasis_y1_key_lock", false);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public static boolean z() {
+        SharedPreferences sharedPreferences = f528c;
+        if (sharedPreferences != null) {
+            return sharedPreferences.getBoolean("isShutdown", false);
+        }
+        t.z("settings");
+        throw null;
+    }
+
+    public final void J(boolean z2) {
+        f536m.setValue(this, b[8], Boolean.valueOf(z2));
+    }
+
+    public final boolean e() {
+        return ((Boolean) f530f.getValue(this, b[1])).booleanValue();
+    }
+
+    public final int f() {
+        return ((Number) f532h.getValue(this, b[3])).intValue();
+    }
+
+    public final boolean l() {
+        return ((Boolean) f529e.getValue(this, b[0])).booleanValue();
+    }
+
+    public final int m() {
+        return ((Number) f531g.getValue(this, b[2])).intValue();
+    }
+
+    public final boolean n() {
+        return ((Boolean) f536m.getValue(this, b[8])).booleanValue();
+    }
+}
+
+================================================================================
+com\innioasis\y1\ui\base\BaseActivity.java
+================================================================================
+package com.innioasis.y1.ui.base;
+
+import B.f;
+import C0.c;
+import C0.d;
+import C0.e;
+import F.q;
+import I0.b;
+import J0.l;
+import U0.g;
+import U0.p;
+import V0.t;
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.res.Configuration;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.os.Bundle;
+import android.support.v4.media.i;
+import android.view.KeyEvent;
+import android.view.WindowManager;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.viewbinding.ViewBinding;
+import com.blankj.utilcode.util.AppUtils;
+import com.innioasis.y1.music.service.C0171h;
+import com.innioasis.y1.ui.databinding.ActivityBaseBinding;
+import com.innioasis.y1.ui.receiver.MediaUnmountableReceiver;
+import com.innioasis.y1.ui.theme.ThemeConfig;
+import i1.a;
+import kotlin.Metadata;
+import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.GlobalScope;
+import kotlinx.coroutines.sync.Mutex;
+import kotlinx.coroutines.sync.MutexKt;
+import timber.log.Timber;
+
+/* JADX INFO: loaded from: classes.dex */
+@Metadata(d1 = {"\u0000\u0090\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u001b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u001c\n\u0002\u0018\u0002\n\u0002\b\f\b&\u0018\u0000 \u0097\u0001*\b\b\u0000\u0010\u0002*\u00020\u00012\u00020\u0003:\u0004\u0098\u0001\u0099\u0001B\u0007Â¢\u0006\u0004\b\u0004\u0010\u0005J\u0019\u0010\t\u001a\u00020\b2\b\u0010\u0007\u001a\u0004\u0018\u00010\u0006H\u0014Â¢\u0006\u0004\b\t\u0010\nJ\u000f\u0010\u000b\u001a\u00020\bH\u0014Â¢\u0006\u0004\b\u000b\u0010\u0005J\u000f\u0010\f\u001a\u00020\bH\u0014Â¢\u0006\u0004\b\f\u0010\u0005J\u000f\u0010\u000e\u001a\u00020\rH\u0016Â¢\u0006\u0004\b\u000e\u0010\u000fJ\u000f\u0010\u0010\u001a\u00020\bH\u0015Â¢\u0006\u0004\b\u0010\u0010\u0005J\r\u0010\u0011\u001a\u00020\bÂ¢\u0006\u0004\b\u0011\u0010\u0005J\u0017\u0010\u0014\u001a\u00020\b2\b\b\u0002\u0010\u0013\u001a\u00020\u0012Â¢\u0006\u0004\b\u0014\u0010\u0015J\r\u0010\u0017\u001a\u00020\u0016Â¢\u0006\u0004\b\u0017\u0010\u0018J\u0015\u0010\u001a\u001a\u00020\b2\u0006\u0010\u0019\u001a\u00020\rÂ¢\u0006\u0004\b\u001a\u0010\u001bJ\r\u0010\u001c\u001a\u00020\bÂ¢\u0006\u0004\b\u001c\u0010\u0005J\r\u0010\u001d\u001a\u00020\rÂ¢\u0006\u0004\b\u001d\u0010\u000fJ\u0019\u0010 \u001a\u00020\b2\n\u0010\u001f\u001a\u0006\u0012\u0002\b\u00030\u001eÂ¢\u0006\u0004\b \u0010!J)\u0010 \u001a\u00020\b2\n\u0010\u001f\u001a\u0006\u0012\u0002\b\u00030\u001e2\u0006\u0010\"\u001a\u00020\r2\u0006\u0010$\u001a\u00020#Â¢\u0006\u0004\b \u0010%J1\u0010 \u001a\u00020\b2\n\u0010\u001f\u001a\u0006\u0012\u0002\b\u00030\u001e2\u0006\u0010\"\u001a\u00020\r2\u0006\u0010$\u001a\u00020#2\u0006\u0010'\u001a\u00020&Â¢\u0006\u0004\b \u0010(J\u0015\u0010*\u001a\u00020\b2\u0006\u0010)\u001a\u00020&Â¢\u0006\u0004\b*\u0010+J\u000f\u0010,\u001a\u00020\bH\u0016Â¢\u0006\u0004\b,\u0010\u0005J\r\u0010-\u001a\u00020\bÂ¢\u0006\u0004\b-\u0010\u0005J\r\u0010.\u001a\u00020\bÂ¢\u0006\u0004\b.\u0010\u0005J\u0015\u00100\u001a\u00020\b2\u0006\u0010/\u001a\u00020&Â¢\u0006\u0004\b0\u0010+J\u0015\u00102\u001a\u00020\b2\u0006\u00101\u001a\u00020\rÂ¢\u0006\u0004\b2\u0010\u001bJ\u0019\u00105\u001a\u00020\u00122\b\u00104\u001a\u0004\u0018\u000103H\u0016Â¢\u0006\u0004\b5\u00106J\u0015\u00108\u001a\u00020\b2\u0006\u00107\u001a\u00020\rÂ¢\u0006\u0004\b8\u0010\u001bJ\u0017\u0010;\u001a\u00020\b2\u0006\u0010:\u001a\u000209H\u0014Â¢\u0006\u0004\b;\u0010<R\"\u0010=\u001a\u00028\u00008\u0006@\u0006X\u0086.Â¢\u0006\u0012\n\u0004\b=\u0010>\u001a\u0004\b?\u0010@\"\u0004\bA\u0010BR\u0016\u0010D\u001a\u00020C8\u0002@\u0002X\u0082.Â¢\u0006\u0006\n\u0004\bD\u0010ER\"\u0010F\u001a\u0002098\u0006@\u0006X\u0086.Â¢\u0006\u0012\n\u0004\bF\u0010G\u001a\u0004\bH\u0010I\"\u0004\bJ\u0010<R\"\u0010L\u001a\u00020K8\u0006@\u0006X\u0086.Â¢\u0006\u0012\n\u0004\bL\u0010M\u001a\u0004\bN\u0010O\"\u0004\bP\u0010QR\"\u0010R\u001a\u00020&8\u0006@\u0006X\u0086\u000eÂ¢\u0006\u0012\n\u0004\bR\u0010S\u001a\u0004\bT\u0010U\"\u0004\bV\u0010+R\u0016\u0010W\u001a\u00020\u00128\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\bW\u0010XR\"\u0010Y\u001a\u00020\u00128\u0006@\u0006X\u0086\u000eÂ¢\u0006\u0012\n\u0004\bY\u0010X\u001a\u0004\bZ\u0010[\"\u0004\b\\\u0010\u0015R\u0016\u0010]\u001a\u00020&8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\b]\u0010SR\u0016\u0010^\u001a\u00020&8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\b^\u0010SR\u0016\u0010_\u001a\u00020&8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\b_\u0010SR\u0016\u0010`\u001a\u00020&8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\b`\u0010SR\u0016\u0010a\u001a\u00020&8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\ba\u0010SR\"\u0010b\u001a\u00020&8\u0006@\u0006X\u0086\u000eÂ¢\u0006\u0012\n\u0004\bb\u0010S\u001a\u0004\bc\u0010U\"\u0004\bd\u0010+R\u001a\u0010e\u001a\u00020\u00128\u0016X\u0096DÂ¢\u0006\f\n\u0004\be\u0010X\u001a\u0004\bf\u0010[R\u0014\u0010h\u001a\u00020g8\u0002X\u0082\u0004Â¢\u0006\u0006\n\u0004\bh\u0010iR(\u0010k\u001a\b\u0012\u0004\u0012\u00020\b0j8\u0006@\u0006X\u0086\u000eÂ¢\u0006\u0012\n\u0004\bk\u0010l\u001a\u0004\bm\u0010n\"\u0004\bo\u0010pR\u001b\u0010v\u001a\u00020q8BX\u0082\u0084\u0002Â¢\u0006\f\n\u0004\br\u0010s\u001a\u0004\bt\u0010uR\"\u0010w\u001a\u00020\r8\u0006@\u0006X\u0086\u000eÂ¢\u0006\u0012\n\u0004\bw\u0010x\u001a\u0004\by\u0010\u000f\"\u0004\bz\u0010\u001bR\"\u0010{\u001a\u00020\u00128\u0006@\u0006X\u0086\u000eÂ¢\u0006\u0012\n\u0004\b{\u0010X\u001a\u0004\b{\u0010[\"\u0004\b|\u0010\u0015R\u0016\u0010}\u001a\u00020\u00128\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0006\n\u0004\b}\u0010XR\u001c\u0010\u0080\u0001\u001a\u00020q8BX\u0082\u0084\u0002Â¢\u0006\f\n\u0004\b~\u0010s\u001a\u0004\b\u007f\u0010uR\u001e\u0010\u0083\u0001\u001a\u00020q8BX\u0082\u0084\u0002Â¢\u0006\u000e\n\u0005\b\u0081\u0001\u0010s\u001a\u0005\b\u0082\u0001\u0010uR\u001e\u0010\u0086\u0001\u001a\u00020q8BX\u0082\u0084\u0002Â¢\u0006\u000e\n\u0005\b\u0084\u0001\u0010s\u001a\u0005\b\u0085\u0001\u0010uR\u0018\u0010\u0087\u0001\u001a\u00020&8\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0007\n\u0005\b\u0087\u0001\u0010SR\u0018\u0010\u0088\u0001\u001a\u00020\u00128\u0002@\u0002X\u0082\u000eÂ¢\u0006\u0007\n\u0005\b\u0088\u0001\u0010XR\u0016\u0010\u0089\u0001\u001a\u00020\u00128\u0002X\u0082DÂ¢\u0006\u0007\n\u0005\b\u0089\u0001\u0010XR\u001d\u0010\u008a\u0001\u001a\u00020\u00128\u0016X\u0096DÂ¢\u0006\u000e\n\u0005\b\u008a\u0001\u0010X\u001a\u0005\b\u008b\u0001\u0010[R\u001d\u0010\u008c\u0001\u001a\u00020\u00128\u0016X\u0096DÂ¢\u0006\u000e\n\u0005\b\u008c\u0001\u0010X\u001a\u0005\b\u008d\u0001\u0010[R \u0010\u0092\u0001\u001a\u00030\u008e\u00018BX\u0082\u0084\u0002Â¢\u0006\u000f\n\u0005\b\u008f\u0001\u0010s\u001a\u0006\b\u0090\u0001\u0010\u0091\u0001R \u0010\u0095\u0001\u001a\u00030\u008e\u00018BX\u0082\u0084\u0002Â¢\u0006\u000f\n\u0005\b\u0093\u0001\u0010s\u001a\u0006\b\u0094\u0001\u0010\u0091\u0001R\u001d\u0010\u0096\u0001\u001a\u00020\u00128\u0016X\u0096DÂ¢\u0006\u000e\n\u0005\b\u0096\u0001\u0010X\u001a\u0005\b\u0096\u0001\u0010[Â¨\u0006\u009a\u0001"}, d2 = {"Lcom/innioasis/y1/ui/base/BaseActivity;", "Landroidx/viewbinding/ViewBinding;", "VB", "Landroidx/appcompat/app/AppCompatActivity;", "<init>", "()V", "Landroid/os/Bundle;", "savedInstanceState", "LU0/t;", "onCreate", "(Landroid/os/Bundle;)V", "onStop", "onDestroy", "", "setTitle", "()Ljava/lang/String;", "onResume", "updateBaseWallpaper", "", "forced", "updateTime", "(Z)V", "Landroid/widget/ImageView;", "getPhotos", "()Landroid/widget/ImageView;", "str", "setStateBarLeftText", "(Ljava/lang/String;)V", "enableTitleEllipsizeStart", "getStateBarLeftText", "Ljava/lang/Class;", "cls", "toActivity", "(Ljava/lang/Class;)V", "key", "", "value", "(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Object;)V", "", "requestCode", "(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Object;I)V", "visibility", "setStateBarVisible", "(I)V", "onBackPressed", "showNone", "hideNone", "count", "showOrHideNone", "op", "showOrHideDialog", "Landroid/view/KeyEvent;", "event", "dispatchKeyEvent", "(Landroid/view/KeyEvent;)Z", "message", "showToast", "Landroid/content/Context;", "newBase", "attachBaseContext", "(Landroid/content/Context;)V", "vb", "Landroidx/viewbinding/ViewBinding;", "getVb", "()Landroidx/viewbinding/ViewBinding;", "setVb", "(Landroidx/viewbinding/ViewBinding;)V", "Lcom/innioasis/y1/ui/databinding/ActivityBaseBinding;", "baseBinding", "Lcom/innioasis/y1/ui/databinding/ActivityBaseBinding;", "context", "Landroid/content/Context;", "getContext", "()Landroid/content/Context;", "setContext", "Landroid/app/Activity;", "activity", "Landroid/app/Activity;", "getActivity", "()Landroid/app/Activity;", "setActivity", "(Landroid/app/Activity;)V", "mark", "I", "getMark", "()I", "setMark", "allowUpdateTime", "Z", "transparent", "getTransparent", "()Z", "setTransparent", "isLeftPress", "isRightPress", "isTopPress", "isBottomPress", "isCenterPress", "backHashCode", "getBackHashCode", "setBackHashCode", "checkConfigIsLoaded", "getCheckConfigIsLoaded", "Lcom/innioasis/y1/ui/receiver/MediaUnmountableReceiver;", "mediaUnmountableReceiver", "Lcom/innioasis/y1/ui/receiver/MediaUnmountableReceiver;", "Lkotlin/Function0;", "longConfirmShutDown", "Li1/a;", "getLongConfirmShutDown", "()Li1/a;", "setLongConfirmShutDown", "(Li1/a;)V", "LL0/i;", "dialog$delegate", "LU0/g;", "getDialog", "()LL0/i;", "dialog", "stateBarTitle", "Ljava/lang/String;", "getStateBarTitle", "setStateBarTitle", "isTitleEllipsizeStart", "setTitleEllipsizeStart", "temp", "deletingDialog$delegate", "getDeletingDialog", "deletingDialog", "addPlaylistDialog$delegate", "getAddPlaylistDialog", "addPlaylistDialog", "loadingDialog$delegate", "getLoadingDialog", "loadingDialog", "downRepeatCount", "wasDown", "canShowShutdownDialog", "interceptMediaButton", "getInterceptMediaButton", "enableSpeedClockwise", "getEnableSpeedClockwise", "LF/q;", "clockwiseSpeedUtil$delegate", "getClockwiseSpeedUtil", "()LF/q;", "clockwiseSpeedUtil", "antiClockwiseSpeedUtil$delegate", "getAntiClockwiseSpeedUtil", "antiClockwiseSpeedUtil", "isFontScale", "Companion", "C0/d", "C0/c", "ui_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
+public abstract class BaseActivity<VB extends ViewBinding> extends AppCompatActivity {
+    public static final c Companion = new c();
+    private static final Mutex runCheckThemeValid = MutexKt.Mutex$default(false, 1, null);
+    public Activity activity;
+    private int backHashCode;
+    private ActivityBaseBinding baseBinding;
+    private final boolean canShowShutdownDialog;
+    public Context context;
+    private int downRepeatCount;
+    private final boolean interceptMediaButton;
+    private int isBottomPress;
+    private int isCenterPress;
+    private int isLeftPress;
+    private int isRightPress;
+    private boolean isTitleEllipsizeStart;
+    private int isTopPress;
+    private int mark;
+    private boolean temp;
+    private boolean transparent;
+    public VB vb;
+    private boolean wasDown;
+    private boolean allowUpdateTime = true;
+    private final boolean checkConfigIsLoaded = true;
+    private final MediaUnmountableReceiver mediaUnmountableReceiver = new MediaUnmountableReceiver();
+    private a longConfirmShutDown = new A0.a(1);
+
+    /* JADX INFO: renamed from: dialog$delegate, reason: from kotlin metadata */
+    private final g dialog = new p(new C0.a(this, 2));
+    private String stateBarTitle = "";
+
+    /* JADX INFO: renamed from: deletingDialog$delegate, reason: from kotlin metadata */
+    private final g deletingDialog = new p(new C0.a(this, 3));
+
+    /* JADX INFO: renamed from: addPlaylistDialog$delegate, reason: from kotlin metadata */
+    private final g addPlaylistDialog = new p(new C0.a(this, 4));
+
+    /* JADX INFO: renamed from: loadingDialog$delegate, reason: from kotlin metadata */
+    private final g loadingDialog = new p(new C0.a(this, 5));
+    private final boolean enableSpeedClockwise = true;
+
+    /* JADX INFO: renamed from: clockwiseSpeedUtil$delegate, reason: from kotlin metadata */
+    private final g clockwiseSpeedUtil = new p(new A0.a(2));
+
+    /* JADX INFO: renamed from: antiClockwiseSpeedUtil$delegate, reason: from kotlin metadata */
+    private final g antiClockwiseSpeedUtil = new p(new A0.a(3));
+    private final boolean isFontScale = true;
+
+    public static /* synthetic */ void updateTime$default(BaseActivity baseActivity, boolean z2, int i2, Object obj) {
+        if (obj != null) {
+            throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: updateTime");
+        }
+        if ((i2 & 1) != 0) {
+            z2 = false;
+        }
+        baseActivity.updateTime(z2);
+    }
+
+    public abstract void antiClockwise();
+
+    @Override // androidx.appcompat.app.AppCompatActivity, android.app.Activity, android.view.ContextThemeWrapper, android.content.ContextWrapper
+    public void attachBaseContext(Context newBase) {
+        float fontScale;
+        t.g(newBase, "newBase");
+        Configuration configuration = newBase.getResources().getConfiguration();
+        t.f(configuration, "getConfiguration(...)");
+        if (getIsFontScale()) {
+            ThemeConfig themeConfig = l.f139a;
+            ThemeConfig themeConfig2 = l.f139a;
+            fontScale = themeConfig2 != null ? themeConfig2.getFontScale() : 1.1f;
+        } else {
+            fontScale = 1.0f;
+        }
+        configuration.fontScale = fontScale;
+        super.attachBaseContext(newBase.createConfigurationContext(configuration));
+    }
+
+    public abstract void clockwise();
+
+    public abstract void confirm();
+
+    public abstract void direction(d dVar);
+
+    @Override // androidx.appcompat.app.AppCompatActivity, androidx.core.app.ComponentActivity, android.app.Activity, android.view.Window.Callback
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        int i2 = 1;
+        if (event != null) {
+            int action = event.getAction();
+            int keyCode = event.getKeyCode();
+            int i3 = 0;
+            if (keyCode == 24 || keyCode == 25) {
+                return false;
+            }
+            Timber.Companion companion = Timber.INSTANCE;
+            companion.v(i.c(keyCode, action, "keycode:", " action(0=down):"), new Object[0]);
+            if (action == 0) {
+                int repeatCount = event.getRepeatCount();
+                this.downRepeatCount = repeatCount;
+                this.wasDown = true;
+                if (repeatCount == 3) {
+                    if (keyCode == 21) {
+                        companion.d("é•¿æŒ‰ å·¦", new Object[0]);
+                        if (!getF1475a()) {
+                            C.c cVar = C.c.f25a;
+                            C.c.l();
+                        }
+                    } else if (keyCode == 22) {
+                        companion.d("é•¿æŒ‰ å³", new Object[0]);
+                        if (!getF1475a()) {
+                            C.c cVar2 = C.c.f25a;
+                            C.c.k();
+                        }
+                    } else if (keyCode == 4) {
+                        companion.d("é•¿æŒ‰ ä¸Š", new Object[0]);
+                        longConfirm();
+                    } else if (keyCode == 85) {
+                        companion.d("é•¿æŒ‰ ä¸‹", new Object[0]);
+                        if (!getF1475a()) {
+                            C.c cVar3 = C.c.f25a;
+                            C.c.e();
+                        }
+                        direction(d.f34g);
+                    } else if (keyCode == 66) {
+                        companion.d("é•¿æŒ‰ ä¸­", new Object[0]);
+                    }
+                }
+            } else if (action == 1) {
+                if (this.downRepeatCount >= 3 || !this.wasDown) {
+                    if (keyCode == 21) {
+                        if (!getF1475a()) {
+                            C.c cVar4 = C.c.f25a;
+                            C.c.m();
+                        }
+                    } else if (keyCode == 22 && !getF1475a()) {
+                        C.c cVar5 = C.c.f25a;
+                        C.c.m();
+                    }
+                } else if (keyCode == 19) {
+                    companion.d("çŸ­æŒ‰ é€†æ—¶é’ˆ  ä¸Š", new Object[0]);
+                    antiClockwise();
+                    if (getEnableSpeedClockwise()) {
+                        ((q) this.antiClockwiseSpeedUtil.getValue()).a(new C0.a(this, i3));
+                    }
+                } else if (keyCode == 20) {
+                    companion.d("çŸ­æŒ‰ é¡ºæ—¶é’ˆ   ä¸‹", new Object[0]);
+                    clockwise();
+                    if (getEnableSpeedClockwise()) {
+                        ((q) this.clockwiseSpeedUtil.getValue()).a(new C0.a(this, i2));
+                    }
+                } else if (keyCode == 21) {
+                    companion.d("çŸ­æŒ‰ å·¦", new Object[0]);
+                    if (!getF1475a()) {
+                        C.c cVar6 = C.c.f25a;
+                        C.c.f();
+                        C.c.i();
+                    }
+                    direction(d.f30a);
+                } else if (keyCode == 22) {
+                    companion.d("çŸ­æŒ‰ å³", new Object[0]);
+                    if (!getF1475a()) {
+                        C.c cVar7 = C.c.f25a;
+                        C.c.f();
+                        C.c.h();
+                    }
+                    direction(d.b);
+                } else if (keyCode == 4) {
+                    companion.d("çŸ­æŒ‰ ä¸Š", new Object[0]);
+                    direction(d.d);
+                } else if (keyCode == 85) {
+                    companion.d("çŸ­æŒ‰ ä¸‹", new Object[0]);
+                    if (!getF1475a()) {
+                        C.c cVar8 = C.c.f25a;
+                        C.c.f();
+                        C.c.o();
+                    }
+                    direction(d.f31c);
+                } else if (keyCode == 66) {
+                    companion.d("çŸ­æŒ‰ ä¸­", new Object[0]);
+                    confirm();
+                }
+                this.downRepeatCount = 0;
+                this.wasDown = false;
+            }
+            if (!f.f11a.contains(Integer.valueOf(keyCode))) {
+                return super.dispatchKeyEvent(event);
+            }
+        }
+        return true;
+    }
+
+    public final void enableTitleEllipsizeStart() {
+        this.isTitleEllipsizeStart = true;
+        I0.f.b(new I0.c(1, true));
+    }
+
+    public final Activity getActivity() {
+        Activity activity = this.activity;
+        if (activity != null) {
+            return activity;
+        }
+        t.z("activity");
+        throw null;
+    }
+
+    public final int getBackHashCode() {
+        return this.backHashCode;
+    }
+
+    public boolean getCheckConfigIsLoaded() {
+        return this.checkConfigIsLoaded;
+    }
+
+    public final Context getContext() {
+        Context context = this.context;
+        if (context != null) {
+            return context;
+        }
+        t.z("context");
+        throw null;
+    }
+
+    public boolean getEnableSpeedClockwise() {
+        return this.enableSpeedClockwise;
+    }
+
+    /* JADX INFO: renamed from: getInterceptMediaButton, reason: from getter */
+    public boolean getF1475a() {
+        return this.interceptMediaButton;
+    }
+
+    public final a getLongConfirmShutDown() {
+        return this.longConfirmShutDown;
+    }
+
+    public final int getMark() {
+        return this.mark;
+    }
+
+    public final ImageView getPhotos() {
+        ActivityBaseBinding activityBaseBinding = this.baseBinding;
+        if (activityBaseBinding == null) {
+            t.z("baseBinding");
+            throw null;
+        }
+        ImageView imageView = activityBaseBinding.d;
+        t.f(imageView, "photosImage");
+        return imageView;
+    }
+
+    public final String getStateBarLeftText() {
+        WindowManager windowManager = I0.f.f109a;
+        return I0.f.f112f;
+    }
+
+    public final String getStateBarTitle() {
+        return this.stateBarTitle;
+    }
+
+    public final boolean getTransparent() {
+        return this.transparent;
+    }
+
+    public final VB getVb() {
+        VB vb = this.vb;
+        if (vb != null) {
+            return vb;
+        }
+        t.z("vb");
+        throw null;
+    }
+
+    public abstract ViewBinding getViewBinding();
+
+    public final void hideNone() {
+        ActivityBaseBinding activityBaseBinding = this.baseBinding;
+        if (activityBaseBinding != null) {
+            activityBaseBinding.f1613c.setVisibility(4);
+        } else {
+            t.z("baseBinding");
+            throw null;
+        }
+    }
+
+    public abstract void initView();
+
+    /* JADX INFO: renamed from: isFontScale, reason: from getter */
+    public boolean getIsFontScale() {
+        return this.isFontScale;
+    }
+
+    /* JADX INFO: renamed from: isTitleEllipsizeStart, reason: from getter */
+    public final boolean getIsTitleEllipsizeStart() {
+        return this.isTitleEllipsizeStart;
+    }
+
+    public abstract void longConfirm();
+
+    @Override // android.view.ComponentActivity, android.app.Activity
+    public void onBackPressed() {
+        Timber.INSTANCE.i("onBackPressed", new Object[0]);
+        super.onBackPressed();
+        quit();
+    }
+
+    @Override // androidx.fragment.app.FragmentActivity, android.view.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
+    public void onCreate(Bundle savedInstanceState) {
+        requestWindowFeature(1);
+        getWindow().setFlags(1024, 1024);
+        super.onCreate(savedInstanceState);
+        setVb(getViewBinding());
+        this.baseBinding = ActivityBaseBinding.inflate(getLayoutInflater());
+        setContext(this);
+        setActivity(this);
+        ActivityBaseBinding activityBaseBinding = this.baseBinding;
+        if (activityBaseBinding == null) {
+            t.z("baseBinding");
+            throw null;
+        }
+        setContentView(activityBaseBinding.f1612a);
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -1);
+        if (this.transparent) {
+            layoutParams.topMargin = 0;
+        } else {
+            layoutParams.topMargin = (int) getResources().getDimension(B0.c.status_bar_height);
+        }
+        ActivityBaseBinding activityBaseBinding2 = this.baseBinding;
+        if (activityBaseBinding2 == null) {
+            t.z("baseBinding");
+            throw null;
+        }
+        activityBaseBinding2.b.addView(getVb().getRoot(), layoutParams);
+        Bitmap bitmap = M0.d.f220f;
+        this.backHashCode = bitmap != null ? bitmap.hashCode() : 0;
+        getWindow().getDecorView().setBackground(new BitmapDrawable(getResources(), M0.d.f220f));
+        MediaUnmountableReceiver mediaUnmountableReceiver = this.mediaUnmountableReceiver;
+        IntentFilter intentFilter = new IntentFilter();
+        intentFilter.addAction("com.innioasis.y1.ACTION_MEDIA_UNMOUNTABLE");
+        registerReceiver(mediaUnmountableReceiver, intentFilter);
+        initView();
+        if (!getCheckConfigIsLoaded() || l.d) {
+            return;
+        }
+        AppUtils.relaunchApp(true);
+    }
+
+    @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
+    public void onDestroy() {
+        super.onDestroy();
+        boolean z2 = false;
+        Timber.INSTANCE.tag("gg").d("--------------destroy", new Object[0]);
+        try {
+            L0.i iVar = (L0.i) this.dialog.getValue();
+            if (iVar != null) {
+                iVar.dismiss();
+            }
+        } catch (Exception unused) {
+        }
+        unregisterReceiver(this.mediaUnmountableReceiver);
+        if (this.isTitleEllipsizeStart) {
+            I0.f.b(new I0.c(1, z2));
+        }
+    }
+
+    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
+    @SuppressLint({"DiscouragedPrivateApi"})
+    public void onResume() {
+        super.onResume();
+        Timber.INSTANCE.i("onResume", new Object[0]);
+        WindowManager windowManager = I0.f.f109a;
+        String str = this.stateBarTitle;
+        t.g(str, "str");
+        I0.f.f112f = str;
+        I0.f.b(new G0.d(str, 3));
+        BuildersKt__Builders_commonKt.launch$default(GlobalScope.INSTANCE, null, null, new e(null), 3, null);
+        int i2 = this.backHashCode;
+        Bitmap bitmap = M0.d.f220f;
+        if (i2 != (bitmap != null ? bitmap.hashCode() : 0)) {
+            updateBaseWallpaper();
+        }
+    }
+
+    @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
+    public void onStop() {
+        E.a aVar;
+        super.onStop();
+        Timber.INSTANCE.e("save state successful", new Object[0]);
+        C.c cVar = C.c.f25a;
+        C.a aVar2 = C.c.f26c;
+        C.a aVar3 = C.a.f22c;
+        if (aVar2 == aVar3 && C.c.f26c == aVar3 && (aVar = C.c.d) != null) {
+            ((C0171h) aVar).f1332a.L(null, null);
+        }
+    }
+
+    public abstract void quit();
+
+    public final void setActivity(Activity activity) {
+        t.g(activity, "<set-?>");
+        this.activity = activity;
+    }
+
+    public final void setBackHashCode(int i2) {
+        this.backHashCode = i2;
+    }
+
+    public final void setContext(Context context) {
+        t.g(context, "<set-?>");
+        this.context = context;
+    }
+
+    public final void setLongConfirmShutDown(a aVar) {
+        t.g(aVar, "<set-?>");
+        this.longConfirmShutDown = aVar;
+    }
+
+    public final void setMark(int i2) {
+        this.mark = i2;
+    }
+
+    public final void setStateBarLeftText(String str) {
+        t.g(str, "str");
+        this.stateBarTitle = str;
+        WindowManager windowManager = I0.f.f109a;
+        I0.f.f112f = str;
+        I0.f.b(new G0.d(str, 3));
+    }
+
+    public final void setStateBarTitle(String str) {
+        t.g(str, "<set-?>");
+        this.stateBarTitle = str;
+    }
+
+    public final void setStateBarVisible(int visibility) {
+        I0.f.b(new b(visibility, 3));
+    }
+
+    public String setTitle() {
+        return "";
+    }
+
+    public final void setTitleEllipsizeStart(boolean z2) {
+        this.isTitleEllipsizeStart = z2;
+    }
+
+    public final void setTransparent(boolean z2) {
+        this.transparent = z2;
+    }
+
+    public final void setVb(VB vb) {
+        t.g(vb, "<set-?>");
+        this.vb = vb;
+    }
+
+    public final void showNone() {
+        ActivityBaseBinding activityBaseBinding = this.baseBinding;
+        if (activityBaseBinding != null) {
+            activityBaseBinding.f1613c.setVisibility(0);
+        } else {
+            t.z("baseBinding");
+            throw null;
+        }
+    }
+
+    public final void showOrHideDialog(String op) {
+        t.g(op, "op");
+        try {
+            Timber.INSTANCE.i("showOrHideDialog  ".concat(op), new Object[0]);
+            int iHashCode = op.hashCode();
+            if (iHashCode == 3321) {
+                if (op.equals("ha")) {
+                    ((L0.i) this.addPlaylistDialog.getValue()).hide();
+                    return;
+                }
+                return;
+            }
+            if (iHashCode == 3324) {
+                if (op.equals("hd")) {
+                    ((L0.i) this.deletingDialog.getValue()).hide();
+                    return;
+                }
+                return;
+            }
+            if (iHashCode == 3332) {
+                if (op.equals("hl")) {
+                    ((L0.i) this.loadingDialog.getValue()).hide();
+                }
+            } else if (iHashCode == 3662) {
+                if (op.equals("sa")) {
+                    ((L0.i) this.addPlaylistDialog.getValue()).show();
+                }
+            } else if (iHashCode == 3665) {
+                if (op.equals("sd")) {
+                    ((L0.i) this.deletingDialog.getValue()).show();
+                }
+            } else {
+                if (iHashCode == 3673 && op.equals("sl")) {
+                    ((L0.i) this.loadingDialog.getValue()).show();
+                }
+            }
+        } catch (Exception e2) {
+            Timber.Companion companion = Timber.INSTANCE;
+            StringBuilder sb = new StringBuilder("showOrHideDialog  -> ");
+            e2.printStackTrace();
+            sb.append(U0.t.f372a);
+            companion.d(sb.toString(), new Object[0]);
+        }
+    }
+
+    public final void showOrHideNone(int count) {
+        if (count <= 0) {
+            ActivityBaseBinding activityBaseBinding = this.baseBinding;
+            if (activityBaseBinding != null) {
+                activityBaseBinding.f1613c.setVisibility(0);
+                return;
+            } else {
+                t.z("baseBinding");
+                throw null;
+            }
+        }
+        ActivityBaseBinding activityBaseBinding2 = this.baseBinding;
+        if (activityBaseBinding2 != null) {
+            activityBaseBinding2.f1613c.setVisibility(4);
+        } else {
+            t.z("baseBinding");
+            throw null;
+        }
+    }
+
+    public final void showToast(String message) {
+        t.g(message, "message");
+        Toast.makeText(this, message, 0).show();
+    }
+
+    public final void toActivity(Class<?> cls) {
+        t.g(cls, "cls");
+        startActivity(new Intent(getContext(), cls));
+    }
+
+    public final void updateBaseWallpaper() {
+        p pVar = M0.d.f217a;
+        Bitmap bitmap = M0.d.f220f;
+        this.backHashCode = bitmap != null ? bitmap.hashCode() : 0;
+        getWindow().getDecorView().setBackground(new BitmapDrawable(getResources(), M0.d.f220f));
+    }
+
+    public final void updateTime(boolean forced) {
+        I0.f.b(new I0.c(0, forced));
+    }
+
+    public final void toActivity(Class<?> cls, String key, Object value) {
+        t.g(cls, "cls");
+        t.g(key, "key");
+        t.g(value, "value");
+        Intent intent = new Intent(getContext(), cls);
+        if (value instanceof String) {
+            intent.putExtra(key, (String) value);
+        } else if (value instanceof Boolean) {
+            intent.putExtra(key, ((Boolean) value).booleanValue());
+        } else if (value instanceof Integer) {
+            intent.putExtra(key, ((Number) value).intValue());
+        }
+        startActivity(intent);
+    }
+
+    public final void toActivity(Class<?> cls, String key, Object value, int requestCode) {
+        t.g(cls, "cls");
+        t.g(key, "key");
+        t.g(value, "value");
+        Intent intent = new Intent(getContext(), cls);
+        if (value instanceof String) {
+            intent.putExtra(key, (String) value);
+        } else if (value instanceof Boolean) {
+            intent.putExtra(key, ((Boolean) value).booleanValue());
+        } else if (value instanceof Integer) {
+            intent.putExtra(key, ((Number) value).intValue());
+        }
+        startActivityForResult(intent, requestCode);
+    }
+}
+
+================================================================================
+C0\d.java
+================================================================================
+package C0;
+
+import a.AbstractC0059b;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* JADX INFO: loaded from: classes.dex */
+public final class d {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public static final d f30a;
+    public static final d b;
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    public static final d f31c;
+    public static final d d;
+
+    /* JADX INFO: renamed from: e, reason: collision with root package name */
+    public static final d f32e;
+
+    /* JADX INFO: renamed from: f, reason: collision with root package name */
+    public static final d f33f;
+
+    /* JADX INFO: renamed from: g, reason: collision with root package name */
+    public static final d f34g;
+
+    /* JADX INFO: renamed from: h, reason: collision with root package name */
+    public static final d f35h;
+
+    /* JADX INFO: renamed from: i, reason: collision with root package name */
+    public static final /* synthetic */ d[] f36i;
+
+    static {
+        d dVar = new d("LEFT", 0);
+        f30a = dVar;
+        d dVar2 = new d("RIGHT", 1);
+        b = dVar2;
+        d dVar3 = new d("BOTTOM", 2);
+        f31c = dVar3;
+        d dVar4 = new d("TOP", 3);
+        d = dVar4;
+        d dVar5 = new d("LLEFT", 4);
+        f32e = dVar5;
+        d dVar6 = new d("LRIGHT", 5);
+        f33f = dVar6;
+        d dVar7 = new d("LBOTTOM", 6);
+        f34g = dVar7;
+        d dVar8 = new d("LTOP", 7);
+        f35h = dVar8;
+        d[] dVarArr = {dVar, dVar2, dVar3, dVar4, dVar5, dVar6, dVar7, dVar8};
+        f36i = dVarArr;
+        AbstractC0059b.k(dVarArr);
+    }
+
+    public d(String str, int i2) {
+    }
+
+    public static d valueOf(String str) {
+        return (d) Enum.valueOf(d.class, str);
+    }
+
+    public static d[] values() {
+        return (d[]) f36i.clone();
+    }
+}

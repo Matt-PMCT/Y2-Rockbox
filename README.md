@@ -1,0 +1,61 @@
+# Innioasis Y2 Rockbox Port
+
+This repository tracks a safety-first Rockbox port for the Innioasis Y2.
+
+The current preferred strategy is an Android-hosted Rockbox app or launcher-replacement path, not a bare-metal firmware replacement. The Y2 firmware is Android 4.4.2 on a MediaTek MT6582-family platform, and the stock launcher uses normal Android `KeyEvent` codes for its buttons.
+
+## Current Status
+
+- Official Y2 firmware package has been obtained and inspected offline.
+- `system.img` was converted from Android sparse format and extracted.
+- Stock `MyLauncher.apk` was extracted and decompiled with JADX.
+- Y2 button keycodes and storage roots are documented.
+- No flashing, partition writes, formatting, bootloader unlocks, or real-device `/proc` writes are approved.
+- Next engineering focus is source comparison with Y1 Rockbox Android and a harmless Android 4.4-compatible key/storage test APK.
+
+## Start Here
+
+- Latest working notes: [00_project_docs/ROADMAP.md](00_project_docs/ROADMAP.md)
+- Running progress log: [00_project_docs/PROGRESS.md](00_project_docs/PROGRESS.md)
+- Safety rules: [00_project_docs/SAFETY.md](00_project_docs/SAFETY.md)
+- Repository layout: [00_project_docs/REPO_LAYOUT.md](00_project_docs/REPO_LAYOUT.md)
+- Codex working instructions: [CODEX.md](CODEX.md)
+- Original handoff copy: [00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md](00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md)
+
+## Confirmed Y2 Facts
+
+```text
+Device: Innioasis Y2
+Firmware/system version: 3.1.7
+Android base: Android 4.4.2 / SDK 19
+Platform/SoC: MediaTek MT6582 family
+Board/platform: eastaeon82_wet_kk
+Partition layout: MBR/EBR, not GPT
+```
+
+Confirmed key map:
+
+```text
+19 = wheel/up movement
+20 = wheel/down movement
+21 = left / previous
+22 = right / next
+4  = back
+85 = play/pause
+66 = center / OK
+24 = volume up
+25 = volume down
+```
+
+Likely storage roots:
+
+```text
+/storage/sdcard0
+/storage/sdcard0/Music
+/storage/sdcard1
+/storage/sdcard1/Music
+```
+
+## Repo Policy
+
+Generated firmware extractions, raw images, APK unpack trees, tool binaries, build outputs, and device dumps are ignored by git by default. Keep small analysis notes, patches, and source changes under version control.

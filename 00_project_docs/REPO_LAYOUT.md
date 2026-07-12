@@ -1,0 +1,69 @@
+# Repository Layout
+
+Newest notes and active planning live under `00_project_docs`.
+
+```text
+Y2 RockBox/
+  README.md
+  CODEX.md
+  .gitignore
+  .gitattributes
+
+  00_project_docs/
+    ROADMAP.md
+    PROGRESS.md
+    SAFETY.md
+    REPO_LAYOUT.md
+    handoff/
+      Y2_Rockbox_Codex_Handoff.md
+    inventory/
+      rockbox_y2_confirmed_project_info.md
+
+  00_tools/
+    Local tools such as JADX. Ignored by git by default.
+
+  04_theme_analysis/
+    Small text analysis outputs from firmware/APK inspection.
+
+  08_vendor_firmware_raw/
+    Optional official firmware package copies, original images, and hashes.
+    Ignored by git by default except small notes/checksums when force-added.
+
+  09_vendor_firmware_extracted/
+    Extracted firmware and APK/decompile outputs.
+    Ignored by git by default except selected small analysis notes.
+
+  10_device_dumps/
+    Future read-only dumps from the real Y2.
+    Ignored by git by default.
+
+  11_rockbox_android/
+    Future Rockbox source or Android app work.
+
+  12_build_outputs/
+    Future APKs, logs, and build artifacts.
+    Ignored by git by default.
+
+  13_patches/
+    Future keymap patches, manifest changes, and diffs.
+
+  Progress logs/
+    Older human-readable progress notes.
+```
+
+## Git Policy
+
+Track:
+- Markdown docs.
+- Small text inventories and analysis notes.
+- Source code.
+- Patch files.
+- Scripts that are authored for the project.
+
+Ignore:
+- Raw firmware images.
+- Device dumps.
+- APK unpack trees.
+- JADX decompile trees.
+- Tool binary folders.
+- Build output folders.
