@@ -10,6 +10,7 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - Y1 Android source hazards are documented: root calls, HOME intent, Y1-specific keycode swaps, and `/sdcard/.rockbox` assumptions.
 - A harmless Android 4.4-compatible key/storage probe app has been built at `12_build_outputs/y2-key-storage-probe/y2-key-storage-probe-debug.apk`.
 - MTKClient progress logs are reviewed and summarized: official Y2 preloader reaches DRAM init, stage 2, and eMMC info; `printgpt` fails because the device uses MBR/EBR rather than GPT.
+- Offline pre-device readiness docs are in place for the next normal APK install test.
 - Future lock/wake/volume long-press features are documented as post-baseline branch work.
 - Official Y2 firmware package has been obtained and inspected offline.
 - `system.img` was converted from Android sparse format and extracted.
@@ -27,6 +28,10 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - Y1 source review: [00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md](00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md)
 - Y2 Rockbox patch plan: [00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md](00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md)
 - Safe install path notes: [00_project_docs/SAFE_INSTALL_PATH_NOTES.md](00_project_docs/SAFE_INSTALL_PATH_NOTES.md)
+- Offline pre-device plan: [00_project_docs/OFFLINE_PRE_DEVICE_PLAN.md](00_project_docs/OFFLINE_PRE_DEVICE_PLAN.md)
+- Probe APK device checklist: [00_project_docs/PROBE_APK_DEVICE_TEST_CHECKLIST.md](00_project_docs/PROBE_APK_DEVICE_TEST_CHECKLIST.md)
+- Baseline Rockbox build notes: [00_project_docs/BASELINE_ROCKBOX_BUILD_NOTES.md](00_project_docs/BASELINE_ROCKBOX_BUILD_NOTES.md)
+- Baseline branch plan: [00_project_docs/BASELINE_BRANCH_PLAN.md](00_project_docs/BASELINE_BRANCH_PLAN.md)
 - MTKClient test history: [00_project_docs/MTKCLIENT_TEST_HISTORY.md](00_project_docs/MTKCLIENT_TEST_HISTORY.md)
 - Future features: [00_project_docs/FUTURE_FEATURES.md](00_project_docs/FUTURE_FEATURES.md)
 - Codex working instructions: [CODEX.md](CODEX.md)

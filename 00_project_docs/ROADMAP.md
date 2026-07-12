@@ -2,6 +2,22 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-12 - Offline Pre-Device Plan Implemented
+
+Status: complete for offline scope
+
+Completed:
+- Added `00_project_docs/OFFLINE_PRE_DEVICE_PLAN.md`.
+- Added `00_project_docs/PROBE_APK_DEVICE_TEST_CHECKLIST.md`.
+- Added `00_project_docs/BASELINE_ROCKBOX_BUILD_NOTES.md`.
+- Added `00_project_docs/BASELINE_BRANCH_PLAN.md`.
+- Confirmed the next device-facing action remains the harmless probe APK only.
+
+Next:
+- Do not plug in or modify the Y2 for this offline phase.
+- When the user approves a physical test session, copy/install only the probe APK through normal Android package installation.
+- Record keycode and storage results before creating the baseline Rockbox branch.
+
 ## 2026-07-12 - Future Feature Backlog Captured
 
 Status: documented

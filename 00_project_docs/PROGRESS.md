@@ -2,6 +2,24 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-12 - Offline Pre-Device Plan Implemented
+
+Summary:
+- Converted the proposed no-Y2 plan into explicit project docs.
+- Added a first physical-device checklist for the harmless probe APK.
+- Added baseline Rockbox build notes for the old SDK/NDK/Ant-style build path.
+- Added a branch plan that keeps feature ideas separate from the first Y2 Rockbox bring-up.
+
+Important interpretation:
+- The Y2 does not need to be plugged in for the current work.
+- The next physical step is still only a normal Android install test of the probe APK.
+- The first Rockbox APK should wait until the probe confirms real key and storage behavior.
+- Future power-lock, wheel-unlock, center-wake, and volume-long-press features stay post-baseline.
+
+Next work item:
+- If the user approves a device session later, follow `00_project_docs/PROBE_APK_DEVICE_TEST_CHECKLIST.md`.
+- Do not create the baseline Rockbox branch until probe results are recorded.
+
 ## 2026-07-12 - Future Feature Backlog Added
 
 Summary:
