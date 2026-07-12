@@ -2,6 +2,20 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-12 - Future Feature Backlog Captured
+
+Status: documented
+
+Completed:
+- Added `00_project_docs/FUTURE_FEATURES.md`.
+- Captured deferred feature branches for lock/wake/volume long-press behavior.
+- Clarified that these features wait until baseline Rockbox is running.
+
+Next:
+- Keep `main` as the stable baseline branch.
+- Test the probe APK install/key/storage path before any Rockbox runtime changes.
+- Defer future input features to separate branches after baseline success.
+
 ## 2026-07-12 - MTKClient Log Interpretation Updated
 
 Status: documented
@@ -187,14 +201,17 @@ Goal:
 - Implement the desired lock behavior.
 
 Concept:
-- Power button enters locked state.
-- Wheel full-circle gesture unlocks.
+- Power button acts like an iPod-style hold/lock switch.
+- Wheel buttons can wake, but unlocking requires a deliberate full wheel-rotation gesture.
+- Center click may wake the screen if Android delivers the event.
+- Optional future volume long-press behavior can map volume up/down to next/previous track while preserving short-press volume.
 - Accidental button presses are ignored while locked.
 
 Preferred implementation order:
 - Implement inside Rockbox app-level key handling.
 - Test without touching `/proc/tpd_keys_enable`.
 - Only later consider deeper stock/kernel lock integration.
+- Develop and test each behavior on its own feature branch after baseline Rockbox works.
 
 Exit criteria:
 - Lock works in Rockbox without risking device input lockout.

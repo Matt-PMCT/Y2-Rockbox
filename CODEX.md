@@ -29,10 +29,12 @@ Preferred safe work:
 
 - Keep latest notes at the top of `00_project_docs/PROGRESS.md`.
 - Keep roadmap updates near the top of `00_project_docs/ROADMAP.md`.
+- Keep future, post-baseline feature ideas in `00_project_docs/FUTURE_FEATURES.md`.
 - Before changing code, read the relevant local source and existing notes.
 - Prefer minimal, reversible patches.
 - Do not add large generated artifacts to git.
 - Do not assume Y1 packages are compatible with Y2.
+- Treat `main` as the stable baseline branch. Create feature branches only after baseline Rockbox is running.
 
 ## Technical Baseline
 

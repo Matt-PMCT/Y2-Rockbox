@@ -2,6 +2,23 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-12 - Future Feature Backlog Added
+
+Summary:
+- Added `00_project_docs/FUTURE_FEATURES.md`.
+- Captured future power-button lock, wheel-rotation unlock, center-click wake, and volume long-press track-skip ideas.
+- Marked these as post-baseline feature-branch work.
+
+Important interpretation:
+- Future lock behavior should be app-level first.
+- Do not use `/proc/tpd_keys_enable` for the first lock implementation.
+- Do not use root/SU power commands for the first wake implementation.
+- Do not mix these features into the first safe Y2 Rockbox bring-up.
+
+Next work item:
+- Rename the local trunk from `master` to `main`.
+- Keep probe APK and baseline Rockbox bring-up as the immediate path.
+
 ## 2026-07-12 - Progress Logs Fully Reviewed
 
 Summary:
