@@ -2,6 +2,41 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-12 - SD Card File Manager Test: APK Visible, Not Launchable
+
+Physical Y2 test result:
+
+```text
+Date: 2026-07-12
+Firmware: stock Y2 3.1.7
+Install source used: root of microSD card
+Did File Manager see APK: yes
+Did PackageInstaller open: no
+Unknown sources prompt/message: none
+Install result: APK is visible on SD card but cannot be opened from File Manager
+```
+
+Additional input attempts:
+
+```text
+center press: did not open APK
+play/pause: did not open APK
+right arrow: did not open APK
+```
+
+Interpretation:
+
+- Copying the APK to the SD card root and unplugging the Y2 was the correct first test.
+- SD-card visibility is confirmed.
+- Normal PackageInstaller launch from stock File Manager is not proven.
+- This currently looks like a stock File Manager activation/file-association limitation, not proof that the APK itself is invalid.
+
+Next safe tests:
+
+- Try the same APK on internal storage if USB exposes it.
+- Try a shorter filename such as `probe.apk`.
+- Continue avoiding firmware updater paths, flashing, `/system`, `/proc`, and launcher replacement.
+
 ## 2026-07-12 - Probe APK Ready, Install Still Blocked
 
 Built local artifact:

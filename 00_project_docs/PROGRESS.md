@@ -2,6 +2,24 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-12 - First Physical Install-Path Test: SD Card Visible, APK Not Launchable
+
+Summary:
+- User copied the probe APK to the root of the SD card and unplugged the Y2.
+- Stock File Manager can see the debug APK.
+- Center press, play/pause, and right arrow do not open the APK.
+- PackageInstaller did not appear and no unknown-sources prompt appeared.
+
+Important interpretation:
+- The physical procedure was correct for the first safe install-path test.
+- SD-card visibility is confirmed.
+- Normal APK install from stock File Manager is still blocked or unsupported through the tested buttons.
+- This does not prove the APK is bad; it only disproves this specific launch path so far.
+
+Next work item:
+- Try internal storage and a shorter APK filename such as `probe.apk`.
+- Keep avoiding firmware updater paths, Rockbox install, flashing, `/system`, `/proc`, and launcher replacement.
+
 ## 2026-07-12 - Offline Pre-Device Plan Implemented
 
 Summary:
