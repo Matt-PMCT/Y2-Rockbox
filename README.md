@@ -9,6 +9,7 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - Y1 Rockbox Android fork has been added as a shallow submodule under `11_rockbox_android/rockbox-y1`.
 - Y1 Android source hazards are documented: root calls, HOME intent, Y1-specific keycode swaps, and `/sdcard/.rockbox` assumptions.
 - A harmless Android 4.4-compatible key/storage probe app has been built at `12_build_outputs/y2-key-storage-probe/y2-key-storage-probe-debug.apk`.
+- MTKClient progress logs are reviewed and summarized: official Y2 preloader reaches DRAM init, stage 2, and eMMC info; `printgpt` fails because the device uses MBR/EBR rather than GPT.
 - Official Y2 firmware package has been obtained and inspected offline.
 - `system.img` was converted from Android sparse format and extracted.
 - Stock `MyLauncher.apk` was extracted and decompiled with JADX.
@@ -25,6 +26,7 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - Y1 source review: [00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md](00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md)
 - Y2 Rockbox patch plan: [00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md](00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md)
 - Safe install path notes: [00_project_docs/SAFE_INSTALL_PATH_NOTES.md](00_project_docs/SAFE_INSTALL_PATH_NOTES.md)
+- MTKClient test history: [00_project_docs/MTKCLIENT_TEST_HISTORY.md](00_project_docs/MTKCLIENT_TEST_HISTORY.md)
 - Codex working instructions: [CODEX.md](CODEX.md)
 - Original handoff copy: [00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md](00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md)
 

@@ -2,6 +2,24 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-12 - Progress Logs Fully Reviewed
+
+Summary:
+- Read all four files in `Progress logs`.
+- Added `00_project_docs/MTKCLIENT_TEST_HISTORY.md` to preserve the confirmed MTKClient timeline.
+- Clarified that the older DRAM-init blocker is superseded when the official Y2 preloader is used.
+
+Important interpretation:
+- BROM handshake works.
+- The official Y2 preloader enables DRAM init and DA stage 2 connection.
+- eMMC info can be read.
+- `printgpt` fails because the Y2 uses MBR/EBR rather than GPT.
+- No write/flash/erase/unlock action is justified by these logs.
+
+Next work item:
+- Keep Android-hosted Rockbox/probe APK path as the active safe path.
+- If future MTKClient work is approved, plan MBR/EBR-aware read-only work instead of more `printgpt`.
+
 ## 2026-07-12 - Probe APK Built and Verified
 
 Summary:

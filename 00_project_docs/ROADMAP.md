@@ -2,6 +2,20 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-12 - MTKClient Log Interpretation Updated
+
+Status: documented
+
+Completed:
+- Reviewed every file under `Progress logs`.
+- Documented the test history in `00_project_docs/MTKCLIENT_TEST_HISTORY.md`.
+- Updated project understanding: official Y2 preloader resolves DRAM init and reaches stage 2/eMMC info; `printgpt` is the wrong query for this MBR/EBR device.
+
+Next:
+- Do not repeat `printgpt` as the main recovery/dump step.
+- Keep any future MTKClient work read-only and explicitly approved.
+- Continue the app-first Rockbox path unless the user chooses a read-only dump planning session.
+
 ## 2026-07-12 - Probe APK Build Complete
 
 Status: complete for local artifact
