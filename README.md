@@ -6,6 +6,9 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 
 ## Current Status
 
+- Y1 Rockbox Android fork has been added as a shallow submodule under `11_rockbox_android/rockbox-y1`.
+- Y1 Android source hazards are documented: root calls, HOME intent, Y1-specific keycode swaps, and `/sdcard/.rockbox` assumptions.
+- A harmless Android 4.4-compatible key/storage probe app has been built at `12_build_outputs/y2-key-storage-probe/y2-key-storage-probe-debug.apk`.
 - Official Y2 firmware package has been obtained and inspected offline.
 - `system.img` was converted from Android sparse format and extracted.
 - Stock `MyLauncher.apk` was extracted and decompiled with JADX.
@@ -19,6 +22,9 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - Running progress log: [00_project_docs/PROGRESS.md](00_project_docs/PROGRESS.md)
 - Safety rules: [00_project_docs/SAFETY.md](00_project_docs/SAFETY.md)
 - Repository layout: [00_project_docs/REPO_LAYOUT.md](00_project_docs/REPO_LAYOUT.md)
+- Y1 source review: [00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md](00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md)
+- Y2 Rockbox patch plan: [00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md](00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md)
+- Safe install path notes: [00_project_docs/SAFE_INSTALL_PATH_NOTES.md](00_project_docs/SAFE_INSTALL_PATH_NOTES.md)
 - Codex working instructions: [CODEX.md](CODEX.md)
 - Original handoff copy: [00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md](00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md)
 

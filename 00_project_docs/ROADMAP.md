@@ -2,6 +2,39 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-12 - Probe APK Build Complete
+
+Status: complete for local artifact
+
+Completed:
+- Built and signed `12_build_outputs/y2-key-storage-probe/y2-key-storage-probe-debug.apk`.
+- Verified Android 4.4 compatibility target: min/target SDK 19.
+- Verified no root permission and no HOME launcher category.
+- Verified probe includes `classes.dex`.
+
+Next:
+- Keep the APK as a local artifact.
+- Do not install it on the Y2 without explicit approval.
+- Use a normal Android package install path only; do not use firmware updater/flashing paths.
+
+## 2026-07-12 - Y1 Source Imported and Probe Work Started
+
+Status: active
+
+Completed:
+- Added Y1 Rockbox Android fork under `11_rockbox_android/rockbox-y1`.
+- Identified the key Y1 Android files for manifest, key handling, root behavior, and storage assumptions.
+- Added `00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md`.
+- Added `00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md`.
+- Added `00_project_docs/SAFE_INSTALL_PATH_NOTES.md`.
+- Added `11_rockbox_android/y2_key_storage_probe` as the harmless Android 4.4 test APK project.
+
+Next:
+- Build the probe APK locally.
+- Verify the probe APK manifest has no root permission and no HOME category.
+- Verify all target Y2 keycodes are handled by the probe.
+- Keep real-device install blocked until the user explicitly approves a normal Android install attempt.
+
 ## 2026-07-12 - Repo and Documentation Baseline
 
 Status: active

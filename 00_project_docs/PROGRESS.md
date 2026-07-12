@@ -2,6 +2,44 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-12 - Probe APK Built and Verified
+
+Summary:
+- Built `12_build_outputs/y2-key-storage-probe/y2-key-storage-probe-debug.apk`.
+- Verified the APK is signed and contains `classes.dex`.
+- Verified manifest basics with Android build tools:
+  - package `org.y2rockbox.probe`
+  - `minSdkVersion=19`
+  - `targetSdkVersion=19`
+  - only permission is `android.permission.READ_EXTERNAL_STORAGE`
+  - launch intent is `MAIN` + `LAUNCHER`
+  - no HOME category
+  - no `ACCESS_SUPERUSER`
+
+Important interpretation:
+- The probe APK is suitable as the first harmless app artifact.
+- It is still not approved for device installation until the user explicitly chooses a normal Android install attempt.
+
+Next work item:
+- If approved later, copy the probe APK to visible Y2 storage and test whether stock File Manager/PackageInstaller can open it.
+
+## 2026-07-12 - Y1 Source Review and Probe APK Scaffold
+
+Summary:
+- Added the Y1 Rockbox Android fork as a shallow submodule under `11_rockbox_android/rockbox-y1`.
+- Inspected the Android manifest, Java glue, and hosted Android button code.
+- Documented Y1 fork hazards for Y2: root/SU calls, HOME intent, `/sdcard/.rockbox` assumptions, and Y1-specific keycode swaps.
+- Added a minimal `y2_key_storage_probe` Android app to log Y2 key events and read-only storage visibility.
+- Added safe install-path notes from offline firmware inventory.
+
+Important interpretation:
+- The Y1 fork is a reference source, not something to run on Y2 as-is.
+- The first Y2 Rockbox patch should remove root requirements and HOME replacement before any real-device test.
+- Offline firmware contains `PackageInstaller.apk` and `FileManager.apk`, so APK install from storage is plausible but not proven.
+
+Next work item:
+- Build and verify `y2-key-storage-probe-debug.apk`, then only test install after explicit approval.
+
 ## 2026-07-12 - Local Git Repository Baseline
 
 Summary:
