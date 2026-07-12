@@ -2,6 +2,23 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-12 - Folder Consolidation Note
+
+Status: partially complete
+
+Completed:
+- Copied the legacy folder `C:\Users\bryce\OneDrive\Documents\Y2 Rockbox` into the main project folder.
+- New copied location: `C:\Users\bryce\OneDrive\Documents\Github\Y2 RockBox\Y2 Rockbox`.
+- Confirmed the main working project remains `C:\Users\bryce\OneDrive\Documents\Github\Y2 RockBox`.
+
+Important finding:
+- The legacy folder only contained an empty `.git` directory with no commits and no remote.
+- Windows/Codex had the legacy folder locked, so the original folder still exists at `C:\Users\bryce\OneDrive\Documents\Y2 Rockbox`.
+
+Next:
+- Treat `C:\Users\bryce\OneDrive\Documents\Github\Y2 RockBox` as the real project folder.
+- The copied legacy folder can be kept as a temporary archive or removed later after closing anything that may be locking the original folder.
+
 ## 2026-07-12 - Offline Pre-Device Plan Implemented
 
 Status: complete for offline scope
