@@ -4,7 +4,7 @@ Newest updates go at the top of this file.
 
 ## 2026-07-13 - V9 Input-Capture Probe Started
 
-Status: APK-level V9 work started and builds; firmware package not built yet
+Status: V9 firmware package built and validated; ready for physical flash test
 
 Summary:
 - Committed the remaining V8 probe source changes in a separate code commit.
@@ -36,9 +36,26 @@ Build result:
 - SHA-256: `81403A8BFFCC7F3C2FEAA475512F6B2F4238CCE9CE426C20A4D21A76B10AE4C9`
 - APK signature verification passed.
 
+Firmware package result:
+- Built `12_build_outputs/y2-probe-system-prototype-rom-v9-input.zip`.
+- Package SHA-256: `F9EDE166419A557DD8CDECCA4A108A7A811FC3247AAEB3E51356B3C9D5E58F0A`
+- V9 `system.img` SHA-256: `3676AF3337F6C57A1B1C96B56D0445F790BB5B06A5CF62E6199B704887616F0B`
+- Dumped `/app/Y2Probe.apk` SHA-256 matched the V9 APK:
+  - `81403A8BFFCC7F3C2FEAA475512F6B2F4238CCE9CE426C20A4D21A76B10AE4C9`
+- Dumped `/priv-app/MyLauncher.apk` still matched stock:
+  - `AD39091E24CB0542FFEBF0D2E922860B3A51EA13B5A2F95233FED159F62CB1BD`
+- Sparse check reported `has_fill_chunks: false`.
+- `e2fsck -n -f` passed on the modified raw system image.
+- Validator report:
+  - `00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V9_INPUT_VALIDATION.md`
+- Validation result:
+  - valid Y2 package shape: true
+  - Y2 SP Flash config matches expected full-restore plan: true
+  - changed files vs official: `system.img`
+  - changed critical files vs official: none
+
 Important interpretation:
-- V9 is not ready for device flashing as a firmware package yet.
-- The next engineering step is to package this V9 APK into a new stock-preserving system image using the V7/V8-style path, validate the zip, and only then consider a physical V9 flash.
+- V9 is ready for a physical probe flash test using the same stock-preserving path as V7/V8.
 - Rockbox remains blocked until V9 proves how Y2 buttons and wheel events can be captured outside the stock launcher.
 
 ## 2026-07-13 - V8 Auto-Launch Probe Physically Passed

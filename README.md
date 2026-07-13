@@ -18,9 +18,10 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - Probe-only firmware prototypes have been flashed; V7 booted stock UI and confirmed the system probe receives `BOOT_COMPLETED` and can write to shared storage.
 - V8 physically passed its main goal: stock UI booted, the system probe auto-launched after boot, and `F:\y2_probe_v8_launch_marker.txt` confirmed `BOOT_COMPLETED`, delayed launch, and `MainActivity:onCreate`.
 - The current blocker is hardware input capture. The V8 UI was visible, but hardware buttons and wheel movement did not visibly reach the simple probe key logger.
+- Current flash-ready probe candidate is `12_build_outputs/y2-probe-system-prototype-rom-v9-input.zip`. It preserves stock `MyLauncher.apk`, keeps the V8 auto-launch path, and logs input callbacks to `y2_probe_v9_input_marker.txt`.
 - Y2 button keycodes and storage roots are documented.
 - Rockbox flashing, bootloader unlocks, and real-device `/proc` writes are not approved.
-- Next engineering focus is a V9 input-capture probe before any Rockbox-bearing package is flashed.
+- Next engineering focus is physical V9 input-capture validation before any Rockbox-bearing package is flashed.
 
 ## Start Here
 
@@ -31,6 +32,7 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - ADB and firmware strategy visual explainer: [00_project_docs/Y2_ADB_AND_FIRMWARE_STRATEGY.html](00_project_docs/Y2_ADB_AND_FIRMWARE_STRATEGY.html)
 - V7 discovery and Rockbox roadmap: [00_project_docs/Y2_V7_DISCOVERY_AND_ROCKBOX_ROADMAP.html](00_project_docs/Y2_V7_DISCOVERY_AND_ROCKBOX_ROADMAP.html)
 - V8 physical result: [00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V8_PHYSICAL_RESULT.md](00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V8_PHYSICAL_RESULT.md)
+- V9 validation: [00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V9_INPUT_VALIDATION.md](00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V9_INPUT_VALIDATION.md)
 - Repository layout: [00_project_docs/REPO_LAYOUT.md](00_project_docs/REPO_LAYOUT.md)
 - Y1 source review: [00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md](00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md)
 - Y2 Rockbox patch plan: [00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md](00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md)
