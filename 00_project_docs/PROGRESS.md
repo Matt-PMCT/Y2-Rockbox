@@ -2,6 +2,181 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-14 - V12 System-Library Rockbox Package Built And Validated
+
+Status: V12 is the next flash candidate
+
+Purpose:
+
+- Fix the V11 blocker where Android launched Rockbox but `System.loadLibrary("rockbox")` failed because `/system/app/Rockbox.apk` did not make `librockbox.so` visible to the Android 4.4 system-app loader.
+
+V12 changes:
+
+- Rebuilt the Rockbox APK with V12 marker naming:
+  - `y2_rockbox_v12_launch_marker.txt`
+- Preserved V11 marker instrumentation.
+- Patched `RockboxService` to fall back to `/system/lib/libmisc.so` for Rockbox resource extraction when `/data/data/org.rockbox/lib/libmisc.so` is absent.
+- Built a new firmware package that injects:
+  - `/app/Rockbox.apk`
+  - `/lib/librockbox.so`
+  - `/lib/libmisc.so`
+- Did not copy all APK native libraries, keeping the system change surface narrow.
+
+Artifacts:
+
+- Flash-ready package:
+  - `12_build_outputs/y2-rockbox-system-prototype-rom-v12-system-libs.zip`
+  - SHA-256: `F23A1578015375911F58C3DD789F93E79A6AC68D364632D6F9417746AA11B3CE`
+- APK:
+  - `12_build_outputs/rockbox-android-y2-v12/rockbox-y2-v12-system-libs.apk`
+  - SHA-256: `1DA438BBD74ED36132B99C8465130D642EFC89042ACC55B6BB292022F0E0C9CC`
+- Rockbox resource zip:
+  - `12_build_outputs/rockbox-android-y2-v12/rockbox-y2-v12-system-libs.zip`
+  - SHA-256: `E32FED89920D7077869B439F4D0235F79D2AAEDD51E5947261E5F7FE63672FDF`
+
+Validation:
+
+- Added build note:
+  - `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V12_SYSTEM_LIBS_BUILD.md`
+- Added validation report:
+  - `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V12_SYSTEM_LIBS_VALIDATION.md`
+- Validator result:
+  - valid Y2 package shape: true
+  - Y2 SP Flash config matches expected full-restore plan: true
+  - changed files vs official: `system.img`
+  - changed critical files vs official: none
+- V12 `system.img` SHA-256:
+  - `BCB4A27D7797DE14BE9AC6CFEECD4578800C56C9AC3C61CE64A322EFA6F94895`
+- Sparse check reported `has_fill_chunks: false`.
+- `e2fsck -n -f` passed on the modified raw system image.
+- Dumped `/app/Rockbox.apk`, `/lib/librockbox.so`, and `/lib/libmisc.so` from the raw system image matched the source APK/library hashes.
+
+Next physical test:
+
+- Flash V12, then after the launch/crash or successful launch connect USB storage and preserve:
+  - `F:\y2_rockbox_v12_launch_marker.txt`
+  - `F:\Android\data\org.rockbox\files\y2_rockbox_v12_launch_marker.txt`
+- Expected first pass condition: marker reaches `RockboxService:System.loadLibrary rockbox success`.
+
+# 2026-07-14 - V11 Marker Found Native Library Load Failure
+
+Status: V11 physical test failed after launch; root cause identified
+
+Physical observation:
+
+- User flashed `12_build_outputs/y2-rockbox-system-prototype-rom-v11-launch-marker.zip`.
+- Rockbox appeared to launch, then the screen dimmed and appeared to time out/screen off.
+- Pressing power woke the device back to the stock language selection screen.
+
+Marker files found on mounted storage:
+
+- `F:\y2_rockbox_v11_launch_marker.txt`
+- `F:\Android\data\org.rockbox\files\y2_rockbox_v11_launch_marker.txt`
+
+Preserved marker:
+
+- `Progress logs/y2_rockbox_v11_launch_marker_physical_fail.txt`
+
+Marker result:
+
+- `BOOT_COMPLETED` receiver ran.
+- `Y2BootLaunchService` started and launched `RockboxActivity` after roughly 60 seconds.
+- `RockboxActivity` reached `onCreate`, `onResume`, and started `RockboxService`.
+- `/sdcard/.rockbox` was not present/readable during the activity pre-check, but the service still attempted startup.
+- `RockboxService` reached `System.loadLibrary rockbox begin`.
+- The Rockbox thread then threw:
+
+```text
+java.lang.UnsatisfiedLinkError: Couldn't load rockbox ... nativeLibraryDirectories=[/vendor/lib, /system/lib]]: findLibrary returned null
+```
+
+Interpretation:
+
+- V11 confirms the Android launch path works through activity/service startup.
+- The crash is not the framebuffer/native-main bug suspected after V10.
+- The immediate failure is native library visibility for a `/system/app/Rockbox.apk` install on Android 4.4: the APK contains `lib/armeabi/librockbox.so`, but the loader searched `/vendor/lib` and `/system/lib` and did not find it.
+
+Useful debugging/build tools confirmed:
+
+- APK contents can be inspected with `tar -tf`; V11 APK contains `lib/armeabi/librockbox.so` and codec `.so` files.
+- Firmware packaging scripts use WSL-side `debugfs` for ext4 edits.
+- Local sparse image tools exist at `13_external_tools/android-sdk-libsparse-utils/local/bin/`.
+- Updater-bundled `adb.exe` exists at `13_external_tools/Innioasis-Updater/assets/adb.exe`, but ADB has not been exposed by the Y2 in tested states.
+
+Next:
+
+- Build V12 by installing Rockbox native libraries from the APK into `/system/lib` in the modified `system.img`, at minimum `librockbox.so` and likely all APK `lib/armeabi/*.so` codec/support libraries.
+- Keep the V11 marker instrumentation.
+- Add marker checks around `System.loadLibrary` for `misc`/codec library visibility if the next build moves past `librockbox.so`.
+- Preserve stock `MyLauncher.apk`; do not move to input/audio validation until the native library load passes.
+
+# 2026-07-14 - V11 Rockbox Launch Marker Built
+
+Status: V11 diagnostic package built; physically tested later and superseded by native-library-load finding above
+
+User physically tested V10. The device booted normally to stock UI, showed the stock file-scan dialog in front of the language selection screen, then Rockbox auto-launched. The screen went black while the scan dialog remained visible. Android then returned to stock UI and showed `Unfortunately, Rockbox has stopped`.
+
+Interpretation:
+
+- V10 proved the Rockbox-owned boot receiver, delayed launch service, and activity launch path worked on-device.
+- The crash is after launch begins, likely around framebuffer/native startup.
+- There was no V10 Rockbox marker file intentionally built into that package.
+
+V11 changes:
+
+- Added `org.rockbox.Y2Marker`.
+- Marker file name:
+  - `y2_rockbox_v11_launch_marker.txt`
+- Marker write locations include:
+  - `/storage/sdcard0/y2_rockbox_v11_launch_marker.txt`
+  - `/sdcard/y2_rockbox_v11_launch_marker.txt`
+  - app external files
+  - app internal files
+- Added marker events around boot receiver, delayed launch service, activity lifecycle, Rockbox service startup, library load, extraction, config generation, framebuffer callback, native `main()` entry/return, and uncaught Java exceptions.
+
+Build outputs:
+
+- Rockbox APK:
+  - `12_build_outputs/rockbox-android-y2-v11/rockbox-y2-v11-launch-marker.apk`
+- Rockbox resource zip:
+  - `12_build_outputs/rockbox-android-y2-v11/rockbox-y2-v11-launch-marker.zip`
+- Flash-ready V11 firmware package:
+  - `12_build_outputs/y2-rockbox-system-prototype-rom-v11-launch-marker.zip`
+
+Hashes:
+
+- V11 package SHA-256:
+  - `D73C607DB71EA051AC856A6D02FE9FC8163CB30AA037493F7BBD99AA460FF863`
+- V11 APK SHA-256:
+  - `43CFBDF1C70554F91319D196FA2EF091363721DE3DE10D5E3D7E0FCA2E4AEE80`
+- V11 resource zip SHA-256:
+  - `7622AD64E78854B4548241D1C3F887AF93702A91888C298DCAAE331D7951D674`
+- V11 `system.img` SHA-256:
+  - `04BDEA6F5D377DBB8F23DD9EA9CA733A79C0640C4298AD659AA0527339CA91FE`
+
+Validation:
+
+- Valid Y2 package shape: true
+- Y2 SP Flash config matches expected full-restore plan: true
+- Changed files vs official: `system.img`
+- Changed critical files vs official: none
+- Sparse `system.img` has fill chunks: false
+- Dumped `/app/Rockbox.apk` matched the built V11 APK.
+- Dumped stock `MyLauncher.apk` remained unchanged.
+
+Docs:
+
+- `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V11_LAUNCH_MARKER_BUILD.md`
+- `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V11_LAUNCH_MARKER_VALIDATION.md`
+
+Physical test instruction:
+
+- Flash V11 the same way as V10.
+- After the crash or successful launch, connect USB storage and look for:
+  - `F:\y2_rockbox_v11_launch_marker.txt`
+  - `F:\Android\data\org.rockbox\files\y2_rockbox_v11_launch_marker.txt`
+- Preserve the marker text before changing builds.
+
 ## 2026-07-13 - V10 Rockbox Baseline Built And Validated
 
 Status: V10 Rockbox-bearing firmware package is ready for physical flash test

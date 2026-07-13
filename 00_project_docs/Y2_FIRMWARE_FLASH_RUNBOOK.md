@@ -1,39 +1,39 @@
 # Y2 Firmware Package Flash Runbook
 
-Date: 2026-07-13
+Date: 2026-07-14
 
 ## Purpose
 
 Use the Y1-style install method on the Y2, but with a Y2-specific package based on the official Y2 3.1.7 firmware.
 
-This runbook is updated after the V10 Rockbox baseline build and validation. V4 proved the package can flash and boot, but the stock launcher did not expose normal installed apps. V5 booted, but still opened the stock e-book UI because the generated flash zip contained a stale sparse `system.img`. V6 replaced stock `MyLauncher.apk` and then hung at the Innioasis logo on physical boot, so V6 is superseded and must not be reflashed. V7 preserved stock `MyLauncher.apk`, booted into stock UI, and wrote the boot marker from the system probe app. V8 preserved stock `MyLauncher.apk`, booted into stock UI, wrote the V8 launch marker, and automatically opened the probe UI after boot. V9 preserved stock `MyLauncher.apk`, auto-launched the input probe, and confirmed app-level hardware key delivery. V10 preserves stock `MyLauncher.apk`, injects `/app/Rockbox.apk`, and attempts the first Android-hosted Rockbox baseline launch.
+This runbook is updated after the V12 system-library diagnostic build and validation. V4 proved the package can flash and boot, but the stock launcher did not expose normal installed apps. V5 booted, but still opened the stock e-book UI because the generated flash zip contained a stale sparse `system.img`. V6 replaced stock `MyLauncher.apk` and then hung at the Innioasis logo on physical boot, so V6 is superseded and must not be reflashed. V7 preserved stock `MyLauncher.apk`, booted into stock UI, and wrote the boot marker from the system probe app. V8 preserved stock `MyLauncher.apk`, booted into stock UI, wrote the V8 launch marker, and automatically opened the probe UI after boot. V9 preserved stock `MyLauncher.apk`, auto-launched the input probe, and confirmed app-level hardware key delivery. V10 proved the Rockbox boot/autolaunch path but crashed after launch. V11 added marker logging and proved the blocker was native library loading for `/system/app/Rockbox.apk`. V12 installs the required Rockbox native bootstrap libraries into `/system/lib`.
 
-The superseded v1/v2/v3/v4/v5/v6 prototype packages must not be used again. V7, V8, and V9 are validated and physically passed. V10 is validated offline and is the current Rockbox-bearing physical test candidate.
+The superseded v1/v2/v3/v4/v5/v6 prototype packages must not be used again. V7, V8, and V9 are validated and physically passed. V10 and V11 are useful historical Rockbox diagnostics but should not be reflashed as the next test. V12 is the current flash candidate.
 
 ```text
-12_build_outputs/y2-rockbox-system-prototype-rom-v10-baseline.zip
+12_build_outputs/y2-rockbox-system-prototype-rom-v12-system-libs.zip
 ```
 
-V10 is a Rockbox-bearing baseline test package. It installs Rockbox as a system app. V10 does not replace stock `MyLauncher.apk`; it keeps the V8/V9-proven delayed auto-launch behavior but launches `org.rockbox.RockboxActivity` instead of the probe UI.
+V12 preserves stock `MyLauncher.apk`, keeps the delayed Rockbox auto-launch path, and installs only `/lib/librockbox.so` and `/lib/libmisc.so` alongside `/app/Rockbox.apk`.
 
 ## Current Flash Candidate
 
 Prototype zip:
 
 ```text
-12_build_outputs/y2-rockbox-system-prototype-rom-v10-baseline.zip
+12_build_outputs/y2-rockbox-system-prototype-rom-v12-system-libs.zip
 ```
 
 SHA-256:
 
 ```text
-9DE1A35EBAF67673BC6FF34CA603B77936DF945D87B15262B9706DFF9F7C6B0B
+F23A1578015375911F58C3DD789F93E79A6AC68D364632D6F9417746AA11B3CE
 ```
 
 Validation report:
 
 ```text
-00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V10_BASELINE_VALIDATION.md
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V12_SYSTEM_LIBS_VALIDATION.md
 ```
 
 Validation result:
@@ -51,27 +51,25 @@ Official stock `system.img` SHA-256:
 CA05F82CBB5374DC8C41163AA8C7276DE2F8AF4C56D7ADA7B6F2C581330A8455
 ```
 
-V10 prototype `system.img` SHA-256:
+V12 prototype `system.img` SHA-256:
 
 ```text
-AEFC80FAAF1AAA0B4DFF666BDC634892DDA53F34F21485BA6C7CB9A9BE6EAF25
+BCB4A27D7797DE14BE9AC6CFEECD4578800C56C9AC3C61CE64A322EFA6F94895
 ```
 
 Injected system files:
 
 ```text
 /app/Rockbox.apk
+/lib/librockbox.so
+/lib/libmisc.so
 ```
 
-Expected behavior:
+Expected V12 physical marker:
 
 ```text
-Stock UI should boot normally.
-Rockbox APK receives BOOT_COMPLETED.
-After roughly 60 seconds, Rockbox attempts to open its foreground UI.
-Main menu entries remain unchanged; E-book is expected to remain the stock e-book UI.
-Rockbox should render in landscape orientation.
-Buttons should follow the V9-confirmed Y2 key map.
+F:\y2_rockbox_v12_launch_marker.txt
+F:\Android\data\org.rockbox\files\y2_rockbox_v12_launch_marker.txt
 ```
 
 Physical V9 result:
@@ -129,7 +127,19 @@ V9 physically passed. It kept the V8 boot auto-launch behavior and added broader
 
 ## V10 Finding
 
-V10 is built and validated offline, but not physically flashed yet. It is the first Rockbox-bearing package. It preserves stock `MyLauncher.apk`, injects `/app/Rockbox.apk`, includes a Rockbox `BOOT_COMPLETED` receiver and delayed launch service, builds Rockbox as landscape `800x480`, and maps the V9-confirmed Y2 hardware keys. Physical testing must confirm Rockbox launch, screen orientation, key handling, storage browsing, and audio playback before any future feature work.
+V10 physically proved the Rockbox-owned boot receiver, delayed launch service, and activity launch path. The device booted normally to stock UI, showed the stock file-scan/language selection flow, then Rockbox auto-launched and crashed with Android reporting `Unfortunately, Rockbox has stopped`. V10 did not include marker instrumentation, so V11 was built to locate the crash stage.
+
+## V11 Finding
+
+V11 physically confirmed the launch path and found the concrete failure. `F:\y2_rockbox_v11_launch_marker.txt` showed `Y2BootReceiver`, `Y2BootLaunchService`, `RockboxActivity`, and `RockboxService` all ran. The service reached `RockboxService:System.loadLibrary rockbox begin`, then the Rockbox thread threw `UnsatisfiedLinkError` because Android searched `nativeLibraryDirectories=[/vendor/lib, /system/lib]` and did not find `librockbox.so`.
+
+The V11 APK contains `lib/armeabi/librockbox.so`, but the current `/system/app/Rockbox.apk` installation path does not make that library visible to the Android 4.4 loader on this firmware. Preserve the V11 marker instrumentation and build V12 with Rockbox native libraries copied into `/system/lib`.
+
+## V12 Finding
+
+V12 is built and validated offline as the next physical test candidate. It keeps the marker instrumentation, uses `y2_rockbox_v12_launch_marker.txt`, installs `/app/Rockbox.apk`, and adds only `/lib/librockbox.so` plus `/lib/libmisc.so` to the system image. Local validation confirmed the dumped APK and dumped system libraries match the built APK contents, `e2fsck -n -f` passed, the sparse image has no FILL chunks, and only `system.img` differs from official stock with no critical restore-file changes.
+
+The immediate physical success criterion is that the V12 marker reaches `RockboxService:System.loadLibrary rockbox success`. If it gets past that point and fails later, use the marker to distinguish resource extraction, framebuffer attach, native `main()`, or later Rockbox runtime behavior.
 
 ## V6 Finding
 

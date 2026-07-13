@@ -2,6 +2,45 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-14 - V12 System-Library Diagnostic Ready
+
+Status: next flash candidate
+
+Completed:
+- Rebuilt Rockbox as `12_build_outputs/rockbox-android-y2-v12/rockbox-y2-v12-system-libs.apk`.
+- Updated marker filename to `y2_rockbox_v12_launch_marker.txt`.
+- Added `RockboxService` fallback to `/system/lib/libmisc.so`.
+- Built `12_build_outputs/y2-rockbox-system-prototype-rom-v12-system-libs.zip`.
+- Installed only `/lib/librockbox.so` and `/lib/libmisc.so` alongside `/app/Rockbox.apk`.
+- Validated package shape, SP Flash plan, critical-file diff, sparse no-FILL compatibility, e2fsck, dumped APK hash, and dumped system-library hashes.
+
+Next:
+- Flash V12 as the next physical test.
+- Preserve `y2_rockbox_v12_launch_marker.txt` from exposed storage afterward.
+- First success criterion is reaching `RockboxService:System.loadLibrary rockbox success`.
+- Continue using marker output to decide whether the next blocker is resource extraction, framebuffer attach, native `main()`, or later Rockbox runtime behavior.
+
+## 2026-07-14 - V11 Launch Reached Native Library Load And Failed
+
+Status: Rockbox launch path confirmed; next blocker is native library placement
+
+Completed:
+- Physically flashed `12_build_outputs/y2-rockbox-system-prototype-rom-v11-launch-marker.zip`.
+- Found `F:\y2_rockbox_v11_launch_marker.txt` and app external copy under `F:\Android\data\org.rockbox\files\`.
+- Preserved the root marker as `Progress logs/y2_rockbox_v11_launch_marker_physical_fail.txt`.
+- Confirmed `BOOT_COMPLETED`, delayed launch, `RockboxActivity`, and `RockboxService` all ran.
+- Confirmed the APK contains `lib/armeabi/librockbox.so`.
+
+Important finding:
+- V11 failed at `System.loadLibrary("rockbox")`.
+- Android reported `UnsatisfiedLinkError` because the class loader searched `/vendor/lib` and `/system/lib`; it did not load `lib/armeabi/librockbox.so` from the system APK.
+
+Next:
+- Build V12 with Rockbox native libraries installed into `/system/lib` inside `system.img`.
+- Include at least `librockbox.so`; preferably install all `lib/armeabi/*.so` files from the APK because Rockbox codecs are also native libraries.
+- Keep the V11 marker instrumentation until Java library load, extraction, framebuffer, and native `main()` entry are proven.
+- Defer key/input/audio testing until Rockbox gets past native library load.
+
 ## 2026-07-13 - V10 Rockbox Baseline Ready For Physical Test
 
 Status: first Rockbox-bearing package built and validated offline

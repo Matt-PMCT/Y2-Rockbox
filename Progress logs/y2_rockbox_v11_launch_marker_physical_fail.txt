@@ -1,0 +1,103 @@
+1640995210129 pid=1599 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995210129 pid=1599 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995210129 pid=1599 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995210231 pid=1599 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995210231 pid=1599 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995210231 pid=1599 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995210241 pid=1599 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1
+1640995210241 pid=1599 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1
+1640995210241 pid=1599 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1
+1640995270308 pid=1599 externalState=mounted Y2BootLaunchService:launching RockboxActivity
+1640995270308 pid=1599 externalState=mounted Y2BootLaunchService:launching RockboxActivity
+1640995270308 pid=1599 externalState=mounted Y2BootLaunchService:launching RockboxActivity
+1640995270368 pid=1599 externalState=mounted Y2BootLaunchService:startActivity returned
+1640995270368 pid=1599 externalState=mounted Y2BootLaunchService:startActivity returned
+1640995270368 pid=1599 externalState=mounted Y2BootLaunchService:startActivity returned
+1640995270405 pid=1599 externalState=mounted RockboxActivity:onCreate start
+1640995270405 pid=1599 externalState=mounted RockboxActivity:onCreate start
+1640995270405 pid=1599 externalState=mounted RockboxActivity:onCreate start
+1640995270427 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=0 exists=false isDirectory=false canRead=false
+1640995270427 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=0 exists=false isDirectory=false canRead=false
+1640995270427 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=0 exists=false isDirectory=false canRead=false
+1640995270438 pid=1599 externalState=mounted RockboxActivity:onCreate end
+1640995270438 pid=1599 externalState=mounted RockboxActivity:onCreate end
+1640995270438 pid=1599 externalState=mounted RockboxActivity:onCreate end
+1640995270450 pid=1599 externalState=mounted RockboxActivity:onResume
+1640995270450 pid=1599 externalState=mounted RockboxActivity:onResume
+1640995270450 pid=1599 externalState=mounted RockboxActivity:onResume
+1640995271439 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=1 exists=false isDirectory=false canRead=false
+1640995271439 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=1 exists=false isDirectory=false canRead=false
+1640995271439 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=1 exists=false isDirectory=false canRead=false
+1640995272449 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=2 exists=false isDirectory=false canRead=false
+1640995272449 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=2 exists=false isDirectory=false canRead=false
+1640995272449 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=2 exists=false isDirectory=false canRead=false
+1640995273458 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=3 exists=false isDirectory=false canRead=false
+1640995273458 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=3 exists=false isDirectory=false canRead=false
+1640995273458 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=3 exists=false isDirectory=false canRead=false
+1640995274466 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=4 exists=false isDirectory=false canRead=false
+1640995274466 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=4 exists=false isDirectory=false canRead=false
+1640995274466 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=4 exists=false isDirectory=false canRead=false
+1640995275476 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=5 exists=false isDirectory=false canRead=false
+1640995275476 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=5 exists=false isDirectory=false canRead=false
+1640995275476 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=5 exists=false isDirectory=false canRead=false
+1640995276485 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=6 exists=false isDirectory=false canRead=false
+1640995276485 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=6 exists=false isDirectory=false canRead=false
+1640995276485 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=6 exists=false isDirectory=false canRead=false
+1640995277494 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=7 exists=false isDirectory=false canRead=false
+1640995277494 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=7 exists=false isDirectory=false canRead=false
+1640995277494 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=7 exists=false isDirectory=false canRead=false
+1640995278503 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=8 exists=false isDirectory=false canRead=false
+1640995278503 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=8 exists=false isDirectory=false canRead=false
+1640995278503 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=8 exists=false isDirectory=false canRead=false
+1640995279512 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=9 exists=false isDirectory=false canRead=false
+1640995279512 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=9 exists=false isDirectory=false canRead=false
+1640995279512 pid=1599 externalState=mounted RockboxActivity:checkRockboxFolder attempt=9 exists=false isDirectory=false canRead=false
+1640995279534 pid=1599 externalState=mounted RockboxActivity:rockbox folder unavailable, starting anyway
+1640995279534 pid=1599 externalState=mounted RockboxActivity:rockbox folder unavailable, starting anyway
+1640995279534 pid=1599 externalState=mounted RockboxActivity:rockbox folder unavailable, starting anyway
+1640995279541 pid=1599 externalState=mounted RockboxActivity:startRockboxService
+1640995279541 pid=1599 externalState=mounted RockboxActivity:startRockboxService
+1640995279541 pid=1599 externalState=mounted RockboxActivity:startRockboxService
+1640995279590 pid=1599 externalState=mounted RockboxActivity:startService returned
+1640995279590 pid=1599 externalState=mounted RockboxActivity:startService returned
+1640995279590 pid=1599 externalState=mounted RockboxActivity:startService returned
+1640995279603 pid=1599 externalState=mounted RockboxService:onCreate
+1640995279603 pid=1599 externalState=mounted RockboxService:onCreate
+1640995279603 pid=1599 externalState=mounted RockboxService:onCreate
+1640995279624 pid=1599 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995279624 pid=1599 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995279624 pid=1599 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995279647 pid=1599 externalState=mounted RockboxService:startService thread setup
+1640995279647 pid=1599 externalState=mounted RockboxService:startService thread setup
+1640995279647 pid=1599 externalState=mounted RockboxService:startService thread setup
+1640995279659 pid=1599 externalState=mounted RockboxService:starting rockbox thread
+1640995279659 pid=1599 externalState=mounted RockboxService:starting rockbox thread
+1640995279659 pid=1599 externalState=mounted RockboxService:starting rockbox thread
+1640995279668 pid=1599 externalState=mounted RockboxService:rockbox thread start
+1640995279668 pid=1599 externalState=mounted RockboxService:rockbox thread start
+1640995279668 pid=1599 externalState=mounted RockboxService:rockbox thread start
+1640995279676 pid=1599 externalState=mounted RockboxService:pre-load libmiscExists=false arbitraryFileExists=false rockboxInfoExists=false doExtract=true
+1640995279676 pid=1599 externalState=mounted RockboxService:pre-load libmiscExists=false arbitraryFileExists=false rockboxInfoExists=false doExtract=true
+1640995279676 pid=1599 externalState=mounted RockboxService:pre-load libmiscExists=false arbitraryFileExists=false rockboxInfoExists=false doExtract=true
+1640995279684 pid=1599 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995279684 pid=1599 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995279684 pid=1599 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995279713 pid=1599 externalState=mounted UNCAUGHT_EXCEPTION thread=Rockbox thread
+java.lang.UnsatisfiedLinkError: Couldn't load rockbox from loader dalvik.system.PathClassLoader[DexPathList[[zip file "/system/app/Rockbox.apk"],nativeLibraryDirectories=[/vendor/lib, /system/lib]]]: findLibrary returned null
+	at java.lang.Runtime.loadLibrary(Runtime.java:365)
+	at java.lang.System.loadLibrary(System.java:526)
+	at org.rockbox.RockboxService$1.run(RockboxService.java:225)
+	at java.lang.Thread.run(Thread.java:841)
+1640995279713 pid=1599 externalState=mounted UNCAUGHT_EXCEPTION thread=Rockbox thread
+java.lang.UnsatisfiedLinkError: Couldn't load rockbox from loader dalvik.system.PathClassLoader[DexPathList[[zip file "/system/app/Rockbox.apk"],nativeLibraryDirectories=[/vendor/lib, /system/lib]]]: findLibrary returned null
+	at java.lang.Runtime.loadLibrary(Runtime.java:365)
+	at java.lang.System.loadLibrary(System.java:526)
+	at org.rockbox.RockboxService$1.run(RockboxService.java:225)
+	at java.lang.Thread.run(Thread.java:841)
+
+1640995279713 pid=1599 externalState=mounted UNCAUGHT_EXCEPTION thread=Rockbox thread
+java.lang.UnsatisfiedLinkError: Couldn't load rockbox from loader dalvik.system.PathClassLoader[DexPathList[[zip file "/system/app/Rockbox.apk"],nativeLibraryDirectories=[/vendor/lib, /system/lib]]]: findLibrary returned null
+	at java.lang.Runtime.loadLibrary(Runtime.java:365)
+	at java.lang.System.loadLibrary(System.java:526)
+	at org.rockbox.RockboxService$1.run(RockboxService.java:225)
+	at java.lang.Thread.run(Thread.java:841)
