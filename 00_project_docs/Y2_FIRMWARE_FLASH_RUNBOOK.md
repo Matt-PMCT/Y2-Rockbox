@@ -6,34 +6,34 @@ Date: 2026-07-13
 
 Use the Y1-style install method on the Y2, but with a Y2-specific package based on the official Y2 3.1.7 firmware.
 
-This runbook is paused after the failed v2 prototype flash and stock recovery.
+This runbook is updated after the V5 physical result and V6 offline rebuild. V4 proved the package can flash and boot, but the stock launcher did not expose normal installed apps. V5 booted, but still opened the stock e-book UI because the generated flash zip contained a stale sparse `system.img`.
 
-The superseded v1/v2/v3 prototype packages must not be used again. The current offline candidate is:
+The superseded v1/v2/v3/v4/v5 prototype packages must not be used again for the next probe test. The current offline candidate is:
 
 ```text
-12_build_outputs/y2-probe-system-prototype-rom-v4-nofill-0644.zip
+12_build_outputs/y2-probe-system-prototype-rom-v6-ebook-activity-probe.zip
 ```
 
-It is not a Rockbox flash yet. It installs only the harmless Y2 probe APK as a system app by changing `system.img`.
+It is not a Rockbox flash yet. It installs the harmless Y2 probe APK as a system app and patches stock `MyLauncher.apk`. V6 keeps the V5 main-menu patch and adds a fallback hook in `com.innioasis.y1.ebook.ui.main.MainActivity.onResume()` so the stock e-book activity immediately opens the probe if the visible `E-book` route reaches that activity.
 
 ## Current Package
 
 Prototype zip:
 
 ```text
-12_build_outputs/y2-probe-system-prototype-rom-v4-nofill-0644.zip
+12_build_outputs/y2-probe-system-prototype-rom-v6-ebook-activity-probe.zip
 ```
 
 SHA-256:
 
 ```text
-1227D68CC1CE2DAA0CABB582BB2BD08C38241A856EB029D7AC2D7A5BE3469D71
+52252350743E9599845B39BAA1D89E58BBC46748A328B4FF0B464655FFAE137D
 ```
 
 Validation report:
 
 ```text
-00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V4_NOFILL_0644_ZIP_VALIDATION.md
+00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V6_EBOOK_ACTIVITY_PROBE_VALIDATION.md
 ```
 
 Validation result:
@@ -54,8 +54,38 @@ CA05F82CBB5374DC8C41163AA8C7276DE2F8AF4C56D7ADA7B6F2C581330A8455
 Probe prototype `system.img` SHA-256:
 
 ```text
-CEC46EF34288C11339E19DB98A7EBEB28612DCF4B8C9C12AE433E2C45F009A9F
+3E811FEF52DF0C1031D7760D465A27C6732B88D9F9514A3E3365F3AF30D9ABD2
 ```
+
+Injected system files:
+
+```text
+/app/Y2Probe.apk
+/priv-app/MyLauncher.apk
+```
+
+Expected launcher behavior:
+
+```text
+Main menu -> E-book opens org.y2rockbox.probe.MainActivity
+Fallback path: stock E-book activity onResume also opens org.y2rockbox.probe.MainActivity and finishes itself
+```
+
+## V5 Finding
+
+V5 physically flashed and booted, but `E-book` still opened the stock e-book UI. Offline follow-up found the build script used the sparse compatibility tool with the wrong argument order:
+
+```text
+python3 y2_sparse_compat.py --rewrite-no-fill system.fill.img system.img
+```
+
+The tool expects the input image as the positional argument and the output after `--rewrite-no-fill`:
+
+```text
+python3 y2_sparse_compat.py system.fill.img --rewrite-no-fill system.img
+```
+
+Because the output directory had copied a base `system.img` before the rewrite step, V5 inspected the stale sparse image rather than replacing it. The modified raw image and dumped APK checks were real, but the flash zip's `system.img` stayed at SHA-256 `CEC46EF34288C11339E19DB98A7EBEB28612DCF4B8C9C12AE433E2C45F009A9F`. V6 force-removes stale sparse outputs before conversion and has a distinct `system.img` hash.
 
 ## Failed V2 Finding
 
@@ -65,6 +95,8 @@ Do not flash these superseded packages:
 12_build_outputs/y2-probe-system-prototype-rom.zip
 12_build_outputs/y2-probe-system-prototype-rom-v2.zip
 12_build_outputs/y2-probe-system-prototype-rom-v3-nofill.zip
+12_build_outputs/y2-probe-system-prototype-rom-v4-nofill-0644.zip
+12_build_outputs/y2-probe-system-prototype-rom-v5-ebook-probe.zip
 ```
 
 The v2 flash failed after `FormatAll` and early image download with:
@@ -118,15 +150,15 @@ Run these from the repo root before plugging in the Y2:
 
 ```powershell
 python 00_tools\y2_firmware_validator.py "Y2\y2_v3.1.7-20260601\y2_v3.1.7-20260601" --official-root "Y2\y2_v3.1.7-20260601\y2_v3.1.7-20260601" --fail-on-critical-diff
-python 00_tools\y2_firmware_validator.py "12_build_outputs\y2-probe-system-prototype-rom-v4-nofill-0644.zip" --official-root "Y2\y2_v3.1.7-20260601\y2_v3.1.7-20260601" --out-md "00_project_docs\Y2_PROBE_SYSTEM_PROTOTYPE_V4_NOFILL_0644_ZIP_VALIDATION.md" --out-json "12_build_outputs\y2-probe-system-prototype-v4-nofill-0644-zip-validation.json" --fail-on-critical-diff
-python 00_tools\y2_sparse_compat.py "12_build_outputs\y2-probe-system-prototype-nofill-0644\system.img"
-Get-FileHash "12_build_outputs\y2-probe-system-prototype-rom-v4-nofill-0644.zip" -Algorithm SHA256
+python 00_tools\y2_firmware_validator.py "12_build_outputs\y2-probe-system-prototype-rom-v6-ebook-activity-probe.zip" --official-root "Y2\y2_v3.1.7-20260601\y2_v3.1.7-20260601" --out-md "00_project_docs\Y2_PROBE_SYSTEM_PROTOTYPE_V6_EBOOK_ACTIVITY_PROBE_VALIDATION.md" --out-json "12_build_outputs\y2-probe-system-prototype-v6-ebook-activity-probe-fullraw\validation.json" --fail-on-critical-diff
+python 00_tools\y2_sparse_compat.py "12_build_outputs\y2-probe-system-prototype-v6-ebook-activity-probe-fullraw\system.img"
+Get-FileHash "12_build_outputs\y2-probe-system-prototype-rom-v6-ebook-activity-probe.zip" -Algorithm SHA256
 ```
 
 Expected hash:
 
 ```text
-1227D68CC1CE2DAA0CABB582BB2BD08C38241A856EB029D7AC2D7A5BE3469D71
+52252350743E9599845B39BAA1D89E58BBC46748A328B4FF0B464655FFAE137D
 ```
 
 ## Physical Session Outline
@@ -140,7 +172,7 @@ Only plug in the Y2 when ready to do the physical flash session.
 5. Select:
 
 ```text
-12_build_outputs/y2-probe-system-prototype-rom-v4-nofill-0644.zip
+12_build_outputs/y2-probe-system-prototype-rom-v6-ebook-activity-probe.zip
 ```
 
 6. Start flashing only after verifying the selected filename is the probe prototype zip.
@@ -158,13 +190,15 @@ Expected outcome:
 
 - Stock UI still boots.
 - Probe app is installed as a system app.
-- Stock launcher may or may not expose the probe app directly.
+- Main menu entries remain visually the same.
+- Selecting `E-book` opens the Y2 key/storage probe instead of the stock e-book reader.
 
-If the probe app is not visible from stock launcher:
+If `E-book` does not open the probe:
 
 - Do not immediately flash Rockbox.
 - Record exactly what is visible.
-- Next step is to inspect whether the app exists through Settings/app surfaces, launcher behavior, or a later package tweak.
+- Record whether the launcher crashes, returns to the main menu, or opens the original e-book UI.
+- Next step is to inspect whether Android rejected the patched launcher, whether package scan failed, or whether the target activity name differs.
 
 ## Recovery If The Prototype Fails
 

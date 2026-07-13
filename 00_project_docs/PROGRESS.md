@@ -2,6 +2,106 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-13 - V6 E-book Activity Probe Firmware Built and Validated
+
+Status: ready for next physical flash test
+
+Summary:
+- Investigated why V5 did not launch the probe from `E-book`.
+- Confirmed the V5 smali patch existed in `com.innioasis.y1.activity.MainActivity`, but the physical device still reached `com.innioasis.y1.ebook.ui.main.MainActivity`.
+- Found the V5 package build script used `00_tools/y2_sparse_compat.py` with the wrong argument order for rewrite mode.
+- Because the output directory copied a base `system.img` before conversion, V5 inspected the stale sparse image instead of replacing it.
+- This explains the physical V5 result: the device flashed a bootable package, but not the intended patched-launcher `system.img`.
+- Built `12_build_outputs/y2-probe-system-prototype-rom-v6-ebook-activity-probe.zip`.
+- V6 keeps the V5 main-menu patch and also hooks `com.innioasis.y1.ebook.ui.main.MainActivity.onResume()` to start `org.y2rockbox.probe.MainActivity` and finish the stock e-book activity.
+- Corrected the V6 local build script to remove stale sparse outputs and call:
+  - `python3 y2_sparse_compat.py system.fill.img --rewrite-no-fill system.img`
+- Verified the V6 launcher APK signs and verifies for Android API 19 using the same debug certificate as the probe APK.
+- Verified dumped APKs from the V6 raw image match the intended inputs:
+  - `MyLauncher.apk`: `36982C0D35261D8AB2C7C4AB7D4C3191ADA638EA879F75182E37AB905218CBFB`
+  - `Y2Probe.apk`: `964AB4EAD140BB14D2BE3B81F91A7E52BCC4B367B3E4666D40914063F66FCB56`
+- Verified final V6 sparse `system.img` has no FILL chunks.
+- Revalidated the final V6 flash zip:
+  - valid Y2 package shape: true
+  - changed files vs official: `system.img`
+  - changed critical files vs official: none
+  - package SHA-256: `52252350743E9599845B39BAA1D89E58BBC46748A328B4FF0B464655FFAE137D`
+  - system.img SHA-256: `3E811FEF52DF0C1031D7760D465A27C6732B88D9F9514A3E3365F3AF30D9ABD2`
+
+Important interpretation:
+- V5 should be treated as superseded and not reflashed.
+- V6 is still probe-only, not Rockbox.
+- If V6 boots and `E-book` opens the probe, the next physical task is key/storage capture in the probe.
+- If V6 boots but still opens the stock e-book UI, the failure is likely Android package replacement/dex-cache/signature behavior rather than the patched code path itself.
+
+Next work item:
+- Flash V6 using `00_project_docs/Y2_FIRMWARE_FLASH_RUNBOOK.md`.
+- After boot/media scan, select `E-book` and record whether the probe opens.
+
+## 2026-07-13 - V5 E-book Probe Flash Booted But E-book Still Opens Stock Reader
+
+Status: v5 physical flash succeeded; launcher patch did not expose probe
+
+Summary:
+- Flashed `12_build_outputs/y2-probe-system-prototype-rom-v5-ebook-probe.zip`.
+- Device booted through logo, reached language setup, then media/file scan.
+- Main menu still reached the stock UI.
+- Selecting `E-book` opened the stock e-book screen, not the Y2 key/storage probe.
+- The stock e-book screen showed:
+  - `continue reading`
+  - `local file`
+  - `libary`
+  - bottom panel text: `nothing`
+- Selecting `local file` showed the expected text files:
+  - `avicii.txt`
+  - `coldplay.txt`
+  - `eric prydz.txt`
+  - `inxs.txt`
+- The `libary` item could not be selected/scroll-targeted in this state.
+- `Settings -> About` still reports system firmware `3.1.7`.
+- Selecting `continue reading` shows popup text: `last read not found`.
+- USB after full boot still exposes only mass storage:
+  - `adb devices -l` returned no attached devices.
+  - Windows PnP showed `USB Mass Storage Device`, `USB\VID_0BB4&PID_0001\0123456789ABCDEF`.
+
+Important interpretation:
+- V5 confirms the modified firmware package can still flash and boot, but the intended `E-book` launcher hook did not execute.
+- The observed screen is the original stock e-book app flow, so the failure is likely in the launcher patch target/path, APK replacement, or code path used by the visible `E-book` entry.
+- Offline follow-up superseded this initial interpretation: V5's build script left a stale sparse `system.img` in the flash zip, so the intended patched launcher was not actually flashed.
+- Do not flash Rockbox yet.
+
+Next work item:
+- Keep the device-side checks minimal: confirm About/version, optionally check whether ADB appears over USB after this modified boot, then stop.
+- Work offline on why the patched `MyLauncher.apk` did not control the visible `E-book` route before any further firmware package is considered.
+
+## 2026-07-13 - V5 E-book Probe Firmware Built and Validated
+
+Status: superseded by V6; do not flash V5 again
+
+Summary:
+- Built `12_build_outputs/y2-probe-system-prototype-rom-v5-ebook-probe.zip`.
+- Rebuilt `system.img` from the full stock raw image `09_vendor_firmware_extracted/system_raw.img`, not from the v4 sparse output.
+- Injected `Y2Probe.apk` at `/app/Y2Probe.apk`.
+- Patched stock `MyLauncher.apk` so the existing `E-book` main-menu item starts `org.y2rockbox.probe.MainActivity`.
+- Verified dumped APKs from the modified raw image match the intended input APK hashes.
+- Verified the final sparse `system.img` has no FILL chunks.
+- Revalidated the final flash zip after cleanup:
+  - valid Y2 package shape: true
+  - changed files vs official: `system.img`
+  - changed critical files vs official: none
+  - package SHA-256: `7A609293E8D8E23D9A6164DE0CC21E28AAD717E5803652EAF3452AC2E3B3BA20`
+
+Important interpretation:
+- Superseded by later offline audit: the V5 flash zip retained a stale sparse `system.img` and did not contain the intended patched launcher image.
+- V4 proved the no-FILL package format can flash and boot but did not expose normal launcher apps.
+- V5 tests a controlled launcher entrypoint without adding new menu entries.
+- The visual main menu is expected to look unchanged; `E-book` should open the probe.
+- The earlier v4-derived raw image was not suitable as a v5 source because it lacked `/priv-app/MyLauncher.apk`; v5 uses the complete stock raw extraction instead.
+
+Next work item:
+- Flash V5 using the existing Y2 firmware flash runbook.
+- After boot and media scan, select `E-book` and record whether the probe opens, launcher returns/crashes, or the original e-book UI appears.
+
 ## 2026-07-13 - Firmware Path Confirmed As Active Workstream
 
 Summary:
