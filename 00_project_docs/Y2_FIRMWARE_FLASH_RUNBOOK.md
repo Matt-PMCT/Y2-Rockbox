@@ -6,34 +6,34 @@ Date: 2026-07-13
 
 Use the Y1-style install method on the Y2, but with a Y2-specific package based on the official Y2 3.1.7 firmware.
 
-This runbook is updated after the V9 package build and validation. V4 proved the package can flash and boot, but the stock launcher did not expose normal installed apps. V5 booted, but still opened the stock e-book UI because the generated flash zip contained a stale sparse `system.img`. V6 replaced stock `MyLauncher.apk` and then hung at the Innioasis logo on physical boot, so V6 is superseded and must not be reflashed. V7 preserved stock `MyLauncher.apk`, booted into stock UI, and wrote the boot marker from the system probe app. V8 preserved stock `MyLauncher.apk`, booted into stock UI, wrote the V8 launch marker, and automatically opened the probe UI after boot. V9 preserves stock `MyLauncher.apk` and expands input capture/logging.
+This runbook is updated after the V10 Rockbox baseline build and validation. V4 proved the package can flash and boot, but the stock launcher did not expose normal installed apps. V5 booted, but still opened the stock e-book UI because the generated flash zip contained a stale sparse `system.img`. V6 replaced stock `MyLauncher.apk` and then hung at the Innioasis logo on physical boot, so V6 is superseded and must not be reflashed. V7 preserved stock `MyLauncher.apk`, booted into stock UI, and wrote the boot marker from the system probe app. V8 preserved stock `MyLauncher.apk`, booted into stock UI, wrote the V8 launch marker, and automatically opened the probe UI after boot. V9 preserved stock `MyLauncher.apk`, auto-launched the input probe, and confirmed app-level hardware key delivery. V10 preserves stock `MyLauncher.apk`, injects `/app/Rockbox.apk`, and attempts the first Android-hosted Rockbox baseline launch.
 
-The superseded v1/v2/v3/v4/v5/v6 prototype packages must not be used again for the next probe test. V7 and V8 are validated and physically passed. V8 proved the launch path, but hardware input capture remains unresolved. V9 is the current flash candidate for input capture.
+The superseded v1/v2/v3/v4/v5/v6 prototype packages must not be used again. V7, V8, and V9 are validated and physically passed. V10 is validated offline and is the current Rockbox-bearing physical test candidate.
 
 ```text
-12_build_outputs/y2-probe-system-prototype-rom-v9-input.zip
+12_build_outputs/y2-rockbox-system-prototype-rom-v10-baseline.zip
 ```
 
-V9 is not a Rockbox flash. It installs the harmless Y2 probe APK as a system app. V9 does not replace stock `MyLauncher.apk`; it keeps the V8 auto-launch behavior and writes input observations to `y2_probe_v9_input_marker.txt`.
+V10 is a Rockbox-bearing baseline test package. It installs Rockbox as a system app. V10 does not replace stock `MyLauncher.apk`; it keeps the V8/V9-proven delayed auto-launch behavior but launches `org.rockbox.RockboxActivity` instead of the probe UI.
 
 ## Current Flash Candidate
 
 Prototype zip:
 
 ```text
-12_build_outputs/y2-probe-system-prototype-rom-v9-input.zip
+12_build_outputs/y2-rockbox-system-prototype-rom-v10-baseline.zip
 ```
 
 SHA-256:
 
 ```text
-F9EDE166419A557DD8CDECCA4A108A7A811FC3247AAEB3E51356B3C9D5E58F0A
+9DE1A35EBAF67673BC6FF34CA603B77936DF945D87B15262B9706DFF9F7C6B0B
 ```
 
 Validation report:
 
 ```text
-00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V9_INPUT_VALIDATION.md
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V10_BASELINE_VALIDATION.md
 ```
 
 Validation result:
@@ -51,46 +51,61 @@ Official stock `system.img` SHA-256:
 CA05F82CBB5374DC8C41163AA8C7276DE2F8AF4C56D7ADA7B6F2C581330A8455
 ```
 
-Probe prototype `system.img` SHA-256:
+V10 prototype `system.img` SHA-256:
 
 ```text
-3676AF3337F6C57A1B1C96B56D0445F790BB5B06A5CF62E6199B704887616F0B
+AEFC80FAAF1AAA0B4DFF666BDC634892DDA53F34F21485BA6C7CB9A9BE6EAF25
 ```
 
 Injected system files:
 
 ```text
-/app/Y2Probe.apk
+/app/Rockbox.apk
 ```
 
 Expected behavior:
 
 ```text
 Stock UI should boot normally.
-Boot receiver writes y2_probe_v9_input_marker.txt to shared storage.
-After the 60-second boot marker, the probe service attempts to open the V9 probe UI.
+Rockbox APK receives BOOT_COMPLETED.
+After roughly 60 seconds, Rockbox attempts to open its foreground UI.
 Main menu entries remain unchanged; E-book is expected to remain the stock e-book UI.
-The V9 screen title should be "Y2 V9 Input Capture Probe".
-Input callbacks should be written to y2_probe_v9_input_marker.txt even if the visible screen cannot scroll.
+Rockbox should render in landscape orientation.
+Buttons should follow the V9-confirmed Y2 key map.
 ```
 
-Physical result:
+Physical V9 result:
 
 ```text
 Stock UI booted.
-Probe UI auto-launched.
-F:\y2_probe_v8_launch_marker.txt confirmed BOOT_COMPLETED, 15s, 60s, launchActivity, and MainActivity:onCreate.
-/storage/sdcard0 was visible, readable, and reported writable.
-Hardware buttons and wheel did not visibly update the simple probe key log.
+Device scanned files and showed the language selection flow.
+Probe UI auto-launched as "Y2 V9 Input Capture Probe".
+Hardware keys and wheel updated the key logger.
+F:\y2_probe_v9_input_marker.txt confirmed app-level dispatchKeyEvent logging.
+The lock/power button did not update the app key logger.
 ```
 
 Dedicated result note:
 
 ```text
-00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V8_PHYSICAL_RESULT.md
+00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V9_PHYSICAL_RESULT.md
 ```
 
-V7 verification hashes:
+Confirmed app-level key codes:
+
+```text
+4  BACK
+19 DPAD_UP/wheel-up
+20 DPAD_DOWN/wheel-down
+21 DPAD_LEFT/previous
+22 DPAD_RIGHT/next
+24 VOLUME_UP
+25 VOLUME_DOWN
+66 ENTER/center
+85 MEDIA_PLAY_PAUSE
+```
+
+V9 verification hashes:
 
 ```text
 Dumped V9 Y2Probe.apk: 81403A8BFFCC7F3C2FEAA475512F6B2F4238CCE9CE426C20A4D21A76B10AE4C9
@@ -110,7 +125,11 @@ The visible probe screen confirmed `/storage/sdcard0` exists, is readable, and r
 
 ## V9 Finding
 
-V9 is built and validated offline, but not physically flashed yet. It keeps the V8 boot auto-launch behavior and adds broader input logging: `dispatchKeyEvent`, `onKeyDown`, `onKeyUp`, generic motion, touch, trackball, and media-button receiver paths. It writes to `y2_probe_v9_input_marker.txt` so physical testing does not depend on scrolling the visible UI.
+V9 physically passed. It kept the V8 boot auto-launch behavior and added broader input logging. The marker confirmed foreground app-level `dispatchKeyEvent` delivery for wheel up/down, previous/next, center, play/pause, back, and volume up/down. Long presses generated repeated down events. The lock/power button did not appear in the app key logger and should be treated as a system power path unless later lower-level work proves otherwise.
+
+## V10 Finding
+
+V10 is built and validated offline, but not physically flashed yet. It is the first Rockbox-bearing package. It preserves stock `MyLauncher.apk`, injects `/app/Rockbox.apk`, includes a Rockbox `BOOT_COMPLETED` receiver and delayed launch service, builds Rockbox as landscape `800x480`, and maps the V9-confirmed Y2 hardware keys. Physical testing must confirm Rockbox launch, screen orientation, key handling, storage browsing, and audio playback before any future feature work.
 
 ## V6 Finding
 

@@ -2,6 +2,24 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-13 - V10 Rockbox Baseline Ready For Physical Test
+
+Status: first Rockbox-bearing package built and validated offline
+
+Completed:
+- Built `12_build_outputs/y2-rockbox-system-prototype-rom-v10-baseline.zip`.
+- Preserved stock `MyLauncher.apk`.
+- Injected Rockbox as `/app/Rockbox.apk`.
+- Added Rockbox boot receiver/service for delayed auto-launch after Android boot.
+- Built landscape `800x480`; manifest dump confirms Android landscape orientation.
+- Patched WPS previous/next handling for Y2 `DPAD_LEFT` and `DPAD_RIGHT`.
+- Validator reports changed files vs official: `system.img`; changed critical files: none.
+
+Next:
+- Flash V10 only when ready for the first Rockbox-bearing physical test.
+- Validate stock boot, Rockbox auto-launch, orientation, key handling, storage browsing, and audio playback.
+- Keep dual-launch settings and future lock/wake/volume features deferred until baseline Rockbox passes.
+
 ## 2026-07-13 - V8 Proved Auto-Launch; Input Capture Is Next
 
 Status: launch path proven; Rockbox still gated by input

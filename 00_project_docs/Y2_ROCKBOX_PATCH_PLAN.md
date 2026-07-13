@@ -2,6 +2,20 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-13 - V10 Baseline Implemented
+
+Status: built and validated offline
+
+V10 implements the first Rockbox-bearing Y2 package:
+
+- Adds a Rockbox-owned `BOOT_COMPLETED` receiver and delayed launch service.
+- Builds Android target 201 as `800x480` landscape.
+- Keeps stock `MyLauncher.apk` unchanged.
+- Injects Rockbox as `/app/Rockbox.apk`.
+- Keeps normal `MAIN` plus `LAUNCHER` behavior, with no HOME category.
+- Maps V9-confirmed Y2 keycodes into the Rockbox Android target.
+- Adds WPS previous/next handling for Y2 `DPAD_LEFT` and `DPAD_RIGHT`.
+
 ## 2026-07-12 - Minimal Safe Patch Set Draft
 
 Do not patch or run Rockbox on the Y2 until the harmless probe APK has been built and a safe install path is confirmed.

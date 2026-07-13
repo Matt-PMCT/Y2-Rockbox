@@ -2,6 +2,98 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-13 - V10 Rockbox Baseline Built And Validated
+
+Status: V10 Rockbox-bearing firmware package is ready for physical flash test
+
+Build result:
+- Patched the Android Rockbox fork for the first Y2 baseline package.
+- Added Rockbox-owned delayed boot auto-launch:
+  - `org.rockbox.Y2BootReceiver`
+  - `org.rockbox.Y2BootLaunchService`
+- Built Rockbox Android target 201 as `800x480`, producing Android landscape orientation.
+- Manifest dump confirmed:
+  - package `org.rockbox`
+  - `screenOrientation=0` / landscape
+  - normal `LAUNCHER` category
+  - `BOOT_COMPLETED` receiver
+  - `RECEIVE_BOOT_COMPLETED` permission
+  - no HOME category hit
+  - no `ACCESS_SUPERUSER` hit
+- Patched WPS keymap so V9-confirmed `DPAD_LEFT`/`DPAD_RIGHT` handle previous/next track actions in playback.
+- Checked Rockbox Java source for unsafe Y1 command patterns; no `Shell.SU`, `input keyevent POWER`, `reboot -p`, `date -s`, or `/proc/tpd_keys_enable` hits were found.
+
+Artifacts:
+- APK:
+  - `12_build_outputs/rockbox-android-y2-v10/rockbox-y2-v10-baseline.apk`
+  - SHA-256: `0FD101D8C35C6F198E6039B13CB6AF95D8C6BEFB70F54B82BAE9991C1C6DB162`
+- Rockbox resource zip:
+  - `12_build_outputs/rockbox-android-y2-v10/rockbox-y2-v10-baseline.zip`
+  - SHA-256: `8A8EC4E8FA489CA4FE7099CB89C4F400A61C749C8BECDC0DFEA3B74017CEAC97`
+- Flash-ready V10 firmware package:
+  - `12_build_outputs/y2-rockbox-system-prototype-rom-v10-baseline.zip`
+  - SHA-256: `9DE1A35EBAF67673BC6FF34CA603B77936DF945D87B15262B9706DFF9F7C6B0B`
+
+Validation:
+- Added build note:
+  - `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V10_BASELINE_BUILD.md`
+- Added validation report:
+  - `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V10_BASELINE_VALIDATION.md`
+- Validator result:
+  - valid Y2 package shape: true
+  - Y2 SP Flash config matches expected full-restore plan: true
+  - changed files vs official: `system.img`
+  - changed critical files vs official: none
+- V10 `system.img` SHA-256:
+  - `AEFC80FAAF1AAA0B4DFF666BDC634892DDA53F34F21485BA6C7CB9A9BE6EAF25`
+- Dumped `/app/Rockbox.apk` matched the built APK.
+- Dumped `/priv-app/MyLauncher.apk` still matched stock:
+  - `AD39091E24CB0542FFEBF0D2E922860B3A51EA13B5A2F95233FED159F62CB1BD`
+- Sparse check reported `has_fill_chunks: false`.
+- `e2fsck -n -f` passed on the modified raw system image.
+
+Important interpretation:
+- This is the first Rockbox-bearing package ready for a Y2 physical test.
+- It still preserves stock `MyLauncher.apk`; dual-launch/settings behavior is intentionally deferred.
+- The next physical test should verify boot, orientation, key handling, storage browsing, and audio playback before any future feature work.
+
+## 2026-07-13 - V9 Input-Capture Probe Physically Passed
+
+Status: input-capture blocker cleared; Rockbox key mapping can proceed
+
+Physical V9 result:
+- User flashed `12_build_outputs/y2-probe-system-prototype-rom-v9-input.zip`.
+- Device booted into stock UI, scanned files, showed the language selection flow, then auto-launched the V9 probe.
+- Hardware keys were visibly logged in the focused probe UI.
+- The only tested button that did not update the app key logger was lock/power.
+- Windows exposed:
+  - `F:\` as internal/shared storage
+  - `G:\` as the microSD card labeled `SD_CARD`
+- Found marker files:
+  - `F:\y2_probe_v9_input_marker.txt`
+  - `F:\Android\data\org.y2rockbox.probe\files\y2_probe_v9_input_marker.txt`
+- Preserved the root marker as:
+  - `Progress logs/y2_probe_v9_input_marker_physical_pass.txt`
+- Added dedicated result note:
+  - `00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V9_PHYSICAL_RESULT.md`
+
+Marker contents confirmed app-level `dispatchKeyEvent` delivery for:
+- `4 BACK`
+- `19 DPAD_UP/wheel-up`
+- `20 DPAD_DOWN/wheel-down`
+- `21 DPAD_LEFT/previous`
+- `22 DPAD_RIGHT/next`
+- `24 VOLUME_UP`
+- `25 VOLUME_DOWN`
+- `66 ENTER/center`
+- `85 MEDIA_PLAY_PAUSE`
+
+Important interpretation:
+- V9 proves the Y2 buttons and wheel can be captured outside the stock launcher by a foreground Android activity.
+- Long presses produce repeated `ACTION_DOWN` events with increasing `repeat=` values.
+- Rockbox is no longer blocked on basic app-level hardware key visibility.
+- Power/lock should be treated separately as a system power path unless a lower-level route is later required.
+
 ## 2026-07-13 - V9 Input-Capture Probe Started
 
 Status: V9 firmware package built and validated; ready for physical flash test
