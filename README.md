@@ -20,10 +20,11 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - V9 physically passed its main goal: stock UI booted, the input probe auto-launched, and `F:\y2_probe_v9_input_marker.txt` confirmed app-level hardware key delivery for wheel up/down, previous/next, center, play/pause, back, and volume up/down.
 - V10 physically proved the Rockbox boot/autolaunch path but crashed after launch with Android reporting `Unfortunately, Rockbox has stopped`.
 - V11 physically confirmed the Rockbox activity/service launch path, then failed at `System.loadLibrary("rockbox")` because Android searched `/vendor/lib` and `/system/lib` and did not find `librockbox.so`.
-- Current flash-ready diagnostic package is `12_build_outputs/y2-rockbox-system-prototype-rom-v12-system-libs.zip`; it installs `/lib/librockbox.so` and `/lib/libmisc.so` while keeping marker instrumentation.
+- V12 physically passed the native-library test: Rockbox loaded `librockbox.so`, extracted resources, entered native `main()`, and attached the framebuffer. The visible output was a repeated striped/grid display, indicating a framebuffer geometry/surface mismatch.
+- Current flash-ready diagnostic package is `12_build_outputs/y2-rockbox-system-prototype-rom-v13-display.zip`; it rebuilds Rockbox as 320x480 portrait and adds display/surface marker logging.
 - Y2 button keycodes and storage roots are documented.
 - Rockbox flashing, bootloader unlocks, and real-device `/proc` writes are not approved.
-- Key handling, storage browsing, and audio playback validation remain blocked until Rockbox gets past native library load.
+- Key handling, storage browsing, and audio playback validation remain blocked until the Rockbox display is readable.
 
 ## Start Here
 
@@ -42,6 +43,9 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - V11 validation: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V11_LAUNCH_MARKER_VALIDATION.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V11_LAUNCH_MARKER_VALIDATION.md)
 - V12 Rockbox system-libs build: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V12_SYSTEM_LIBS_BUILD.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V12_SYSTEM_LIBS_BUILD.md)
 - V12 validation: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V12_SYSTEM_LIBS_VALIDATION.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V12_SYSTEM_LIBS_VALIDATION.md)
+- V13 Rockbox display build: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_BUILD.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_BUILD.md)
+- V13 validation: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_VALIDATION.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_VALIDATION.md)
+- Public install strategy: [00_project_docs/PUBLIC_INSTALL_STRATEGY.md](00_project_docs/PUBLIC_INSTALL_STRATEGY.md)
 - Repository layout: [00_project_docs/REPO_LAYOUT.md](00_project_docs/REPO_LAYOUT.md)
 - Y1 source review: [00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md](00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md)
 - Y2 Rockbox patch plan: [00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md](00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md)

@@ -4,7 +4,7 @@ This report is offline only. No device was connected and no write command was ex
 
 ## Result
 
-- Payload root: `C:\Users\bryce\OneDrive\Documents\Github\Y2 RockBox\12_build_outputs\y2-probe-system-prototype`
+- Payload root: `C:\Users\<user>\OneDrive\Documents\Github\Y2 RockBox\12_build_outputs\y2-probe-system-prototype`
 - MT6582 scatter: `True`
 - eastaeon82 project marker: `True`
 - Y1 marker hits: `none`

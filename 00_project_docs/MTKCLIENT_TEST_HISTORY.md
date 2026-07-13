@@ -49,7 +49,7 @@ No stderr was recorded and no 512-byte readback was created.
 
 Standalone MTKClient result:
 
-- Entrypoint: `C:\Users\bryce\mtkclient\mtk.py`
+- Entrypoint: `C:\Users\<user>\mtkclient\mtk.py`
 - Auto-selected loader in failing run: `MTK_AllInOne_DA_mt6590.bin`
 - Reached BROM handshake and DA upload start.
 - Failed during stage 2 upload with:

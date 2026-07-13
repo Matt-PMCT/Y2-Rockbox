@@ -90,7 +90,7 @@ Build helper:
 Path workaround used:
 
 ```text
-R: -> C:\Users\bryce\OneDrive\Documents\Github\Y2 RockBox
+R: -> C:\Users\<user>\OneDrive\Documents\Github\Y2 RockBox
 ```
 
 Reason: Rockbox `configure` refuses source/build paths containing spaces.

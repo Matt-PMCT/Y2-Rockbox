@@ -2,9 +2,78 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-14 - V13 Display Prototype Built And Validated
+
+Status: V13 is the next flash candidate
+
+V12 physical result:
+
+- User flashed `12_build_outputs/y2-rockbox-system-prototype-rom-v12-system-libs.zip`.
+- Rockbox auto-launched and drew visible output, but the display showed a repeated striped/grid pattern rather than a readable UI.
+- Marker files were preserved:
+  - `Progress logs/y2_rockbox_v12_launch_marker_physical_display_corrupt_root.txt`
+  - `Progress logs/y2_rockbox_v12_launch_marker_physical_display_corrupt_app.txt`
+
+V12 marker result:
+
+- `RockboxService:System.loadLibrary rockbox success`
+- `RockboxService:extract complete`
+- `RockboxService:writing default config path=/storage/sdcard0/.rockbox/config.cfg`
+- `RockboxService:native main begin`
+- `RockboxActivity:framebuffer attached before native main display`
+
+Interpretation:
+
+- The V11 native-library blocker is fixed.
+- The next blocker is display integration, most likely a native framebuffer size/orientation mismatch with the Android surface.
+
+V13 changes:
+
+- Rebuilt Rockbox Android target 201 as 320x480 portrait.
+- Changed marker filename to `y2_rockbox_v13_display_marker.txt`.
+- Updated `RockboxFramebuffer` to use a fixed 320x480 RGB565 source bitmap and scale/center it into the Android surface.
+- Added marker logging for display metrics, surface size, destination rectangle, and first framebuffer update.
+
+Artifacts:
+
+- Flash-ready package:
+  - `12_build_outputs/y2-rockbox-system-prototype-rom-v13-display.zip`
+  - SHA-256: `80C88C1FF7772AC604C33F7F3D637D595FB67D4A13CE0322A54DC4E2BC11F32B`
+- APK:
+  - `12_build_outputs/rockbox-android-y2-v13/rockbox-y2-v13-display.apk`
+  - SHA-256: `7C52CA81037E85264ACFDA4D9F9DF6A6D09B1D14D1371E02ACE56A91580428D2`
+- Rockbox resource zip:
+  - `12_build_outputs/rockbox-android-y2-v13/rockbox-y2-v13-display.zip`
+  - SHA-256: `CE338ED3ECB1B5028C459D594BB4A376CAA83BD444D6F69AC2AD0223DCEC6817`
+
+Validation:
+
+- Added build note:
+  - `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_BUILD.md`
+- Added validation report:
+  - `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_VALIDATION.md`
+- Validator result:
+  - valid Y2 package shape: true
+  - Y2 SP Flash config matches expected full-restore plan: true
+  - changed files vs official: `system.img`
+  - changed critical files vs official: none
+- V13 `system.img` SHA-256:
+  - `80F266928042C7A77B59FAA261ABFBF9B8F41BAB668C08FF746DBFAB6A87E0CD`
+- Sparse check reported `has_fill_chunks: false`.
+- `e2fsck -n -f` passed on the modified raw system image.
+- Dumped `/app/Rockbox.apk`, `/lib/librockbox.so`, and `/lib/libmisc.so` from the raw system image matched the source APK/library hashes.
+
+Next physical test:
+
+- Flash V13, then after launch connect USB storage and preserve:
+  - `F:\y2_rockbox_v13_display_marker.txt`
+  - `F:\Android\data\org.rockbox\files\y2_rockbox_v13_display_marker.txt`
+- Expected first pass condition: readable Rockbox UI.
+- If readable, begin key/storage/audio testing.
+
 # 2026-07-14 - V12 System-Library Rockbox Package Built And Validated
 
-Status: V12 is the next flash candidate
+Status: physically passed native-library load; superseded by V13 display build
 
 Purpose:
 
@@ -704,7 +773,7 @@ Next work item:
 Summary:
 - Moved accidental top-level generated artifacts out of the workspace root:
   - `Y2 Rockbox/` nested clone -> `12_build_outputs/local_quarantine_20260713/nested_clone_Y2_Rockbox/`
-  - malformed `C:Usersbryce` path artifact -> `12_build_outputs/local_quarantine_20260713/malformed_path_C_Usersbryce/`
+  - malformed local-user path artifact -> `12_build_outputs/local_quarantine_20260713/malformed_local_user_path/`
   - generated `$out/` system extraction -> `09_vendor_firmware_extracted/system_root_out_20260713/`
 - Added `00_project_docs/Y2_INSTALL_PATH_DECISION.md` to keep ADB/PackageInstaller and BROM/MTKClient paths separate.
 - Updated `README.md`, `00_project_docs/REPO_LAYOUT.md`, and `.gitignore` for the current layout.

@@ -113,12 +113,12 @@ Volume Down while connecting the powered-off Y2 was the most repeatable way to e
 
 The bundled updater MTKClient reached `Connected to stage2` with `MTK_DA_V5.bin` but stopped after `Reconnecting to stage2 with higher speed`.
 
-The standalone `C:\Users\bryce\mtkclient\mtk.py` copy supports `--serialport DETECT` and `--noreconnect`, but its auto-selected `MTK_AllInOne_DA_mt6590.bin` failed during stage 2 upload with Windows `PermissionError(13, 'A device attached to the system is not functioning.', None, 31)`.
+The standalone `C:\Users\<user>\mtkclient\mtk.py` copy supports `--serialport DETECT` and `--noreconnect`, but its auto-selected `MTK_AllInOne_DA_mt6590.bin` failed during stage 2 upload with Windows `PermissionError(13, 'A device attached to the system is not functioning.', None, 31)`.
 
 Next preferred Stage 1 retry is still a 512-byte `ro` read, but with the standalone MTKClient and the DA loader explicitly pinned to `MTK_DA_V5.bin`:
 
 ```powershell
-python "C:\Users\bryce\mtkclient\mtk.py" ro 0x0 0x200 "10_device_dumps\y2_readonly_20260713\user_first_sector_standalone_v5.bin" --serialport DETECT --parttype user --loader "C:\Users\bryce\mtkclient\mtkclient\Loader\MTK_DA_V5.bin" --preloader "Y2\y2_v3.1.7-20260601\y2_v3.1.7-20260601\preloader_eastaeon82_wet_kk.bin"
+python "C:\Users\<user>\mtkclient\mtk.py" ro 0x0 0x200 "10_device_dumps\y2_readonly_20260713\user_first_sector_standalone_v5.bin" --serialport DETECT --parttype user --loader "C:\Users\<user>\mtkclient\mtkclient\Loader\MTK_DA_V5.bin" --preloader "Y2\y2_v3.1.7-20260601\y2_v3.1.7-20260601\preloader_eastaeon82_wet_kk.bin"
 ```
 
 If this reaches `Reconnecting to stage2 with higher speed` and exits before the read, retry the same command with `--noreconnect` only after unplugging/re-powering the Y2.

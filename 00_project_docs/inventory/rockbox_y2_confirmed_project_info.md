@@ -1,8 +1,8 @@
 # Rockbox Y2 Project — Confirmed Info
 
-**Date:** 2026-07-11  
-**Device:** Innioasis Y2  
-**System/Firmware Version:** 3.1.7  
+**Date:** 2026-07-11
+**Device:** Innioasis Y2
+**System/Firmware Version:** 3.1.7
 **Project Goal:** Investigate a safe path toward Rockbox support on the Innioasis Y2, while preserving the stock firmware and avoiding any write/flash/erase operations until a full recovery path exists.
 
 ---
@@ -193,7 +193,7 @@ Confirmed working setup:
 Operating system: Windows
 Python installed: Yes
 Git installed: Yes
-MTKClient cloned to: C:\Users\bryce\mtkclient
+MTKClient cloned to: C:\Users\<user>\mtkclient
 UsbDk installed: Yes
 MediaTek VCOM driver installed: Yes
 Memory Integrity was disabled to allow old MediaTek USB serial driver loading
@@ -202,13 +202,13 @@ Memory Integrity was disabled to allow old MediaTek USB serial driver loading
 Useful working folder:
 
 ```powershell
-cd C:\Users\bryce\mtkclient
+cd C:\Users\<user>\mtkclient
 ```
 
 The PowerShell prompt should show:
 
 ```powershell
-PS C:\Users\bryce\mtkclient>
+PS C:\Users\<user>\mtkclient>
 ```
 
 not:
@@ -224,7 +224,7 @@ PS C:\WINDOWS\system32>
 The command that successfully connected to the Y2 in BROM mode:
 
 ```powershell
-cd C:\Users\bryce\mtkclient
+cd C:\Users\<user>\mtkclient
 python mtk.py gettargetconfig --serialport DETECT
 ```
 
@@ -237,7 +237,7 @@ Hold Volume Up + Volume Down while plugging in USB.
 The command that progressed further toward reading GPT:
 
 ```powershell
-cd C:\Users\bryce\mtkclient
+cd C:\Users\<user>\mtkclient
 python mtk.py printgpt --serialport DETECT
 ```
 
@@ -268,19 +268,19 @@ This means MTKClient can reach the device and start the DA process, but it canno
 MTKClient detected and tried this bundled preloader:
 
 ```text
-C:\Users\bryce\mtkclient\mtkclient\Loader\Preloader\preloader_a155_d.bin
+C:\Users\<user>\mtkclient\mtkclient\Loader\Preloader\preloader_a155_d.bin
 ```
 
 Explicitly providing that preloader did not solve the DRAM issue:
 
 ```powershell
-python mtk.py printgpt --serialport DETECT --preloader C:\Users\bryce\mtkclient\mtkclient\Loader\Preloader\preloader_a155_d.bin
+python mtk.py printgpt --serialport DETECT --preloader C:\Users\<user>\mtkclient\mtkclient\Loader\Preloader\preloader_a155_d.bin
 ```
 
 Trying stock mode with that preloader also produced the same DRAM failure:
 
 ```powershell
-python mtk.py printgpt --serialport DETECT --stock --preloader C:\Users\bryce\mtkclient\mtkclient\Loader\Preloader\preloader_a155_d.bin
+python mtk.py printgpt --serialport DETECT --stock --preloader C:\Users\<user>\mtkclient\mtkclient\Loader\Preloader\preloader_a155_d.bin
 ```
 
 Conclusion:

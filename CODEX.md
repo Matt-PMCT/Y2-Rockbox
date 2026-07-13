@@ -48,8 +48,8 @@ Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
 Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
-Current package candidate: 12_build_outputs/y2-probe-system-prototype-rom-v4-nofill-0644.zip
-Known failed package issue: v2 sparse system.img used FILL chunks; stock and v4 use RAW/DONT_CARE only
+Current package candidate: 12_build_outputs/y2-rockbox-system-prototype-rom-v13-display.zip
+Known latest blocker: V12 reached native Rockbox main and framebuffer attach, but rendered a repeated striped/grid display
 ```
 
 Keycodes to target:

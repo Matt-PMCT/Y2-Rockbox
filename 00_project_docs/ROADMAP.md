@@ -2,9 +2,37 @@
 
 Newest updates go at the top of this file.
 
-## 2026-07-14 - V12 System-Library Diagnostic Ready
+## 2026-07-14 - V13 Display Prototype Ready
 
 Status: next flash candidate
+
+Completed:
+- Physically tested V12 and preserved the marker files as:
+  - `Progress logs/y2_rockbox_v12_launch_marker_physical_display_corrupt_root.txt`
+  - `Progress logs/y2_rockbox_v12_launch_marker_physical_display_corrupt_app.txt`
+- Confirmed V12 passed the native-library blocker: `System.loadLibrary rockbox success`.
+- Confirmed V12 extracted Rockbox resources, wrote config, entered native `main()`, and attached the framebuffer.
+- Interpreted the photographed V12 output as a likely framebuffer/surface geometry mismatch, not a Java launch crash.
+- Rebuilt Rockbox Android target 201 as 320x480 portrait for V13.
+- Updated the Java framebuffer bridge to copy from a fixed 320x480 RGB565 source bitmap and scale/center into the Android surface.
+- Added marker logging for display metrics, `surfaceChanged`, destination rectangle, and first framebuffer update.
+- Built and validated `12_build_outputs/y2-rockbox-system-prototype-rom-v13-display.zip`.
+
+Next:
+- Flash V13.
+- Preserve `y2_rockbox_v13_display_marker.txt` from exposed storage.
+- First success criterion: readable Rockbox UI instead of the V12 repeated striped display.
+- If readable, test Y2 key handling, storage browsing, and first audio playback.
+- If still corrupt, use the V13 marker lines to compare actual Android surface size against the native 320x480 framebuffer.
+
+Public-readiness direction:
+- Do not build a custom flasher yet.
+- First public path should be a user-side patcher/packager that takes an official Y2 firmware package supplied by the user, verifies it, injects Rockbox, and emits a validated package.
+- Avoid redistributing vendor firmware and avoid local usernames/personal identity in generated docs and artifacts.
+
+## 2026-07-14 - V12 System-Library Diagnostic Ready
+
+Status: physically passed native-library load; superseded by V13 display build
 
 Completed:
 - Rebuilt Rockbox as `12_build_outputs/rockbox-android-y2-v12/rockbox-y2-v12-system-libs.apk`.
@@ -523,16 +551,16 @@ Next:
 Status: partially complete
 
 Completed:
-- Copied the legacy folder `C:\Users\bryce\OneDrive\Documents\Y2 Rockbox` into the main project folder.
-- New copied location: `C:\Users\bryce\OneDrive\Documents\Github\Y2 RockBox\Y2 Rockbox`.
-- Confirmed the main working project remains `C:\Users\bryce\OneDrive\Documents\Github\Y2 RockBox`.
+- Copied the legacy local project folder into the main project folder.
+- New copied location: nested under the main project folder as `Y2 Rockbox`.
+- Confirmed the main working project remains the current repository root.
 
 Important finding:
 - The legacy folder only contained an empty `.git` directory with no commits and no remote.
-- Windows/Codex had the legacy folder locked, so the original folder still exists at `C:\Users\bryce\OneDrive\Documents\Y2 Rockbox`.
+- Windows/Codex had the legacy folder locked, so the original local legacy folder still exists.
 
 Next:
-- Treat `C:\Users\bryce\OneDrive\Documents\Github\Y2 RockBox` as the real project folder.
+- Treat the current repository root as the real project folder.
 - The copied legacy folder can be kept as a temporary archive or removed later after closing anything that may be locking the original folder.
 
 ## 2026-07-12 - Offline Pre-Device Plan Implemented

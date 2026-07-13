@@ -10,7 +10,7 @@ This plan covers everything that can be done before the Y2 is plugged in or used
 
 ## Confirmed Complete
 
-- Local git repository exists at `C:\Users\bryce\OneDrive\Documents\Github\Y2 RockBox`.
+- Local git repository exists at `C:\Users\<user>\OneDrive\Documents\Github\Y2 RockBox`.
 - Top-updated project docs exist under `00_project_docs`.
 - Y1 Rockbox Android fork is present as source/reference under `11_rockbox_android/rockbox-y1`.
 - Y1 Android hazards are documented:

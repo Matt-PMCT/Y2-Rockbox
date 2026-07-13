@@ -10,7 +10,7 @@ V6 was later superseded after a physical logo-hang boot failure. Use `12_build_o
 
 ## Result
 
-- Payload root: `C:\Users\bryce\AppData\Local\Temp\y2_fw_validate_tlv4ass7`
+- Payload root: `C:\Users\<user>\AppData\Local\Temp\y2_fw_validate_tlv4ass7`
 - MT6582 scatter: `True`
 - eastaeon82 project marker: `True`
 - Y1 marker hits: `none`

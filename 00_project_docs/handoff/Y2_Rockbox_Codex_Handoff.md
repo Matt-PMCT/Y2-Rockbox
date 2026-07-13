@@ -74,7 +74,7 @@ Partition table:
 Known local source path:
 
 ```text
-C:\Users\bryce\Downloads\Y2\y2_v3.1.7-20260601\y2_v3.1.7-20260601
+C:\Users\<user>\Downloads\Y2\y2_v3.1.7-20260601\y2_v3.1.7-20260601
 ```
 
 Important files:
@@ -108,7 +108,7 @@ system_raw.img was extracted with 7-Zip.
 Root project folder:
 
 ```text
-C:\Users\bryce\OneDrive\Documents\Github\Y2 RockBox
+C:\Users\<user>\OneDrive\Documents\Github\Y2 RockBox
 ```
 
 Recommended folder structure:
@@ -177,7 +177,7 @@ Completed:
 Known decompile folder:
 
 ```text
-C:\Users\bryce\OneDrive\Documents\Github\Y2 RockBox\09_vendor_firmware_extracted\MyLauncher_jadx_decompiled_20260711_195253
+C:\Users\<user>\OneDrive\Documents\Github\Y2 RockBox\09_vendor_firmware_extracted\MyLauncher_jadx_decompiled_20260711_195253
 ```
 
 JADX reported 8 decompile errors, but the important source files were still produced and readable.
@@ -614,7 +614,7 @@ First tasks for Codex:
 1. Inspect/import the Y1 Rockbox Android source into:
 
 ```text
-C:\Users\bryce\OneDrive\Documents\Github\Y2 RockBox\11_rockbox_android
+C:\Users\<user>\OneDrive\Documents\Github\Y2 RockBox\11_rockbox_android
 ```
 
 2. Locate the Android Rockbox keymap.

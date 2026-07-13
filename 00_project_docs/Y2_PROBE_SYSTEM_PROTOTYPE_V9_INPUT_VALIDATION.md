@@ -4,7 +4,7 @@ This report is offline only. No device was connected and no write command was ex
 
 ## Result
 
-- Payload root: `C:\Users\bryce\AppData\Local\Temp\y2_fw_validate_wmzv9kf8`
+- Payload root: `C:\Users\<user>\AppData\Local\Temp\y2_fw_validate_wmzv9kf8`
 - MT6582 scatter: `True`
 - eastaeon82 project marker: `True`
 - Y1 marker hits: `none`
