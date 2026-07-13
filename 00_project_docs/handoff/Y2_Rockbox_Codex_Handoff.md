@@ -14,6 +14,58 @@ Secondary goals:
 - Keep stock firmware available, ideally through launcher switching or dual boot.
 - Later implement a custom lock mode where the power button enters a locked state and unlock requires a full-circle scroll-wheel gesture.
 
+## Current Status - 2026-07-14 V16
+
+V15 physical test succeeded enough to move forward:
+
+- V15 flashed and booted into Rockbox.
+- Android-level dual boot choice worked.
+- Readability improved.
+- V15 marker files confirmed native Rockbox reached first framebuffer update with no uncaught Java exception.
+- USB storage disconnect returned the visible UI to stock, so V16 adds a sticky Rockbox session and storage remount relaunch path.
+
+V16 has been built and validated offline as the `iClassic sticky` prototype:
+
+- Marker: `y2_rockbox_v16_iclassic_sticky_marker.txt`
+- Default theme: downloaded `iClassic_v1.2_360p` from `y1-community/themes`
+- Local theme path: `13_external_tools/y1-community-themes/iClassic_v1.2_360p/.rockbox`
+- Theme source commit: `b026e4e55889800bd742dbae85f298698ab702f1`
+- Boot chooser: Rockbox, Stock, Boot Settings
+- Boot defaults: ask every boot, Rockbox by default, stock by default
+- Storage behavior: if Rockbox was selected this boot, remount/scanner events re-launch Rockbox
+- Playback fix: V16 system package installs all APK `lib/armeabi/*.so` codec libraries into `/system/lib`, not only `librockbox.so` and `libmisc.so`
+
+V16 artifacts:
+
+- Flash package: `12_build_outputs/y2-rockbox-system-prototype-rom-v16-iclassic-sticky.zip`
+- Flash package SHA-256: `C50F76A84C2A886AA061665A6290810BFCFFBA5F48D6BA4C307A943CEC5DBD46`
+- APK: `12_build_outputs/rockbox-android-y2-v16/rockbox-y2-v16-iclassic-sticky.apk`
+- APK SHA-256: `F0A2B2A253B538E5D02CDA4FBB2CEAA591FCEA17A1AD228CA7083E1E2B1838E8`
+- Validation report: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V16_ICLASSIC_STICKY_VALIDATION.md`
+
+Validation result:
+
+- Valid Y2 package shape: true
+- Changed files vs official: `system.img`
+- Changed critical files vs official: none
+- Sparse `has_fill_chunks`: false
+- `e2fsck -n -f`: passed
+- Dumped Rockbox APK and all 43 Rockbox `/system/lib/*.so` files matched source hashes
+
+Important V16 boundary:
+
+- This is still Android-level boot management. It does not yet implement true pre-Android held-button boot mapping.
+- The later requested center-button boot settings and MENU-to-stock mapping likely require `lk`/boot image or earlier stock-input integration after playback and default boot behavior are stable.
+
+Resume docs:
+
+- `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V16_PLAN.md`
+- `00_project_docs/PROGRESS.md`
+- V16 scripts:
+  - `00_tools/build_rockbox_y2_v16_iclassic_sticky_wsl.sh`
+  - `00_tools/build_rockbox_y2_v16_iclassic_sticky.sh`
+  - `00_tools/build_y2_rockbox_v16_iclassic_sticky.sh`
+
 ## Absolute Safety Rules
 
 Do **not** do any of the following without explicit user approval and a verified backup/recovery path:
@@ -461,6 +513,87 @@ Reasoning:
 - Stock button handling uses normal Android `KeyEvent` keycodes.
 - Storage uses normal Android/Linux mount paths.
 - Y1 Rockbox was Android-hosted, making the Y1 Rockbox Android work the likely starting point.
+
+## Current Prototype Status As Of 2026-07-14
+
+Latest physically tested prototype:
+
+```text
+V15 readable dual-boot
+```
+
+V15 package:
+
+```text
+12_build_outputs/y2-rockbox-system-prototype-rom-v15-readable-dualboot.zip
+```
+
+V15 physical result:
+
+- User flashed V15 successfully.
+- Device booted into Rockbox.
+- Android-level dual boot choice worked.
+- Rockbox display/font readability was much improved.
+- After disconnecting USB storage mode, visible UI returned to stock firmware/launcher.
+- User wants Rockbox to remain the only visible firmware after Rockbox is selected, until power-off/restart.
+
+V15 marker files found on internal storage:
+
+```text
+F:\y2_rockbox_v15_readable_dualboot_marker.txt
+F:\Android\data\org.rockbox\files\y2_rockbox_v15_readable_dualboot_marker.txt
+```
+
+Important marker interpretation:
+
+- `BOOT_COMPLETED` path worked.
+- `Y2BootChoiceActivity` launched after about 60 seconds.
+- User selected Rockbox from the dialog.
+- `System.loadLibrary rockbox success`.
+- `extract complete`.
+- `native main begin`.
+- `RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360`.
+- Later `RockboxActivity:onPause` and `RockboxActivity:onStop` were logged.
+- No uncaught Java exception was found.
+
+Screenshots:
+
+- Searched mounted internal storage and SD card (`F:\` and `G:\`) for screenshots.
+- No user screenshots were found in visible storage.
+- Bundled stock/Rockbox theme assets are present and should not be mistaken for screenshots.
+
+Dedicated V16 planning document:
+
+```text
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V16_PLAN.md
+```
+
+Read that document before starting V16 work.
+
+Immediate V16 direction:
+
+- Do not build V16 until the user asks.
+- Shorten boot choice delay from 60 seconds to about 5 seconds.
+- Add boot-session state so choosing Rockbox means "keep Rockbox visible this boot".
+- Add USB/storage broadcast logging and relaunch/reforeground Rockbox after storage remount/disconnect.
+- Wrap Rockbox in the requested iClassic 360p theme while keeping V15 high-contrast config as a fallback if the theme fails on-device.
+- Improve Rockbox startup/browser usefulness, but do not promise stock-style Music/Videos/Audiobooks/Podcasts categories unless explicitly implementing custom Rockbox UI/menu changes.
+
+Downloaded V16 theme reference:
+
+```text
+Source URL: https://github.com/y1-community/themes/tree/main/iClassic_v1.2_360p/.rockbox
+Local checkout: 13_external_tools/y1-community-themes
+Theme path: 13_external_tools/y1-community-themes/iClassic_v1.2_360p/.rockbox
+Source commit: b026e4e55889800bd742dbae85f298698ab702f1
+Theme config: .rockbox/themes/iClassic.cfg
+```
+
+V16 theme packaging note:
+
+- Include the complete iClassic `.rockbox` subtree in the Rockbox resource zip/libmisc payload, not as a post-boot manual copy.
+- Set first-launch config to use `/.rockbox/themes/iClassic.cfg` behavior: `iClassic.wps`, `iClassic.sbs`, `iClassic_bd.bmp`, Pragmatica font, Barebones iconset.
+- Preserve theme attribution. The theme header says CC-BY-SA 3.0 and requests: `Modified/Derived from iClassic theme for iPod Video (CC-BY-SA 3.0) by Humberto Santana`.
 
 ## Development Roadmap
 

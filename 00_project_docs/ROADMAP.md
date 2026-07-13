@@ -2,6 +2,31 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-14 - V15 Readable Dual-Boot Prototype Ready
+
+Status: next flash candidate
+
+Completed:
+- Physically tested V14 and preserved marker files as:
+  - `Progress logs/y2_rockbox_v14_landscape_marker_physical_root.txt`
+  - `Progress logs/y2_rockbox_v14_landscape_marker_physical_app.txt`
+- Confirmed V14 reached native 480x360 framebuffer first update.
+- Confirmed no uncaught Java exception was captured in the marker.
+- Identified readability as a config/theme issue: V14 used MacClassic, 24-point font, and tight viewport.
+- Added an Android-level boot choice screen for Rockbox vs stock after boot.
+- Rebuilt resources as a full zip so the larger 32-point font is available.
+- Built and validated `12_build_outputs/y2-rockbox-system-prototype-rom-v15-readable-dualboot.zip`.
+
+Next:
+- Flash V15.
+- First test: allow the boot choice to timeout and confirm stock UI remains usable.
+- Second test: choose Rockbox and confirm the UI is readable.
+- Third test: browse to `Music` and capture whether it stays in Rockbox, returns to stock, or crashes.
+- Preserve `y2_rockbox_v15_readable_dualboot_marker.txt` from exposed storage.
+
+Important constraint:
+- V15 is not true pre-Android dual boot. It is an Android system-app chooser after stock boot. True button-held-at-power firmware selection would require earlier boot-stage work, likely `lk`/boot image changes, and is deliberately not part of this safer `system.img`-only prototype path.
+
 ## 2026-07-14 - V14 Landscape Prototype Ready
 
 Status: next flash candidate

@@ -2,6 +2,219 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-14 - V16 iClassic Sticky Prototype Built
+
+Status: V16 built and validated offline; not physically flashed yet
+
+User requested V16 build after V15 physical test.
+
+New V16 requirements captured:
+
+- Rockbox should look and feel closer to iPod Classic/Y1 Rockbox, using the downloaded `iClassic_v1.2_360p` theme.
+- The user must still be able to select themes inside Rockbox.
+- Rockbox should be the only visible firmware after the user selects Rockbox, until power-off or restart.
+- The no-button boot default should become configurable: ask every boot, Rockbox by default, or stock by default.
+- Later goal: hold center at power-on to open boot settings and configure held-button boot mappings.
+- User reported music playback fails by skipping through songs.
+- User reported the current UI feels like a file manager/settings surface rather than a DAP music interface.
+
+Research findings added to the V16 plan:
+
+- Rockbox's iPod-style main menu is Recent Bookmarks, Files, Database, Now Playing/Resume Playback, Settings, Recording, Playlist, Plugins, System, and Quick Screen.
+- The Rockbox Database browser is the closest built-in DAP-like music UI; Files is intentionally a filesystem browser.
+- Themes are managed by installed `.cfg` files under `/.rockbox/themes` and selected through Settings -> Theme Settings -> Browse Themes.
+- Rockbox Utility has a theme installation/browser path, but V16 packages the theme into the firmware resource payload for first boot.
+
+Code/build changes now in progress:
+
+- Marker renamed to `y2_rockbox_v16_iclassic_sticky_marker.txt`.
+- Added `Y2BootState`, `Y2BootSettingsActivity`, and `Y2StorageReceiver`.
+- Boot dispatch reduced from 60 seconds to 5 seconds.
+- Boot chooser now has Rockbox, Stock, and Boot Settings.
+- USB storage remount/scanner events reassert Rockbox when the current boot session selected Rockbox.
+- Default generated config now targets iClassic and Database-first behavior.
+- V16 APK build script overlays the downloaded iClassic `.rockbox` subtree into `rockbox-full.zip`.
+- V16 system-image build script extracts all APK `lib/armeabi/*.so` files into `/system/lib`, which should address the playback skip caused by missing codec shared libraries.
+
+Artifacts:
+
+- Flash package:
+  - `12_build_outputs/y2-rockbox-system-prototype-rom-v16-iclassic-sticky.zip`
+  - SHA-256: `C50F76A84C2A886AA061665A6290810BFCFFBA5F48D6BA4C307A943CEC5DBD46`
+- APK:
+  - `12_build_outputs/rockbox-android-y2-v16/rockbox-y2-v16-iclassic-sticky.apk`
+  - SHA-256: `F0A2B2A253B538E5D02CDA4FBB2CEAA591FCEA17A1AD228CA7083E1E2B1838E8`
+- Rockbox resource zip:
+  - `12_build_outputs/rockbox-android-y2-v16/rockbox-y2-v16-iclassic-sticky-full.zip`
+  - SHA-256: `D99A47894BEA6DEA5527A6C758B1F34538425E27F3AADBE7B28DBA25814ED574`
+
+Validation:
+
+- Added build note:
+  - `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V16_ICLASSIC_STICKY_BUILD.md`
+- Added validation report:
+  - `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V16_ICLASSIC_STICKY_VALIDATION.md`
+- Validator result:
+  - valid Y2 package shape: true
+  - Y2 SP Flash config matches expected full-restore plan: true
+  - changed files vs official: `system.img`
+  - changed critical files vs official: none
+- V16 `system.img` SHA-256:
+  - `FC9647D4AAD7CFCB2AB8B7A0AEEE587D4F02D99F863855CC0DEB82E0BA93E250`
+- Sparse check reported `has_fill_chunks: false`.
+- `e2fsck -n -f` passed on the modified raw system image.
+- Dumped `/app/Rockbox.apk` and all 43 Rockbox `/system/lib/*.so` files from the raw system image matched the source APK/library hashes.
+
+Important limitation:
+
+- V16 is still Android-level boot management from `system.img`. True power-on held-button mapping requires earlier boot-stage work and remains a later, riskier phase after playback and stock/Rockbox defaults are stable.
+
+# 2026-07-14 - V15 Physical Findings Captured And V16 Plan Added
+
+Status: V16 is planned only; do not build until user explicitly asks
+
+Theme update after initial V16 plan:
+
+- Downloaded the requested 360p Rockbox theme from:
+  - `https://github.com/y1-community/themes/tree/main/iClassic_v1.2_360p/.rockbox`
+- Local checkout:
+  - `13_external_tools/y1-community-themes`
+- Theme path:
+  - `13_external_tools/y1-community-themes/iClassic_v1.2_360p/.rockbox`
+- Source commit:
+  - `b026e4e55889800bd742dbae85f298698ab702f1`
+- V16 plan now says to wrap Rockbox in this iClassic theme by packaging the complete theme `.rockbox` subtree into the Rockbox resource payload and setting `iClassic.cfg`/WPS/SBS/assets as the default first-launch config.
+- Theme header says it is CC-BY-SA 3.0 and requires attribution if modified/derived:
+  - `Modified/Derived from iClassic theme for iPod Video (CC-BY-SA 3.0) by Humberto Santana`
+
+User physically tested V15:
+
+- V15 flashed successfully.
+- Device booted into Rockbox.
+- Android-level dual boot choice worked.
+- Readability was much improved with the V15 high-contrast/32-point-font config.
+- After disconnecting USB storage mode, the visible UI returned to stock firmware/launcher.
+- User expects that after choosing Rockbox, only Rockbox should be visible until power-off/restart.
+- User noted Rockbox did not show stock-style categories such as Music, Videos, Audiobooks, and Podcasts; it looked more like settings/file-manager surfaces.
+
+Mounted-media findings:
+
+- Found V15 marker files on internal storage:
+  - `F:\y2_rockbox_v15_readable_dualboot_marker.txt`
+  - `F:\Android\data\org.rockbox\files\y2_rockbox_v15_readable_dualboot_marker.txt`
+- Searched internal storage and SD card for screenshots.
+- No user screenshots were found in visible storage; only bundled theme/Rockbox assets were present.
+
+V15 marker result:
+
+- `Y2BootReceiver` received `BOOT_COMPLETED`.
+- `Y2BootLaunchService` waited about 60 seconds and launched `Y2BootChoiceActivity`.
+- User selected Rockbox from the dialog.
+- `RockboxService:System.loadLibrary rockbox success`.
+- `RockboxService:extract complete`.
+- `RockboxService:native main begin`.
+- `RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360`.
+- Later marker lines show `RockboxActivity:onPause` and `RockboxActivity:onStop`.
+- No uncaught Java exception was recorded.
+
+Interpretation:
+
+- V15 successfully runs native Rockbox with a readable 480x360 framebuffer.
+- Returning to stock after USB disconnect looks like Android Activity/task lifecycle behavior, not a native crash.
+- V15 does not persist "Rockbox selected for this boot session", so no code reasserts Rockbox after USB/storage mode interrupts it.
+- Rockbox's default menu model is not the Y2 stock launcher category model. A stock-style category UI would require explicit Rockbox UI/menu work; V16 should focus on stickiness and useful startup/browser defaults first.
+
+Added planning doc:
+
+- `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V16_PLAN.md`
+
+V16 plan summary:
+
+- Shorten `Y2BootLaunchService.LAUNCH_DELAY_MS` from `60000L` to about `5000L`.
+- Add a boot-session Rockbox/Stock selection state.
+- When Rockbox was selected, relaunch/foreground `RockboxActivity` after USB storage remount/disconnect instead of leaving stock visible.
+- Add marker logging for storage broadcasts, selected firmware state, service existence, and Rockbox Activity pause/stop/resume.
+- Preserve V15 readability defaults.
+- Consider starting Rockbox in a useful Files/Music location or adjusting root menu order, but do not promise stock-style categories in V16.
+
+# 2026-07-14 - V15 Readable Dual-Boot Prototype Built And Validated
+
+Status: V15 is the next flash candidate
+
+V14 physical result:
+
+- User flashed `12_build_outputs/y2-rockbox-system-prototype-rom-v14-landscape.zip`.
+- Rockbox launched and looked stable enough to browse, but text/theme readability was poor.
+- Browsing to the `Music` folder showed the extraction/loading bar behavior and later returned to stock/launcher flow.
+- Marker files were preserved:
+  - `Progress logs/y2_rockbox_v14_landscape_marker_physical_root.txt`
+  - `Progress logs/y2_rockbox_v14_landscape_marker_physical_app.txt`
+
+V14 marker result:
+
+- `System.loadLibrary rockbox success`
+- `extract complete`
+- `native main begin`
+- `RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0`
+- `RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360`
+- `RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360`
+- No uncaught Java exception was recorded.
+
+Interpretation:
+
+- V14 fixed the V13 display geometry/orientation problem.
+- The unreadable UI came from the default 24-point MacClassic config, not from the framebuffer path.
+- The loading bar was Rockbox resource extraction/progress, made worse by marker spam and by using the smaller resource set/config.
+- True pre-Android dual boot is not available from a `system.img`-only change. V15 implements an Android-level choice screen after stock boot instead.
+
+V15 changes:
+
+- Added `Y2BootChoiceActivity`, launched after the existing boot delay.
+- Choice screen launches Rockbox on button/dialog selection or returns to stock on timeout/cancel/back.
+- Rebuilt resources with `make fullzip` so the larger font is included.
+- Changed default config to a high-contrast, no-backdrop, 32-point-font layout.
+- Suppressed repetitive extraction progress marker lines.
+- Preserved the 480x360 landscape framebuffer path.
+
+Artifacts:
+
+- Flash-ready package:
+  - `12_build_outputs/y2-rockbox-system-prototype-rom-v15-readable-dualboot.zip`
+  - SHA-256: `7D471D67A85C5A89AD7758F3DD88804D30AB5D0605D1EF8B5B8FEEAD559CB021`
+- APK:
+  - `12_build_outputs/rockbox-android-y2-v15/rockbox-y2-v15-readable-dualboot.apk`
+  - SHA-256: `0DD977A4DA902F7AA1EC3A5595C9AF99D382940BF448A513B8AD8BD8E33F9499`
+- Rockbox resource zip:
+  - `12_build_outputs/rockbox-android-y2-v15/rockbox-y2-v15-readable-dualboot.zip`
+  - SHA-256: `358C3A5CD8C7DED3F3260CFC90BE6056F35427F8BCA74D2AD05D9883DFE378F3`
+
+Validation:
+
+- Added build note:
+  - `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V15_READABLE_DUALBOOT_BUILD.md`
+- Added validation report:
+  - `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V15_READABLE_DUALBOOT_VALIDATION.md`
+- Validator result:
+  - valid Y2 package shape: true
+  - Y2 SP Flash config matches expected full-restore plan: true
+  - changed files vs official: `system.img`
+  - changed critical files vs official: none
+- V15 `system.img` SHA-256:
+  - `E4FB90A722D2FEEDED8798D065BC2DEEF209907B9B92826FA196A9973873D78E`
+- Sparse check reported `has_fill_chunks: false`.
+- `e2fsck -n -f` passed on the modified raw system image.
+- Dumped `/app/Rockbox.apk`, `/lib/librockbox.so`, and `/lib/libmisc.so` from the raw system image matched the source APK/library hashes.
+
+Next physical test:
+
+- Flash V15.
+- Let the boot choice timeout once and confirm stock UI remains usable.
+- Reboot, choose Rockbox, and check readability.
+- Browse into `Music` and note whether Rockbox stays open, returns to stock, or shows an Android crash.
+- Preserve:
+  - `F:\y2_rockbox_v15_readable_dualboot_marker.txt`
+  - `F:\Android\data\org.rockbox\files\y2_rockbox_v15_readable_dualboot_marker.txt`
+
 # 2026-07-14 - V14 Landscape Stability Prototype Built And Validated
 
 Status: V14 is the next flash candidate
