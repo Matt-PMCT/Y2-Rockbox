@@ -59,6 +59,8 @@ Y2 RockBox/
     Ignored by git by default.
 ```
 
+Top-level Markdown is intentionally limited to `README.md` and `CODEX.md`. Historical handoff and inventory notes live under `00_project_docs/` to keep the project root focused.
+
 ## Git Policy
 
 Track:

@@ -2,6 +2,45 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-13 - V9 Input-Capture Probe Started
+
+Status: APK-level V9 work started and builds; firmware package not built yet
+
+Summary:
+- Committed the remaining V8 probe source changes in a separate code commit.
+- Tidied the project root by removing duplicate tracked handoff/inventory files after confirming byte-identical copies already exist under:
+  - `00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md`
+  - `00_project_docs/inventory/rockbox_y2_confirmed_project_info.md`
+- Updated `00_project_docs/REPO_LAYOUT.md` to make `README.md` and `CODEX.md` the only intentional top-level Markdown files.
+- Started V9 probe source changes in `11_rockbox_android/y2_key_storage_probe`.
+- Bumped probe manifest version to `0.3`.
+- Changed the marker file to:
+  - `y2_probe_v9_input_marker.txt`
+- Added storage-backed input logging for:
+  - `dispatchKeyEvent`
+  - `onKeyDown`
+  - `onKeyUp`
+  - `dispatchGenericMotionEvent`
+  - `onGenericMotionEvent`
+  - `dispatchTouchEvent`
+  - `onTouchEvent`
+  - `onTrackballEvent`
+  - `ACTION_MEDIA_BUTTON` through `MediaButtonReceiver`
+- Added media-button receiver registration through `AudioManager.registerMediaButtonEventReceiver`.
+- Added a top-of-screen last-input summary so physical testing does not depend on scrolling.
+- Added `FLAG_KEEP_SCREEN_ON` for the V9 probe activity.
+
+Build result:
+- Built `12_build_outputs/y2-key-storage-probe/y2-key-storage-probe-debug.apk`.
+- APK size: 16792 bytes.
+- SHA-256: `81403A8BFFCC7F3C2FEAA475512F6B2F4238CCE9CE426C20A4D21A76B10AE4C9`
+- APK signature verification passed.
+
+Important interpretation:
+- V9 is not ready for device flashing as a firmware package yet.
+- The next engineering step is to package this V9 APK into a new stock-preserving system image using the V7/V8-style path, validate the zip, and only then consider a physical V9 flash.
+- Rockbox remains blocked until V9 proves how Y2 buttons and wheel events can be captured outside the stock launcher.
+
 ## 2026-07-13 - V8 Auto-Launch Probe Physically Passed
 
 Status: major physical validation passed; next blocker is input capture

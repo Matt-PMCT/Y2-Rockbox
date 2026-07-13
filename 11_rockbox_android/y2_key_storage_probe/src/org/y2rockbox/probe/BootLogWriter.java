@@ -12,7 +12,7 @@ import java.util.Date;
 import java.util.Locale;
 
 public final class BootLogWriter {
-    private static final String FILE_NAME = "y2_probe_v8_launch_marker.txt";
+    private static final String FILE_NAME = "y2_probe_v9_input_marker.txt";
 
     private BootLogWriter() {
     }
@@ -26,6 +26,25 @@ public final class BootLogWriter {
                 " externalState=" + Environment.getExternalStorageState() +
                 "\n";
 
+        writeToDir(Environment.getExternalStorageDirectory(), line);
+        writeToDir(new File("/sdcard"), line);
+        writeToDir(new File("/mnt/sdcard"), line);
+        writeToDir(new File("/storage/sdcard0"), line);
+        File externalFiles = context.getExternalFilesDir(null);
+        if (externalFiles != null) {
+            writeToDir(externalFiles, line);
+        }
+    }
+
+    public static void writeInput(Context context, String source, String detail) {
+        String now = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS Z", Locale.US).format(new Date());
+        String line = now +
+                " inputSource=" + source +
+                " detail=" + detail +
+                " package=" + context.getPackageName() +
+                " sdk=" + Build.VERSION.SDK_INT +
+                " externalState=" + Environment.getExternalStorageState() +
+                "\n";
         writeToDir(Environment.getExternalStorageDirectory(), line);
         writeToDir(new File("/sdcard"), line);
         writeToDir(new File("/mnt/sdcard"), line);

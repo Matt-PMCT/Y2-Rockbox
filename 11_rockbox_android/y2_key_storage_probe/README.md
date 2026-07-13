@@ -5,7 +5,9 @@ This is a minimal Android 4.4-compatible diagnostic APK for the Innioasis Y2.
 It is intentionally boring:
 
 - one Activity
-- logs key events shown on screen
+- logs key events and motion events shown near the top of the screen
+- writes input observations to `y2_probe_v9_input_marker.txt`
+- listens for `ACTION_MEDIA_BUTTON` through a broadcast receiver
 - checks visibility of `/storage/sdcard0`, `/storage/sdcard0/Music`, `/storage/sdcard1`, and `/storage/sdcard1/Music`
 - no root permission
 - no HOME launcher replacement
@@ -28,3 +30,7 @@ Output:
 ```
 
 The build script downloads Android command-line tools and SDK packages into ignored `00_tools/android-sdk` if they are not already present.
+
+## Current V9 Scope
+
+V9 is an input-capture probe created after V8 proved boot auto-launch. It keeps a compact last-input line at the top of the screen because V8 could not be scrolled by Y2 controls or touch. The storage marker file is the primary evidence source for the next physical test.
