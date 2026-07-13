@@ -1,0 +1,732 @@
+1640995209818 pid=1611 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995209818 pid=1611 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995209818 pid=1611 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995209939 pid=1611 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995209939 pid=1611 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995209939 pid=1611 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995209947 pid=1611 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1
+1640995209947 pid=1611 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1
+1640995209947 pid=1611 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1
+1640995270013 pid=1611 externalState=mounted Y2BootLaunchService:launching RockboxActivity
+1640995270013 pid=1611 externalState=mounted Y2BootLaunchService:launching RockboxActivity
+1640995270013 pid=1611 externalState=mounted Y2BootLaunchService:launching RockboxActivity
+1640995270073 pid=1611 externalState=mounted Y2BootLaunchService:startActivity returned
+1640995270073 pid=1611 externalState=mounted Y2BootLaunchService:startActivity returned
+1640995270073 pid=1611 externalState=mounted Y2BootLaunchService:startActivity returned
+1640995270168 pid=1611 externalState=mounted RockboxActivity:onCreate start
+1640995270168 pid=1611 externalState=mounted RockboxActivity:onCreate start
+1640995270168 pid=1611 externalState=mounted RockboxActivity:onCreate start
+1640995270204 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=0 exists=false isDirectory=false canRead=false
+1640995270204 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=0 exists=false isDirectory=false canRead=false
+1640995270204 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=0 exists=false isDirectory=false canRead=false
+1640995270216 pid=1611 externalState=mounted RockboxActivity:onCreate end
+1640995270216 pid=1611 externalState=mounted RockboxActivity:onCreate end
+1640995270216 pid=1611 externalState=mounted RockboxActivity:onCreate end
+1640995270222 pid=1611 externalState=mounted RockboxActivity:onResume
+1640995270222 pid=1611 externalState=mounted RockboxActivity:onResume
+1640995270222 pid=1611 externalState=mounted RockboxActivity:onResume
+1640995271218 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=1 exists=false isDirectory=false canRead=false
+1640995271218 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=1 exists=false isDirectory=false canRead=false
+1640995271218 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=1 exists=false isDirectory=false canRead=false
+1640995272227 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=2 exists=false isDirectory=false canRead=false
+1640995272227 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=2 exists=false isDirectory=false canRead=false
+1640995272227 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=2 exists=false isDirectory=false canRead=false
+1640995273236 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=3 exists=false isDirectory=false canRead=false
+1640995273236 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=3 exists=false isDirectory=false canRead=false
+1640995273236 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=3 exists=false isDirectory=false canRead=false
+1640995274246 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=4 exists=false isDirectory=false canRead=false
+1640995274246 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=4 exists=false isDirectory=false canRead=false
+1640995274246 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=4 exists=false isDirectory=false canRead=false
+1640995275259 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=5 exists=false isDirectory=false canRead=false
+1640995275259 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=5 exists=false isDirectory=false canRead=false
+1640995275259 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=5 exists=false isDirectory=false canRead=false
+1640995276268 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=6 exists=false isDirectory=false canRead=false
+1640995276268 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=6 exists=false isDirectory=false canRead=false
+1640995276268 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=6 exists=false isDirectory=false canRead=false
+1640995277279 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=7 exists=false isDirectory=false canRead=false
+1640995277279 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=7 exists=false isDirectory=false canRead=false
+1640995277279 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=7 exists=false isDirectory=false canRead=false
+1640995278288 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=8 exists=false isDirectory=false canRead=false
+1640995278288 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=8 exists=false isDirectory=false canRead=false
+1640995278288 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=8 exists=false isDirectory=false canRead=false
+1640995279298 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=9 exists=false isDirectory=false canRead=false
+1640995279298 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=9 exists=false isDirectory=false canRead=false
+1640995279298 pid=1611 externalState=mounted RockboxActivity:checkRockboxFolder attempt=9 exists=false isDirectory=false canRead=false
+1640995279367 pid=1611 externalState=mounted RockboxActivity:rockbox folder unavailable, starting anyway
+1640995279367 pid=1611 externalState=mounted RockboxActivity:rockbox folder unavailable, starting anyway
+1640995279367 pid=1611 externalState=mounted RockboxActivity:rockbox folder unavailable, starting anyway
+1640995279374 pid=1611 externalState=mounted RockboxActivity:startRockboxService
+1640995279374 pid=1611 externalState=mounted RockboxActivity:startRockboxService
+1640995279374 pid=1611 externalState=mounted RockboxActivity:startRockboxService
+1640995279425 pid=1611 externalState=mounted RockboxActivity:startService returned
+1640995279425 pid=1611 externalState=mounted RockboxActivity:startService returned
+1640995279425 pid=1611 externalState=mounted RockboxActivity:startService returned
+1640995279455 pid=1611 externalState=mounted RockboxService:onCreate
+1640995279455 pid=1611 externalState=mounted RockboxService:onCreate
+1640995279455 pid=1611 externalState=mounted RockboxService:onCreate
+1640995279475 pid=1611 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995279475 pid=1611 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995279475 pid=1611 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995279482 pid=1611 externalState=mounted RockboxService:startService thread setup
+1640995279482 pid=1611 externalState=mounted RockboxService:startService thread setup
+1640995279482 pid=1611 externalState=mounted RockboxService:startService thread setup
+1640995279488 pid=1611 externalState=mounted RockboxService:starting rockbox thread
+1640995279488 pid=1611 externalState=mounted RockboxService:starting rockbox thread
+1640995279488 pid=1611 externalState=mounted RockboxService:starting rockbox thread
+1640995279495 pid=1611 externalState=mounted RockboxService:rockbox thread start
+1640995279495 pid=1611 externalState=mounted RockboxService:rockbox thread start
+1640995279495 pid=1611 externalState=mounted RockboxService:rockbox thread start
+1640995279504 pid=1611 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=false doExtract=true
+1640995279504 pid=1611 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=false doExtract=true
+1640995279504 pid=1611 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=false doExtract=true
+1640995279510 pid=1611 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995279510 pid=1611 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995279510 pid=1611 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995279522 pid=1611 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995279522 pid=1611 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995279522 pid=1611 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995279527 pid=1611 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995279527 pid=1611 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995279527 pid=1611 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995279533 pid=1611 externalState=mounted RockboxService:extract begin
+1640995279533 pid=1611 externalState=mounted RockboxService:library load wait complete
+1640995279533 pid=1611 externalState=mounted RockboxService:extract begin
+1640995279533 pid=1611 externalState=mounted RockboxService:extract begin
+1640995279533 pid=1611 externalState=mounted RockboxService:library load wait complete
+1640995279533 pid=1611 externalState=mounted RockboxService:library load wait complete
+1640995279568 pid=1611 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995279568 pid=1611 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995279568 pid=1611 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995279662 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995279662 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995279662 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995279667 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279667 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279667 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279809 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279809 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279809 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279820 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995279820 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995279820 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995279833 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279833 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279833 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279844 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279844 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279844 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279859 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279859 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279859 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279934 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279934 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279934 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279944 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279944 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279944 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279953 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279953 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279953 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279963 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279963 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279963 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279971 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279971 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279971 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279977 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279977 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279977 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279985 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279985 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279985 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279991 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279991 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279991 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279996 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279996 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995279996 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280004 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280004 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280004 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280016 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280016 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280016 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280025 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280025 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280025 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280032 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280032 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280032 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280041 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280041 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280041 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280048 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280048 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280048 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280054 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280054 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280054 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280063 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280063 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280063 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280071 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280071 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280071 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280078 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280078 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280078 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280084 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280084 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280084 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280092 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280092 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280092 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280098 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280098 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280098 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280104 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280104 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280104 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280117 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280117 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280117 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280124 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280124 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280124 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280130 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280130 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280130 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280136 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280136 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280136 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280149 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280149 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280149 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280178 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280178 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280178 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280185 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280185 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280185 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280194 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280194 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280194 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280205 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280205 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280205 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280213 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280213 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280213 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280222 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280222 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280222 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280232 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280232 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280232 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280239 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280239 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280239 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280245 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280245 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280245 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280257 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280257 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280257 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280263 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280263 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280263 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280272 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280272 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280272 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280287 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280287 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280287 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280295 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280295 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280295 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280301 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280301 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280301 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280310 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280310 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280310 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280315 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280315 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280315 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280321 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280321 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280321 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280328 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280328 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280328 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280335 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280335 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280335 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280345 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280345 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280345 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280353 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280353 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280353 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280362 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280362 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280362 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280369 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280369 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280369 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280376 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280376 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280376 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280383 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280383 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280383 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280394 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280394 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280394 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280401 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280401 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280401 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280411 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280411 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280411 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280421 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280421 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280421 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280429 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280429 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280429 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280436 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280436 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280436 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280443 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280443 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280443 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280449 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280449 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280449 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280454 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280454 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280454 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280460 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280460 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280460 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280466 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280466 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280466 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280478 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280478 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280478 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280485 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280485 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280485 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280492 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280492 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280492 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280501 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280501 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280501 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280511 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280511 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280511 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280535 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280535 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280535 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280543 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280543 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280543 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280552 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280552 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280552 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280560 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280560 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280560 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280569 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280569 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280569 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280578 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280578 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280578 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280584 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280584 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280584 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280590 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280590 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280590 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280595 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280595 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280595 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280603 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280603 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280603 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280609 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280609 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280609 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280654 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280654 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280654 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280662 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280662 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280662 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280674 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280674 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280674 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280689 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280689 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280689 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280695 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280695 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280695 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280701 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280701 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280701 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280708 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280708 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280708 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280715 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280715 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280715 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280722 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280722 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280722 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280727 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280727 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280727 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280740 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280740 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280740 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280747 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280747 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280747 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280754 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280754 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280754 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280762 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280762 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280762 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280768 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280768 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280768 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280775 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280775 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280775 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280781 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280781 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280781 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280788 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280788 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280788 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280794 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280794 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280794 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280801 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280801 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280801 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280807 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280807 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280807 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280814 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280814 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280814 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280821 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280821 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280821 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280828 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280828 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280828 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280836 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280836 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280836 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280842 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280842 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280842 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280848 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280848 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280848 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280856 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280856 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280856 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280863 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280863 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280863 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280870 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280870 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280870 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280888 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280888 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280888 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280898 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280898 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280898 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280907 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280907 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280907 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280913 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280913 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280913 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280920 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280920 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280920 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280930 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280930 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280930 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280938 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280938 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280938 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280944 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280944 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280944 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280951 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280951 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280951 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280959 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280959 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280959 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280966 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280966 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280966 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280973 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280973 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280973 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280980 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280980 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280980 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280987 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280987 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280987 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280996 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280996 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995280996 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281005 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281005 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281005 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281012 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281012 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281012 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281026 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281026 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281026 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281036 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281036 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281036 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281042 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281042 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281042 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281049 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281049 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281049 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281059 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281059 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281059 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281078 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281078 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281078 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281083 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281083 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281083 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281090 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281090 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281090 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281097 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281097 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281097 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281105 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281105 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281105 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281111 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281111 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281111 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281119 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281119 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281119 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281125 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281125 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281125 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281135 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281135 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281135 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281138 pid=1611 externalState=mounted RockboxService:extract complete
+1640995281138 pid=1611 externalState=mounted RockboxService:extract complete
+1640995281138 pid=1611 externalState=mounted RockboxService:extract complete
+1640995281141 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281141 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281141 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281144 pid=1611 externalState=mounted RockboxService:writing default config path=/storage/sdcard0/.rockbox/config.cfg
+1640995281144 pid=1611 externalState=mounted RockboxService:writing default config path=/storage/sdcard0/.rockbox/config.cfg
+1640995281144 pid=1611 externalState=mounted RockboxService:writing default config path=/storage/sdcard0/.rockbox/config.cfg
+1640995281147 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281147 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281147 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281152 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281152 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281152 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281155 pid=1611 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995281155 pid=1611 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995281155 pid=1611 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995281158 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281158 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281158 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281160 pid=1611 externalState=mounted RockboxService:native main begin
+1640995281160 pid=1611 externalState=mounted RockboxService:native main begin
+1640995281160 pid=1611 externalState=mounted RockboxService:native main begin
+1640995281163 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281163 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281163 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281168 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281168 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281168 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281174 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281174 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281174 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281180 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281180 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281180 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281189 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281189 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281189 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281196 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281196 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281196 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281202 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281202 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281202 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281210 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281210 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281210 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281217 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281217 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281217 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281225 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281225 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281225 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281244 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281244 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281244 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281254 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281254 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281254 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281259 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281259 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281259 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281266 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281266 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281266 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281271 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281271 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281271 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281278 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281278 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281278 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281283 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281283 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281283 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281289 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281289 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281289 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281294 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281294 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281294 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281299 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281299 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281299 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281305 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281305 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281305 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281314 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281314 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281314 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281320 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281320 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281320 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281326 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281326 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281326 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281332 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281332 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281332 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281338 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281338 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281338 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281344 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281344 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281344 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281350 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281350 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281350 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281357 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281357 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281357 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281364 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281364 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281364 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281371 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281371 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281371 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281384 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281384 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281384 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281390 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281390 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281390 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281396 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281396 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281396 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281403 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281403 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281403 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281408 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281408 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281408 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281416 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281416 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281416 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281421 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281421 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281421 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281426 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281426 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281426 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281432 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281432 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281432 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281439 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281439 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281439 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281446 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281446 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281446 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281453 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281453 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281453 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281460 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281460 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281460 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281466 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281466 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281466 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281471 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281471 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281471 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281477 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281477 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281477 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281482 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281482 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281482 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281488 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281488 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281488 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=1
+1640995281495 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995281495 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995281495 pid=1611 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995281535 pid=1611 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995281535 pid=1611 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995281535 pid=1611 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995281547 pid=1611 externalState=mounted RockboxFramebuffer:constructed displayMetrics=360x480 densityDpi=160 density=1.0
+1640995281547 pid=1611 externalState=mounted RockboxFramebuffer:constructed displayMetrics=360x480 densityDpi=160 density=1.0
+1640995281547 pid=1611 externalState=mounted RockboxFramebuffer:constructed displayMetrics=360x480 densityDpi=160 density=1.0
+1640995281553 pid=1611 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995281553 pid=1611 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995281553 pid=1611 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995281613 pid=1611 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=360x480 native=320x480 dst=20,0-340,480
+1640995281613 pid=1611 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=360x480 native=320x480 dst=20,0-340,480
+1640995281613 pid=1611 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=360x480 native=320x480 dst=20,0-340,480

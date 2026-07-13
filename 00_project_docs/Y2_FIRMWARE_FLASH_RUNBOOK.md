@@ -6,34 +6,34 @@ Date: 2026-07-14
 
 Use the Y1-style install method on the Y2, but with a Y2-specific package based on the official Y2 3.1.7 firmware.
 
-This runbook is updated after the V13 display diagnostic build and validation. V4 proved the package can flash and boot, but the stock launcher did not expose normal installed apps. V5 booted, but still opened the stock e-book UI because the generated flash zip contained a stale sparse `system.img`. V6 replaced stock `MyLauncher.apk` and then hung at the Innioasis logo on physical boot, so V6 is superseded and must not be reflashed. V7 preserved stock `MyLauncher.apk`, booted into stock UI, and wrote the boot marker from the system probe app. V8 preserved stock `MyLauncher.apk`, booted into stock UI, wrote the V8 launch marker, and automatically opened the probe UI after boot. V9 preserved stock `MyLauncher.apk`, auto-launched the input probe, and confirmed app-level hardware key delivery. V10 proved the Rockbox boot/autolaunch path but crashed after launch. V11 added marker logging and proved the blocker was native library loading for `/system/app/Rockbox.apk`. V12 installed the required Rockbox native bootstrap libraries into `/system/lib` and reached native `main()`, but rendered a corrupt repeated display. V13 targets that display mismatch.
+This runbook is updated after the V14 landscape stability build and validation. V4 proved the package can flash and boot, but the stock launcher did not expose normal installed apps. V5 booted, but still opened the stock e-book UI because the generated flash zip contained a stale sparse `system.img`. V6 replaced stock `MyLauncher.apk` and then hung at the Innioasis logo on physical boot, so V6 is superseded and must not be reflashed. V7 preserved stock `MyLauncher.apk`, booted into stock UI, and wrote the boot marker from the system probe app. V8 preserved stock `MyLauncher.apk`, booted into stock UI, wrote the V8 launch marker, and automatically opened the probe UI after boot. V9 preserved stock `MyLauncher.apk`, auto-launched the input probe, and confirmed app-level hardware key delivery. V10 proved the Rockbox boot/autolaunch path but crashed after launch. V11 added marker logging and proved the blocker was native library loading for `/system/app/Rockbox.apk`. V12 installed the required Rockbox native bootstrap libraries into `/system/lib` and reached native `main()`, but rendered a corrupt repeated display. V13 forced portrait, left the stock UI sideways after crash, and used a 320-pixel-wide native framebuffer that conflicted with the existing 480-wide default config. V14 restores landscape and targets 480x360.
 
-The superseded v1/v2/v3/v4/v5/v6 prototype packages must not be used again. V7, V8, and V9 are validated and physically passed. V10, V11, and V12 are useful historical Rockbox diagnostics but should not be reflashed as the next test. V13 is the current flash candidate.
+The superseded v1/v2/v3/v4/v5/v6 prototype packages must not be used again. V7, V8, and V9 are validated and physically passed. V10, V11, V12, and V13 are useful historical Rockbox diagnostics but should not be reflashed as the next test. V14 is the current flash candidate.
 
 ```text
-12_build_outputs/y2-rockbox-system-prototype-rom-v13-display.zip
+12_build_outputs/y2-rockbox-system-prototype-rom-v14-landscape.zip
 ```
 
-V13 preserves stock `MyLauncher.apk`, keeps the delayed Rockbox auto-launch path, installs `/lib/librockbox.so` and `/lib/libmisc.so` alongside `/app/Rockbox.apk`, and rebuilds Rockbox as 320x480 portrait with display/surface marker logging.
+V14 preserves stock `MyLauncher.apk`, keeps the delayed Rockbox auto-launch path, installs `/lib/librockbox.so` and `/lib/libmisc.so` alongside `/app/Rockbox.apk`, rebuilds Rockbox as 480x360 landscape, and keeps display/surface marker logging.
 
 ## Current Flash Candidate
 
 Prototype zip:
 
 ```text
-12_build_outputs/y2-rockbox-system-prototype-rom-v13-display.zip
+12_build_outputs/y2-rockbox-system-prototype-rom-v14-landscape.zip
 ```
 
 SHA-256:
 
 ```text
-80C88C1FF7772AC604C33F7F3D637D595FB67D4A13CE0322A54DC4E2BC11F32B
+FEAFC0A013402EE9F6B8B4131FE4DD7C5A286AFCFDB699F11F71DA900BA055EC
 ```
 
 Validation report:
 
 ```text
-00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_VALIDATION.md
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_VALIDATION.md
 ```
 
 Validation result:
@@ -51,10 +51,10 @@ Official stock `system.img` SHA-256:
 CA05F82CBB5374DC8C41163AA8C7276DE2F8AF4C56D7ADA7B6F2C581330A8455
 ```
 
-V13 prototype `system.img` SHA-256:
+V14 prototype `system.img` SHA-256:
 
 ```text
-80F266928042C7A77B59FAA261ABFBF9B8F41BAB668C08FF746DBFAB6A87E0CD
+FB176E566846310B9F1CA46960B3D91B3C963E2F70456FFE68E33A8F32FF3423
 ```
 
 Injected system files:
@@ -65,11 +65,11 @@ Injected system files:
 /lib/libmisc.so
 ```
 
-Expected V13 physical marker:
+Expected V14 physical marker:
 
 ```text
-F:\y2_rockbox_v13_display_marker.txt
-F:\Android\data\org.rockbox\files\y2_rockbox_v13_display_marker.txt
+F:\y2_rockbox_v14_landscape_marker.txt
+F:\Android\data\org.rockbox\files\y2_rockbox_v14_landscape_marker.txt
 ```
 
 Physical V9 result:
@@ -143,9 +143,15 @@ Interpretation: the native-library blocker is fixed. The next blocker is display
 
 ## V13 Finding
 
-V13 is built and validated offline as the next physical test candidate. It keeps the marker instrumentation, uses `y2_rockbox_v13_display_marker.txt`, rebuilds Rockbox as 320x480 portrait, and changes the Java framebuffer bridge to copy from a fixed 320x480 RGB565 source bitmap and scale/center into the Android surface.
+V13 was physically flashed and failed. It launched Rockbox, but forced the device UI sideways and Android reported `Unfortunately, Rockbox has stopped`. The marker reached `native main begin`, created a framebuffer, and logged `displayMetrics=360x480` and `surface=360x480 native=320x480 dst=20,0-340,480`, but did not capture a first framebuffer update before process death.
 
-The immediate physical success criterion is a readable Rockbox UI. If the display is still corrupt, preserve the marker and inspect `RockboxFramebuffer:constructed`, `RockboxFramebuffer:surfaceChanged`, and `RockboxFramebuffer:firstUpdate` lines for the actual Android display/surface size.
+Interpretation: the forced portrait setting caused the sideways stock UI state, and the 320-pixel-wide native framebuffer conflicted with the existing default `ui viewport: 6,3,468,354` config.
+
+## V14 Finding
+
+V14 is built and validated offline as the next physical test candidate. It uses `y2_rockbox_v14_landscape_marker.txt`, restores landscape orientation, rebuilds Rockbox as 480x360, keeps the scale/center framebuffer bridge, and starts only after external storage is mounted/readable/writable.
+
+The immediate physical success criterion is that the stock UI is not left sideways after Rockbox launch/crash. If Rockbox still crashes, preserve the marker and inspect `RockboxFramebuffer:firstUpdate` and `UNCAUGHT_EXCEPTION` lines.
 
 ## V6 Finding
 

@@ -2,9 +2,87 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-14 - V14 Landscape Stability Prototype Built And Validated
+
+Status: V14 is the next flash candidate
+
+V13 physical result:
+
+- User flashed `12_build_outputs/y2-rockbox-system-prototype-rom-v13-display.zip`.
+- Device booted to stock UI, then Rockbox auto-launched.
+- Rockbox forced the display sideways; after Rockbox crashed, the stock UI also remained sideways.
+- Android reported `Unfortunately, Rockbox has stopped`.
+- Marker files were preserved:
+  - `Progress logs/y2_rockbox_v13_display_marker_physical_root.txt`
+  - `Progress logs/y2_rockbox_v13_display_marker_physical_app.txt`
+
+V13 marker result:
+
+- External storage was mounted, but `.rockbox` did not exist before extraction.
+- Rockbox started anyway after the old 10-second `.rockbox` wait.
+- `System.loadLibrary rockbox success`
+- `extract complete`
+- `native main begin`
+- `RockboxFramebuffer:constructed displayMetrics=360x480 densityDpi=160 density=1.0`
+- `RockboxFramebuffer:surfaceChanged format=4 surface=360x480 native=320x480 dst=20,0-340,480`
+- No `RockboxFramebuffer:firstUpdate` line was captured before process death.
+
+Interpretation:
+
+- V13's forced portrait orientation caused the device-wide sideways display state.
+- V13's 320x480 native framebuffer conflicted with the existing default config viewport `468x354`, which is too wide for a 320-pixel framebuffer and is a credible native-start crash cause.
+- The `.rockbox` pre-check was misleading because resources can be extracted into `.rockbox`; its absence before extraction should not force a failure or long delay.
+
+V14 changes:
+
+- Restored Android activity orientation to landscape.
+- Rebuilt Rockbox Android target 201 as 480x360.
+- Updated `RockboxFramebuffer` constants to 480x360 while keeping the V13 scale/center draw path.
+- Changed marker filename to `y2_rockbox_v14_landscape_marker.txt`.
+- Replaced the `.rockbox` startup wait with a mounted/readable/writable external-storage gate.
+- If storage is unavailable after the wait, V14 logs and exits instead of starting native code.
+
+Artifacts:
+
+- Flash-ready package:
+  - `12_build_outputs/y2-rockbox-system-prototype-rom-v14-landscape.zip`
+  - SHA-256: `FEAFC0A013402EE9F6B8B4131FE4DD7C5A286AFCFDB699F11F71DA900BA055EC`
+- APK:
+  - `12_build_outputs/rockbox-android-y2-v14/rockbox-y2-v14-landscape.apk`
+  - SHA-256: `57513449A2B9B884D0E1551097E97C9D36D486966DC4627A787F4A0D99D9F273`
+- Rockbox resource zip:
+  - `12_build_outputs/rockbox-android-y2-v14/rockbox-y2-v14-landscape.zip`
+  - SHA-256: `42E8DADF0ABBE6DC3FE37B9A8A9A11E3A60E9ED032CB1F0EFCF3E5C87BFFD474`
+
+Validation:
+
+- Added build note:
+  - `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_BUILD.md`
+- Added validation report:
+  - `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_VALIDATION.md`
+- Validator result:
+  - valid Y2 package shape: true
+  - Y2 SP Flash config matches expected full-restore plan: true
+  - changed files vs official: `system.img`
+  - changed critical files vs official: none
+- V14 `system.img` SHA-256:
+  - `FB176E566846310B9F1CA46960B3D91B3C963E2F70456FFE68E33A8F32FF3423`
+- Sparse check reported `has_fill_chunks: false`.
+- `e2fsck -n -f` passed on the modified raw system image.
+- Dumped `/app/Rockbox.apk`, `/lib/librockbox.so`, and `/lib/libmisc.so` from the raw system image matched the source APK/library hashes.
+- `aapt dump xmltree` reports `screenOrientation=0`, Android's landscape constant.
+
+Next physical test:
+
+- Flash V14, then after launch connect USB storage and preserve:
+  - `F:\y2_rockbox_v14_landscape_marker.txt`
+  - `F:\Android\data\org.rockbox\files\y2_rockbox_v14_landscape_marker.txt`
+- Expected first pass condition: stock UI is not left sideways after Rockbox launch/crash.
+- If readable, begin key/storage/audio testing.
+
 # 2026-07-14 - V13 Display Prototype Built And Validated
 
-Status: V13 is the next flash candidate
+Status: physically failed; superseded by V14 landscape build
 
 V12 physical result:
 

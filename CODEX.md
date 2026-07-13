@@ -48,8 +48,8 @@ Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
 Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
-Current package candidate: 12_build_outputs/y2-rockbox-system-prototype-rom-v13-display.zip
-Known latest blocker: V12 reached native Rockbox main and framebuffer attach, but rendered a repeated striped/grid display
+Current package candidate: 12_build_outputs/y2-rockbox-system-prototype-rom-v14-landscape.zip
+Known latest blocker: V13 forced portrait, left the stock UI sideways after crash, and used a 320-pixel-wide native framebuffer that conflicted with the existing 480-wide default config
 ```
 
 Keycodes to target:

@@ -2,9 +2,37 @@
 
 Newest updates go at the top of this file.
 
-## 2026-07-14 - V13 Display Prototype Ready
+## 2026-07-14 - V14 Landscape Prototype Ready
 
 Status: next flash candidate
+
+Completed:
+- Physically tested V13 and preserved the marker files as:
+  - `Progress logs/y2_rockbox_v13_display_marker_physical_root.txt`
+  - `Progress logs/y2_rockbox_v13_display_marker_physical_app.txt`
+- Confirmed V13 forced portrait: Android reported `displayMetrics=360x480` and `surface=360x480`.
+- Confirmed V13 entered native `main()`, attached a 320x480 framebuffer, then crashed before the first framebuffer update marker.
+- Identified a likely V13 crash contributor: the default config still used `ui viewport: 6,3,468,354`, invalid for a 320-pixel-wide native framebuffer.
+- Restored landscape orientation and rebuilt Rockbox target 201 as 480x360 for V14.
+- Replaced the `.rockbox` startup wait with an external-storage readiness gate.
+- Built and validated `12_build_outputs/y2-rockbox-system-prototype-rom-v14-landscape.zip`.
+
+Next:
+- Flash V14.
+- Preserve `y2_rockbox_v14_landscape_marker.txt` from exposed storage.
+- First success criterion: stock UI is no longer left sideways after Rockbox launch/crash.
+- Second success criterion: readable Rockbox UI.
+- If readable, test Y2 key handling, storage browsing, and first audio playback.
+- If it still crashes, inspect whether V14 reaches `RockboxFramebuffer:firstUpdate` or records `UNCAUGHT_EXCEPTION`.
+
+Public-readiness direction:
+- Do not build a custom flasher yet.
+- First public path should be a user-side patcher/packager that takes an official Y2 firmware package supplied by the user, verifies it, injects Rockbox, and emits a validated package.
+- Avoid redistributing vendor firmware and avoid local usernames/personal identity in generated docs and artifacts.
+
+## 2026-07-14 - V13 Display Prototype Ready
+
+Status: physically failed; superseded by V14 landscape build
 
 Completed:
 - Physically tested V12 and preserved the marker files as:

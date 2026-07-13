@@ -21,7 +21,8 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - V10 physically proved the Rockbox boot/autolaunch path but crashed after launch with Android reporting `Unfortunately, Rockbox has stopped`.
 - V11 physically confirmed the Rockbox activity/service launch path, then failed at `System.loadLibrary("rockbox")` because Android searched `/vendor/lib` and `/system/lib` and did not find `librockbox.so`.
 - V12 physically passed the native-library test: Rockbox loaded `librockbox.so`, extracted resources, entered native `main()`, and attached the framebuffer. The visible output was a repeated striped/grid display, indicating a framebuffer geometry/surface mismatch.
-- Current flash-ready diagnostic package is `12_build_outputs/y2-rockbox-system-prototype-rom-v13-display.zip`; it rebuilds Rockbox as 320x480 portrait and adds display/surface marker logging.
+- V13 physically failed after forcing portrait: Rockbox launched, but the device UI stayed sideways after the crash and the marker showed a 320x480 native framebuffer against a 360x480 Android surface.
+- Current flash-ready diagnostic package is `12_build_outputs/y2-rockbox-system-prototype-rom-v14-landscape.zip`; it restores landscape, rebuilds Rockbox as 480x360, and changes launch gating to wait for mounted external storage instead of pre-existing `.rockbox`.
 - Y2 button keycodes and storage roots are documented.
 - Rockbox flashing, bootloader unlocks, and real-device `/proc` writes are not approved.
 - Key handling, storage browsing, and audio playback validation remain blocked until the Rockbox display is readable.
@@ -45,6 +46,8 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - V12 validation: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V12_SYSTEM_LIBS_VALIDATION.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V12_SYSTEM_LIBS_VALIDATION.md)
 - V13 Rockbox display build: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_BUILD.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_BUILD.md)
 - V13 validation: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_VALIDATION.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_VALIDATION.md)
+- V14 Rockbox landscape build: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_BUILD.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_BUILD.md)
+- V14 validation: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_VALIDATION.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_VALIDATION.md)
 - Public install strategy: [00_project_docs/PUBLIC_INSTALL_STRATEGY.md](00_project_docs/PUBLIC_INSTALL_STRATEGY.md)
 - Repository layout: [00_project_docs/REPO_LAYOUT.md](00_project_docs/REPO_LAYOUT.md)
 - Y1 source review: [00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md](00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md)
