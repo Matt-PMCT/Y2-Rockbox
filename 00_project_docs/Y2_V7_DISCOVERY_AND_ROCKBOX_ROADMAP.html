@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Y2 Rockbox Discovery and Roadmap</title>
+  <style>
+    :root {
+      --ink: #16212f;
+      --muted: #5c6876;
+      --line: #d9e0e8;
+      --paper: #f7f4ef;
+      --panel: #ffffff;
+      --blue: #256f9c;
+      --green: #217a55;
+      --amber: #a15c13;
+      --red: #a23b3b;
+      --shadow: 0 18px 50px rgba(22, 33, 47, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    header {
+      min-height: 68vh;
+      display: grid;
+      align-items: end;
+      padding: 48px 24px 34px;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(10, 19, 30, 0.92), rgba(10, 19, 30, 0.54)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='850' viewBox='0 0 1400 850'%3E%3Crect width='1400' height='850' fill='%2323323d'/%3E%3Cg transform='translate(205 95)'%3E%3Crect x='0' y='0' width='340' height='660' rx='44' fill='%230d1219'/%3E%3Crect x='31' y='42' width='278' height='486' rx='12' fill='%231c252d'/%3E%3Crect x='64' y='88' width='212' height='58' rx='8' fill='%233a4650'/%3E%3Crect x='64' y='168' width='212' height='28' rx='6' fill='%235a6772'/%3E%3Crect x='64' y='218' width='212' height='28' rx='6' fill='%235a6772'/%3E%3Crect x='64' y='268' width='212' height='28' rx='6' fill='%235a6772'/%3E%3Ccircle cx='170' cy='590' r='46' fill='%232e3a43'/%3E%3Ccircle cx='170' cy='590' r='21' fill='%236d7a84'/%3E%3C/g%3E%3Cg transform='translate(620 155)' opacity='.95'%3E%3Crect width='560' height='420' rx='22' fill='%23f5f7f8'/%3E%3Crect x='36' y='42' width='210' height='24' rx='6' fill='%23256f9c'/%3E%3Crect x='36' y='92' width='488' height='58' rx='10' fill='%23dfe8ef'/%3E%3Crect x='36' y='176' width='144' height='88' rx='12' fill='%23cfe5d9'/%3E%3Crect x='208' y='176' width='144' height='88' rx='12' fill='%23f0dfc7'/%3E%3Crect x='380' y='176' width='144' height='88' rx='12' fill='%23dce0ea'/%3E%3Crect x='36' y='304' width='488' height='34' rx='8' fill='%23d9e0e8'/%3E%3Crect x='36' y='356' width='328' height='18' rx='5' fill='%23aeb9c4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+    }
+
+    .kicker {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      color: #b8d9ea;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 0;
+      font-size: clamp(42px, 7vw, 86px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 22px 0 0;
+      font-size: 19px;
+      color: #dce6ed;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 36px));
+      margin: -34px auto 80px;
+    }
+
+    section {
+      margin: 0 0 28px;
+      padding: 30px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    p { margin: 0 0 14px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tile {
+      min-height: 132px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: #fbfcfd;
+    }
+
+    .tile strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .tile span, li, .note {
+      color: var(--muted);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border: 1px solid currentColor;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pass { color: var(--green); background: #edf8f2; }
+    .next { color: var(--blue); background: #eef7fb; }
+    .risk { color: var(--amber); background: #fff7ea; }
+    .stop { color: var(--red); background: #fff1f1; }
+
+    ol, ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+
+    li { margin: 8px 0; }
+
+    code {
+      padding: 2px 5px;
+      background: #eef1f4;
+      border: 1px solid #d8e0e7;
+      color: #223242;
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    .roadmap {
+      display: grid;
+      gap: 12px;
+      counter-reset: step;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: #fbfcfd;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      color: #fff;
+      background: var(--blue);
+      font-weight: 800;
+    }
+
+    .decision {
+      border-left: 6px solid var(--blue);
+    }
+
+    footer {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto 46px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 820px) {
+      header { min-height: 64vh; padding-top: 34px; }
+      main { width: min(100% - 24px, 1120px); }
+      section { padding: 22px; }
+      .grid, .two { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 1fr; }
+      h1 { font-size: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <p class="kicker">Innioasis Y2 Rockbox Port</p>
+      <h1>V7 proved firmware-level Android app injection works.</h1>
+      <p>The Y2 can boot stock firmware with a system probe APK added, receive boot-completed events, and write to exposed storage. The project now moves from "can we flash a harmless app?" to "how do we safely launch and integrate Rockbox?"</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>What We Just Proved</h2>
+      <div class="grid">
+        <div class="tile">
+          <span class="status pass">Passed</span>
+          <h3>V7 booted stock UI</h3>
+          <span>The device reached the normal Innioasis interface after flashing a modified Y2 firmware package.</span>
+        </div>
+        <div class="tile">
+          <span class="status pass">Passed</span>
+          <h3>System app ran on boot</h3>
+          <span><code>org.y2rockbox.probe</code> received <code>BOOT_COMPLETED</code> and wrote markers at boot start, 15 seconds, and 60 seconds.</span>
+        </div>
+        <div class="tile">
+          <span class="status pass">Passed</span>
+          <h3>Storage write confirmed</h3>
+          <span><code>F:\y2_probe_v7_boot_marker.txt</code> appeared at the exposed storage root with <code>externalState=mounted</code>.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="decision">
+      <h2>Do We Need Rockbox On The Main Menu?</h2>
+      <p>We need a reliable user launch path for Rockbox. That could be a stock main-menu entry, a boot-time launcher choice, an auto-start behavior, or a later controlled launcher replacement. It does not have to start as a risky full replacement of the Innioasis launcher.</p>
+      <p>The current target is narrower: prove that a firmware-installed system app can open its own UI while the stock launcher remains unchanged. Once that is proven, we can decide the least invasive permanent launch path.</p>
+      <div class="grid two">
+        <div class="tile">
+          <span class="status next">Current V8 Probe</span>
+          <h3>Auto-launch without launcher patching</h3>
+          <span>V8 preserves stock <code>MyLauncher.apk</code>, logs to <code>y2_probe_v8_launch_marker.txt</code>, then attempts to open the probe UI after roughly 60 seconds.</span>
+        </div>
+        <div class="tile">
+          <span class="status risk">Later Decision</span>
+          <h3>Main-menu integration</h3>
+          <span>A permanent Rockbox menu entry probably requires modifying launcher behavior or using an Android launcher-selection flow. V6 showed replacing <code>MyLauncher.apk</code> is high risk, so this stays gated.</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Current Probe Ladder</h2>
+      <div class="roadmap">
+        <div class="step">
+          <div>
+            <h3>V7: boot-log system app</h3>
+            <p><span class="status pass">Done</span></p>
+            <p>Confirmed firmware injection, boot receiver, and shared-storage writes with stock launcher untouched.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>V8: auto-launch system app</h3>
+            <p><span class="status next">Built offline</span></p>
+            <p>Package: <code>12_build_outputs/y2-probe-system-prototype-rom-v8-autolaunch.zip</code>. This tests UI launch after boot without changing the stock main menu.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>Launch-path probe</h3>
+            <p><span class="status risk">Not started</span></p>
+            <p>If V8 opens reliably, test a controlled user-facing launch path. Options include a safer intent bridge, a minimal launcher hook, or a Rockbox-as-default-app flow. No launcher replacement until the failure mode is understood.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>Rockbox Android baseline</h3>
+            <p><span class="status risk">Pending</span></p>
+            <p>Build a Y2-specific Android Rockbox APK with Y1 hazards removed: no root assumption, no unsafe HOME intent by default, correct storage roots, and a Y2 keymap.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>Rockbox firmware package</h3>
+            <p><span class="status stop">Gated</span></p>
+            <p>Only after the baseline APK launches, plays audio, scans storage, handles buttons, and exits/reboots cleanly should we package Rockbox into <code>/system/app</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Y2-Specific Features You Want</h2>
+      <div class="grid">
+        <div class="tile">
+          <h3>Hold / lock button</h3>
+          <span>This belongs in the Rockbox input layer after baseline key capture is proven. We need to identify the exact key event or GPIO behavior for the Y2 hold/lock control before mapping it.</span>
+        </div>
+        <div class="tile">
+          <h3>Wake with center click</h3>
+          <span>This likely needs Android wake/keyguard behavior plus Rockbox input handling. It should be tested after the Rockbox APK can run as a foreground app and receive center-click events reliably.</span>
+        </div>
+        <div class="tile">
+          <h3>Finite menu scrolling</h3>
+          <span>This is a Rockbox UI behavior change: stop at the first/last item instead of wrapping. It is a software patch, but it should be made after the Y2 keymap is stable.</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How We Ensure Rockbox Works On Y2</h2>
+      <ul>
+        <li>Keep official stock restore available and verified before every physical flash.</li>
+        <li>Change only <code>system.img</code> for app-level prototypes; avoid preloader, boot, recovery, MBR/EBR, and other critical partitions.</li>
+        <li>Preserve stock <code>MyLauncher.apk</code> until there is a proven, tested reason to touch it.</li>
+        <li>Use physical probes to prove one capability at a time: boot, launch, storage, keys, audio, sleep/wake, exit/recovery.</li>
+        <li>Build Rockbox as an Android-hosted app first. Bare-metal firmware or boot-chain work is not the current path.</li>
+        <li>Only flash a Rockbox-bearing package after the same package validator reports valid Y2 shape and no unexpected critical-file changes.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Roadmap To A Rockbox Flash</h2>
+      <ol>
+        <li>Physical-test V8: confirm stock UI boots, the probe UI opens automatically, and <code>y2_probe_v8_launch_marker.txt</code> appears.</li>
+        <li>Use the probe UI to capture Y2 button events, including center click and hold/lock behavior if visible to Android.</li>
+        <li>Build a Y2-targeted Rockbox Android APK that launches manually in the same way the probe launches.</li>
+        <li>Patch Y2-specific input: wheel direction, center click, back/menu behavior, hold/lock, and wake behavior.</li>
+        <li>Patch storage discovery so Rockbox sees internal storage and microSD consistently.</li>
+        <li>Patch UI behavior such as non-wrapping menu navigation after input is stable.</li>
+        <li>Test audio playback, media scanning, sleep/wake, USB reconnect, and clean exit back to stock UI.</li>
+        <li>Package Rockbox as a system app using the V7/V8-style firmware path, still avoiding critical partitions.</li>
+        <li>Only then decide the permanent launch integration: stock menu entry, boot-time default, launcher selection, or a carefully audited launcher patch.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    Generated 2026-07-13. Source notes: <code>PROGRESS.md</code>, <code>Y2_FIRMWARE_FLASH_RUNBOOK.md</code>, and V7/V8 validation outputs.
+  </footer>
+</body>
+</html>

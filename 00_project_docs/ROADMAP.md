@@ -2,6 +2,27 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-13 - V8 Proved Auto-Launch; Input Capture Is Next
+
+Status: launch path proven; Rockbox still gated by input
+
+Completed:
+- Physically flashed `12_build_outputs/y2-probe-system-prototype-rom-v8-autolaunch.zip`.
+- Confirmed the Y2 boots through the normal startup animation and reaches the stock UI.
+- Confirmed the injected system probe receives boot flow and opens its own foreground UI after the 60-second boot marker.
+- Confirmed `F:\y2_probe_v8_launch_marker.txt` contains `BOOT_COMPLETED:start`, `BOOT_COMPLETED:15s`, `BOOT_COMPLETED:60s`, `BootLogService:launchActivity`, and `MainActivity:onCreate`.
+- Confirmed `/storage/sdcard0` is visible, readable, and reported writable from the probe.
+
+Important finding:
+- V8 is a major breakthrough because it proves a stock-preserving firmware package can create a user-visible app launch path without replacing stock `MyLauncher.apk`.
+- Hardware input remains unresolved. Buttons and wheel movement did not visibly reach the simple probe activity's key logger.
+
+Next:
+- Build a V9 input-capture probe before any Rockbox package.
+- V9 should log input to storage and keep results visible without scrolling.
+- Test stock-style key handling, media-button paths, focus/window flags, and lower-level event options.
+- Keep Rockbox flashing blocked until Y2 input capture is proven.
+
 ## 2026-07-13 - Proceed With Firmware Flashing While Preserving ADB Option
 
 Status: firmware path active; ADB opportunistic

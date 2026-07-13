@@ -2,9 +2,131 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-13 - V8 Auto-Launch Probe Physically Passed
+
+Status: major physical validation passed; next blocker is input capture
+
+Physical V8 result:
+- User flashed `12_build_outputs/y2-probe-system-prototype-rom-v8-autolaunch.zip`.
+- Device showed normal startup animation, bright Innioasis logo, dim logo, then booted into the stock UI.
+- Device performed the normal file scan after boot.
+- After the delayed boot service path, the probe activity opened automatically.
+- The visible activity title was `Y2 V8 Launch / Key / Storage Probe`.
+- The activity was sideways/rotated relative to the Y2 screen, but readable.
+- The stock UI and storage behavior remained intact.
+- The probe screen reported:
+  - `Environment external: /storage/sdcard0`
+  - `/storage/sdcard0 exists=true directory=true canRead=true canWriteReported=true`
+  - root entries included `LOST.DIR`, `Music`, `Podcasts`, and `Ringtones`
+- USB mass storage exposed:
+  - `F:\` as the internal/shared storage containing `y2_probe_v8_launch_marker.txt`
+  - `G:\` as the microSD volume containing the earlier `probe.apk`
+- `F:\y2_probe_v8_launch_marker.txt` was present, length 2324 bytes.
+
+Marker contents confirmed:
+- `BOOT_COMPLETED:start`
+- `BOOT_COMPLETED:15s`
+- `BOOT_COMPLETED:60s`
+- `BootLogService:launchActivity`
+- `MainActivity:onCreate`
+- package `org.y2rockbox.probe`
+- Android SDK `19`
+- `externalState=mounted`
+
+Important interpretation:
+- V8 proves a stock-preserving Y2 firmware package can install a harmless system app, receive `BOOT_COMPLETED`, write shared-storage markers, and auto-launch its own foreground UI after boot.
+- This is the first confirmed user-visible launch path for a firmware-installed Y2 app without replacing stock `MyLauncher.apk`.
+- This materially advances the Rockbox path: the project now has a proven app launch mechanism to build on.
+- Hardware key capture is not solved yet. Pressing buttons and rotating the wheel while the probe was focused did not visibly update the key log, and the screen could not be scrolled by buttons or touch.
+- The power/lock button still turned the display off and woke it, so stock display power behavior survived the V8 prototype.
+
+Next work item:
+- Build a V9 input-capture probe rather than jumping straight to Rockbox.
+- V9 should avoid requiring scroll/touch, keep all useful results visible near the top of the screen, and write key/input observations to storage.
+- Investigate whether Y2 hardware controls require stock-style activity integration, media-button receiver handling, focus/window flag changes, key-layout changes, or a lower-level event read path.
+- Keep Rockbox flashing blocked until the input path is proven.
+
+## 2026-07-13 - V8 Auto-Launch Probe Built and Validated Offline
+
+Status: ready for optional next physical flash test after stock restore readiness
+
+V8 summary:
+- Updated the Y2 probe APK to write `y2_probe_v8_launch_marker.txt`.
+- The boot service still logs boot start, 15 seconds, and 60 seconds.
+- After the 60-second marker, the service attempts to start `org.y2rockbox.probe.MainActivity` with `FLAG_ACTIVITY_NEW_TASK`.
+- V8 does not replace stock `MyLauncher.apk`.
+- V8 injects only `/app/Y2Probe.apk` into `system.img`.
+- Built `12_build_outputs/y2-probe-system-prototype-rom-v8-autolaunch.zip`.
+- Revalidated the final V8 flash zip:
+  - valid Y2 package shape: true
+  - changed files vs official: `system.img`
+  - changed critical files vs official: none
+  - package SHA-256: `ED54CD2FA05BFDC394666E0734ED9FAD6660834EE5C73BDD387F5DA107FCEB81`
+  - system.img SHA-256: `2CA1C59D10DB0287D89C85BCA2C4163FDE708504E732181C6B21AE15922EA6F7`
+- Verified dumped V8 `Y2Probe.apk` matches the rebuilt probe APK:
+  - `47DE2B1D550DC0BF6B0A8477D5D15F8C0FF8B7D17F9F5F8445C2BEA3AB9C5024`
+- Verified dumped V8 `MyLauncher.apk` matches stock:
+  - `AD39091E24CB0542FFEBF0D2E922860B3A51EA13B5A2F95233FED159F62CB1BD`
+
+Next physical check:
+- Restore stock first if there is any doubt about current state.
+- Flash V8 only after stock boot/recovery confidence is confirmed.
+- Expected result: stock UI boots, then the probe UI opens automatically after roughly 60 seconds.
+- After USB mass storage reconnect, look for `y2_probe_v8_launch_marker.txt` at the root of the exposed storage.
+- Do not expect `E-book` to open the probe in V8; launcher exposure is intentionally not changed.
+
+## 2026-07-13 - V7 Boot-Log Probe Firmware Built and Validated
+
+Status: physical boot-log validation passed after stock restore
+
+Physical V7 result:
+- User flashed V7 after stock restore.
+- Device showed the Innioasis logo/startup animation, paused on the logo with the screen dimmed, then booted into the normal stock UI.
+- USB mass storage exposed two volumes as `F:\` and `G:\` on Windows.
+- `F:\y2_probe_v7_boot_marker.txt` was present at the root of the exposed internal/shared storage.
+- Marker contents confirmed `org.y2rockbox.probe` received `BOOT_COMPLETED` and wrote entries at boot start, 15 seconds, and 60 seconds with `externalState=mounted`.
+
+Interpretation:
+- V7 confirms a probe-only system APK can be injected into the Y2 firmware, survive flashing, boot with stock UI intact, receive `BOOT_COMPLETED`, and write to shared storage.
+- This is the first successful firmware-level prototype validation. Do not jump directly to a Rockbox flash; the next step should be a narrowly scoped launcher/app invocation experiment or another probe that preserves stock launcher behavior.
+
+Physical V6 result:
+- User reported V6 completed flashing, showed the Innioasis logo, then did not reach the normal UI.
+- Power button only lit the backlight briefly, and pinhole reset returned to the logo/startup sequence before sticking on the logo.
+- ADB checks with both local `adb.exe` copies returned no attached devices.
+- Passive Windows PnP check did not show a useful ADB/mass-storage/MediaTek interface while the device was in that state.
+
+Interpretation:
+- V6 should be treated as failed/superseded and should not be reflashed.
+- Because V6 replaced stock `MyLauncher.apk`, the likely failure area is Android userspace/package startup around the patched launcher/e-book APK, not the MediaTek boot chain.
+
+V7 summary:
+- Added a `BOOT_COMPLETED` receiver and short-lived boot-log service to the Y2 probe APK.
+- The probe now writes `y2_probe_v7_boot_marker.txt` to likely shared-storage paths when boot completes and when `MainActivity` opens.
+- Built `12_build_outputs/y2-probe-system-prototype-rom-v7-bootlog.zip`.
+- V7 does not replace stock `MyLauncher.apk`.
+- V7 injects only `/app/Y2Probe.apk` into `system.img`.
+- Verified dumped V7 `Y2Probe.apk` matches the rebuilt probe APK:
+  - `3332CEA117CDA42CF9AD874774D754FADAECEF618D64747041E9F6CA2AFE5E7A`
+- Verified dumped V7 `MyLauncher.apk` matches stock:
+  - `AD39091E24CB0542FFEBF0D2E922860B3A51EA13B5A2F95233FED159F62CB1BD`
+- Revalidated the final V7 flash zip:
+  - valid Y2 package shape: true
+  - changed files vs official: `system.img`
+  - changed critical files vs official: none
+  - package SHA-256: `EABDB7ED893FD78090F2DE403BFAACE01FD595DD8A51C78590D0D2D871558430`
+  - system.img SHA-256: `0AA60D1F060CE241F3230712C6B0476B3901B493FAF01A65E2CEC9CA5B6DD623`
+  - sparse `system.img` has no FILL chunks.
+
+Next physical check:
+- Restore stock first.
+- Flash V7 only after stock boot is confirmed.
+- After V7 boot and media scan, connect USB mass storage and look for `y2_probe_v7_boot_marker.txt` at the root of the exposed storage.
+- Do not expect `E-book` to open the probe in V7; launcher exposure is intentionally not changed.
+
 ## 2026-07-13 - V6 E-book Activity Probe Firmware Built and Validated
 
-Status: ready for next physical flash test
+Status: failed physical boot; superseded by V7
 
 Summary:
 - Investigated why V5 did not launch the probe from `E-book`.
@@ -30,13 +152,12 @@ Summary:
 
 Important interpretation:
 - V5 should be treated as superseded and not reflashed.
-- V6 is still probe-only, not Rockbox.
-- If V6 boots and `E-book` opens the probe, the next physical task is key/storage capture in the probe.
-- If V6 boots but still opens the stock e-book UI, the failure is likely Android package replacement/dex-cache/signature behavior rather than the patched code path itself.
+- V6 was probe-only, not Rockbox.
+- Physical V6 later hung at the Innioasis logo and is superseded by V7.
 
 Next work item:
-- Flash V6 using `00_project_docs/Y2_FIRMWARE_FLASH_RUNBOOK.md`.
-- After boot/media scan, select `E-book` and record whether the probe opens.
+- Do not flash V6 again.
+- Use the V7 boot-log probe package documented at the top of this file.
 
 ## 2026-07-13 - V5 E-book Probe Flash Booted But E-book Still Opens Stock Reader
 

@@ -6,7 +6,7 @@ This report is offline only. No device was connected and no write command was ex
 
 Do not use V5. A later offline audit found the V5 build script called `y2_sparse_compat.py` with the rewrite arguments in the wrong order. The V5 raw filesystem contained the intended patched `MyLauncher.apk`, but the flash zip retained a stale sparse `system.img` from the base package. The physical V5 result matched that finding: the device booted but `E-book` still opened the stock e-book UI.
 
-Use `12_build_outputs/y2-probe-system-prototype-rom-v6-ebook-activity-probe.zip` instead.
+V6 was later superseded after a physical logo-hang boot failure. Use `12_build_outputs/y2-probe-system-prototype-rom-v7-bootlog.zip` instead.
 
 ## Result
 
