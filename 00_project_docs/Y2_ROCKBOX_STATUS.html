@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Y2 RockBox Project Status</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1f2933;
+      --muted: #64748b;
+      --line: #d8dee8;
+      --paper: #f8fafc;
+      --panel: #ffffff;
+      --navy: #152238;
+      --blue: #2563eb;
+      --cyan: #0891b2;
+      --green: #16805f;
+      --amber: #b7791f;
+      --red: #b42318;
+      --shadow: 0 18px 50px rgba(21, 34, 56, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(37, 99, 235, 0.08), transparent 28rem),
+        linear-gradient(315deg, rgba(8, 145, 178, 0.10), transparent 26rem),
+        var(--paper);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 22px 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 22px;
+      align-items: stretch;
+      min-height: 360px;
+      margin-bottom: 22px;
+    }
+
+    .hero-copy,
+    .hero-panel,
+    .card,
+    .timeline,
+    .callout {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(216, 222, 232, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: clamp(28px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -120px auto;
+      width: 260px;
+      height: 260px;
+      border: 34px solid rgba(37, 99, 235, 0.10);
+      transform: rotate(18deg);
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+      color: var(--navy);
+    }
+
+    .lede {
+      max-width: 740px;
+      margin: 24px 0 0;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: #405063;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      flex: 0 0 auto;
+    }
+
+    .dot.amber {
+      background: var(--amber);
+    }
+
+    .dot.red {
+      background: var(--red);
+    }
+
+    .hero-panel {
+      padding: 24px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 18px;
+      background: linear-gradient(180deg, #ffffff, #f2f7fb);
+    }
+
+    .device-visual {
+      min-height: 210px;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .player {
+      width: min(230px, 80%);
+      aspect-ratio: 7 / 10;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #19283f, #0f172a);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 22px 38px rgba(15, 23, 42, 0.28);
+      padding: 16px;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 16px;
+    }
+
+    .screen {
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.10), transparent),
+        #0b1220;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      padding: 14px;
+      color: #c8f3ff;
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .screen strong {
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .wheel {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: conic-gradient(from 45deg, #e5e7eb, #f8fafc, #d9e2ec, #f8fafc, #e5e7eb);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .wheel::before {
+      content: "";
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #18243a;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+    }
+
+    .legend {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .legend li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      padding: 22px;
+    }
+
+    .card h2,
+    .timeline h2,
+    .callout h2 {
+      margin: 0 0 14px;
+      color: var(--navy);
+      font-size: 1.22rem;
+      letter-spacing: 0;
+    }
+
+    .metric {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .metric strong {
+      font-size: 2.1rem;
+      line-height: 1;
+      color: var(--blue);
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    ul.clean {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    ul.clean li {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 10px;
+      align-items: start;
+      color: #3d4b5c;
+    }
+
+    ul.clean li::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .timeline {
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .step {
+      position: relative;
+      min-height: 156px;
+      padding: 16px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: var(--green);
+    }
+
+    .step.blocked::before {
+      background: var(--amber);
+    }
+
+    .step.future::before {
+      background: #94a3b8;
+    }
+
+    .step b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .step span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .callout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 22px;
+      padding: 24px;
+      background: linear-gradient(135deg, #ffffff, #f4fbff);
+    }
+
+    .next-list {
+      counter-reset: next;
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .next-list li {
+      counter-increment: next;
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .next-list li::before {
+      content: counter(next);
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #eef2f7;
+      color: #0f172a;
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    .footer {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .callout {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        padding: 18px 14px 36px;
+      }
+
+      .hero-copy,
+      .hero-panel,
+      .card,
+      .timeline,
+      .callout {
+        padding: 18px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .next-list li {
+        grid-template-columns: 32px 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <div>
+          <p class="eyebrow">Y2 RockBox project status</p>
+          <h1 id="page-title">Safe app-first Rockbox bring-up for the Innioasis Y2</h1>
+          <p class="lede">
+            The project has preserved the recovery-first path, imported the Y1 Rockbox Android source,
+            built a harmless Android 4.4 probe APK, confirmed the firmware contains PackageInstaller
+            and ADB-capable plumbing. The visible stock UI has now been inspected and does not expose
+            Developer Options, USB debugging, Security/Unknown sources, Applications, or a working APK
+            open trigger. Y1 research and the Y2 flashing tutorial now indicate the pinhole belongs to
+            the firmware restore/update lane, not normal app installation.
+          </p>
+        </div>
+        <div class="hero-meta" aria-label="Current status">
+          <span class="pill"><span class="dot"></span> Offline prep complete</span>
+          <span class="pill"><span class="dot amber"></span> Stock UI path ruled out</span>
+          <span class="pill"><span class="dot red"></span> No firmware writes</span>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Device summary">
+        <div>
+          <h2>Current Blocker</h2>
+          <p>
+            <code>probe.apk</code> is visible on internal storage and microSD, but stock File Manager
+            does not open PackageInstaller with center, right, or play/pause. Offline analysis confirms
+            PackageInstaller, Development Settings, and ADB-capable USB configs exist; the missing piece
+            is now a hidden or vendor-supported trigger, not a pinhole/reset procedure.
+          </p>
+        </div>
+        <div class="device-visual" aria-hidden="true">
+          <div class="player">
+            <div class="screen">
+              <strong>Y2 stock 3.1.7</strong>
+              <span>probe.apk prepared</span>
+              <span>PackageInstaller: no launch</span>
+              <span>Dev options: hidden</span>
+            </div>
+            <div class="wheel"></div>
+          </div>
+        </div>
+        <ul class="legend">
+          <li><span class="dot"></span><span>Storage placement works enough to see files.</span></li>
+          <li><span class="dot amber"></span><span>The File Manager APK-open route has failed.</span></li>
+          <li><span class="dot amber"></span><span>Settings exposes no visible ADB or unknown-sources controls.</span></li>
+          <li><span class="dot amber"></span><span>The pinhole is recovery/update relevant, not an APK install trigger.</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="grid" aria-label="Project facts">
+      <article class="card">
+        <h2>What Is Done</h2>
+        <div class="metric"><strong>10</strong><span>major documentation and prep items</span></div>
+        <ul class="clean">
+          <li>Created durable project docs, roadmap, safety notes, progress logs, and branch plan.</li>
+          <li>Imported the Y1 Rockbox Android fork as reference source under <code>11_rockbox_android</code>.</li>
+          <li>Documented Y1 hazards: root/SU calls, HOME intent, Y1 key swaps, and storage assumptions.</li>
+          <li>Built and signed the harmless probe APK for Android 4.4 / SDK 19.</li>
+          <li>Researched Y1 launch/install behavior and documented that it used Updater/flashing/ADB paths, not File Manager APK opening.</li>
+          <li>Documented Y1 dev-mode, hidden-route, standalone FileManager, and pinhole findings.</li>
+          <li>Prepared the next physical-session runbook and current Innioasis support email draft.</li>
+          <li>Recorded the 2026-07-13 stock UI inspection results.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>What Is Confirmed</h2>
+        <div class="metric"><strong>2</strong><span>storage locations tested</span></div>
+        <ul class="clean">
+          <li>Official Y2 firmware package and recovery-first documentation are preserved.</li>
+          <li>Y2 storage roots of interest remain <code>/storage/sdcard0</code> and <code>/storage/sdcard1</code>.</li>
+          <li>The probe APK has no root permission, no HOME category, and no firmware or partition behavior.</li>
+          <li>Internal storage and microSD can both hold visible <code>probe.apk</code> files.</li>
+          <li>Y2 <code>PackageInstaller.apk</code> accepts normal APK install intents for file/content APKs.</li>
+          <li>Y2 firmware includes exported Development Settings and ADB-capable USB init configs, but normal boot defaults to mass storage.</li>
+          <li>Visible Settings only shows limited storage/version information and USB storage mode.</li>
+          <li>The pinhole/reset step is documented for powered-off firmware restore/update, not normal Android app install.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>What Failed</h2>
+        <div class="metric"><strong>6</strong><span>File Manager open attempts</span></div>
+        <ul class="clean">
+          <li>Internal storage plus center, right, and play/pause did not launch PackageInstaller.</li>
+          <li>MicroSD plus center, right, and play/pause did not launch PackageInstaller.</li>
+          <li>No unknown-sources prompt appeared.</li>
+          <li>Filename length is no longer a likely cause because <code>probe.apk</code> also failed.</li>
+          <li><code>adb</code> is not currently available on this Windows PATH.</li>
+          <li>No visible build number, Developer Options, USB debugging, Security, Unknown sources, or Applications settings were found.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="timeline" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">Roadmap Snapshot</h2>
+      <div class="steps">
+        <div class="step">
+          <b>Phase 0</b>
+          <span>Safety and preservation are active. No device writes are justified.</span>
+        </div>
+        <div class="step">
+          <b>Phase 1</b>
+          <span>Y1 Android source, launch/install model, dev-mode clues, and pinhole role have been reviewed and documented.</span>
+        </div>
+        <div class="step blocked">
+          <b>Phase 2</b>
+          <span>Probe APK is ready, but visible stock UI exposes no install or ADB route.</span>
+        </div>
+        <div class="step future">
+          <b>Phase 3</b>
+          <span>Patch and build baseline Rockbox only after probe install, key, and storage results.</span>
+        </div>
+        <div class="step future">
+          <b>Phase 4+</b>
+          <span>Launcher/boot switching, lock behavior, wake, and volume long-press stay post-baseline.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="callout" aria-labelledby="next-title">
+      <div>
+        <h2 id="next-title">Next Safe Moves</h2>
+        <p>
+          The next work is support escalation and hidden-entrypoint research. Do not move to Rockbox,
+          launcher replacement, firmware updater paths, flashing, <code>/system</code>, or
+          <code>/proc/tpd_keys_enable</code>.
+        </p>
+        <p>
+          Y1 dual switching was an installed-system behavior, not File Manager APK opening. For Y2,
+          first prove app installation safely; boot behavior such as normal power-on to stock and
+          MENU-held power-on to Rockbox is a later integration problem.
+        </p>
+      </div>
+
+      <ol class="next-list">
+        <li>Send the updated Innioasis support email with the concrete 2026-07-13 UI findings.</li>
+        <li>Wait for Innioasis support or documented evidence of a hidden route to exported Settings/FileManager/PackageInstaller activities.</li>
+        <li>Install or locate Android SDK Platform Tools before any future ADB test.</li>
+        <li>If support provides an ADB route and ADB sees the Y2, install only the harmless probe with <code>adb install probe.apk</code>.</li>
+      </ol>
+    </section>
+
+    <p class="footer">
+      Generated from the project docs on 2026-07-13. Keep this page aligned with ROADMAP.md, PROGRESS.md, and SAFE_INSTALL_PATH_NOTES.md.
+    </p>
+  </main>
+</body>
+</html>

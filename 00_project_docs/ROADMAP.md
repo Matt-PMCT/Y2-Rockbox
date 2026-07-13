@@ -2,6 +2,444 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-13 - Proceed With Firmware Flashing While Preserving ADB Option
+
+Status: firmware path active; ADB opportunistic
+
+Decision:
+- Press on with the Y2 firmware-package path because Innioasis has explicitly denied third-party APK install support.
+- Keep ADB/PackageInstaller documented as a possible future lower-risk route if independent evidence appears later.
+- If ADB or PackageInstaller becomes available, use it for inspection and APK install before further firmware flashing.
+
+Next:
+- Continue from the current probe-firmware state.
+- Solve app exposure/launch from stock UI or a controlled firmware entrypoint.
+- Keep Rockbox blocked until the probe can launch and report key/storage behavior.
+
+## 2026-07-13 - Vendor Support Closed Normal APK Install Route
+
+Status: ADB/PackageInstaller path parked
+
+Support response:
+- Innioasis support replied on 2026-07-13 at 19:31 that they can only provide firmware for flashing and that the Y Player does not support installing other applications.
+- Follow-up support reply stated: `Y2 does not support downloading third-party apps in APK format.`
+
+Decision:
+- Stop waiting on vendor instructions for ADB, Developer Options, PackageInstaller, File Manager APK opening, or sideloading.
+- Treat stock APK installation as explicitly unsupported by the vendor.
+- Keep the route documented in case independent evidence appears later.
+- Continue the firmware-package path cautiously, with probe-only payloads before Rockbox.
+
+Next:
+- Solve probe exposure/launch from the stock UI or another controlled entrypoint.
+- Keep Rockbox firmware-package installation blocked until probe behavior is proven.
+
+## 2026-07-13 - Install Strategy Pivoted To Y2 Firmware Package
+
+Status: active primary path
+
+Decision:
+- Stop treating hidden ADB / PackageInstaller as the main blocker.
+- Use the official Innioasis Y2 firmware package plus recovery PDF as the stock restore basis.
+- Proceed with the same method class as Y1: a Y2-specific firmware/ROM package through the MediaTek restore lane.
+- Do not use any Y1 firmware payloads on Y2.
+
+Current target:
+- First modified package is the probe system-app prototype, not Rockbox.
+- Prototype folder: `12_build_outputs/y2-probe-system-prototype`.
+- Expected package diff: `system.img` only.
+- Critical restore files must remain byte-identical to official stock.
+
+Next:
+- Revalidate official stock package.
+- Revalidate probe prototype against official stock.
+- Prepare the physical flashing runbook around stock restore readiness and probe-only flash.
+- Plug in the Y2 only when ready to run the physical restore/probe session.
+
+## 2026-07-13 - APK Route Audit Completed
+
+Status: no APK load route found; support answer or backup path needed
+
+Completed:
+- Added `Y2_APK_LOAD_ROUTE_AUDIT.md`.
+- Confirmed Y1 updater APK install routes require ADB first.
+- Confirmed Y1 Fast Update is a rooted/system update path, not a stock APK sideload route.
+- Added validator exit gates for any package diff and critical package diff.
+- Added `Y2_PROJECT_STATUS_BRIEF.html`.
+
+Important finding:
+- Y2 has PackageInstaller and standalone MediaTek FileManager, but no reachable stock launch path has been found.
+- Powered-off preloader should not be confused with ADB; it is useful only for read-only backup/recovery planning.
+
+Next:
+- Wait for Innioasis support for a supported ADB/APK route, or proceed later with read-only MTKClient backup.
+- Keep firmware modification dry-run only until backup/restore confidence exists.
+
+## 2026-07-13 - Dry-Run Installer Analysis Advanced
+
+Status: offline safety tooling improved; no device write performed
+
+Completed:
+- Strengthened `00_tools/y2_firmware_validator.py` to inspect the Y2 SP Flash config as well as the firmware payload.
+- Confirmed `install_rom_sp_y2.xml` describes a full `format-download` / `FormatAll` restore flow.
+- Regenerated the Y2 firmware validation report with SP Flash config details and inert MTK offset-script preview lines.
+
+Important finding:
+- Copying the Y1 installer model means building a Y2-specific firmware-package/restore flow.
+- It does not solve APK sideloading by itself and should not be run until read-only backup/restore confidence exists.
+
+Next:
+- Use the analyzer as the base for future package-diff checks.
+- Refuse any prototype that changes preloader, MBR/EBR, `lk`, boot, or recovery unless there is an explicit reason and recovery path.
+- If Innioasis does not provide ADB/APK access, the next hardware step is still read-only MTKClient detection/backup, not flashing.
+
+## 2026-07-13 - Patched Rockbox APK Built In WSL
+
+Status: build complete; installation still blocked
+
+Completed:
+- WSL2 Ubuntu build environment is working.
+- Linux Android SDK/NDK tooling is installed.
+- Patched Rockbox source builds successfully.
+- APK and ZIP artifacts are stored in `12_build_outputs/rockbox-android-y2-wsl`.
+- Manifest safety check confirms no HOME launcher replacement and no superuser permission.
+
+Important finding:
+- Build-host blocker is resolved.
+- The remaining blocker is still installation access on stock Y2, not compilation.
+
+Next:
+- Do not install the Rockbox APK yet.
+- Continue waiting for Innioasis support or a proven harmless probe APK install route.
+- If no support response arrives, the next non-install hardware path is MTKClient read-only detection only.
+
+## 2026-07-13 - Powered-On Pinhole Press Exposed PreLoader Briefly
+
+Status: completed test; low-level reset path confirmed
+
+Completed:
+- Ran powered-on pinhole watch with USB storage off.
+- ADB stayed absent.
+- Windows briefly exposed `MediaTek PreLoader USB VCOM (Android) (COM7)` with `VID_0E8D&PID_2000`.
+
+Important finding:
+- The pinhole can trigger a short MediaTek PreLoader/VCOM window when pressed from powered-on state.
+- It is still not an Android ADB or APK install route.
+
+Next:
+- Do not run `adb install`.
+- Treat pinhole as a reset/preloader helper only.
+- Continue toward MTKClient read-only detection only if explicitly approved.
+
+## 2026-07-13 - Dedicated Pinhole Watch Did Not Expose USB Interface
+
+Status: completed test; no useful interface observed
+
+Completed:
+- Ran a powered-off pinhole-only USB watch.
+- ADB remained absent.
+- No MediaTek `VID_0E8D` interface appeared.
+- No File-CD/mass-storage interface appeared.
+
+Important finding:
+- Pinhole-only plug-in did not expose ADB or PreLoader/VCOM during this test.
+- The useful low-level path observed so far is powered-off button-held connection, not pinhole-only connection.
+
+Next:
+- Use the powered-off volume-button path if proceeding to MTKClient read-only detection.
+- Keep pinhole-only testing parked unless Innioasis support says it requires a different timing/sequence.
+
+## 2026-07-13 - Powered-Off Button Watch Found MediaTek PreLoader
+
+Status: completed test; useful low-level route found
+
+Completed:
+- Ran a powered-off button-held USB watch.
+- ADB remained absent.
+- Windows exposed `MediaTek USB Port (COM8)` with `VID_0E8D&PID_0003`.
+- Windows then exposed `MediaTek PreLoader USB VCOM (Android) (COM7)` with `VID_0E8D&PID_2000`.
+
+Important finding:
+- The powered-off path can reach MediaTek preloader/VCOM.
+- This supports the staged MTKClient read-only detection path.
+- It does not help normal APK install or ADB sideload.
+
+Next:
+- Keep install/flash blocked.
+- Use this only for a read-only MTKClient session after explicit approval.
+- If the pinhole was not separately tested, run a dedicated pinhole-only watch and record whether it exposes the same interface.
+
+## 2026-07-13 - Volume Up + Volume Down Plug-In Did Not Expose ADB
+
+Status: completed test; ADB still absent
+
+Completed:
+- Ran a 120-second watch during a Volume Up + Volume Down plug-in attempt.
+- Observed USB disconnect and reconnect.
+- Reconnected device remained `VID_0BB4&PID_0001` mass storage/File-CD Gadget.
+- ADB device list stayed empty.
+
+Important finding:
+- Powered-on button-held plug-in did not reveal an ADB interface.
+- It also did not reveal a MediaTek PreLoader/VCOM interface in Windows during the watch.
+
+Next:
+- If testing button-held USB states further, do it as a separate powered-off watch.
+- Do not treat the volume-button result as an install route.
+
+## 2026-07-13 - Storage-Off Reconnect Still Does Not Expose ADB
+
+Status: completed test; ADB still absent
+
+Completed:
+- User turned off USB storage mode, disconnected, and reconnected the powered-on Y2.
+- Checked ADB again with `adb devices -l` and `adb get-state`.
+- Checked Windows drive and USB device state.
+
+Important finding:
+- `F:` and `G:` remain as placeholders, but no filesystem, size, or free-space data is available.
+- Windows still sees `Linux File-CD Gadget USB Device` entries with no media/size.
+- ADB is still absent.
+
+Next:
+- Normal powered-on USB routes are exhausted unless Innioasis support provides a hidden setting/button/menu sequence.
+- The next technical path is the staged MTKClient read-only detection session, only if explicitly approved.
+- Keep app install and firmware write paths blocked.
+
+## 2026-07-13 - Powered-On USB Storage Does Not Expose ADB
+
+Status: completed test; still blocked for app install
+
+Completed:
+- Tested the Y2 while powered on and mounted as `F:\` internal storage and `G:\` microSD.
+- Confirmed both storage volumes are FAT32 and visible through USB mass storage.
+- Confirmed both `probe.apk` copies match the expected SHA-256.
+- Ran `adb devices -l`; no device was listed.
+- Ran `adb get-state`; returned no devices/emulators found.
+
+Important finding:
+- Active USB storage mode is not an ADB route.
+- The Y2 is currently visible to Windows as `USB Mass Storage Device / Linux File-CD Gadget`, not Android ADB.
+
+Next:
+- Stop USB storage on the Y2 or reconnect in a powered-on non-storage state, then rerun `adb devices -l`.
+- If ADB remains absent, use the separately staged MTKClient read-only detection plan only after explicit approval.
+- Do not run Rockbox install or firmware write steps.
+
+## 2026-07-13 - Offline Phase Complete Until Device Checks
+
+Status: waiting on physical Y2 for next confirmation
+
+Completed:
+- Local ADB tooling is installed and ready.
+- Hidden-entrypoint analysis is complete for the current firmware/source set.
+- Y2 firmware package validator exists and has validated the official 3.1.7 package in dry-run mode.
+- Validator now flags Y1 marker contamination before accepting a package as Y2-shaped.
+- Read-only backup plan and command sheet exist.
+- Rockbox Android source has been patched away from Y1-specific launcher/root/key assumptions.
+- Android NDK r10e and build-tools 19.1.0 are staged.
+- Rockbox `configure` now succeeds through standalone toolchain creation.
+
+Blocked:
+- ADB/install access is still not exposed by the stock Y2.
+- Rockbox APK installation remains blocked until a safe install route is proven.
+
+Next:
+- Plug in the Y2 while powered on and run ADB presence checks across normal, USB-storage, and post-eject states.
+- If ADB appears usable, test only `probe.apk`.
+- If ADB does not appear, decide whether to set up WSL/MSYS2 for APK build work first or schedule the explicitly approved MTKClient read-only backup session.
+
+## 2026-07-13 - Offline Fallback Work Completed
+
+Status: partially complete
+
+Completed:
+- Installed local Android SDK Platform Tools for future ADB checks.
+- Built and ran an offline hidden-entrypoint mapper.
+- Built and ran a dry-run Y2 firmware package validator.
+- Drafted the read-only MBR/EBR-aware backup plan.
+- Applied the first Y2 safety patch set to the local Rockbox Android source.
+
+Blocked:
+- A real Rockbox APK build needs a compatible MSYS/WSL/Linux `make` plus host compiler environment; SDK, build-tools 19.1.0, and NDK r10e are now staged locally.
+- ADB device checks still need the Y2 physically connected.
+
+Next:
+- Perform physical ADB checks with `00_tools/android-sdk/platform-tools/adb.exe` when the Y2 is available.
+- Prepare WSL/Linux or equivalent native build tooling for the patched Rockbox source.
+
+## 2026-07-13 - No Support Response Fallback Defined
+
+Status: active planning
+
+Completed:
+- Added `00_project_docs/NO_SUPPORT_RESPONSE_FALLBACK_PLAN.md`.
+- Defined a staged fallback if Innioasis does not provide ADB, Developer Options, or sideload instructions.
+
+Important finding:
+- The fallback should proceed from normal ADB checks, to hidden-entrypoint analysis, to dry-run updater validation, to read-only backup planning, and only then to modified firmware package prototyping.
+
+Next:
+- Install Android SDK Platform Tools for controlled ADB presence checks.
+- Build a dry-run Y2 updater/package validator before any firmware-level action.
+- Keep all real flashing blocked unless separately approved.
+
+## 2026-07-13 - Updater Route Assessed
+
+Status: candidate fallback path
+
+Completed:
+- Inspected the public Innioasis Updater source and release feeds.
+- Confirmed Y1 Rockbox first install is primarily a full firmware package flow using `rom.zip`, SP Flash Tool, and MTKClient-style flashing.
+- Confirmed the updater already has Y2 configuration for MT6582, `install_rom_sp_y2.xml`, and `rom_y2.zip` handling.
+
+Important finding:
+- A Y2 updater is feasible as a stock restore/package validation tool.
+- A Y2 Rockbox installer is not the same thing as an APK installer; it would mean creating and flashing a modified Y2 firmware package.
+
+Next:
+- Treat updater work as a fallback track, not the immediate first install path.
+- First useful artifact should be dry-run only: validate Y2 package contents, hashes, scatter, preloader, and planned partition writes.
+- Do not create or run a Rockbox flashing package until app-first options and read-only recovery/dump work are resolved.
+
+## 2026-07-13 - Y1 Research And Pinhole Role Clarified
+
+Status: active blocker
+
+Completed:
+- Researched Y1 Rockbox launch/update material for hidden ADB, dev-mode, APK-install, and button-route clues.
+- Rechecked Y2 launcher source for direct routes to Development Settings, PackageInstaller, secret-code testing, or standalone MediaTek FileManager.
+- Classified the Y2 pinhole/reset button as firmware-update/recovery relevant, not a normal Android app-install trigger.
+
+Important finding:
+- Y1 does not give us a clean "open APK from stock File Manager" model to copy.
+- The next real unblocker is likely an Innioasis support answer, a documented hidden route, or a safe way to invoke an already-present Android component.
+
+Next:
+- Wait for Innioasis support response on ADB, Developer Options, and supported APK sideload/install access.
+- Keep the probe APK blocked until a normal install trigger is found.
+- Do not use the pinhole for APK install testing.
+
+## 2026-07-13 - Stock UI Path Ruled Out
+
+Status: active blocker
+
+Completed:
+- Performed stock Y2 UI inspection on firmware 3.1.7.
+- Confirmed Settings opens but shows only a limited storage/version surface.
+- Confirmed no visible build number, Developer options, USB debugging, Security, Unknown sources, or Applications settings.
+- Confirmed USB storage mode exposes internal storage and microSD to the computer.
+- Confirmed the visible File Manager can browse both internal storage and microSD but cannot open `probe.apk`.
+- Confirmed PackageInstaller does not appear and no error message appears.
+
+Important finding:
+- The stock UI does not expose the Android install/ADB triggers that are present in the firmware offline.
+- The next route must come from Innioasis support, hidden activity/button-sequence discovery, or another normal Android trigger that does not require flashing or system writes.
+
+Next:
+- Send the Innioasis support email with the concrete UI findings.
+- Continue offline hidden-entrypoint research against stock launcher/settings/file-manager code.
+- Do not repeat the same File Manager or Settings checks unless new instructions or a new hidden path is found.
+
+## 2026-07-13 - Next Device Session Implementation Ready
+
+Status: waiting on physical Y2 interaction
+
+Completed:
+- Added a device-session runbook for Settings, Developer options, USB debugging, Unknown sources, standalone FileManager, PackageInstaller, ADB, and probe validation.
+- Added a current Innioasis support email draft focused on supported ADB/APK install access.
+- Prepared local `probe.apk` with recorded SHA-256.
+- Confirmed host ADB tooling is not currently available on PATH.
+
+Next:
+- Run the physical Y2 UI inspection from `00_project_docs/Y2_NEXT_DEVICE_SESSION_RUNBOOK.md`.
+- Install Android SDK Platform Tools or otherwise provide `adb.exe` before testing the ADB path.
+- Keep Rockbox blocked until the probe app installs and reports key/storage results.
+
+## 2026-07-12 - Y2 Firmware Deep Research Completed
+
+Status: documented
+
+Completed:
+- Added `00_project_docs/Y2_FIRMWARE_DEEP_RESEARCH.md`.
+- Inspected the official Y2 firmware package under `Y2`.
+- Unpacked boot/recovery ramdisks and confirmed ADB-capable USB init triggers exist.
+- Confirmed normal boot defaults to secure, non-debuggable, mass-storage-only USB.
+- Confirmed Settings contains exported Development Settings with a normal `enable_adb` flow.
+- Confirmed standalone MediaTek FileManager can dispatch file `ACTION_VIEW` intents.
+- Confirmed PackageInstaller accepts normal APK install intents.
+
+Important finding:
+- The firmware contains the components we need, but the reachable stock UI path is still missing.
+- The best next target is not flashing. It is reaching Development Settings, standalone MediaTek FileManager, or PackageInstaller through stock UI or supported ADB enablement.
+
+Next:
+- On-device, look specifically for About-device developer unlock, Developer options, USB debugging, Security/Unknown sources, USB connection settings, and a separate File Manager app.
+- Ask Innioasis support how to enable USB debugging/ADB or launch PackageInstaller/install a normal APK on Y2.
+- Keep firmware updater paths limited to recovery/update only.
+
+## 2026-07-12 - Vendor Flashing Tutorial Reviewed
+
+Status: documented
+
+Completed:
+- Reviewed `Flashing-tutorial-y2_v3.1.7-20260601.pdf`.
+- Added `00_project_docs/Y2_FLASHING_TUTORIAL_FINDINGS.md`.
+- Confirmed official Y2 firmware can be loaded with Innioasis Updater using the `y2_v3.1.7-20260601` zip.
+
+Important finding:
+- This is a full firmware formatting/updating path.
+- It does not provide ADB, USB debugging, PackageInstaller, or APK sideload guidance.
+- It strengthens the recovery picture but does not unblock the app-first probe path.
+
+Next:
+- Treat the tutorial as official firmware restore/update documentation only.
+- Ask Innioasis support for a supported Y2 ADB/USB-debugging/APK-install route.
+
+## 2026-07-12 - Y1 Launch/Install Research Completed
+
+Status: documented
+
+Completed:
+- Added `00_project_docs/Y1_LAUNCH_AND_INSTALL_FINDINGS.md`.
+- Confirmed Y1 Rockbox is an Android APK with launcher and HOME intent filters.
+- Confirmed Y1 manual install uses ADB/root/system-keylayout changes and `adb install`, not File Manager APK opening.
+- Confirmed public Y1 stock/Rockbox switching is an installed-system behavior, not an APK install trigger.
+- Confirmed Y2 `PackageInstaller.apk` can receive normal APK install intents.
+
+Important finding:
+- The Y2 File Manager test was a safe install-trigger experiment only.
+- The project should now search for a reachable Y2 stock UI or ADB path that invokes PackageInstaller.
+- The desired boot behavior, normal power-on to stock and MENU-held power-on to Rockbox, is a later boot/launcher integration goal and must not be attempted before recovery and safe install are proven.
+
+Next:
+- Inspect stock Y2 UI for a separate MediaTek FileManager, Security/Unknown sources, Developer options, USB debugging, and About-device developer unlock path.
+- If ADB becomes available, install only the harmless probe APK first.
+- Keep the first Y2 Rockbox APK blocked until probe install/key/storage checks are complete.
+
+## 2026-07-12 - File Manager APK Install Path Failed
+
+Status: active blocker
+
+Completed:
+- Renamed the probe APK to `probe.apk`.
+- Copied `probe.apk` to both internal storage and microSD.
+- Confirmed stock File Manager could not open the APK from either storage location.
+- Tested center press, right button, and play/pause from both locations.
+- Confirmed PackageInstaller did not appear and no unknown-sources prompt appeared.
+
+Important finding:
+- The File Manager path is now tested and failed for the tried storage locations and short filename.
+- Storage placement is possible, but stock File Manager does not appear to dispatch APK files to PackageInstaller through the tested controls.
+- Probe keycode/storage readout remains blocked because the probe app is not installed.
+
+Next:
+- Stop repeating the same File Manager APK-open path unless a new interaction path is found.
+- Inspect stock Settings for `Unknown sources`, `Developer options`, or `USB debugging`.
+- If USB debugging can be enabled safely, test `adb devices` and then normal `adb install probe.apk`.
+- If ADB remains unavailable, continue offline investigation of standalone `FileManager.apk` and `PackageInstaller.apk`.
+- Continue avoiding firmware updater paths, flashing, `/system`, `/proc`, Rockbox install, and launcher replacement.
+
 ## 2026-07-12 - Folder Consolidation Note
 
 Status: partially complete
@@ -186,6 +624,31 @@ Tasks:
 Exit criteria:
 - APK builds.
 - Safe install path is understood.
+
+## Phase 2B - Minimal Firmware Prototype Preparation
+
+Status: offline smoke test passed, device write blocked
+
+Goal:
+- Prepare the least-invasive firmware prototype path without flashing the Y2.
+
+Completed:
+- Verified that `probe.apk` can be inserted into a disposable raw ext4 copy of the Y2 system image as `/system/app/Y2Probe.apk`.
+- Verified the inserted APK by dumping it back out and matching SHA-256.
+- Verified the modified raw ext4 image with read-only `e2fsck`.
+- Added a project-local Android sparse image toolchain without needing global WSL sudo installation.
+- Converted the disposable modified raw image back to sparse `system.img`.
+- Confirmed sparse -> raw round-trip is byte-identical to the modified raw image.
+- Validated a prototype payload folder with only `system.img` changed and no critical restore file changes.
+
+Remaining tasks:
+- Complete read-only physical backup before any write.
+- Prove restore confidence on this exact device before any write.
+
+Exit criteria:
+- A dry-run prototype package exists with only expected `system.img` changes.
+- Validator rejects any critical partition change.
+- Backup/restore plan is proven before flashing is discussed.
 
 ## Phase 3 - Adapt Rockbox Android
 

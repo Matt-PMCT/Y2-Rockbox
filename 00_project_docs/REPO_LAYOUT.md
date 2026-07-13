@@ -32,23 +32,31 @@ Y2 RockBox/
   09_vendor_firmware_extracted/
     Extracted firmware and APK/decompile outputs.
     Ignored by git by default except selected small analysis notes.
+    system_root_out_20260713/
+      Quarantined generated system-root extraction formerly at top-level `$out`.
 
   10_device_dumps/
-    Future read-only dumps from the real Y2.
+    Read-only MTKClient session logs and future readbacks from the real Y2.
     Ignored by git by default.
 
   11_rockbox_android/
     Future Rockbox source or Android app work.
 
   12_build_outputs/
-    Future APKs, logs, and build artifacts.
+    APKs, logs, local quarantine folders, and build artifacts.
     Ignored by git by default.
+    local_quarantine_20260713/
+      Quarantined accidental nested clone and malformed local path artifact.
 
   13_patches/
     Future keymap patches, manifest changes, and diffs.
 
   Progress logs/
     Older human-readable progress notes.
+
+  Y2/
+    Official firmware package working copy.
+    Ignored by git by default.
 ```
 
 ## Git Policy

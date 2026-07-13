@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Y2 Rockbox Current Project Status</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --ink: #18212b;
+      --muted: #667085;
+      --panel: #fffdf8;
+      --panel-2: #ffffff;
+      --line: #d8d2c5;
+      --navy: #243b53;
+      --blue: #2364aa;
+      --cyan: #2a9d8f;
+      --green: #287a4b;
+      --amber: #b35c00;
+      --red: #b42318;
+      --purple: #6941c6;
+      --shadow: 0 18px 42px rgba(24, 33, 43, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(35, 100, 170, 0.10), transparent 34rem),
+        linear-gradient(235deg, rgba(42, 157, 143, 0.10), transparent 30rem),
+        var(--bg);
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 54px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .hero-main,
+    .hero-side,
+    .card,
+    .step,
+    .artifact,
+    .timeline-item {
+      background: rgba(255, 253, 248, 0.94);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      min-height: 330px;
+      padding: clamp(28px, 5vw, 56px);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      isolation: isolate;
+    }
+
+    .hero-main::before {
+      content: "";
+      position: absolute;
+      inset: auto -70px -94px auto;
+      width: 285px;
+      height: 285px;
+      border: 34px solid rgba(35, 100, 170, 0.10);
+      transform: rotate(18deg);
+      z-index: -1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid rgba(36, 59, 83, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.70);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 0 5px rgba(179, 92, 0, 0.12);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 22px 0 14px;
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 790px;
+      margin: 0;
+      color: #394452;
+      font-size: clamp(17px, 2vw, 21px);
+    }
+
+    .hero-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 34px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: #344054;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill strong {
+      color: var(--ink);
+    }
+
+    .hero-side {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--panel-2);
+    }
+
+    .score {
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fbfcfe;
+    }
+
+    .score-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .score-value {
+      margin-top: 5px;
+      font-size: 28px;
+      font-weight: 900;
+    }
+
+    .score.good .score-value {
+      color: var(--green);
+    }
+
+    .score.warn .score-value {
+      color: var(--amber);
+    }
+
+    .score.stop .score-value {
+      color: var(--red);
+    }
+
+    .section {
+      margin-top: 22px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: 0;
+    }
+
+    .section-header p {
+      max-width: 560px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card,
+    .step {
+      padding: 20px;
+    }
+
+    .card h3,
+    .step h3,
+    .artifact h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .card p,
+    .step p,
+    .artifact p {
+      margin: 0;
+      color: #475467;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 4px 8px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .tag.green {
+      background: var(--green);
+    }
+
+    .tag.amber {
+      background: var(--amber);
+    }
+
+    .tag.red {
+      background: var(--red);
+    }
+
+    .tag.blue {
+      background: var(--blue);
+    }
+
+    .tag.purple {
+      background: var(--purple);
+    }
+
+    .artifacts {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 14px;
+    }
+
+    .artifact {
+      padding: 20px;
+      background: #ffffff;
+    }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #eef2f6;
+      color: #1d2939;
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: 0.92em;
+      overflow-wrap: anywhere;
+    }
+
+    .file-box {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid #d9e2ec;
+      border-radius: var(--radius);
+      background: #f8fafc;
+      font-size: 13px;
+    }
+
+    .file-box div + div {
+      margin-top: 8px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      counter-reset: steps;
+    }
+
+    .step {
+      position: relative;
+      min-height: 220px;
+      background: #ffffff;
+    }
+
+    .step::before {
+      counter-increment: steps;
+      content: counter(steps);
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px;
+      background: #ffffff;
+    }
+
+    .timeline-date {
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: #475467;
+    }
+
+    .warning {
+      padding: 22px;
+      border: 1px solid rgba(180, 35, 24, 0.28);
+      border-left: 6px solid var(--red);
+      border-radius: var(--radius);
+      background: #fff7f5;
+      box-shadow: var(--shadow);
+    }
+
+    .warning h2 {
+      margin: 0 0 8px;
+      color: var(--red);
+      font-size: 22px;
+    }
+
+    .warning p {
+      margin: 0;
+      color: #65302b;
+    }
+
+    .footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid-3,
+      .grid-2,
+      .artifacts,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        width: min(100% - 22px, 1180px);
+        padding-top: 16px;
+      }
+
+      .hero-main,
+      .hero-side,
+      .card,
+      .step,
+      .artifact,
+      .warning {
+        padding: 16px;
+      }
+
+      .pill {
+        width: 100%;
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-main">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Current status as of 2026-07-13</div>
+          <h1>Rockbox is built. Safe launch is still blocked.</h1>
+          <p class="hero-copy">
+            The WSL Android build succeeded and produced a Y2-safe debug APK. The build problem is no longer the bottleneck.
+            The remaining problem is controlled installation or launch access on the stock Y2 firmware.
+          </p>
+        </div>
+        <div class="hero-footer">
+          <span class="pill"><strong>Firmware:</strong> Y2 stock 3.1.7</span>
+          <span class="pill"><strong>Target:</strong> Android-hosted Rockbox</span>
+          <span class="pill"><strong>Build:</strong> complete</span>
+          <span class="pill"><strong>Install:</strong> blocked</span>
+        </div>
+      </div>
+
+      <aside class="hero-side" aria-label="Project gates">
+        <div class="score good">
+          <div class="score-label">APK build</div>
+          <div class="score-value">Done</div>
+        </div>
+        <div class="score good">
+          <div class="score-label">Manifest safety</div>
+          <div class="score-value">Clean</div>
+        </div>
+        <div class="score warn">
+          <div class="score-label">Probe install path</div>
+          <div class="score-value">Unknown</div>
+        </div>
+        <div class="score stop">
+          <div class="score-label">Rockbox launch approval</div>
+          <div class="score-value">No</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="warning">
+      <h2>Do not install or launch Rockbox on the Y2 yet</h2>
+      <p>
+        The Rockbox APK is only a local artifact right now. The first device-facing install must still be the harmless
+        probe APK, or another explicitly proven normal Android install route. No firmware writes, launcher replacement,
+        root commands, or updater-based Rockbox package should be used at this stage.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>What Changed</h2>
+        <p>The project moved from build-environment troubleshooting to launch-route discovery.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag green">Resolved</span>
+          <h3>WSL build path works</h3>
+          <p>Ubuntu/WSL now builds the patched Rockbox Android tree with the old SDK/NDK stack and produces signed debug output.</p>
+        </article>
+        <article class="card">
+          <span class="tag green">Verified</span>
+          <h3>Safety patch is present</h3>
+          <p>The built APK has no HOME category and no ACCESS_SUPERUSER permission. Earlier root shutdown and power-key behaviors were removed from the patched source.</p>
+        </article>
+        <article class="card">
+          <span class="tag amber">Still blocked</span>
+          <h3>Stock Y2 does not expose install</h3>
+          <p>File Manager will not open APKs, visible Settings lacks developer controls, and tested USB modes do not expose ADB.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Artifacts</h2>
+        <p>These files exist locally, but only the probe APK belongs in the next normal install test.</p>
+      </div>
+      <div class="artifacts">
+        <article class="artifact">
+          <span class="tag blue">Built</span>
+          <h3>Rockbox Y2 safe debug APK</h3>
+          <p>Build artifact exists, but is not approved for device installation.</p>
+          <div class="file-box">
+            <div><strong>Path:</strong> <code>12_build_outputs/rockbox-android-y2-wsl/rockbox-y2-safe-debug.apk</code></div>
+            <div><strong>Size:</strong> <code>3,857,419 bytes</code></div>
+            <div><strong>SHA-256:</strong> <code>10F4042A93D32913B0D4844F9AC0DEDE0093F5A4FE37090937CA68493FA8F5E9</code></div>
+          </div>
+        </article>
+        <article class="artifact">
+          <span class="tag green">First install candidate</span>
+          <h3>Harmless probe APK</h3>
+          <p>This remains the correct first test if a normal install path is discovered.</p>
+          <div class="file-box">
+            <div><strong>Path:</strong> <code>12_build_outputs/y2-key-storage-probe/probe.apk</code></div>
+            <div><strong>Size:</strong> <code>12,698 bytes</code></div>
+            <div><strong>SHA-256:</strong> <code>964AB4EAD140BB14D2BE3B81F91A7E52BCC4B367B3E4666D40914063F66FCB56</code></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Current Evidence</h2>
+        <p>The firmware contains useful Android components, but the stock UI does not expose them yet.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag green">Present in firmware</span>
+          <h3>ADB and PackageInstaller components exist</h3>
+          <p>Offline firmware inspection found Development Settings, ADB-capable USB init configs, PackageInstaller, and standalone MediaTek FileManager support.</p>
+        </article>
+        <article class="card">
+          <span class="tag red">Not reachable in stock UI</span>
+          <h3>No safe trigger has been found</h3>
+          <p>The visible Y2 Settings screen is restricted, APK open attempts do nothing, and powered-on USB modes identify as storage or placeholder storage only.</p>
+        </article>
+        <article class="card">
+          <span class="tag amber">Low-level path found</span>
+          <h3>PreLoader/VCOM appears briefly</h3>
+          <p>Powered-off button-held connection and powered-on pinhole reset can expose MediaTek low-level interfaces. This is useful for read-only detection, not APK install.</p>
+        </article>
+        <article class="card">
+          <span class="tag purple">Recovery context</span>
+          <h3>Official firmware restore is documented</h3>
+          <p>The vendor updater path is a full firmware format/update route. It improves recovery knowledge but should not be used to install the probe or Rockbox APK.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Next Steps</h2>
+        <p>Keep the next actions narrow. The goal is to prove a reversible, normal launch path before running Rockbox.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>Wait for or chase Innioasis support</h3>
+          <p>Ask specifically for the supported way to enable USB debugging/ADB, launch PackageInstaller, or install a normal APK on Y2 firmware 3.1.7.</p>
+        </article>
+        <article class="step">
+          <h3>Only install the probe first</h3>
+          <p>If ADB or PackageInstaller appears, install <code>probe.apk</code> only. Use it to confirm key events, storage roots, and app behavior before touching Rockbox.</p>
+        </article>
+        <article class="step">
+          <h3>Run read-only MTK detection if approved</h3>
+          <p>If support stays silent, the next technical path is an explicitly approved read-only MTKClient session using the observed PreLoader/VCOM route.</p>
+        </article>
+        <article class="step">
+          <h3>Defer firmware-package work</h3>
+          <p>A modified firmware/updater route should wait until read-only backup confidence exists and a Y2-specific Rockbox payload is proven off-device.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <p>The last interaction ended after the APK build succeeded but before a safe launch route existed.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-date">2026-07-13</div>
+          <div>
+            <h3>WSL Rockbox APK build completed</h3>
+            <p>Produced <code>rockbox-y2-safe-debug.apk</code> and <code>rockbox-y2-safe.zip</code>. Manifest safety checks passed.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">2026-07-13</div>
+          <div>
+            <h3>ADB remained absent in powered-on tests</h3>
+            <p>USB storage and storage-off reconnects did not show an Android Debug Bridge device.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">2026-07-13</div>
+          <div>
+            <h3>PreLoader/VCOM was observed</h3>
+            <p>Powered-off button-held connection and powered-on pinhole behavior exposed MediaTek low-level windows, suitable only for read-only planning.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">2026-07-12</div>
+          <div>
+            <h3>Probe APK install path failed through File Manager</h3>
+            <p>Internal storage and microSD copies were visible, but PackageInstaller never opened.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer">
+      Source docs: <code>00_project_docs/PROGRESS.md</code>,
+      <code>00_project_docs/ROADMAP.md</code>,
+      <code>00_project_docs/SAFE_INSTALL_PATH_NOTES.md</code>,
+      <code>00_project_docs/Y2_ROCKBOX_WSL_BUILD_REPORT.md</code>.
+    </p>
+  </main>
+</body>
+</html>

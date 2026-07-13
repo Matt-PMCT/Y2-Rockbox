@@ -29,7 +29,9 @@ Preferred safe work:
 
 - Keep latest notes at the top of `00_project_docs/PROGRESS.md`.
 - Keep roadmap updates near the top of `00_project_docs/ROADMAP.md`.
-- Use `00_project_docs/OFFLINE_PRE_DEVICE_PLAN.md` and `00_project_docs/PROBE_APK_DEVICE_TEST_CHECKLIST.md` before any real Y2 test session.
+- Use `00_project_docs/Y2_FIRMWARE_FLASH_RUNBOOK.md` before any firmware-package test session.
+- Treat `12_build_outputs/y2-probe-system-prototype-rom.zip`, `12_build_outputs/y2-probe-system-prototype-rom-v2.zip`, and `12_build_outputs/y2-probe-system-prototype-rom-v3-nofill.zip` as rejected/superseded; use only the v4 no-FILL/0644 candidate if a later physical flash is explicitly approved.
+- Use `00_project_docs/OFFLINE_PRE_DEVICE_PLAN.md` and `00_project_docs/PROBE_APK_DEVICE_TEST_CHECKLIST.md` only for normal Android APK install sessions.
 - Keep future, post-baseline feature ideas in `00_project_docs/FUTURE_FEATURES.md`.
 - Before changing code, read the relevant local source and existing notes.
 - Prefer minimal, reversible patches.
@@ -45,7 +47,9 @@ Firmware: 3.1.7
 Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
-Strategy: Android-hosted Rockbox app first
+Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
+Current package candidate: 12_build_outputs/y2-probe-system-prototype-rom-v4-nofill-0644.zip
+Known failed package issue: v2 sparse system.img used FILL chunks; stock and v4 use RAW/DONT_CARE only
 ```
 
 Keycodes to target:

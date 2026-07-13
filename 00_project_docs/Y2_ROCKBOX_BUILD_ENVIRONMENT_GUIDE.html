@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Y2 Rockbox Build Environment Guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18212f;
+      --muted: #5b6575;
+      --line: #d9dee7;
+      --paper: #f6f7f9;
+      --panel: #ffffff;
+      --good: #12715b;
+      --warn: #a15d00;
+      --bad: #a4363b;
+      --blue: #275f9f;
+      --teal: #0f766e;
+      --shadow: 0 18px 45px rgba(24, 33, 47, .10);
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, rgba(39, 95, 159, .08), transparent 280px),
+        var(--paper);
+      color: var(--ink);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 22px 56px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1.4fr .8fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    code {
+      background: #eef2f7;
+      border: 1px solid #dde4ee;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: .93em;
+      color: #253244;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      background: #172033;
+      color: #eef5ff;
+      border-radius: 8px;
+      overflow-x: auto;
+      line-height: 1.45;
+      font-size: 13px;
+    }
+
+    pre code {
+      background: transparent;
+      border: 0;
+      color: inherit;
+      padding: 0;
+    }
+
+    .hero, .panel, .choice, .step, .status {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 26px;
+    }
+
+    .summary {
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      background: #e6f3ef;
+      color: var(--good);
+      border: 1px solid #cce4dc;
+    }
+
+    .pill.warn {
+      background: #fff3df;
+      border-color: #f0d5a8;
+      color: var(--warn);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .panel, .choice, .step, .status {
+      padding: 18px;
+    }
+
+    .choice.recommended {
+      border-color: rgba(18, 113, 91, .45);
+      box-shadow: 0 18px 45px rgba(18, 113, 91, .12);
+    }
+
+    .choice h3 {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .tag {
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .tag.good { background: var(--good); }
+    .tag.warn { background: var(--warn); }
+    .tag.bad { background: var(--bad); }
+
+    .lanes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      box-shadow: none;
+    }
+
+    .num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #e8f0f9;
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .status {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      box-shadow: none;
+      margin: 18px 0;
+    }
+
+    .status b {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .status span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      header, .grid, .lanes, .status {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <section class="hero">
+        <span class="pill">Recommended path</span>
+        <h1>Build Rockbox in WSL Ubuntu, not Git Bash</h1>
+        <p>The Y2 Rockbox source now configures successfully, but the build stops because Git Bash produces paths like <code>/r/...</code> and the Windows NDK <code>make.exe</code> cannot read them. The clean fix is to build inside a real Linux userspace.</p>
+      </section>
+
+      <aside class="summary">
+        <span class="pill warn">Current blocker</span>
+        <p><strong>Not a Y2 hardware blocker.</strong> The APK build is blocked by the Windows build host path/toolchain mix.</p>
+        <p><strong>No partition needed.</strong> WSL2 Ubuntu uses a virtual Linux disk file. It does not require repartitioning the laptop.</p>
+      </aside>
+    </header>
+
+    <section class="status" aria-label="Current facts">
+      <div>
+        <b>Source path</b>
+        <span>Current repo lives under OneDrive with spaces in the path.</span>
+      </div>
+      <div>
+        <b>Subst result</b>
+        <span><code>R:</code> avoids spaces, but Git Bash converts it to <code>/r</code>.</span>
+      </div>
+      <div>
+        <b>Configure</b>
+        <span>Now succeeds and creates the Android standalone toolchain.</span>
+      </div>
+      <div>
+        <b>Build stop</b>
+        <span>Windows-native <code>make.exe</code> cannot resolve <code>/r/.../root.make</code>.</span>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>Current Install Status</h2>
+      <p>On 2026-07-13, the WSL installer was launched as Administrator. Windows enabled <code>Microsoft-Windows-Subsystem-Linux</code> and <code>VirtualMachinePlatform</code> successfully, and both returned reboot-required exit code <code>3010</code>.</p>
+      <p>Next required action is a Windows reboot. After reboot, run <code>00_tools\finish_wsl_ubuntu_after_reboot.ps1</code> from PowerShell to continue Ubuntu installation.</p>
+      <p>No disk partition or dual boot is required.</p>
+    </section>
+
+    <section class="grid" aria-label="Options">
+      <article class="choice recommended">
+        <h3>WSL2 Ubuntu <span class="tag good">Best</span></h3>
+        <p>Install Ubuntu on Windows and build from a Linux path such as <code>~/y2-rockbox</code>. This avoids OneDrive spaces, Git Bash path conversion, and Windows-native <code>make</code> issues.</p>
+        <ul>
+          <li>No disk partition required.</li>
+          <li>Lowest friction for old Rockbox build scripts.</li>
+          <li>Easy to remove later.</li>
+        </ul>
+      </article>
+
+      <article class="choice">
+        <h3>MSYS2 <span class="tag warn">Possible</span></h3>
+        <p>Install MSYS2 and use MSYS <code>make</code>, <code>bash</code>, and compiler tooling. This can work, but mixing Windows Android tools and MSYS paths is easier to break.</p>
+        <ul>
+          <li>No partition required.</li>
+          <li>Needs a clean non-OneDrive path.</li>
+          <li>More path troubleshooting likely.</li>
+        </ul>
+      </article>
+
+      <article class="choice">
+        <h3>Linux Partition <span class="tag bad">Avoid</span></h3>
+        <p>Dual boot or a dedicated partition would work, but it is unnecessary for this project right now. It adds bootloader and disk-management risk without solving anything WSL cannot solve.</p>
+        <ul>
+          <li>Not needed for the current build.</li>
+          <li>Higher setup and recovery risk.</li>
+          <li>Use only if you already want dual boot.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="lanes">
+      <article class="panel">
+        <h2>Install WSL Ubuntu</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <h3>Open PowerShell as Administrator</h3>
+              <p>WSL installation usually needs admin once for Windows features.</p>
+              <pre><code>wsl --install -d Ubuntu</code></pre>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <h3>Reboot if Windows asks</h3>
+              <p>After reboot, open Ubuntu from the Start menu and create the Linux username/password.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <h3>Install Linux build tools</h3>
+              <pre><code>sudo apt update
+sudo apt install -y build-essential git bash unzip zip openjdk-8-jdk</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>Use The Correct Workspace</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <h3>Do not build from OneDrive</h3>
+              <p>Copy or clone the repo into the WSL Linux filesystem. Keep it under <code>/home</code>, not <code>/mnt/c</code>.</p>
+              <pre><code>mkdir -p ~/work
+cd ~/work
+git clone /mnt/c/Users/bryce/OneDrive/Documents/Github/Y2\ RockBox y2-rockbox</code></pre>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <h3>Use Linux paths only</h3>
+              <p>The build path should look like <code>/home/yourname/work/y2-rockbox</code>. It should not look like <code>/r</code>, <code>/mnt/c</code>, or a path containing spaces.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <h3>Stage SDK/NDK inside WSL</h3>
+              <p>Either copy the existing staged SDK/NDK into WSL or download/extract them there. The safest path is a Linux-local folder such as <code>~/android</code>.</p>
+              <pre><code>mkdir -p ~/android
+cp -r /mnt/c/Users/bryce/OneDrive/Documents/Github/Y2\ RockBox/00_tools/android-sdk ~/android/
+cp -r /mnt/c/Users/bryce/OneDrive/Documents/Github/Y2\ RockBox/00_tools/android-ndk-r10e ~/android/</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>Why Git Bash Failed</h2>
+      <p>Rockbox configure rejected the original Windows path because it contains spaces. Mapping the repo to <code>R:</code> helped configure, but Git Bash translated that path into <code>/r/...</code>. The NDK r10e <code>make.exe</code> is a Windows program, so it looked for a literal path it could not understand and failed at <code>/r/11_rockbox_android/rockbox-y1/tools/root.make</code>.</p>
+      <p>The correct fix is to keep the entire build inside one path model. WSL Ubuntu gives the old Rockbox scripts a normal Linux path model, Linux <code>make</code>, Linux shell behavior, and a host compiler in one place.</p>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>After WSL Is Ready</h2>
+      <pre><code>cd ~/work/y2-rockbox
+git status
+cd 12_build_outputs/rockbox-android-y2-build
+../../00_tools/build_rockbox_y2_offline.sh</code></pre>
+      <p class="footer-note">The script may need a small WSL path update for <code>ANDROID_SDK_PATH</code> and <code>ANDROID_NDK_PATH</code> once the SDK/NDK locations are final. Build only; do not install Rockbox on the Y2 until the probe path is proven.</p>
+    </section>
+  </main>
+</body>
+</html>

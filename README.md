@@ -24,6 +24,7 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - Latest working notes: [00_project_docs/ROADMAP.md](00_project_docs/ROADMAP.md)
 - Running progress log: [00_project_docs/PROGRESS.md](00_project_docs/PROGRESS.md)
 - Safety rules: [00_project_docs/SAFETY.md](00_project_docs/SAFETY.md)
+- Install path decision: [00_project_docs/Y2_INSTALL_PATH_DECISION.md](00_project_docs/Y2_INSTALL_PATH_DECISION.md)
 - Repository layout: [00_project_docs/REPO_LAYOUT.md](00_project_docs/REPO_LAYOUT.md)
 - Y1 source review: [00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md](00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md)
 - Y2 Rockbox patch plan: [00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md](00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md)

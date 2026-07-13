@@ -13,6 +13,8 @@ desktop.ini
 # Firmware images and dumps
 08_vendor_firmware_raw/
 10_device_dumps/
+Y2/
+Flashing-tutorial-y2_v3.1.7-20260601.pdf
 *.img
 *.bin
 *.mbn
@@ -32,6 +34,8 @@ desktop.ini
 
 # Local tools
 00_tools/
+13_external_tools/
+hwparam.json
 
 # Large/generated extraction outputs
 09_vendor_firmware_extracted/**

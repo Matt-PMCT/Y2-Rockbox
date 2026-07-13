@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Y2 Rockbox Workboard</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --ink: #18202f;
+      --muted: #667085;
+      --panel: #ffffff;
+      --line: #d8e0ea;
+      --blue: #1d5fd1;
+      --teal: #0f8b8d;
+      --green: #1f7a4d;
+      --amber: #a15c00;
+      --red: #b42318;
+      --violet: #6254c6;
+      --shadow: 0 18px 44px rgba(24, 32, 47, 0.10);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(29, 95, 209, 0.12), transparent 32rem),
+        radial-gradient(circle at 90% 10%, rgba(15, 139, 141, 0.12), transparent 28rem),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 30px 20px 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+      gap: 18px;
+      margin-bottom: 18px;
+      align-items: stretch;
+    }
+
+    .hero-main,
+    .status-panel,
+    .card,
+    .lane,
+    .checklist,
+    .note {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      padding: clamp(26px, 4vw, 46px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      right: -74px;
+      bottom: -98px;
+      width: 250px;
+      height: 250px;
+      border: 34px solid rgba(29, 95, 209, 0.09);
+      transform: rotate(18deg);
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 850px;
+      font-size: clamp(2.2rem, 4.9vw, 4.8rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+      color: #13233a;
+    }
+
+    .lede {
+      max-width: 780px;
+      margin: 22px 0 0;
+      color: #3f4f64;
+      font-size: clamp(1.02rem, 1.8vw, 1.24rem);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #344054;
+      font-weight: 750;
+      font-size: 0.86rem;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      flex: 0 0 auto;
+    }
+
+    .amber { background: var(--amber); }
+    .red { background: var(--red); }
+    .blue { background: var(--blue); }
+    .violet { background: var(--violet); }
+
+    .status-panel {
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .status-panel h2,
+    .card h2,
+    .lane h2,
+    .checklist h2,
+    .note h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: #13233a;
+    }
+
+    .meter {
+      display: grid;
+      gap: 8px;
+    }
+
+    .meter-row {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .bar {
+      height: 9px;
+      border-radius: 999px;
+      background: #e9eef6;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green);
+    }
+
+    .fill.amber { background: var(--amber); }
+    .fill.blue { background: var(--blue); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      padding: 21px;
+      min-height: 230px;
+    }
+
+    .metric {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 8px 0 14px;
+    }
+
+    .metric strong {
+      font-size: 2.25rem;
+      line-height: 1;
+      color: var(--blue);
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    ul.clean {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 9px;
+      color: #344054;
+      font-size: 0.93rem;
+    }
+
+    ul.clean li {
+      display: grid;
+      grid-template-columns: 10px 1fr;
+      gap: 9px;
+      align-items: start;
+    }
+
+    ul.clean li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    code {
+      font-family: "Cascadia Mono", Consolas, monospace;
+      background: #edf2f7;
+      border: 1px solid #d9e2ec;
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 0.88em;
+    }
+
+    .lanes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .lane {
+      padding: 22px;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0 0;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding: 13px;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      background: #fbfdff;
+    }
+
+    .num {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 850;
+      background: var(--blue);
+    }
+
+    .step h3 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      font-weight: 850;
+      color: #344054;
+      background: #fff;
+    }
+
+    .tag.device {
+      color: #7a3300;
+      border-color: #f3c28b;
+      background: #fff7ed;
+    }
+
+    .tag.offline {
+      color: #0f5132;
+      border-color: #a6d8bd;
+      background: #effaf3;
+    }
+
+    .tag.blocked {
+      color: #8a1c13;
+      border-color: #f2aaa3;
+      background: #fff1f0;
+    }
+
+    .checklist {
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .check {
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      background: #fbfdff;
+      min-height: 128px;
+    }
+
+    .check b {
+      display: block;
+      margin-bottom: 8px;
+      color: #13233a;
+    }
+
+    .check span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .note {
+      padding: 22px;
+      border-left: 5px solid var(--amber);
+    }
+
+    .note p {
+      margin: 0;
+      color: #3f4f64;
+    }
+
+    .footer {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin: 18px 2px 0;
+    }
+
+    @media (max-width: 940px) {
+      .hero,
+      .grid,
+      .lanes,
+      .check-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 38px 1fr;
+      }
+
+      .step .tag {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-main">
+        <p class="eyebrow">Y2 Rockbox workboard · 13 July 2026</p>
+        <h1 id="title">Current state and next tests</h1>
+        <p class="lede">
+          We are no longer waiting passively on support. The safe offline fallback work is underway:
+          the firmware package validates, Android entrypoints are mapped, local ADB is ready, and the
+          Rockbox source has been patched toward a safer Y2 build. Device tests are now clearly separated
+          from offline work.
+        </p>
+        <div class="pills">
+          <span class="pill"><span class="dot"></span> Offline tooling complete</span>
+          <span class="pill"><span class="dot blue"></span> ADB ready for device test</span>
+          <span class="pill"><span class="dot amber"></span> Rockbox build tooling missing</span>
+          <span class="pill"><span class="dot red"></span> No flashing approved</span>
+        </div>
+      </div>
+
+      <aside class="status-panel" aria-label="Current status">
+        <h2>Progress Snapshot</h2>
+        <div class="meter">
+          <div class="meter-row"><span>Probe APK</span><div class="bar"><div class="fill amber" style="width: 55%"></div></div></div>
+          <div class="meter-row"><span>Install route</span><div class="bar"><div class="fill amber" style="width: 35%"></div></div></div>
+          <div class="meter-row"><span>Firmware map</span><div class="bar"><div class="fill" style="width: 90%"></div></div></div>
+          <div class="meter-row"><span>Rockbox prep</span><div class="bar"><div class="fill blue" style="width: 60%"></div></div></div>
+          <div class="meter-row"><span>Recovery plan</span><div class="bar"><div class="fill amber" style="width: 65%"></div></div></div>
+        </div>
+        <p>
+          Immediate blocker: the Y2 has not exposed ADB or PackageInstaller from stock UI.
+          Next physical check uses <code>adb.exe</code>, not firmware tools.
+        </p>
+      </aside>
+    </section>
+
+    <section class="grid" aria-label="Current work">
+      <article class="card">
+        <h2>What Works</h2>
+        <div class="metric"><strong>4</strong><span>offline workstreams advanced</span></div>
+        <ul class="clean">
+          <li><span>Official Y2 3.1.7 firmware validates as MT6582/eastaeon82.</span></li>
+          <li><span>Dry-run restore write plan is documented without device writes.</span></li>
+          <li><span>Android entrypoints are mapped from decompiled manifests.</span></li>
+          <li><span>Local <code>adb.exe</code> is installed and version-checked.</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>What Is Patched</h2>
+        <div class="metric"><strong>7</strong><span>Rockbox safety edits</span></div>
+        <ul class="clean">
+          <li><span>Removed HOME launcher replacement from the first Rockbox build.</span></li>
+          <li><span>Removed superuser permission and root command paths.</span></li>
+          <li><span>Restored normal Android DPAD/media key constants.</span></li>
+          <li><span>Pointed first <code>.rockbox</code> lookup at <code>/storage/sdcard0</code>.</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>What Is Blocked</h2>
+        <div class="metric"><strong>3</strong><span>hard blockers</span></div>
+        <ul class="clean">
+          <li><span>No confirmed Y2 app install route yet.</span></li>
+          <li><span>Rockbox APK build needs an MSYS/WSL/Linux <code>make</code> and host compiler path.</span></li>
+          <li><span>Physical ADB and backup checks need the Y2 plugged in.</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="lanes" aria-label="Next steps">
+      <div class="lane">
+        <h2>Next Offline Steps</h2>
+        <div class="step-list">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <h3>Prepare Rockbox build environment</h3>
+              <p>SDK, build-tools 19.1.0, and NDK r10e are staged. Add WSL/Linux or MSYS2 with compatible <code>make</code>, <code>bash</code>, Java, and host compiler support.</p>
+            </div>
+            <span class="tag offline">No Y2</span>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <h3>Build patched Y2-safe Rockbox APK</h3>
+              <p>Build only from the patched source, then inspect manifest and native payload. Do not install yet.</p>
+            </div>
+            <span class="tag offline">No Y2</span>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <h3>Tighten updater validator</h3>
+              <p>Done. The validator now compares official hashes and flags Y1 scatter/preloader markers.</p>
+            </div>
+            <span class="tag offline">No Y2</span>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <div>
+              <h3>Prepare read-only command sheet</h3>
+              <p>Done in <code>Y2_READ_ONLY_COMMAND_SHEET.md</code>. Keep commands unrun until approved with device connected.</p>
+            </div>
+            <span class="tag offline">No Y2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lane">
+        <h2>Next Device Tests</h2>
+        <div class="step-list">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <h3>ADB presence check</h3>
+              <p>Plug in stock Y2 and run <code>00_tools/android-sdk/platform-tools/adb.exe devices</code> in normal powered-on state.</p>
+            </div>
+            <span class="tag device">Plug Y2</span>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <h3>USB-state ADB checks</h3>
+              <p>Repeat <code>adb devices</code> after starting USB storage, after stopping/ejecting storage, and after powered-off connect.</p>
+            </div>
+            <span class="tag device">Plug Y2</span>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <h3>Probe install only if ADB appears</h3>
+              <p>If the Y2 appears as usable/authorized, install only <code>probe.apk</code>. Do not install Rockbox.</p>
+            </div>
+            <span class="tag device">Plug Y2</span>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <div>
+              <h3>Read-only backup session</h3>
+              <p>Only after approval: powered-off MediaTek connection, MBR/EBR readback first, no writes or flashing.</p>
+            </div>
+            <span class="tag blocked">Later</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="checklist" aria-labelledby="plug-title">
+      <h2 id="plug-title">When The Y2 Must Be Plugged In</h2>
+      <div class="check-grid">
+        <div class="check">
+          <b>ADB checks</b>
+          <span>Required. These test whether stock firmware exposes ADB in any USB state.</span>
+        </div>
+        <div class="check">
+          <b>Probe install</b>
+          <span>Required, but only if ADB or a PackageInstaller route appears.</span>
+        </div>
+        <div class="check">
+          <b>MTK read-only backup</b>
+          <span>Required later. Powered-off device, read-only commands, explicit approval first.</span>
+        </div>
+        <div class="check">
+          <b>Firmware restore/flash</b>
+          <span>Required only for official restore or future approved flashing. Not part of current probe path.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="boundary-title">
+      <h2 id="boundary-title">Safety Boundary</h2>
+      <p>
+        Current work remains app-first and recovery-aware. Do not run Y1 packages on Y2, do not flash modified firmware,
+        do not write <code>/system</code> or <code>/proc</code>, do not replace the stock launcher, and do not use the
+        pinhole except for documented restore/update or an approved read-only low-level session.
+      </p>
+    </section>
+
+    <p class="footer">
+      Source docs: PROGRESS.md, ROADMAP.md, Y2_FIRMWARE_PACKAGE_VALIDATION.md, Y2_ROCKBOX_OFFLINE_BUILD_STATUS.md,
+      Y2_READ_ONLY_BACKUP_PLAN.md. Generated 2026-07-13.
+    </p>
+  </main>
+</body>
+</html>
