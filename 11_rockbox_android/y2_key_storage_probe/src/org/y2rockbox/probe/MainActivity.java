@@ -32,13 +32,13 @@ public class MainActivity extends Activity {
         root.setPadding(12, 12, 12, 12);
 
         TextView title = new TextView(this);
-        title.setText("Y2 Key / Storage Probe");
+        title.setText("Y2 V8 Launch / Key / Storage Probe");
         title.setTextSize(22);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         root.addView(title);
 
         TextView safety = new TextView(this);
-        safety.setText("No root, no HOME intent, no /system writes, no /proc writes.");
+        safety.setText("V8 auto-launch test. No root, no HOME intent, no /system writes, no /proc writes.");
         root.addView(safety);
 
         Button rescan = new Button(this);
@@ -76,6 +76,7 @@ public class MainActivity extends Activity {
             }
         });
 
+        BootLogWriter.writeMarkers(this, "MainActivity:onCreate");
         updateStorageReport();
     }
 
