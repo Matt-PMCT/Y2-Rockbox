@@ -2,6 +2,45 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-14 - V19 Stability Build
+
+Status: built and offline-validated
+
+V19 build output:
+
+```text
+12_build_outputs/y2-rockbox-system-prototype-rom-v19-stability.zip
+SHA-256: 8450ACFA66428EDB724C3F3BD21D10866104D93FD5C053C35B5952C762ECE8D0
+```
+
+Build details:
+
+```text
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V19_STABILITY_BUILD.md
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V19_STABILITY_VALIDATION.md
+```
+
+V19 implements the conservative stability plan from the V18 physical test:
+
+- Keep V18's remembered/default boot behavior.
+- Keep `iClassic-MOD` as default.
+- Stop starting directly in Database.
+- Put Shortcuts first in the root menu.
+- Upgrade only Y2-generated V18 config/shortcuts to V19.
+- Add resource-version caching so extraction can be skipped after first V19 launch.
+- Debounce duplicate storage/boot reassert launches.
+
+Important limitation:
+
+- Rockbox native shortcuts cannot enter Database nodes. V19 therefore does not generate fake Database or Shuffle Songs shortcuts. Database is the second root menu item; PictureFlow remains in Shortcuts.
+
+Physical test focus:
+
+- Verify the boot-time database-not-ready prompt is gone.
+- Verify Database manual entry is more stable.
+- Verify PictureFlow and Now Playing artwork still work.
+- Verify wake is improved or marker logs show where the delay remains.
+
 ## 2026-07-14 - V19 Planned Layout From V18 Physical Test
 
 Status: planning only; do not build V19 yet

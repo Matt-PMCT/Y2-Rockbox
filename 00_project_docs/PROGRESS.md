@@ -2,6 +2,60 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-14 - V19 Stability Build Completed
+
+Status: built and offline-validated; ready for physical flash test
+
+Artifacts:
+
+- Flash package: `12_build_outputs/y2-rockbox-system-prototype-rom-v19-stability.zip`
+- Flash package SHA-256: `8450ACFA66428EDB724C3F3BD21D10866104D93FD5C053C35B5952C762ECE8D0`
+- APK: `12_build_outputs/rockbox-android-y2-v19/rockbox-y2-v19-stability.apk`
+- APK SHA-256: `56AAEF54D4FE6EC03C55F7A3A78B273FDB0F95FA96AFE4405A9A4130F71BBE83`
+- Build notes: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V19_STABILITY_BUILD.md`
+- Validation report: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V19_STABILITY_VALIDATION.md`
+
+Implemented:
+
+- Marker renamed to `y2_rockbox_v19_stability_marker.txt`.
+- Generated config version is now V19.
+- V19 upgrades V18 Y2-generated configs but leaves non-generated user configs alone.
+- Root menu order is now Shortcuts first, then Database, Now Playing, Files, Settings, Playlists, and System.
+- Startup screen is now root instead of Database to avoid auto-triggering Rockbox's database-not-ready prompt.
+- `iClassic-MOD` remains default because it fixed Now Playing artwork skew on V18.
+- Generated shortcuts version is now V19 and upgrades only Y2-generated shortcuts.
+- Generated shortcuts include PictureFlow, SD/Internal Music, playlist-menu entries, and Shuffle.
+- Database and Shuffle Songs are not generated as shortcuts because Rockbox shortcuts cannot enter Database nodes.
+- Storage reassert launches are skipped when Rockbox is already running with an attached activity.
+- Duplicate reassert/launch requests inside 5 seconds are skipped and logged.
+- Added `/.rockbox/y2_resource_version.txt` so resource extraction can be skipped after first V19 extraction.
+
+Validation:
+
+- Rockbox Android build completed.
+- Flash package generated successfully.
+- Firmware validator reports valid Y2 package shape.
+- Changed files vs official stock: `system.img`.
+- Changed critical files vs official stock: none.
+- `e2fsck -n -f` passed for `system.raw.img`.
+- Sparse `system.img` has `has_fill_chunks: false`.
+- Injected `/app/Rockbox.apk` dump matches the V19 APK.
+- All 42 injected `/system/lib/*.so` dumps match the APK libraries.
+- `rockbox-full.zip` contains `iClassic-MOD`, original `iClassic`, and `pictureflow.rock`.
+
+Physical test request:
+
+- Flash V19.
+- Confirm the Y2 chooser remains suppressed when Rockbox is default.
+- Confirm startup no longer prompts `Database is not ready, update now?`.
+- Confirm boot lands on root/Shortcuts rather than Database.
+- Confirm PictureFlow and Now Playing art still work.
+- Test manual Database initialization/use.
+- Test center-click wake latency.
+- Copy both V19 marker files after testing:
+  - `F:\y2_rockbox_v19_stability_marker.txt`
+  - `F:\Android\data\org.rockbox\files\y2_rockbox_v19_stability_marker.txt`
+
 # 2026-07-14 - V18 Physical Test Debrief And V19 Plan Captured
 
 Status: V18 physically tested; V19 planning only; do not build V19 yet
