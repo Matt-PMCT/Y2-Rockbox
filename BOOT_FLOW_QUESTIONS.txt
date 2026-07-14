@@ -1,0 +1,39 @@
+Y2 Rockbox Boot Flow Questions
+
+Answer these to define the boot behavior for the next build.
+
+1. What should happen on a normal power-up when no button is held: always Rockbox, always stock, or whatever the boot settings page currently says?
+	- on a no button power up whichever firmware is selected in the boot settings page should launch. 
+
+2. Which physical buttons should be valid power-up selectors, and what exact action should each default to? For example: no button = Rockbox, MENU = stock, Center = boot settings, Left = none, Right = none, Play/Pause = none.
+	- No Button = Rockbox
+	  MENU = Stock 
+	  Centre = Boot settings
+	  Left = Defualt (default = no button)
+	  Right = Default
+	  Play/Pause = Default
+	however, each of the buttons should be editable to what the user wants, so each of these buttons must be able to have either of the three options (Rockbox, Stock firmware, Boot settings) to choose from. to edit which firmware each button does the user will need to edit them in the boot settings. 
+
+3. Should the selected held-button action be sampled only during the visible Android boot-key screen, or should the firmware try to infer buttons already held before Android fully starts?
+	- firmware try to infer buttons already held before android fully starts. there should be nothing appearing on the display apart from whatever the button held determines. 
+
+4. If a user chooses Stock from the boot settings, should Rockbox be blocked until the next reboot, for a fixed lockout time, or until the user manually chooses Rockbox again?
+	- until the user manually chooses Rockbox again. 
+
+5. If a user chooses Boot Settings at power-up, what should happen after Save, Cancel, or Back: remain in stock, reboot, launch Rockbox only if the saved no-button/default action is Rockbox, or return to the previous screen?
+	- the device should reboot and then based on what buttons (if any) are held do what was set in settings. if the user has changed settings and then accidentally presses back there should be prompt with 'save&exit' 'cancel' buttons. the save and exit forces a device restart with settings saved and the cancel button just pushes user back to the boot settings landing page. 
+
+6. Should the boot settings page be reachable from Rockbox, stock, both, or only during power-up?
+	- only during power up and the set button is held
+
+7. Should boot settings changes take effect immediately, or only after the next reboot?
+	- only after user selects 'Save & Exit'. which will restart the device and the current settings will be in effect. 
+
+8. What should happen if the configured action is None: stay in stock, show a simple idle screen, power off, or fall back to another default?
+	- it should act as if its a 'no button' pressed power on
+
+9. When Rockbox is selected, should it always force itself back to the foreground after USB/storage/media scanner interruptions, or should there be cases where it stays in the background?
+	- no, if rockbox is selected and launched then it should always be in the foreground. after all storage, usb and media interruptions. basically if the user selects rockbox then the stock firmware should never be seen unless manually launched via the specific button hold at power up or boot settings are changed where the stock firmware is the 'no button' firmware choice. 
+
+10. For root access: do you want root used only to launch/foreground Rockbox reliably, or also to stop/disable stock apps and services that interfere with boot, media scanning, USB mode, or button handling?
+	- im no exactly sure what this question is asking. ask it again in a different way. break it down if you need. 

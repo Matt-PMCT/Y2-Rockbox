@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Y2 Rockbox Public Access Plan</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8f5;
+      --ink: #17202a;
+      --muted: #647083;
+      --panel: #ffffff;
+      --soft: #f0f4f1;
+      --line: #d7ded8;
+      --navy: #233348;
+      --blue: #2868a9;
+      --green: #237653;
+      --amber: #b45f06;
+      --red: #b42318;
+      --teal: #178c8c;
+      --shadow: 0 18px 46px rgba(23, 32, 42, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(40, 104, 169, 0.12), transparent 28rem),
+        radial-gradient(circle at 90% 0%, rgba(35, 118, 83, 0.12), transparent 24rem),
+        linear-gradient(180deg, #fbfcf9, var(--bg));
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 30px 0 54px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .hero-main,
+    .hero-side,
+    .card,
+    .band,
+    .stage,
+    .gate {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      min-height: 390px;
+      padding: clamp(28px, 5vw, 58px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -110px;
+      width: 310px;
+      height: 310px;
+      border: 34px solid rgba(23, 140, 140, 0.13);
+      transform: rotate(20deg);
+      z-index: -1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      min-height: 30px;
+      padding: 6px 10px;
+      border: 1px solid rgba(35, 51, 72, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.74);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 0 5px rgba(180, 95, 6, 0.14);
+      flex: 0 0 auto;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 800px;
+      margin: 24px 0 16px;
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: 0.98;
+      letter-spacing: 0;
+      color: var(--navy);
+    }
+
+    .lede {
+      max-width: 780px;
+      margin-bottom: 0;
+      color: #3d4958;
+      font-size: clamp(17px, 2vw, 21px);
+    }
+
+    .hero-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 34px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: #344054;
+      font-size: 13px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .pill strong {
+      color: var(--ink);
+    }
+
+    .hero-side {
+      padding: 22px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+      background: linear-gradient(180deg, #ffffff, #f3f7f4);
+    }
+
+    .device {
+      min-height: 270px;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+    }
+
+    .player {
+      width: min(230px, 78%);
+      aspect-ratio: 7 / 10;
+      padding: 15px;
+      border-radius: 20px;
+      background: linear-gradient(150deg, #1e2b3c, #101923);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 42px rgba(16, 25, 35, 0.24);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 16px;
+    }
+
+    .screen {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      background: #0b1320;
+      color: #d1fbf5;
+      padding: 14px;
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .screen strong {
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .wheel {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: conic-gradient(from 45deg, #e9eceb, #ffffff, #d7dfdf, #ffffff, #e9eceb);
+      display: grid;
+      place-items: center;
+    }
+
+    .wheel::before {
+      content: "";
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #192435;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .side-copy {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .band {
+      margin-bottom: 18px;
+      padding: 24px;
+      background: linear-gradient(135deg, #ffffff, #f5f9f6);
+    }
+
+    .band h2,
+    .section-title h2 {
+      margin-bottom: 8px;
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: 0;
+      color: var(--navy);
+    }
+
+    .band p,
+    .section-title p {
+      max-width: 780px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .section {
+      margin-top: 22px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card,
+    .gate {
+      padding: 20px;
+    }
+
+    .card h3,
+    .gate h3,
+    .stage h3 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .card p,
+    .gate p,
+    .stage p {
+      margin: 0;
+      color: #475467;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      margin-bottom: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .tag.blue {
+      background: var(--blue);
+    }
+
+    .tag.green {
+      background: var(--green);
+    }
+
+    .tag.amber {
+      background: var(--amber);
+    }
+
+    .tag.red {
+      background: var(--red);
+    }
+
+    .tag.teal {
+      background: var(--teal);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      counter-reset: flow;
+    }
+
+    .stage {
+      position: relative;
+      min-height: 190px;
+      padding: 18px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .stage::before {
+      counter-increment: flow;
+      content: counter(flow);
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .gate {
+      background: #fff;
+    }
+
+    .gate.ready {
+      border-left: 6px solid var(--green);
+    }
+
+    .gate.wait {
+      border-left: 6px solid var(--amber);
+    }
+
+    .gate.stop {
+      border-left: 6px solid var(--red);
+      background: #fff8f6;
+    }
+
+    .checks {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checks li {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 10px;
+      color: #3e4a59;
+    }
+
+    .checks li::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      margin-top: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #edf2f4;
+      color: #1d2939;
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: 0.92em;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .grid-3,
+      .grid-2,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main {
+        min-height: auto;
+      }
+
+      .section-title {
+        display: block;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .page {
+        width: min(100% - 22px, 1180px);
+        padding-top: 16px;
+      }
+
+      .hero-main,
+      .hero-side,
+      .band,
+      .card,
+      .gate,
+      .stage {
+        padding: 16px;
+      }
+
+      .pill {
+        width: 100%;
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-main">
+        <div>
+          <div class="eyebrow"><span class="status-dot"></span> Public access planning - 2026-07-14</div>
+          <h1 id="page-title">The public path should be a patcher, not a firmware download.</h1>
+          <p class="lede">
+            Y2 Rockbox is now stable enough to plan public access, but not stable enough to hand to strangers yet.
+            The most logical release model is a guided packager that validates a user-provided official Y2 firmware
+            package, injects the tested Rockbox payload, then sends the user through the existing vendor restore lane.
+          </p>
+        </div>
+        <div class="hero-footer" aria-label="Current public readiness">
+          <span class="pill"><strong>Current build:</strong> V19 in build/test</span>
+          <span class="pill"><strong>Best route:</strong> user-side patcher</span>
+          <span class="pill"><strong>Public status:</strong> not yet</span>
+          <span class="pill"><strong>First audience:</strong> closed testers</span>
+        </div>
+      </div>
+
+      <aside class="hero-side" aria-label="Y2 public release summary">
+        <div class="device" aria-hidden="true">
+          <div class="player">
+            <div class="screen">
+              <strong>Y2 Rockbox</strong>
+              <span>V18: usable</span>
+              <span>V19: stabilizing</span>
+              <span>Public: gated</span>
+              <span>Restore: required</span>
+            </div>
+            <div class="wheel"></div>
+          </div>
+        </div>
+        <p class="side-copy">
+          The public version should not redistribute Innioasis firmware or ask users to assemble images by hand.
+          It should be boring: select official firmware, validate, patch, export, restore.
+        </p>
+      </aside>
+    </section>
+
+    <section class="band">
+      <h2>The release answer in one sentence</h2>
+      <p>
+        Make a public beta only after V19 passes repeated physical tests and the install package is generated by a
+        validator that refuses the wrong device, the wrong firmware shape, Y1 payloads, and unexpected critical changes.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Why This Route</h2>
+        <p>It matches what is already known about the Y2 and keeps legal, safety, and support risk manageable.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag green">Practical</span>
+          <h3>The vendor restore lane already works</h3>
+          <p>The official Y2 package and MediaTek restore workflow are documented. A custom flasher would add risk before the package format is fully boring.</p>
+        </article>
+        <article class="card">
+          <span class="tag blue">Cleaner</span>
+          <h3>Users bring their own firmware</h3>
+          <p>A patcher can transform the user's official firmware locally instead of hosting or redistributing vendor firmware images.</p>
+        </article>
+        <article class="card">
+          <span class="tag teal">Safer</span>
+          <h3>Validation can stop bad installs</h3>
+          <p>The tool can check MT6582, <code>eastaeon82_wet_kk</code>, stock file hashes, expected partition files, and changed-file scope before producing output.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Public Install Flow</h2>
+        <p>This is the logical end-user experience once testing says the payload is ready.</p>
+      </div>
+      <div class="flow">
+        <article class="stage">
+          <h3>Download official Y2 firmware</h3>
+          <p>The user obtains the stock firmware package from Innioasis or another legitimate source. The Rockbox project does not need to host it.</p>
+        </article>
+        <article class="stage">
+          <h3>Run the Y2 Rockbox packager</h3>
+          <p>The user selects the official package. The tool extracts it in a working folder and inspects the scatter, project marker, required files, and hashes.</p>
+        </article>
+        <article class="stage">
+          <h3>Patch only the approved payload area</h3>
+          <p>The tool injects the tested Android-hosted Rockbox app, resources, boot selection behavior, and Y2-specific configuration into <code>system.img</code>.</p>
+        </article>
+        <article class="stage">
+          <h3>Export a checked restore package</h3>
+          <p>The tool emits a modified Y2 package plus a validation report. It should refuse output if critical boot files changed unexpectedly.</p>
+        </article>
+        <article class="stage">
+          <h3>Flash with vendor restore tooling</h3>
+          <p>The user follows a clear, screenshot-heavy restore guide and knows up front that the current full restore flow can erase user data.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Release Gates</h2>
+        <p>Public access should move in stages. The first public-facing thing can be documentation, not a download button.</p>
+      </div>
+      <div class="grid-3">
+        <article class="gate ready">
+          <span class="tag green">Now</span>
+          <h3>Publish the plan</h3>
+          <p>It is safe to explain the intended route, current status, risk model, and tester requirements. Do not publish install packages yet.</p>
+        </article>
+        <article class="gate wait">
+          <span class="tag amber">After V19 passes</span>
+          <h3>Closed tester build</h3>
+          <p>Share a watermarked or clearly labelled beta package with a small group that understands restore risk and can report logs.</p>
+        </article>
+        <article class="gate stop">
+          <span class="tag red">Later</span>
+          <h3>Open public beta</h3>
+          <p>Open testing only after multiple non-developer Y2 units survive install, reboot, playback, database, power, and stock-restore tests.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>V19 Must Prove</h2>
+        <p>V18 looks promising, but V19 is the right line to hold because it targets the remaining stability problems.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag amber">Stability</span>
+          <h3>Boot and database behavior are calm</h3>
+          <ul class="checks">
+            <li>No automatic <code>Database is not ready</code> prompt on fresh boot.</li>
+            <li>Rockbox default boot remains remembered after repeated reboots.</li>
+            <li>Database can be initialized intentionally and completes without forcing a reboot.</li>
+            <li>Duplicate launch/reassert churn is reduced enough that wake and startup feel predictable.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag blue">Daily use</span>
+          <h3>Core player behavior works</h3>
+          <ul class="checks">
+            <li>Internal and microSD music browsing work.</li>
+            <li>Real audio playback works for a normal listening session.</li>
+            <li>Wheel, previous/next, center, back, play/pause, and volume remain mapped correctly.</li>
+            <li>PictureFlow and Now Playing artwork remain usable with the V19 theme/config changes.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Public Testing Timing</h2>
+        <p>Use evidence, not version numbers. V19 should be treated as a candidate, not a release.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag red">Not safe yet</span>
+          <h3>Do not open testing while V19 is still building</h3>
+          <p>
+            A build artifact is not enough. Public testers need a repeatable install package, a known restore path,
+            a known failure mode, and a clear way to collect logs or marker files.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag green">Reasonable target</span>
+          <h3>Safe for closed public testing after a short soak</h3>
+          <p>
+            If V19 passes the acceptance checklist on your device, then survives 48 to 72 hours of normal use with
+            repeated reboots and at least one successful stock restore, it is reasonable to invite a small closed
+            tester group. Open public beta should wait for several independent successful installs.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>What The Public Page Should Say</h2>
+        <p>Clear expectations will reduce bad flashes and vague support reports.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag amber">Risk</span>
+          <h3>This is a full restore flow</h3>
+          <p>Warn that current installs may erase user data and require the Y2 restore process. Users should back up music and settings first.</p>
+        </article>
+        <article class="card">
+          <span class="tag blue">Scope</span>
+          <h3>Y2 only, firmware-specific</h3>
+          <p>The tool must say it is for Innioasis Y2 stock firmware 3.1.7 unless later validation adds more versions.</p>
+        </article>
+        <article class="card">
+          <span class="tag green">Support</span>
+          <h3>Reports need facts</h3>
+          <p>Ask testers for firmware version, package validation report, install result, boot behavior, marker files, and exact reproduction steps.</p>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer">
+      Source context: <code>00_project_docs/PUBLIC_INSTALL_STRATEGY.md</code> and
+      <code>00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V18_PHYSICAL_FINDINGS_AND_V19_PLAN.md</code>.
+    </p>
+  </main>
+</body>
+</html>

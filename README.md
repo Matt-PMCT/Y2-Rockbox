@@ -49,6 +49,7 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - V14 Rockbox landscape build: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_BUILD.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_BUILD.md)
 - V14 validation: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_VALIDATION.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_VALIDATION.md)
 - Public install strategy: [00_project_docs/PUBLIC_INSTALL_STRATEGY.md](00_project_docs/PUBLIC_INSTALL_STRATEGY.md)
+- Public access plan HTML: [00_project_docs/Y2_PUBLIC_ACCESS_PLAN.html](00_project_docs/Y2_PUBLIC_ACCESS_PLAN.html)
 - Repository layout: [00_project_docs/REPO_LAYOUT.md](00_project_docs/REPO_LAYOUT.md)
 - Y1 source review: [00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md](00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md)
 - Y2 Rockbox patch plan: [00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md](00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md)

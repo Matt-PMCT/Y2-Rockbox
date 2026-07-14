@@ -2,6 +2,266 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-14 - V23 Boot Authority Build Completed
+
+Status: built and offline-validated; ready for physical flash test
+
+Output:
+
+```text
+12_build_outputs/y2-rockbox-system-prototype-rom-v23-boot-authority.zip
+SHA-256: DBE7E7FB9BE24BC68C294CBB571F683882FBD2CF759791F4083E4A7F2BDBE09E
+```
+
+Docs:
+
+```text
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V23_BOOT_AUTHORITY_PLAN.md
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V23_BOOT_AUTHORITY_BUILD.md
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V23_BOOT_AUTHORITY_VALIDATION.md
+00_project_docs/Y2_TARGET_BOOT_FLOW_SEQUENCE.md
+```
+
+V23 implements:
+
+- Marker/config version `23`.
+- `y2_rockbox_v23_boot_authority_marker.txt`.
+- `Default` boot action replacing `None`.
+- Default mapping: no button Rockbox, MENU Stock, Center Boot Settings, Left/Right/Play Default.
+- Quiet Android-level boot capture instead of a visible countdown/help screen.
+- Route-based Stock blocking instead of fixed timer lockout.
+- Explicit Rockbox launch clears stale Stock lockout.
+- Boot Settings `Save & Exit` saves mappings and requests reboot.
+- Back with unsaved Boot Settings changes prompts for `Save & Exit` or `Cancel`.
+- Rockbox route reasserts foreground on storage/USB/media/activity interruptions.
+- Conservative `Y2SystemControl` foreground/reboot attempts only.
+- Removed normal Rockbox external entries for `Y2 Boot Settings` and `Y2 Switch To Stock`.
+
+Physical test should focus on no-button, MENU, Center, Default mapping, Save & Exit reboot, Back prompt, and Rockbox/Stock authority after interruptions.
+
+## 2026-07-14 - Target Boot Flow Updated From User Answers
+
+Status: target behavior documented; implementation pending
+
+Source:
+
+```text
+BOOT_FLOW_QUESTIONS.txt
+00_project_docs/Y2_TARGET_BOOT_FLOW_SEQUENCE.md
+```
+
+Updated target:
+
+- Boot Settings must rule all power-up routing.
+- Final UX should not show a normal Android boot-key/countdown screen.
+- Held-button state should be inferred as early as possible.
+- Initial defaults:
+  - No button -> Rockbox
+  - MENU -> Stock firmware
+  - Center -> Boot Settings
+  - Left -> Default
+  - Right -> Default
+  - Play/Pause -> Default
+- `Default` means resolve to the saved no-button action.
+- Editable actions should be Rockbox, Stock firmware, Boot Settings, and Default.
+- Boot Settings is reachable only during power-up via the configured held button.
+- Boot Settings `Save & Exit` saves settings and forces a device restart.
+- Back with unsaved changes should prompt for `Save & Exit` or `Cancel`.
+- Rockbox-selected boots must always reassert Rockbox to the foreground after storage, USB, media scanner, or activity interruptions.
+- Stock-selected boots block Rockbox until a later manual Rockbox selection. Do not use a fixed timer as the source of truth.
+- Explicit Rockbox selection must clear stale Stock lockout state.
+- Root/system-level control is allowed only to launch/foreground Rockbox reliably.
+- Do not stop, hide, disable, or modify stock firmware apps/services unless marker logs prove a specific stock process is causing the problem.
+
+## 2026-07-14 - V22 Boot Reliability Build Completed
+
+Status: built and offline-validated; ready for physical flash test
+
+Output:
+
+```text
+12_build_outputs/y2-rockbox-system-prototype-rom-v22-boot-reliability.zip
+SHA-256: 01ED57C89309BD672133A3054D1895B10A25A77FEAD978F0FD21D20FB99EF7E0
+```
+
+Docs:
+
+```text
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V22_BOOT_RELIABILITY_BUILD.md
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V22_BOOT_RELIABILITY_VALIDATION.md
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V21_PHYSICAL_FINDINGS_AND_V22_BOOT_PLAN.md
+```
+
+V22 implements:
+
+- `RockboxLaunchGuard` for all Rockbox startup/reassert paths.
+- Explicit Rockbox launch blocking for Stock, Boot Settings, and None actions.
+- Stock lockout window after Stock selection.
+- Guard checks in `Y2StorageReceiver`, `Y2BootLaunchService`, `RockboxActivity`, and `RockboxService`.
+- Editable Boot Settings mappings for No button, MENU, Center, Left, Right, and Play/Pause.
+- Save/Cancel from Boot Settings does not launch Rockbox.
+- `Y2 Switch To Stock` uses the same blocking state.
+- MacClassic generated default WPS/backdrop/font/color config, while keeping community themes packaged/selectable.
+
+Next physical test should focus only on firmware switching reliability. Do not test FM or Bluetooth as part of the V22 result except to confirm their entries did not interfere.
+
+## 2026-07-14 - V22 Boot Reliability Branch Planned From V21 Physical Test
+
+Status: planned only; do not build until implementation starts
+
+Start V22 from:
+
+```text
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V21_PHYSICAL_FINDINGS_AND_V22_BOOT_PLAN.md
+Progress logs/y2_rockbox_v21_rollback_stability_marker_physical_root.txt
+Progress logs/y2_rockbox_v21_rollback_stability_marker_physical_app.txt
+12_build_outputs/v21_video_review/
+```
+
+Branch split:
+
+- V22 is boot-sequence and firmware-switching reliability only.
+- FM radio gets a later separate branch.
+- Bluetooth gets a later separate branch.
+- PictureFlow buffering/cache work gets a later separate branch unless only a boot-prompt avoidance change is needed.
+
+V21 physical findings:
+
+- Theme/resource packaging is fixed and resources skip extraction once current.
+- Boot-key countdown and Center-held Boot Settings work.
+- MENU/Stock selection still fails because Rockbox later foregrounds itself.
+- Boot Settings Save & Exit still relaunches or resumes Rockbox.
+- Stock media-scanner dialogs cover the Y2 boot UI.
+- Database prompts still appear when Rockbox is incorrectly launched during stock/settings paths.
+
+V22 implementation priorities:
+
+- Add one centralized `canLaunchRockbox(reason)` guard.
+- Route every Rockbox activity/service/storage reassert launch through that guard.
+- Treat `stock`, `settings`, and `none` actions as explicit Rockbox launch blockers.
+- Add a stock lockout period after Stock is selected, so storage/media events cannot reassert Rockbox.
+- Make Boot Settings Save/Cancel persist mappings and finish without launching Rockbox.
+- Allow Boot Settings to edit no-button, MENU, Center, Left, Right, and Play/Pause actions.
+- Keep default mappings: no button Rockbox, MENU Stock, Center Boot Settings, Left/Right/Play None.
+- Keep Rockbox startup at root/Shortcuts and avoid automatic Database/PictureFlow entry.
+- Default to MacClassic or the stock Rockbox theme, while keeping community themes selectable.
+
+Target identity:
+
+```text
+y2_rockbox_v22_boot_reliability_marker.txt
+12_build_outputs/rockbox-android-y2-v22/rockbox-y2-v22-boot-reliability.apk
+12_build_outputs/y2-rockbox-system-prototype-rom-v22-boot-reliability.zip
+```
+
+## 2026-07-14 - V21 Rollback Stability Build Completed
+
+Status: built and offline-validated; ready for physical flash test
+
+Output:
+
+```text
+12_build_outputs/y2-rockbox-system-prototype-rom-v21-rollback-stability.zip
+SHA-256: 482DFB8D407F9D0BB726C14AC58FB6A145A9EA6B20DDAEE54F97BA2AD9702096
+```
+
+Docs:
+
+```text
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V21_ROLLBACK_STABILITY_BUILD.md
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V21_ROLLBACK_STABILITY_VALIDATION.md
+```
+
+V21 implements:
+
+- `iClassic-MOD` default theme.
+- Packaged `iClassic`, `iClassic-MOD`, `SNAZZ3`, and `PodOne`.
+- Boot-key timeout increased to `10000 ms` with countdown.
+- Center during boot-key capture opens Boot Settings.
+- MENU during boot-key capture selects stock.
+- Storage/reassert guard while boot-key capture or Boot Settings is visible.
+- Resource-cache check based on required files and resource version `21`.
+- More detailed V21 marker logs for video correlation.
+
+Next physical test should focus on boot video, theme availability, Center/Menu boot-key behavior, resource extraction repeat behavior, and marker collection.
+
+## 2026-07-14 - V21 Rollback Stability Build Plan Ready
+
+Status: planned only; do not build until user resumes
+
+Start the V21 build from:
+
+```text
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V21_ROLLBACK_STABILITY_BUILD_PLAN.md
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V20_PHYSICAL_FINDINGS_AND_V21_PLAN.md
+Progress logs/y2_rockbox_v20_fm_bt_boot_theme_marker_physical_root.txt
+Progress logs/y2_rockbox_v20_fm_bt_boot_theme_marker_physical_app.txt
+```
+
+Planned V21 identity:
+
+```text
+y2_rockbox_v21_rollback_stability_marker.txt
+12_build_outputs/rockbox-android-y2-v21/rockbox-y2-v21-rollback-stability.apk
+12_build_outputs/y2-rockbox-system-prototype-rom-v21-rollback-stability.zip
+```
+
+Implementation priorities:
+
+- Re-package `iClassic`, `iClassic-MOD`, `SNAZZ3`, and `PodOne`.
+- Use `iClassic-MOD` as the conservative default theme.
+- Keep `PodOne` and `SNAZZ3` selectable.
+- Increase boot-key timeout to `8000-10000 ms`.
+- Make Center-held reliably open Boot Settings.
+- Skip storage reassert while boot-key capture or Boot Settings is active.
+- Fix resource-cache extraction decisions using explicit required files instead of `credits.rock`.
+- Improve marker logs for video correlation.
+- Keep root/Shortcuts-first startup and stable SD/Internal Music shortcuts before PictureFlow.
+
+## 2026-07-14 - V20 Physical Failure And V21 Rollback/Stabilization Plan
+
+Status: V20 physically tested; V21 planning only
+
+Physical debrief and V21 plan:
+
+```text
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V20_PHYSICAL_FINDINGS_AND_V21_PLAN.md
+Progress logs/y2_rockbox_v20_fm_bt_boot_theme_marker_physical_root.txt
+Progress logs/y2_rockbox_v20_fm_bt_boot_theme_marker_physical_app.txt
+```
+
+V20 positives:
+
+- First boot reached Rockbox.
+- The automatic database-not-ready prompt did not appear on first boot.
+- The Android-level boot-key screen appears on reboot.
+- Database eventually completed by the final marker pass.
+
+V20 failures:
+
+- Community themes were not packaged. On-device `.rockbox/themes` only contains `MacClassic.cfg` and `MacClassic-Dark.cfg`.
+- The generated V20 config did not select a real theme, WPS, SBS, font, iconset, or backdrop, so Rockbox loaded into a plain fallback UI.
+- The boot-key screen only waits 3 seconds and times out to Rockbox before the user can reliably read/use it.
+- Reboot path still hit `Database is not ready, Update Now?` while `database_tmp.tcd` existed and `database_idx.tcd` was missing.
+- Resource extraction still runs even when `resourcesCurrent=true` because the arbitrary extraction sentinel is missing.
+
+V21 should go backwards on theme packaging:
+
+- Re-package `iClassic`, `iClassic-MOD`, `SNAZZ3`, and `PodOne`.
+- Add validation that fails if those theme cfg/WPS files are absent from `rockbox-full.zip`.
+- Use `iClassic-MOD` as the conservative V21 default unless the build is explicitly a visual `PodOne` test.
+- Keep `PodOne` and `SNAZZ3` selectable.
+
+V21 should keep the boot-key concept but make it usable:
+
+- Increase the no-button timeout from `3000 ms` to around `8000-10000 ms`.
+- Ignore storage reassert while boot-key capture is active.
+- Treat Center-held during the boot-key window as the intended route into Boot Settings.
+- Keep firmware switching simple: no button boots Rockbox, MENU boots stock, Center opens Boot Settings.
+- Fix resource-cache extraction so a current resource marker plus required files skips extraction.
+- Improve V21 marker logs with boot session IDs, countdown/key events, resource decisions, theme presence, active config, and database guard state so user video can be correlated frame-by-frame.
+- Keep root/Shortcuts-first startup and avoid opening database-dependent screens while tagcache is incomplete.
+
 ## 2026-07-14 - V19 Stability Build
 
 Status: built and offline-validated
@@ -40,6 +300,41 @@ Physical test focus:
 - Verify Database manual entry is more stable.
 - Verify PictureFlow and Now Playing artwork still work.
 - Verify wake is improved or marker logs show where the delay remains.
+
+## 2026-07-14 - V20 Theme Candidates: SNAZZ3 And PodOne
+
+Status: planning only; do not build V20 yet
+
+Theme planning doc:
+
+```text
+00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V20_THEME_CANDIDATES.md
+```
+
+User requested `SNAZZ3_360p` for build V20 reference:
+
+```text
+https://github.com/y1-community/themes/tree/main/SNAZZ3_360p
+13_external_tools/y1-community-themes/SNAZZ3_360p/.rockbox
+```
+
+SNAZZ3 is already present in the same local y1-community theme checkout used by V16/V18/V19 packaging. It should be packaged as a selectable V20 theme.
+
+Best-fit candidate for the requested older iPod Video/5th gen-style full-width menu is `PodOne_360p`:
+
+```text
+https://github.com/y1-community/themes/tree/main/PodOne_360p
+13_external_tools/y1-community-themes/PodOne_360p/.rockbox
+```
+
+Why PodOne is the recommended V20 default theme candidate:
+
+- Its SBS uses a full-width menu viewport: `%Vi(-,0,43,480,313,-)`.
+- Its WPS does not use album-art draw tags (`%Cl`/`%Cd`).
+- It avoids the current iClassic-MOD split left-list/right-art menu treatment.
+- It is closer to the iPod Video/5th gen list style than the current 6th gen-like iClassic layout.
+
+V20 should package `iClassic`, `iClassic-MOD`, `SNAZZ3`, and `PodOne`, then default to `PodOne` for the first full-width/no-art layout test.
 
 ## 2026-07-14 - V19 Planned Layout From V18 Physical Test
 

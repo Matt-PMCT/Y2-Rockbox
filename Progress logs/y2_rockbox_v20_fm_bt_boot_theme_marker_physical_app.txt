@@ -1,0 +1,472 @@
+1640995205172 pid=1326 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=unset firstChoice=false noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=0
+1640995207743 pid=1326 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=unset firstChoice=false noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=0
+1640995210509 pid=1326 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995210524 pid=1326 externalState=mounted Y2BootReceiver:noteBoot default=ask selected=unset firstChoice=false noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995210532 pid=1326 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995210548 pid=1326 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=ask selected=unset firstChoice=false noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995212612 pid=1326 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=ask selected=unset firstChoice=false noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995212631 pid=1326 externalState=mounted Y2BootLaunchService:launched Y2BootChoiceActivity
+1640995212649 pid=1326 externalState=mounted Y2BootChoiceActivity:onCreate
+1640995212854 pid=1326 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=unset firstChoice=false noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995218766 pid=1326 externalState=mounted Y2BootChoiceActivity:launchRockbox reason=dialog default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995218863 pid=1326 externalState=mounted RockboxActivity:onCreate start default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995218870 pid=1326 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995218875 pid=1326 externalState=mounted RockboxActivity:startRockboxService
+1640995218883 pid=1326 externalState=mounted RockboxActivity:startService returned
+1640995218888 pid=1326 externalState=mounted RockboxActivity:onCreate end
+1640995218897 pid=1326 externalState=mounted RockboxActivity:onResume default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995218910 pid=1326 externalState=mounted RockboxService:onCreate
+1640995218924 pid=1326 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995218929 pid=1326 externalState=mounted RockboxService:startService thread setup
+1640995218934 pid=1326 externalState=mounted RockboxService:starting rockbox thread
+1640995218939 pid=1326 externalState=mounted RockboxService:rockbox thread start
+1640995218952 pid=1326 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=false resourceMarkerExists=false resourcesCurrent=false doExtract=true
+1640995218957 pid=1326 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995218969 pid=1326 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995218976 pid=1326 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995218980 pid=1326 externalState=mounted RockboxService:extract begin
+1640995218980 pid=1326 externalState=mounted RockboxService:library load wait complete
+1640995218990 pid=1326 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995219029 pid=1326 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995219040 pid=1326 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995219910 pid=1326 externalState=mounted RockboxActivity:extract progress value=100 max=285
+1640995219919 pid=1326 externalState=mounted RockboxActivity:extract progress value=100 max=285
+1640995219926 pid=1326 externalState=mounted RockboxActivity:extract progress value=100 max=285
+1640995219934 pid=1326 externalState=mounted RockboxActivity:extract progress value=100 max=285
+1640995223230 pid=1326 externalState=mounted RockboxService:extract complete
+1640995223234 pid=1326 externalState=mounted RockboxService:diagnostic label=before-config external=/storage/sdcard0 exists=true canRead=true canWrite=true
+1640995223244 pid=1326 externalState=mounted RockboxService:dir sdcard0-music path=/storage/sdcard0/Music exists=true dir=true canRead=true files=0 dirs=0
+1640995223250 pid=1326 externalState=mounted RockboxActivity:extract progress value=285 max=285
+1640995223347 pid=1326 externalState=mounted RockboxService:dir sdcard1-music path=/storage/sdcard1/Music exists=true dir=true canRead=true files=0 dirs=34
+1640995223355 pid=1326 externalState=mounted RockboxService:dir sdcard-root path=/storage/sdcard0 exists=true dir=true canRead=true files=1 dirs=15
+1640995223362 pid=1326 externalState=mounted RockboxService:file config path=/storage/sdcard0/.rockbox/config.cfg exists=false size=-1 modified=-1
+1640995223368 pid=1326 externalState=mounted RockboxService:file shortcuts path=/storage/sdcard0/.rockbox/shortcuts.txt exists=false size=-1 modified=-1
+1640995223373 pid=1326 externalState=mounted RockboxService:file resource-marker path=/storage/sdcard0/.rockbox/y2_resource_version.txt exists=true size=3 modified=1640995223000
+1640995223380 pid=1326 externalState=mounted RockboxService:file database_idx path=/storage/sdcard0/.rockbox/database_idx.tcd exists=false size=-1 modified=-1
+1640995223386 pid=1326 externalState=mounted RockboxService:file database_tmp path=/storage/sdcard0/.rockbox/database_tmp.tcd exists=false size=-1 modified=-1
+1640995223392 pid=1326 externalState=mounted RockboxService:file database_0 path=/storage/sdcard0/.rockbox/database_0.tcd exists=false size=-1 modified=-1
+1640995223398 pid=1326 externalState=mounted RockboxService:file database_1 path=/storage/sdcard0/.rockbox/database_1.tcd exists=false size=-1 modified=-1
+1640995223404 pid=1326 externalState=mounted RockboxService:file database_2 path=/storage/sdcard0/.rockbox/database_2.tcd exists=false size=-1 modified=-1
+1640995223411 pid=1326 externalState=mounted RockboxService:file database_3 path=/storage/sdcard0/.rockbox/database_3.tcd exists=false size=-1 modified=-1
+1640995223418 pid=1326 externalState=mounted RockboxService:file database_4 path=/storage/sdcard0/.rockbox/database_4.tcd exists=false size=-1 modified=-1
+1640995223424 pid=1326 externalState=mounted RockboxService:file database_5 path=/storage/sdcard0/.rockbox/database_5.tcd exists=false size=-1 modified=-1
+1640995223430 pid=1326 externalState=mounted RockboxService:file database_6 path=/storage/sdcard0/.rockbox/database_6.tcd exists=false size=-1 modified=-1
+1640995223436 pid=1326 externalState=mounted RockboxService:file database_7 path=/storage/sdcard0/.rockbox/database_7.tcd exists=false size=-1 modified=-1
+1640995223441 pid=1326 externalState=mounted RockboxService:file database_8 path=/storage/sdcard0/.rockbox/database_8.tcd exists=false size=-1 modified=-1
+1640995223446 pid=1326 externalState=mounted RockboxService:file database_9 path=/storage/sdcard0/.rockbox/database_9.tcd exists=false size=-1 modified=-1
+1640995223452 pid=1326 externalState=mounted RockboxService:file database_10 path=/storage/sdcard0/.rockbox/database_10.tcd exists=false size=-1 modified=-1
+1640995223458 pid=1326 externalState=mounted RockboxService:file database_11 path=/storage/sdcard0/.rockbox/database_11.tcd exists=false size=-1 modified=-1
+1640995223464 pid=1326 externalState=mounted RockboxService:file database_12 path=/storage/sdcard0/.rockbox/database_12.tcd exists=false size=-1 modified=-1
+1640995223468 pid=1326 externalState=mounted RockboxService:file pictureflow-rock path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow.rock exists=true size=71368 modified=1640995221000
+1640995223473 pid=1326 externalState=mounted RockboxService:file pictureflow-splash path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_splash.bmp exists=true size=19776 modified=1640995221000
+1640995223477 pid=1326 externalState=mounted RockboxService:file pictureflow-empty path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_emptyslide.bmp exists=true size=11078 modified=1640995221000
+1640995223483 pid=1326 externalState=mounted RockboxService:file theme-square-cfg path=/storage/sdcard0/.rockbox/themes/iClassic-MOD.cfg exists=false size=-1 modified=-1
+1640995223490 pid=1326 externalState=mounted RockboxService:file theme-square-wps path=/storage/sdcard0/.rockbox/wps/iClassic-MOD.wps exists=false size=-1 modified=-1
+1640995223496 pid=1326 externalState=mounted RockboxService:file theme-original-cfg path=/storage/sdcard0/.rockbox/themes/iClassic.cfg exists=false size=-1 modified=-1
+1640995223502 pid=1326 externalState=mounted RockboxService:dir rockbox-themes path=/storage/sdcard0/.rockbox/themes exists=true dir=true canRead=true files=2 dirs=0
+1640995223508 pid=1326 externalState=mounted RockboxService:dir stock-internal-themes path=/storage/sdcard0/Themes exists=true dir=true canRead=true files=0 dirs=1
+1640995223596 pid=1326 externalState=mounted RockboxService:dir stock-sd-themes path=/storage/sdcard1/Themes exists=true dir=true canRead=true files=0 dirs=2
+1640995223601 pid=1326 externalState=mounted RockboxService:writing v20 default config path=/storage/sdcard0/.rockbox/config.cfg
+1640995223615 pid=1326 externalState=mounted RockboxService:shortcuts written path=/storage/sdcard0/.rockbox/shortcuts.txt
+1640995223620 pid=1326 externalState=mounted RockboxService:diagnostic label=before-native-main external=/storage/sdcard0 exists=true canRead=true canWrite=true
+1640995223625 pid=1326 externalState=mounted RockboxService:dir sdcard0-music path=/storage/sdcard0/Music exists=true dir=true canRead=true files=0 dirs=0
+1640995223634 pid=1326 externalState=mounted RockboxService:dir sdcard1-music path=/storage/sdcard1/Music exists=true dir=true canRead=true files=0 dirs=34
+1640995223641 pid=1326 externalState=mounted RockboxService:dir sdcard-root path=/storage/sdcard0 exists=true dir=true canRead=true files=1 dirs=15
+1640995223645 pid=1326 externalState=mounted RockboxService:file config path=/storage/sdcard0/.rockbox/config.cfg exists=true size=788 modified=1640995223000
+1640995223650 pid=1326 externalState=mounted RockboxService:file shortcuts path=/storage/sdcard0/.rockbox/shortcuts.txt exists=true size=576 modified=1640995223000
+1640995223654 pid=1326 externalState=mounted RockboxService:file resource-marker path=/storage/sdcard0/.rockbox/y2_resource_version.txt exists=true size=3 modified=1640995223000
+1640995223661 pid=1326 externalState=mounted RockboxService:file database_idx path=/storage/sdcard0/.rockbox/database_idx.tcd exists=false size=-1 modified=-1
+1640995223666 pid=1326 externalState=mounted RockboxService:file database_tmp path=/storage/sdcard0/.rockbox/database_tmp.tcd exists=false size=-1 modified=-1
+1640995223672 pid=1326 externalState=mounted RockboxService:file database_0 path=/storage/sdcard0/.rockbox/database_0.tcd exists=false size=-1 modified=-1
+1640995223678 pid=1326 externalState=mounted RockboxService:file database_1 path=/storage/sdcard0/.rockbox/database_1.tcd exists=false size=-1 modified=-1
+1640995223684 pid=1326 externalState=mounted RockboxService:file database_2 path=/storage/sdcard0/.rockbox/database_2.tcd exists=false size=-1 modified=-1
+1640995223689 pid=1326 externalState=mounted RockboxService:file database_3 path=/storage/sdcard0/.rockbox/database_3.tcd exists=false size=-1 modified=-1
+1640995223695 pid=1326 externalState=mounted RockboxService:file database_4 path=/storage/sdcard0/.rockbox/database_4.tcd exists=false size=-1 modified=-1
+1640995223701 pid=1326 externalState=mounted RockboxService:file database_5 path=/storage/sdcard0/.rockbox/database_5.tcd exists=false size=-1 modified=-1
+1640995223707 pid=1326 externalState=mounted RockboxService:file database_6 path=/storage/sdcard0/.rockbox/database_6.tcd exists=false size=-1 modified=-1
+1640995223713 pid=1326 externalState=mounted RockboxService:file database_7 path=/storage/sdcard0/.rockbox/database_7.tcd exists=false size=-1 modified=-1
+1640995223718 pid=1326 externalState=mounted RockboxService:file database_8 path=/storage/sdcard0/.rockbox/database_8.tcd exists=false size=-1 modified=-1
+1640995223723 pid=1326 externalState=mounted RockboxService:file database_9 path=/storage/sdcard0/.rockbox/database_9.tcd exists=false size=-1 modified=-1
+1640995223728 pid=1326 externalState=mounted RockboxService:file database_10 path=/storage/sdcard0/.rockbox/database_10.tcd exists=false size=-1 modified=-1
+1640995223734 pid=1326 externalState=mounted RockboxService:file database_11 path=/storage/sdcard0/.rockbox/database_11.tcd exists=false size=-1 modified=-1
+1640995223741 pid=1326 externalState=mounted RockboxService:file database_12 path=/storage/sdcard0/.rockbox/database_12.tcd exists=false size=-1 modified=-1
+1640995223745 pid=1326 externalState=mounted RockboxService:file pictureflow-rock path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow.rock exists=true size=71368 modified=1640995221000
+1640995223749 pid=1326 externalState=mounted RockboxService:file pictureflow-splash path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_splash.bmp exists=true size=19776 modified=1640995221000
+1640995223754 pid=1326 externalState=mounted RockboxService:file pictureflow-empty path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_emptyslide.bmp exists=true size=11078 modified=1640995221000
+1640995223760 pid=1326 externalState=mounted RockboxService:file theme-square-cfg path=/storage/sdcard0/.rockbox/themes/iClassic-MOD.cfg exists=false size=-1 modified=-1
+1640995223765 pid=1326 externalState=mounted RockboxService:file theme-square-wps path=/storage/sdcard0/.rockbox/wps/iClassic-MOD.wps exists=false size=-1 modified=-1
+1640995223770 pid=1326 externalState=mounted RockboxService:file theme-original-cfg path=/storage/sdcard0/.rockbox/themes/iClassic.cfg exists=false size=-1 modified=-1
+1640995223776 pid=1326 externalState=mounted RockboxService:dir rockbox-themes path=/storage/sdcard0/.rockbox/themes exists=true dir=true canRead=true files=2 dirs=0
+1640995223781 pid=1326 externalState=mounted RockboxService:dir stock-internal-themes path=/storage/sdcard0/Themes exists=true dir=true canRead=true files=0 dirs=1
+1640995223787 pid=1326 externalState=mounted RockboxService:dir stock-sd-themes path=/storage/sdcard1/Themes exists=true dir=true canRead=true files=0 dirs=2
+1640995223795 pid=1326 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995223799 pid=1326 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995223799 pid=1326 externalState=mounted RockboxService:native main begin
+1640995223816 pid=1326 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995223830 pid=1326 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995223842 pid=1326 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995223909 pid=1326 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995223924 pid=1326 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995242539 pid=1326 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995242545 pid=1326 externalState=mounted Y2StorageReceiver:skip reassert reason=already-active
+1640995294035 pid=1326 externalState=mounted RockboxActivity:onPause default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995294711 pid=1326 externalState=mounted RockboxActivity:onStop default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995318707 pid=1052 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995318730 pid=1052 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995319701 pid=1052 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995319711 pid=1052 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=2 default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995319715 pid=1052 externalState=mounted Y2BootLaunchService:skip duplicate reassert deltaMs=981
+1640995319736 pid=1052 externalState=mounted Y2BootLaunchService:reassertRockbox default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=65397
+1640995319740 pid=1052 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995323459 pid=1052 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995323477 pid=1052 externalState=mounted Y2BootReceiver:noteBoot default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640995323483 pid=1052 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995323495 pid=1052 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640995323593 pid=1052 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640995323604 pid=1052 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=2 default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640995323614 pid=1052 externalState=mounted Y2BootLaunchService:skip duplicate reassert deltaMs=4880
+1640995325518 pid=1052 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640995325529 pid=1052 externalState=mounted Y2BootLaunchService:launched Y2BootKeyCaptureActivity
+1640995325565 pid=1052 externalState=mounted Y2BootKeyCaptureActivity:onCreate default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640995328590 pid=1052 externalState=mounted Y2BootKeyCaptureActivity:applyAction reason=no-button-timeout action=rockbox default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640995328668 pid=1052 externalState=mounted RockboxActivity:onCreate start default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640995328689 pid=1052 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995328696 pid=1052 externalState=mounted RockboxActivity:startRockboxService
+1640995328703 pid=1052 externalState=mounted RockboxActivity:startService returned
+1640995328708 pid=1052 externalState=mounted RockboxActivity:onCreate end
+1640995328714 pid=1052 externalState=mounted RockboxActivity:onResume default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640995328726 pid=1052 externalState=mounted RockboxService:onCreate
+1640995328736 pid=1052 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995328744 pid=1052 externalState=mounted RockboxService:startService thread setup
+1640995328754 pid=1052 externalState=mounted RockboxService:starting rockbox thread
+1640995328759 pid=1052 externalState=mounted RockboxService:rockbox thread start
+1640995328766 pid=1052 externalState=mounted RockboxService:copying viewers from shared storage
+1640995328920 pid=1052 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=true resourceMarkerExists=true resourcesCurrent=true doExtract=true
+1640995328925 pid=1052 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995328936 pid=1052 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995328940 pid=1052 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995328944 pid=1052 externalState=mounted RockboxService:library load wait complete
+1640995328944 pid=1052 externalState=mounted RockboxService:extract begin
+1640995328954 pid=1052 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995328996 pid=1052 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995329002 pid=1052 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995329459 pid=1052 externalState=mounted RockboxActivity:extract progress value=100 max=285
+1640995329464 pid=1052 externalState=mounted RockboxActivity:extract progress value=100 max=285
+1640995329468 pid=1052 externalState=mounted RockboxActivity:extract progress value=100 max=285
+1640995329473 pid=1052 externalState=mounted RockboxActivity:extract progress value=100 max=285
+1640995331442 pid=1052 externalState=mounted RockboxService:extract complete
+1640995331450 pid=1052 externalState=mounted RockboxService:diagnostic label=before-config external=/storage/sdcard0 exists=true canRead=true canWrite=true
+1640995331456 pid=1052 externalState=mounted RockboxService:dir sdcard0-music path=/storage/sdcard0/Music exists=true dir=true canRead=true files=0 dirs=0
+1640995331459 pid=1052 externalState=mounted RockboxActivity:extract progress value=285 max=285
+1640995331467 pid=1052 externalState=mounted RockboxService:dir sdcard1-music path=/storage/sdcard1/Music exists=true dir=true canRead=true files=0 dirs=34
+1640995331465 pid=1052 externalState=mounted RockboxActivity:extract progress value=285 max=285
+1640995331478 pid=1052 externalState=mounted RockboxService:dir sdcard-root path=/storage/sdcard0 exists=true dir=true canRead=true files=1 dirs=15
+1640995331484 pid=1052 externalState=mounted RockboxService:file config path=/storage/sdcard0/.rockbox/config.cfg exists=true size=788 modified=1640995222000
+1640995331489 pid=1052 externalState=mounted RockboxService:file shortcuts path=/storage/sdcard0/.rockbox/shortcuts.txt exists=true size=576 modified=1640995222000
+1640995331493 pid=1052 externalState=mounted RockboxService:file resource-marker path=/storage/sdcard0/.rockbox/y2_resource_version.txt exists=true size=3 modified=1640995331000
+1640995331498 pid=1052 externalState=mounted RockboxService:file database_idx path=/storage/sdcard0/.rockbox/database_idx.tcd exists=false size=-1 modified=-1
+1640995331507 pid=1052 externalState=mounted RockboxService:file database_tmp path=/storage/sdcard0/.rockbox/database_tmp.tcd exists=true size=441521 modified=1640995296000
+1640995331513 pid=1052 externalState=mounted RockboxService:file database_0 path=/storage/sdcard0/.rockbox/database_0.tcd exists=false size=-1 modified=-1
+1640995331519 pid=1052 externalState=mounted RockboxService:file database_1 path=/storage/sdcard0/.rockbox/database_1.tcd exists=false size=-1 modified=-1
+1640995331525 pid=1052 externalState=mounted RockboxService:file database_2 path=/storage/sdcard0/.rockbox/database_2.tcd exists=false size=-1 modified=-1
+1640995331533 pid=1052 externalState=mounted RockboxService:file database_3 path=/storage/sdcard0/.rockbox/database_3.tcd exists=false size=-1 modified=-1
+1640995331540 pid=1052 externalState=mounted RockboxService:file database_4 path=/storage/sdcard0/.rockbox/database_4.tcd exists=false size=-1 modified=-1
+1640995331546 pid=1052 externalState=mounted RockboxService:file database_5 path=/storage/sdcard0/.rockbox/database_5.tcd exists=false size=-1 modified=-1
+1640995331551 pid=1052 externalState=mounted RockboxService:file database_6 path=/storage/sdcard0/.rockbox/database_6.tcd exists=false size=-1 modified=-1
+1640995331558 pid=1052 externalState=mounted RockboxService:file database_7 path=/storage/sdcard0/.rockbox/database_7.tcd exists=false size=-1 modified=-1
+1640995331564 pid=1052 externalState=mounted RockboxService:file database_8 path=/storage/sdcard0/.rockbox/database_8.tcd exists=false size=-1 modified=-1
+1640995331570 pid=1052 externalState=mounted RockboxService:file database_9 path=/storage/sdcard0/.rockbox/database_9.tcd exists=false size=-1 modified=-1
+1640995331577 pid=1052 externalState=mounted RockboxService:file database_10 path=/storage/sdcard0/.rockbox/database_10.tcd exists=false size=-1 modified=-1
+1640995331584 pid=1052 externalState=mounted RockboxService:file database_11 path=/storage/sdcard0/.rockbox/database_11.tcd exists=false size=-1 modified=-1
+1640995331592 pid=1052 externalState=mounted RockboxService:file database_12 path=/storage/sdcard0/.rockbox/database_12.tcd exists=false size=-1 modified=-1
+1640995331597 pid=1052 externalState=mounted RockboxService:file pictureflow-rock path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow.rock exists=true size=71368 modified=1640995331000
+1640995331609 pid=1052 externalState=mounted RockboxService:file pictureflow-splash path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_splash.bmp exists=true size=19776 modified=1640995331000
+1640995331614 pid=1052 externalState=mounted RockboxService:file pictureflow-empty path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_emptyslide.bmp exists=true size=11078 modified=1640995331000
+1640995331620 pid=1052 externalState=mounted RockboxService:file theme-square-cfg path=/storage/sdcard0/.rockbox/themes/iClassic-MOD.cfg exists=false size=-1 modified=-1
+1640995331625 pid=1052 externalState=mounted RockboxService:file theme-square-wps path=/storage/sdcard0/.rockbox/wps/iClassic-MOD.wps exists=false size=-1 modified=-1
+1640995331630 pid=1052 externalState=mounted RockboxService:file theme-original-cfg path=/storage/sdcard0/.rockbox/themes/iClassic.cfg exists=false size=-1 modified=-1
+1640995331639 pid=1052 externalState=mounted RockboxService:dir rockbox-themes path=/storage/sdcard0/.rockbox/themes exists=true dir=true canRead=true files=2 dirs=0
+1640995331654 pid=1052 externalState=mounted RockboxService:dir stock-internal-themes path=/storage/sdcard0/Themes exists=true dir=true canRead=true files=0 dirs=5
+1640995331659 pid=1052 externalState=mounted RockboxService:dir stock-sd-themes path=/storage/sdcard1/Themes exists=true dir=true canRead=true files=0 dirs=2
+1640995331666 pid=1052 externalState=mounted RockboxService:shouldWriteDefaultConfig generated=true current=true targetVersion=20 shouldWrite=false
+1640995331671 pid=1052 externalState=mounted RockboxService:shouldWriteDefaultShortcuts generated=true current=true targetVersion=20 shouldWrite=false
+1640995331676 pid=1052 externalState=mounted RockboxService:shortcuts existing path=/storage/sdcard0/.rockbox/shortcuts.txt size=576
+1640995331680 pid=1052 externalState=mounted RockboxService:diagnostic label=before-native-main external=/storage/sdcard0 exists=true canRead=true canWrite=true
+1640995331686 pid=1052 externalState=mounted RockboxService:dir sdcard0-music path=/storage/sdcard0/Music exists=true dir=true canRead=true files=0 dirs=0
+1640995331696 pid=1052 externalState=mounted RockboxService:dir sdcard1-music path=/storage/sdcard1/Music exists=true dir=true canRead=true files=0 dirs=34
+1640995331702 pid=1052 externalState=mounted RockboxService:dir sdcard-root path=/storage/sdcard0 exists=true dir=true canRead=true files=1 dirs=15
+1640995331707 pid=1052 externalState=mounted RockboxService:file config path=/storage/sdcard0/.rockbox/config.cfg exists=true size=788 modified=1640995222000
+1640995331712 pid=1052 externalState=mounted RockboxService:file shortcuts path=/storage/sdcard0/.rockbox/shortcuts.txt exists=true size=576 modified=1640995222000
+1640995331716 pid=1052 externalState=mounted RockboxService:file resource-marker path=/storage/sdcard0/.rockbox/y2_resource_version.txt exists=true size=3 modified=1640995331000
+1640995331721 pid=1052 externalState=mounted RockboxService:file database_idx path=/storage/sdcard0/.rockbox/database_idx.tcd exists=false size=-1 modified=-1
+1640995331726 pid=1052 externalState=mounted RockboxService:file database_tmp path=/storage/sdcard0/.rockbox/database_tmp.tcd exists=true size=441521 modified=1640995296000
+1640995331732 pid=1052 externalState=mounted RockboxService:file database_0 path=/storage/sdcard0/.rockbox/database_0.tcd exists=false size=-1 modified=-1
+1640995331738 pid=1052 externalState=mounted RockboxService:file database_1 path=/storage/sdcard0/.rockbox/database_1.tcd exists=false size=-1 modified=-1
+1640995331743 pid=1052 externalState=mounted RockboxService:file database_2 path=/storage/sdcard0/.rockbox/database_2.tcd exists=false size=-1 modified=-1
+1640995331748 pid=1052 externalState=mounted RockboxService:file database_3 path=/storage/sdcard0/.rockbox/database_3.tcd exists=false size=-1 modified=-1
+1640995331753 pid=1052 externalState=mounted RockboxService:file database_4 path=/storage/sdcard0/.rockbox/database_4.tcd exists=false size=-1 modified=-1
+1640995331758 pid=1052 externalState=mounted RockboxService:file database_5 path=/storage/sdcard0/.rockbox/database_5.tcd exists=false size=-1 modified=-1
+1640995331765 pid=1052 externalState=mounted RockboxService:file database_6 path=/storage/sdcard0/.rockbox/database_6.tcd exists=false size=-1 modified=-1
+1640995331770 pid=1052 externalState=mounted RockboxService:file database_7 path=/storage/sdcard0/.rockbox/database_7.tcd exists=false size=-1 modified=-1
+1640995331776 pid=1052 externalState=mounted RockboxService:file database_8 path=/storage/sdcard0/.rockbox/database_8.tcd exists=false size=-1 modified=-1
+1640995331781 pid=1052 externalState=mounted RockboxService:file database_9 path=/storage/sdcard0/.rockbox/database_9.tcd exists=false size=-1 modified=-1
+1640995331787 pid=1052 externalState=mounted RockboxService:file database_10 path=/storage/sdcard0/.rockbox/database_10.tcd exists=false size=-1 modified=-1
+1640995331792 pid=1052 externalState=mounted RockboxService:file database_11 path=/storage/sdcard0/.rockbox/database_11.tcd exists=false size=-1 modified=-1
+1640995331797 pid=1052 externalState=mounted RockboxService:file database_12 path=/storage/sdcard0/.rockbox/database_12.tcd exists=false size=-1 modified=-1
+1640995331802 pid=1052 externalState=mounted RockboxService:file pictureflow-rock path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow.rock exists=true size=71368 modified=1640995331000
+1640995331806 pid=1052 externalState=mounted RockboxService:file pictureflow-splash path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_splash.bmp exists=true size=19776 modified=1640995331000
+1640995331810 pid=1052 externalState=mounted RockboxService:file pictureflow-empty path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_emptyslide.bmp exists=true size=11078 modified=1640995331000
+1640995331816 pid=1052 externalState=mounted RockboxService:file theme-square-cfg path=/storage/sdcard0/.rockbox/themes/iClassic-MOD.cfg exists=false size=-1 modified=-1
+1640995331824 pid=1052 externalState=mounted RockboxService:file theme-square-wps path=/storage/sdcard0/.rockbox/wps/iClassic-MOD.wps exists=false size=-1 modified=-1
+1640995331830 pid=1052 externalState=mounted RockboxService:file theme-original-cfg path=/storage/sdcard0/.rockbox/themes/iClassic.cfg exists=false size=-1 modified=-1
+1640995331835 pid=1052 externalState=mounted RockboxService:dir rockbox-themes path=/storage/sdcard0/.rockbox/themes exists=true dir=true canRead=true files=2 dirs=0
+1640995331841 pid=1052 externalState=mounted RockboxService:dir stock-internal-themes path=/storage/sdcard0/Themes exists=true dir=true canRead=true files=0 dirs=5
+1640995331847 pid=1052 externalState=mounted RockboxService:dir stock-sd-themes path=/storage/sdcard1/Themes exists=true dir=true canRead=true files=0 dirs=2
+1640995331851 pid=1052 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995331855 pid=1052 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995331855 pid=1052 externalState=mounted RockboxService:native main begin
+1640995331867 pid=1052 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995331875 pid=1052 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995331891 pid=1052 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995331953 pid=1052 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995358859 pid=1052 externalState=mounted RockboxActivity:onPause default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640995360636 pid=1052 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640995360642 pid=1052 externalState=mounted Y2StorageReceiver:skip reassert reason=already-active
+1640996852581 pid=1052 externalState=mounted RockboxActivity:onResume default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640996852663 pid=1052 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640996858712 pid=1052 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640996919999 pid=1052 externalState=mounted RockboxActivity:onPause default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640996997544 pid=1052 externalState=mounted RockboxActivity:onResume default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640996997592 pid=1052 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640996997597 pid=1052 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640996997654 pid=1052 externalState=mounted RockboxActivity:onPause default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640996997693 pid=1052 externalState=mounted RockboxActivity:onResume default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640996997736 pid=1052 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640996997740 pid=1052 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640997018949 pid=1052 externalState=mounted RockboxActivity:onPause default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640997019351 pid=1052 externalState=mounted RockboxActivity:onStop default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640997042579 pid=1043 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640997042603 pid=1043 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640997043608 pid=1043 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640997043618 pid=1043 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=2 default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640997043622 pid=1043 externalState=mounted Y2BootLaunchService:skip duplicate reassert deltaMs=1007
+1640997043628 pid=1043 externalState=mounted Y2BootLaunchService:reassertRockbox default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640997043635 pid=1043 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640997043663 pid=1043 externalState=mounted RockboxActivity:onCreate start default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640997043672 pid=1043 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640997043677 pid=1043 externalState=mounted RockboxActivity:startRockboxService
+1640997043696 pid=1043 externalState=mounted RockboxActivity:startService returned
+1640997043702 pid=1043 externalState=mounted RockboxActivity:onCreate end
+1640997043709 pid=1043 externalState=mounted RockboxActivity:onResume default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640997043729 pid=1043 externalState=mounted RockboxActivity:onPause default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640997043735 pid=1043 externalState=mounted RockboxService:onCreate
+1640997043744 pid=1043 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640997043749 pid=1043 externalState=mounted RockboxService:startService thread setup
+1640997043754 pid=1043 externalState=mounted RockboxService:starting rockbox thread
+1640997043760 pid=1043 externalState=mounted RockboxService:rockbox thread start
+1640997043803 pid=1043 externalState=mounted RockboxService:copying viewers from shared storage
+1640997044209 pid=1043 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=true resourceMarkerExists=true resourcesCurrent=true doExtract=true
+1640997044213 pid=1043 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640997044223 pid=1043 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640997044227 pid=1043 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640997044231 pid=1043 externalState=mounted RockboxService:library load wait complete
+1640997044231 pid=1043 externalState=mounted RockboxService:extract begin
+1640997044242 pid=1043 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640997044270 pid=1043 externalState=mounted RockboxActivity:onStop default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21219
+1640997044276 pid=1043 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640997044280 pid=1043 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640997044811 pid=1043 externalState=mounted RockboxActivity:extract progress value=100 max=285
+1640997046250 pid=1043 externalState=mounted RockboxService:extract complete
+1640997046253 pid=1043 externalState=mounted RockboxService:diagnostic label=before-config external=/storage/sdcard0 exists=true canRead=true canWrite=true
+1640997046258 pid=1043 externalState=mounted RockboxService:dir sdcard0-music path=/storage/sdcard0/Music exists=true dir=true canRead=true files=0 dirs=0
+1640997046269 pid=1043 externalState=mounted RockboxActivity:extract progress value=285 max=285
+1640997046540 pid=1043 externalState=mounted RockboxService:dir sdcard1-music path=/storage/sdcard1/Music exists=true dir=true canRead=true files=0 dirs=34
+1640997046557 pid=1043 externalState=mounted RockboxService:dir sdcard-root path=/storage/sdcard0 exists=true dir=true canRead=true files=1 dirs=15
+1640997046561 pid=1043 externalState=mounted RockboxService:file config path=/storage/sdcard0/.rockbox/config.cfg exists=true size=788 modified=1640995222000
+1640997046565 pid=1043 externalState=mounted RockboxService:file shortcuts path=/storage/sdcard0/.rockbox/shortcuts.txt exists=true size=576 modified=1640995222000
+1640997046568 pid=1043 externalState=mounted RockboxService:file resource-marker path=/storage/sdcard0/.rockbox/y2_resource_version.txt exists=true size=3 modified=1640997046000
+1640997046573 pid=1043 externalState=mounted RockboxService:file database_idx path=/storage/sdcard0/.rockbox/database_idx.tcd exists=false size=-1 modified=-1
+1640997046577 pid=1043 externalState=mounted RockboxService:file database_tmp path=/storage/sdcard0/.rockbox/database_tmp.tcd exists=true size=1109252 modified=1640996904000
+1640997046581 pid=1043 externalState=mounted RockboxService:file database_0 path=/storage/sdcard0/.rockbox/database_0.tcd exists=false size=-1 modified=-1
+1640997046586 pid=1043 externalState=mounted RockboxService:file database_1 path=/storage/sdcard0/.rockbox/database_1.tcd exists=false size=-1 modified=-1
+1640997046590 pid=1043 externalState=mounted RockboxService:file database_2 path=/storage/sdcard0/.rockbox/database_2.tcd exists=false size=-1 modified=-1
+1640997046595 pid=1043 externalState=mounted RockboxService:file database_3 path=/storage/sdcard0/.rockbox/database_3.tcd exists=false size=-1 modified=-1
+1640997046600 pid=1043 externalState=mounted RockboxService:file database_4 path=/storage/sdcard0/.rockbox/database_4.tcd exists=false size=-1 modified=-1
+1640997046604 pid=1043 externalState=mounted RockboxService:file database_5 path=/storage/sdcard0/.rockbox/database_5.tcd exists=false size=-1 modified=-1
+1640997046609 pid=1043 externalState=mounted RockboxService:file database_6 path=/storage/sdcard0/.rockbox/database_6.tcd exists=false size=-1 modified=-1
+1640997046614 pid=1043 externalState=mounted RockboxService:file database_7 path=/storage/sdcard0/.rockbox/database_7.tcd exists=false size=-1 modified=-1
+1640997046620 pid=1043 externalState=mounted RockboxService:file database_8 path=/storage/sdcard0/.rockbox/database_8.tcd exists=false size=-1 modified=-1
+1640997046626 pid=1043 externalState=mounted RockboxService:file database_9 path=/storage/sdcard0/.rockbox/database_9.tcd exists=false size=-1 modified=-1
+1640997046631 pid=1043 externalState=mounted RockboxService:file database_10 path=/storage/sdcard0/.rockbox/database_10.tcd exists=false size=-1 modified=-1
+1640997046636 pid=1043 externalState=mounted RockboxService:file database_11 path=/storage/sdcard0/.rockbox/database_11.tcd exists=false size=-1 modified=-1
+1640997046640 pid=1043 externalState=mounted RockboxService:file database_12 path=/storage/sdcard0/.rockbox/database_12.tcd exists=false size=-1 modified=-1
+1640997046644 pid=1043 externalState=mounted RockboxService:file pictureflow-rock path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow.rock exists=true size=71368 modified=1640997045000
+1640997046648 pid=1043 externalState=mounted RockboxService:file pictureflow-splash path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_splash.bmp exists=true size=19776 modified=1640997046000
+1640997046651 pid=1043 externalState=mounted RockboxService:file pictureflow-empty path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_emptyslide.bmp exists=true size=11078 modified=1640997046000
+1640997046655 pid=1043 externalState=mounted RockboxService:file theme-square-cfg path=/storage/sdcard0/.rockbox/themes/iClassic-MOD.cfg exists=false size=-1 modified=-1
+1640997046660 pid=1043 externalState=mounted RockboxService:file theme-square-wps path=/storage/sdcard0/.rockbox/wps/iClassic-MOD.wps exists=false size=-1 modified=-1
+1640997046664 pid=1043 externalState=mounted RockboxService:file theme-original-cfg path=/storage/sdcard0/.rockbox/themes/iClassic.cfg exists=false size=-1 modified=-1
+1640997046669 pid=1043 externalState=mounted RockboxService:dir rockbox-themes path=/storage/sdcard0/.rockbox/themes exists=true dir=true canRead=true files=2 dirs=0
+1640997046710 pid=1043 externalState=mounted RockboxService:dir stock-internal-themes path=/storage/sdcard0/Themes exists=true dir=true canRead=true files=0 dirs=5
+1640997046727 pid=1043 externalState=mounted RockboxService:dir stock-sd-themes path=/storage/sdcard1/Themes exists=true dir=true canRead=true files=0 dirs=2
+1640997046808 pid=1043 externalState=mounted RockboxService:shouldWriteDefaultConfig generated=true current=true targetVersion=20 shouldWrite=false
+1640997046893 pid=1043 externalState=mounted RockboxService:shouldWriteDefaultShortcuts generated=true current=true targetVersion=20 shouldWrite=false
+1640997046897 pid=1043 externalState=mounted RockboxService:shortcuts existing path=/storage/sdcard0/.rockbox/shortcuts.txt size=576
+1640997046903 pid=1043 externalState=mounted RockboxService:diagnostic label=before-native-main external=/storage/sdcard0 exists=true canRead=true canWrite=true
+1640997046908 pid=1043 externalState=mounted RockboxService:dir sdcard0-music path=/storage/sdcard0/Music exists=true dir=true canRead=true files=0 dirs=0
+1640997046915 pid=1043 externalState=mounted RockboxService:dir sdcard1-music path=/storage/sdcard1/Music exists=true dir=true canRead=true files=0 dirs=34
+1640997046948 pid=1043 externalState=mounted RockboxService:dir sdcard-root path=/storage/sdcard0 exists=true dir=true canRead=true files=1 dirs=15
+1640997046956 pid=1043 externalState=mounted RockboxService:file config path=/storage/sdcard0/.rockbox/config.cfg exists=true size=788 modified=1640995222000
+1640997046967 pid=1043 externalState=mounted RockboxService:file shortcuts path=/storage/sdcard0/.rockbox/shortcuts.txt exists=true size=576 modified=1640995222000
+1640997046973 pid=1043 externalState=mounted RockboxService:file resource-marker path=/storage/sdcard0/.rockbox/y2_resource_version.txt exists=true size=3 modified=1640997046000
+1640997046982 pid=1043 externalState=mounted RockboxService:file database_idx path=/storage/sdcard0/.rockbox/database_idx.tcd exists=false size=-1 modified=-1
+1640997046990 pid=1043 externalState=mounted RockboxService:file database_tmp path=/storage/sdcard0/.rockbox/database_tmp.tcd exists=true size=1109252 modified=1640996904000
+1640997046997 pid=1043 externalState=mounted RockboxService:file database_0 path=/storage/sdcard0/.rockbox/database_0.tcd exists=false size=-1 modified=-1
+1640997047002 pid=1043 externalState=mounted RockboxService:file database_1 path=/storage/sdcard0/.rockbox/database_1.tcd exists=false size=-1 modified=-1
+1640997047008 pid=1043 externalState=mounted RockboxService:file database_2 path=/storage/sdcard0/.rockbox/database_2.tcd exists=false size=-1 modified=-1
+1640997047013 pid=1043 externalState=mounted RockboxService:file database_3 path=/storage/sdcard0/.rockbox/database_3.tcd exists=false size=-1 modified=-1
+1640997047019 pid=1043 externalState=mounted RockboxService:file database_4 path=/storage/sdcard0/.rockbox/database_4.tcd exists=false size=-1 modified=-1
+1640997047024 pid=1043 externalState=mounted RockboxService:file database_5 path=/storage/sdcard0/.rockbox/database_5.tcd exists=false size=-1 modified=-1
+1640997047029 pid=1043 externalState=mounted RockboxService:file database_6 path=/storage/sdcard0/.rockbox/database_6.tcd exists=false size=-1 modified=-1
+1640997047033 pid=1043 externalState=mounted RockboxService:file database_7 path=/storage/sdcard0/.rockbox/database_7.tcd exists=false size=-1 modified=-1
+1640997047038 pid=1043 externalState=mounted RockboxService:file database_8 path=/storage/sdcard0/.rockbox/database_8.tcd exists=false size=-1 modified=-1
+1640997047044 pid=1043 externalState=mounted RockboxService:file database_9 path=/storage/sdcard0/.rockbox/database_9.tcd exists=false size=-1 modified=-1
+1640997047050 pid=1043 externalState=mounted RockboxService:file database_10 path=/storage/sdcard0/.rockbox/database_10.tcd exists=false size=-1 modified=-1
+1640997047056 pid=1043 externalState=mounted RockboxService:file database_11 path=/storage/sdcard0/.rockbox/database_11.tcd exists=false size=-1 modified=-1
+1640997047061 pid=1043 externalState=mounted RockboxService:file database_12 path=/storage/sdcard0/.rockbox/database_12.tcd exists=false size=-1 modified=-1
+1640997047064 pid=1043 externalState=mounted RockboxService:file pictureflow-rock path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow.rock exists=true size=71368 modified=1640997045000
+1640997047068 pid=1043 externalState=mounted RockboxService:file pictureflow-splash path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_splash.bmp exists=true size=19776 modified=1640997046000
+1640997047071 pid=1043 externalState=mounted RockboxService:file pictureflow-empty path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_emptyslide.bmp exists=true size=11078 modified=1640997046000
+1640997047075 pid=1043 externalState=mounted RockboxService:file theme-square-cfg path=/storage/sdcard0/.rockbox/themes/iClassic-MOD.cfg exists=false size=-1 modified=-1
+1640997047079 pid=1043 externalState=mounted RockboxService:file theme-square-wps path=/storage/sdcard0/.rockbox/wps/iClassic-MOD.wps exists=false size=-1 modified=-1
+1640997047083 pid=1043 externalState=mounted RockboxService:file theme-original-cfg path=/storage/sdcard0/.rockbox/themes/iClassic.cfg exists=false size=-1 modified=-1
+1640997047088 pid=1043 externalState=mounted RockboxService:dir rockbox-themes path=/storage/sdcard0/.rockbox/themes exists=true dir=true canRead=true files=2 dirs=0
+1640997047092 pid=1043 externalState=mounted RockboxService:dir stock-internal-themes path=/storage/sdcard0/Themes exists=true dir=true canRead=true files=0 dirs=5
+1640997047096 pid=1043 externalState=mounted RockboxService:dir stock-sd-themes path=/storage/sdcard1/Themes exists=true dir=true canRead=true files=0 dirs=2
+1640997047099 pid=1043 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640997047102 pid=1043 externalState=mounted RockboxService:native main begin
+1640997047102 pid=1043 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640997047108 pid=1043 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640997047113 pid=1043 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640997047117 pid=1043 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640997047624 pid=1043 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640997047637 pid=1043 externalState=mounted Y2BootReceiver:noteBoot default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997047643 pid=1043 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640997047651 pid=1043 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997047775 pid=1043 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997047778 pid=1043 externalState=mounted Y2StorageReceiver:skip reassert reason=already-active
+1640997049663 pid=1043 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997049677 pid=1043 externalState=mounted Y2BootLaunchService:launched Y2BootKeyCaptureActivity
+1640997049689 pid=1043 externalState=mounted Y2BootKeyCaptureActivity:onCreate default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997052698 pid=1043 externalState=mounted Y2BootKeyCaptureActivity:applyAction reason=no-button-timeout action=rockbox default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997052735 pid=1043 externalState=mounted RockboxActivity:onResume default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997052804 pid=1043 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640997060791 pid=1043 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640997084624 pid=1430 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997084635 pid=1430 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997085642 pid=1430 externalState=mounted Y2BootLaunchService:reassertRockbox default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997085650 pid=1430 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640997085686 pid=1430 externalState=mounted RockboxActivity:onCreate start default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997085696 pid=1430 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640997085702 pid=1430 externalState=mounted RockboxActivity:startRockboxService
+1640997085714 pid=1430 externalState=mounted RockboxActivity:startService returned
+1640997085721 pid=1430 externalState=mounted RockboxActivity:onCreate end
+1640997085734 pid=1430 externalState=mounted RockboxActivity:onResume default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997085770 pid=1430 externalState=mounted RockboxService:onCreate
+1640997085787 pid=1430 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640997085795 pid=1430 externalState=mounted RockboxService:startService thread setup
+1640997085801 pid=1430 externalState=mounted RockboxService:starting rockbox thread
+1640997085808 pid=1430 externalState=mounted RockboxService:rockbox thread start
+1640997085815 pid=1430 externalState=mounted RockboxService:copying viewers from shared storage
+1640997085960 pid=1430 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=true resourceMarkerExists=true resourcesCurrent=true doExtract=true
+1640997085966 pid=1430 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640997085975 pid=1430 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640997085983 pid=1430 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640997085990 pid=1430 externalState=mounted RockboxService:extract begin
+1640997085990 pid=1430 externalState=mounted RockboxService:library load wait complete
+1640997086006 pid=1430 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640997086031 pid=1430 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640997086036 pid=1430 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640997086413 pid=1430 externalState=mounted RockboxActivity:extract progress value=100 max=285
+1640997088753 pid=1430 externalState=mounted RockboxService:extract complete
+1640997088758 pid=1430 externalState=mounted RockboxService:diagnostic label=before-config external=/storage/sdcard0 exists=true canRead=true canWrite=true
+1640997088763 pid=1430 externalState=mounted RockboxService:dir sdcard0-music path=/storage/sdcard0/Music exists=true dir=true canRead=true files=0 dirs=0
+1640997088767 pid=1430 externalState=mounted RockboxActivity:extract progress value=285 max=285
+1640997088770 pid=1430 externalState=mounted RockboxActivity:extract progress value=285 max=285
+1640997088774 pid=1430 externalState=mounted RockboxActivity:extract progress value=285 max=285
+1640997088778 pid=1430 externalState=mounted RockboxActivity:extract progress value=285 max=285
+1640997088778 pid=1430 externalState=mounted RockboxService:dir sdcard1-music path=/storage/sdcard1/Music exists=true dir=true canRead=true files=0 dirs=34
+1640997088789 pid=1430 externalState=mounted RockboxService:dir sdcard-root path=/storage/sdcard0 exists=true dir=true canRead=true files=1 dirs=15
+1640997088793 pid=1430 externalState=mounted RockboxService:file config path=/storage/sdcard0/.rockbox/config.cfg exists=true size=788 modified=1640995222000
+1640997088797 pid=1430 externalState=mounted RockboxService:file shortcuts path=/storage/sdcard0/.rockbox/shortcuts.txt exists=true size=576 modified=1640995222000
+1640997088801 pid=1430 externalState=mounted RockboxService:file resource-marker path=/storage/sdcard0/.rockbox/y2_resource_version.txt exists=true size=3 modified=1640997088000
+1640997088804 pid=1430 externalState=mounted RockboxService:file database_idx path=/storage/sdcard0/.rockbox/database_idx.tcd exists=true size=257496 modified=1640997066000
+1640997088809 pid=1430 externalState=mounted RockboxService:file database_tmp path=/storage/sdcard0/.rockbox/database_tmp.tcd exists=true size=12 modified=1640997071000
+1640997088813 pid=1430 externalState=mounted RockboxService:file database_0 path=/storage/sdcard0/.rockbox/database_0.tcd exists=true size=2196 modified=1640997060000
+1640997088816 pid=1430 externalState=mounted RockboxService:file database_1 path=/storage/sdcard0/.rockbox/database_1.tcd exists=true size=5684 modified=1640997061000
+1640997088819 pid=1430 externalState=mounted RockboxService:file database_2 path=/storage/sdcard0/.rockbox/database_2.tcd exists=true size=92 modified=1640997061000
+1640997088822 pid=1430 externalState=mounted RockboxService:file database_3 path=/storage/sdcard0/.rockbox/database_3.tcd exists=true size=82060 modified=1640997063000
+1640997088825 pid=1430 externalState=mounted RockboxService:file database_4 path=/storage/sdcard0/.rockbox/database_4.tcd exists=true size=277709 modified=1640997064000
+1640997088828 pid=1430 externalState=mounted RockboxService:file database_5 path=/storage/sdcard0/.rockbox/database_5.tcd exists=true size=7908 modified=1640997064000
+1640997088831 pid=1430 externalState=mounted RockboxService:file database_6 path=/storage/sdcard0/.rockbox/database_6.tcd exists=true size=171660 modified=1640997065000
+1640997088835 pid=1430 externalState=mounted RockboxService:file database_7 path=/storage/sdcard0/.rockbox/database_7.tcd exists=true size=740 modified=1640997065000
+1640997088838 pid=1430 externalState=mounted RockboxService:file database_8 path=/storage/sdcard0/.rockbox/database_8.tcd exists=true size=79428 modified=1640997065000
+1640997088842 pid=1430 externalState=mounted RockboxService:file database_9 path=/storage/sdcard0/.rockbox/database_9.tcd exists=false size=-1 modified=-1
+1640997088846 pid=1430 externalState=mounted RockboxService:file database_10 path=/storage/sdcard0/.rockbox/database_10.tcd exists=false size=-1 modified=-1
+1640997088851 pid=1430 externalState=mounted RockboxService:file database_11 path=/storage/sdcard0/.rockbox/database_11.tcd exists=false size=-1 modified=-1
+1640997088854 pid=1430 externalState=mounted RockboxService:file database_12 path=/storage/sdcard0/.rockbox/database_12.tcd exists=true size=2172 modified=1640997066000
+1640997088857 pid=1430 externalState=mounted RockboxService:file pictureflow-rock path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow.rock exists=true size=71368 modified=1640997088000
+1640997088860 pid=1430 externalState=mounted RockboxService:file pictureflow-splash path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_splash.bmp exists=true size=19776 modified=1640997088000
+1640997088863 pid=1430 externalState=mounted RockboxService:file pictureflow-empty path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_emptyslide.bmp exists=true size=11078 modified=1640997088000
+1640997088868 pid=1430 externalState=mounted RockboxService:file theme-square-cfg path=/storage/sdcard0/.rockbox/themes/iClassic-MOD.cfg exists=false size=-1 modified=-1
+1640997088874 pid=1430 externalState=mounted RockboxService:file theme-square-wps path=/storage/sdcard0/.rockbox/wps/iClassic-MOD.wps exists=false size=-1 modified=-1
+1640997088880 pid=1430 externalState=mounted RockboxService:file theme-original-cfg path=/storage/sdcard0/.rockbox/themes/iClassic.cfg exists=false size=-1 modified=-1
+1640997088886 pid=1430 externalState=mounted RockboxService:dir rockbox-themes path=/storage/sdcard0/.rockbox/themes exists=true dir=true canRead=true files=2 dirs=0
+1640997088893 pid=1430 externalState=mounted RockboxService:dir stock-internal-themes path=/storage/sdcard0/Themes exists=true dir=true canRead=true files=0 dirs=5
+1640997088900 pid=1430 externalState=mounted RockboxService:dir stock-sd-themes path=/storage/sdcard1/Themes exists=true dir=true canRead=true files=0 dirs=2
+1640997088910 pid=1430 externalState=mounted RockboxService:shouldWriteDefaultConfig generated=true current=true targetVersion=20 shouldWrite=false
+1640997088919 pid=1430 externalState=mounted RockboxService:shouldWriteDefaultShortcuts generated=true current=true targetVersion=20 shouldWrite=false
+1640997088936 pid=1430 externalState=mounted RockboxService:shortcuts existing path=/storage/sdcard0/.rockbox/shortcuts.txt size=576
+1640997088943 pid=1430 externalState=mounted RockboxService:diagnostic label=before-native-main external=/storage/sdcard0 exists=true canRead=true canWrite=true
+1640997088950 pid=1430 externalState=mounted RockboxService:dir sdcard0-music path=/storage/sdcard0/Music exists=true dir=true canRead=true files=0 dirs=0
+1640997088964 pid=1430 externalState=mounted RockboxService:dir sdcard1-music path=/storage/sdcard1/Music exists=true dir=true canRead=true files=0 dirs=34
+1640997088975 pid=1430 externalState=mounted RockboxService:dir sdcard-root path=/storage/sdcard0 exists=true dir=true canRead=true files=1 dirs=15
+1640997088982 pid=1430 externalState=mounted RockboxService:file config path=/storage/sdcard0/.rockbox/config.cfg exists=true size=788 modified=1640995222000
+1640997088988 pid=1430 externalState=mounted RockboxService:file shortcuts path=/storage/sdcard0/.rockbox/shortcuts.txt exists=true size=576 modified=1640995222000
+1640997088993 pid=1430 externalState=mounted RockboxService:file resource-marker path=/storage/sdcard0/.rockbox/y2_resource_version.txt exists=true size=3 modified=1640997088000
+1640997088999 pid=1430 externalState=mounted RockboxService:file database_idx path=/storage/sdcard0/.rockbox/database_idx.tcd exists=true size=257496 modified=1640997066000
+1640997089005 pid=1430 externalState=mounted RockboxService:file database_tmp path=/storage/sdcard0/.rockbox/database_tmp.tcd exists=true size=12 modified=1640997071000
+1640997089010 pid=1430 externalState=mounted RockboxService:file database_0 path=/storage/sdcard0/.rockbox/database_0.tcd exists=true size=2196 modified=1640997060000
+1640997089016 pid=1430 externalState=mounted RockboxService:file database_1 path=/storage/sdcard0/.rockbox/database_1.tcd exists=true size=5684 modified=1640997061000
+1640997089022 pid=1430 externalState=mounted RockboxService:file database_2 path=/storage/sdcard0/.rockbox/database_2.tcd exists=true size=92 modified=1640997061000
+1640997089028 pid=1430 externalState=mounted RockboxService:file database_3 path=/storage/sdcard0/.rockbox/database_3.tcd exists=true size=82060 modified=1640997063000
+1640997089033 pid=1430 externalState=mounted RockboxService:file database_4 path=/storage/sdcard0/.rockbox/database_4.tcd exists=true size=277709 modified=1640997064000
+1640997089039 pid=1430 externalState=mounted RockboxService:file database_5 path=/storage/sdcard0/.rockbox/database_5.tcd exists=true size=7908 modified=1640997064000
+1640997089044 pid=1430 externalState=mounted RockboxService:file database_6 path=/storage/sdcard0/.rockbox/database_6.tcd exists=true size=171660 modified=1640997065000
+1640997089050 pid=1430 externalState=mounted RockboxService:file database_7 path=/storage/sdcard0/.rockbox/database_7.tcd exists=true size=740 modified=1640997065000
+1640997089056 pid=1430 externalState=mounted RockboxService:file database_8 path=/storage/sdcard0/.rockbox/database_8.tcd exists=true size=79428 modified=1640997065000
+1640997089064 pid=1430 externalState=mounted RockboxService:file database_9 path=/storage/sdcard0/.rockbox/database_9.tcd exists=false size=-1 modified=-1
+1640997089072 pid=1430 externalState=mounted RockboxService:file database_10 path=/storage/sdcard0/.rockbox/database_10.tcd exists=false size=-1 modified=-1
+1640997089080 pid=1430 externalState=mounted RockboxService:file database_11 path=/storage/sdcard0/.rockbox/database_11.tcd exists=false size=-1 modified=-1
+1640997089085 pid=1430 externalState=mounted RockboxService:file database_12 path=/storage/sdcard0/.rockbox/database_12.tcd exists=true size=2172 modified=1640997066000
+1640997089091 pid=1430 externalState=mounted RockboxService:file pictureflow-rock path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow.rock exists=true size=71368 modified=1640997088000
+1640997089096 pid=1430 externalState=mounted RockboxService:file pictureflow-splash path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_splash.bmp exists=true size=19776 modified=1640997088000
+1640997089102 pid=1430 externalState=mounted RockboxService:file pictureflow-empty path=/storage/sdcard0/.rockbox/rocks/demos/pictureflow_emptyslide.bmp exists=true size=11078 modified=1640997088000
+1640997089111 pid=1430 externalState=mounted RockboxService:file theme-square-cfg path=/storage/sdcard0/.rockbox/themes/iClassic-MOD.cfg exists=false size=-1 modified=-1
+1640997089118 pid=1430 externalState=mounted RockboxService:file theme-square-wps path=/storage/sdcard0/.rockbox/wps/iClassic-MOD.wps exists=false size=-1 modified=-1
+1640997089126 pid=1430 externalState=mounted RockboxService:file theme-original-cfg path=/storage/sdcard0/.rockbox/themes/iClassic.cfg exists=false size=-1 modified=-1
+1640997089133 pid=1430 externalState=mounted RockboxService:dir rockbox-themes path=/storage/sdcard0/.rockbox/themes exists=true dir=true canRead=true files=2 dirs=0
+1640997089141 pid=1430 externalState=mounted RockboxService:dir stock-internal-themes path=/storage/sdcard0/Themes exists=true dir=true canRead=true files=0 dirs=5
+1640997089148 pid=1430 externalState=mounted RockboxService:dir stock-sd-themes path=/storage/sdcard1/Themes exists=true dir=true canRead=true files=0 dirs=2
+1640997089154 pid=1430 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640997089159 pid=1430 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640997089159 pid=1430 externalState=mounted RockboxService:native main begin
+1640997089175 pid=1430 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640997089189 pid=1430 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640997089199 pid=1430 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640997089254 pid=1430 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640997100883 pid=1430 externalState=mounted RockboxActivity:onPause default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997737605 pid=1430 externalState=mounted RockboxActivity:onResume default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997737660 pid=1430 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640997737889 pid=1430 externalState=mounted RockboxActivity:onPause default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362
+1640997738729 pid=1430 externalState=mounted RockboxActivity:onStop default=rockbox selected=rockbox firstChoice=true noButton=rockbox menu=stock center=settings left=none right=none play=none bootElapsedMs=21362

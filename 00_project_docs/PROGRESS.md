@@ -2,6 +2,351 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-14 - V23 Boot Authority Build Completed
+
+Status: built and offline-validated; ready for physical flash test
+
+Artifacts:
+
+- Flash package: `12_build_outputs/y2-rockbox-system-prototype-rom-v23-boot-authority.zip`
+- Flash package SHA-256: `DBE7E7FB9BE24BC68C294CBB571F683882FBD2CF759791F4083E4A7F2BDBE09E`
+- APK: `12_build_outputs/rockbox-android-y2-v23/rockbox-y2-v23-boot-authority.apk`
+- APK SHA-256: `12F31F2AB3C2A29DDED98FB6DD3A6ED4304232B72A4CDA4E57222F524CD40230`
+- Resource zip SHA-256: `47994B7606CAC4DF59E400604E2A7201EFBE20E50412B6303EB0927D62F219B1`
+- Build notes: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V23_BOOT_AUTHORITY_BUILD.md`
+- Validation report: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V23_BOOT_AUTHORITY_VALIDATION.md`
+
+Docs:
+
+- `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V23_BOOT_AUTHORITY_PLAN.md`
+- `00_project_docs/Y2_TARGET_BOOT_FLOW_SEQUENCE.md`
+
+Validation passed:
+
+- Y2 package shape valid.
+- Resource zip contains MacClassic, MacClassic-Dark, iClassic, iClassic-MOD, PodOne, SNAZZ3, and PictureFlow.
+- Injected `/app/Rockbox.apk` matches the V23 APK.
+- 42 injected native libraries match the APK-extracted source libraries.
+- `e2fsck` passed.
+- Sparse `system.img` has `has_fill_chunks: false`.
+
+Implemented:
+
+- Boot Settings is the source of truth for boot routing.
+- Replace `None` with `Default`, where `Default` resolves to the no-button action.
+- Initial mapping is No button Rockbox, MENU Stock, Center Boot Settings, Left/Right/Play Default.
+- Explicit Rockbox selection clears stale Stock block/lockout state.
+- Stock selection blocks Rockbox until a later explicit Rockbox route, not for a fixed timer.
+- Boot Settings `Save & Exit` saves and requests a reboot.
+- Back with unsaved changes prompts for `Save & Exit` or `Cancel`.
+- Rockbox-selected route aggressively reasserts Rockbox foreground after storage/USB/media interruptions.
+- Use root/system-level control conservatively for Rockbox foregrounding only.
+- Do not disable stock apps/services in V23.
+
+Physical test focus:
+
+1. No-button boot should reach Rockbox without a visible Y2 countdown screen.
+2. MENU-held boot should stay in Stock and not reassert Rockbox.
+3. Center-held boot should open Boot Settings.
+4. Left/Right/Play should act as Default, matching no-button.
+5. Boot Settings `Save & Exit` should save and reboot.
+6. Back with unsaved Boot Settings changes should show a `Save & Exit` / `Cancel` prompt.
+7. Rockbox-selected route should reassert foreground after USB/storage/media interruptions.
+8. Stock-selected route should block Rockbox until a later explicit Rockbox route.
+
+# 2026-07-14 - Target Boot Flow Clarified From User Answers
+
+Status: target behavior documented; not yet implemented
+
+Added:
+
+- `00_project_docs/Y2_TARGET_BOOT_FLOW_SEQUENCE.md`
+
+User intent captured:
+
+- Boot Settings is the authority for all power-up routing.
+- No normal boot-choice/countdown screen should appear in the final flow.
+- Held buttons should be inferred as early as possible, ideally before Android visibly starts.
+- Default mapping is No button Rockbox, MENU Stock, Center Boot Settings, Left/Right/Play Default.
+- `Default` means "act like no button", not a fourth destination.
+- Boot Settings is only reachable during power-up with the configured button hold.
+- `Save & Exit` in Boot Settings saves changes and forces a restart.
+- Rockbox-selected boots must keep Rockbox foregrounded after USB/storage/media interruptions.
+- Stock-selected boots block Rockbox until the user manually selects Rockbox again, not for a fixed timer.
+- Explicit Rockbox selection must clear any stale Stock lockout from a previous boot path.
+- Root/system-level control should be used conservatively: launch and foreground Rockbox reliably, but do not disable stock services unless marker logs prove a specific stock process is the cause.
+
+# 2026-07-14 - V22 Boot Reliability Build Completed
+
+Status: built and offline-validated; ready for physical flash test
+
+Artifacts:
+
+- Flash package: `12_build_outputs/y2-rockbox-system-prototype-rom-v22-boot-reliability.zip`
+- Flash package SHA-256: `01ED57C89309BD672133A3054D1895B10A25A77FEAD978F0FD21D20FB99EF7E0`
+- APK: `12_build_outputs/rockbox-android-y2-v22/rockbox-y2-v22-boot-reliability.apk`
+- APK SHA-256: `3650A50A0BF1A3B9D3373CC509C40E11BAE9462785FF72A738B3EAAD408857AA`
+- Resource zip SHA-256: `C31A0896A148910F8E235EEE905E937409466CB53877A3400FADC18311A04B75`
+- Build notes: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V22_BOOT_RELIABILITY_BUILD.md`
+- Validation report: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V22_BOOT_RELIABILITY_VALIDATION.md`
+
+Validation passed:
+
+- Y2 package shape valid.
+- Resource zip contains MacClassic, MacClassic-Dark, iClassic, iClassic-MOD, PodOne, SNAZZ3, and PictureFlow.
+- Injected `/app/Rockbox.apk` matches the V22 APK.
+- 42 injected native libraries match the APK-extracted source libraries.
+- `e2fsck` passed.
+- Sparse `system.img` has `has_fill_chunks: false`.
+
+Implemented:
+
+- Marker renamed to `y2_rockbox_v22_boot_reliability_marker.txt`.
+- Config/resource version bumped to `22`.
+- Added centralized `RockboxLaunchGuard`.
+- Added `rockboxLaunchAllowed` and `stockLockoutUntilMs`.
+- Stock, Boot Settings, and None actions now block Rockbox launch/reassert.
+- Storage reassert, `RockboxActivity`, and `RockboxService` all check the guard.
+- Boot Settings now edits No button, MENU, Center, Left, Right, and Play/Pause actions.
+- Boot Settings Save/Cancel no longer launches Rockbox.
+- `Y2 Switch To Stock` uses the same stock lockout.
+- Generated default config selects the MacClassic WPS/backdrop/font/color set.
+- Community themes remain packaged/selectable.
+
+Physical test focus:
+
+1. No-button boots Rockbox and lands at root/Shortcuts without a database prompt.
+2. MENU/Stock remains stock for at least two minutes; Rockbox must not foreground.
+3. Center opens Boot Settings; Save/Cancel must not launch Rockbox.
+4. Boot Settings mappings are editable and persisted.
+5. `Y2 Switch To Stock` from Rockbox stays stock and does not reassert Rockbox.
+
+# 2026-07-14 - V21 Physical Video Review And V22 Boot Branch Planned
+
+Status: V21 physically tested; V22 planning only
+
+Added:
+
+- `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V21_PHYSICAL_FINDINGS_AND_V22_BOOT_PLAN.md`
+
+Preserved V21 marker files:
+
+- `Progress logs/y2_rockbox_v21_rollback_stability_marker_physical_root.txt`
+- `Progress logs/y2_rockbox_v21_rollback_stability_marker_physical_app.txt`
+
+Generated video review sheets:
+
+- `12_build_outputs/v21_video_review/`
+
+V21 physical result:
+
+- Theme/resource packaging is fixed. The device has `MacClassic`, `MacClassic-Dark`, `iClassic`, `iClassic-MOD`, `SNAZZ3`, and `PodOne`.
+- Resource extraction now skips correctly once V21 resources are current.
+- Boot-key countdown is visible and marker-logged at about 10 seconds.
+- Center-held opens Boot Settings.
+- Database can complete after manual update.
+- PictureFlow launches, but adjacent album art does not preload well.
+
+V21 boot failures:
+
+- MENU/Stock selection does not stay stock. Marker logs `action=stock`, but Rockbox still foregrounds later.
+- Boot Settings Save & Exit returns to Rockbox and can trigger the database prompt.
+- Stock media-scanner dialogs appear over the Y2 boot UI.
+- Database prompt still appears when Rockbox is wrongly foregrounded during stock/settings paths.
+
+V22 branch decision:
+
+- Treat boot sequence, FM radio, and Bluetooth as separate branches.
+- V22 should be boot-sequence/reliability only.
+- Do not add new FM radio or Bluetooth behavior in V22.
+- Use MacClassic or stock default as the default theme, while keeping community themes selectable.
+- Centralize Rockbox launch ownership: Stock, Boot Settings, and None actions must block every Rockbox launch/reassert path.
+- Keep Database/PictureFlow from auto-opening during boot.
+
+# 2026-07-14 - V21 Rollback Stability Build Completed
+
+Status: built and offline-validated; ready for physical flash test
+
+Artifacts:
+
+- Flash package: `12_build_outputs/y2-rockbox-system-prototype-rom-v21-rollback-stability.zip`
+- Flash package SHA-256: `482DFB8D407F9D0BB726C14AC58FB6A145A9EA6B20DDAEE54F97BA2AD9702096`
+- APK: `12_build_outputs/rockbox-android-y2-v21/rockbox-y2-v21-rollback-stability.apk`
+- APK SHA-256: `72C3062342E195582368BDC72AA437F3E8DE11CC66EC6A59F622B91266663C91`
+- Resource zip SHA-256: `A0ADB3B7B3F9DC06C58E62E848C826FC9E34B40A23DBDC40DFD8C6E1FDC5AD09`
+- Build notes: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V21_ROLLBACK_STABILITY_BUILD.md`
+- Validation report: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V21_ROLLBACK_STABILITY_VALIDATION.md`
+
+Validation passed:
+
+- Y2 package shape valid.
+- Resource zip contains `iClassic-MOD`, `iClassic`, `PodOne`, `SNAZZ3`, and PictureFlow.
+- Injected `/app/Rockbox.apk` matches the V21 APK.
+- 42 injected native libraries match the APK-extracted source libraries.
+- `e2fsck` passed.
+- Sparse `system.img` has `has_fill_chunks: false`.
+
+Physical test focus:
+
+1. First boot should reach Rockbox without the database prompt taking over.
+2. Default theme should be `iClassic-MOD`, not fallback/plain UI.
+3. Theme browser should list `iClassic`, `iClassic-MOD`, `PodOne`, and `SNAZZ3`.
+4. Boot-key screen should remain readable for about 10 seconds and show countdown.
+5. MENU during boot-key screen should stay on stock.
+6. Center during boot-key screen should open Boot Settings.
+7. Rockbox should not reassert over boot-key capture or Boot Settings.
+8. Resources should not re-extract every reboot once current.
+
+# 2026-07-14 - V21 Rollback Stability Build Plan Ready
+
+Status: planned only; do not build until user resumes
+
+Added:
+
+- `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V21_ROLLBACK_STABILITY_BUILD_PLAN.md`
+
+Use this as the starting point for the next build session. It defines:
+
+- V21 marker/artifact/script names.
+- Theme overlay requirements for `iClassic`, `iClassic-MOD`, `SNAZZ3`, and `PodOne`.
+- Conservative default theme: `iClassic-MOD`.
+- Boot-key behavior: no button Rockbox, MENU Stock, Center Boot Settings.
+- Longer boot-key timeout: `8000-10000 ms`.
+- Reassert guard while boot-key capture or Boot Settings is visible.
+- Resource-cache fix using explicit required files.
+- Required marker/debug log events for video correlation.
+- Validation gates and physical test checklist.
+
+Next work when resuming:
+
+1. Read the V21 build plan and V20 physical findings doc.
+2. Inspect current dirty worktree before editing.
+3. Patch source for V21 versioning, theme defaults, boot-key timing, reassert guard, resource cache, shortcuts, and marker logging.
+4. Create V21 build scripts from V20 scripts.
+5. Build, validate, and document artifacts.
+
+# 2026-07-14 - V21 Boot Flow And Logging Requirements Clarified
+
+Status: planning only; do not build V21 yet
+
+Updated:
+
+- `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V20_PHYSICAL_FINDINGS_AND_V21_PLAN.md`
+- `00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md`
+
+Clarified desired V21 boot order:
+
+- Android boot starts `Y2BootLaunchService`.
+- Launch service opens a readable boot-key capture screen.
+- No button boots Rockbox.
+- MENU boots/returns to stock.
+- Center opens Boot Settings.
+- Storage/media reassert must not foreground Rockbox while boot-key capture or Boot Settings is visible.
+
+Clarified firmware switching:
+
+- Stock -> Rockbox: reboot with no button, or choose Rockbox on first-run chooser.
+- Rockbox -> Stock: use `Y2 Switch To Stock`, or reboot and hold MENU during boot-key screen.
+- Change defaults: reboot and hold Center during boot-key screen, or open `Y2 Boot Settings` from Rockbox.
+
+Added V21 marker requirements:
+
+- boot session IDs and elapsed timestamps
+- boot-key countdown/key down/key up/action logs
+- resource extraction skip/extract decision logs
+- theme presence and active config logs
+- database state and guard decision logs
+
+User will film V21 boot so logs should be detailed enough to correlate with frames.
+
+# 2026-07-14 - V20 Physical Test Failed; V21 Plan Added
+
+Status: V20 physically tested; V21 planning only
+
+User physically tested V20 and provided screenshots.
+
+Preserved V20 marker files:
+
+- `Progress logs/y2_rockbox_v20_fm_bt_boot_theme_marker_physical_root.txt`
+- `Progress logs/y2_rockbox_v20_fm_bt_boot_theme_marker_physical_app.txt`
+
+Added physical debrief and V21 plan:
+
+- `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V20_PHYSICAL_FINDINGS_AND_V21_PLAN.md`
+
+V20 result:
+
+- First boot reached Rockbox.
+- First boot did not show the automatic database-not-ready prompt.
+- Default Rockbox UI/theme was wrong: plain fallback styling, not PodOne/SNAZZ3/iClassic.
+- `Settings -> Theme Settings -> Browse Themes` only showed stock/default themes.
+- Reboot briefly showed the V20 boot-key screen, but it timed out to Rockbox too quickly to use.
+- Reboot path still showed `Database is not ready, Update Now?`.
+- Database later reached commit/update progress.
+
+Marker interpretation:
+
+- V20 only packaged `MacClassic.cfg` and `MacClassic-Dark.cfg`; `iClassic-MOD.cfg`, `iClassic.cfg`, `PodOne.cfg`, and `SNAZZ3.cfg` were absent.
+- Generated V20 config did not set `wps`, `sbs`, `font`, `iconset`, or `backdrop`.
+- Boot-key capture showed `no-button-timeout` with no keypress captured.
+- Resource extraction still runs when `resourcesCurrent=true` because the arbitrary extraction sentinel is missing.
+
+V21 direction:
+
+- Re-package community themes instead of relying on manual USB drag/drop.
+- Use `iClassic-MOD` as the conservative default, with `PodOne` and `SNAZZ3` selectable, unless V21 is explicitly a visual test.
+- Increase boot-key timeout to around `8000-10000 ms`.
+- Ignore storage reassert while the boot-key screen is active.
+- Fix the resource-cache sentinel.
+- Keep root/Shortcuts-first startup and avoid database-dependent auto-entry while tagcache is incomplete.
+
+# 2026-07-14 - V20 FM Bluetooth Boot Theme Build Completed
+
+Status: built and offline-validated; ready for physical flash test
+
+Artifacts:
+
+- Flash package: `12_build_outputs/y2-rockbox-system-prototype-rom-v20-fm-bt-boot-theme.zip`
+- Flash package SHA-256: `A0AC33EBC3B1A53C12625649C9A4AD62ADBF1306F83556ECA54F6DA896A3807D`
+- APK: `12_build_outputs/rockbox-android-y2-v20/rockbox-y2-v20-fm-bt-boot-theme.apk`
+- APK SHA-256: `701CAD78DD5CF8EF2B1E010481C6CF08F6215F4901FA0DFF174CC0E9F7C2BC30`
+- Build notes: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V20_FM_BT_BOOT_THEME_BUILD.md`
+- Validation report: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V20_FM_BT_BOOT_THEME_VALIDATION.md`
+
+Implemented:
+
+- Preserved physical V19 marker files under `Progress logs`.
+- Added Android-level V20 boot-key capture before applying the saved default.
+- Default boot mapping is now: no button Rockbox, MENU stock, Centre Boot Settings, Left/Right/Play None.
+- Added Rockbox external entries for Y2 Bluetooth Settings, Y2 FM Radio Probe, Y2 Boot Settings, and Y2 Switch To Stock.
+- FM probe targets stock `com.innioasis.y1.fm.FMMainActivity` first, then MediaTek/Android fallbacks.
+- Stock firmware evidence for FM exists: `fmradio.driver.enable=1`, stock FM activity/service, and FM classes/native references.
+- V20 no longer embeds extra community themes; packaged resources contain only default `MacClassic` and `MacClassic-Dark`.
+- Confirmed stock USB storage exposes `F:\.rockbox\themes`, so public theme installation can use drag/drop into `.rockbox`.
+
+Validation:
+
+- Rockbox Android build completed.
+- Flash package generated successfully.
+- Firmware validator reports valid Y2 package shape.
+- `e2fsck -n -f` completed all five passes for `system.raw.img`.
+- Sparse `system.img` has `has_fill_chunks: false`.
+- Injected `/app/Rockbox.apk` dump matches the V20 APK.
+- All 42 injected `/system/lib/*.so` dumps match the APK libraries.
+- Resource zip has no `iClassic`, `PodOne`, or `SNAZZ3` extra theme hits.
+
+Physical test request:
+
+- Flash V20.
+- Confirm no-button, MENU, and Centre boot behavior.
+- Confirm Centre still reopens Boot Settings after Save & Exit.
+- Test Bluetooth Settings launch and actual Bluetooth audio pairing/playback.
+- Test FM Radio Probe launch and whether FM reception works.
+- Test copying a theme into `F:\.rockbox` over stock USB storage and loading it after Rockbox reboot.
+- Copy both V20 marker files after testing:
+  - `F:\y2_rockbox_v20_fm_bt_boot_theme_marker.txt`
+  - `F:\Android\data\org.rockbox\files\y2_rockbox_v20_fm_bt_boot_theme_marker.txt`
+
 # 2026-07-14 - V19 Stability Build Completed
 
 Status: built and offline-validated; ready for physical flash test
@@ -55,6 +400,39 @@ Physical test request:
 - Copy both V19 marker files after testing:
   - `F:\y2_rockbox_v19_stability_marker.txt`
   - `F:\Android\data\org.rockbox\files\y2_rockbox_v19_stability_marker.txt`
+
+# 2026-07-14 - V20 Theme Candidates Captured
+
+Status: planning only; no V20 build started
+
+Added V20 theme planning doc:
+
+- `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V20_THEME_CANDIDATES.md`
+
+User requested SNAZZ3 for build V20 reference:
+
+- `https://github.com/y1-community/themes/tree/main/SNAZZ3_360p`
+- Local path: `13_external_tools/y1-community-themes/SNAZZ3_360p/.rockbox`
+
+SNAZZ3 is already present in the same local y1-community theme checkout used by earlier theme packaging. It should be packaged as a selectable V20 theme.
+
+Found a better match for the requested iPod Video/5th gen-style full-width menu:
+
+- Theme: `PodOne_360p`
+- Remote: `https://github.com/y1-community/themes/tree/main/PodOne_360p`
+- Local path: `13_external_tools/y1-community-themes/PodOne_360p/.rockbox`
+
+Reasoning:
+
+- `PodOne.sbs` uses full-width menu viewport `%Vi(-,0,43,480,313,-)`.
+- `PodOne.wps` does not use album-art draw tags, so the default Now Playing screen is text/progress based.
+- It avoids the iClassic-MOD split menu/right-art panel that resembles later iPod Classic firmware.
+- SNAZZ3 remains useful as a selectable theme, but its SBS menu viewport is centered/narrower and its WPS uses album art.
+
+V20 packaging direction:
+
+- Package original `iClassic`, `iClassic-MOD`, requested `SNAZZ3`, and recommended `PodOne`.
+- Use `PodOne` as the first V20 default theme candidate for the full-width/no-current-art layout test.
 
 # 2026-07-14 - V18 Physical Test Debrief And V19 Plan Captured
 
@@ -2000,3 +2378,82 @@ Key findings:
 - Stock app code still uses many `com.innioasis.y1` package names.
 - `/storage/sdcard0` and `/storage/sdcard1` are the important storage roots.
 - `/proc/tpd_keys_enable` controls stock lock behavior and must not be written on the real device yet.
+## 2026-07-14 - V24 stock lockout build plan after V23 physical debrief
+
+Physical V23 marker files were copied from the Y2 into `Progress logs`:
+
+- `y2_rockbox_v23_boot_authority_marker_physical_root.txt`
+- `y2_rockbox_v23_boot_authority_marker_physical_app.txt`
+
+Findings:
+
+- V23 first boot still used `default=ask selected=unset` and launched `Y2BootChoiceActivity`, explaining the visible three-option boot screen.
+- The V23 chooser timed out to stock.
+- Later V23 boots launched `Y2BootKeyCaptureActivity`, but no center/menu `onKeyDown` events were captured.
+- Every V23 key-capture decision in the marker resolved as no-button -> Rockbox.
+- Rockbox runtime itself still launches correctly; the problem is boot routing, key capture timing, and stock UI ownership.
+
+V24 direction:
+
+- Remove normal automatic boot fallback to `Y2BootChoiceActivity`.
+- Force V24 migrated defaults to no-button Rockbox, MENU stock, Center Boot Settings.
+- Register the Rockbox boot router as a high-priority HOME/default activity.
+- Extend boot key capture to 6 seconds.
+- Add raw `getevent -lt` logging/detection during boot capture.
+- Force-stop and attempt to disable stock package `com.innioasis.y2` for Rockbox routes.
+- Re-enable and launch stock package for stock routes.
+
+V24 build completed:
+
+- Flash package: `12_build_outputs/y2-rockbox-system-prototype-rom-v24-stock-lockout.zip`
+- APK: `12_build_outputs/rockbox-android-y2-v24/rockbox-y2-v24-stock-lockout.apk`
+- Resource zip: `12_build_outputs/rockbox-android-y2-v24/rockbox-y2-v24-stock-lockout-full.zip`
+- Flash package SHA256: `6EC18B2C59F59AEF675A208DEF6004DC7D3B55CB9ADE0357DACFD79AD09122D0`
+- APK SHA256: `B984745214435E96768CCB76C5561307079439BE4E959938CB29FEDE0DD1F9CA`
+- Resource zip SHA256: `2F43B04E872C7116692B12347444D0AD69DE9B3CFC9668C58A915D58BAE4B2A5`
+
+Offline validation passed:
+
+- APK injection hash matched.
+- 42 native libraries matched.
+- `e2fsck` passed.
+- Sparse `system.img` has no fill chunks.
+- Firmware package shape is valid.
+
+## 2026-07-14 - V25 USB boot-key build after V24 physical debrief
+
+Physical V24 result:
+
+- No-button boot correctly launched Rockbox.
+- The old visible media scan popup and language selection screen did not appear.
+- Holding Center still launched Rockbox.
+- Holding MENU still launched Rockbox.
+- V24 marker showed 9 boot decisions, all `detectedButton=no-button`.
+- Root `getevent` was denied and normal `getevent` captured no useful button events.
+- USB storage was difficult to access because Rockbox foreground reassertion fought the stock USB storage UI.
+
+V25 direction:
+
+- Preserve stock/Y2 USB mass storage; Rockbox does not own USB in this Android-hosted port.
+- Stop foreground reassertion from USB/media broadcasts.
+- Stop foreground reassertion from `RockboxActivity.onPause()` and `onStop()`.
+- Add broader Android key dispatch logging during boot capture.
+- Treat early key-up events as held-at-power evidence for MENU/Center/Left/Right/Play.
+- Remove stock force-stop from boot key capture start to make the capture window cleaner.
+
+V25 build completed:
+
+- Flash package: `12_build_outputs/y2-rockbox-system-prototype-rom-v25-usb-bootkey.zip`
+- APK: `12_build_outputs/rockbox-android-y2-v25/rockbox-y2-v25-usb-bootkey.apk`
+- Resource zip: `12_build_outputs/rockbox-android-y2-v25/rockbox-y2-v25-usb-bootkey-full.zip`
+- Flash package SHA256: `46A7D88320DAA354C3ED3FA929A61C1FEA425165E7CA8279510F4F12C023C03B`
+- APK SHA256: `C43ECE5D02EBF458E84F758DAF11238DFDE58890CE2482FA2B02DBEE2A63D3F3`
+- Resource zip SHA256: `7AB95CBCA9ED4A2731865346287DC804B6D6FFE56C479ABCFAC10511B54EED46`
+
+Offline validation passed:
+
+- Rockbox APK build completed.
+- Firmware repack completed.
+- Firmware package shape is valid.
+- Sparse `system.img` has no fill chunks.
+- V25 marker target: `y2_rockbox_v25_usb_bootkey_marker.txt`.

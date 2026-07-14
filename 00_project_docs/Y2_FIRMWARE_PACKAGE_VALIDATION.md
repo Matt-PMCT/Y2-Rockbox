@@ -28,7 +28,7 @@ This report is offline only. No device was connected and no write command was ex
 | `recovery.img` | `True` | 6039552 | `1c14b5316bfc0542b4b3b3c6c75208ff6da99e7302ef7c397aaa77e33cc6292c` | `` |
 | `secro.img` | `True` | 135168 | `acaf48de55477d23437a81e27241ec4cfb59186369919fdd942eae41bc262fb6` | `` |
 | `logo.bin` | `True` | 102593 | `028d12afefef0a9b3b24879bbc95a6dfb179e55955625474d9528fd5263b105d` | `` |
-| `system.img` | `True` | 517831036 | `e42c786cd1a50e3303592d14e88177f03442cbf064c3113284b8633f1f5a5b1a` | `` |
+| `system.img` | `True` | 517114236 | `39b3e57f8f8f02359262cc032395d0ac5d5ef02c9e53fa0f40801dd3e0f209b6` | `` |
 | `cache.img` | `True` | 6316180 | `4aaf54d75eb29fd157c8d796bb8434fef94f8117b9d5c2736bc81ab4a1a6a76a` | `` |
 | `userdata.img` | `True` | 15290768 | `552e325ecf2faffeb9351022147bbfda3b7cebe25df491b2d732e85c5c68f27c` | `` |
 
@@ -89,7 +89,7 @@ wo 0x1d80000 0x564800 boot.img
 wo 0x2d80000 0x5c2800 recovery.img
 wo 0x3d80000 0x21000 secro.img
 wo 0x4400000 0x190c1 logo.bin
-wo 0x5180000 0x1edd797c system.img
+wo 0x5180000 0x1ed2897c system.img
 wo 0x38580000 0x606094 cache.img
 wo 0x40380000 0xe95190 userdata.img
 ```
