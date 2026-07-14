@@ -14,7 +14,88 @@ Secondary goals:
 - Keep stock firmware available, ideally through launcher switching or dual boot.
 - Later implement a custom lock mode where the power button enters a locked state and unlock requires a full-circle scroll-wheel gesture.
 
-## Current Status - 2026-07-14 V16
+## Current Status - 2026-07-14 V18 Physical Test / V19 Planning
+
+V18 has been built, offline-validated, flashed, and physically tested. V19 is planning only; do not build it yet.
+
+Artifacts:
+
+- Flash package: `12_build_outputs/y2-rockbox-system-prototype-rom-v18-database-boot.zip`
+- Flash package SHA-256: `A45AC2BD9EF6C359BF54751F1B44D743C7DBE212DA9A2A197C3D83C64DAC5D7F`
+- APK: `12_build_outputs/rockbox-android-y2-v18/rockbox-y2-v18-database-boot.apk`
+- APK SHA-256: `fbeee6c00e4871261bc5199897c5b154c4143c2b928d9f25a0a0c5f3debdd2f8`
+- Build notes: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V18_DATABASE_BOOT_BUILD.md`
+- Validation report: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V18_DATABASE_BOOT_VALIDATION.md`
+
+What V18 changes:
+
+- Marker: `y2_rockbox_v18_database_boot_marker.txt`
+- Boot chooser no longer returns on normal reboot once Rockbox or Stock has been selected.
+- Choosing Rockbox or Stock persists that UI as the boot default.
+- V17 selected state migrates into default state where possible.
+- Boot dispatch delay is about 2 seconds.
+- Boot Settings only offers Rockbox default or Stock default.
+- Generated config is V18, Database-first, and Shortcuts-visible.
+- Generated shortcuts include PictureFlow, SD/Internal Music, playlist menu entries, and Shuffle when no user shortcuts file exists.
+- Default theme is `iClassic-MOD` from `iClassic_Square_Reworked_360p`; original iClassic remains packaged as fallback.
+- Marker diagnostics log storage, database files, PictureFlow files, and theme files before native startup.
+
+Physical V18 result:
+
+- Boot behavior works now: remembered/default Rockbox boot suppresses the repeated chooser.
+- Startup shows `Database is not ready, update now?`; this is standard Rockbox behavior when Database is entered before the database is ready, but V18 triggers it too often because it starts in Database.
+- PictureFlow works after external album art is provided.
+- Some album art remains malformed/corrupt in the user's library and is a library cleanup task.
+- `iClassic-MOD` fixed the skewed Now Playing album art.
+- Database can pause/fail and force a reboot on first start, but later works after declining initialization and going through PictureFlow.
+- Database album sorting shows current Now Playing art on the right rather than highlighted-album art.
+- Now Playing from the main menu, then Back, returns to the root of Database.
+- PictureFlow currently lives under Shortcuts; user would prefer it under Database if practical.
+- Center-click wake works but still takes several seconds.
+
+V18 physical marker files copied into repo:
+
+- `Progress logs/y2_rockbox_v18_database_boot_marker_physical_root.txt`
+- `Progress logs/y2_rockbox_v18_database_boot_marker_physical_app.txt`
+
+Marker debrief:
+
+- V18 persisted `default=rockbox selected=rockbox` and later skipped the chooser correctly.
+- V18 config, shortcuts, PictureFlow, `iClassic-MOD`, and original iClassic assets are present.
+- Database initially had no `database_idx.tcd` while `database_tmp.tcd` existed and grew.
+- Later marker lines show `database_idx.tcd` and most database files present, with `database_tmp.tcd` reduced to 12 bytes.
+- Repeated `MEDIA_MOUNTED` / `UMS_DISCONNECTED` / `REASSERT_ROCKBOX` launch events and repeated resource extraction are visible and should be reduced in V19.
+
+V19 plan:
+
+- Main plan: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V18_PHYSICAL_FINDINGS_AND_V19_PLAN.md`
+- Use a Shortcuts-first stable root layout instead of auto-entering Database at boot.
+- Debounce duplicate Android reassert launches.
+- Skip full resource extraction when resources are already current.
+- Keep `iClassic-MOD` default.
+- Keep PictureFlow in Shortcuts for V19; a true Database menu item probably needs a later Rockbox menu/source patch.
+- Add wake timing markers before lower-level wake/input changes.
+
+Validation result:
+
+- Rockbox Android build completed.
+- Flash package generated successfully.
+- `e2fsck -n -f` passed.
+- Sparse `system.img` has no fill chunks.
+- Firmware validator reports valid Y2 package shape.
+- Injected APK and all injected `/system/lib/*.so` dumps match source hashes.
+- Direct comparison against the proven no-fill base package shows preloader, MBR/EBR, LK, boot, recovery, secro, logo, cache, and userdata unchanged; only `system.img` is intentionally modified.
+
+Important boundary:
+
+- V18 is still Android-level boot management. It suppresses the Y2 boot chooser during normal remembered/default boot, but it does not implement a true held-button-at-power-on chooser. That requires later boot/input-layer work.
+
+Next step:
+
+- Review the V19 plan.
+- Do not start a V19 build until explicitly requested.
+
+## Previous Status - 2026-07-14 V16
 
 V15 physical test succeeded enough to move forward:
 

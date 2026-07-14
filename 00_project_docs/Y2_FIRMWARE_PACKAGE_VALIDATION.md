@@ -4,33 +4,33 @@ This report is offline only. No device was connected and no write command was ex
 
 ## Result
 
-- Payload root: `C:\Users\<user>\AppData\Local\Temp\y2_fw_validate_wch02h58`
+- Payload root: `temporary extraction directory`
 - MT6582 scatter: `True`
 - eastaeon82 project marker: `True`
 - Y1 marker hits: `none`
 - Missing required files: `none`
 - Valid Y2 package shape: `True`
 - Y2 SP Flash config matches expected full-restore plan: `True`
-- Changed files vs official: `system.img`
+- Changed files vs official: `none`
 - Changed critical files vs official: `none`
 
 ## Required File Hashes
 
 | File | Exists | Size | SHA-256 | Matches Official |
 | --- | --- | ---: | --- | --- |
-| `MT6582_Android_scatter.txt` | `True` | 7666 | `e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e` | `True` |
-| `preloader_eastaeon82_wet_kk.bin` | `True` | 120384 | `4621b206b4211bf6f4bc14b7a52564a54ec87b0386fed0e3f6679f3f34caa1e7` | `True` |
-| `MBR` | `True` | 512 | `4be9c92be18ba4169d4b050e18811c6650eab27a487f1c67f4a49efa01cd32a1` | `True` |
-| `EBR1` | `True` | 512 | `0eca0f26847ffd17426ffd7c9e976a7e28017cf6bc454d6478c68d3b2c52a64e` | `True` |
-| `EBR2` | `True` | 512 | `699e1e33054e944e7b1776a539cd41551f4a066abc51535ccfc3d50b44c4ffc7` | `True` |
-| `lk.bin` | `True` | 242440 | `bb1a93b4c1f02eab09ebad1314a8fdc25d94d3ca99771fc14e21cb18a289964a` | `True` |
-| `boot.img` | `True` | 5654528 | `8131020fafddb864d252b13f6bc7e83584487bd182d371d7e51f6244e2412f02` | `True` |
-| `recovery.img` | `True` | 6039552 | `1c14b5316bfc0542b4b3b3c6c75208ff6da99e7302ef7c397aaa77e33cc6292c` | `True` |
-| `secro.img` | `True` | 135168 | `acaf48de55477d23437a81e27241ec4cfb59186369919fdd942eae41bc262fb6` | `True` |
-| `logo.bin` | `True` | 102593 | `028d12afefef0a9b3b24879bbc95a6dfb179e55955625474d9528fd5263b105d` | `True` |
-| `system.img` | `True` | 505608572 | `bcb4a27d7797de14be9ac6cfeecd4578800c56c9ac3c61ce64a322efa6f94895` | `False` |
-| `cache.img` | `True` | 6316180 | `4aaf54d75eb29fd157c8d796bb8434fef94f8117b9d5c2736bc81ab4a1a6a76a` | `True` |
-| `userdata.img` | `True` | 15290768 | `552e325ecf2faffeb9351022147bbfda3b7cebe25df491b2d732e85c5c68f27c` | `True` |
+| `MT6582_Android_scatter.txt` | `True` | 7666 | `e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e` | `` |
+| `preloader_eastaeon82_wet_kk.bin` | `True` | 120384 | `4621b206b4211bf6f4bc14b7a52564a54ec87b0386fed0e3f6679f3f34caa1e7` | `` |
+| `MBR` | `True` | 512 | `4be9c92be18ba4169d4b050e18811c6650eab27a487f1c67f4a49efa01cd32a1` | `` |
+| `EBR1` | `True` | 512 | `0eca0f26847ffd17426ffd7c9e976a7e28017cf6bc454d6478c68d3b2c52a64e` | `` |
+| `EBR2` | `True` | 512 | `699e1e33054e944e7b1776a539cd41551f4a066abc51535ccfc3d50b44c4ffc7` | `` |
+| `lk.bin` | `True` | 242440 | `bb1a93b4c1f02eab09ebad1314a8fdc25d94d3ca99771fc14e21cb18a289964a` | `` |
+| `boot.img` | `True` | 5654528 | `8131020fafddb864d252b13f6bc7e83584487bd182d371d7e51f6244e2412f02` | `` |
+| `recovery.img` | `True` | 6039552 | `1c14b5316bfc0542b4b3b3c6c75208ff6da99e7302ef7c397aaa77e33cc6292c` | `` |
+| `secro.img` | `True` | 135168 | `acaf48de55477d23437a81e27241ec4cfb59186369919fdd942eae41bc262fb6` | `` |
+| `logo.bin` | `True` | 102593 | `028d12afefef0a9b3b24879bbc95a6dfb179e55955625474d9528fd5263b105d` | `` |
+| `system.img` | `True` | 517831036 | `e42c786cd1a50e3303592d14e88177f03442cbf064c3113284b8633f1f5a5b1a` | `` |
+| `cache.img` | `True` | 6316180 | `4aaf54d75eb29fd157c8d796bb8434fef94f8117b9d5c2736bc81ab4a1a6a76a` | `` |
+| `userdata.img` | `True` | 15290768 | `552e325ecf2faffeb9351022147bbfda3b7cebe25df491b2d732e85c5c68f27c` | `` |
 
 ## Full Restore Write Plan
 
@@ -89,7 +89,7 @@ wo 0x1d80000 0x564800 boot.img
 wo 0x2d80000 0x5c2800 recovery.img
 wo 0x3d80000 0x21000 secro.img
 wo 0x4400000 0x190c1 logo.bin
-wo 0x5180000 0x1e22f97c system.img
+wo 0x5180000 0x1edd797c system.img
 wo 0x38580000 0x606094 cache.img
 wo 0x40380000 0xe95190 userdata.img
 ```
@@ -102,7 +102,7 @@ When validating a future prototype against official stock:
 - Critical files are `preloader_eastaeon82_wet_kk.bin`, `MBR`, `EBR1`, `lk.bin`, `boot.img`, `recovery.img`, and `secro.img`.
 - First prototype should avoid critical changes and prefer app/resource payload changes only.
 - Current changed critical files: `none`
-- Current changed app/payload files: `system.img`
+- Current changed app/payload files: `none`
 
 ## Command Plan
 

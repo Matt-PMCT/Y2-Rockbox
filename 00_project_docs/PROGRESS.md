@@ -2,6 +2,176 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-14 - V18 Physical Test Debrief And V19 Plan Captured
+
+Status: V18 physically tested; V19 planning only; do not build V19 yet
+
+User physically tested V18:
+
+- Boot behavior now works: remembered/default Rockbox boot suppresses the repeated chooser.
+- Startup now shows an annoying `Database is not ready, update now?` prompt.
+- PictureFlow works after external album art was fixed/provided.
+- Some album art is still corrupt/malformed in the library and will be fixed separately.
+- `iClassic-MOD` fixed the skewed Now Playing album art.
+- Database can pause/fail and force a reboot when first started.
+- Declining the boot-time database prompt, entering PictureFlow, then returning to Database can make Database work.
+- Database album sorting still shows current Now Playing art on the right rather than highlighted-album art.
+- Now Playing from the main menu, then Back, returns to the root of Database.
+- PictureFlow works but user would prefer it under Database if practical.
+- Center-click wake still works but takes several seconds.
+
+Copied V18 marker files into repo:
+
+- `Progress logs/y2_rockbox_v18_database_boot_marker_physical_root.txt`
+- `Progress logs/y2_rockbox_v18_database_boot_marker_physical_app.txt`
+
+Marker interpretation:
+
+- V18 persisted `default=rockbox selected=rockbox` and later skipped the chooser correctly.
+- V18 config, shortcuts, PictureFlow assets, `iClassic-MOD`, and original iClassic assets are present.
+- Database initially showed missing `database_idx.tcd` with growing `database_tmp.tcd`.
+- Later marker lines show `database_idx.tcd` and most `database_*.tcd` files present, with `database_tmp.tcd` reduced to 12 bytes.
+- The marker shows repeated storage/boot reassert launches and repeated resource extraction, which should be reduced in V19.
+
+V19 plan document:
+
+- `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V18_PHYSICAL_FINDINGS_AND_V19_PLAN.md`
+
+V19 should focus on startup/database stability, launch debounce, resource-extraction caching, Shortcuts-first layout, and wake timing diagnostics. Do not start the build until this plan is reviewed.
+
+# 2026-07-14 - V18 Database Boot Build Completed
+
+Status: built and offline-validated
+
+Artifacts:
+
+- Flash package: `12_build_outputs/y2-rockbox-system-prototype-rom-v18-database-boot.zip`
+- Flash package SHA-256: `A45AC2BD9EF6C359BF54751F1B44D743C7DBE212DA9A2A197C3D83C64DAC5D7F`
+- APK: `12_build_outputs/rockbox-android-y2-v18/rockbox-y2-v18-database-boot.apk`
+- APK SHA-256: `fbeee6c00e4871261bc5199897c5b154c4143c2b928d9f25a0a0c5f3debdd2f8`
+- Build notes: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V18_DATABASE_BOOT_BUILD.md`
+- Validation report: `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V18_DATABASE_BOOT_VALIDATION.md`
+
+Implemented:
+
+- Marker renamed to `y2_rockbox_v18_database_boot_marker.txt`.
+- Normal reboot no longer resets the selected UI to `unset`.
+- Selecting Rockbox or Stock now persists that choice as the boot default.
+- V17 selected state is migrated into the persistent default when possible.
+- Boot chooser is suppressed on normal remembered/default boot.
+- Boot dispatch delay reduced to about 2 seconds.
+- User-facing `Ask every boot` option removed from Boot Settings.
+- Generated config is now V18, Database-first, Shortcuts-visible, and uses `iClassic-MOD` by default.
+- V18 writes generated shortcuts only if `/.rockbox/shortcuts.txt` does not already exist.
+- Square Reworked iClassic and original iClassic are both packaged.
+- Marker diagnostics now log storage, database files, PictureFlow files, and theme files before native startup.
+
+Validation:
+
+- Rockbox Android build completed.
+- Flash package generated successfully.
+- `e2fsck -n -f` passed for `system.raw.img`.
+- Sparse `system.img` has `has_fill_chunks: false`.
+- Firmware validator reports valid Y2 package shape.
+- Injected `/app/Rockbox.apk` and all injected `/system/lib/*.so` dumps match source hashes.
+- Direct comparison against the proven no-fill base package shows preloader, MBR/EBR, LK, boot, recovery, secro, logo, cache, and userdata are unchanged; only `system.img` is intentionally modified.
+
+Important boundary:
+
+- V18 does not implement true held-button-at-power-on chooser behavior. It is still Android-level boot management. It suppresses the Y2 boot screen during normal remembered/default boot, but a real held-button-only selector remains a later boot/input-layer task.
+
+Physical test request:
+
+- After flashing, copy both V18 marker files:
+  - `F:\y2_rockbox_v18_database_boot_marker.txt`
+  - `F:\Android\data\org.rockbox\files\y2_rockbox_v18_database_boot_marker.txt`
+- Confirm first selection is remembered across reboot.
+- Confirm whether Database completes, whether `database_tmp.tcd` remains, and whether `iClassic-MOD` fixes Now Playing artwork skew.
+
+# 2026-07-14 - Square Reworked iClassic Theme Reviewed For V18
+
+Status: planning only; no build started
+
+User suggested:
+
+- `https://github.com/y1-community/themes/tree/main/iClassic_Square_Reworked_360p`
+
+The theme already exists in the local y1-community themes checkout:
+
+- `13_external_tools/y1-community-themes/iClassic_Square_Reworked_360p/.rockbox`
+
+Findings:
+
+- Theme config is `iClassic-MOD.cfg`, with WPS/SBS/FMS files named `iClassic-MOD.*`.
+- The Now Playing WPS album-art viewport is square: `%Cl(4,6,207,207,c,c)`.
+- The current V17 iClassic WPS also uses a square `207x207` album-art viewport, so this is not a guaranteed fix by dimensions alone.
+- The reworked WPS draws `%Cd` without the current conditional frame overlay, and the SBS includes a larger square-art treatment `%Cl(0,0,360,360,c,c)`.
+- V18 should package this theme as an additional selectable theme and use it as the default test theme to see whether it fixes the skewed artwork on-device.
+- Keep the original iClassic theme packaged so the user can switch back.
+
+# 2026-07-14 - V17 Marker Files Read And V18 Scope Updated
+
+Status: planning only; do not build V18 yet
+
+Connected Y2 storage exposed the V17 marker files:
+
+- `F:\y2_rockbox_v17_playback_menu_marker.txt`
+- `F:\Android\data\org.rockbox\files\y2_rockbox_v17_playback_menu_marker.txt`
+
+Copied into repo:
+
+- `Progress logs/y2_rockbox_v17_playback_menu_marker_physical_root.txt`
+- `Progress logs/y2_rockbox_v17_playback_menu_marker_physical_app.txt`
+
+Marker interpretation:
+
+- V17 successfully loads Rockbox libraries, extracts resources, enters native main, and creates a correct 480x360 framebuffer.
+- No Java uncaught exception or codec/library failure appears in the marker.
+- Storage reassert works while `selected=rockbox`.
+- The annoying reboot behavior is explained: `BOOT_COMPLETED` resets the session to `selected=unset`, then `default=ask` launches the boot chooser over already-running Rockbox about 5 seconds later.
+- V18 should persist the user's UI choice and suppress the chooser during normal remembered/default boot.
+- The desired held-button-at-power-on chooser remains a boot-layer goal; V18 should stay Android-level and stop showing the chooser unless explicitly needed.
+
+Device storage findings:
+
+- Database files exist under `F:\.rockbox`, including `database_idx.tcd`.
+- `database_tmp.tcd` also remains, so database completion/failure needs better diagnostics in V18.
+- V17 config already set Database-first behavior and scan paths.
+- PictureFlow is already packaged on-device at `F:\.rockbox\rocks\demos\pictureflow.rock`.
+- No external `folder.jpg`, `cover.jpg`, JPEG, or BMP cover files were found outside `.rockbox` on the exposed volumes, so PictureFlow needs an album-art extraction/conversion path for embedded-art-only libraries.
+
+Updated planning doc:
+
+- `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V17_PHYSICAL_FINDINGS_AND_NEXT_PLAN.md`
+
+# 2026-07-14 - V17 Physical Findings Captured And Next Build Plan Drafted
+
+Status: planning only; do not build until V17 marker files and manual database-rescan result are available
+
+User physically tested V17:
+
+- V17 flashed and booted.
+- Stock UI is still visible before the Y2/Rockbox boot screen.
+- Music plays from Files.
+- File-browser navigation is frustrating because Back/Menu walks up to SD root and storage selection while trying to browse artists/albums.
+- Database appears not to load properly while initializing; user is manually scanning from settings.
+- Now Playing opens the current track, but Back returns through the previous file-tree context rather than the menu that launched Now Playing.
+- Center click wakes the device, but slowly.
+- Now Playing album art is skewed.
+- There is no cover-flow/artwork-flow album browser yet.
+- The all-songs / shuffle-all path is not obvious.
+
+Research and planning doc added:
+
+- `00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V17_PHYSICAL_FINDINGS_AND_NEXT_PLAN.md`
+
+Key findings:
+
+- Rockbox already has a cover-flow-like plugin named PictureFlow.
+- PictureFlow depends on a working Database and external album-art files; it does not support embedded album art.
+- Rockbox has a documented Database-menu `Shuffle Songs` shortcut for all-track shuffle once the database is usable.
+- The next build should prioritize Database reliability, a visible Shuffle Songs route, PictureFlow packaging/shortcutting, WPS album-art geometry, and Now Playing Back behavior.
+
 # 2026-07-14 - V16 iClassic Sticky Prototype Built
 
 Status: V16 built and validated offline; not physically flashed yet

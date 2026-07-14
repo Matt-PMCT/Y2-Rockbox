@@ -1,0 +1,885 @@
+1640995204967 pid=1322 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=unset bootElapsedMs=0
+1640995204967 pid=1322 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=unset bootElapsedMs=0
+1640995204967 pid=1322 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=unset bootElapsedMs=0
+1640995207191 pid=1322 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=unset bootElapsedMs=0
+1640995207191 pid=1322 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=unset bootElapsedMs=0
+1640995207191 pid=1322 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=unset bootElapsedMs=0
+1640995209997 pid=1322 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995209997 pid=1322 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995209997 pid=1322 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995210029 pid=1322 externalState=mounted Y2BootReceiver:resetSession default=ask selected=unset bootElapsedMs=64851
+1640995210029 pid=1322 externalState=mounted Y2BootReceiver:resetSession default=ask selected=unset bootElapsedMs=64851
+1640995210029 pid=1322 externalState=mounted Y2BootReceiver:resetSession default=ask selected=unset bootElapsedMs=64851
+1640995210037 pid=1322 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995210037 pid=1322 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995210037 pid=1322 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995210048 pid=1322 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=ask selected=unset bootElapsedMs=64851
+1640995210048 pid=1322 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=ask selected=unset bootElapsedMs=64851
+1640995210048 pid=1322 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=ask selected=unset bootElapsedMs=64851
+1640995215062 pid=1322 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=ask
+1640995215062 pid=1322 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=ask
+1640995215062 pid=1322 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=ask
+1640995215087 pid=1322 externalState=mounted Y2BootLaunchService:launched Y2BootChoiceActivity
+1640995215087 pid=1322 externalState=mounted Y2BootLaunchService:launched Y2BootChoiceActivity
+1640995215087 pid=1322 externalState=mounted Y2BootLaunchService:launched Y2BootChoiceActivity
+1640995215113 pid=1322 externalState=mounted Y2BootChoiceActivity:onCreate
+1640995215113 pid=1322 externalState=mounted Y2BootChoiceActivity:onCreate
+1640995215113 pid=1322 externalState=mounted Y2BootChoiceActivity:onCreate
+1640995215319 pid=1322 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=unset bootElapsedMs=64851
+1640995215319 pid=1322 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=unset bootElapsedMs=64851
+1640995215319 pid=1322 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=unset bootElapsedMs=64851
+1640995219770 pid=1322 externalState=mounted Y2BootChoiceActivity:launchRockbox reason=dialog
+1640995219770 pid=1322 externalState=mounted Y2BootChoiceActivity:launchRockbox reason=dialog
+1640995219770 pid=1322 externalState=mounted Y2BootChoiceActivity:launchRockbox reason=dialog
+1640995219812 pid=1322 externalState=mounted RockboxActivity:onCreate start default=ask selected=rockbox bootElapsedMs=64851
+1640995219812 pid=1322 externalState=mounted RockboxActivity:onCreate start default=ask selected=rockbox bootElapsedMs=64851
+1640995219812 pid=1322 externalState=mounted RockboxActivity:onCreate start default=ask selected=rockbox bootElapsedMs=64851
+1640995219821 pid=1322 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995219821 pid=1322 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995219821 pid=1322 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995219827 pid=1322 externalState=mounted RockboxActivity:startRockboxService
+1640995219827 pid=1322 externalState=mounted RockboxActivity:startRockboxService
+1640995219827 pid=1322 externalState=mounted RockboxActivity:startRockboxService
+1640995219838 pid=1322 externalState=mounted RockboxActivity:startService returned
+1640995219838 pid=1322 externalState=mounted RockboxActivity:startService returned
+1640995219838 pid=1322 externalState=mounted RockboxActivity:startService returned
+1640995219844 pid=1322 externalState=mounted RockboxActivity:onCreate end
+1640995219844 pid=1322 externalState=mounted RockboxActivity:onCreate end
+1640995219844 pid=1322 externalState=mounted RockboxActivity:onCreate end
+1640995219853 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995219853 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995219853 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995219866 pid=1322 externalState=mounted RockboxService:onCreate
+1640995219866 pid=1322 externalState=mounted RockboxService:onCreate
+1640995219866 pid=1322 externalState=mounted RockboxService:onCreate
+1640995219879 pid=1322 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995219879 pid=1322 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995219879 pid=1322 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995219886 pid=1322 externalState=mounted RockboxService:startService thread setup
+1640995219886 pid=1322 externalState=mounted RockboxService:startService thread setup
+1640995219886 pid=1322 externalState=mounted RockboxService:startService thread setup
+1640995219893 pid=1322 externalState=mounted RockboxService:starting rockbox thread
+1640995219893 pid=1322 externalState=mounted RockboxService:starting rockbox thread
+1640995219893 pid=1322 externalState=mounted RockboxService:starting rockbox thread
+1640995219899 pid=1322 externalState=mounted RockboxService:rockbox thread start
+1640995219899 pid=1322 externalState=mounted RockboxService:rockbox thread start
+1640995219899 pid=1322 externalState=mounted RockboxService:rockbox thread start
+1640995219908 pid=1322 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=false doExtract=true
+1640995219908 pid=1322 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=false doExtract=true
+1640995219908 pid=1322 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=false doExtract=true
+1640995219915 pid=1322 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995219915 pid=1322 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995219915 pid=1322 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995219928 pid=1322 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995219928 pid=1322 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995219928 pid=1322 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995219934 pid=1322 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995219934 pid=1322 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995219934 pid=1322 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995219939 pid=1322 externalState=mounted RockboxService:extract begin
+1640995219939 pid=1322 externalState=mounted RockboxService:library load wait complete
+1640995219939 pid=1322 externalState=mounted RockboxService:extract begin
+1640995219939 pid=1322 externalState=mounted RockboxService:library load wait complete
+1640995219939 pid=1322 externalState=mounted RockboxService:extract begin
+1640995219939 pid=1322 externalState=mounted RockboxService:library load wait complete
+1640995219959 pid=1322 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995219959 pid=1322 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995219959 pid=1322 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995219986 pid=1322 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995219986 pid=1322 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995219986 pid=1322 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995220030 pid=1322 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995220030 pid=1322 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995220030 pid=1322 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995220842 pid=1322 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995220842 pid=1322 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995220842 pid=1322 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995220854 pid=1322 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995220854 pid=1322 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995220854 pid=1322 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995220861 pid=1322 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995220861 pid=1322 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995220861 pid=1322 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995224331 pid=1322 externalState=mounted RockboxService:extract complete
+1640995224331 pid=1322 externalState=mounted RockboxService:extract complete
+1640995224331 pid=1322 externalState=mounted RockboxService:extract complete
+1640995224341 pid=1322 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995224339 pid=1322 externalState=mounted RockboxService:writing v17 default config path=/storage/sdcard0/.rockbox/config.cfg
+1640995224339 pid=1322 externalState=mounted RockboxService:writing v17 default config path=/storage/sdcard0/.rockbox/config.cfg
+1640995224341 pid=1322 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995224339 pid=1322 externalState=mounted RockboxService:writing v17 default config path=/storage/sdcard0/.rockbox/config.cfg
+1640995224341 pid=1322 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995224350 pid=1322 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995224350 pid=1322 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995224350 pid=1322 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995224357 pid=1322 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995224357 pid=1322 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995224357 pid=1322 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995224359 pid=1322 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995224359 pid=1322 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995224359 pid=1322 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995224364 pid=1322 externalState=mounted RockboxService:native main begin
+1640995224364 pid=1322 externalState=mounted RockboxService:native main begin
+1640995224364 pid=1322 externalState=mounted RockboxService:native main begin
+1640995224367 pid=1322 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995224367 pid=1322 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995224367 pid=1322 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995224387 pid=1322 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995224387 pid=1322 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995224387 pid=1322 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995224398 pid=1322 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995224398 pid=1322 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995224398 pid=1322 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995224405 pid=1322 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995224405 pid=1322 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995224405 pid=1322 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995224423 pid=1322 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995224423 pid=1322 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995224423 pid=1322 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995224499 pid=1322 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995224499 pid=1322 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995224499 pid=1322 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995224844 pid=1322 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995224844 pid=1322 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995224844 pid=1322 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995242469 pid=1322 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=rockbox bootElapsedMs=64851
+1640995242469 pid=1322 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=rockbox bootElapsedMs=64851
+1640995242469 pid=1322 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=rockbox bootElapsedMs=64851
+1640995242480 pid=1322 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=64851
+1640995242480 pid=1322 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=64851
+1640995242480 pid=1322 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=64851
+1640995244989 pid=1322 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=64851
+1640995244989 pid=1322 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=64851
+1640995244989 pid=1322 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=64851
+1640995244995 pid=1322 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995244995 pid=1322 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995244995 pid=1322 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995245005 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995245005 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995245005 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995245011 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995245011 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995245011 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995254541 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995254541 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995254541 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995255424 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995255424 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995255424 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995255505 pid=1322 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995255505 pid=1322 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995255505 pid=1322 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995266824 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995266824 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995266824 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995271091 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995271091 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995271091 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995271146 pid=1322 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995271146 pid=1322 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995271146 pid=1322 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995271253 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995271253 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995271253 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995271298 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995271298 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995271298 pid=1322 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995271338 pid=1322 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995271338 pid=1322 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995271338 pid=1322 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995280419 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995280419 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995280419 pid=1322 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995280909 pid=1322 externalState=mounted RockboxActivity:onStop default=ask selected=rockbox bootElapsedMs=64851
+1640995280909 pid=1322 externalState=mounted RockboxActivity:onStop default=ask selected=rockbox bootElapsedMs=64851
+1640995280909 pid=1322 externalState=mounted RockboxActivity:onStop default=ask selected=rockbox bootElapsedMs=64851
+1640995304706 pid=1047 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=64851
+1640995304706 pid=1047 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=64851
+1640995304706 pid=1047 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=64851
+1640995304740 pid=1047 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=64851
+1640995304740 pid=1047 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=64851
+1640995304740 pid=1047 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=64851
+1640995305675 pid=1047 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=64851
+1640995305675 pid=1047 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=64851
+1640995305675 pid=1047 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=64851
+1640995305684 pid=1047 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=2 default=ask selected=rockbox bootElapsedMs=64851
+1640995305684 pid=1047 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=2 default=ask selected=rockbox bootElapsedMs=64851
+1640995305684 pid=1047 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=2 default=ask selected=rockbox bootElapsedMs=64851
+1640995307249 pid=1047 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=64851
+1640995307249 pid=1047 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=64851
+1640995307249 pid=1047 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=64851
+1640995307254 pid=1047 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995307254 pid=1047 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995307254 pid=1047 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995307280 pid=1047 externalState=mounted RockboxActivity:onCreate start default=ask selected=rockbox bootElapsedMs=64851
+1640995307280 pid=1047 externalState=mounted RockboxActivity:onCreate start default=ask selected=rockbox bootElapsedMs=64851
+1640995307280 pid=1047 externalState=mounted RockboxActivity:onCreate start default=ask selected=rockbox bootElapsedMs=64851
+1640995307285 pid=1047 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995307285 pid=1047 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995307285 pid=1047 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995307290 pid=1047 externalState=mounted RockboxActivity:startRockboxService
+1640995307290 pid=1047 externalState=mounted RockboxActivity:startRockboxService
+1640995307290 pid=1047 externalState=mounted RockboxActivity:startRockboxService
+1640995307303 pid=1047 externalState=mounted RockboxActivity:startService returned
+1640995307303 pid=1047 externalState=mounted RockboxActivity:startService returned
+1640995307303 pid=1047 externalState=mounted RockboxActivity:startService returned
+1640995307308 pid=1047 externalState=mounted RockboxActivity:onCreate end
+1640995307308 pid=1047 externalState=mounted RockboxActivity:onCreate end
+1640995307308 pid=1047 externalState=mounted RockboxActivity:onCreate end
+1640995307316 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995307316 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995307316 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995307355 pid=1047 externalState=mounted RockboxService:onCreate
+1640995307355 pid=1047 externalState=mounted RockboxService:onCreate
+1640995307355 pid=1047 externalState=mounted RockboxService:onCreate
+1640995307365 pid=1047 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995307365 pid=1047 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995307365 pid=1047 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995307371 pid=1047 externalState=mounted RockboxService:startService thread setup
+1640995307371 pid=1047 externalState=mounted RockboxService:startService thread setup
+1640995307371 pid=1047 externalState=mounted RockboxService:startService thread setup
+1640995307385 pid=1047 externalState=mounted RockboxService:starting rockbox thread
+1640995307385 pid=1047 externalState=mounted RockboxService:starting rockbox thread
+1640995307385 pid=1047 externalState=mounted RockboxService:starting rockbox thread
+1640995307391 pid=1047 externalState=mounted RockboxService:rockbox thread start
+1640995307391 pid=1047 externalState=mounted RockboxService:rockbox thread start
+1640995307391 pid=1047 externalState=mounted RockboxService:rockbox thread start
+1640995307404 pid=1047 externalState=mounted RockboxService:copying viewers from shared storage
+1640995307404 pid=1047 externalState=mounted RockboxService:copying viewers from shared storage
+1640995307404 pid=1047 externalState=mounted RockboxService:copying viewers from shared storage
+1640995307546 pid=1047 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=true doExtract=true
+1640995307546 pid=1047 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=true doExtract=true
+1640995307546 pid=1047 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=true doExtract=true
+1640995307551 pid=1047 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995307551 pid=1047 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995307551 pid=1047 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995307562 pid=1047 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995307562 pid=1047 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995307562 pid=1047 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995307568 pid=1047 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995307568 pid=1047 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995307568 pid=1047 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995307572 pid=1047 externalState=mounted RockboxService:extract begin
+1640995307572 pid=1047 externalState=mounted RockboxService:library load wait complete
+1640995307572 pid=1047 externalState=mounted RockboxService:extract begin
+1640995307572 pid=1047 externalState=mounted RockboxService:extract begin
+1640995307572 pid=1047 externalState=mounted RockboxService:library load wait complete
+1640995307572 pid=1047 externalState=mounted RockboxService:library load wait complete
+1640995307583 pid=1047 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995307583 pid=1047 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995307583 pid=1047 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995307622 pid=1047 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995307622 pid=1047 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995307622 pid=1047 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995307627 pid=1047 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995307627 pid=1047 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995307627 pid=1047 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995308110 pid=1047 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995308110 pid=1047 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995308110 pid=1047 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995308194 pid=1047 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=64851
+1640995308194 pid=1047 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=64851
+1640995308194 pid=1047 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=64851
+1640995308202 pid=1047 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995308202 pid=1047 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995308202 pid=1047 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995308230 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995308230 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995308230 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=64851
+1640995308239 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995308239 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995308239 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=64851
+1640995310624 pid=1047 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995310624 pid=1047 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995310624 pid=1047 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995310678 pid=1047 externalState=mounted Y2BootReceiver:resetSession default=ask selected=unset bootElapsedMs=22364
+1640995310678 pid=1047 externalState=mounted Y2BootReceiver:resetSession default=ask selected=unset bootElapsedMs=22364
+1640995310678 pid=1047 externalState=mounted Y2BootReceiver:resetSession default=ask selected=unset bootElapsedMs=22364
+1640995310685 pid=1047 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995310685 pid=1047 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995310685 pid=1047 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995310712 pid=1047 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=ask selected=unset bootElapsedMs=22364
+1640995310712 pid=1047 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=ask selected=unset bootElapsedMs=22364
+1640995310712 pid=1047 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=ask selected=unset bootElapsedMs=22364
+1640995310896 pid=1047 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=unset bootElapsedMs=22364
+1640995310896 pid=1047 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=unset bootElapsedMs=22364
+1640995310896 pid=1047 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=unset bootElapsedMs=22364
+1640995311003 pid=1047 externalState=mounted RockboxActivity:extract progress value=300 max=328
+1640995311003 pid=1047 externalState=mounted RockboxActivity:extract progress value=300 max=328
+1640995311003 pid=1047 externalState=mounted RockboxActivity:extract progress value=300 max=328
+1640995311164 pid=1047 externalState=mounted RockboxService:extract complete
+1640995311164 pid=1047 externalState=mounted RockboxService:extract complete
+1640995311164 pid=1047 externalState=mounted RockboxService:extract complete
+1640995311170 pid=1047 externalState=mounted RockboxService:shouldWriteDefaultConfig generated=true v17=true shouldWrite=false
+1640995311170 pid=1047 externalState=mounted RockboxService:shouldWriteDefaultConfig generated=true v17=true shouldWrite=false
+1640995311170 pid=1047 externalState=mounted RockboxService:shouldWriteDefaultConfig generated=true v17=true shouldWrite=false
+1640995311174 pid=1047 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995311174 pid=1047 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995311174 pid=1047 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995311178 pid=1047 externalState=mounted RockboxService:native main begin
+1640995311178 pid=1047 externalState=mounted RockboxService:native main begin
+1640995311178 pid=1047 externalState=mounted RockboxService:native main begin
+1640995311190 pid=1047 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995311190 pid=1047 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995311190 pid=1047 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995311196 pid=1047 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995311196 pid=1047 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995311196 pid=1047 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995311209 pid=1047 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995311209 pid=1047 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995311209 pid=1047 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995311215 pid=1047 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995311215 pid=1047 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995311215 pid=1047 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995311223 pid=1047 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995311223 pid=1047 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995311223 pid=1047 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995311270 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995311270 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995311270 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995315720 pid=1047 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=ask
+1640995315720 pid=1047 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=ask
+1640995315720 pid=1047 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=ask
+1640995315786 pid=1047 externalState=mounted Y2BootLaunchService:launched Y2BootChoiceActivity
+1640995315786 pid=1047 externalState=mounted Y2BootLaunchService:launched Y2BootChoiceActivity
+1640995315786 pid=1047 externalState=mounted Y2BootLaunchService:launched Y2BootChoiceActivity
+1640995315793 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=unset bootElapsedMs=22364
+1640995315793 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=unset bootElapsedMs=22364
+1640995315793 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=unset bootElapsedMs=22364
+1640995315834 pid=1047 externalState=mounted Y2BootChoiceActivity:onCreate
+1640995315834 pid=1047 externalState=mounted Y2BootChoiceActivity:onCreate
+1640995315834 pid=1047 externalState=mounted Y2BootChoiceActivity:onCreate
+1640995316336 pid=1047 externalState=mounted RockboxActivity:onStop default=ask selected=unset bootElapsedMs=22364
+1640995316336 pid=1047 externalState=mounted RockboxActivity:onStop default=ask selected=unset bootElapsedMs=22364
+1640995316336 pid=1047 externalState=mounted RockboxActivity:onStop default=ask selected=unset bootElapsedMs=22364
+1640995321367 pid=1047 externalState=mounted Y2BootChoiceActivity:launchRockbox reason=dialog
+1640995321367 pid=1047 externalState=mounted Y2BootChoiceActivity:launchRockbox reason=dialog
+1640995321367 pid=1047 externalState=mounted Y2BootChoiceActivity:launchRockbox reason=dialog
+1640995321447 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995321447 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995321447 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995321506 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995321506 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995321506 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995325967 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995325967 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995325967 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995346597 pid=1047 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=rockbox bootElapsedMs=22364
+1640995346597 pid=1047 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=rockbox bootElapsedMs=22364
+1640995346597 pid=1047 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=rockbox bootElapsedMs=22364
+1640995346606 pid=1047 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=22364
+1640995346606 pid=1047 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=22364
+1640995346606 pid=1047 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=22364
+1640995349112 pid=1047 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=22364
+1640995349112 pid=1047 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=22364
+1640995349112 pid=1047 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=22364
+1640995349118 pid=1047 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995349118 pid=1047 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995349118 pid=1047 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995349130 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995349130 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995349130 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995349142 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995349142 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995349142 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995382860 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995382860 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995382860 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995428773 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995428773 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995428773 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995428860 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995428860 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995428860 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995428868 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995428868 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995428868 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995428979 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995428979 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995428979 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995429042 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995429042 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995429042 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995429090 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995429090 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995429090 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995429097 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995429097 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995429097 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995476707 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995476707 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995476707 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995487380 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995487380 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995487380 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995487497 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995487497 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995487497 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995487506 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995487506 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995487506 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995487583 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995487583 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995487583 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995487639 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995487639 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995487639 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995487683 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995487683 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995487687 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995487683 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995487687 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995487687 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995491388 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995491388 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995491388 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995494575 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995494575 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995494575 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995494643 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995494640 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995494643 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995494643 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995494640 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995494640 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995494755 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995494755 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995494755 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995494825 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995494825 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995494825 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995494873 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995494873 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995494873 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995494880 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995494880 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995494880 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995549829 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995549829 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995549829 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995711608 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995711608 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995711608 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995711715 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995711718 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995711715 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995711718 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995711718 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995711715 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995711786 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995711786 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995711786 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995711842 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995711842 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995711842 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995711893 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995711893 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995711897 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995711893 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995711897 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995711897 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995746974 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995746974 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995746974 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995861516 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995861516 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995861516 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995861591 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995861591 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995861594 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995861591 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995861594 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995861594 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995861656 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995861656 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995861656 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995861705 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995861705 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995861705 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995861754 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995861754 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995861754 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995861759 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995861759 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995861759 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995890794 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995890794 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995890794 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995893481 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995893481 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995893481 pid=1047 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995893552 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995893552 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995893557 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995893552 pid=1047 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995893557 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995893557 pid=1047 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995897295 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995897295 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995897295 pid=1047 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995897808 pid=1047 externalState=mounted RockboxActivity:onStop default=ask selected=rockbox bootElapsedMs=22364
+1640995897808 pid=1047 externalState=mounted RockboxActivity:onStop default=ask selected=rockbox bootElapsedMs=22364
+1640995897808 pid=1047 externalState=mounted RockboxActivity:onStop default=ask selected=rockbox bootElapsedMs=22364
+1640995921588 pid=1042 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=22364
+1640995921588 pid=1042 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=22364
+1640995921588 pid=1042 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=22364
+1640995921616 pid=1042 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=22364
+1640995921616 pid=1042 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=22364
+1640995921616 pid=1042 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=22364
+1640995922529 pid=1042 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=22364
+1640995922529 pid=1042 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=22364
+1640995922529 pid=1042 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=22364
+1640995922537 pid=1042 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=2 default=ask selected=rockbox bootElapsedMs=22364
+1640995922537 pid=1042 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=2 default=ask selected=rockbox bootElapsedMs=22364
+1640995922537 pid=1042 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=2 default=ask selected=rockbox bootElapsedMs=22364
+1640995924123 pid=1042 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=22364
+1640995924123 pid=1042 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=22364
+1640995924123 pid=1042 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=22364
+1640995924133 pid=1042 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995924133 pid=1042 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995924133 pid=1042 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995924178 pid=1042 externalState=mounted RockboxActivity:onCreate start default=ask selected=rockbox bootElapsedMs=22364
+1640995924178 pid=1042 externalState=mounted RockboxActivity:onCreate start default=ask selected=rockbox bootElapsedMs=22364
+1640995924178 pid=1042 externalState=mounted RockboxActivity:onCreate start default=ask selected=rockbox bootElapsedMs=22364
+1640995924188 pid=1042 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995924188 pid=1042 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995924188 pid=1042 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995924195 pid=1042 externalState=mounted RockboxActivity:startRockboxService
+1640995924195 pid=1042 externalState=mounted RockboxActivity:startRockboxService
+1640995924195 pid=1042 externalState=mounted RockboxActivity:startRockboxService
+1640995924206 pid=1042 externalState=mounted RockboxActivity:startService returned
+1640995924206 pid=1042 externalState=mounted RockboxActivity:startService returned
+1640995924206 pid=1042 externalState=mounted RockboxActivity:startService returned
+1640995924213 pid=1042 externalState=mounted RockboxActivity:onCreate end
+1640995924213 pid=1042 externalState=mounted RockboxActivity:onCreate end
+1640995924213 pid=1042 externalState=mounted RockboxActivity:onCreate end
+1640995924223 pid=1042 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995924223 pid=1042 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995924223 pid=1042 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995924258 pid=1042 externalState=mounted RockboxService:onCreate
+1640995924258 pid=1042 externalState=mounted RockboxService:onCreate
+1640995924258 pid=1042 externalState=mounted RockboxService:onCreate
+1640995924267 pid=1042 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995924267 pid=1042 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995924267 pid=1042 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995924273 pid=1042 externalState=mounted RockboxService:startService thread setup
+1640995924273 pid=1042 externalState=mounted RockboxService:startService thread setup
+1640995924273 pid=1042 externalState=mounted RockboxService:startService thread setup
+1640995924287 pid=1042 externalState=mounted RockboxService:starting rockbox thread
+1640995924287 pid=1042 externalState=mounted RockboxService:starting rockbox thread
+1640995924287 pid=1042 externalState=mounted RockboxService:starting rockbox thread
+1640995924292 pid=1042 externalState=mounted RockboxService:rockbox thread start
+1640995924292 pid=1042 externalState=mounted RockboxService:rockbox thread start
+1640995924292 pid=1042 externalState=mounted RockboxService:rockbox thread start
+1640995924307 pid=1042 externalState=mounted RockboxService:copying viewers from shared storage
+1640995924307 pid=1042 externalState=mounted RockboxService:copying viewers from shared storage
+1640995924307 pid=1042 externalState=mounted RockboxService:copying viewers from shared storage
+1640995924467 pid=1042 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=true doExtract=true
+1640995924467 pid=1042 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=true doExtract=true
+1640995924467 pid=1042 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=true doExtract=true
+1640995924472 pid=1042 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995924472 pid=1042 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995924472 pid=1042 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995924486 pid=1042 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995924486 pid=1042 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995924486 pid=1042 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995924494 pid=1042 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995924494 pid=1042 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995924494 pid=1042 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995924498 pid=1042 externalState=mounted RockboxService:library load wait complete
+1640995924498 pid=1042 externalState=mounted RockboxService:extract begin
+1640995924498 pid=1042 externalState=mounted RockboxService:extract begin
+1640995924498 pid=1042 externalState=mounted RockboxService:library load wait complete
+1640995924498 pid=1042 externalState=mounted RockboxService:extract begin
+1640995924498 pid=1042 externalState=mounted RockboxService:library load wait complete
+1640995924512 pid=1042 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995924512 pid=1042 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995924512 pid=1042 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995924536 pid=1042 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995924536 pid=1042 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995924536 pid=1042 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995924542 pid=1042 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995924542 pid=1042 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995924542 pid=1042 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995925043 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925043 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925043 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925049 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925049 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925049 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925054 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925054 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925054 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925062 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925062 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925062 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925067 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925067 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925067 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925075 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925075 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925075 pid=1042 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995925083 pid=1042 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=22364
+1640995925083 pid=1042 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=22364
+1640995925083 pid=1042 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=22364
+1640995925098 pid=1042 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995925098 pid=1042 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995925098 pid=1042 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995925122 pid=1042 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995925122 pid=1042 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995925122 pid=1042 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=22364
+1640995925130 pid=1042 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995925130 pid=1042 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995925130 pid=1042 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22364
+1640995926392 pid=1042 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995926392 pid=1042 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995926392 pid=1042 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995926406 pid=1042 externalState=mounted Y2BootReceiver:resetSession default=ask selected=unset bootElapsedMs=20986
+1640995926406 pid=1042 externalState=mounted Y2BootReceiver:resetSession default=ask selected=unset bootElapsedMs=20986
+1640995926406 pid=1042 externalState=mounted Y2BootReceiver:resetSession default=ask selected=unset bootElapsedMs=20986
+1640995926415 pid=1042 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995926415 pid=1042 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995926415 pid=1042 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995926448 pid=1042 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=ask selected=unset bootElapsedMs=20986
+1640995926448 pid=1042 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=ask selected=unset bootElapsedMs=20986
+1640995926448 pid=1042 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=ask selected=unset bootElapsedMs=20986
+1640995926528 pid=1042 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=unset bootElapsedMs=20986
+1640995926528 pid=1042 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=unset bootElapsedMs=20986
+1640995926528 pid=1042 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=unset bootElapsedMs=20986
+1640995927533 pid=1042 externalState=mounted RockboxActivity:extract progress value=300 max=328
+1640995927533 pid=1042 externalState=mounted RockboxActivity:extract progress value=300 max=328
+1640995927533 pid=1042 externalState=mounted RockboxActivity:extract progress value=300 max=328
+1640995927718 pid=1042 externalState=mounted RockboxService:extract complete
+1640995927718 pid=1042 externalState=mounted RockboxService:extract complete
+1640995927718 pid=1042 externalState=mounted RockboxService:extract complete
+1640995927739 pid=1042 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995927739 pid=1042 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995927739 pid=1042 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995927743 pid=1042 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995927743 pid=1042 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995927743 pid=1042 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995927767 pid=1042 externalState=mounted RockboxService:shouldWriteDefaultConfig generated=true v17=true shouldWrite=false
+1640995927767 pid=1042 externalState=mounted RockboxService:shouldWriteDefaultConfig generated=true v17=true shouldWrite=false
+1640995927767 pid=1042 externalState=mounted RockboxService:shouldWriteDefaultConfig generated=true v17=true shouldWrite=false
+1640995927771 pid=1042 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995927771 pid=1042 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995927771 pid=1042 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995927775 pid=1042 externalState=mounted RockboxService:native main begin
+1640995927775 pid=1042 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995927775 pid=1042 externalState=mounted RockboxService:native main begin
+1640995927775 pid=1042 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995927775 pid=1042 externalState=mounted RockboxService:native main begin
+1640995927775 pid=1042 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995927786 pid=1042 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995927786 pid=1042 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995927786 pid=1042 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995927791 pid=1042 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995927791 pid=1042 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995927791 pid=1042 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995927798 pid=1042 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995927798 pid=1042 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995927798 pid=1042 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995927856 pid=1042 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995927856 pid=1042 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995927856 pid=1042 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995927861 pid=1042 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995927861 pid=1042 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995927861 pid=1042 externalState=mounted RockboxFramebuffer:firstUpdate mode=full native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995931462 pid=1042 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=ask
+1640995931462 pid=1042 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=ask
+1640995931462 pid=1042 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=ask
+1640995931541 pid=1042 externalState=mounted Y2BootLaunchService:launched Y2BootChoiceActivity
+1640995931541 pid=1042 externalState=mounted Y2BootLaunchService:launched Y2BootChoiceActivity
+1640995931541 pid=1042 externalState=mounted Y2BootLaunchService:launched Y2BootChoiceActivity
+1640995931548 pid=1042 externalState=mounted RockboxActivity:onPause default=ask selected=unset bootElapsedMs=20986
+1640995931548 pid=1042 externalState=mounted RockboxActivity:onPause default=ask selected=unset bootElapsedMs=20986
+1640995931548 pid=1042 externalState=mounted RockboxActivity:onPause default=ask selected=unset bootElapsedMs=20986
+1640995931573 pid=1042 externalState=mounted Y2BootChoiceActivity:onCreate
+1640995931573 pid=1042 externalState=mounted Y2BootChoiceActivity:onCreate
+1640995931573 pid=1042 externalState=mounted Y2BootChoiceActivity:onCreate
+1640995932054 pid=1042 externalState=mounted RockboxActivity:onStop default=ask selected=unset bootElapsedMs=20986
+1640995932054 pid=1042 externalState=mounted RockboxActivity:onStop default=ask selected=unset bootElapsedMs=20986
+1640995932054 pid=1042 externalState=mounted RockboxActivity:onStop default=ask selected=unset bootElapsedMs=20986
+1640995933579 pid=1042 externalState=mounted Y2BootChoiceActivity:launchRockbox reason=dialog
+1640995933579 pid=1042 externalState=mounted Y2BootChoiceActivity:launchRockbox reason=dialog
+1640995933579 pid=1042 externalState=mounted Y2BootChoiceActivity:launchRockbox reason=dialog
+1640995933625 pid=1042 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=20986
+1640995933625 pid=1042 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=20986
+1640995933625 pid=1042 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=20986
+1640995933689 pid=1042 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995933689 pid=1042 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995933689 pid=1042 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995935974 pid=1042 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995935974 pid=1042 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995935974 pid=1042 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995980526 pid=1041 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=20986
+1640995980526 pid=1041 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=20986
+1640995980526 pid=1041 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=20986
+1640995980552 pid=1041 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=20986
+1640995980552 pid=1041 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=20986
+1640995980552 pid=1041 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=1 default=ask selected=rockbox bootElapsedMs=20986
+1640995981524 pid=1041 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=20986
+1640995981524 pid=1041 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=20986
+1640995981524 pid=1041 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.MEDIA_MOUNTED state=mounted default=ask selected=rockbox bootElapsedMs=20986
+1640995981534 pid=1041 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=2 default=ask selected=rockbox bootElapsedMs=20986
+1640995981534 pid=1041 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=2 default=ask selected=rockbox bootElapsedMs=20986
+1640995981534 pid=1041 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.REASSERT_ROCKBOX flags=0 startId=2 default=ask selected=rockbox bootElapsedMs=20986
+1640995983061 pid=1041 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=20986
+1640995983061 pid=1041 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=20986
+1640995983061 pid=1041 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=20986
+1640995983066 pid=1041 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995983066 pid=1041 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995983066 pid=1041 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995983091 pid=1041 externalState=mounted RockboxActivity:onCreate start default=ask selected=rockbox bootElapsedMs=20986
+1640995983091 pid=1041 externalState=mounted RockboxActivity:onCreate start default=ask selected=rockbox bootElapsedMs=20986
+1640995983091 pid=1041 externalState=mounted RockboxActivity:onCreate start default=ask selected=rockbox bootElapsedMs=20986
+1640995983103 pid=1041 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995983103 pid=1041 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995983103 pid=1041 externalState=mounted RockboxActivity:checkExternalStorage attempt=0 state=mounted path=/storage/sdcard0 exists=true isDirectory=true canRead=true canWrite=true
+1640995983109 pid=1041 externalState=mounted RockboxActivity:startRockboxService
+1640995983109 pid=1041 externalState=mounted RockboxActivity:startRockboxService
+1640995983109 pid=1041 externalState=mounted RockboxActivity:startRockboxService
+1640995983121 pid=1041 externalState=mounted RockboxActivity:startService returned
+1640995983121 pid=1041 externalState=mounted RockboxActivity:startService returned
+1640995983121 pid=1041 externalState=mounted RockboxActivity:startService returned
+1640995983129 pid=1041 externalState=mounted RockboxActivity:onCreate end
+1640995983129 pid=1041 externalState=mounted RockboxActivity:onCreate end
+1640995983129 pid=1041 externalState=mounted RockboxActivity:onCreate end
+1640995983137 pid=1041 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=20986
+1640995983137 pid=1041 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=20986
+1640995983137 pid=1041 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=20986
+1640995983184 pid=1041 externalState=mounted RockboxService:onCreate
+1640995983184 pid=1041 externalState=mounted RockboxService:onCreate
+1640995983184 pid=1041 externalState=mounted RockboxService:onCreate
+1640995983193 pid=1041 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995983193 pid=1041 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995983193 pid=1041 externalState=mounted RockboxService:doStart action=android.intent.action.MAIN rockbox_running=false
+1640995983199 pid=1041 externalState=mounted RockboxService:startService thread setup
+1640995983199 pid=1041 externalState=mounted RockboxService:startService thread setup
+1640995983199 pid=1041 externalState=mounted RockboxService:startService thread setup
+1640995983209 pid=1041 externalState=mounted RockboxService:starting rockbox thread
+1640995983209 pid=1041 externalState=mounted RockboxService:starting rockbox thread
+1640995983209 pid=1041 externalState=mounted RockboxService:starting rockbox thread
+1640995983215 pid=1041 externalState=mounted RockboxService:rockbox thread start
+1640995983215 pid=1041 externalState=mounted RockboxService:rockbox thread start
+1640995983215 pid=1041 externalState=mounted RockboxService:rockbox thread start
+1640995983226 pid=1041 externalState=mounted RockboxService:copying viewers from shared storage
+1640995983226 pid=1041 externalState=mounted RockboxService:copying viewers from shared storage
+1640995983226 pid=1041 externalState=mounted RockboxService:copying viewers from shared storage
+1640995983374 pid=1041 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=true doExtract=true
+1640995983374 pid=1041 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=true doExtract=true
+1640995983374 pid=1041 externalState=mounted RockboxService:pre-load libmiscPath=/system/lib/libmisc.so appLibmiscExists=false systemLibmiscExists=true libmiscExists=true arbitraryFileExists=false rockboxInfoExists=true doExtract=true
+1640995983379 pid=1041 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995983379 pid=1041 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995983379 pid=1041 externalState=mounted RockboxService:System.loadLibrary rockbox begin
+1640995983392 pid=1041 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995983392 pid=1041 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995983392 pid=1041 externalState=mounted RockboxService:System.loadLibrary rockbox success
+1640995983397 pid=1041 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995983397 pid=1041 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995983397 pid=1041 externalState=mounted RockboxService:RESULT_LIB_LOADED sent
+1640995983402 pid=1041 externalState=mounted RockboxService:extract begin
+1640995983402 pid=1041 externalState=mounted RockboxService:extract begin
+1640995983402 pid=1041 externalState=mounted RockboxService:library load wait complete
+1640995983402 pid=1041 externalState=mounted RockboxService:extract begin
+1640995983402 pid=1041 externalState=mounted RockboxService:library load wait complete
+1640995983402 pid=1041 externalState=mounted RockboxService:library load wait complete
+1640995983415 pid=1041 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995983415 pid=1041 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995983415 pid=1041 externalState=mounted RockboxService:RESULT_SERVICE_RUNNING sent
+1640995983449 pid=1041 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995983449 pid=1041 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995983449 pid=1041 externalState=mounted RockboxActivity:onReceiveResult resultCode=5
+1640995983455 pid=1041 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995983455 pid=1041 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995983455 pid=1041 externalState=mounted RockboxActivity:onReceiveResult resultCode=3
+1640995983938 pid=1041 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995983938 pid=1041 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995983938 pid=1041 externalState=mounted RockboxActivity:extract progress value=100 max=328
+1640995984052 pid=1041 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=20986
+1640995984052 pid=1041 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=20986
+1640995984052 pid=1041 externalState=mounted Y2BootLaunchService:reassertRockbox default=ask selected=rockbox bootElapsedMs=20986
+1640995984057 pid=1041 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995984057 pid=1041 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995984057 pid=1041 externalState=mounted Y2BootLaunchService:launchRockbox reason=storage-reassert
+1640995984079 pid=1041 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=20986
+1640995984079 pid=1041 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=20986
+1640995984079 pid=1041 externalState=mounted RockboxActivity:onPause default=ask selected=rockbox bootElapsedMs=20986
+1640995984085 pid=1041 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=20986
+1640995984085 pid=1041 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=20986
+1640995984085 pid=1041 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=20986
+1640995986479 pid=1041 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995986479 pid=1041 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995986479 pid=1041 externalState=mounted Y2BootReceiver:onReceive action=android.intent.action.BOOT_COMPLETED
+1640995986499 pid=1041 externalState=mounted Y2BootReceiver:resetSession default=ask selected=unset bootElapsedMs=22228
+1640995986499 pid=1041 externalState=mounted Y2BootReceiver:resetSession default=ask selected=unset bootElapsedMs=22228
+1640995986499 pid=1041 externalState=mounted Y2BootReceiver:resetSession default=ask selected=unset bootElapsedMs=22228
+1640995986506 pid=1041 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995986506 pid=1041 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995986506 pid=1041 externalState=mounted Y2BootReceiver:startService Y2BootLaunchService
+1640995986545 pid=1041 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=ask selected=unset bootElapsedMs=22228
+1640995986545 pid=1041 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=ask selected=unset bootElapsedMs=22228
+1640995986545 pid=1041 externalState=mounted Y2BootLaunchService:onStartCommand action=org.rockbox.y2.BOOT_COMPLETED flags=0 startId=1 default=ask selected=unset bootElapsedMs=22228
+1640995986615 pid=1041 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=unset bootElapsedMs=22228
+1640995986615 pid=1041 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=unset bootElapsedMs=22228
+1640995986615 pid=1041 externalState=mounted Y2StorageReceiver:onReceive action=android.intent.action.UMS_DISCONNECTED state=mounted default=ask selected=unset bootElapsedMs=22228
+1640995986810 pid=1041 externalState=mounted RockboxService:extract complete
+1640995986810 pid=1041 externalState=mounted RockboxService:extract complete
+1640995986810 pid=1041 externalState=mounted RockboxService:extract complete
+1640995986816 pid=1041 externalState=mounted RockboxService:shouldWriteDefaultConfig generated=true v17=true shouldWrite=false
+1640995986816 pid=1041 externalState=mounted RockboxService:shouldWriteDefaultConfig generated=true v17=true shouldWrite=false
+1640995986816 pid=1041 externalState=mounted RockboxService:shouldWriteDefaultConfig generated=true v17=true shouldWrite=false
+1640995986824 pid=1041 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995986824 pid=1041 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995986824 pid=1041 externalState=mounted RockboxService:RESULT_INVOKING_MAIN before native main
+1640995986828 pid=1041 externalState=mounted RockboxService:native main begin
+1640995986828 pid=1041 externalState=mounted RockboxService:native main begin
+1640995986829 pid=1041 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995986828 pid=1041 externalState=mounted RockboxService:native main begin
+1640995986829 pid=1041 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995986829 pid=1041 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995986834 pid=1041 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995986834 pid=1041 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995986834 pid=1041 externalState=mounted RockboxActivity:extract progress value=328 max=328
+1640995986839 pid=1041 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995986839 pid=1041 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995986839 pid=1041 externalState=mounted RockboxActivity:onReceiveResult resultCode=0
+1640995986851 pid=1041 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995986851 pid=1041 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995986851 pid=1041 externalState=mounted RockboxActivity:creating framebuffer before native main display
+1640995986858 pid=1041 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995986858 pid=1041 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995986858 pid=1041 externalState=mounted RockboxFramebuffer:constructed displayMetrics=480x360 densityDpi=160 density=1.0
+1640995986865 pid=1041 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995986865 pid=1041 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995986865 pid=1041 externalState=mounted RockboxActivity:framebuffer attached before native main display
+1640995986913 pid=1041 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995986913 pid=1041 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995986913 pid=1041 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995991552 pid=1041 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=ask
+1640995991552 pid=1041 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=ask
+1640995991552 pid=1041 externalState=mounted Y2BootLaunchService:dispatchBootDefault default=ask
+1640995991582 pid=1041 externalState=mounted Y2BootLaunchService:launched Y2BootChoiceActivity
+1640995991582 pid=1041 externalState=mounted Y2BootLaunchService:launched Y2BootChoiceActivity
+1640995991582 pid=1041 externalState=mounted Y2BootLaunchService:launched Y2BootChoiceActivity
+1640995991592 pid=1041 externalState=mounted RockboxActivity:onPause default=ask selected=unset bootElapsedMs=22228
+1640995991592 pid=1041 externalState=mounted RockboxActivity:onPause default=ask selected=unset bootElapsedMs=22228
+1640995991592 pid=1041 externalState=mounted RockboxActivity:onPause default=ask selected=unset bootElapsedMs=22228
+1640995991640 pid=1041 externalState=mounted Y2BootChoiceActivity:onCreate
+1640995991640 pid=1041 externalState=mounted Y2BootChoiceActivity:onCreate
+1640995991640 pid=1041 externalState=mounted Y2BootChoiceActivity:onCreate
+1640995992163 pid=1041 externalState=mounted RockboxActivity:onStop default=ask selected=unset bootElapsedMs=22228
+1640995992163 pid=1041 externalState=mounted RockboxActivity:onStop default=ask selected=unset bootElapsedMs=22228
+1640995992163 pid=1041 externalState=mounted RockboxActivity:onStop default=ask selected=unset bootElapsedMs=22228
+1640995993689 pid=1041 externalState=mounted Y2BootChoiceActivity:launchRockbox reason=dialog
+1640995993689 pid=1041 externalState=mounted Y2BootChoiceActivity:launchRockbox reason=dialog
+1640995993689 pid=1041 externalState=mounted Y2BootChoiceActivity:launchRockbox reason=dialog
+1640995993784 pid=1041 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22228
+1640995993784 pid=1041 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22228
+1640995993784 pid=1041 externalState=mounted RockboxActivity:onResume default=ask selected=rockbox bootElapsedMs=22228
+1640995993858 pid=1041 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995993858 pid=1041 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995993858 pid=1041 externalState=mounted RockboxFramebuffer:surfaceChanged format=4 surface=480x360 native=480x360 dst=0,0-480,360
+1640995997067 pid=1041 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995997067 pid=1041 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
+1640995997067 pid=1041 externalState=mounted RockboxFramebuffer:firstUpdate mode=rect 0,0-480,360 native=480x360 surface=480x360 bitmap=480x360 dst=0,0-480,360
