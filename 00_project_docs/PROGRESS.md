@@ -2,6 +2,31 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-15 - V26 Preloader/LK Static Key Analysis
+
+Status: static analysis documented; no boot-chain binary patched or flashed
+
+Artifacts:
+
+- Analysis note: `00_project_docs/Y2_V26_PRELOADER_LK_KEY_ANALYSIS.md`
+- Static report: `04_theme_analysis/v26_bootchain_key_analysis/y2_v26_bootchain_key_analysis.md`
+- Static JSON: `04_theme_analysis/v26_bootchain_key_analysis/y2_v26_bootchain_key_analysis.json`
+- Analyzer: `00_tools/y2_bootchain_key_analysis.py`
+
+Findings:
+
+- The first string-xref attempt was noisy because it decoded ASCII string tables as Thumb instructions.
+- The analyzer now masks printable data and treats PC-relative `ldr` correctly by reading the loaded literal-pool word.
+- Corrected scan found no clean direct literal-pool xrefs for the selected preloader keypad strings or LK boot-key strings.
+- LK has real boot/profile code directly before the boot-mode strings, especially `0x27f2c` to `0x282a8`; `0x28260` is a small boot-mode selector candidate.
+
+Decision:
+
+- Next build should be a narrow LK marker/key-path probe.
+- Keep stock preloader unchanged.
+- Do not implement final Unlaunch-style routing until LK visibility for MENU/Centre/Left/Right/Play is proven.
+- Preloader patching remains blocked until LK is disproven and restore is proven.
+
 # 2026-07-15 - V26 Pre-Android Boot-Chain Probe Started
 
 Status: preloader-level probe bundle built; physical USB-mode button matrix captured; no modified preloader flashed

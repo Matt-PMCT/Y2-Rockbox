@@ -1,0 +1,253 @@
+{
+  "preloader": {
+    "path": "Y2 - Stock\\y2_v3.1.7-20260601\\y2_v3.1.7-20260601\\preloader_eastaeon82_wet_kk.bin",
+    "size": 120384,
+    "base_candidates": [
+      0,
+      2101248,
+      1048576,
+      2097152
+    ],
+    "printable_spans": 1970,
+    "strings": {
+      "Enter mtk_kpd_gpio_set!": [
+        {
+          "offset": 96705,
+          "base_addresses": [
+            96705,
+            2197953,
+            1145281,
+            2193857
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "kpd debug column": [
+        {
+          "offset": 96731,
+          "base_addresses": [
+            96731,
+            2197979,
+            1145307,
+            2193883
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "kpd debug row": [
+        {
+          "offset": 96782,
+          "base_addresses": [
+            96782,
+            2198030,
+            1145358,
+            2193934
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "kpd write fail": [
+        {
+          "offset": 96830,
+          "base_addresses": [
+            96830,
+            2198078,
+            1145406,
+            2193982
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "kpd read addr": [
+        {
+          "offset": 96860,
+          "base_addresses": [
+            96860,
+            2198108,
+            1145436,
+            2194012
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "power key is pressed": [
+        {
+          "offset": 96932,
+          "base_addresses": [
+            96932,
+            2198180,
+            1145508,
+            2194084
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "key %d is pressed": [
+        {
+          "offset": 96954,
+          "base_addresses": [
+            96954,
+            2198202,
+            1145530,
+            2194106
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "download keys are pressed": [
+        {
+          "offset": 96973,
+          "base_addresses": [
+            96973,
+            2198221,
+            1145549,
+            2194125
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "boot mode: %d": [
+        {
+          "offset": 101151,
+          "base_addresses": [
+            101151,
+            2202399,
+            1149727,
+            2198303
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "MTK_BYPASS_KEY": []
+    },
+    "disassembly_windows": []
+  },
+  "lk": {
+    "path": "Y2 - Stock\\y2_v3.1.7-20260601\\y2_v3.1.7-20260601\\lk.bin",
+    "size": 242440,
+    "base_candidates": [
+      0,
+      2178940928,
+      2147483648,
+      2179989504
+    ],
+    "printable_spans": 3885,
+    "strings": {
+      "MT65XX_FACTORY_KEY": [
+        {
+          "offset": 165884,
+          "base_addresses": [
+            165884,
+            2179106812,
+            2147649532,
+            2180155388
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "MT65XX_BOOT_MENU_KEY": [
+        {
+          "offset": 165912,
+          "base_addresses": [
+            165912,
+            2179106840,
+            2147649560,
+            2180155416
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "boot mode select": [
+        {
+          "offset": 165246,
+          "base_addresses": [
+            165246,
+            2179106174,
+            2147648894,
+            2180154750
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "[LK] boot mode is DOWNLOAD_BOOT": [
+        {
+          "offset": 165288,
+          "base_addresses": [
+            165288,
+            2179106216,
+            2147648936,
+            2180154792
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "=> FASTBOOT mode": [
+        {
+          "offset": 164641,
+          "base_addresses": [
+            164641,
+            2179105569,
+            2147648289,
+            2180154145
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "RECOVERY": [
+        {
+          "offset": 168204,
+          "base_addresses": [
+            168204,
+            2179109132,
+            2147651852,
+            2180157708
+          ],
+          "literal_xrefs": []
+        },
+        {
+          "offset": 235240,
+          "base_addresses": [
+            235240,
+            2179176168,
+            2147718888,
+            2180224744
+          ],
+          "literal_xrefs": []
+        },
+        {
+          "offset": 239816,
+          "base_addresses": [
+            239816,
+            2179180744,
+            2147723464,
+            2180229320
+          ],
+          "literal_xrefs": []
+        },
+        {
+          "offset": 239880,
+          "base_addresses": [
+            239880,
+            2179180808,
+            2147723528,
+            2180229384
+          ],
+          "literal_xrefs": []
+        }
+      ],
+      "kernel_charging_boot": [
+        {
+          "offset": 164616,
+          "base_addresses": [
+            164616,
+            2179105544,
+            2147648264,
+            2180154120
+          ],
+          "literal_xrefs": []
+        }
+      ]
+    },
+    "disassembly_windows": []
+  }
+}

@@ -133,6 +133,24 @@ Move from physical USB-mode probing to static key-path analysis:
 4. Prefer an LK patch over a preloader patch if LK can read the needed buttons, because LK is still pre-Android but less dangerous than preloader.
 5. Only consider preloader patching after the exact key path and restore path are proven.
 
+## Static Analysis Update From 2026-07-15
+
+Detailed note: `00_project_docs/Y2_V26_PRELOADER_LK_KEY_ANALYSIS.md`
+
+Findings:
+
+- Corrected static analysis now rejects false xrefs caused by decoding ASCII strings as Thumb code.
+- No clean direct literal-pool xrefs were found for the selected preloader keypad strings or LK boot-key strings.
+- LK has real Thumb code directly before the boot-mode string cluster, especially around offsets `0x27f2c` through `0x282a8`.
+- The small selector at `0x28260` handles a boot-mode value, special-cases mode `5`, and returns a table-derived mode/profile pointer.
+
+Next build direction:
+
+- Keep stock preloader unchanged.
+- Target a narrow LK marker probe first.
+- Do not implement final Rockbox/stock routing until LK button visibility is proven.
+- Treat preloader modification as blocked until LK is disproven and a restore path is proven.
+
 Safety notes:
 
 - Do not flash a modified preloader from this build.
