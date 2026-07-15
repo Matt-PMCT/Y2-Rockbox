@@ -4,7 +4,7 @@ Newest updates go at the top of this file.
 
 # 2026-07-15 - V26 Pre-Android Boot-Chain Probe Started
 
-Status: preloader-level probe bundle built; no modified preloader flashed
+Status: preloader-level probe bundle built; physical USB-mode button matrix captured; no modified preloader flashed
 
 Artifacts:
 
@@ -29,6 +29,19 @@ Physical test focus:
 2. Record USB identity, COM port, screen behavior, whether Android boots, and whether storage mounts.
 3. Compare MENU/Centre/Left/Right/Play against the known Volume Down BROM behavior.
 4. Use the result to decide whether the first real patch target should be LK or preloader.
+
+Physical results captured:
+
+- Brief normal PreLoader VCOM `VID_0E8D&PID_2000`: no button, MENU, Left, Volume Down, Volume Up+Down, Centre+Volume Down, Centre+Volume Up, MENU+Volume Down, MENU+Centre, pinhole release after 2 seconds.
+- No visible Y2 USB event: Centre, Right, Play, Volume Up, Pinhole, Pinhole+Volume Down.
+- No current-session test reproduced BROM `VID_0E8D&PID_0003`, DA VCOM, recovery, or storage mounting.
+- Pinhole appears to keep the Y2 off/reset while held; the screen lights only after release.
+
+Interpretation:
+
+- Early boot is affected by held button state before Android.
+- Behaviour is keypad-matrix dependent rather than a simple one-button boot mode table.
+- Move next to preloader/LK key analysis. Prefer LK if it can read the needed keys; treat preloader modification as higher risk and blocked until restore is proven.
 
 # 2026-07-14 - V23 Boot Authority Build Completed
 

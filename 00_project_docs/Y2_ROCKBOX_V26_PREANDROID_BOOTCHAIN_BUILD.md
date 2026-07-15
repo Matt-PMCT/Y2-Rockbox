@@ -70,12 +70,68 @@ Known prior baseline:
 
 - Volume Down while connecting powered-off previously exposed BROM as `VID_0E8D&PID_0003`.
 
+## Physical Results From 2026-07-15
+
+All tests were run from a powered-off Y2 while watching Windows USB/COM/volume state. Unless noted, no removable FAT/SD volumes mounted and no DA VCOM appeared.
+
+Single-button tests:
+
+| Held input | Observed USB result | Notes |
+| --- | --- | --- |
+| No button | Brief `MediaTek PreLoader USB VCOM (Android) (COM7)`, `VID_0E8D&PID_2000` | Baseline normal preloader window |
+| MENU | Brief PreLoader VCOM, `VID_0E8D&PID_2000` | Same as no-button externally |
+| Left | Brief PreLoader VCOM, `VID_0E8D&PID_2000` | Same as no-button externally |
+| Volume Down | Brief PreLoader VCOM, `VID_0E8D&PID_2000` | Earlier BROM result was not reproduced in this session |
+| Centre | No visible Y2 USB event | Different from no-button; likely changes early key/power path |
+| Right | No visible Y2 USB event | Different from no-button |
+| Play | No visible Y2 USB event | Different from no-button |
+| Volume Up | No visible Y2 USB event | Different from no-button |
+| Pinhole | No visible Y2 USB event | User observed screen only lights after releasing pinhole; treat as reset/power hold |
+
+Combination tests:
+
+| Held input | Observed USB result | Notes |
+| --- | --- | --- |
+| Volume Up + Volume Down | Brief PreLoader VCOM, `VID_0E8D&PID_2000` | Normal preloader path |
+| Centre + Volume Down | Brief PreLoader VCOM, `VID_0E8D&PID_2000` | Volume Down overrides Centre's no-visible-USB solo behavior |
+| Centre + Volume Up | Brief PreLoader VCOM, `VID_0E8D&PID_2000` | Combination differs from either solo button |
+| MENU + Volume Down | Brief PreLoader VCOM, `VID_0E8D&PID_2000` | Normal preloader path |
+| MENU + Centre | Brief PreLoader VCOM, `VID_0E8D&PID_2000` | MENU appears to neutralize Centre's no-visible-USB solo behavior |
+| Pinhole + Volume Down | No visible Y2 USB event | Pinhole dominates and keeps device reset/off |
+| Pinhole release after 2s | Brief PreLoader VCOM, `VID_0E8D&PID_2000` after release | Confirms pinhole is reset/power gating, not a boot selector |
+
+Interpretation:
+
+- The Y2 shows repeatable pre-Android differences between held button states.
+- Centre, Right, Play, and Volume Up are not simply invisible to early boot; they alter whether the normal PreLoader USB window appears.
+- Combination behavior is matrix-dependent, which matches the stock preloader strings for `mtk_kpd_gpio_set`, keypad rows/columns, and `key %d is pressed`.
+- No tested combination produced a stable BROM, DA, recovery, or storage mode during this session.
+- Pinhole should not be used as a boot-routing input. It is useful as a reset/power control only.
+
 What to look for:
 
 - If MENU or Centre changes the USB identity or boot mode, the preloader already sees those buttons and we can map that route.
 - If MENU/Centre do nothing but Volume Down changes mode, the built-in preloader key table probably only includes a limited hardware key path.
 - If LK reacts later, we should target LK before preloader because it is still pre-Android but less dangerous to patch.
 - If no target button affects BROM/PreLoader/LK behavior, the next step is static disassembly of the preloader keypad routine and a controlled LK-level key poll, not an APK change.
+
+## Next Analysis Target
+
+Move from physical USB-mode probing to static key-path analysis:
+
+1. Locate the preloader keypad scan routine around the strings:
+   - `Enter mtk_kpd_gpio_set!`
+   - `kpd debug column`
+   - `kpd debug row`
+   - `key %d is pressed`
+   - `download keys are pressed`
+2. Locate LK boot-key handling around:
+   - `MT65XX_FACTORY_KEY`
+   - `MT65XX_BOOT_MENU_KEY`
+   - `boot mode select`
+3. Identify whether LK has enough keypad visibility for MENU/Centre/Left/Right/Play.
+4. Prefer an LK patch over a preloader patch if LK can read the needed buttons, because LK is still pre-Android but less dangerous than preloader.
+5. Only consider preloader patching after the exact key path and restore path are proven.
 
 Safety notes:
 
