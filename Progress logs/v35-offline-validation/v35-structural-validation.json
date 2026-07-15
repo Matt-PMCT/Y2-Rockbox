@@ -1,0 +1,49 @@
+{
+  "lk_size_unchanged": true,
+  "lk_diff_count": 38,
+  "lk_diff_min": "0x1672",
+  "lk_diff_max": "0x1697",
+  "lk_all_diffs_inside_0x1672_0x1697": true,
+  "lk_patch_hex": "41f20403c1f201031888c10702d5810702d508e0632200e002224cf21443c8f2e3131a6038bd",
+  "boot_size": 5787648,
+  "boot_fits_16mib_partition": true,
+  "kernel_same_as_v33": true,
+  "second_same_as_v33": true,
+  "dt_same_as_v33": true,
+  "default_prop_same_as_v33": true,
+  "adbd_same_as_v33": true,
+  "adbd_sha256": "4e56087778e322b5b35e0708f1a6c4604b5dc0c3d64bfdadc1ce22b9d759aa17",
+  "ramdisk_changed_entries": [
+    "init.rc"
+  ],
+  "ramdisk_added_entries": [
+    "sbin/y2v35diag.sh"
+  ],
+  "ramdisk_removed_entries": [],
+  "diag_script_mode": "0o100750",
+  "diag_script_sha256": "3fe921bb4987e1d723bc31028469a5abcb4cf9f3e59d7e17a0fa01ffd29f87cc",
+  "init_service_count": 1,
+  "init_trigger_count": 1,
+  "system_identical_to_stock": true,
+  "recovery_identical_to_stock": true,
+  "preloader_identical_to_stock": true,
+  "zip_testzip": null,
+  "zip_entry_count": 15,
+  "zip_entries": [
+    "EBR1",
+    "EBR2",
+    "MBR",
+    "MT6582_Android_scatter.txt",
+    "boot.img",
+    "cache.img",
+    "lk.bin",
+    "logo.bin",
+    "preloader_eastaeon82_wet_kk.bin",
+    "recovery.img",
+    "secro.img",
+    "system.img",
+    "userdata.img",
+    "y2-v35-lk-dualkey-bootdiag.json",
+    "y2-v35-lk-dualkey-bootdiag.md"
+  ]
+}

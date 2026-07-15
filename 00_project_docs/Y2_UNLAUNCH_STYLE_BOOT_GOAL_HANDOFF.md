@@ -2,6 +2,29 @@
 
 Date: 2026-07-15
 
+## 2026-07-15 Current Implementation State
+
+The early held-button problem is no longer hypothetical:
+
+- V34 proved LK can read held Volume Down and route before Android.
+- V35 proved no key, Volume Down, Volume Up, and both-key states on physical hardware.
+- V33 provides root ADB with SELinux enforcing for route diagnostics.
+- V36 is built and offline-validated as the first fixed stock/Rockbox/Settings payload integration.
+
+V36 fixed route map:
+
+```text
+No volume key -> stock UI
+Volume Down   -> Rockbox
+Volume Up     -> Boot Settings
+Both volumes  -> fastboot safety route
+```
+
+Artifact: `12_build_outputs/y2-v36-firmware-routes.zip`
+SHA-256: `FFEE50A1EC7EE34987C890D4CFAF25CDD63C9A571C9F4BF4724FDE516D157E5D`
+
+V36 must still pass physical testing. Its mapping is deliberately fixed and differs from the final requested front-button defaults below. Saved Boot Settings values do not yet control LK, and the APT32F front-button I2C path is not yet ported into LK.
+
 ## Goal
 
 Replicate the Nintendo DSi Unlaunch-style power-up behavior on the Innioasis Y2.
@@ -290,4 +313,6 @@ Boot Settings lets the user change what each held button does.
 
 The important missing piece is not the settings UI. The missing piece is early held-button detection.
 
-Do not spend more time assuming an Android activity can reliably detect buttons that were already held before Android booted. The project already tested that path and it failed. The next useful work is proving where in the Y2 boot chain those physical buttons first become readable, preferably in LK or another pre-Android layer, while preserving stock recovery.
+Do not spend more time assuming an Android activity can reliably detect buttons that were already held before Android booted. That path failed, and V34/V35 have now proved the replacement: LK reads active-low bits 0 and 1 from `0x10011004`.
+
+The next work is physical V36 testing in the documented order. If fixed V36 routing passes, move saved mappings into a durable format that LK can consume and port the APT32F I2C read path for MENU/Centre/Left/Right/Play. Do not represent Android shared preferences as firmware settings until LK actually reads them.

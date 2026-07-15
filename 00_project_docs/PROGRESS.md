@@ -2,6 +2,349 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-15 - V36 Firmware-Owned Stock/Rockbox/Settings Build Ready
+
+Status: built twice reproducibly; 32/32 structural checks passed; not yet flashed
+
+V35's final optional chord test also passed:
+
+```text
+Both Volume Up and Volume Down held before power -> FASTBOOT mode
+```
+
+This confirms all four two-bit matrix states and preserves a physical fastboot escape route.
+Evidence: `Progress logs/v35-physical-both-volume-fastboot-pass/`.
+
+V36 is the first package that attaches the proven early LK inputs to the three requested payloads:
+
+```text
+No volume key -> normal boot.img -> stock Y2 UI
+Volume Down   -> RECOVERY_BOOT=2 -> recovery.img -> Rockbox
+Volume Up     -> FACTORY_BOOT=4 -> boot.img factory_init.rc -> Boot Settings
+Both          -> FASTBOOT=99 -> stock LK fastboot
+```
+
+The decision owner is LK. The V29 Android `BOOT_COMPLETED` selector is disabled, Rockbox is no longer registered as a HOME activity, and no Android component samples held power-on buttons. Android only receives a fixed route from the init file already selected by LK.
+
+Artifact:
+
+```text
+12_build_outputs/y2-v36-firmware-routes.zip
+SHA-256 FFEE50A1EC7EE34987C890D4CFAF25CDD63C9A571C9F4BF4724FDE516D157E5D
+```
+
+Intentional changes: `lk.bin`, `boot.img`, `recovery.img`, and `system.img`. Preloader, MBR/EBR, secro, logo, cache, and userdata remain stock.
+
+Validation:
+
+- Package reproduced with the same SHA-256 on two consecutive builds.
+- Generic Y2 package shape: pass.
+- V36-specific structural checks: 32/32 pass.
+- LK remains 242,440 bytes; all 48 differences are exactly `0x1672..0x16a1`; no code cave.
+- Both route images preserve the V33 kernel, root-ADB properties, and patched root `adbd`.
+- Normal `init.rc` contains only the stock route.
+- Factory `factory_init.rc` contains only the Settings route and uses the full normal Android init/project configuration.
+- Recovery `init.rc` contains only the Rockbox route.
+- `system.img` remains Y2-compatible no-fill sparse and contains the exact V36 APK.
+- V36 APK native library inventory remains 42 files and byte-identical to V29.
+- APK manifest inspection confirms the old boot receiver is disabled and the HOME key-capture filter is gone.
+
+Evidence: `Progress logs/v36-offline-validation/`.
+
+Flash with SP Flash Tool `Download Only`, selecting exactly `UBOOT`, `BOOTIMG`, `RECOVERY`, and `ANDROID`. Never use `Format All`.
+
+Run physical tests one route at a time. Start with no key, then Volume Down, then Volume Up, then both keys. Collect the route-specific `Y2_V36_DEBUG` folder after each Android route before moving to the next.
+
+Current boundary: V36 has fixed mappings. The Boot Settings activity is reachable, but saved mappings are not yet consumed by LK. The front-wheel controls are still behind the APT32F I2C controller and are not sampled by this build. Logo work remains deferred.
+
+# 2026-07-15 - V35 Volume-Down Fastboot Route Passed
+
+Status: Test C passed; all three primary V35 routes physically proven; no next build started
+
+Physical result:
+
+```text
+Volume Down held before power -> on-screen FASTBOOT mode
+```
+
+Read-only host confirmation:
+
+- USB identity: `USB\VID_0BB4&PID_0C01\MT6582_PHONE`.
+- ADB list is empty, as expected in LK fastboot.
+- SDK fastboot is version `37.0.0-14910828`.
+- Fastboot client cannot list the device because Windows reports `CM_PROB_FAILED_INSTALL` for PID `0C01`.
+- This is the same stock fastboot USB identity proven before V34 and does not invalidate the route.
+- Evidence: `Progress logs/v35-physical-volume-down-fastboot-pass/`.
+
+V35 primary route matrix is fully passed: no key to stock Android, Volume Up to stock recovery, and Volume Down to stock fastboot. The later both-volume-key check also passed and reached fastboot as designed.
+
+# 2026-07-15 - V35 Volume-Up Recovery Route Passed
+
+Status: Test B passed from supplied video/image; no next build started
+
+Physical result:
+
+```text
+Volume Up held before power -> stock Android recovery
+```
+
+Video analysis:
+
+- Duration: 40.875 seconds, 980 frames, 576x1024, approximately 23.976 fps.
+- Innioasis logo is visible at `0.00 s`.
+- Stock recovery red-triangle Android is visible by `2.73 s`.
+- Recovery remains stable through the final sampled frame at `38.15 s`.
+- A later long Power hold revealed the red `Android system recovery <` header.
+- That header is the recovery text overlay/hidden-menu state, not a bootloader crash.
+
+This proves active-low keypad matrix bit 1, held Volume Up, independently sets `g_boot_mode=2` and reaches stock `recovery.img`.
+
+Evidence: `Progress logs/v35-physical-volume-up-recovery-video/`.
+
+Next isolated test: use the pinhole reset to leave recovery, fully power off, then hold Volume Down before power. Expected result is stock fastboot / USB `VID_0BB4&PID_0C01`. Do not navigate recovery or select wipe/factory reset.
+
+# 2026-07-15 - V35 No-Key Physical Test Passed
+
+Status: Test A passed; diagnostic files captured; live LK/BOOTIMG match V35; waiting for isolated Volume Up test; no next build started
+
+Physical result:
+
+```text
+no button held -> smooth stock Y2 UI boot
+```
+
+Evidence:
+
+- Root ADB remained online as `uid=0(root)` in `u:r:init_shell:s0`; SELinux enforcing.
+- V35 collector created all 19 session text files under `/data/local/tmp`.
+- Both internal storage and SD card received all 19 mirrored files and the root marker.
+- Files `01` through `18` are byte-identical across the persistent, internal, and SD copies.
+- Summary differences are expected append-order evidence for successful storage copies.
+- No diagnostic command failures or SELinux denials were found.
+- Live LK prefix exactly matches V35 SHA-256 `E139FE31B37F102C3C3994F9A39E174679BD7123C7E0EBDE41E39AF0CD9CD641`.
+- Live BOOTIMG prefix exactly matches V35 SHA-256 `9EFBB4671523E4C1046F3488DD949BF0B5B3E036B4B4AED3670F9F791D916CAC`.
+- Remaining bytes in both partition slots are zero padding.
+- Both exposed USB-storage volumes were unmounted after capture; root ADB remained online.
+- Capture: `Progress logs/v35-physical-no-key-pass/`.
+
+Next isolated test: cold boot with Volume Up held before power. Do not select any recovery wipe/factory-reset action. Report the exact screen/result before testing Volume Down again.
+
+# 2026-07-15 - V34 Physical Route Passed; V35 Dual-Key Diagnostic Build Ready
+
+Status: V34 physically proven; V35 built, structurally validated, and diagnostic collector dry-run on device
+
+V34 physical result:
+
+```text
+no button held -> stock Y2 Android UI
+Volume Down held before power -> stock LK fastboot
+```
+
+This proves the requested pre-Android primitive: LK reads a held power-on key and selects a different boot destination before Android runs.
+
+Connected V34 inspection:
+
+- Root ADB remains online on the normal route: `uid=0(root) gid=0(root) context=u:r:init_shell:s0`.
+- SELinux remains enforcing.
+- The live LK slot prefix exactly matches the V34 `lk.bin` SHA-256 `F52FBB107A54804FBC0D7D8A72DA6C3A16A71B7D72FCF4693370965E4C643856`.
+- The remainder of the 384 KiB LK slot is zero padding.
+- No V34/Rockbox marker files were present on either exposed storage volume.
+- The marker absence is expected: the current system is stock `com.innioasis.y2`, no Rockbox/probe package is installed, and V34 had no marker writer.
+- Both exposed storage volumes were unmounted after capture; ADB stayed online.
+- Evidence: `Progress logs/v34-physical-pass/`.
+
+V35 build:
+
+- Builder: `00_tools/build_y2_v35_lk_dualkey_bootdiag.py`
+- Artifact: `12_build_outputs/y2-v35-lk-dualkey-bootdiag.zip`
+- SHA-256: `4F3041CAC00BEA08B3D98683F613F51F2CD1D2E94E0A82067B635391775E87DE`
+- Validation: `12_build_outputs/y2-v35-lk-dualkey-bootdiag-validation.md`
+- Detailed findings/test instructions: `00_project_docs/Y2_V34_PHYSICAL_PASS_AND_V35_TEST.md`
+
+V35 LK route contract:
+
+```text
+no key      -> stock Android
+Volume Down -> g_boot_mode=99 -> stock fastboot
+Volume Up   -> g_boot_mode=2  -> stock recovery
+both        -> Volume Down priority -> stock fastboot
+```
+
+The V35 LK patch is exactly 38 bytes at `0x1672..0x1697`, uses no code cave, and leaves LK size unchanged.
+
+V35 also adds an init-level, no-APK diagnostic collector to the V33 root boot ramdisk. It writes 19 text files under `/data/local/tmp/Y2_V35_DEBUG/<session>/` and mirrors them to mounted internal/SD storage. The exact collector passed a physical dry run as root under SELinux enforcing.
+
+V35 does not yet map the three outcomes to Rockbox, stock, and Boot Settings. It validates Volume Up and the second LK route before real payload integration. Boot-logo changes remain deferred; `logo.bin` is stock.
+
+Flash constraint:
+
+- SP Flash Tool `Download Only`.
+- Select only `UBOOT`/`lk.bin` and `BOOTIMG`.
+- Never use `Format All`.
+
+# 2026-07-15 - V33 Root ADB Proven; V34 LK Volume-Down Route Built
+
+Status: V33 physically proven; live boot chain backed up; stock fastboot route proven; V34 built and validated but not yet flashed
+
+V33 physical result:
+
+```text
+adb devices -l
+0123456789ABCDEF       device
+
+adb shell id
+uid=0(root) gid=0(root) context=u:r:init_shell:s0
+
+adb root
+adbd is already running as root
+
+getenforce
+Enforcing
+```
+
+The root daemon has uid/gid 0, the full capability mask, and SELinux remains enforcing. `kptr_restrict` was restored to its stock value of `2` after addressed symbol capture.
+
+Live boot-chain backups:
+
+- `Progress logs/v33-root-adb-online/live-bootchain/v33-bootimg-slot.bin`
+  - 16 MiB partition slot
+  - SHA-256 `C49FDA0A42869614FEDD467FC426B9B1495C08616CAE6531790635E2CC001A99`
+- `Progress logs/v33-root-adb-online/live-bootchain/v33-lk-slot.bin`
+  - 384 KiB partition slot
+  - SHA-256 `F90386D286F98D447B5B0EA7E02CAFC3A76121C3818246F932949AB48F33BDB5`
+- `Progress logs/v33-root-adb-online/live-bootchain/v33-mmcblk0boot0.bin`
+  - 4 MiB eMMC boot region
+  - SHA-256 `81764D412B2FEE5C409FEA82E4E36B5266534F6F06A519AFA20CB012949BDE8A`
+- `Progress logs/v33-root-adb-online/live-bootchain/v33-mmcblk0boot1.bin`
+  - 4 MiB eMMC boot region
+  - SHA-256 `BB9F8DF61474D25E71FA00722318CD387396CA1736605E1248821CC0DE3D3AF8`
+
+Comparison proved:
+
+- The live `BOOTIMG` slot begins with the exact V33 `boot.img`; the remainder is zero padding.
+- The live `LK` slot begins with the exact stock `lk.bin`; the remainder is zero padding.
+- The exact stock preloader appears in eMMC boot0 at offset `0x800`.
+- V33's BOOTIMG-only flash did not alter LK or preloader.
+
+Button architecture:
+
+- MTK matrix keypad exposes Volume Down at hardware slot 0 and Volume Up at slot 1.
+- PMIC power is a separate key path.
+- The eight front buttons are generated by an APT32F/SPT511x I2C touch-key controller at bus 0 address `0x51`, not by the MTK keypad matrix.
+- The front-key Linux mapping is UP, ENTER, DOWN, PAGEDOWN, PLAYPAUSE, RIGHT, BACK, LEFT.
+- LK support for front keys will require an APT32F I2C read/init port; it cannot be obtained by scanning extra MTK keypad bits.
+
+Exact preloader key routine:
+
+- `mtk_detect_key` starts at preloader file offset `0x5ebc`.
+- It reads the halfword matrix bank beginning at physical address `0x10011004`.
+- Matrix bits are active low.
+- Its download-key helper checks hardware key IDs 1, 0, and 8.
+
+Exact LK finding:
+
+- Stock `boot_mode_select` starts near file offset `0x1620`.
+- `MT65XX_FACTORY_KEY` and `MT65XX_BOOT_MENU_KEY` both print as zero.
+- The stock `0x168e..0x1696` loop only calls `get_timer`; it never calls a key detector.
+- LK strings for `mtk detect key function...` and `key %d is pressed` have zero executable xrefs.
+- The corresponding LK key routine was optimized out or not linked. Extending the 50 ms loop could never make stock LK detect a held key.
+- Analyzer output: `04_theme_analysis/v34_bootchain_key_analysis/`.
+
+Non-flashing stock fastboot route test:
+
+- `adb reboot bootloader` entered stock LK fastboot mode.
+- The Y2 changed from normal composite `VID_0BB4&PID_0C03` to bootloader `VID_0BB4&PID_0C01`.
+- Windows reported problem code 28 because no installed driver matches that PID.
+- Repo `fastboot.exe` is current (`37.0.0-14910828`), but cannot claim the device until a matching WinUSB driver is installed.
+- The distinct USB identity is sufficient as the first held-key route signal.
+
+V34 build:
+
+- Builder: `00_tools/build_y2_v34_lk_voldown_fastboot_probe.py`
+- Artifact: `12_build_outputs/y2-v34-lk-voldown-fastboot-probe.zip`
+- SHA-256: `68800DA945C3E6B02A8C3BC0B59756CFFD9C2675D047C1360094716EF01E818B`
+- Validation: `12_build_outputs/y2-v34-lk-voldown-fastboot-probe-validation.md`
+- Valid Y2 package shape: `True`
+- Changed files: `lk.bin`, `boot.img`
+- `boot.img` is the physically proven V33 root-ADB image.
+- LK changes are confined to file offsets `0x1672..0x168d`; image size is unchanged.
+- No code cave is used.
+- Stock preloader is unchanged.
+
+V34 route contract:
+
+```text
+no button -> untouched stock wait/charging path -> current Android/system payload
+Volume Down held before power -> LK g_boot_mode=99 -> stock FASTBOOT path
+```
+
+V34 flash constraint:
+
+- SP Flash Tool mode: `Download Only`.
+- Select only `UBOOT`/`lk.bin` and `BOOTIMG`.
+- Never use `Format All` or the Innioasis full-restore XML for this probe.
+- Do not select system, recovery, preloader, partition tables, cache, or userdata.
+
+Detailed findings: `00_project_docs/Y2_V33_ROOT_AND_V34_LK_FINDINGS.md`
+
+# 2026-07-15 - V29 Firmware Debug Root Build
+
+Status: built and package-shape validated
+
+Artifacts:
+
+- Flash package: `12_build_outputs/y2-rockbox-v29-firmware-debug-root.zip`
+- SHA-256: `19E2CBF9163E5652DD924F382D1E0CDE3B860EEF9E0FEF5B5012069E10CE63F4`
+- Build script: `00_tools/build_y2_v29_firmware_debug_root.py`
+- Build note: `00_project_docs/Y2_ROCKBOX_V29_FIRMWARE_DEBUG_ROOT_BUILD.md`
+- Reverse-engineering findings: `00_project_docs/Y2_V29_BOOTCHAIN_REVERSE_ENGINEERING_FINDINGS.md`
+- Innioasis support request draft: `00_project_docs/INNIOASIS_SUPPORT_SOURCE_REQUEST_20260715.md`
+- Validation report: `12_build_outputs/y2-rockbox-v29-firmware-debug-root-validation.md`
+
+Intentional stock differences:
+
+- `boot.img`
+- `system.img`
+
+Stock and unchanged:
+
+- `preloader_eastaeon82_wet_kk.bin`
+- `lk.bin`
+- `MBR`, `EBR1`, `EBR2`
+- `recovery.img`, `secro.img`, `logo.bin`
+- `cache.img`, `userdata.img`
+- `MT6582_Android_scatter.txt`
+
+Boot image findings:
+
+- Stock `boot.img` is standard Android boot image format.
+- Ramdisk is wrapped in a 512-byte MediaTek `ROOTFS` header.
+- The wrapped payload is gzip-compressed cpio.
+- V29 firmware debug root patches `default.prop`:
+  - `ro.secure=0`
+  - `ro.debuggable=1`
+  - `ro.adb.secure=0`
+  - `persist.sys.usb.config=mass_storage,adb`
+
+Validation:
+
+- Package-shape validation passed.
+- `--fail-on-critical-diff` fails because `boot.img` intentionally differs from stock. This is expected for this firmware-level debug build.
+
+Reason:
+
+- User clarified that the target is not Android-level boot capture.
+- The desired architecture is `preloader or LK -> read held button -> choose Rockbox/stock/settings`.
+- V28 rejected the code-cave/raw-MMIO strategy because it failed to power on normally.
+- V29 firmware debug root keeps preloader and LK stock while trying to gain ADB/root-style diagnostics for the next selector build.
+
+Next selector rule:
+
+- Use V27's proven inline LK patch style or stock boot-mode routines.
+- Do not use LK code caves.
+- Do not read raw keypad MMIO from LK until the stock routine is mapped.
+- Prefer consuming preloader-provided boot-mode state in LK before considering a preloader patch.
+
 # 2026-07-15 - V26 Preloader/LK Static Key Analysis
 
 Status: static analysis documented; no boot-chain binary patched or flashed
@@ -2726,3 +3069,623 @@ V29 test instruction:
 - Let Rockbox boot.
 - Mount storage and collect the V29 marker/debug files.
 - Do not treat held-button behavior as a final route test in V29; LK/preloader routing is intentionally stock.
+
+## 2026-07-15 - V29 firmware debug/root physical test
+
+User flashed the firmware-debug/root V29 package:
+
+- Flash package: `12_build_outputs/y2-rockbox-v29-firmware-debug-root.zip`
+- Package SHA256: `19E2CBF9163E5652DD924F382D1E0CDE3B860EEF9E0FEF5B5012069E10CE63F4`
+- Intentional stock differences: `boot.img`, `system.img`
+- Preloader and LK remained stock.
+
+Physical result:
+
+- Device booted.
+- Rockbox launched.
+- Windows exposed Y2 mass storage and an ADB-class interface.
+- USB device ID changed to composite `USB\VID_0BB4&PID_0C03`.
+- Mass-storage interface: `USB\VID_0BB4&PID_0C03&MI_00`.
+- ADB interface name in Windows: `Y2`, `USB\VID_0BB4&PID_0C03&MI_01`.
+- `adb devices -l` saw serial `0123456789ABCDEF`, but state remained `offline`.
+- `adb get-state` returned `error: device offline`.
+- Drives mounted:
+  - `D:` Y2 internal FAT32 storage, about 5.8 GB.
+  - `F:` SD card FAT32 storage, about 127 GB.
+
+Collected marker files:
+
+- `Progress logs/y2_rockbox_v29_firmware_debug_root_marker_latest.txt`
+- `Progress logs/y2_rockbox_v29_firmware_debug_root_snapshot_latest.txt`
+
+Marker interpretation:
+
+- The `boot.img` property patch succeeded far enough to expose `mass_storage,adb`.
+- ADB is not yet usable because the host/device handshake stays offline.
+- The Rockbox APK still tries `su -c ...`, but `su` fails with `java.io.IOException: Permission denied`.
+- That means this package did not create usable app-level root yet.
+
+USB storage UI observation:
+
+- User observed the stock UI while trying USB storage.
+- Marker logs explain this as expected V25/V29 app behavior:
+  - `BootState:usbStorageWindow`
+  - `Y2StorageReceiver:skip reassert reason=usb-storage-access`
+  - `RockboxActivity:onPause no foreground reassert in v25`
+  - `RockboxActivity:onStop no foreground reassert in v25`
+- This is not evidence that firmware-level routing succeeded or failed.
+- It means the current Android/Rockbox layer intentionally avoids reasserting Rockbox while USB mass-storage access is active.
+
+Next implication:
+
+- V29 proved that ramdisk/default.prop modification can affect USB composition.
+- The next debug build should focus on bringing ADB online, likely by patching more of the boot ramdisk/init USB properties or `adbd` startup path.
+- The actual Unlaunch-style goal still requires early boot work in LK/preloader, not Android foreground control.
+
+## 2026-07-15 - V30 stepped test roadmap and ADB tool check
+
+ADB tools on this PC:
+
+- Preferred project ADB: `00_tools/android-sdk/platform-tools/adb.exe`
+- Version: Android Debug Bridge `1.0.41`, platform-tools `37.0.0-14910828`
+- Older fallback ADB: `13_external_tools/Innioasis-Updater/assets/adb.exe`
+- Older fallback version: Android Debug Bridge `1.0.41`, platform-tools `33.0.3-8952118`
+- `adb.exe` is not on PATH via `Get-Command adb.exe`, so use the explicit project path in scripts/tests.
+
+Current device result with preferred ADB:
+
+```text
+List of devices attached
+0123456789ABCDEF       offline
+```
+
+Created a staged HTML test roadmap:
+
+- `00_project_docs/Y2_V30_STEPPED_TEST_ROADMAP.html`
+
+Roadmap principle:
+
+- Do not combine ADB, root, Android launcher behavior, LK probing, logo changes, and system image changes in one flash.
+- Next tests should isolate ADB/USB init first.
+- Firmware-level Unlaunch-style routing remains the target, but the immediate safe step is to make ADB come online or produce better non-ADB boot markers.
+
+## 2026-07-15 - ADB offline-state handoff review and live checks
+
+Reviewed `Innioasis_Y2_ADB_Offline_State_Codex_Handoff.md`.
+
+New conclusion from that handoff:
+
+- Do not keep retesting whether `mass_storage,adb` can be exposed.
+- V29 already proves the composite ADB interface appears.
+- The blocker is now host/device ADB handshake failure.
+
+Live checks while V29 Y2 remained plugged in:
+
+- Preferred ADB still reports:
+
+```text
+List of devices attached
+0123456789ABCDEF       offline
+```
+
+- Windows PnP still reports:
+  - `USB\VID_0BB4&PID_0C03&MI_00` as USB mass storage.
+  - `USB\VID_0BB4&PID_0C03&MI_01` as `Y2`.
+- Driver binding for `MI_01`:
+  - Service: `WINUSB`
+  - INF: `winusb.inf`
+  - Driver description: `ADB Device`
+  - Provider: Microsoft
+  - Driver version: `10.0.26100.1150`
+- `adb.exe` is not on PATH, so duplicate PATH ADB is not currently the cause.
+- Active server is the repo SDK ADB `37.0.0-14910828`.
+- Host ADB keys exist at:
+  - `%USERPROFILE%\.android\adbkey`
+  - `%USERPROFILE%\.android\adbkey.pub`
+
+Captured logs:
+
+- `Progress logs/adb-offline/adb-trace-20260715-173258.txt`
+- `Progress logs/adb-offline/adb-server-log-latest.txt`
+
+ADB trace interpretation:
+
+- Host detects the Y2 ADB interface.
+- Host sends `CNXN`.
+- USB write repeatedly times out with Windows error `121`:
+
+```text
+AdbWriteEndpointSync failed: The semaphore timeout period has expired. (121)
+connection terminated: write failed
+```
+
+- This points away from a missing ADB interface and away from an obvious bad driver binding.
+- Current suspects are device-side `adbd` not responding, endpoint/service instability, old daemon compatibility, or less likely host-key/auth behavior.
+
+Updated roadmap:
+
+- `00_project_docs/Y2_V30_STEPPED_TEST_ROADMAP.html`
+
+Next test decision:
+
+- Do not reflash V29 just to test V29 again.
+- The already-flashed V29 is still useful for host-only offline triage.
+- Remaining host-only tests before another firmware build:
+  1. optionally reset host ADB RSA keys,
+  2. test one older official ADB host,
+  3. test macOS/Linux ADB if available.
+- Next firmware test should be a narrower `boot.img`-only ADB no-auth shell image:
+  - `ro.adb.secure=0`
+  - `ro.secure=1`
+  - `ro.debuggable=1`
+  - no root,
+  - no `system.img`,
+  - no LK/preloader changes.
+
+## 2026-07-15 - V30 ADB no-auth shell test build
+
+Host-only tests completed before the V30 build:
+
+- Older updater-bundled ADB tested:
+  - Path: `13_external_tools/Innioasis-Updater/assets/adb.exe`
+  - Version: `33.0.3-8952118`
+  - Result: Y2 still `offline`
+- Preferred SDK ADB restored:
+  - Path: `00_tools/android-sdk/platform-tools/adb.exe`
+  - Version: `37.0.0-14910828`
+- ADB RSA key isolation performed:
+  - Original keys backed up to `%USERPROFILE%\.android\adbkey-backup-y2-20260715-174013`
+  - New keys generated by ADB
+  - Result: Y2 still `offline`
+
+Stock boot ramdisk inspection:
+
+- Stock `default.prop`:
+
+```text
+ro.secure=1
+ro.debuggable=0
+ro.adb.secure=1
+persist.sys.usb.config=mass_storage
+```
+
+- Stock `init.usb.rc` already contains a `mass_storage,adb` branch.
+- That branch writes the USB function, starts `adbd`, and sets `sys.usb.state`.
+- V29 therefore did not fail because the `mass_storage,adb` init branch was missing.
+
+V30 build completed:
+
+- Build script: `00_tools/build_y2_v30_adb_noauth_shell.py`
+- Output folder: `12_build_outputs/y2-v30-adb-noauth-shell/`
+- Flash artifact: `12_build_outputs/y2-v30-adb-noauth-shell.zip`
+- SHA-256: `CBB66773A35D6B2C3240783EEFB85DB103A41E4949FCAD58AD01217B3DE0DACA`
+- Validation report: `12_build_outputs/y2-v30-adb-noauth-shell-validation.md`
+- Validation JSON: `12_build_outputs/y2-v30-adb-noauth-shell-validation.json`
+
+Intentional V30 patch:
+
+```text
+ro.secure=1
+ro.debuggable=1
+ro.adb.secure=0
+persist.sys.usb.config=mass_storage,adb
+```
+
+Validation result:
+
+- Valid Y2 package shape: `True`
+- Changed files vs official: `boot.img`
+- Changed critical files vs official: `boot.img`
+- Every other required firmware file matches official stock.
+
+Important flashing constraint:
+
+- This test is logically `BOOTIMG` only.
+- Do not use a full `FormatAll` restore flow for this test.
+- The bundled Innioasis SP Flash XML is a full restore plan and includes destructive `FormatAll`; that is not the desired V30 test action.
+- Correct test action is to flash only the BOOTIMG partition or otherwise use a tool path that writes only `boot.img`.
+
+Expected V30 physical result:
+
+- Device boots stock Android/UI because `system.img`, LK, and preloader are stock.
+- USB exposes `mass_storage,adb`.
+- If secure ADB authentication was the blocker, `adb devices -l` changes from `offline` to `device`.
+- `adb shell id` should return `uid=2000(shell)`, not root.
+
+## 2026-07-15 - V30 ADB no-auth shell physical test
+
+User flashed V30 and reported:
+
+- Device booted into stock UI.
+- Device was plugged into PC with USB storage active.
+
+Host test result:
+
+```text
+adb devices -l
+List of devices attached
+0123456789ABCDEF       offline
+```
+
+Reconnect result:
+
+```text
+adb reconnect offline
+reconnecting 0123456789ABCDEF
+
+adb devices -l
+0123456789ABCDEF       offline
+```
+
+Shell result:
+
+```text
+adb shell id
+adb.exe: device offline
+```
+
+Windows USB result:
+
+- Composite USB still appears as `USB\VID_0BB4&PID_0C03`.
+- Mass storage interface still appears as `USB\VID_0BB4&PID_0C03&MI_00`.
+- ADB interface still appears as `Y2`, `USB\VID_0BB4&PID_0C03&MI_01`.
+- Internal storage mounted as `D:`.
+- SD card mounted as `F:`.
+
+Captured V30 ADB trace:
+
+- `Progress logs/adb-offline/v30-adb-server-log-20260715-175252.txt`
+
+Trace interpretation:
+
+- Host detects the ADB USB interface.
+- Host sends the ADB `CNXN` packet.
+- The 24-byte write can succeed, then the 302-byte payload write times out.
+- Repeated failure:
+
+```text
+AdbWriteEndpointSync failed: The semaphore timeout period has expired. (121)
+connection terminated: write failed
+```
+
+Conclusion:
+
+- V30 proves that `ro.adb.secure=0`, `ro.secure=1`, and `ro.debuggable=1` are not sufficient.
+- The failure is not simply secure ADB authorization.
+- The failure is not missing `mass_storage,adb` USB composition.
+- The failure is not obviously the Windows driver, because `MI_01` is using WINUSB.
+- Next likely causes are stock `adbd` binary/runtime behavior, `adbd` service configuration, endpoint/service instability, or a vendor-modified daemon that does not complete the modern host handshake.
+
+Next firmware direction:
+
+- Stop doing property-only ADB builds.
+- Inspect `sbin/adbd` and init service behavior more deeply.
+- Compare Y2 stock `adbd` against any Y2 engineering/ATA `adbd` if available.
+- If no engineering daemon is available, build a test that changes only the `adbd` service/binary path while keeping kernel, LK, preloader, and system stock.
+
+## 2026-07-15 - V31 ADB daemon injection build
+
+User asked to proceed with ADB tests and safely eject Y2 storage while building.
+
+Safe eject action:
+
+- Requested Windows shell eject for `D:` and `F:`.
+- USB composite device remained present for ADB inspection.
+
+ADBD inspection findings:
+
+- Y2 stock boot ramdisk defines:
+
+```text
+service adbd /sbin/adbd
+```
+
+- Y2 stock `init.usb.rc` starts `adbd` for `mass_storage,adb`.
+- Y2 stock boot ramdisk does **not** contain `sbin/adbd`.
+- V30 also does **not** contain `sbin/adbd`.
+- The only available reference `adbd` in this workspace is from:
+
+```text
+13_external_tools/y1_stock_adb_rom_extract/boot.img
+```
+
+- That reference `sbin/adbd` is:
+  - ELF32 ARM
+  - statically linked (`There is no dynamic section in this file`)
+  - mode `100750`
+  - size `223132`
+  - SHA-256 `f64d7916f3a7683d1d72209979013e8c95825e60e0874e9995b304d21a2c1452`
+
+V31 build completed:
+
+- Build script: `00_tools/build_y2_v31_adbd_injected_shell.py`
+- Output folder: `12_build_outputs/y2-v31-adbd-injected-shell/`
+- Flash artifact: `12_build_outputs/y2-v31-adbd-injected-shell.zip`
+- SHA-256: `9BCB10D73CF1736275F5008EA53E80E2F0C29F0FE79E634592ECF9949F03A6AD`
+- Validation report: `12_build_outputs/y2-v31-adbd-injected-shell-validation.md`
+- Validation JSON: `12_build_outputs/y2-v31-adbd-injected-shell-validation.json`
+
+V31 intentional patch:
+
+- `boot.img` only differs from stock.
+- Added `/sbin/adbd` from the Y1 stock ADB reference boot image.
+- Kept the V30 non-root ADB properties:
+
+```text
+ro.secure=1
+ro.debuggable=1
+ro.adb.secure=0
+persist.sys.usb.config=mass_storage,adb
+```
+
+V31 validation:
+
+- Valid Y2 package shape: `True`
+- Changed files vs official: `boot.img`
+- All other required firmware files match official stock.
+- Re-extraction confirmed:
+
+```text
+sbin/adbd mode=100750 uid=0 gid=0 size=223132
+```
+
+V31 expected physical result:
+
+- Device should boot normally because preloader, LK, and system are stock.
+- USB should expose `mass_storage,adb`.
+- If missing `/sbin/adbd` was the blocker, `adb devices -l` should move from `offline` to `device`.
+- `adb shell id` should return `uid=2000(shell)`, not root.
+
+Important flashing constraint:
+
+- This remains a `BOOTIMG`-only test.
+- Do not use a full `FormatAll` restore flow for this test.
+
+## 2026-07-15 - V31 ADB online physical test
+
+User flashed V31 and connected the Y2 to PC.
+
+Result:
+
+```text
+adb devices -l
+0123456789ABCDEF       device
+```
+
+Shell identity:
+
+```text
+uid=2000(shell) gid=2000(shell) groups=1003(graphics),1004(input),1007(log),1009(mount),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats) context=u:r:init_shell:s0
+```
+
+This confirms:
+
+- Adding `/sbin/adbd` fixed the ADB `offline` failure.
+- The ADB USB function was already correct.
+- V31 provides normal shell ADB, not root ADB.
+
+Root check:
+
+```text
+adb root
+adbd cannot run as root in production builds
+```
+
+Follow-up shell identity remained `uid=2000(shell)`.
+
+Runtime confirmation:
+
+```text
+/sbin/adbd: Permission denied
+shell     190   1     4504   236   ffffffff 00000000 S /sbin/adbd
+```
+
+Collected baseline logs:
+
+- `Progress logs/v31-adb-online/getprop.txt`
+- `Progress logs/v31-adb-online/mount.txt`
+- `Progress logs/v31-adb-online/df.txt`
+- `Progress logs/v31-adb-online/packages.txt`
+- `Progress logs/v31-adb-online/keylayout-list.txt`
+- `Progress logs/v31-adb-online/storage-list.txt`
+- `Progress logs/v31-adb-online/mnt-list.txt`
+- `Progress logs/v31-adb-online/getevent-lp.txt`
+- `Progress logs/v31-adb-online/dmesg.txt`
+
+Important live properties:
+
+```text
+ro.secure=1
+ro.debuggable=1
+ro.adb.secure=0
+persist.sys.usb.config=mass_storage,adb
+sys.usb.config=mass_storage,adb
+sys.usb.state=mass_storage,adb
+init.svc.adbd=running
+ro.product.cpu.abi=armeabi-v7a
+ro.build.version.release=4.4.2
+ro.build.type=user
+SELinux=Enforcing
+```
+
+Input devices visible through ADB:
+
+- `/dev/input/event0`: `mtk-kpd`
+- `/dev/input/event3`: `mtk-tpd-kpd`
+- `/dev/input/event2`: `mtk-tpd`
+- `/dev/input/event1`: `ACCDET`
+
+Key layout files include:
+
+- `ACCDET.kl`
+- `Generic.kl`
+- `mtk-kpd.kl`
+
+## 2026-07-15 - V32 injected-adbd root test build
+
+V31 proved normal shell ADB works. V32 tests root ADB only.
+
+Storage safety:
+
+- Requested Windows shell eject for `D:` and `F:` again before building.
+- ADB remained online after eject.
+
+V32 build completed:
+
+- Build script: `00_tools/build_y2_v32_adbd_injected_root.py`
+- Output folder: `12_build_outputs/y2-v32-adbd-injected-root/`
+- Flash artifact: `12_build_outputs/y2-v32-adbd-injected-root.zip`
+- SHA-256: `DE83E22B32F6FF6091AC0B66D445A244A41D92B986EB2AE3E5D0F61479D78801`
+- Validation report: `12_build_outputs/y2-v32-adbd-injected-root-validation.md`
+- Validation JSON: `12_build_outputs/y2-v32-adbd-injected-root-validation.json`
+
+V32 intentional patch:
+
+- `boot.img` only differs from stock.
+- Added `/sbin/adbd` from the Y1 stock ADB reference boot image, same as V31.
+- Changed `default.prop`:
+
+```text
+ro.secure=0
+ro.debuggable=1
+ro.adb.secure=0
+persist.sys.usb.config=mass_storage,adb
+service.adb.root=1
+```
+
+Validation:
+
+- Valid Y2 package shape: `True`
+- Changed files vs official: `boot.img`
+- All other required firmware files match official stock.
+
+Expected V32 physical result:
+
+- Device should boot normally because preloader, LK, and system are stock.
+- `adb devices -l` should remain `device`.
+- `adb root` should restart adbd as root if the injected adbd honors `ro.secure=0`.
+- `adb shell id` should return `uid=0(root)` if root ADB works.
+
+Important flashing constraint:
+
+- This remains a `BOOTIMG`-only test.
+- Do not use a full `FormatAll` restore flow for this test.
+
+## 2026-07-15 - V32 root ADB physical test
+
+User flashed V32 as `BOOTIMG` only and connected the Y2 to the PC.
+
+USB and ADB result:
+
+```text
+adb devices -l
+0123456789ABCDEF       device transport_id:1
+```
+
+Both composite USB interfaces enumerated normally:
+
+- `VID_0BB4&PID_0C03&MI_00`: USB mass storage
+- `VID_0BB4&PID_0C03&MI_01`: WinUSB Y2 ADB interface
+
+The root request failed:
+
+```text
+adb root
+adbd cannot run as root in production builds
+```
+
+The shell and daemon remained uid/gid 2000:
+
+```text
+uid=2000(shell) gid=2000(shell) ... context=u:r:init_shell:s0
+shell     194   1 ... /sbin/adbd
+```
+
+All V32 root properties applied successfully:
+
+```text
+ro.secure=0
+ro.debuggable=1
+ro.adb.secure=0
+service.adb.root=1
+init.svc.adbd=running
+```
+
+`/proc/194/status` confirmed that the daemon itself had dropped to uid/gid 2000. Its SELinux context remained `u:r:init:s0`.
+
+Conclusion:
+
+- The V32 failure is not a ramdisk-property or USB-composition failure.
+- The borrowed Y1 `adbd` binary is a production build that unconditionally drops privileges.
+- There is no `su` binary in `/system/bin`, `/system/xbin`, or `/sbin`.
+- Adding more root properties will not solve this daemon.
+
+Captured logs:
+
+- `Progress logs/v32-adbd-root-rejected/devices.txt`
+- `Progress logs/v32-adbd-root-rejected/id.txt`
+- `Progress logs/v32-adbd-root-rejected/adb-root.txt`
+- `Progress logs/v32-adbd-root-rejected/getprop.txt`
+- `Progress logs/v32-adbd-root-rejected/ps.txt`
+- `Progress logs/v32-adbd-root-rejected/adbd-proc-status.txt`
+
+## 2026-07-15 - V33 adbd privilege-drop bypass build
+
+Static analysis used the local Android NDK ARM binutils against the known-working Y1 `adbd`.
+
+Decisive binary finding:
+
+- `adbd` startup routine begins at virtual address `0x9404`.
+- The privilege-drop block starts at virtual address `0x9480`.
+- It unconditionally performs keep-caps setup, `setgroups`, `setgid(2000)`, `setuid(2000)`, and capability reduction.
+- This path has no property-controlled branch around it.
+
+V33 replaces the first four bytes of that block with one Thumb-2 branch:
+
+```text
+ELF file offset: 0x1480
+virtual address: 0x9480
+original bytes:  00 25 08 20
+patched bytes:   00 f0 3f b8
+instruction:     b.w 0x9502
+effect:          skip only the unconditional privilege-drop block
+```
+
+The branch was assembled independently with the local ARM assembler and disassembled as:
+
+```text
+0: f000 b83f  b.w 82 <target>
+```
+
+V33 build completed:
+
+- Build script: `00_tools/build_y2_v33_adbd_privdrop_bypass.py`
+- Assembly proof: `00_tools/adbd_root_skip_probe.s`
+- Output folder: `12_build_outputs/y2-v33-adbd-privdrop-bypass/`
+- Flash artifact: `12_build_outputs/y2-v33-adbd-privdrop-bypass.zip`
+- SHA-256: `74CC129C3F878AD42993CE8E4327AB48BF03E5BA330FBFE5F89E803914E13740`
+- Validation report: `12_build_outputs/y2-v33-adbd-privdrop-bypass-validation.md`
+- Validation JSON: `12_build_outputs/y2-v33-adbd-privdrop-bypass-validation.json`
+
+V33 safety and validation:
+
+- Valid Y2 package shape: `True`
+- Only `boot.img` differs from official stock.
+- Preloader, LK, system, recovery, partition tables, cache, and userdata remain stock.
+- The patched `adbd` re-extracted from the completed `boot.img` with:
+
+```text
+size=223132
+sha256=4e56087778e322b5b35e0708f1a6c4604b5dc0c3d64bfdadc1ce22b9d759aa17
+patch=00 f0 3f b8
+```
+
+V33 physical test question:
+
+- Does bypassing the known unconditional privilege drop make `adb shell id` return `uid=0(root)` immediately?
+- If successful, `adb root` should report that the daemon is already running as root.
+
+Important flashing constraint:
+
+- Flash V33 as `BOOTIMG` only using `Download Only`.
+- Do not use `Format All`, and do not select preloader, LK, system, userdata, or any other partition.

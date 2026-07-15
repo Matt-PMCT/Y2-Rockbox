@@ -1,0 +1,20 @@
+{
+  "lk.bin": {
+    "image_size": 242440,
+    "slot_size": 393216,
+    "prefix_match": true,
+    "image_sha256": "E139FE31B37F102C3C3994F9A39E174679BD7123C7E0EBDE41E39AF0CD9CD641",
+    "live_prefix_sha256": "E139FE31B37F102C3C3994F9A39E174679BD7123C7E0EBDE41E39AF0CD9CD641",
+    "tail_size": 150776,
+    "tail_all_zero": true
+  },
+  "boot.img": {
+    "image_size": 5787648,
+    "slot_size": 16777216,
+    "prefix_match": true,
+    "image_sha256": "9EFBB4671523E4C1046F3488DD949BF0B5B3E036B4B4AED3670F9F791D916CAC",
+    "live_prefix_sha256": "9EFBB4671523E4C1046F3488DD949BF0B5B3E036B4B4AED3670F9F791D916CAC",
+    "tail_size": 10989568,
+    "tail_all_zero": true
+  }
+}

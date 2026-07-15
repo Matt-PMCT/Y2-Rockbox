@@ -53,6 +53,8 @@ TARGETS = {
             "Enable recovery mode",
             "Detect key",
             "Detect cal key",
+            "mtk detect key function key = %d",
+            "key %d is pressed",
             "boot mode select",
             "[LK] boot mode is DOWNLOAD_BOOT",
             "=> FASTBOOT mode",
@@ -240,9 +242,11 @@ def pic_string_xref_map(
                     if not has_pc or dst.reg not in recent_loads:
                         continue
                     value, pool_file, load_file = recent_loads[dst.reg]
+                    # Thumb high-register ADD uses the architectural PC value
+                    # (instruction address + 4) without the literal-load
+                    # alignment rule. Aligning here hides valid PIC strings in
+                    # the Y2 LK image.
                     pc = insn.address + (4 if mode_name == "thumb" else 8)
-                    if mode_name == "thumb":
-                        pc &= ~3
                     target_file = pc + value - base
                     matched = near_target(target_file, target_offsets, tolerance=4)
                     if matched is not None:
@@ -267,6 +271,73 @@ def pic_string_xref_map(
                 seen.add(key)
                 unique.append(x)
         xref_map[target_off] = unique
+    return xref_map
+
+
+def restarted_pic_string_xref_map(
+    data: bytes,
+    target_offsets: List[int],
+    data_mask: bytearray,
+) -> Dict[int, List[Xref]]:
+    """Find short Thumb PIC string sequences across mixed-code images.
+
+    A linear decode stops at the LK ARM/Thumb transitions. Restarting at every
+    aligned Thumb offset recovers local ``ldr``/``add pc`` sequences without
+    requiring symbols or a complete control-flow graph.
+    """
+    xref_map: Dict[int, List[Xref]] = {off: [] for off in target_offsets}
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
+    md.detail = True
+    for start in range(0, len(data) - 24, 2):
+        if data_mask[start]:
+            continue
+        instructions = list(md.disasm(data[start : start + 24], start, count=6))
+        if not instructions or instructions[0].address != start:
+            continue
+        load = instructions[0]
+        if load.mnemonic.lower() != "ldr" or len(load.operands) < 2:
+            continue
+        dst, src = load.operands[0], load.operands[1]
+        if dst.type != ARM_OP_REG or src.type != ARM_OP_MEM or src.mem.base != ARM_REG_PC:
+            continue
+        pool_file = ((load.address + 4) & ~3) + src.mem.disp
+        if not 0 <= pool_file <= len(data) - 4:
+            continue
+        relative = u32le(data, pool_file)
+        for insn in instructions[1:]:
+            if insn.address - load.address > 16:
+                break
+            operands = insn.operands
+            # A later load into the same register supersedes this candidate.
+            if (
+                insn.mnemonic.lower() == "ldr"
+                and operands
+                and operands[0].type == ARM_OP_REG
+                and operands[0].reg == dst.reg
+            ):
+                break
+            if insn.mnemonic.lower() != "add" or not operands:
+                continue
+            if operands[0].type != ARM_OP_REG or operands[0].reg != dst.reg:
+                continue
+            if not any(op.type == ARM_OP_REG and op.reg == ARM_REG_PC for op in operands[1:]):
+                continue
+            target_file = insn.address + 4 + relative
+            matched = near_target(target_file, target_offsets, tolerance=4)
+            if matched is not None:
+                xref_map[matched].append(
+                    Xref(
+                        "thumb-restart",
+                        start,
+                        0,
+                        "ldr/add-pc",
+                        (
+                            f"pool=0x{pool_file:x} rel=0x{relative:x}; "
+                            f"add@0x{insn.address:x} -> 0x{target_file:x}"
+                        ),
+                    )
+                )
+            break
     return xref_map
 
 
@@ -310,6 +381,7 @@ def analyze_target(name: str, cfg: Dict[str, object]) -> Dict[str, object]:
     data_mask = printable_mask(len(data), data_spans)
     pc_xrefs = pc_relative_xref_map(data, all_string_offsets, bases, data_mask)
     pic_xrefs = pic_string_xref_map(data, all_string_offsets, bases, data_mask)
+    restarted_pic_xrefs = restarted_pic_string_xref_map(data, all_string_offsets, data_mask)
     report: Dict[str, object] = {
         "path": str(path),
         "size": len(data),
@@ -324,6 +396,11 @@ def analyze_target(name: str, cfg: Dict[str, object]) -> Dict[str, object]:
             xrefs = literal_xrefs(data, off, bases)
             xrefs.extend(pc_xrefs.get(off, []))
             xrefs.extend(pic_xrefs.get(off, []))
+            xrefs.extend(restarted_pic_xrefs.get(off, []))
+            xrefs = list({
+                (xref.mode, xref.offset, xref.base, xref.insn, xref.op): xref
+                for xref in xrefs
+            }.values())
             entries.append({
                 "offset": off,
                 "base_addresses": [off + base for base in bases],

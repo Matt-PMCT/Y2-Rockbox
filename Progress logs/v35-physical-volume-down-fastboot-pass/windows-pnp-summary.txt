@@ -1,0 +1,7 @@
+
+
+Status       : Error
+Class        :
+FriendlyName : Android
+InstanceId   : USB\VID_0BB4&PID_0C01\MT6582_PHONE
+Problem      : CM_PROB_FAILED_INSTALL

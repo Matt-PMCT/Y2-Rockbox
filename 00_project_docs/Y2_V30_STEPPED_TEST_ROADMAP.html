@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Y2 Firmware Test Roadmap</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5b6876;
+      --line: #d9e0e7;
+      --panel: #ffffff;
+      --page: #f4f7fa;
+      --blue: #1d67b1;
+      --green: #16835b;
+      --amber: #aa6a00;
+      --red: #b33a3a;
+      --violet: #5b4aa0;
+      --chip: #edf3f8;
+      --code: #102235;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--page);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    header {
+      background: #102235;
+      color: white;
+      padding: 34px 28px 30px;
+      border-bottom: 5px solid #44a1d8;
+    }
+
+    header .wrap,
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: 0;
+      line-height: 1.05;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    p { margin: 0 0 12px; }
+
+    main {
+      padding: 24px 18px 48px;
+    }
+
+    .subtitle {
+      max-width: 850px;
+      color: #d9e9f7;
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(16, 34, 53, 0.04);
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .chip.good { background: #e6f4ee; color: var(--green); }
+    .chip.warn { background: #fff1d8; color: var(--amber); }
+    .chip.stop { background: #fae7e7; color: var(--red); }
+    .chip.next { background: #e8effa; color: var(--blue); }
+
+    code, pre {
+      font-family: Consolas, "Cascadia Mono", monospace;
+    }
+
+    pre {
+      margin: 10px 0 0;
+      padding: 12px;
+      overflow: auto;
+      border-radius: 6px;
+      background: var(--code);
+      color: #eaf3fb;
+      font-size: 13px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #dfeefa;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .test-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .meta {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px;
+      background: #fbfcfe;
+    }
+
+    .meta strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    ul {
+      margin: 8px 0 0 20px;
+      padding: 0;
+    }
+
+    li { margin: 5px 0; }
+
+    .warning {
+      border-left: 5px solid var(--red);
+    }
+
+    .callout {
+      border-left: 5px solid var(--blue);
+    }
+
+    .done {
+      border-left: 5px solid var(--green);
+    }
+
+    .section-title {
+      margin: 26px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title span {
+      height: 10px;
+      width: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 8px;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    @media (max-width: 850px) {
+      .span-4, .span-6, .span-8 { grid-column: span 12; }
+      .test-meta { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 1fr; }
+      .num { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Y2 Firmware Test Roadmap</h1>
+      <p class="subtitle">V35 proved all four early volume-key states. V36 now connects those LK decisions to fixed stock, Rockbox, Boot Settings, and fastboot routes.</p>
+      <div class="status-row">
+        <span class="chip good">ADB tool confirmed</span>
+        <span class="chip good">V33 root ADB proven</span>
+        <span class="chip good">Live boot chain backed up</span>
+        <span class="chip good">Stock fastboot route proven</span>
+        <span class="chip good">V34 held Volume Down passed</span>
+        <span class="chip good">V35 no-key route passed</span>
+        <span class="chip good">V35 Volume Up recovery passed</span>
+        <span class="chip good">V35 Volume Down fastboot passed</span>
+        <span class="chip good">V35 both-key fastboot passed</span>
+        <span class="chip good">V36 offline validation 32/32</span>
+        <span class="chip next">Next: V36 no-key physical test</span>
+        <span class="chip stop">Do not repeat V28 LK code-cave method</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <article class="panel span-6 done">
+        <h2>Known Good Tools</h2>
+        <p>The correct ADB binary for project testing is the Android SDK platform-tools copy in this repo.</p>
+        <pre>00_tools/android-sdk/platform-tools/adb.exe
+Android Debug Bridge version 1.0.41
+Version 37.0.0-14910828</pre>
+        <p style="margin-top:12px">An older updater-bundled ADB also exists, but it should only be a fallback or comparison tool.</p>
+        <pre>13_external_tools/Innioasis-Updater/assets/adb.exe
+Android Debug Bridge version 1.0.41
+Version 33.0.3-8952118</pre>
+      </article>
+
+      <article class="panel span-6 done">
+        <h2>V29 Physical Finding</h2>
+        <p>V29 proved that editing the boot ramdisk can change USB composition, but it did not produce a usable ADB shell.</p>
+        <pre>adb devices -l
+0123456789ABCDEF    offline</pre>
+        <ul>
+          <li>Windows exposed composite USB <code>VID_0BB4&amp;PID_0C03</code>.</li>
+          <li><code>MI_00</code> was mass storage.</li>
+          <li><code>MI_01</code> appeared as the Y2 ADB interface.</li>
+          <li>ADB stayed <code>offline</code>, so <code>adb shell</code> and <code>getprop</code> could not run.</li>
+        </ul>
+      </article>
+
+      <article class="panel span-12 done">
+        <h2>ADB Offline Handoff Update</h2>
+        <p>The latest offline-state handoff reframes the problem. V29 already exposed the ADB USB function, so the next work should not keep chasing <code>persist.sys.usb.config=mass_storage,adb</code>.</p>
+        <ul>
+          <li>Live Windows check confirms <code>MI_01</code> is bound to <code>WINUSB</code> using <code>winusb.inf</code>.</li>
+          <li><code>adb server-status</code> confirms the active server is the repo SDK ADB <code>37.0.0-14910828</code>.</li>
+          <li>ADB server trace shows repeated host <code>CNXN</code> attempts followed by USB write timeout <code>121</code>.</li>
+          <li>This makes a bad Windows driver less likely and makes device-side <code>adbd</code>, endpoint health, or host-version compatibility the next suspects.</li>
+        </ul>
+        <pre>Trace symptom:
+packet --&gt; CNXN
+AdbWriteEndpointSync failed: The semaphore timeout period has expired. (121)
+connection terminated: write failed</pre>
+      </article>
+
+      <article class="panel span-12 callout">
+        <h2>V31 ADBD Discovery</h2>
+        <p>V30 proved property-only ADB changes were not enough. The next offline inspection found a stronger root cause: Y2 init defines <code>service adbd /sbin/adbd</code>, and <code>init.usb.rc</code> starts that service, but the Y2 boot ramdisk does not contain <code>sbin/adbd</code>.</p>
+        <ul>
+          <li>The only available reference daemon is from <code>13_external_tools/y1_stock_adb_rom_extract/boot.img</code>.</li>
+          <li>That reference <code>adbd</code> is ELF32 ARM and statically linked.</li>
+          <li>V31 adds that daemon to the Y2 boot ramdisk and keeps ADB non-root.</li>
+          <li>This is still a <code>BOOTIMG</code>-only test.</li>
+        </ul>
+      </article>
+
+      <article class="panel span-12 done">
+        <h2>V31 Result</h2>
+        <p>V31 succeeded. Adding the missing <code>/sbin/adbd</code> moved the Y2 from <code>offline</code> to normal shell ADB.</p>
+        <pre>adb devices -l
+0123456789ABCDEF    device
+
+adb shell id
+uid=2000(shell)</pre>
+        <p>The next isolated firmware test is V32: keep the working injected daemon, change only root ADB properties, and test whether <code>adb root</code> can restart the daemon as root.</p>
+      </article>
+
+      <article class="panel span-6 done">
+        <h2>V33 Root Result</h2>
+        <p>V33 bypassed the injected daemon's unconditional privilege drop. Root ADB is now a proven diagnostic tool without changing the launcher.</p>
+        <pre>adb shell id
+uid=0(root) gid=0(root)
+
+adb root
+adbd is already running as root
+
+SELinux: Enforcing</pre>
+      </article>
+
+      <article class="panel span-6 done">
+        <h2>Early-Key Finding</h2>
+        <p>Stock LK has no key read in its 50 ms special-key loop. Its key constants are zero and its key detector is absent. Preloader does contain an exact matrix reader.</p>
+        <pre>Preloader mtk_detect_key: 0x5ebc
+Matrix register:          0x10011004
+slot 0: Volume Down
+slot 1: Volume Up</pre>
+      </article>
+
+      <article class="panel span-6 done">
+        <h2>V34 Physical Pass</h2>
+        <p>V34 proved that LK can read held Volume Down and change the boot destination before Android.</p>
+        <pre>No button held       -&gt; stock wait/charging path -&gt; current payload
+Volume Down held     -&gt; g_boot_mode=99 -&gt; stock fastboot
+Expected fastboot USB -&gt; VID_0BB4&amp;PID_0C01</pre>
+        <p style="margin-top:12px">The live LK slot matched the V34 package exactly. Normal boot retained root ADB.</p>
+      </article>
+
+      <article class="panel span-6 done">
+        <h2>V35 Primary Routes Proven</h2>
+        <p>V35 adds the second matrix bit and persistent init-level diagnostics without changing the stock launcher or system image.</p>
+        <pre>No volume key -&gt; stock Android + debug text files
+Volume Down   -&gt; stock fastboot
+Volume Up     -&gt; stock recovery
+Both          -&gt; stock fastboot</pre>
+      </article>
+
+      <article class="panel span-12 warning">
+        <h2>Current Rule</h2>
+        <p>The final target is still firmware-level routing:</p>
+        <pre>preloader or LK -> read held button -> choose Rockbox / stock / settings</pre>
+        <p>Android hosts Rockbox and Settings, but LK owns the held-button decision. V36 disables the old Android boot selector and dispatches only the route fixed by the selected boot image and init file.</p>
+      </article>
+    </section>
+
+    <div class="section-title"><span></span><h2>Stepped Tests</h2></div>
+    <section class="timeline">
+      <article class="step">
+        <div class="num">0</div>
+        <div>
+          <h3>Host ADB Sanity Check</h3>
+          <p>Confirm we are using the right ADB binary before judging device behavior.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Change</strong>None.</div>
+            <div class="meta"><strong>Run</strong><code>adb version</code>, <code>adb devices -l</code>.</div>
+            <div class="meta"><strong>Pass</strong>SDK ADB version 37.0.0 is used.</div>
+          </div>
+          <pre>.\00_tools\android-sdk\platform-tools\adb.exe version
+.\00_tools\android-sdk\platform-tools\adb.exe devices -l</pre>
+          <div class="status-row"><span class="chip good">Done</span><span class="chip warn">Device still offline</span></div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Current V29 Offline Triage</h3>
+          <p>Use the already-flashed V29 device for host-side checks only. Do not reflash V29 just to repeat the same result.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Change</strong>None.</div>
+            <div class="meta"><strong>Run</strong>ADB state, PnP driver binding, server status, trace capture.</div>
+            <div class="meta"><strong>Status</strong>Driver is <code>WINUSB</code>; ADB still <code>offline</code>.</div>
+          </div>
+          <pre>adb kill-server
+adb start-server
+adb reconnect offline
+adb devices -l</pre>
+          <ul>
+            <li>If state becomes <code>device</code>, immediately collect <code>getprop</code>, mounts, input devices, and logs.</li>
+            <li>If state remains <code>offline</code>, do not keep poking randomly; move to host-key / older-host isolation.</li>
+          </ul>
+          <div class="status-row"><span class="chip good">Driver checked</span><span class="chip good">Trace captured</span><span class="chip warn">Still offline</span></div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Host-Key And Older-ADB Isolation</h3>
+          <p>Before another firmware flash, run the remaining host-only offline tests from the new handoff.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Change</strong>Host ADB state only.</div>
+            <div class="meta"><strong>Question</strong>Is this host RSA state or ADB host-version compatibility?</div>
+            <div class="meta"><strong>Pass</strong>Device becomes <code>device</code> or <code>unauthorized</code>.</div>
+          </div>
+          <ul>
+            <li>Reset host ADB RSA keys only after accepting that it affects other Android devices on this Windows profile.</li>
+            <li>Test one older official Platform Tools folder, separate from the repo SDK copy.</li>
+            <li>If available, test macOS/Linux ADB to remove Windows from the diagnosis.</li>
+          </ul>
+          <pre>Current host key files exist:
+%USERPROFILE%\.android\adbkey
+%USERPROFILE%\.android\adbkey.pub</pre>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Boot Ramdisk USB Inspection</h3>
+          <p>Inspect the actual stock and V29 boot ramdisks. The V29 patch touched <code>default.prop</code>, but the handoff docs correctly warn that <code>init.usb.rc</code> must support the matching function branch.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Change</strong>Offline inspection only.</div>
+            <div class="meta"><strong>Question</strong>Which property starts <code>adbd</code> and sets <code>sys.usb.state</code>?</div>
+            <div class="meta"><strong>Output</strong>A focused USB/adbd report.</div>
+          </div>
+          <pre>Search for:
+adbd
+sys.usb.config
+sys.usb.state
+persist.sys.usb.config
+persist.service.adb.enable
+service.adb.root
+mass_storage,adb</pre>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">4</div>
+        <div>
+          <h3>ADB No-Auth Shell Boot Image</h3>
+          <p>Build a narrower boot image than V29: normal ADB shell, no root. This tests whether V29's root-oriented property mix contributed to the offline state.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Change</strong><code>boot.img</code> only.</div>
+            <div class="meta"><strong>Keep</strong><code>ro.secure=1</code>; no <code>su</code>; no LK/preloader.</div>
+            <div class="meta"><strong>Pass</strong><code>adb shell id</code> returns <code>uid=2000(shell)</code>.</div>
+          </div>
+          <pre>Target properties:
+ro.secure=1
+ro.debuggable=1
+ro.adb.secure=0
+persist.sys.usb.config=mass_storage,adb</pre>
+          <p>This tests the handoff doc's safer first milestone: ordinary ADB before root.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">5</div>
+        <div>
+          <h3>V31 ADBD Injection Test</h3>
+          <p>Flash only <code>BOOTIMG</code> using the V31 artifact. This tests whether the missing daemon binary was the reason the ADB endpoint never answered <code>CNXN</code>.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Change</strong><code>boot.img</code> only.</div>
+            <div class="meta"><strong>Add</strong><code>/sbin/adbd</code> static ARM daemon from Y1 stock ADB reference.</div>
+            <div class="meta"><strong>Pass</strong><code>adb shell id</code> returns <code>uid=2000(shell)</code>.</div>
+          </div>
+          <pre>Artifact:
+12_build_outputs/y2-v31-adbd-injected-shell.zip
+
+Expected:
+adb devices -l  -> device
+adb shell id    -> uid=2000(shell)</pre>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">6</div>
+        <div>
+          <h3>V32 Root ADB Test - Failed</h3>
+          <p>V32 booted and ordinary ADB remained online, but the daemon rejected root even though every requested root property applied.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Change</strong><code>boot.img</code> only.</div>
+            <div class="meta"><strong>Observed</strong><code>ro.secure=0</code>, <code>ro.debuggable=1</code>, <code>service.adb.root=1</code>.</div>
+            <div class="meta"><strong>Result</strong><code>adbd</code> remained <code>uid=2000(shell)</code>.</div>
+          </div>
+          <pre>adb root
+-> adbd cannot run as root in production builds
+
+Conclusion:
+The daemon binary itself unconditionally drops privileges.</pre>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">7</div>
+        <div>
+          <h3>V33 ADBD Privilege-Drop Bypass - Passed</h3>
+          <p>V33 physically proved root ADB. The daemon is uid/gid 0 with full capabilities while SELinux remains enforcing.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Change</strong><code>boot.img</code> only.</div>
+            <div class="meta"><strong>Patch</strong><code>0x9480: b.w 0x9502</code> inside injected <code>adbd</code>.</div>
+            <div class="meta"><strong>Observed</strong><code>adb shell id</code> returns <code>uid=0(root)</code>.</div>
+          </div>
+          <pre>Artifact:
+12_build_outputs/y2-v33-adbd-privdrop-bypass.zip
+
+SHA-256:
+74CC129C3F878AD42993CE8E4327AB48BF03E5BA330FBFE5F89E803914E13740
+
+Physical result: PASS</pre>
+          <div class="status-row"><span class="chip good">Done</span><span class="chip good">Root proven</span></div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">8</div>
+        <div>
+          <h3>Root Data Collection - Passed</h3>
+          <p>Root ADB captured the live partition map, eMMC boot regions, kernel symbols, input topology, keymaps, process capabilities, and boot-chain backups.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Change</strong>None.</div>
+            <div class="meta"><strong>Run</strong>Read-only partition, proc, sysfs, input, and kernel inspection.</div>
+            <div class="meta"><strong>Output</strong><code>Progress logs/v33-root-adb-online/</code>.</div>
+          </div>
+          <pre>adb shell getprop
+adb shell mount
+adb shell df
+adb shell pm list packages -f
+adb shell getevent -lp
+adb shell ls -la /system/usr/keylayout
+adb shell dmesg</pre>
+          <div class="status-row"><span class="chip good">Done</span><span class="chip good">Backups verified</span></div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">9</div>
+        <div>
+          <h3>Stock Fastboot Destination - Passed</h3>
+          <p>A non-flashing <code>adb reboot bootloader</code> test proved that stock LK mode 99 enters a distinct fastboot USB state.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Change</strong>None; controlled reboot only.</div>
+            <div class="meta"><strong>Observed</strong><code>VID_0BB4&amp;PID_0C01</code>.</div>
+            <div class="meta"><strong>Host gap</strong>Windows driver problem code 28.</div>
+          </div>
+          <p>The current PC cannot run fastboot commands against that PID yet, but the USB identity is sufficient as V34's primary route signal.</p>
+          <div class="status-row"><span class="chip good">Route proven</span><span class="chip warn">Driver not bound</span></div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">10</div>
+        <div>
+          <h3>Static Preloader/LK Mapping - Passed</h3>
+          <p>The stock preloader matrix routine, LK boot-mode global, and absence of an LK key detector are now mapped closely enough for one in-place route probe.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Change</strong>Offline analysis only.</div>
+            <div class="meta"><strong>Known</strong>Preloader <code>mtk_detect_key</code> is at <code>0x5ebc</code>.</div>
+            <div class="meta"><strong>Known</strong>LK <code>g_boot_mode</code> is at <code>0x81e3c414</code>.</div>
+          </div>
+          <ul>
+            <li>Volume Down is matrix slot 0; Volume Up is slot 1; both are active low.</li>
+            <li>Front buttons use the APT32F/SPT511x controller on I2C bus 0 at <code>0x51</code>.</li>
+            <li>Do not use V28's code cave at <code>0x399e0</code>.</li>
+            <li>Stock LK's wait loop has no key call and its key routine is absent.</li>
+          </ul>
+          <div class="status-row"><span class="chip good">Done</span><span class="chip good">V34 justified</span></div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">11</div>
+        <div>
+          <h3>V34 LK Volume-Down Fastboot Probe - Passed</h3>
+          <p>The in-place LK key route passed on physical hardware. Held Volume Down changed the pre-Android destination to stock fastboot while no-key boot stayed normal.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Change</strong><code>lk.bin</code> plus proven V33 <code>boot.img</code>.</div>
+            <div class="meta"><strong>Method</strong>28 bytes at <code>0x1672..0x168d</code>; no code cave.</div>
+            <div class="meta"><strong>Pass</strong>Held Volume Down enumerates <code>0BB4:0C01</code>.</div>
+          </div>
+          <pre>Artifact:
+12_build_outputs/y2-v34-lk-voldown-fastboot-probe.zip
+
+SHA-256:
+68800DA945C3E6B02A8C3BC0B59756CFFD9C2675D047C1360094716EF01E818B
+
+Flash mode: Download Only
+Select: UBOOT/lk.bin and BOOTIMG only</pre>
+          <div class="status-row"><span class="chip good">Physical pass</span><span class="chip good">Live LK matched</span></div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">12</div>
+        <div>
+          <h3>V35 Dual-Key Route and Boot Diagnostics - Primary Matrix Passed</h3>
+          <p>Validate Volume Up as a second independent early input and stock recovery as a second LK destination. Normal boot writes detailed text diagnostics without an APK.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Change</strong>38 LK bytes plus V33 boot ramdisk diagnostic service.</div>
+            <div class="meta"><strong>Question</strong>Does held Volume Up reliably enter stock recovery?</div>
+            <div class="meta"><strong>Pass</strong>No-key stock boot logs diagnostics; Volume Up reaches recovery.</div>
+          </div>
+          <pre>Artifact:
+12_build_outputs/y2-v35-lk-dualkey-bootdiag.zip
+
+SHA-256:
+4F3041CAC00BEA08B3D98683F613F51F2CD1D2E94E0A82067B635391775E87DE
+
+Flash mode: Download Only
+Select: UBOOT/lk.bin and BOOTIMG only</pre>
+          <div class="status-row"><span class="chip good">No-key stock passed</span><span class="chip good">Volume Up recovery passed</span><span class="chip good">Volume Down fastboot passed</span><span class="chip good">Both-key fastboot passed</span></div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">13</div>
+        <div>
+          <h3>V36 Firmware-Owned Payload Routes - Ready for Physical Test</h3>
+          <p>V36 attaches the proven matrix states to real fixed payloads while retaining both-volume fastboot as the escape route.</p>
+          <div class="test-meta">
+            <div class="meta"><strong>Ownership</strong>LK chooses; Android only executes the selected hosted payload.</div>
+            <div class="meta"><strong>Change</strong>48 LK bytes plus route-specific boot, recovery, and Rockbox system images.</div>
+            <div class="meta"><strong>Pass</strong>Four isolated cold boots reach stock, Rockbox, Settings, and fastboot exactly.</div>
+          </div>
+          <pre>Artifact:
+12_build_outputs/y2-v36-firmware-routes.zip
+
+SHA-256:
+FFEE50A1EC7EE34987C890D4CFAF25CDD63C9A571C9F4BF4724FDE516D157E5D
+
+No key      -&gt; stock UI
+Volume Down -&gt; Rockbox
+Volume Up   -&gt; Boot Settings
+Both        -&gt; FASTBOOT mode</pre>
+          <div class="status-row"><span class="chip good">Reproducible build</span><span class="chip good">32/32 structural checks</span><span class="chip next">Physical test pending</span></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-title"><span></span><h2>Do Not Combine</h2></div>
+    <section class="panel span-12">
+      <table>
+        <thead>
+          <tr>
+            <th>Test</th>
+            <th>Do Not Also Change</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ADB shell-only boot image</td>
+            <td><code>system.img</code>, root, LK, preloader, logo</td>
+            <td>We need to know whether normal ADB can come online independently.</td>
+          </tr>
+          <tr>
+            <td>ADB init-branch patch</td>
+            <td>Root binaries, Rockbox app behavior, launcher behavior</td>
+            <td>ADB offline must be solved at USB/adbd startup level first.</td>
+          </tr>
+          <tr>
+            <td>Root ADB</td>
+            <td>LK/preloader routing</td>
+            <td>Root is diagnostic convenience, not the final selector.</td>
+          </tr>
+          <tr>
+            <td>V36 fixed payload routes</td>
+            <td>Saved LK mappings, front-key I2C, logo changes</td>
+            <td>Prove each fixed route separately before adding persistent mapping logic or new hardware drivers.</td>
+          </tr>
+          <tr>
+            <td>Logo or bootanimation</td>
+            <td>ADB/root/selector work</td>
+            <td>Visual customization is lower priority and should be isolated later.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="section-title"><span></span><h2>Decision Tree</h2></div>
+    <section class="grid">
+      <article class="panel span-4">
+        <h3>V36 Test 1: No Button</h3>
+        <ul>
+          <li>Boot without USB attached and wait for stock UI.</li>
+          <li>Confirm root ADB returns after reconnecting.</li>
+          <li>Collect <code>y2_v36_stock_boot_marker.txt</code> and <code>Y2_V36_DEBUG</code>.</li>
+        </ul>
+      </article>
+      <article class="panel span-4">
+        <h3>V36 Test 2: Volume Down</h3>
+        <ul>
+          <li>Cold boot while holding Volume Down.</li>
+          <li>Expected: Rockbox, not V35 fastboot.</li>
+          <li>Collect the Rockbox route marker before continuing.</li>
+        </ul>
+      </article>
+      <article class="panel span-4">
+        <h3>V36 Test 3: Volume Up</h3>
+        <ul>
+          <li>Cold boot while holding Volume Up.</li>
+          <li>Expected: Boot Settings, not stock recovery.</li>
+          <li>Do not save mappings during the first route test.</li>
+        </ul>
+      </article>
+      <article class="panel span-12">
+        <h3>V36 Test 4: Both Volumes</h3>
+        <p>Only after the three Android routes are recorded, cold boot with both volume keys held. Expected: stock <code>FASTBOOT mode</code> and USB <code>0BB4:0C01</code>.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
