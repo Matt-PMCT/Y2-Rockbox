@@ -2541,7 +2541,7 @@ Static LK analysis found the likely `boot_mode_select()` path:
 V26 build completed:
 
 - Flash package: `12_build_outputs/y2-rockbox-v26-lk-wait-probe.zip`
-- Package SHA256: `F59FF5B85B075E3F5B9D0172A4C31D338F624665DD7F5780638E486E074C3CC7`
+- Package SHA256: `9525D6730D6FFD2BA5F7A09D03A43A1A2F5FEB03E8C44655D66D9E5F2877806C`
 - Build script: `00_tools/build_y2_v26_lk_wait_probe.py`
 - Intentional stock difference: `lk.bin` only.
 
@@ -2565,3 +2565,11 @@ Test instruction:
 - Flash V26 with the normal Y2 flasher/SP Flash Tool boot-chain flow.
 - First boot with no buttons held; expect about a 10 second pause before Android/Rockbox starts.
 - Then test held buttons from full power-off, holding each input for the full 10 second LK window: MENU, Centre, Left, Right, Play, Volume Up, and Volume Down.
+
+Correction after flasher package check:
+
+- The first V26 LK wait probe zip was too narrow for the existing Y2 flasher and was missing full-package images such as `MBR`, `EBR1`, `recovery.img`, `secro.img`, `logo.bin`, `system.img`, `cache.img`, and `userdata.img`.
+- Rebuilt `12_build_outputs/y2-rockbox-v26-lk-wait-probe.zip` as a full-shape package.
+- Corrected package SHA256: `9525D6730D6FFD2BA5F7A09D03A43A1A2F5FEB03E8C44655D66D9E5F2877806C`
+- Corrected package size: `346808530` bytes.
+- Standard validator passed: valid Y2 package shape, SP Flash config OK, missing files `none`, changed files vs official `lk.bin` only.

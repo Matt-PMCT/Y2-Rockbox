@@ -6,9 +6,9 @@ Artifact:
 
 - No-flash probe bundle: `12_build_outputs/y2-v26-preandroid-bootchain-probe/`
 - No-flash probe archive: `12_build_outputs/y2-v26-preandroid-bootchain-probe.zip`
-- Flash probe bundle: `12_build_outputs/y2-rockbox-v26-lk-wait-probe/`
+- Full-shape flash probe bundle: `12_build_outputs/y2-rockbox-v26-lk-wait-probe/`
 - Flash probe archive: `12_build_outputs/y2-rockbox-v26-lk-wait-probe.zip`
-- Flash archive SHA-256: `f59ff5b85b075e3f5b9d0172a4c31d338f624665dd7f5780638e486e074c3cc7`
+- Flash archive SHA-256: `9525d6730d6ffd2ba5f7a09d03a43a1a2f5feb03e8c44655d66d9e5f2877806c`
 
 Scope:
 
@@ -163,14 +163,23 @@ Build script:
 Flashable artifact:
 
 - `12_build_outputs/y2-rockbox-v26-lk-wait-probe.zip`
-- SHA-256: `f59ff5b85b075e3f5b9d0172a4c31d338f624665dd7f5780638e486e074c3cc7`
+- SHA-256: `9525d6730d6ffd2ba5f7a09d03a43a1a2f5feb03e8c44655d66d9e5f2877806c`
 
 Archive contents:
 
 - `MT6582_Android_scatter.txt` - stock, unchanged
 - `preloader_eastaeon82_wet_kk.bin` - stock, unchanged
-- `boot.img` - stock, unchanged
+- `MBR` - stock, unchanged
+- `EBR1` - stock, unchanged
+- `EBR2` - stock, unchanged
 - `lk.bin` - patched
+- `boot.img` - stock, unchanged
+- `recovery.img` - stock, unchanged
+- `secro.img` - stock, unchanged
+- `logo.bin` - stock, unchanged
+- `system.img` - stock, unchanged
+- `cache.img` - stock, unchanged
+- `userdata.img` - stock, unchanged
 - `y2-rockbox-v26-lk-wait-probe.json`
 - `y2-rockbox-v26-lk-wait-probe.md`
 
@@ -194,7 +203,7 @@ Validated patched disassembly:
 
 Expected test procedure:
 
-1. Flash the V26 LK wait probe with the normal Y2 flasher/SP Flash Tool flow for this boot-chain subset.
+1. Flash the V26 LK wait probe with the normal Y2 flasher/SP Flash Tool flow. The package is full-shape because the flasher requires all images, but only `lk.bin` is changed from stock.
 2. Boot once with no buttons held. Expected result: the Y2 should pause for about 10 seconds before Android/Rockbox starts.
 3. Repeat from fully powered off while holding one input before power/USB: MENU, Centre, Left, Right, Play, Volume Up, and Volume Down.
 4. Keep holding the input for the full 10 second LK window.

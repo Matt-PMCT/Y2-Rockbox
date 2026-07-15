@@ -136,5 +136,5 @@ Preloader patch only after LK is disproven and recovery is proven.
 Built artifact:
 
 - `12_build_outputs/y2-rockbox-v26-lk-wait-probe.zip`
-- SHA-256: `f59ff5b85b075e3f5b9d0172a4c31d338f624665dd7f5780638e486e074c3cc7`
+- SHA-256: `9525d6730d6ffd2ba5f7a09d03a43a1a2f5feb03e8c44655d66d9e5f2877806c`
 - Intentional stock difference: `lk.bin` only.

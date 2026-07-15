@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build Y2 V26 LK wait-window probe package.
 
-This package deliberately changes only lk.bin.  The patch replaces LK's
-stock ~50 ms pre-Android boot-mode wait loop with a 10 second LK-level delay,
-then resumes the stock boot-mode flow.
+This package is full-shape for the existing Y2 flasher, but deliberately
+changes only lk.bin.  The patch replaces LK's stock ~50 ms pre-Android
+boot-mode wait loop with a 10 second LK-level delay, then resumes the stock
+boot-mode flow.
 """
 
 from __future__ import annotations
@@ -26,8 +27,17 @@ ZIP_TIMESTAMP = (2026, 7, 15, 0, 0, 0)
 FILES = [
     "MT6582_Android_scatter.txt",
     "preloader_eastaeon82_wet_kk.bin",
+    "MBR",
+    "EBR1",
+    "EBR2",
     "lk.bin",
     "boot.img",
+    "recovery.img",
+    "secro.img",
+    "logo.bin",
+    "system.img",
+    "cache.img",
+    "userdata.img",
 ]
 
 PATCH = {
@@ -101,7 +111,7 @@ def write_reports() -> dict:
         "build": "y2-rockbox-v26-lk-wait-probe",
         "created_utc": BUILD_TIMESTAMP_UTC,
         "source_stock": str(STOCK.relative_to(ROOT)),
-        "flash_scope": "boot-chain subset; only UBOOT/lk.bin intentionally differs from stock",
+        "flash_scope": "full flasher package shape; only UBOOT/lk.bin intentionally differs from stock",
         "files": files,
         "patch": PATCH,
         "expected_test_signal": [
@@ -120,7 +130,7 @@ def write_reports() -> dict:
         "",
         "## Scope",
         "",
-        "- Flash package: boot-chain subset for SP Flash Tool.",
+        "- Flash package: full Y2 flasher package shape for SP Flash Tool.",
         "- Intentional stock difference: `lk.bin` only.",
         f"- Changed files: `{', '.join(changed) if changed else 'none'}`.",
         "",
