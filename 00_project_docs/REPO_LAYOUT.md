@@ -54,9 +54,12 @@ Y2 RockBox/
   Progress logs/
     Older human-readable progress notes.
 
-  Y2/
+  Y2 - Stock/
     Official firmware package working copy.
     Ignored by git by default.
+
+  Random files/
+    Local holding area. Ignored by git by default.
 ```
 
 Top-level Markdown is intentionally limited to `README.md` and `CODEX.md`. Historical handoff and inventory notes live under `00_project_docs/` to keep the project root focused.

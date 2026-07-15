@@ -2,6 +2,34 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-15 - V26 Pre-Android Boot-Chain Probe Started
+
+Status: preloader-level probe bundle built; no modified preloader flashed
+
+Artifacts:
+
+- Probe bundle: `12_build_outputs/y2-v26-preandroid-bootchain-probe/`
+- Probe archive: `12_build_outputs/y2-v26-preandroid-bootchain-probe.zip`
+- Probe archive SHA-256: `0F27C6561FA40DAAB136A9B4748E9FBC7BCA6C02770D92B102B6808567E64574`
+- Build notes: `00_project_docs/Y2_ROCKBOX_V26_PREANDROID_BOOTCHAIN_BUILD.md`
+
+Why:
+
+- V25 proved Android-level boot-key capture is too late for held-at-power MENU/Centre detection.
+- The next test must start at the pre-Android boot chain.
+
+Findings from the V26 bundle:
+
+- Stock preloader contains keypad/download-mode strings including `Enter mtk_kpd_gpio_set!`, `key %d is pressed`, and `download keys are pressed`.
+- Stock LK contains `MT65XX_FACTORY_KEY`, `MT65XX_BOOT_MENU_KEY`, and boot-mode-selection strings.
+
+Physical test focus:
+
+1. With the Y2 powered off, hold each candidate button before connecting USB.
+2. Record USB identity, COM port, screen behavior, whether Android boots, and whether storage mounts.
+3. Compare MENU/Centre/Left/Right/Play against the known Volume Down BROM behavior.
+4. Use the result to decide whether the first real patch target should be LK or preloader.
+
 # 2026-07-14 - V23 Boot Authority Build Completed
 
 Status: built and offline-validated; ready for physical flash test
