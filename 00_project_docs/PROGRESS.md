@@ -2670,3 +2670,59 @@ V28 test instruction:
 - Test no-button, MENU, and Centre first.
 - If no-button also takes roughly 20 seconds, the raw scan is too broad or the idle mask assumption is wrong.
 - If MENU or Centre takes roughly 20 seconds while no-button stays roughly 10 seconds, V29 can replace timing with real Unlaunch-style route selection.
+
+V28 physical result:
+
+- Failed. After flashing V28, the Y2 could not be powered on normally.
+- User will restore stock firmware before testing another Rockbox package.
+
+V28 self-review:
+
+- The package validation proved file shape and patch bytes only.
+- It did not prove that the late LK zero-filled region at `0x399e0` is executable/live at runtime.
+- It did not prove that raw keypad MMIO reads at `0x10011004` are safe at that exact LK point.
+- Likely failure cause is the new LK code-cave thunk, the direct MMIO read, or both.
+- Do not repeat the V28 approach. Future LK work must avoid code-cave execution and raw MMIO in the boot-critical path unless separately proven safe.
+
+## 2026-07-15 - V29 recovery-safe debug build
+
+V29 direction:
+
+- Remove all pre-Android patching.
+- Keep preloader and LK stock.
+- Build a Rockbox Android/system image that writes explicit V29 marker/debug files.
+- Use V29 to regain bootable evidence after the V28 failure, not to test final held-button routing.
+
+V29 build completed:
+
+- Flash package: `12_build_outputs/y2-rockbox-v29-recovery-debug.zip`
+- Package SHA256: `937C67E99418017F58B1C6EC32C4D06E73A39DC116FC01DB43C74F9C6CE4C411`
+- Build notes: `00_project_docs/Y2_ROCKBOX_V29_RECOVERY_DEBUG_BUILD.md`
+- Build scripts:
+  - `00_tools/build_rockbox_y2_v29_recovery_debug_wsl.sh`
+  - `00_tools/build_y2_rockbox_v29_recovery_debug.sh`
+  - `00_tools/build_y2_v29_recovery_debug_package.py`
+- Intentional stock difference: `system.img` only.
+
+Validation passed:
+
+- Missing required files: `none`
+- Valid Y2 package shape: `True`
+- SP Flash config OK: `True`
+- Changed files vs official: `system.img`
+- Changed critical files vs official: `none`
+- Changed app/payload files vs official: `system.img`
+
+V29 marker/debug files:
+
+- `y2_rockbox_v29_recovery_debug_marker.txt`
+- `y2_rockbox_v29_recovery_debug_snapshot.txt`
+
+V29 test instruction:
+
+- Restore stock firmware first, as planned.
+- Flash V29 with the normal Y2 flasher.
+- Confirm the Y2 powers on normally.
+- Let Rockbox boot.
+- Mount storage and collect the V29 marker/debug files.
+- Do not treat held-button behavior as a final route test in V29; LK/preloader routing is intentionally stock.

@@ -226,6 +226,33 @@ Held key seen by LK -> about 20 seconds, then Rockbox
 
 If MENU or Centre produces the extra delay while no-button does not, the next build can replace timing with the actual Unlaunch-style boot mapping.
 
+## Current V29 Recovery Debug Build
+
+V28 failed physically: after flashing, the Y2 could not be powered on normally. The user is restoring stock firmware before testing another package.
+
+V28 is rejected as an unsafe approach because it combined two unproven boot-critical changes:
+
+- branching from LK into a late zero-filled code cave,
+- reading raw keypad MMIO directly from that new thunk.
+
+The next build is V29:
+
+- Archive: `12_build_outputs/y2-rockbox-v29-recovery-debug.zip`
+- SHA-256: `937C67E99418017F58B1C6EC32C4D06E73A39DC116FC01DB43C74F9C6CE4C411`
+- Intentional stock difference: `system.img` only.
+- Preloader: stock.
+- LK: stock.
+- Build notes: `00_project_docs/Y2_ROCKBOX_V29_RECOVERY_DEBUG_BUILD.md`
+
+V29 marker/debug files:
+
+```text
+y2_rockbox_v29_recovery_debug_marker.txt
+y2_rockbox_v29_recovery_debug_snapshot.txt
+```
+
+V29 is for safe recovery/debug evidence after stock restore. It is not expected to solve held-button boot routing because the boot chain is intentionally stock.
+
 ## Safety Constraints
 
 Do not casually modify or flash:
