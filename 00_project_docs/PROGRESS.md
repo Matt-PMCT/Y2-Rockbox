@@ -2573,3 +2573,44 @@ Correction after flasher package check:
 - Corrected package SHA256: `9525D6730D6FFD2BA5F7A09D03A43A1A2F5FEB03E8C44655D66D9E5F2877806C`
 - Corrected package size: `346808530` bytes.
 - Standard validator passed: valid Y2 package shape, SP Flash config OK, missing files `none`, changed files vs official `lk.bin` only.
+
+V26 physical result:
+
+- User reported all tested boots seemed delayed at startup.
+- Every route booted stock firmware and showed stock media scanning/rescan prompts.
+- Mounted Y2 storage after the test: `F:` internal FAT32 with no label and `G:` FAT32 labeled `SD_CARD`.
+- No Rockbox/V23/V24/V25/V26 marker files were found on either mounted volume.
+- Interpretation: the LK delay likely executed, but V26 full-shape package used stock `system.img`, so it replaced the Android-hosted Rockbox marker layer and could not record marker evidence.
+
+## 2026-07-15 - V27 LK wait plus Rockbox system build
+
+V27 direction:
+
+- Keep the V26 LK wait-window patch.
+- Restore the Rockbox Android/system layer by using the V25 USB boot-key Rockbox `system.img`.
+- Keep the package full-shape for the existing Y2 flasher.
+- Do not rename the Android marker files for this build; V27 reuses the proven V25 system image, so marker files may still use V25 names.
+
+V27 build completed:
+
+- Flash package: `12_build_outputs/y2-rockbox-v27-lk-rockbox-probe.zip`
+- Package SHA256: `0F6774FC6D352DD455A843D480BAB784558E7FD755D3052384E39DB921D246E6`
+- Package size: `363978246` bytes.
+- Build script: `00_tools/build_y2_v27_lk_rockbox_probe.py`
+- Intentional stock differences: `lk.bin`, `system.img`.
+
+Validation passed:
+
+- Missing required files: `none`
+- Valid Y2 package shape: `True`
+- SP Flash config OK: `True`
+- Changed files vs official: `lk.bin`, `system.img`
+- Changed critical files vs official: `lk.bin`
+- Changed app/payload files vs official: `system.img`
+
+V27 test instruction:
+
+- Flash V27 with the normal Y2 flasher.
+- First boot with no buttons held; expect about a 10 second pre-Android delay, then Rockbox should return instead of stock-only firmware.
+- Repeat from full power-off with MENU, Centre, Left, Right, Play, Volume Up, and Volume Down held through the full 10 second window.
+- After tests, mount storage and search for Rockbox marker files. Expect V25 marker names because the V25 Rockbox system image is reused.

@@ -185,6 +185,17 @@ Held buttons should be held through that full 10 second window.
 Any changed route during that window is evidence for the next LK routing patch.
 ```
 
+V26 physical result showed an apparent delay, but the full-shape V26 package used stock `system.img`. That means it booted stock firmware and removed the Android-hosted Rockbox marker layer, so no marker files were produced.
+
+The corrected evidence build is V27:
+
+- Archive: `12_build_outputs/y2-rockbox-v27-lk-rockbox-probe.zip`
+- SHA-256: `0f6774fc6d352dd455a843d480bab784558e7fd755d3052384e39db921d246e6`
+- Intentional stock differences: `lk.bin`, `system.img`.
+- `system.img` source: V25 USB boot-key Rockbox system image.
+
+V27 should be used for the next full flash test because it combines the LK wait patch with the Rockbox marker-capable Android system layer.
+
 ## Safety Constraints
 
 Do not casually modify or flash:

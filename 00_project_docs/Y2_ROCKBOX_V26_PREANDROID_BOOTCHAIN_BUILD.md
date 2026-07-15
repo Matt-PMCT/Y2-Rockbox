@@ -220,3 +220,30 @@ Safety notes:
 - Do not flash a modified preloader from this build.
 - Do not use Format All for this test unless explicitly restoring the whole stock package.
 - V26 intentionally changes `lk.bin`; do not mix it with unrelated `boot`, `recovery`, `system`, `MBR`, or `EBR` changes.
+
+## V27 Follow-Up
+
+V26 physical result:
+
+- Startup appeared delayed for all tested routes, which is consistent with the LK wait patch executing.
+- All routes booted stock firmware and showed stock media scanning/rescan prompts.
+- No marker files were found after mounting `F:` internal storage and `G:` `SD_CARD`.
+
+Interpretation:
+
+- V26 could not prove button-specific routing because the corrected full-shape package used stock `system.img`.
+- Flashing stock `system.img` removed the Android-hosted Rockbox marker layer.
+
+Corrected evidence build:
+
+- `12_build_outputs/y2-rockbox-v27-lk-rockbox-probe.zip`
+- SHA-256: `0f6774fc6d352dd455a843d480bab784558e7fd755d3052384e39db921d246e6`
+- Package size: `363978246` bytes.
+- Intentional stock differences: `lk.bin`, `system.img`.
+- `system.img` source: V25 USB boot-key Rockbox system image.
+
+V27 test goal:
+
+- Confirm the 10 second LK wait still happens.
+- Restore Rockbox/marker behavior after Android starts.
+- Check whether any held button through the LK window changes route, marker contents, boot timing, or visible behavior.
