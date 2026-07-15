@@ -1,4 +1,4 @@
-# Y2 Unlaunch-Style Boot Goal Handoff
+﻿# Y2 Unlaunch-Style Boot Goal Handoff
 
 Date: 2026-07-15
 
@@ -165,6 +165,25 @@ Volume Down held
 ```
 
 For each test, start fully powered off, hold the button before connecting USB, and record USB identity, VID/PID, COM port, boot mode, screen behavior, Android boot behavior, and storage mounting.
+
+## Current V26 Flash Probe
+
+V26 now has a ready-to-flash LK wait-window probe:
+
+- Archive: `12_build_outputs/y2-rockbox-v26-lk-wait-probe.zip`
+- SHA-256: `f59ff5b85b075e3f5b9d0172a4c31d338f624665dd7f5780638e486e074c3cc7`
+- Intentional stock difference: `lk.bin` only.
+- PreLoader remains stock.
+
+The LK patch replaces the stock approximately 50 ms boot-mode wait loop at `lk.bin` offset `0x168e` with a 10 second LK delay, then returns to the stock boot-mode/charging decision flow. This does not implement final button routing. It tests whether held buttons are still meaningful at LK time.
+
+V26 test signal:
+
+```text
+No button should pause about 10 seconds before normal Android/Rockbox boot.
+Held buttons should be held through that full 10 second window.
+Any changed route during that window is evidence for the next LK routing patch.
+```
 
 ## Safety Constraints
 

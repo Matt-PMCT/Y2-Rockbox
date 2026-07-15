@@ -1,4 +1,4 @@
-# Y2 V26 Preloader/LK Key Analysis
+﻿# Y2 V26 Preloader/LK Key Analysis
 
 Date: 2026-07-15
 
@@ -105,11 +105,36 @@ Expected test after that build:
 - Test powered-off boot with no button, MENU, Centre, Left, Right, Play, Volume Up, and Volume Down.
 - After Android/storage is available, collect the LK marker output and compare each held input.
 
+## LK Wait-Window Patch Decision
+
+The next build is an LK-level wait-window probe rather than a marker-file build. Reason:
+
+- Android marker files are too late for held-at-power evidence.
+- Writing marker files from LK would require proving a safe storage write path before Android mounts filesystems.
+- The stock LK boot-mode code already has a very narrow pre-Android decision window, around 50 ms.
+- A minimal timing patch can prove whether the useful held-button state survives into LK without modifying PreLoader or adding new storage writes.
+
+Patch target:
+
+- Likely function: `boot_mode_select()`
+- LK offset: `0x168e`
+- Stock code: `mov r0,r4; bl 0x8d94; cmp r0,#0x31; bls 0x168e`
+- V26 code: `movw r0,#10000; bl 0x17954; nop`
+- Fall-through remains stock at `0x1698`, which calls the existing boot/charging decision helper.
+
+This makes the V26 test visible without marker files: a successful flash should add an approximately 10 second LK-level pause before Android/Rockbox starts.
+
 ## Current Decision
 
 Do not proceed to a preloader patch as the next step. Be more aggressive about early detection, but apply that aggression at the safest pre-Android layer first:
 
 ```text
-LK marker probe first.
+LK wait-window probe first.
 Preloader patch only after LK is disproven and recovery is proven.
 ```
+
+Built artifact:
+
+- `12_build_outputs/y2-rockbox-v26-lk-wait-probe.zip`
+- SHA-256: `f59ff5b85b075e3f5b9d0172a4c31d338f624665dd7f5780638e486e074c3cc7`
+- Intentional stock difference: `lk.bin` only.

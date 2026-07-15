@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_THUMB
-from capstone.arm import ARM_OP_IMM, ARM_OP_MEM, ARM_REG_PC
+from capstone.arm import ARM_OP_IMM, ARM_OP_MEM, ARM_OP_REG, ARM_REG_PC
 
 
 STOCK = Path("Y2 - Stock") / "y2_v3.1.7-20260601" / "y2_v3.1.7-20260601"
@@ -44,6 +44,15 @@ TARGETS = {
         "strings": [
             "MT65XX_FACTORY_KEY",
             "MT65XX_BOOT_MENU_KEY",
+            "MT65XX_RECOVERY_KEY",
+            "eng build",
+            "[FACTORY]",
+            "Check boot menu",
+            "Wait 50ms for special keys",
+            "Enable factory mode",
+            "Enable recovery mode",
+            "Detect key",
+            "Detect cal key",
             "boot mode select",
             "[LK] boot mode is DOWNLOAD_BOOT",
             "=> FASTBOOT mode",
@@ -191,6 +200,76 @@ def pc_relative_xref_map(
     return xref_map
 
 
+def pic_string_xref_map(
+    data: bytes,
+    target_offsets: List[int],
+    bases: List[int],
+    data_mask: bytearray,
+) -> Dict[int, List[Xref]]:
+    xref_map: Dict[int, List[Xref]] = {off: [] for off in target_offsets}
+    for mode_name, mode in [("arm", CS_MODE_ARM), ("thumb", CS_MODE_THUMB)]:
+        md = Cs(CS_ARCH_ARM, mode)
+        md.detail = True
+        md.skipdata = True
+        for base in bases:
+            recent_loads: Dict[int, Tuple[int, int, int]] = {}
+            for insn in md.disasm(data, base):
+                insn_file = insn.address - base
+                if 0 <= insn_file < len(data_mask) and data_mask[insn_file]:
+                    continue
+                try:
+                    operands = insn.operands
+                except Exception:
+                    continue
+                mnem = insn.mnemonic.lower()
+                if mnem == "ldr" and len(operands) >= 2:
+                    dst, src = operands[0], operands[1]
+                    if dst.type == ARM_OP_REG and src.type == ARM_OP_MEM and src.mem.base == ARM_REG_PC:
+                        pc = insn.address + (4 if mode_name == "thumb" else 8)
+                        if mode_name == "thumb":
+                            pc &= ~3
+                        pool_file = pc + src.mem.disp - base
+                        if 0 <= pool_file <= len(data) - 4:
+                            recent_loads[dst.reg] = (u32le(data, pool_file), pool_file, insn_file)
+                        continue
+                if mnem == "add" and len(operands) >= 2:
+                    dst = operands[0]
+                    if dst.type != ARM_OP_REG:
+                        continue
+                    has_pc = any(op.type == ARM_OP_REG and op.reg == ARM_REG_PC for op in operands[1:])
+                    if not has_pc or dst.reg not in recent_loads:
+                        continue
+                    value, pool_file, load_file = recent_loads[dst.reg]
+                    pc = insn.address + (4 if mode_name == "thumb" else 8)
+                    if mode_name == "thumb":
+                        pc &= ~3
+                    target_file = pc + value - base
+                    matched = near_target(target_file, target_offsets, tolerance=4)
+                    if matched is not None:
+                        xref_map[matched].append(
+                            Xref(
+                                mode_name,
+                                load_file,
+                                base,
+                                "ldr/add-pc",
+                                (
+                                    f"pool=0x{pool_file:x} rel=0x{value:x}; "
+                                    f"add@0x{insn_file:x} -> 0x{target_file:x}"
+                                ),
+                            )
+                        )
+    for target_off, xrefs in list(xref_map.items()):
+        seen = set()
+        unique: List[Xref] = []
+        for x in xrefs:
+            key = (x.mode, x.offset, x.base, x.insn, x.op)
+            if key not in seen:
+                seen.add(key)
+                unique.append(x)
+        xref_map[target_off] = unique
+    return xref_map
+
+
 def disasm_window(data: bytes, start: int, size: int, mode_name: str, base: int) -> List[Dict[str, object]]:
     start = max(0, start)
     end = min(len(data), start + size)
@@ -230,6 +309,7 @@ def analyze_target(name: str, cfg: Dict[str, object]) -> Dict[str, object]:
     data_spans = printable_spans(data)
     data_mask = printable_mask(len(data), data_spans)
     pc_xrefs = pc_relative_xref_map(data, all_string_offsets, bases, data_mask)
+    pic_xrefs = pic_string_xref_map(data, all_string_offsets, bases, data_mask)
     report: Dict[str, object] = {
         "path": str(path),
         "size": len(data),
@@ -243,6 +323,7 @@ def analyze_target(name: str, cfg: Dict[str, object]) -> Dict[str, object]:
         for off in offsets:
             xrefs = literal_xrefs(data, off, bases)
             xrefs.extend(pc_xrefs.get(off, []))
+            xrefs.extend(pic_xrefs.get(off, []))
             entries.append({
                 "offset": off,
                 "base_addresses": [off + base for base in bases],

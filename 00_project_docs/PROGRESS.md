@@ -1,4 +1,4 @@
-# Progress Log
+﻿# Progress Log
 
 Newest updates go at the top of this file.
 
@@ -2523,3 +2523,45 @@ Offline validation passed:
 - Firmware package shape is valid.
 - Sparse `system.img` has no fill chunks.
 - V25 marker target: `y2_rockbox_v25_usb_bootkey_marker.txt`.
+
+## 2026-07-15 - V26 LK wait-window probe build
+
+Physical V26 pre-Android testing showed repeatable button-dependent behavior before Android:
+
+- Normal PreLoader VCOM path: no button, MENU, Left, Volume Down, several combinations, and pinhole release.
+- No visible USB event: Centre, Right, Play, Volume Up, Pinhole, and Pinhole+Volume Down.
+- Pinhole behaves as reset/power gating, not a boot selector.
+
+Static LK analysis found the likely `boot_mode_select()` path:
+
+- LK offset `0x1620` enters the boot-mode decision routine.
+- LK prints the factory/boot-menu key constants and then performs a stock roughly 50 ms wait loop at `0x168e`.
+- The loop falls through to the existing boot/charging decision helper at `0x1698`.
+
+V26 build completed:
+
+- Flash package: `12_build_outputs/y2-rockbox-v26-lk-wait-probe.zip`
+- Package SHA256: `F59FF5B85B075E3F5B9D0172A4C31D338F624665DD7F5780638E486E074C3CC7`
+- Build script: `00_tools/build_y2_v26_lk_wait_probe.py`
+- Intentional stock difference: `lk.bin` only.
+
+LK patch:
+
+- Offset `0x168e`
+- Original bytes: `204607f080fb3128fad9`
+- Patched bytes: `42f2107016f05ff9c046`
+- Behavior: replace the stock 50 ms LK wait loop with a 10 second LK delay, then resume stock boot flow.
+
+Validation passed:
+
+- `MT6582_Android_scatter.txt` unchanged from stock.
+- `preloader_eastaeon82_wet_kk.bin` unchanged from stock.
+- `boot.img` unchanged from stock.
+- `lk.bin` changed and size remains `242440` bytes.
+- Patched disassembly falls through to stock code at `0x1698`.
+
+Test instruction:
+
+- Flash V26 with the normal Y2 flasher/SP Flash Tool boot-chain flow.
+- First boot with no buttons held; expect about a 10 second pause before Android/Rockbox starts.
+- Then test held buttons from full power-off, holding each input for the full 10 second LK window: MENU, Centre, Left, Right, Play, Volume Up, and Volume Down.

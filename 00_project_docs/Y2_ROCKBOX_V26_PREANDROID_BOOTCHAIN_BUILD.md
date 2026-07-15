@@ -1,18 +1,21 @@
-# Y2 Rockbox V26 Pre-Android Boot-Chain Build
+﻿# Y2 Rockbox V26 Pre-Android Boot-Chain Build
 
-Status: preloader-level probe bundle built; do not flash a modified preloader yet
+Status: LK-level wait-window probe built; PreLoader remains stock
 
 Artifact:
 
-- Probe bundle: `12_build_outputs/y2-v26-preandroid-bootchain-probe/`
-- Probe archive: `12_build_outputs/y2-v26-preandroid-bootchain-probe.zip`
-- Archive SHA-256: `0F27C6561FA40DAAB136A9B4748E9FBC7BCA6C02770D92B102B6808567E64574`
+- No-flash probe bundle: `12_build_outputs/y2-v26-preandroid-bootchain-probe/`
+- No-flash probe archive: `12_build_outputs/y2-v26-preandroid-bootchain-probe.zip`
+- Flash probe bundle: `12_build_outputs/y2-rockbox-v26-lk-wait-probe/`
+- Flash probe archive: `12_build_outputs/y2-rockbox-v26-lk-wait-probe.zip`
+- Flash archive SHA-256: `f59ff5b85b075e3f5b9d0172a4c31d338f624665dd7f5780638e486e074c3cc7`
 
 Scope:
 
 - Start V26 from the pre-Android boot chain, beginning with preloader-level evidence.
 - Do not depend on Android `BOOT_COMPLETED`, an APK activity, or `getevent`.
 - Do not binary-patch or replace `preloader_eastaeon82_wet_kk.bin` until the physical preloader/LK key path is mapped and a restore path is confirmed.
+- V26 does intentionally patch `lk.bin` only, because LK is the safer pre-Android layer to test before considering PreLoader.
 
 Why this is not another APK probe:
 
@@ -151,8 +154,60 @@ Next build direction:
 - Do not implement final Rockbox/stock routing until LK button visibility is proven.
 - Treat preloader modification as blocked until LK is disproven and a restore path is proven.
 
+## V26 LK Wait-Window Flash Build
+
+Build script:
+
+- `00_tools/build_y2_v26_lk_wait_probe.py`
+
+Flashable artifact:
+
+- `12_build_outputs/y2-rockbox-v26-lk-wait-probe.zip`
+- SHA-256: `f59ff5b85b075e3f5b9d0172a4c31d338f624665dd7f5780638e486e074c3cc7`
+
+Archive contents:
+
+- `MT6582_Android_scatter.txt` - stock, unchanged
+- `preloader_eastaeon82_wet_kk.bin` - stock, unchanged
+- `boot.img` - stock, unchanged
+- `lk.bin` - patched
+- `y2-rockbox-v26-lk-wait-probe.json`
+- `y2-rockbox-v26-lk-wait-probe.md`
+
+LK patch:
+
+- Function area: likely `boot_mode_select()`
+- Offset: `0x168e`
+- Original bytes: `204607f080fb3128fad9`
+- Patched bytes: `42f2107016f05ff9c046`
+- Original behavior: `get_timer()` loop until elapsed time exceeds `0x31`, roughly the stock 50 ms key-decision window.
+- V26 behavior: call LK delay helper `0x17954` with `10000`, then resume stock boot-mode decision at `0x1698`.
+
+Validated patched disassembly:
+
+```asm
+0x168e movw r0, #0x2710
+0x1692 bl   #0x17954
+0x1696 mov  r8, r8
+0x1698 bl   #0x16978
+```
+
+Expected test procedure:
+
+1. Flash the V26 LK wait probe with the normal Y2 flasher/SP Flash Tool flow for this boot-chain subset.
+2. Boot once with no buttons held. Expected result: the Y2 should pause for about 10 seconds before Android/Rockbox starts.
+3. Repeat from fully powered off while holding one input before power/USB: MENU, Centre, Left, Right, Play, Volume Up, and Volume Down.
+4. Keep holding the input for the full 10 second LK window.
+5. Record whether boot remains normal, stalls, enters charging/factory/recovery/fastboot-like behavior, shows a different USB identity, or changes screen timing.
+
+Interpretation:
+
+- If no-button does not show an approximately 10 second pause, the LK patch did not execute or the flashed partition was not the active LK.
+- If a held button changes route during the 10 second window, LK has useful visibility for that input and the next build can route on that key path.
+- If all held buttons still behave like no-button after the 10 second LK window, the current LK boot-mode helper is probably not reading those Y2 face buttons and the next analysis should go deeper into LK keypad driver calls or PreLoader.
+
 Safety notes:
 
 - Do not flash a modified preloader from this build.
-- Do not use Format All for this test.
-- Do not change `preloader`, `MBR`, `EBR`, `lk`, `boot`, or `recovery` until the restore path is proven and the patch target is explicit.
+- Do not use Format All for this test unless explicitly restoring the whole stock package.
+- V26 intentionally changes `lk.bin`; do not mix it with unrelated `boot`, `recovery`, `system`, `MBR`, or `EBR` changes.
