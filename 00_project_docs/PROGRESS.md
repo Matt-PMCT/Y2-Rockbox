@@ -2614,3 +2614,59 @@ V27 test instruction:
 - First boot with no buttons held; expect about a 10 second pre-Android delay, then Rockbox should return instead of stock-only firmware.
 - Repeat from full power-off with MENU, Centre, Left, Right, Play, Volume Up, and Volume Down held through the full 10 second window.
 - After tests, mount storage and search for Rockbox marker files. Expect V25 marker names because the V25 Rockbox system image is reused.
+
+V27 physical result:
+
+- User tested no-button, MENU, and Centre after flashing V27.
+- All three routes booted Rockbox.
+- The user observed black-screen pauses before Rockbox, consistent with the LK delay being active.
+- The old upper-right stock display artifacts remain visible on Rockbox boot and should be addressed in a later display-focused build, not in the current boot-flow work.
+- Copied marker files:
+  - `Progress logs/y2_rockbox_v27_lk_rockbox_probe_marker_root.txt`
+  - `Progress logs/y2_rockbox_v27_lk_rockbox_probe_marker_app.txt`
+- Marker interpretation: Android still resolved the tested routes as `detectedButton=no-button`, so the next build must probe below Android.
+
+## 2026-07-15 - V28 LK direct-key timing probe build
+
+V28 direction:
+
+- Keep stock preloader unchanged.
+- Keep the V25 Rockbox-capable `system.img`, as in V27.
+- Patch LK more aggressively by reading the raw MT6582 keypad memory path directly.
+- Use timing as the signal rather than changing boot destinations yet.
+
+V28 build completed:
+
+- Flash package: `12_build_outputs/y2-rockbox-v28-lk-direct-key-timing-probe.zip`
+- Package SHA256: `8695846D0AC6F7B3ACD92D7D5275E3BA753BC0F292BD5B6CCF8AC22939D9D5B0`
+- Package size: `363979400` bytes.
+- Build script: `00_tools/build_y2_v28_lk_direct_key_timing_probe.py`
+- Build notes: `00_project_docs/Y2_ROCKBOX_V28_LK_DIRECT_KEY_TIMING_PROBE.md`
+- Intentional stock differences: `lk.bin`, `system.img`.
+
+LK patch:
+
+- Patch site: `0x168e`
+- Patched site disassembly: `bl #0x399e0; nop; nop; nop`
+- Code cave: `0x399e0`
+- Code cave patch length: `62` bytes.
+- Behavior: always wait 10 seconds in LK, read keypad memory at `0x10011004`, and wait another 10 seconds if any scanned matrix halfword differs from `0xffff`.
+- Scanned halfword offsets from `0x10011004`: `0x0`, `0x4`, `0x8`, `0xc`, `0x10`.
+
+Validation passed:
+
+- Missing required files: `none`
+- Valid Y2 package shape: `True`
+- SP Flash config OK: `True`
+- Changed files vs official: `lk.bin`, `system.img`
+- Changed critical files vs official: `lk.bin`
+- Changed app/payload files vs official: `system.img`
+
+V28 test instruction:
+
+- Flash V28 with the normal Y2 flasher.
+- No-button boot should show roughly a 10 second pre-Android pause, then Rockbox.
+- A held key that LK can see through raw keypad memory should show roughly a 20 second pre-Android pause, then Rockbox.
+- Test no-button, MENU, and Centre first.
+- If no-button also takes roughly 20 seconds, the raw scan is too broad or the idle mask assumption is wrong.
+- If MENU or Centre takes roughly 20 seconds while no-button stays roughly 10 seconds, V29 can replace timing with real Unlaunch-style route selection.

@@ -196,6 +196,36 @@ The corrected evidence build is V27:
 
 V27 should be used for the next full flash test because it combines the LK wait patch with the Rockbox marker-capable Android system layer.
 
+## Current V28 Direct LK Key Probe
+
+V27 physical testing showed black-screen pauses and booted Rockbox for no-button, MENU, and Centre, but Android marker files still resolved each route as `detectedButton=no-button`. That means the V27 wait window is active, but Android still does not see held-at-power keys.
+
+The next evidence build is V28:
+
+- Archive: `12_build_outputs/y2-rockbox-v28-lk-direct-key-timing-probe.zip`
+- SHA-256: `8695846D0AC6F7B3ACD92D7D5275E3BA753BC0F292BD5B6CCF8AC22939D9D5B0`
+- Intentional stock differences: `lk.bin`, `system.img`.
+- Preloader remains stock.
+- Build notes: `00_project_docs/Y2_ROCKBOX_V28_LK_DIRECT_KEY_TIMING_PROBE.md`
+
+V28 changes the LK wait patch into a direct raw-key timing probe:
+
+```text
+Always wait 10 seconds in LK.
+Read MT6582 keypad memory at 0x10011004.
+If scanned matrix state is not idle, wait another 10 seconds.
+Continue normal Rockbox-capable boot.
+```
+
+V28 does not implement final routing. It tests whether LK can see the held button before Android. The visible signal is timing:
+
+```text
+No button -> about 10 seconds, then Rockbox
+Held key seen by LK -> about 20 seconds, then Rockbox
+```
+
+If MENU or Centre produces the extra delay while no-button does not, the next build can replace timing with the actual Unlaunch-style boot mapping.
+
 ## Safety Constraints
 
 Do not casually modify or flash:
