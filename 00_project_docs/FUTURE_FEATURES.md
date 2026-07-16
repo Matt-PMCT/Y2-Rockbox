@@ -16,14 +16,14 @@ These items are intentionally separate from the current boot-route and baseline-
 
 | Feature | Priority | Current position | Next milestone |
 | --- | --- | --- | --- |
-| USB access from the Rockbox route and user-installed themes | Release gate | V39 physically opened and exported USB storage from Rockbox and returned when storage was turned off. V40 fixes the remaining stock scan overlay and paused-task foreground return; the complete theme workflow still needs physical validation. | From Rockbox, connect USB, expose the storage volumes, install a theme, eject safely, return to Rockbox, and load the theme. |
+| USB access from the Rockbox route and user-installed themes | Release gate | V40 proved clean Rockbox-route export but failed theme persistence and the second remount. V41 preserves user configs, disables default automatic tagcache updates, waits for stable remounts, and stops rapid relaunch loops; physical validation is pending. | Pass two V41 USB cycles with SNAZZ3 preserved and no database prompt, then copy and load a complete theme through the mounted storage. |
 | Bluetooth | Pre-release target, high priority | Firmware contains the Android/MTK Bluetooth stack and settings entry points. End-to-end pairing and audio are not yet proven. | Open Bluetooth settings from Rockbox, pair an audio device, and validate A2DP plus media controls. |
 | Wi-Fi | Pre-release target | Firmware contains Wi-Fi settings, permissions, firmware, and MTK configuration. Physical Wi-Fi operation is not yet proven. | Open Wi-Fi settings from Rockbox, scan, join a network, obtain an address, reconnect, and test suspend/resume. |
 | FM radio | Pre-release target | Firmware contains the FM app, MT6627 configuration/firmware, libraries, and launcher references. Physical tuning and audio routing are not yet proven. | Launch the stock FM activity, tune/seek, and validate antenna and audio behavior. |
 | Centre press to wake screen | Pre-release target | Centre works as select while awake. Delivery of the centre event while the display is off is not yet known. | Capture the real input event with the display off, then implement wake without also selecting an item. |
 | Power button hold/lock and wheel unlock | Optional polish | Design recorded; real power/wheel input behavior still needs validation. | Probe the event stream and prototype an app-level lock. |
 | Volume long-press track skip | Optional polish | Design recorded; repeat/long-press behavior still needs validation. | Probe repeat events and preserve short-press volume behavior. |
-| Route-specific Rockbox boot logo/GIF | Optional polish | Fastboot already avoids the Android branding because it stays in LK. V40 intentionally leaves `logo.bin` and Android boot animation unchanged while route isolation is tested. | After V40 passes, map which branding layer can vary by the LK-selected init route, then add a Rockbox image/animation without changing stock or fastboot recovery behavior. |
+| Route-specific Rockbox boot logo/GIF | Optional polish | Fastboot already avoids the Android branding because it stays in LK. V41 intentionally leaves `logo.bin` and Android boot animation unchanged while route/USB stability is tested. | After V41 passes, map which branding layer can vary by the LK-selected init route, then add a Rockbox image/animation without changing stock or fastboot recovery behavior. |
 
 ## Working and Branching Rules
 
@@ -90,7 +90,13 @@ Primary Y1 references:
 - The internal volume visibly contained `.rockbox/themes`, `.rockbox/wps`, `.rockbox/fonts`, `.rockbox/icons`, and `.rockbox/backdrops`.
 - In V38, enabling USB mass storage caused Android MountService to stop Rockbox because Rockbox had files open on the volume being exported. That is expected for safe mass-storage export, not necessarily a crash.
 - V39 physically proved that its root init USB guard opens the protected SystemUI USB-storage activity and exports the volumes from the Rockbox route.
-- V40 keeps that guard, suppresses the Innioasis scan/status overlay on alternate routes, and always foregrounds the existing Rockbox task after storage returns. It must still pass the complete theme workflow below.
+- V40 kept that guard and proved clean alternate-route USB export, but failed physical
+  acceptance because it reset SNAZZ3 to MacClassic and entered a database/process loop
+  on the second return.
+- V41 preserves user-managed configs, turns off default automatic tagcache updates,
+  removes only empty tagcache temp headers, waits for a quiet/readable remount, and holds
+  the black route shield after repeated unexpected process loss. It must pass two clean
+  USB cycles before the full theme-copy workflow below.
 
 Related Y2 notes:
 
@@ -106,6 +112,17 @@ Related Y2 notes:
 3. **ADB-assisted development fallback.** Root ADB can verify that `/storage/sdcard0/.rockbox` is writable and can push a test theme while USB mass storage is inactive. This proves file placement but is not the preferred public installation method.
 4. **Y2 desktop theme installer if direct drag-and-drop is unreliable.** Model it on the Y1 360p installer: accept a ZIP or folder, find a single `.rockbox` payload, auto-detect the Y2 storage volume, preview the merge, and copy files to the correct subdirectories. Prefer mounted USB storage; use ADB only in an explicit development/advanced mode.
 5. **On-device importer only if the host paths are insufficient.** It could import a theme ZIP already placed on internal storage, validate it, and merge it into `.rockbox`. This is more work and should not be the first solution.
+
+### Current release-gate sequence
+
+1. Pass the V41 focused remount test with SNAZZ3 selected before USB.
+2. Confirm SNAZZ3 remains active after each of two USB enable/disable cycles and after a
+   reboot into Rockbox.
+3. Mount the internal volume on the host, merge a complete compatible `.rockbox` theme
+   tree, eject safely, and load it from Rockbox.
+4. If direct file copy is reliable, document it as the primary release workflow.
+5. Build the desktop installer only if host file managers or platform-specific hidden
+   folder handling make the direct workflow unreliable.
 
 ### Installer safety requirements
 

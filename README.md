@@ -6,18 +6,21 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 
 ## Current Status
 
-- Current physical-test candidate: `12_build_outputs/y2-v40-route-isolation.zip`,
-  SHA-256 `B232D654E0A6AF28671F3926426678B05BD43C91623BC0A2E8DB36D377B9729B`.
+- Current physical-test candidate: `12_build_outputs/y2-v41-usb-stability.zip`,
+  SHA-256 `83D5DB334C569290DA2FF2EEEE13149E6094402352976A1E2FFDC2011B3790E2`.
 - V39 physically proved all four firmware-owned paths: no key to stock, Volume Down to
   Rockbox, Volume Up to Boot Settings, and both volume buttons to LK fastboot.
-- V40 suppresses the Innioasis task only on the Rockbox and Settings routes and fixes
-  foreground return after USB storage. It passed 32/32 structural checks and reproduced
-  byte-for-byte on consecutive package builds.
-- V40 intentionally leaves LK, key mappings, kernels, `logo.bin`, Android boot animation,
-  and the 42 native Rockbox libraries unchanged. Route-specific Rockbox branding/custom
-  GIF work is deferred until V40 passes physically.
-- Ordered V40 test instructions are in
-  [Y2_V39_PHYSICAL_RESULTS_AND_V40_ROUTE_ISOLATION.md](00_project_docs/Y2_V39_PHYSICAL_RESULTS_AND_V40_ROUTE_ISOLATION.md).
+- V40 physically proved clean no-key stock, Volume Down Rockbox, and USB export, but
+  failed after remount: it reset SNAZZ3 to MacClassic and the second cycle produced a
+  database/process relaunch loop. Testing stopped safely before the remaining routes.
+- V41 preserves user-managed configs, disables default automatic tagcache updates,
+  waits for stable storage before one Rockbox return, removes only empty tagcache temp
+  headers, and stops rapid relaunch loops on the black route shield.
+- V41 passed 19/19 structural checks and reproduced byte-for-byte. It changes only
+  `system.img` from V40; LK, boot/recovery, key mappings, kernels, branding, partition
+  data, and all 42 native Rockbox libraries remain unchanged.
+- Ordered V41 test instructions are in
+  [Y2_V41_USB_STABILITY_BUILD_AND_TEST.md](00_project_docs/Y2_V41_USB_STABILITY_BUILD_AND_TEST.md).
 
 - Y1 Rockbox Android fork has been added as a shallow submodule under `11_rockbox_android/rockbox-y1`.
 - Y1 Android source hazards are documented: root calls, HOME intent, Y1-specific keycode swaps, and `/sdcard/.rockbox` assumptions.
@@ -75,6 +78,8 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - Baseline branch plan: [00_project_docs/BASELINE_BRANCH_PLAN.md](00_project_docs/BASELINE_BRANCH_PLAN.md)
 - MTKClient test history: [00_project_docs/MTKCLIENT_TEST_HISTORY.md](00_project_docs/MTKCLIENT_TEST_HISTORY.md)
 - Future features: [00_project_docs/FUTURE_FEATURES.md](00_project_docs/FUTURE_FEATURES.md)
+- V40 physical USB failure diagnosis: [00_project_docs/Y2_V40_PHYSICAL_USB_FAILURE_AND_V41_PLAN.md](00_project_docs/Y2_V40_PHYSICAL_USB_FAILURE_AND_V41_PLAN.md)
+- V41 build and physical test contract: [00_project_docs/Y2_V41_USB_STABILITY_BUILD_AND_TEST.md](00_project_docs/Y2_V41_USB_STABILITY_BUILD_AND_TEST.md)
 - Codex working instructions: [CODEX.md](CODEX.md)
 - Original handoff copy: [00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md](00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md)
 

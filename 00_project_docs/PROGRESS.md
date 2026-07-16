@@ -2,6 +2,58 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-16 - V40 USB Failure Diagnosed; V41 USB Stability Built
+
+Status: V41 built reproducibly; 19/19 dedicated structural checks passed; ready for
+the focused physical USB/theme test and, if that passes, the remaining route matrix
+
+V40 passed the no-key stock route, the clean Volume Down Rockbox route, and USB
+volume export. It failed after USB storage was turned off: Rockbox overwrote a
+user-selected SNAZZ3 config with MacClassic, then the second USB cycle entered a
+Rockbox/database recovery relaunch loop. Testing stopped before Volume Up and
+both-volume routes. Read-only evidence and diagnosis are recorded in
+`00_project_docs/Y2_V40_PHYSICAL_USB_FAILURE_AND_V41_PLAN.md`.
+
+V41 addresses the two confirmed faults and limits the effect of any remaining native
+process loss:
+
+- only an outdated Y2-generated config is upgraded; a user-managed Rockbox config is
+  never replaced by the Y2 MacClassic default;
+- automatic tagcache updates are off in new/upgraded Y2 defaults;
+- an empty 12-byte-or-smaller `database_tmp.tcd` is removed, while a larger temp file
+  containing recoverable data is preserved;
+- storage events are coalesced behind a five-second quiet/readiness gate, internal
+  storage must be mounted/readable/writable, and a previously present microSD is given
+  time to return;
+- `UMS_DISCONNECTED` alone cannot relaunch Rockbox;
+- two rapid unexpected unhealthy Rockbox process replacements hold the black route
+  shield until reboot instead of producing an endless visible loop; and
+- V41 markers include storage-gate, process-health, database-cleanup, and relaunch-guard
+  decisions.
+
+Artifact:
+
+```text
+12_build_outputs/y2-v41-usb-stability.zip
+SHA-256 83D5DB334C569290DA2FF2EEEE13149E6094402352976A1E2FFDC2011B3790E2
+```
+
+Validation:
+
+- V41-specific structural checks: 19/19 pass.
+- Generic Y2 package shape: pass; MT6582/eastaeon82; no Y1 markers.
+- Consecutive deterministic package builds: byte-identical.
+- Changed from V40: `system.img` only.
+- V40 `lk.bin`, boot, recovery, route guards, kernels, logo, boot animation,
+  partition data, cache, userdata, and all 42 native Rockbox libraries are unchanged.
+- The APK compiled and signed with the proven Android 4.4/NDK toolchain; its SHA-256 is
+  `4B928E272A9EFE80BB9D58E309F84CFD34439A23687A7C168B1A9DA003117DA3`.
+- The rebuilt sparse system image contains no FILL chunks and the injected APK/native
+  library dumps exactly match the staged inputs.
+
+Build details and the ordered physical test contract:
+`00_project_docs/Y2_V41_USB_STABILITY_BUILD_AND_TEST.md`.
+
 # 2026-07-16 - V39 Route Matrix Passed; V40 Route Isolation Built
 
 Status: V40 built reproducibly; 32/32 structural checks passed; ready for an explicitly

@@ -1,0 +1,8 @@
+{
+  "build": "y2-v41-usb-stability",
+  "passed": true,
+  "runs": 2,
+  "first_zip_sha256": "83D5DB334C569290DA2FF2EEEE13149E6094402352976A1E2FFDC2011B3790E2",
+  "second_zip_sha256": "83D5DB334C569290DA2FF2EEEE13149E6094402352976A1E2FFDC2011B3790E2",
+  "byte_identical": true
+}

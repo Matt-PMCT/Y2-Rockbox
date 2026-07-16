@@ -48,10 +48,10 @@ Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
 Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
-Current package candidate: 12_build_outputs/y2-v40-route-isolation.zip
-Current candidate SHA-256: B232D654E0A6AF28671F3926426678B05BD43C91623BC0A2E8DB36D377B9729B
-Latest physical baseline: V39 proved stock/Rockbox/Boot Settings/fastboot routes; Innioasis scan/status overlays and paused-task USB return remained
-V40 scope: route-only root guard for com.innioasis.y2 plus reliable Rockbox foreground return; logo and boot animation unchanged
+Current package candidate: 12_build_outputs/y2-v41-usb-stability.zip
+Current candidate SHA-256: 83D5DB334C569290DA2FF2EEEE13149E6094402352976A1E2FFDC2011B3790E2
+Latest physical baseline: V40 proved clean no-key stock, Volume Down Rockbox, and USB export, but failed theme persistence and the second USB remount with a database/process relaunch loop
+V41 scope: preserve user configs, disable default automatic tagcache updates, gate USB return on stable storage, clean only empty database temp headers, and stop rapid relaunch loops; all V40 route images, LK mapping, branding, and native Rockbox libraries remain unchanged
 ```
 
 Keycodes to target:

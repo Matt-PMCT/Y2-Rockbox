@@ -2,6 +2,45 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-16 - V41 USB/Theme Stability Is the Next Physical Candidate
+
+Status: built twice reproducibly; 19/19 structural checks passed; physical test pending
+
+Completed:
+
+- Stopped V40 testing safely after the second USB return produced a Rockbox/database
+  relaunch loop.
+- Proved V40's route isolation worked for no-key stock and Volume Down Rockbox, with no
+  language chooser, stock root UI, scan/rescan popup, or stock status-strip artifact.
+- Identified and fixed the exact theme-reset defect: Rockbox-owned `config.cfg` files
+  are no longer mistaken for outdated Y2 defaults.
+- Disabled automatic tagcache updates in the Y2 default and added conservative cleanup
+  for empty temp headers while preserving payload-bearing temp databases.
+- Added a five-second quiet/readiness gate for USB return and removed
+  `UMS_DISCONNECTED` as a standalone return signal.
+- Added a same-boot rapid-relaunch circuit breaker and richer V41 evidence markers.
+- Preserved every V40 firmware file except `system.img` and kept all 42 native Rockbox
+  libraries byte-identical.
+- Built `12_build_outputs/y2-v41-usb-stability.zip` with SHA-256
+  `83D5DB334C569290DA2FF2EEEE13149E6094402352976A1E2FFDC2011B3790E2`.
+
+Next:
+
+1. Flash V41 with the same proven complete-ZIP `Download Only` workflow. Never use
+   `Format All`.
+2. Prove no-key stock, then Volume Down Rockbox with no overlays or database prompt.
+3. Select SNAZZ3, wait 30 seconds, and run two USB enable/disable cycles.
+4. Require one stable Rockbox return per cycle, no database prompt, and persistent
+   SNAZZ3 configuration. Allow roughly 5-15 seconds for the deliberate remount gate.
+5. Safely eject/disable, unplug only after Rockbox returns, and require Rockbox to remain
+   foreground.
+6. If the focused USB test passes, complete Volume Up Boot Settings, final no-key stock,
+   and both-volume fastboot checks.
+7. After the route/USB baseline passes, continue the pre-release USB theme-installation
+   workflow, then Bluetooth, Wi-Fi, FM radio, and centre-press wake investigations.
+
+Test details: `00_project_docs/Y2_V41_USB_STABILITY_BUILD_AND_TEST.md`.
+
 ## 2026-07-16 - V40 Route Isolation Is the Next Physical Candidate
 
 Status: built twice reproducibly; 32/32 structural checks passed; physical test pending

@@ -1,0 +1,132 @@
+{
+  "build": "y2-v41-usb-stability",
+  "passed": true,
+  "check_count": 19,
+  "zip_sha256": "83D5DB334C569290DA2FF2EEEE13149E6094402352976A1E2FFDC2011B3790E2",
+  "apk_sha256": "4B928E272A9EFE80BB9D58E309F84CFD34439A23687A7C168B1A9DA003117DA3",
+  "system_sha256": "D6D53403A928964375A48A75C3C3E27295A982A4313C1005641FCA400DAD26C0",
+  "boot_sha256": "1287BA77FE4E911CF47835032F0923E1E8623FC50369704E2F6DA955A7884940",
+  "recovery_sha256": "6DADE7420DE44FBBD06444DB1C2A24D1D9D927FAD3E21A8EC1DA961FDBFB5AA3",
+  "checks": {
+    "zip_integrity": {
+      "passed": true,
+      "detail": {
+        "bad_member": null
+      }
+    },
+    "zip_members": {
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "zip_members_match_output": {
+      "passed": true,
+      "detail": "all ZIP members exactly match the output directory"
+    },
+    "only_system_changed_from_v40": {
+      "passed": true,
+      "detail": [
+        "system.img"
+      ]
+    },
+    "all_other_firmware_exact_v40": {
+      "passed": true,
+      "detail": [
+        "EBR1",
+        "EBR2",
+        "MBR",
+        "MT6582_Android_scatter.txt",
+        "boot.img",
+        "cache.img",
+        "lk.bin",
+        "logo.bin",
+        "preloader_eastaeon82_wet_kk.bin",
+        "recovery.img",
+        "secro.img",
+        "userdata.img"
+      ]
+    },
+    "boot_recovery_fit_partitions": {
+      "passed": true,
+      "detail": {
+        "boot": 5797888,
+        "recovery": 5789696,
+        "partition": 16777216
+      }
+    },
+    "system_matches_verified_v41_build": {
+      "passed": true,
+      "detail": "D6D53403A928964375A48A75C3C3E27295A982A4313C1005641FCA400DAD26C0"
+    },
+    "system_sparse_no_fill_chunks": {
+      "passed": true,
+      "detail": {
+        "chunk_counts": {
+          "0xcac1": 137,
+          "0xcac3": 63
+        },
+        "block_size": 4096,
+        "total_chunks": 200
+      }
+    },
+    "injected_apk_dump_exact": {
+      "passed": true,
+      "detail": "4B928E272A9EFE80BB9D58E309F84CFD34439A23687A7C168B1A9DA003117DA3"
+    },
+    "native_libraries_exact_v40": {
+      "passed": true,
+      "detail": {
+        "library_count": 42
+      }
+    },
+    "apk_route_shield_preserved": {
+      "passed": true,
+      "detail": {
+        "home_category_count": 1,
+        "priority_1000": true
+      }
+    },
+    "apk_v41_stability_markers": {
+      "passed": true,
+      "detail": [
+        "y2_rockbox_v41_usb_stability_marker.txt",
+        "RelaunchGuard:block reason=rapid-process-loss",
+        "DatabaseGuard: action=delete-empty-temp",
+        "org.rockbox.y2.CANCEL_USB_RETURN",
+        "scheduled stable USB return",
+        "activity-storage-gate",
+        "native-main-alive-20s"
+      ]
+    },
+    "apk_v40_marker_replaced": {
+      "passed": true,
+      "detail": "V41 uses a distinct evidence marker"
+    },
+    "user_config_ownership_contract": {
+      "passed": true,
+      "detail": "only outdated Y2-generated config/shortcut files are rewritten"
+    },
+    "default_tagcache_autoupdate_disabled": {
+      "passed": true,
+      "detail": "new or upgraded Y2 defaults do not start a background scan"
+    },
+    "empty_database_temp_only_contract": {
+      "passed": true,
+      "detail": "payload-bearing tagcache temp files are preserved; header-only files are removed"
+    },
+    "stable_storage_return_contract": {
+      "passed": true,
+      "detail": "hold broadcasts cancel return; mounted/scanner events use a five-second quiet gate"
+    },
+    "rapid_relaunch_circuit_breaker_contract": {
+      "passed": true,
+      "detail": "two rapid unhealthy process replacements hold the same-boot black shield"
+    },
+    "manifest_hashes_match": {
+      "passed": true,
+      "detail": "all firmware hashes match the V41 manifest"
+    }
+  }
+}
