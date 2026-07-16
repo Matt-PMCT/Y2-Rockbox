@@ -16,14 +16,14 @@ These items are intentionally separate from the current boot-route and baseline-
 
 | Feature | Priority | Current position | Next milestone |
 | --- | --- | --- | --- |
-| USB access from the Rockbox route and user-installed themes | Release gate | V41 retained the theme/database fixes but failed before Rockbox USB testing because stale return state blocked the next cold Rockbox boot and stock sleep/USB became unreliable. V42 scopes return state to the current Rockbox boot/session; physical validation is pending. | First pass stock sleep/USB and cold Rockbox gates on V42, then pass two Rockbox USB cycles with SNAZZ3 preserved before copying a new theme. |
+| USB access from the Rockbox route and user-installed themes | Release gate | V42 proved one Rockbox USB export/return but was stopped when stock sleep/wake failed after the Rockbox transition. V43 preserves the USB/theme safeguards while isolating stock display power and Rockbox restoration. | First pass all V43 stock/Rockbox power gates, then pass two Rockbox USB cycles with SNAZZ3 preserved before copying a new theme. |
 | Bluetooth | Pre-release target, high priority | Firmware contains the Android/MTK Bluetooth stack and settings entry points. End-to-end pairing and audio are not yet proven. | Open Bluetooth settings from Rockbox, pair an audio device, and validate A2DP plus media controls. |
 | Wi-Fi | Pre-release target | Firmware contains Wi-Fi settings, permissions, firmware, and MTK configuration. Physical Wi-Fi operation is not yet proven. | Open Wi-Fi settings from Rockbox, scan, join a network, obtain an address, reconnect, and test suspend/resume. |
 | FM radio | Pre-release target | Firmware contains the FM app, MT6627 configuration/firmware, libraries, and launcher references. Physical tuning and audio routing are not yet proven. | Launch the stock FM activity, tune/seek, and validate antenna and audio behavior. |
 | Centre press to wake screen | Pre-release target | Centre works as select while awake. Delivery of the centre event while the display is off is not yet known. | Capture the real input event with the display off, then implement wake without also selecting an item. |
 | Power button hold/lock and wheel unlock | Optional polish | Design recorded; real power/wheel input behavior still needs validation. | Probe the event stream and prototype an app-level lock. |
 | Volume long-press track skip | Optional polish | Design recorded; repeat/long-press behavior still needs validation. | Probe repeat events and preserve short-press volume behavior. |
-| Route-specific Rockbox boot logo/GIF | Optional polish | Fastboot already avoids the Android branding because it stays in LK. V42 intentionally leaves `logo.bin` and Android boot animation unchanged while route/USB stability is tested. | After V42 passes, map which branding layer can vary by the LK-selected init route, then add a Rockbox image/animation without changing stock or fastboot recovery behavior. |
+| Route-specific Rockbox boot logo/GIF | Optional polish | Fastboot already avoids the Android branding because it stays in LK. V43 intentionally leaves `logo.bin` and Android boot animation unchanged while route/power/USB stability is tested. | After V43 passes, map which branding layer can vary by the LK-selected init route, then add a Rockbox image/animation without changing stock or fastboot recovery behavior. |
 
 ## Working and Branching Rules
 
@@ -97,9 +97,12 @@ Primary Y1 references:
   removes only empty tagcache temp headers, waits for a quiet/readable remount, and holds
   the black route shield after repeated unexpected process loss. Its physical test failed
   before USB because its return state leaked across routes/boots.
-- V42 retains those theme/database safeguards but makes return handling current-boot,
-  Rockbox-route, and native-session-only. It must first pass stock sleep/USB and cold
-  Rockbox launch gates, then two clean USB cycles before the full theme-copy workflow.
+- V42 retained those theme/database safeguards, made return handling current-boot,
+  Rockbox-route, and native-session-only, and physically passed one USB return. It then
+  failed stock sleep/wake after the Rockbox transition.
+- V43 retains the proven V42 USB/theme behavior while removing app-forced wake flags,
+  implicit service restoration, and unguarded Rockbox task re-entry. It must pass the
+  stock/Rockbox power gates before two clean USB cycles and the full theme-copy workflow.
 
 Related Y2 notes:
 
@@ -118,7 +121,7 @@ Related Y2 notes:
 
 ### Current release-gate sequence
 
-1. Pass the V42 stock-isolation and cold Rockbox boot gates.
+1. Pass the V43 stock-power, cold Rockbox, post-Rockbox stock, and restart gates.
 2. Confirm SNAZZ3 remains active after each of two USB enable/disable cycles and after a
    reboot into Rockbox.
 3. Mount the internal volume on the host, merge a complete compatible `.rockbox` theme

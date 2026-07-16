@@ -2,6 +2,53 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-16 - V42 Stock Power Failure; V43 Built
+
+Status: V42 failed physical acceptance; V43 built reproducibly; 31/31 dedicated
+structural checks passed; staged physical test pending
+
+V42 fixed the preceding cold Rockbox storage failure. Its first no-key stock boot,
+Volume Down Rockbox boot, Rockbox sleep/wake, and first USB return all worked. After the
+Rockbox transition and restart into stock, however, short power no longer slept or woke
+the display. A later full power-off and no-key stock boot loaded the stock UI but still
+failed sleep/wake. Testing stopped before SNAZZ3, a second USB cycle, Volume Up, or
+FASTBOOT.
+
+The V43 audit found no Java wake lock, global display-timeout write, or Java power-key
+handler. It did find all remaining app wake/restoration risks:
+
+- RockboxActivity acquired `SHOW_WHEN_LOCKED` and `TURN_SCREEN_ON` at create and resume,
+  did not clear them, and did not recheck the route on resume;
+- the firmware HOME shield could acquire the same flags before route dispatch; and
+- RockboxService was sticky and eligible for implicit Android restoration.
+
+V43 removes window-wake acquisition, clears all wake/keep-screen flags throughout the
+two activity lifecycles, rechecks route authority on every Rockbox re-entry, makes the
+service non-sticky, and explicitly blocks/cancels/stops Rockbox when dispatching stock.
+The stock activity is started before stopping a surviving Rockbox service because the
+legacy native-unload path exits the Rockbox app process.
+
+Artifact:
+
+```text
+12_build_outputs/y2-v43-stock-power-isolation.zip
+SHA-256 D24D9887397A822BDD1616DB565DA8D4F9346C46BE11DC261A59BC71F0DD131E
+```
+
+Validation:
+
+- V43-specific structural checks: 31/31 pass.
+- Generic Y2 package shape: pass; MT6582/eastaeon82; no Y1 markers.
+- Consecutive deterministic package builds: byte-identical.
+- Changed from V42: `system.img` only.
+- Boot/recovery route guards and every other V42 firmware file are exact copies.
+- All 42 native Rockbox libraries are byte-identical to V42.
+- APK SHA-256:
+  `9968266FE855059531EA31D868C96BB073DBACD9DCF53AD057482B486B8FCC06`.
+
+Physical result, audit, V43 design, and staged test:
+`00_project_docs/Y2_V42_PHYSICAL_STOCK_POWER_FAILURE_AND_V43_BUILD.md`.
+
 # 2026-07-16 - V41 Cold-Boot/Stock Regression; V42 Built
 
 Status: V41 failed physical acceptance; V42 built reproducibly; 22/22 dedicated

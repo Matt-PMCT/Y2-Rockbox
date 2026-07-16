@@ -2,6 +2,44 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-16 - V43 Stock Power Isolation Is the Next Candidate
+
+Status: built twice reproducibly; 31/31 structural checks passed; physical test pending
+
+Completed:
+
+- Stopped V42 after its initial stock/Rockbox/USB checks passed but stock power-button
+  sleep/wake failed after the Rockbox transition and again after a full no-key boot.
+- Audited Android Java and hosted paths for wake locks, screen-timeout writes, power-key
+  handlers, window flags, service restoration, HOME routing, and delayed launch work.
+- Removed every Rockbox-app acquisition of `TURN_SCREEN_ON`, `SHOW_WHEN_LOCKED`, and
+  `KEEP_SCREEN_ON`; both Rockbox and the HOME shield now clear those flags.
+- Added route authority checks to Rockbox storage wait, service start, new-intent, and
+  resume paths so a restored task finishes on stock.
+- Changed RockboxService from sticky to non-sticky.
+- Added ordered stock cleanup: block launch, cancel delayed work, start stock, then stop
+  an existing Rockbox runtime.
+- Preserved the V42 USB-session fix, V41 theme/database work, V40 route guards, all
+  boot-critical files, and all 42 native Rockbox libraries.
+- Built `12_build_outputs/y2-v43-stock-power-isolation.zip` with SHA-256
+  `D24D9887397A822BDD1616DB565DA8D4F9346C46BE11DC261A59BC71F0DD131E`.
+
+Next, in strict gates:
+
+1. Flash the complete V43 ZIP with the proven `Download Only` workflow. Never use
+   `Format All`.
+2. Prove stock across an initial boot, a full power-off/no-key boot, three sleep/wake
+   cycles on each, and one complete stock USB cycle.
+3. Cold boot Volume Down, require stable Rockbox for 60 seconds, and run three Rockbox
+   sleep/wake cycles.
+4. Power off fully, no-key boot stock, and repeat three sleep/wake cycles. This is the
+   direct V42 regression gate.
+5. Prove the stock Restart path and another three sleep/wake cycles.
+6. Only then select SNAZZ3 and run two complete Rockbox USB enable/disable cycles.
+7. Re-prove stock sleep/wake after USB, then test Volume Up and both-volume FASTBOOT.
+
+Test details: `00_project_docs/Y2_V42_PHYSICAL_STOCK_POWER_FAILURE_AND_V43_BUILD.md`.
+
 ## 2026-07-16 - V42 Boot-Scoped USB State Is the Next Candidate
 
 Status: built twice reproducibly; 22/22 structural checks passed; physical test pending

@@ -48,10 +48,10 @@ Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
 Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
-Current package candidate: 12_build_outputs/y2-v42-boot-scoped-usb.zip
-Current candidate SHA-256: EB7851903E8C6AA752364AF9E82CB580F23ED0CDFE249785D65AA87A4BC48E3A
-Latest physical baseline: V41 first booted stock, then failed cold Volume Down with Storage is not ready for Rockbox and left stock sleep/USB unreliable; official-stock restore was chosen
-V42 scope: make USB return state current-boot, Rockbox-route, and native-session-only; ignore cold/stock media broadcasts; remove stock TURN_SCREEN_ON; retain V41 theme/database fixes and unchanged V40/V41 boot-critical payloads
+Current package candidate: 12_build_outputs/y2-v43-stock-power-isolation.zip
+Current candidate SHA-256: D24D9887397A822BDD1616DB565DA8D4F9346C46BE11DC261A59BC71F0DD131E
+Latest physical baseline: V42 passed initial stock, Rockbox, Rockbox sleep/wake, and one USB return; after the Rockbox transition, stock sleep/wake failed after restart and again after a full no-key boot
+V43 scope: remove all Rockbox-app wake flag acquisition; route-guard every Rockbox task re-entry; make RockboxService non-sticky; explicitly clean up Rockbox on stock; retain V42 USB state scoping and unchanged V42 boot-critical/native payloads
 ```
 
 Keycodes to target:

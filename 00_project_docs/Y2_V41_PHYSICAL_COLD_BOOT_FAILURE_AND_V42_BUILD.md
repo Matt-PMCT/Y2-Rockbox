@@ -6,7 +6,25 @@ Date: 2026-07-16 (Australia/Sydney)
 
 V41 failed physical acceptance and must not be flashed or tested further. The user chose
 to restore official stock using the proven recovery workflow. V42 is an offline-built,
-not-yet-flashed candidate focused on boot/route isolation before USB is retested.
+physically rejected build. Its boot-scoped USB fix worked, but stock power-button
+sleep/wake failed after the Rockbox transition. V43 supersedes it.
+
+## V42 Physical Result
+
+| Step | Result | Observation |
+| --- | --- | --- |
+| Flash V42 complete ZIP | Pass | Proven Download Only workflow; no flash error. |
+| First no-key stock boot | Pass | Stock root UI loaded; power sleep/wake worked. |
+| Cold Volume Down Rockbox boot | Pass | Rockbox loaded without storage error or stock overlays; sleep/wake worked. |
+| First Rockbox USB cycle | Pass | Volumes mounted and Rockbox returned after storage was disabled. |
+| Restart to stock | Fail acceptance | Stock loaded, but short power press no longer slept or woke the display. |
+| Full power-off, no-key stock boot | Fail acceptance | Stock loaded again and power sleep/wake still did not work. |
+| SNAZZ3/two-cycle and route tests | Stopped | Theme persistence, second cycle, Volume Up, and FASTBOOT were not tested. |
+
+This proves that V42 fixed the V41 cold Rockbox storage failure, but did not isolate
+stock display-power behavior after a Rockbox session. No V42 marker was captured before
+testing stopped, so the precise runtime sequence remains an inference from the physical
+transition and source audit rather than a marker-proven cause.
 
 ## V41 Physical Result
 

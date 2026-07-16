@@ -6,8 +6,8 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 
 ## Current Status
 
-- Current physical-test candidate: `12_build_outputs/y2-v42-boot-scoped-usb.zip`,
-  SHA-256 `EB7851903E8C6AA752364AF9E82CB580F23ED0CDFE249785D65AA87A4BC48E3A`.
+- Current physical-test candidate: `12_build_outputs/y2-v43-stock-power-isolation.zip`,
+  SHA-256 `D24D9887397A822BDD1616DB565DA8D4F9346C46BE11DC261A59BC71F0DD131E`.
 - V39 physically proved all four firmware-owned paths: no key to stock, Volume Down to
   Rockbox, Volume Up to Boot Settings, and both volume buttons to LK fastboot.
 - V40 physically proved clean no-key stock, Volume Down Rockbox, and USB export, but
@@ -16,13 +16,16 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - V41 physically failed before USB retesting: its first stock boot worked, but the next
   cold Volume Down boot timed out with `Storage is not ready for Rockbox`; stock sleep
   and USB control were then unreliable. Testing stopped and official stock was restored.
-- V42 clears stale return state per fixed-route boot, ignores storage broadcasts outside
-  Rockbox, requires native Rockbox to start before USB export can arm a return, ignores
-  ordinary cold mounted events, and removes stock `TURN_SCREEN_ON` behavior.
-- V42 passed 22/22 structural checks and reproduced byte-for-byte. It changes only
-  `system.img` from V41; all boot-critical files and 42 native libraries remain exact.
-- Ordered V42 test instructions are in
-  [Y2_V41_PHYSICAL_COLD_BOOT_FAILURE_AND_V42_BUILD.md](00_project_docs/Y2_V41_PHYSICAL_COLD_BOOT_FAILURE_AND_V42_BUILD.md).
+- V42 fixed the cold Rockbox storage failure and passed its first Rockbox USB return,
+  but stock short-power sleep/wake failed after the Rockbox transition and again after
+  a full no-key stock boot. Testing stopped before the remaining routes.
+- V43 removes all Rockbox-app display-wake flag acquisition, makes RockboxService
+  non-sticky, rechecks firmware authority whenever Rockbox is re-entered, and performs
+  explicit stock-route cleanup while retaining V42's USB-session fix.
+- V43 passed 31/31 structural checks and reproduced byte-for-byte. It changes only
+  `system.img` from V42; all boot-critical files and 42 native libraries remain exact.
+- Ordered V43 test instructions are in
+  [Y2_V42_PHYSICAL_STOCK_POWER_FAILURE_AND_V43_BUILD.md](00_project_docs/Y2_V42_PHYSICAL_STOCK_POWER_FAILURE_AND_V43_BUILD.md).
 
 - Y1 Rockbox Android fork has been added as a shallow submodule under `11_rockbox_android/rockbox-y1`.
 - Y1 Android source hazards are documented: root calls, HOME intent, Y1-specific keycode swaps, and `/sdcard/.rockbox` assumptions.
@@ -83,6 +86,7 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - V40 physical USB failure diagnosis: [00_project_docs/Y2_V40_PHYSICAL_USB_FAILURE_AND_V41_PLAN.md](00_project_docs/Y2_V40_PHYSICAL_USB_FAILURE_AND_V41_PLAN.md)
 - V41 build and physical test contract: [00_project_docs/Y2_V41_USB_STABILITY_BUILD_AND_TEST.md](00_project_docs/Y2_V41_USB_STABILITY_BUILD_AND_TEST.md)
 - V41 cold-boot failure and V42 build/test contract: [00_project_docs/Y2_V41_PHYSICAL_COLD_BOOT_FAILURE_AND_V42_BUILD.md](00_project_docs/Y2_V41_PHYSICAL_COLD_BOOT_FAILURE_AND_V42_BUILD.md)
+- V42 stock-power failure and V43 build/test contract: [00_project_docs/Y2_V42_PHYSICAL_STOCK_POWER_FAILURE_AND_V43_BUILD.md](00_project_docs/Y2_V42_PHYSICAL_STOCK_POWER_FAILURE_AND_V43_BUILD.md)
 - Codex working instructions: [CODEX.md](CODEX.md)
 - Original handoff copy: [00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md](00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md)
 

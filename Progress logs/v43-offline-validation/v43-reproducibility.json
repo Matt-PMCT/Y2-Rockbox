@@ -1,0 +1,8 @@
+{
+  "build": "y2-v43-stock-power-isolation",
+  "passed": true,
+  "runs": 2,
+  "first_zip_sha256": "D24D9887397A822BDD1616DB565DA8D4F9346C46BE11DC261A59BC71F0DD131E",
+  "second_zip_sha256": "D24D9887397A822BDD1616DB565DA8D4F9346C46BE11DC261A59BC71F0DD131E",
+  "byte_identical": true
+}
