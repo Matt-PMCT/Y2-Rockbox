@@ -1,0 +1,144 @@
+{
+  "build": "y2-v42-boot-scoped-usb",
+  "passed": true,
+  "check_count": 22,
+  "zip_sha256": "EB7851903E8C6AA752364AF9E82CB580F23ED0CDFE249785D65AA87A4BC48E3A",
+  "apk_sha256": "4CA3BFA799449CB5A30D7DC652DD269A9723CE47868E74C779C2736A352B36BD",
+  "system_sha256": "D3D406C4839F48680C792E31B114384BF1CAE6BFA28B91DC3763A6FA761C4D4F",
+  "boot_sha256": "1287BA77FE4E911CF47835032F0923E1E8623FC50369704E2F6DA955A7884940",
+  "recovery_sha256": "6DADE7420DE44FBBD06444DB1C2A24D1D9D927FAD3E21A8EC1DA961FDBFB5AA3",
+  "checks": {
+    "zip_integrity": {
+      "passed": true,
+      "detail": {
+        "bad_member": null
+      }
+    },
+    "zip_members": {
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "zip_members_match_output": {
+      "passed": true,
+      "detail": "all ZIP members exactly match the output directory"
+    },
+    "only_system_changed_from_v41": {
+      "passed": true,
+      "detail": [
+        "system.img"
+      ]
+    },
+    "all_other_firmware_exact_v41": {
+      "passed": true,
+      "detail": [
+        "EBR1",
+        "EBR2",
+        "MBR",
+        "MT6582_Android_scatter.txt",
+        "boot.img",
+        "cache.img",
+        "lk.bin",
+        "logo.bin",
+        "preloader_eastaeon82_wet_kk.bin",
+        "recovery.img",
+        "secro.img",
+        "userdata.img"
+      ]
+    },
+    "boot_recovery_fit_partitions": {
+      "passed": true,
+      "detail": {
+        "boot": 5797888,
+        "recovery": 5789696,
+        "partition": 16777216
+      }
+    },
+    "system_matches_verified_v42_build": {
+      "passed": true,
+      "detail": "D3D406C4839F48680C792E31B114384BF1CAE6BFA28B91DC3763A6FA761C4D4F"
+    },
+    "system_sparse_no_fill_chunks": {
+      "passed": true,
+      "detail": {
+        "chunk_counts": {
+          "0xcac1": 137,
+          "0xcac3": 63
+        },
+        "block_size": 4096,
+        "total_chunks": 200
+      }
+    },
+    "injected_apk_dump_exact": {
+      "passed": true,
+      "detail": "4CA3BFA799449CB5A30D7DC652DD269A9723CE47868E74C779C2736A352B36BD"
+    },
+    "native_libraries_exact_v41": {
+      "passed": true,
+      "detail": {
+        "library_count": 42
+      }
+    },
+    "apk_route_shield_preserved": {
+      "passed": true,
+      "detail": {
+        "home_category_count": 1,
+        "priority_1000": true
+      }
+    },
+    "apk_v42_boot_scope_markers": {
+      "passed": true,
+      "detail": [
+        "y2_rockbox_v42_boot_scoped_usb_marker.txt",
+        "BootState:beginFirmwareRouteSession",
+        "action=clear-stale-usb-return",
+        "rockboxUsbSessionReady",
+        "ignore mounted event without USB return",
+        "neutral UMS_DISCONNECTED",
+        "native-main-begin"
+      ]
+    },
+    "apk_v41_marker_replaced": {
+      "passed": true,
+      "detail": "V42 uses a distinct evidence marker"
+    },
+    "firmware_boot_clears_stale_usb_state": {
+      "passed": true,
+      "detail": "kernel boot ID plus boot-time fallback bound state; each new route/boot clears V41 USB return before RockboxActivity"
+    },
+    "stock_and_settings_storage_isolation": {
+      "passed": true,
+      "detail": "non-Rockbox routes return before marker-file access, state mutation, or service launch"
+    },
+    "rockbox_session_eligibility_contract": {
+      "passed": true,
+      "detail": "only a current Rockbox session that reached native main may arm USB return"
+    },
+    "cold_mount_cannot_launch_rockbox": {
+      "passed": true,
+      "detail": "ordinary mounted/scanner broadcasts are ignored without a pending USB export"
+    },
+    "ums_disconnected_is_neutral": {
+      "passed": true,
+      "detail": "UMS_DISCONNECTED alone neither launches nor cancels a mounted return candidate"
+    },
+    "stock_home_does_not_force_screen_on": {
+      "passed": true,
+      "detail": "the route shield requests TURN_SCREEN_ON only for non-stock routes"
+    },
+    "v41_theme_and_database_fixes_preserved": {
+      "passed": true,
+      "detail": "V42 retains user-config ownership and conservative tagcache-temp handling"
+    },
+    "v41_relaunch_guard_preserved": {
+      "passed": true,
+      "detail": "the bounded same-boot rapid-process-loss guard remains present"
+    },
+    "manifest_hashes_match": {
+      "passed": true,
+      "detail": "all firmware hashes match the V42 manifest"
+    }
+  }
+}

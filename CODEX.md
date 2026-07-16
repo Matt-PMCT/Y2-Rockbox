@@ -48,10 +48,10 @@ Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
 Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
-Current package candidate: 12_build_outputs/y2-v41-usb-stability.zip
-Current candidate SHA-256: 83D5DB334C569290DA2FF2EEEE13149E6094402352976A1E2FFDC2011B3790E2
-Latest physical baseline: V40 proved clean no-key stock, Volume Down Rockbox, and USB export, but failed theme persistence and the second USB remount with a database/process relaunch loop
-V41 scope: preserve user configs, disable default automatic tagcache updates, gate USB return on stable storage, clean only empty database temp headers, and stop rapid relaunch loops; all V40 route images, LK mapping, branding, and native Rockbox libraries remain unchanged
+Current package candidate: 12_build_outputs/y2-v42-boot-scoped-usb.zip
+Current candidate SHA-256: EB7851903E8C6AA752364AF9E82CB580F23ED0CDFE249785D65AA87A4BC48E3A
+Latest physical baseline: V41 first booted stock, then failed cold Volume Down with Storage is not ready for Rockbox and left stock sleep/USB unreliable; official-stock restore was chosen
+V42 scope: make USB return state current-boot, Rockbox-route, and native-session-only; ignore cold/stock media broadcasts; remove stock TURN_SCREEN_ON; retain V41 theme/database fixes and unchanged V40/V41 boot-critical payloads
 ```
 
 Keycodes to target:

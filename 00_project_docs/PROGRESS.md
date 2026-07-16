@@ -2,6 +2,58 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-16 - V41 Cold-Boot/Stock Regression; V42 Built
+
+Status: V41 failed physical acceptance; V42 built reproducibly; 22/22 dedicated
+structural checks passed; staged physical recovery test pending
+
+V41's first no-key boot reached the stock root UI normally. The following cold Volume
+Down boot showed a black screen after the Innioasis splash and eventually displayed
+`Storage is not ready for Rockbox.` Rockbox never started. After rebooting stock, the
+short power press no longer slept the screen and the normal USB-storage control failed
+to appear reliably. Host inspection found neither ADB nor mounted storage volumes. The
+test stopped and the user restored official stock with the proven recovery workflow.
+
+The exact V41 Rockbox error is explained by its new persistent USB-return state:
+
+- the storage receiver mutated Rockbox return state on every firmware route;
+- normal media unmount/eject/shared broadcasts could arm `usbReturnPending` even before
+  a Rockbox session existed;
+- that state was not cleared at the next fixed-route cold boot; and
+- RockboxActivity therefore applied the USB quiet-return gate to an ordinary Volume
+  Down startup and timed out after 20 attempts.
+
+V42 makes that state both boot-scoped and route-scoped:
+
+- every new fixed firmware-route session clears stale USB-return state exactly once;
+- the kernel boot ID is the primary boundary, with a boot-time signature fallback;
+- stock and Boot Settings storage broadcasts return before changing Rockbox state or
+  starting the USB-return service;
+- a Rockbox session must reach native main before media export can arm a return;
+- mounted/scanner broadcasts are ignored unless a genuine Rockbox USB return is pending;
+- `UMS_DISCONNECTED` is neutral and cannot cancel a valid mounted return candidate; and
+- the firmware HOME shield no longer requests `TURN_SCREEN_ON` on the stock route.
+
+Artifact:
+
+```text
+12_build_outputs/y2-v42-boot-scoped-usb.zip
+SHA-256 EB7851903E8C6AA752364AF9E82CB580F23ED0CDFE249785D65AA87A4BC48E3A
+```
+
+Validation:
+
+- V42-specific structural checks: 22/22 pass.
+- Generic Y2 package shape: pass; MT6582/eastaeon82; no Y1 markers.
+- Consecutive deterministic package builds: byte-identical.
+- Changed from V41: `system.img` only.
+- All other V41 firmware files and all 42 native Rockbox libraries are unchanged.
+- APK SHA-256:
+  `4CA3BFA799449CB5A30D7DC652DD269A9723CE47868E74C779C2736A352B36BD`.
+
+Physical result and V42 build/test details:
+`00_project_docs/Y2_V41_PHYSICAL_COLD_BOOT_FAILURE_AND_V42_BUILD.md`.
+
 # 2026-07-16 - V40 USB Failure Diagnosed; V41 USB Stability Built
 
 Status: V41 built reproducibly; 19/19 dedicated structural checks passed; ready for

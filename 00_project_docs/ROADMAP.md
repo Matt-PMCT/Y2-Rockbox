@@ -2,6 +2,43 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-16 - V42 Boot-Scoped USB State Is the Next Candidate
+
+Status: built twice reproducibly; 22/22 structural checks passed; physical test pending
+
+Completed:
+
+- Stopped V41 after a clean stock boot was followed by a Volume Down
+  `Storage is not ready for Rockbox` failure and then unreliable stock sleep/USB.
+- Isolated the cold Rockbox failure to persistent, route-agnostic V41 USB-return state.
+- Added one firmware-session boundary per physical boot/route and cleared stale return
+  state before RockboxActivity can evaluate its storage gate.
+- Made non-Rockbox storage broadcasts side-effect-free for Rockbox routing.
+- Required a Rockbox session to reach native main before any USB export can arm an
+  automatic return.
+- Made ordinary mounted broadcasts and `UMS_DISCONNECTED` unable to manufacture or
+  cancel a return transition.
+- Removed the stock route's firmware-shield `TURN_SCREEN_ON` request.
+- Preserved V41 theme/database safeguards and all V40/V41 boot-critical payloads.
+- Built `12_build_outputs/y2-v42-boot-scoped-usb.zip` with SHA-256
+  `EB7851903E8C6AA752364AF9E82CB580F23ED0CDFE249785D65AA87A4BC48E3A`.
+
+Next, in strict gates:
+
+1. Prove restored official stock sleeps/wakes and exposes USB storage normally before
+   flashing another prototype.
+2. Flash V42 with the proven complete-ZIP `Download Only` workflow. Never use
+   `Format All`.
+3. Re-prove V42 no-key stock, three sleep/wake cycles, and one complete stock USB cycle.
+4. Only then cold boot Volume Down with no cable and require stable Rockbox for 60
+   seconds with no storage error.
+5. Return to stock and repeat one sleep/wake plus USB-control check to prove route
+   switching did not disturb stock.
+6. Only after those gates pass, select SNAZZ3 and run the two Rockbox USB cycles.
+7. Defer Volume Up and FASTBOOT until the stock/cold-Rockbox/USB gates all pass.
+
+Test details: `00_project_docs/Y2_V41_PHYSICAL_COLD_BOOT_FAILURE_AND_V42_BUILD.md`.
+
 ## 2026-07-16 - V41 USB/Theme Stability Is the Next Physical Candidate
 
 Status: built twice reproducibly; 19/19 structural checks passed; physical test pending

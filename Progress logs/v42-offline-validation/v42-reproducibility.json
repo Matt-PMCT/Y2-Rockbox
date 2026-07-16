@@ -1,0 +1,8 @@
+{
+  "build": "y2-v42-boot-scoped-usb",
+  "passed": true,
+  "runs": 2,
+  "first_zip_sha256": "EB7851903E8C6AA752364AF9E82CB580F23ED0CDFE249785D65AA87A4BC48E3A",
+  "second_zip_sha256": "EB7851903E8C6AA752364AF9E82CB580F23ED0CDFE249785D65AA87A4BC48E3A",
+  "byte_identical": true
+}

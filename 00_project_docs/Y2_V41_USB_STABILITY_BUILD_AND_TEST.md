@@ -4,8 +4,13 @@ Date: 2026-07-16 (Australia/Sydney)
 
 ## Status
 
-V41 is built and has passed offline validation. It has not yet been flashed or tested on
-the physical Y2.
+V41 was built and passed offline validation, then failed physical acceptance.
+
+Physical update: V41 subsequently failed acceptance. Its first no-key stock boot passed,
+but the next cold Volume Down boot timed out with `Storage is not ready for Rockbox`,
+followed by unreliable stock sleep and USB control. Do not flash or continue testing
+V41. It is superseded by V42; see
+`Y2_V41_PHYSICAL_COLD_BOOT_FAILURE_AND_V42_BUILD.md`.
 
 Release artifact:
 
