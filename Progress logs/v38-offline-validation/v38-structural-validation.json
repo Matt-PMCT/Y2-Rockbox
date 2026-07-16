@@ -1,0 +1,133 @@
+{
+  "build": "y2-v38-init-service-name-fix",
+  "passed": true,
+  "check_count": 19,
+  "zip_sha256": "0AB502D65CAAC1C355F9DFE7F6A92362CE5CEA5DDA2BAFC07EF4D3B3A08B2AE4",
+  "boot_sha256": "22BD0264B0DAAAD242D202ECCF498326D9FA5FA1D17CD0FC6AC98DDC515E10F1",
+  "recovery_sha256": "FE6E6A03058B994430461C17975E1D135ED06BD55E797CAB90E370592B7116FA",
+  "checks": {
+    "zip_integrity": {
+      "passed": true,
+      "detail": {
+        "bad_member": null
+      }
+    },
+    "zip_members": {
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "zip_members_match_output": {
+      "passed": true,
+      "detail": "all ZIP members exactly match the output directory"
+    },
+    "only_boot_and_recovery_changed": {
+      "passed": true,
+      "detail": [
+        "boot.img",
+        "recovery.img"
+      ]
+    },
+    "all_other_firmware_exact_v37": {
+      "passed": true,
+      "detail": [
+        "EBR1",
+        "EBR2",
+        "MBR",
+        "MT6582_Android_scatter.txt",
+        "cache.img",
+        "lk.bin",
+        "logo.bin",
+        "preloader_eastaeon82_wet_kk.bin",
+        "secro.img",
+        "system.img",
+        "userdata.img"
+      ]
+    },
+    "mtk_labels_preserved": {
+      "passed": true,
+      "detail": {
+        "boot": "ROOTFS",
+        "recovery": "RECOVERY"
+      }
+    },
+    "kernels_preserved": {
+      "passed": true,
+      "detail": {
+        "boot": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D",
+        "recovery": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D"
+      }
+    },
+    "outer_headers_preserved": {
+      "passed": true,
+      "detail": "addresses, names, command lines, and page sizes match V37"
+    },
+    "boot_cpio_scope": {
+      "passed": true,
+      "detail": [
+        "factory_init.rc"
+      ]
+    },
+    "recovery_cpio_scope": {
+      "passed": true,
+      "detail": [
+        "init.rc"
+      ]
+    },
+    "normal_stock_init_unchanged": {
+      "passed": true,
+      "detail": "67AAF6520CEED03F9B5A853FCFE3C80853E2D5D27A00E69C44037BF62A341C64"
+    },
+    "route_script_unchanged": {
+      "passed": true,
+      "detail": "DBE0A9A6571F355A395629E02B29605E9968228A2A144F068A241EC736F475C7"
+    },
+    "short_settings_service_exact": {
+      "passed": true,
+      "detail": {
+        "name": "y2v38setroute",
+        "length": 13
+      }
+    },
+    "short_rockbox_service_exact": {
+      "passed": true,
+      "detail": {
+        "name": "y2v38rbroute",
+        "length": 12
+      }
+    },
+    "all_target_service_names_within_android44_limit": {
+      "passed": true,
+      "detail": {
+        "limit": 16,
+        "maximum_seen": 15,
+        "v38_names": [
+          "y2v38setroute",
+          "y2v38rbroute"
+        ]
+      }
+    },
+    "rockbox_route_semantics_preserved": {
+      "passed": true,
+      "detail": "recovery init starts the fixed Rockbox route"
+    },
+    "settings_route_semantics_preserved": {
+      "passed": true,
+      "detail": "factory init starts the fixed Settings route"
+    },
+    "images_fit_partitions": {
+      "passed": true,
+      "detail": {
+        "boot": 5795840,
+        "recovery": 5787648,
+        "partition": 16777216
+      }
+    },
+    "manifest_hashes_match": {
+      "passed": true,
+      "detail": "all firmware hashes match the V38 manifest"
+    }
+  }
+}

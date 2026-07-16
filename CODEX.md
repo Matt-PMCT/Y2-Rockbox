@@ -48,8 +48,10 @@ Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
 Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
-Current package candidate: 12_build_outputs/y2-rockbox-system-prototype-rom-v14-landscape.zip
-Known latest blocker: V13 forced portrait, left the stock UI sideways after crash, and used a 320-pixel-wide native framebuffer that conflicted with the existing 480-wide default config
+Current package candidate: 12_build_outputs/y2-v40-route-isolation.zip
+Current candidate SHA-256: B232D654E0A6AF28671F3926426678B05BD43C91623BC0A2E8DB36D377B9729B
+Latest physical baseline: V39 proved stock/Rockbox/Boot Settings/fastboot routes; Innioasis scan/status overlays and paused-task USB return remained
+V40 scope: route-only root guard for com.innioasis.y2 plus reliable Rockbox foreground return; logo and boot animation unchanged
 ```
 
 Keycodes to target:

@@ -2,6 +2,55 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-16 - V39 Route Matrix Passed; V40 Route Isolation Built
+
+Status: V40 built reproducibly; 32/32 structural checks passed; ready for an explicitly
+approved physical flash/test
+
+V39 physically proved all four firmware-owned routes:
+
+```text
+No volume key -> stock Y2 UI
+Volume Down   -> Rockbox
+Volume Up     -> Rockbox Boot Settings
+Both          -> LK FASTBOOT mode
+```
+
+V39's remaining problems were isolated to Innioasis task ownership, not LK route
+selection. The stock package could still show scan/rescan dialogs and a status strip on
+the Rockbox and Settings routes. After USB storage returned, Rockbox stayed alive but
+paused behind the stock task; the launch service incorrectly skipped foregrounding it as
+`already-active`.
+
+V40 adds a root `y2v40routeguard` only to the fixed Rockbox and Settings init paths. It
+force-stops `com.innioasis.y2` without disabling any package. Normal stock `init.rc` is
+byte-identical to V39. The Rockbox storage-return path now always starts the single-task
+Rockbox activity with `NEW_TASK | CLEAR_TOP | SINGLE_TOP`, so an existing runtime is
+brought forward.
+
+Artifact:
+
+```text
+12_build_outputs/y2-v40-route-isolation.zip
+SHA-256 B232D654E0A6AF28671F3926426678B05BD43C91623BC0A2E8DB36D377B9729B
+```
+
+Validation:
+
+- V40-specific checks: 32/32 pass.
+- Generic Y2 package shape: pass; MT6582/eastaeon82; no Y1 markers.
+- Consecutive package builds: byte-identical.
+- Changed from V39: `boot.img`, `recovery.img`, and `system.img` only.
+- Normal stock init, LK/key matrix, kernels, logo, boot animation, V39 USB guard, and all
+  42 native Rockbox libraries are unchanged.
+
+The Innioasis logo/Android boot animation are intentionally unchanged in V40. A
+route-specific Rockbox logo/custom GIF remains deferred until this route-isolation build
+passes physically.
+
+Full results and ordered test contract:
+`00_project_docs/Y2_V39_PHYSICAL_RESULTS_AND_V40_ROUTE_ISOLATION.md`.
+
 # 2026-07-15 - V36 Firmware-Owned Stock/Rockbox/Settings Build Ready
 
 Status: built twice reproducibly; 32/32 structural checks passed; not yet flashed

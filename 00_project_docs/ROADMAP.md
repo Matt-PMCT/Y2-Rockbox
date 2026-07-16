@@ -2,6 +2,39 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-16 - V40 Route Isolation Is the Next Physical Candidate
+
+Status: built twice reproducibly; 32/32 structural checks passed; physical test pending
+
+Completed:
+
+- Physically proved V39 no-key stock, Volume Down Rockbox, Volume Up Boot Settings, and
+  both-volume fastboot routes.
+- Proved V39 direct USB-storage handoff and automatic Rockbox return when storage was
+  turned off.
+- Identified the remaining overlays as `com.innioasis.y2` activity/process behavior.
+- Identified the USB-unplug fallback as a task-foreground bug, not a reboot or route
+  change.
+- Added a root route guard only to the Rockbox and Settings init paths.
+- Changed USB return to bring the existing single-task Rockbox activity forward.
+- Preserved normal stock init, LK, kernels, logo, boot animation, V39 USB guard, and the
+  native Rockbox payload.
+- Built `12_build_outputs/y2-v40-route-isolation.zip` with SHA-256
+  `B232D654E0A6AF28671F3926426678B05BD43C91623BC0A2E8DB36D377B9729B`.
+
+Next:
+
+1. Flash V40 only with explicit approval and the proven Download Only workflow.
+2. Prove no-key stock first.
+3. Prove Volume Down reaches stable Rockbox with no Innioasis scan/status/root overlay.
+4. Exercise USB enable, disable, repeat, and unplug; Rockbox must return/remain foreground.
+5. Prove Volume Up Boot Settings has no Innioasis overlays.
+6. Re-prove no-key stock, then both-volume fastboot.
+7. Only after V40 passes, investigate route-specific Rockbox logo/boot animation and the
+   later custom GIF.
+
+Test details: `00_project_docs/Y2_V39_PHYSICAL_RESULTS_AND_V40_ROUTE_ISOLATION.md`.
+
 ## 2026-07-14 - V15 Readable Dual-Boot Prototype Ready
 
 Status: next flash candidate

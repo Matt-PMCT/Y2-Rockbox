@@ -6,6 +6,19 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 
 ## Current Status
 
+- Current physical-test candidate: `12_build_outputs/y2-v40-route-isolation.zip`,
+  SHA-256 `B232D654E0A6AF28671F3926426678B05BD43C91623BC0A2E8DB36D377B9729B`.
+- V39 physically proved all four firmware-owned paths: no key to stock, Volume Down to
+  Rockbox, Volume Up to Boot Settings, and both volume buttons to LK fastboot.
+- V40 suppresses the Innioasis task only on the Rockbox and Settings routes and fixes
+  foreground return after USB storage. It passed 32/32 structural checks and reproduced
+  byte-for-byte on consecutive package builds.
+- V40 intentionally leaves LK, key mappings, kernels, `logo.bin`, Android boot animation,
+  and the 42 native Rockbox libraries unchanged. Route-specific Rockbox branding/custom
+  GIF work is deferred until V40 passes physically.
+- Ordered V40 test instructions are in
+  [Y2_V39_PHYSICAL_RESULTS_AND_V40_ROUTE_ISOLATION.md](00_project_docs/Y2_V39_PHYSICAL_RESULTS_AND_V40_ROUTE_ISOLATION.md).
+
 - Y1 Rockbox Android fork has been added as a shallow submodule under `11_rockbox_android/rockbox-y1`.
 - Y1 Android source hazards are documented: root calls, HOME intent, Y1-specific keycode swaps, and `/sdcard/.rockbox` assumptions.
 - A harmless Android 4.4-compatible key/storage probe app has been built at `12_build_outputs/y2-key-storage-probe/y2-key-storage-probe-debug.apk`.
@@ -22,7 +35,9 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - V11 physically confirmed the Rockbox activity/service launch path, then failed at `System.loadLibrary("rockbox")` because Android searched `/vendor/lib` and `/system/lib` and did not find `librockbox.so`.
 - V12 physically passed the native-library test: Rockbox loaded `librockbox.so`, extracted resources, entered native `main()`, and attached the framebuffer. The visible output was a repeated striped/grid display, indicating a framebuffer geometry/surface mismatch.
 - V13 physically failed after forcing portrait: Rockbox launched, but the device UI stayed sideways after the crash and the marker showed a 320x480 native framebuffer against a 360x480 Android surface.
-- Current flash-ready diagnostic package is `12_build_outputs/y2-rockbox-system-prototype-rom-v14-landscape.zip`; it restores landscape, rebuilds Rockbox as 480x360, and changes launch gating to wait for mounted external storage instead of pre-existing `.rockbox`.
+- Historical V14 restored landscape, rebuilt Rockbox as 480x360, and changed launch
+  gating to wait for mounted external storage. It has been superseded by the V40 route
+  package listed above.
 - Y2 button keycodes and storage roots are documented.
 - Rockbox flashing, bootloader unlocks, and real-device `/proc` writes are not approved.
 - Key handling, storage browsing, and audio playback validation remain blocked until the Rockbox display is readable.
