@@ -2,6 +2,9 @@
 
 Date: 2026-07-17 (Australia/Sydney)
 
+> Pre-test handoff. For the session immediately after the V59 physical test, continue
+> from `00_project_docs/Y2_SESSION_HANDOFF_20260718_V59_POST_TEST.md`.
+
 ## Resume here
 
 V58 passed its complete no-key stock gate. Its disconnected Volume Down boot then

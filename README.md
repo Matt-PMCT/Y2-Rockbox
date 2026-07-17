@@ -6,7 +6,7 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 
 ## Current Status
 
-- Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V59.md`.
+- Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260718_V59_POST_TEST.md`.
 - V58 passed its complete no-key stock gate and then launched usable Rockbox. Rockbox
   remained foreground, reached its healthy native-main checkpoint, and the operator
   navigated it and selected SNAZZ3.

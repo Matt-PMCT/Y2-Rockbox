@@ -3,7 +3,7 @@
 This project is a safety-first Android-hosted Rockbox port for the Innioasis Y2.
 
 Current restart handoff:
-`00_project_docs/Y2_SESSION_HANDOFF_20260717_V59.md`. Read it before any new device
+`00_project_docs/Y2_SESSION_HANDOFF_20260718_V59_POST_TEST.md`. Read it before any new device
 action; it supersedes older candidate references in historical documents.
 
 ## Non-Negotiable Safety Rules

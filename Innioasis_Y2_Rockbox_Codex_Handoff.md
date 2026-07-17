@@ -1,10 +1,11 @@
 # Innioasis Y2 Rockbox / Root / Boot Customisation Handoff
 
-> **Current continuation (2026-07-17):** Read
-> [`00_project_docs/Y2_SESSION_HANDOFF_20260717_V59.md`](00_project_docs/Y2_SESSION_HANDOFF_20260717_V59.md)
-> first. It contains the physically confirmed V58 Rockbox pass and Android boot-completion power gate, the reproduced V59 artifact,
-> and the exact next device gate. The material below is retained as historical project
-> context and is not the current flash instruction.
+> **Current continuation (2026-07-18):** Read
+> [`00_project_docs/Y2_SESSION_HANDOFF_20260718_V59_POST_TEST.md`](00_project_docs/Y2_SESSION_HANDOFF_20260718_V59_POST_TEST.md)
+> first. It is written for immediate intake of the just-completed V59 physical result,
+> including SD evidence preservation, result branches, and the exact V60 boundary.
+> The material below is retained as historical project context and is not the current
+> flash instruction.
 
 **Prepared for:** Codex
 **User:** Bryce
