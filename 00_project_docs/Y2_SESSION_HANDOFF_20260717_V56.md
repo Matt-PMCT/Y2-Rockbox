@@ -2,6 +2,9 @@
 
 Date: 2026-07-17 (Australia/Sydney)
 
+Superseded after physical testing. Continue from
+`00_project_docs/Y2_SESSION_HANDOFF_20260717_V57.md`.
+
 ## Resume here
 
 V55 passed its no-key stock boot but failed the first Volume Down route. The complete

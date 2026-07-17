@@ -2,6 +2,59 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-17 - V56 Visible Rockbox Then Stock Reclaim; V57 Reproduced
+
+Status: V56 complete stock gate passed; early Rockbox launch/display proved; stock
+reclaimed foreground; 36/36 SD files preserved; V57 reproducible; validation 35/35
+passed
+
+V56 delivered the early route successfully. Activity Manager received the broadcast,
+the receiver started RockboxActivity, Rockbox resumed, Window Manager gave it focus,
+and Activity Manager reported it displayed. The stock SplashActivity then started
+MainActivity 499 ms after Rockbox was reported displayed. Rockbox paused but its process
+remained healthy and continued into native-main/framebuffer setup.
+
+The guard performed no stock cleanup because every V56 focus snapshot was blank. The
+snapshot pipeline used unavailable `head`, and its shorthand-only target did not match
+Window Manager's expanded component. The one-second cadence could also miss the
+0.68-second visible focus window. Unsupported diagnostic pipelines produced 14 `grep`
+SIGPIPE events and 15 tombstone-copy events; there were zero matching Rockbox crashes,
+ANRs, force-stops, low-memory kills, or process deaths.
+
+Preserved the complete V56 SD evidence: 36 files, 4,663,114 bytes, and 36/36 matching
+source/copy SHA-256 comparisons. The removable `SD_CARD` was then safely ejected and
+`D:\` became inaccessible.
+
+Built `y2-v57-focus-proof-guard.zip`, size 363,889,339 bytes, SHA-256
+`BFCB33BB733A618278F8CC9CC16FEEB72EADE9A74E608E2EE7DBEAB6C694593A`.
+V57 is exact V56 except `recovery.img`; within recovery only the route, guard, and early
+diagnostic scripts change.
+
+V57 uses the full boot ID, publishes a current-boot signal after output-validated route
+delivery, performs a bounded rapid Activity/Window Manager proof sweep, matches package
+plus activity class, records proof before exact process-only stock cleanup, and retains
+target reassertion. It removes all `head`, `cut`, and `expr` invocations, starts outcome
+sampling before heavy snapshots, and adds command-availability plus Activity Manager
+events-buffer evidence while retaining the bounded V56 diagnostic set.
+
+Three consecutive complete builds have the same ZIP hash. The final pair has identical
+15-member names and hashes, zero member mismatches, and clean CRCs. The final artifact
+passed 35/35 dedicated checks, direct shell parsing of the exact embedded scripts, and
+the generic complete-package shape validation.
+
+Evidence and reports:
+
+```text
+Progress logs/v56-physical-rockbox-brief-stock-reclaim/
+Progress logs/v57-offline-validation/v57-reproducibility.md
+Progress logs/v57-offline-validation/v57-structural-validation.md
+Progress logs/v57-offline-validation/v57-generic-firmware-validation.md
+```
+
+Next: pass restored official stock, reinstall the SD, flash the complete V57 package
+through manual Download Only, pass its complete no-key stock gate, then perform one
+disconnected Volume Down cold boot. Do not retry a failure.
+
 # 2026-07-17 - V55 BOOTCLASSPATH Failure; V56 Reproduced
 
 Status: V55 no-key stock boot passed; Volume Down route failed before Activity Manager;

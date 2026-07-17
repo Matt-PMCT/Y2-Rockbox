@@ -2,6 +2,48 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-17 - V56 Foreground Reclaim; V57 Ready
+
+Status: V56 stock passed and made Rockbox visible; stock reclaimed focus; 36/36 evidence
+files preserved; V57 reproduced and passed 35/35
+
+- Proved V56 fixed the V55 route-client failure.
+- Proved RockboxActivity started, resumed, gained focus, and was displayed.
+- Rejected a crash theory: Rockbox remained alive and entered native-main/framebuffer
+  setup after stock reclaimed the screen.
+- Identified stock SplashActivity starting MainActivity 499 ms after Rockbox display.
+- Identified the V56 guard's unavailable `head`, shorthand-only component match, and
+  too-coarse one-second-only proof cadence.
+- Preserved 36 SD files and 4,663,114 bytes with 36/36 matching hashes.
+- Safely ejected the removable SD and confirmed `D:\` inaccessible.
+- Kept every V56 firmware member except recovery exact.
+- Changed only the route, foreground-guard, and early-diagnostic recovery scripts.
+- Added a current-boot, output-validated dispatch signal.
+- Added a bounded rapid proof sweep across Activity Manager and Window Manager.
+- Requires both package and activity class proof before exact process-only stock
+  cleanup.
+- Removed every `head`, `cut`, and `expr` invocation.
+- Added Activity Manager events-buffer and recovery-command availability evidence.
+- Retained all bounded V56 evidence and fail-safe behavior.
+- Reproduced the complete ZIP across three builds and explicitly matched all 15 members.
+- Passed 35/35 dedicated checks plus the generic complete-package shape validation.
+
+Artifact: `12_build_outputs/y2-v57-focus-proof-guard.zip`
+
+SHA-256: `BFCB33BB733A618278F8CC9CC16FEEB72EADE9A74E608E2EE7DBEAB6C694593A`
+
+Next:
+
+1. Restore and pass official stock.
+2. Reinstall the safely ejected SD.
+3. Flash only the complete V57 ZIP through manual Download Only.
+4. Pass the full no-button V57 stock gate.
+5. Only if stock passes, cold-boot Volume Down once without USB.
+6. If Rockbox remains visible, check responsiveness/stability for 20 seconds only.
+7. Power off and preserve `Y2_V57_DEBUG`; do not retry a failure.
+
+Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V57.md`.
+
 ## 2026-07-17 - V55 BOOTCLASSPATH Failure; V56 Ready
 
 Status: V55 stock passed; Volume Down route failed before Activity Manager; 132/132 SD

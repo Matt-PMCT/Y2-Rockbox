@@ -1,8 +1,8 @@
 # Innioasis Y2 Rockbox / Root / Boot Customisation Handoff
 
 > **Current continuation (2026-07-17):** Read
-> [`00_project_docs/Y2_SESSION_HANDOFF_20260717_V56.md`](00_project_docs/Y2_SESSION_HANDOFF_20260717_V56.md)
-> first. It contains the physically confirmed V55 failure, the reproduced V56 artifact,
+> [`00_project_docs/Y2_SESSION_HANDOFF_20260717_V57.md`](00_project_docs/Y2_SESSION_HANDOFF_20260717_V57.md)
+> first. It contains the physically confirmed V56 foreground reclaim, the reproduced V57 artifact,
 > and the exact next device gate. The material below is retained as historical project
 > context and is not the current flash instruction.
 

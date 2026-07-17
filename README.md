@@ -6,7 +6,21 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 
 ## Current Status
 
-- Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V56.md`.
+- Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V57.md`.
+- V56 passed its complete stock gate and proved the early route through a visible
+  RockboxActivity. Stock SplashActivity started MainActivity 499 ms after Rockbox was
+  displayed, pausing Rockbox and reclaiming the UI. Rockbox remained healthy.
+- V56's guard missed the 0.68-second focus window because it invoked unavailable
+  `head`, matched only the shorthand component, and relied on a one-second cadence.
+- Current offline-validated candidate:
+  `12_build_outputs/y2-v57-focus-proof-guard.zip`, SHA-256
+  `BFCB33BB733A618278F8CC9CC16FEEB72EADE9A74E608E2EE7DBEAB6C694593A`.
+- V57 is exact V56 except for the same three recovery scripts. It requires a validated
+  current-boot dispatch signal plus Activity/Window Manager foreground proof before
+  exact process-only stock cleanup, removes unsupported tool dependencies, and retains
+  and extends bounded diagnostics under `Y2_V57_DEBUG`.
+- V57 reproduced across three complete builds, explicitly matched all 15 members, and
+  passed 35/35 dedicated checks plus generic package-shape validation.
 - V55 passed its no-key stock boot but failed its first Volume Down route. LK/recovery
   selection, native Binder services, receiver registration, and storage mount all
   worked.
@@ -14,7 +28,7 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
   `BOOTCLASSPATH`. All 72 `am` clients failed `JNI_CreateJavaVM`; Activity Manager
   received zero route broadcasts. An `expr` counter defect also created an unbounded
   retry storm.
-- Current offline-validated candidate:
+- Superseded V56 artifact:
   `12_build_outputs/y2-v56-bootclasspath-bounded-route.zip`, SHA-256
   `4A2AFE83305C48666061B57DF2FF739BFEC705293C56360CB99E0C040D4089B7`.
 - V56 is a recovery-only correction. It reproduced byte-for-byte and passed 30/30
