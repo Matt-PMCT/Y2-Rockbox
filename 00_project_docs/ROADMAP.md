@@ -2,6 +2,45 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-17 - V57 Inline Window Miss; V58 Ready
+
+Status: V57 stock passed and route-side Rockbox focus was proved; stock won the
+sub-second handoff; 48/48 evidence files preserved; V58 reproduced and passed 38/38
+
+- Proved the output-validated V57 route created RockboxActivity.
+- Proved the route process saw Rockbox focused at uptime 19.43 seconds.
+- Measured stock MainActivity request 586 ms after RockboxActivity creation.
+- Measured RockboxActivity resumed for 91 ms before pause.
+- Proved the separate guard noticed its signal roughly 620 ms too late.
+- Rejected a crash theory; RockboxService, framebuffer, and native main remained healthy.
+- Preserved 48 SD files and 54,352,390 bytes with 48/48 matching hashes.
+- Safely ejected the expected removable SD and confirmed `D:` absent.
+- Kept every V57 firmware member except recovery exact.
+- Changed only the route, foreground-guard, and early-diagnostic recovery scripts.
+- Moved exact process-only action into the route's existing same-snapshot target proof.
+- Requires both selected target package and activity class before any stock action.
+- Logs proof, exact PID/name, kill result, reassert output, and post-action state.
+- Retains the independent guard plus all bounded deep diagnostics.
+- Performs no cleanup without validated delivery and positive target proof.
+- Reproduced the complete ZIP across three builds.
+- Passed 38/38 dedicated checks plus generic Y2/official/SP Flash validation.
+
+Artifact: `12_build_outputs/y2-v58-inline-focus-takeover.zip`
+
+SHA-256: `E9EAB2FDD8945E7D5CCF4A9C63DCB51976291EB95E3CBEEC03C72A5EA67BC662`
+
+Next:
+
+1. Restore and pass official stock.
+2. Reinstall the safely ejected SD.
+3. Flash only the complete V58 ZIP through manual Download Only.
+4. Pass the full no-button V58 stock gate.
+5. Only if stock passes, cold-boot Volume Down once without USB.
+6. If Rockbox remains visible, check responsiveness/stability for 30 seconds only.
+7. Power off and preserve `Y2_V58_DEBUG`; do not retry a failure.
+
+Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V58.md`.
+
 ## 2026-07-17 - V56 Foreground Reclaim; V57 Ready
 
 Status: V56 stock passed and made Rockbox visible; stock reclaimed focus; 36/36 evidence

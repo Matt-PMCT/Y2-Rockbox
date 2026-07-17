@@ -1,6 +1,12 @@
-# Y2 Session Handoff: V57 Ready for Controlled Physical Gate
+# Y2 Session Handoff: Superseded by Completed V58
 
 Date: 2026-07-17 (Australia/Sydney)
+
+V57 has now been physically tested and rejected for the Volume Down route. Resume from:
+
+`00_project_docs/Y2_SESSION_HANDOFF_20260717_V58.md`
+
+The remainder of this file is retained as the historical pre-test V57 handoff.
 
 ## Resume here
 

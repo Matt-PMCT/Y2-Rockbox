@@ -6,21 +6,23 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 
 ## Current Status
 
-- Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V57.md`.
-- V56 passed its complete stock gate and proved the early route through a visible
-  RockboxActivity. Stock SplashActivity started MainActivity 499 ms after Rockbox was
-  displayed, pausing Rockbox and reclaiming the UI. Rockbox remained healthy.
-- V56's guard missed the 0.68-second focus window because it invoked unavailable
-  `head`, matched only the shorthand component, and relied on a one-second cadence.
+- Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V58.md`.
+- V57 passed its complete stock gate and proved the validated route plus immediate
+  Rockbox foreground. Stock requested MainActivity 586 ms after RockboxActivity
+  creation; Rockbox resumed for 91 ms before stock reclaimed the UI.
+- V57's separate guard noticed the current-boot signal about 620 ms after creation,
+  missed the route-side proof window, and safely performed no process action. Rockbox
+  remained healthy; this was not a crash.
 - Current offline-validated candidate:
-  `12_build_outputs/y2-v57-focus-proof-guard.zip`, SHA-256
-  `BFCB33BB733A618278F8CC9CC16FEEB72EADE9A74E608E2EE7DBEAB6C694593A`.
-- V57 is exact V56 except for the same three recovery scripts. It requires a validated
-  current-boot dispatch signal plus Activity/Window Manager foreground proof before
-  exact process-only stock cleanup, removes unsupported tool dependencies, and retains
-  and extends bounded diagnostics under `Y2_V57_DEBUG`.
-- V57 reproduced across three complete builds, explicitly matched all 15 members, and
-  passed 35/35 dedicated checks plus generic package-shape validation.
+  `12_build_outputs/y2-v58-inline-focus-takeover.zip`, SHA-256
+  `E9EAB2FDD8945E7D5CCF4A9C63DCB51976291EB95E3CBEEC03C72A5EA67BC662`.
+- V58 is exact V57 except for the same three recovery scripts. At the route process's
+  existing selected-target proof, it records proof, kills only exact running Innioasis
+  process names, reasserts the selected target, and only then performs heavy capture.
+  Without validated delivery and same-snapshot target proof, it performs no cleanup.
+- V58 retains the independent guard and deep bounded diagnostics under `Y2_V58_DEBUG`.
+  It reproduced across three complete builds and passed 38/38 dedicated checks plus
+  generic Y2, official-reference, and SP Flash validation.
 - V55 passed its no-key stock boot but failed its first Volume Down route. LK/recovery
   selection, native Binder services, receiver registration, and storage mount all
   worked.

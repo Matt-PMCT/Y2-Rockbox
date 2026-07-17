@@ -2,6 +2,55 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-17 - V57 Inline Proof Window Found; V58 Reproduced
+
+Status: V57 complete stock gate passed; route and immediate Rockbox focus proved; stock
+won a 586 ms race; 48/48 SD files preserved; V58 reproducible; validation 38/38 passed
+
+V57 delivered its output-validated route and created RockboxActivity. The route process
+proved Rockbox focused at uptime 19.43 seconds, but stock SplashActivity requested
+MainActivity 586 ms after RockboxActivity creation. RockboxActivity resumed for only
+91 ms before Activity Manager paused it. The separate V57 guard noticed the dispatch
+signal about 620 ms after creation, sampled only stock for all 60 probes, and correctly
+performed zero process actions.
+
+No Rockbox crash, ANR, native fatal signal, force-stop, low-memory kill, or process death
+occurred. RockboxService remained alive and later reached framebuffer construction plus
+a healthy native-main checkpoint. This was a foreground race.
+
+Preserved the complete V57 SD evidence: 48 files, 54,352,390 bytes, and 48/48 matching
+source/copy SHA-256 comparisons. The expected removable `D:` / `SD_CARD` was safely
+ejected and confirmed absent.
+
+Built `y2-v58-inline-focus-takeover.zip`, size 363,890,009 bytes, SHA-256
+`E9EAB2FDD8945E7D5CCF4A9C63DCB51976291EB95E3CBEEC03C72A5EA67BC662`.
+V58 is exact V57 except `recovery.img`; within recovery only the route, guard, and early
+diagnostic scripts change.
+
+V58 acts at the route process's already-proven foreground point. It requires the selected
+target package and class in one combined Activity/Window Manager snapshot, records the
+proof, kills only exact running Innioasis process names, explicitly reasserts the
+selected target, and only then performs heavy capture. No proof means no cleanup. The
+independent V57 guard and full bounded diagnostic set remain, with a new dedicated
+inline-takeover record for proof, PID/action/result, reassert output, and post-state.
+
+Three complete builds produced identical ZIP and recovery hashes. The exact embedded
+scripts parse, the final ZIP CRC is clean, all images fit, and the package passed 38/38
+dedicated checks plus generic Y2 shape, official-reference, and SP Flash validation.
+
+Evidence and reports:
+
+```text
+Progress logs/v57-physical-volume-down-failure/
+Progress logs/v58-offline-validation/v58-reproducibility.md
+Progress logs/v58-offline-validation/v58-structural-validation.md
+Progress logs/v58-offline-validation/v58-generic-firmware-validation.md
+```
+
+Next: pass restored official stock, reinstall the safely ejected SD, flash the complete
+V58 package through manual Download Only, pass its complete no-key stock gate, then
+perform one disconnected Volume Down cold boot. Do not retry a failure.
+
 # 2026-07-17 - V56 Visible Rockbox Then Stock Reclaim; V57 Reproduced
 
 Status: V56 complete stock gate passed; early Rockbox launch/display proved; stock
