@@ -1,0 +1,154 @@
+{
+  "build": "y2-v44-nonstopping-route-guard",
+  "passed": true,
+  "check_count": 24,
+  "zip_sha256": "335EA54E0E90B14C0597924D9C01046C2BA494267ABD3672A51D9EEC8545987D",
+  "system_sha256": "8967CBD7BDA627F2B23CAE4A58E737AD277C516E8AF2DBF62E22CEDA25BC6AA7",
+  "boot_sha256": "9E5FEE21C454BE01324D08AD97B16BA6848014AC55BFB06EEAD20ED0BB687FB4",
+  "recovery_sha256": "E9FE80114357A1A01A554A153D4D0E2E5428DB68361C7A459C3C33FF893D7365",
+  "checks": {
+    "zip_integrity": {
+      "passed": true,
+      "detail": {
+        "bad_member": null
+      }
+    },
+    "zip_members": {
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "zip_members_match_output": {
+      "passed": true,
+      "detail": "all ZIP members exactly match the output directory"
+    },
+    "only_boot_and_recovery_changed_from_v43": {
+      "passed": true,
+      "detail": [
+        "boot.img",
+        "recovery.img"
+      ]
+    },
+    "all_other_firmware_exact_v43": {
+      "passed": true,
+      "detail": [
+        "EBR1",
+        "EBR2",
+        "MBR",
+        "MT6582_Android_scatter.txt",
+        "cache.img",
+        "lk.bin",
+        "logo.bin",
+        "preloader_eastaeon82_wet_kk.bin",
+        "secro.img",
+        "system.img",
+        "userdata.img"
+      ]
+    },
+    "v43_system_exact": {
+      "passed": true,
+      "detail": "8967CBD7BDA627F2B23CAE4A58E737AD277C516E8AF2DBF62E22CEDA25BC6AA7"
+    },
+    "system_sparse_no_fill_chunks": {
+      "passed": true,
+      "detail": {
+        "chunk_counts": {
+          "0xcac1": 137,
+          "0xcac3": 63
+        },
+        "block_size": 4096,
+        "total_chunks": 200
+      }
+    },
+    "boot_recovery_fit_partitions": {
+      "passed": true,
+      "detail": {
+        "boot": 5797888,
+        "recovery": 5789696,
+        "partition": 16777216
+      }
+    },
+    "boot.img_only_guard_script_changed": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v40routeguard.sh"
+      ]
+    },
+    "boot.img_kernel_and_route_hook_preserved": {
+      "passed": true,
+      "detail": {
+        "changed_entries": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel_unchanged": true,
+        "label": "ROOTFS"
+      }
+    },
+    "boot.img_nonstopping_guard_exact": {
+      "passed": true,
+      "detail": "AC021B04E680AFE3B9AFEF32D0BD58DAF07FF39B5B757BB9EDB38384078C354B"
+    },
+    "boot.img_no_package_state_mutation": {
+      "passed": true,
+      "detail": "guard contains no command that changes package stopped/enabled state"
+    },
+    "boot.img_exact_process_kill_scope": {
+      "passed": true,
+      "detail": "only the exact stock process name and its colon-suffixed child processes are killed"
+    },
+    "boot.img_fixed_route_guard": {
+      "passed": true,
+      "detail": "guard refuses stock/unknown routes and exits if the fixed route changes"
+    },
+    "recovery.img_only_guard_script_changed": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v40routeguard.sh"
+      ]
+    },
+    "recovery.img_kernel_and_route_hook_preserved": {
+      "passed": true,
+      "detail": {
+        "changed_entries": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel_unchanged": true,
+        "label": "RECOVERY"
+      }
+    },
+    "recovery.img_nonstopping_guard_exact": {
+      "passed": true,
+      "detail": "AC021B04E680AFE3B9AFEF32D0BD58DAF07FF39B5B757BB9EDB38384078C354B"
+    },
+    "recovery.img_no_package_state_mutation": {
+      "passed": true,
+      "detail": "guard contains no command that changes package stopped/enabled state"
+    },
+    "recovery.img_exact_process_kill_scope": {
+      "passed": true,
+      "detail": "only the exact stock process name and its colon-suffixed child processes are killed"
+    },
+    "recovery.img_fixed_route_guard": {
+      "passed": true,
+      "detail": "guard refuses stock/unknown routes and exits if the fixed route changes"
+    },
+    "normal_stock_init_has_no_route_guard": {
+      "passed": true,
+      "detail": "normal no-key init publishes stock and never starts the alternate-route guard"
+    },
+    "extracted_guard_matches_both_images": {
+      "passed": true,
+      "detail": "reviewable extracted guard is exact; POSIX shell syntax check passed"
+    },
+    "manifest_hashes_match": {
+      "passed": true,
+      "detail": "all firmware hashes match the V44 manifest"
+    },
+    "manifest_requires_clean_stock_baseline": {
+      "passed": true,
+      "detail": "Restore official stock and prove stock sleep/wake before V44. V44 deliberately does not attempt to repair already-persisted package state."
+    }
+  }
+}

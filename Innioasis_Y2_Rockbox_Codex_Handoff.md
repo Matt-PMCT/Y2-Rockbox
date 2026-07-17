@@ -1,5 +1,11 @@
 # Innioasis Y2 Rockbox / Root / Boot Customisation Handoff
 
+> **Current continuation (2026-07-17):** Read
+> [`00_project_docs/Y2_SESSION_HANDOFF_20260717_V56.md`](00_project_docs/Y2_SESSION_HANDOFF_20260717_V56.md)
+> first. It contains the physically confirmed V55 failure, the reproduced V56 artifact,
+> and the exact next device gate. The material below is retained as historical project
+> context and is not the current flash instruction.
+
 **Prepared for:** Codex
 **User:** Bryce
 **Purpose:** Continue implementation work for enabling Rockbox on the Innioasis Y2, gaining sufficient development/root access, and customising boot logos and animations.

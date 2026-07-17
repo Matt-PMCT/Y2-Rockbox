@@ -2,6 +2,662 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-17 - V55 BOOTCLASSPATH Failure; V56 Ready
+
+Status: V55 stock passed; Volume Down route failed before Activity Manager; 132/132 SD
+files preserved; V56 reproduced and passed 30/30
+
+- Proved V55 reached native package/activity services, registered route receiver, and
+  primary-storage mount.
+- Counted 72 `JNI_CreateJavaVM failed` events and zero Activity Manager route
+  broadcasts.
+- Identified the exact early-service environment failure: Dalvik saw only `am.jar`
+  because Android `BOOTCLASSPATH` was absent.
+- Identified the independent `expr` counter failure that made five intended attempts
+  unbounded.
+- Preserved 132 SD files, 38,904,040 bytes, with 132/132 matching SHA-256 comparisons.
+- Safely ejected the removable SD and confirmed `D:\` inaccessible.
+- Kept every V55 firmware member except recovery exact.
+- Changed only the recovery route, foreground-guard, and early-diagnostic scripts.
+- Restored the exact recovery `init.environ.rc` BOOTCLASSPATH before Java clients.
+- Dispatches on registered-receiver readiness, with two bounded early attempts and one
+  bounded boot-complete fallback.
+- Validates `Broadcasting:` plus `Broadcast completed:` instead of trusting wrapper
+  exit code 0.
+- Replaced all affected `expr` counters with shell built-in arithmetic.
+- Added bounded/staged environment, focus, route, marker, process, storage, memory,
+  dmesg, input, and logcat evidence.
+- Reproduced the complete ZIP and all 15 member hashes exactly.
+- Passed 30/30 dedicated checks plus the generic complete-package shape dry run.
+
+Artifact: `12_build_outputs/y2-v56-bootclasspath-bounded-route.zip`
+
+SHA-256: `4A2AFE83305C48666061B57DF2FF739BFEC705293C56360CB99E0C040D4089B7`
+
+Next:
+
+1. Finish restoring official stock and confirm its controlled baseline.
+2. Reinstall the safely ejected SD.
+3. Flash only the validated complete V56 ZIP through manual Download Only.
+4. Repeat the complete no-button stock gate.
+5. Only if stock passes, cold-boot Volume Down once without USB.
+6. Stop at the first stock UI, popup, loop, or instability and preserve
+   `Y2_V56_DEBUG` plus inherited V55/V54 evidence.
+
+Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V56.md`.
+
+## 2026-07-17 - V54 Native-Readiness Failure; V55 Recovery Fix
+
+Status: V54 stock passed; Volume Down selected Rockbox ramdisk but never dispatched;
+evidence preserved; V55 reproduced and passed 20/20
+
+- Accepted the complete V54 no-button stock gate.
+- Preserved 94 V54 SD files with 94/94 matching SHA-256 comparisons.
+- Proved LK/recovery selection and `post-fs-data` service startup were correct.
+- Rejected V54's early Java `pm path` readiness loop after repeated
+  `JNI_CreateJavaVM failed` events and no `FIRMWARE_ROUTE` delivery.
+- Confirmed the foreground guard failed safe: Rockbox never became foreground and stock
+  was never killed.
+- Constrained V55 to one failed component: the route script inside `recovery.img`.
+- Keep exact V54 LK, boot, system/APK, normal stock path, kernels, guard, diagnostics,
+  and every non-recovery member.
+- Replace `pm` readiness with native package/activity/storage checks and immediate
+  pre/post-broadcast SD evidence under `Y2_V55_DEBUG`.
+- Measured only about 450 ms from V54's primary-storage mount to stock HOME start and
+  added tight shell-built-in `/proc/mounts` polling after native receiver readiness.
+- Reproduced the final V55 ZIP and all 15 output members byte-for-byte.
+- Passed 20/20 dedicated checks and the generic complete-Y2-package validation.
+
+Artifact: `12_build_outputs/y2-v55-native-readiness-route.zip`
+
+SHA-256: `8B9F6CCA32820A4C402FEC990BC69E0CCA81EC4B43F9CB6F0DB5A54A916A555A`
+
+Next:
+
+1. Restore official stock and pass its complete baseline.
+2. Flash only the validated complete V55 ZIP through manual Download Only.
+3. Repeat the full no-button stock gate.
+4. Only if stock passes, cold-boot Volume Down once without USB.
+5. Stop at the first visible stock UI, popup, loop, or instability and preserve both
+   `Y2_V55_DEBUG` and inherited V54 guard/early evidence.
+
+Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V55.md`.
+
+## 2026-07-17 - V53 Guard Pass; V54 Pre-HOME Route Ready
+
+Status: V53 loop fixed but visible stock handoff rejected; V54 reproducible and 25/25
+validated
+
+- Accepted V53's foreground-only guard correction: one safe stock cleanup after Rockbox
+  foreground and no relaunch loop.
+- Confirmed Rockbox reached the healthy-20-second marker without rapid failures.
+- Preserved complete V53 early and bounded sessions directly from removable SD.
+- Measured stock splash focus about five seconds before V53's boot-complete route.
+- Moved only alternate Settings/Rockbox dispatch and guard triggers to `post-fs-data`.
+- Kept the normal no-key stock trigger and zero-HOME behavior unchanged.
+- Reproduced the V54 APK, system image, and complete ZIP byte-for-byte.
+- Passed 25/25 structural/safety checks and generic complete-package validation.
+
+Artifact: `12_build_outputs/y2-v54-prehome-route.zip`
+
+SHA-256: `3315591077496075BE65C60428953D2235A978C8CA0787EA93D7853FE27A26FF`
+
+Next:
+
+1. Reinstall the preserved SD and flash the complete V54 ZIP through Download Only.
+2. Boot with no key and repeat the complete stock gate.
+3. Only if stock passes, power off and cold-boot Volume Down without USB.
+4. If any stock UI appears, Rockbox is unstable, or a loop occurs, power off immediately.
+5. Preserve `Y2_V54_DEBUG` from the removable SD. Defer sleep/wake expansion, Rockbox
+   USB, Settings, and FASTBOOT.
+
+Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V54.md`.
+
+## 2026-07-17 - V52 Cause Physically Confirmed; Full-Archive Recovery Gate
+
+Status: evidence secured; exact official-stock full ZIP reproduced; ready for the stock
+recovery gate
+
+- Used the proven root ADB route to preserve 38 V52 files before any new flash.
+- Confirmed 256 successful kills of newly relaunched `com.innioasis.y2` processes over
+  the failed Volume Down attempt.
+- Accepted the ADB capture in place of unfamiliar partition-level readback.
+- Built the complete 13-member official stock ZIP from two matching local extracts.
+- Reproduced its complete ZIP SHA-256 and passed ZIP CRC/member-hash verification.
+- Re-ran V53 validation: 25/25 passed with its original complete-ZIP hash unchanged.
+
+Official stock artifact:
+`12_build_outputs/y2-official-stock-v3.1.7-20260601-full.zip`
+
+SHA-256: `AD9B935F8C1E3914821E7C3759C6030D093DFB791E7E4C8DBCCAE15CD79B1306`
+
+Next:
+
+1. Flash the complete official-stock ZIP through the same proven Download Only workflow.
+2. Boot with no key and pass stock UI, idle timeout, three sleep/wake cycles, long-power
+   menu, USB storage, and post-unplug power behavior.
+3. Power off and flash the complete V53 ZIP through the same workflow.
+4. Repeat the complete no-key stock gate.
+5. Only if it passes, power off and cold-boot Volume Down without USB.
+6. Confirm Rockbox is stable, power off immediately, and preserve `Y2_V53_DEBUG` from
+   the removable SD. Defer sleep/wake expansion, Rockbox USB, Settings, and FASTBOOT.
+
+## 2026-07-16 - V52 Alternate Route Rejected; V53 SD-First Guard Ready
+
+Status: V52 stock passed but Volume Down looped at the Innioasis startup/logo; V53 is
+reproducible and passes 25/25 structural checks; preserve powered-off V52 state first
+
+- Stopped V52 at the first alternate-route failure without testing another route or USB.
+- Confirmed the removable SD has no V52 capture; its old V35/V36 evidence is untouched.
+- Staged a powered-off, read-only USRDATA capture and extraction workflow for possible
+  `/data/local/tmp/Y2_V52_DEBUG` evidence.
+- Corrected the zero-HOME/early-kill conflict by starting the selected route first and
+  making the guard wait for verified target foreground before stock cleanup.
+- Added `post-fs-data` diagnostics to stock, Settings, and Rockbox init paths.
+- Added immediate first-mount copies and direct app-marker writes to removable
+  `/storage/sdcard1`.
+- Reproduced the V53 APK, system, boot, recovery, and complete ZIP byte-for-byte.
+- Passed 25/25 dedicated checks and the generic complete Y2 package validator.
+
+Artifact: `12_build_outputs/y2-v53-sd-first-route-guard.zip`
+
+SHA-256: `4C09329273F2F74666275F8396CD5C475B3BE70B2A524071FC38F1A848F05F87`
+
+Next:
+
+1. Finish or explicitly waive the powered-off V52 USRDATA readback. Do not boot Android,
+   mount normal USB storage, use ADB, or flash before that decision.
+2. Restore official stock with the removable SD installed and pass UI, idle timeout,
+   three sleep/wake cycles, power menu, USB, and post-unplug power tests.
+3. Flash V53 only through manual full-ZIP Download Only and repeat the complete no-key
+   stock gate.
+4. Only if stock passes, cold-boot Volume Down without USB and confirm stable Rockbox.
+5. Stop immediately and preserve `Y2_V53_DEBUG`; defer sleep/wake expansion, Rockbox USB,
+   Boot Settings, and FASTBOOT until the route-launch correction is proven.
+
+## 2026-07-16 - V52 Observable Rockbox Route Ready after V51 Stock Pass
+
+Status: V51 cleared normal stock UI/power/USB; V52 is reproducible and fully validated;
+the current untouched-stock baseline remains the physical prerequisite
+
+- Accepted V51's no-HOME behavior for the normal stock route: UI, idle timeout,
+  sleep/wake, long-power menu, USB on the second connection, and post-USB/unplugged power
+  all passed.
+- Preserved that no-HOME behavior in V52.
+- Restored the exact verified V42/V44 LK, boot-route, recovery-route, process-only guard,
+  and Rockbox USB-observer components.
+- Added 20 minutes of internal logging, continuous Android/input capture, regular power,
+  foreground-app, USB, process and mount samples, deeper timed snapshots, and repeated
+  SD/internal-storage copies.
+- Rebuilt APK, system, boot, recovery, and full ZIP with identical hashes.
+- Passed 34/34 V52 checks and the generic Y2 package validator.
+
+Artifact: `12_build_outputs/y2-v52-observable-routes.zip`
+
+SHA-256: `FB678C063B942F8F6EAC3A3F92D30A2A715E42E8B0DA87D87709BC17F18A1716`
+
+Next:
+
+1. Finish the current official-stock baseline with the SD installed.
+2. Flash V52 only through manual full-ZIP Download Only and run its no-button stock gate.
+3. If and only if stock fully passes, cold-boot Volume Down into Rockbox and test three
+   short-power sleep/wake cycles without connecting USB.
+4. Power off, return to stock with no held key, and recheck stock UI/power.
+5. Stop and preserve `Y2_V52_DEBUG`; defer Boot Settings, Rockbox USB, and FASTBOOT.
+
+## 2026-07-16 - V51 Stock-HOME Control Ready
+
+Status: V50 resident-HOME correction failed; V51 reproducible and fully validated;
+restore/re-prove official stock before the normal-route control
+
+- V50 reached stock only after a black/top-right intermediate surface, then failed
+  short-power sleep/wake.
+- Restored the exact compiled V42 firmware HOME activity in V51.
+- Removed only its manifest HOME filter, so it remains installed but cannot be Android's
+  HOME target.
+- Kept exact V42 boot, all other compiled V42 classes, and all 42 V42 native libraries.
+- Kept official LK, recovery, scatter, and all other non-boot/system firmware files.
+- Rebuilt the APK, system image, and complete ZIP twice with identical hashes.
+- Passed 25/25 dedicated checks and the generic Y2 package validator.
+
+Artifact: `12_build_outputs/y2-v51-full-stock-v42-boot-no-firmware-home.zip`
+
+SHA-256: `C9B217C45A078E0C78F5EFCCE2F6C221C4B510108AB2210684FAE89B17AD7055`
+
+Next:
+
+1. Keep the removable SD installed.
+2. Restore official stock and pass UI readiness, timeout, repeated sleep/wake, long-power,
+   USB, and post-USB/unplugged sleep/wake.
+3. Flash V51 only through the proven manual full-ZIP Download Only workflow.
+4. Run normal no-button stock only; explicitly note whether the black/top-right handoff
+   artifact is gone.
+5. Stop at the first failure. Do not test Rockbox, Boot Settings, FASTBOOT, or another
+   boot route.
+
+## 2026-07-16 - V50 Resident-HOME Correction Rejected
+
+Status: stock UI eventually loaded, but the critical sleep/wake fault remained
+
+- A black screen with upper-right artifacts appeared before media scan and language
+  selection handed off to the stock root UI.
+- Short-power sleep/wake still failed.
+- No USB or alternate route was tested.
+- Keeping the priority-1000 HOME activity resident did not fix the pairwise fault.
+
+Next: test normal stock with the Rockbox firmware HOME intent filter absent while
+preserving exact V42 boot, compiled HOME code, and native libraries.
+
+## 2026-07-16 - V50 Resident-HOME Corrective Gate Ready
+
+Status: reproducible build and offline validation complete; official-stock baseline is
+the next physical prerequisite
+
+- Built the complete V50 ZIP with exact V42 boot, corrected V42-derived system, and
+  exact official LK/recovery/all other files.
+- Removed only the compiled stock-path HOME `finish()` behavior; marker names are unique.
+- Proved all other compiled classes and all 42 native libraries are exact V42.
+- Rebuilt APK, sparse system, and complete ZIP twice with identical hashes.
+- Passed 26/26 dedicated checks and the generic firmware-shape validator.
+
+Next:
+
+1. Reinstall the SD in the powered-off Y2.
+2. Restore official stock and pass the complete factory UI/power/USB baseline.
+3. Flash the complete V50 ZIP with the proven manual Download Only workflow.
+4. Run normal no-button stock only and stop at the first failure.
+5. If the complete stock gate passes, preserve evidence before deciding whether to test
+   any held-button or Rockbox route.
+
+## 2026-07-16 - V49 SD Evidence Audit Complete; Prepare Resident-HOME Correction
+
+Status: no fresh V49 marker; controlled physical boundary remains confirmed; corrective
+build is now the next step
+
+- Inspected the powered-off SD without changing it.
+- Matched every stock session under `D:\Y2_V36_DEBUG` byte-for-byte to archived V36-V38
+  evidence; there is no fresh V49 session to preserve.
+- Completed the boot/system interaction audit. The leading mechanism is the V42 boot
+  `stock` property activating the V42 system's high-priority HOME activity, which starts
+  stock and then finishes, permitting repeated HOME resolution and stock-task relaunch.
+
+Next:
+
+1. Keep the stock-route HOME shield resident behind the stock task instead of finishing
+   it after a successful stock launch.
+2. Preserve exact V42 boot, official LK/recovery, and the proven native Rockbox payload.
+3. Validate the complete corrective ZIP offline and reproducibly.
+4. Restore and re-prove official stock before its normal no-button stock-only test.
+
+## 2026-07-16 - V49 Boot+System Boundary Confirmed with SD
+
+Status: controlled reproduction complete; SD inspection found no fresh session; correct
+the boot-published stock route/high-priority HOME interaction
+
+Completed:
+
+- Installed the removable SD before the controlled repeat.
+- Restored official stock and passed the complete factory baseline.
+- Reflashed the identical verified V49 ZIP.
+- Reproduced the stock UI problem and broken short-power sleep/wake.
+- Stopped before USB or an alternate route.
+
+Conclusion: exact V42 boot+system is sufficient with official LK/recovery and all other
+files official. The first no-SD result was not caused solely by the missing card.
+
+Next:
+
+1. Correct the stock HOME lifecycle at the smallest boundary; do not change LK,
+   recovery, native Rockbox payloads, or alternate-route selection.
+2. Restore/re-prove official stock before the corrective package is physically tested.
+
+## 2026-07-16 - Repeat V49 with SD Installed
+
+Status: the first V49 failure used a different storage condition; restore stock and
+repeat the identical image with the removable SD installed throughout
+
+Resolved: the controlled SD-installed repeat reproduced the same failure after a fully
+passing official-stock baseline.
+
+Correction:
+
+- The failed V49 run did not have the removable SD installed.
+- SD absence changes mount/broadcast/USB timing observed by V42 system components.
+- The failure remains suspicious and consistent with the boot+system hypothesis, but is
+  not a controlled comparison to the prior passing tests.
+- The HOME-shield relaunch loop remains an offline hypothesis rather than confirmed root
+  cause.
+
+Next:
+
+1. Power off V49.
+2. Install the removable SD before flashing or booting.
+3. Restore official stock and re-prove UI readiness, timeout, sleep/wake, long-power,
+   USB, and post-USB/unplugged sleep/wake with the SD present.
+4. Reflash the identical verified V49 ZIP; do not build a new package.
+5. Repeat only the normal no-button stock gate and stop at the first failure.
+
+## 2026-07-16 - V49 Proves V42 Boot+System Interaction Failure
+
+Status: provisional observation; the removable SD was absent and a controlled repeat is
+required before accepting the boot+system interaction as physically proven
+
+Observed:
+
+- V49 took longer than normal to reach stock UI.
+- Short-power sleep/wake was broken once stock appeared.
+- Testing stopped before USB or any alternate boot route.
+
+Provisional conclusion: the exact V42 boot+system pair is the leading explanation, but
+the absent removable SD makes this run non-equivalent to the intended control condition.
+Do not treat LK/recovery as physically excluded until the identical V49 image fails again
+after a passing stock baseline with SD installed.
+
+Next:
+
+1. Restore/re-prove official stock with SD installed.
+2. Reflash and repeat the identical V49 stock-only gate with SD installed.
+3. Only if the failure reproduces, accept the pairwise boundary and continue the
+   boot-init/system interaction correction.
+
+## 2026-07-16 - V49 Boot+System Pair Ready after Stock Baseline
+
+Status: exact V42 boot+system are the only official deltas; 16/16 dedicated checks,
+generic validation, and reproducibility pass
+
+The required post-V48 official-stock recovery baseline has now passed. V49 is cleared
+for the normal no-button stock-only gate.
+
+Completed:
+
+- Built V49 with exact verified V42 `boot.img` and `system.img`.
+- Kept LK, recovery, and all other package files exact official stock.
+- Verified boot and expanded sparse system fit their official partitions.
+- Passed 16/16 dedicated checks and the generic full-package validator.
+- Produced two byte-identical builds with SHA-256
+  `0E6A6E1EF26F113BB87DE033572566604DBC30DFC662AAB59BDD1254CE818953`.
+
+Next:
+
+1. Restore official stock after V48 and re-prove the complete factory baseline.
+2. Only then flash V49 through the proven full-ZIP manual `Download Only` workflow.
+3. Run only normal no-button stock UI readiness, timeout, three sleep/wake cycles,
+   long-power menu, USB on/off, and post-USB/unplugged sleep/wake.
+4. Stop at the first failure; do not run Rockbox or another boot route.
+
+## 2026-07-16 - V48 Passed; V42 Boot+System Pair Next
+
+Status: V42 LK only passed every normal-stock gate; build the pairwise V42 boot+system
+package with official LK/recovery
+
+Completed:
+
+- Passed normal stock UI readiness on V48.
+- Passed idle timeout, three sleep/wake cycles, and the long-power menu.
+- Passed stock USB on/off and sleep/wake after USB and after unplugging.
+- Did not run any alternate route.
+- Cleared exact V42 LK as a sufficient cause against all other official images.
+
+Next:
+
+1. Build V49 with exact V42 `boot.img` and `system.img`; keep LK, recovery, and every
+   other required file exact official stock.
+2. Restore/re-prove the complete official-stock factory baseline before V49.
+3. Run only the same normal no-button UI, timeout, power, USB, and post-USB gate.
+4. Stop at the first failure and do not test alternate boot routes.
+
+## 2026-07-16 - V48 Full-Package LK Isolation Ready after Stock Baseline
+
+Status: exact V42 LK is the only official-stock delta; 13/13 dedicated checks, generic
+validation, and reproducibility pass; official recovery baseline required first
+
+The required post-V47 official-stock recovery baseline has now passed. V48 is cleared
+for the normal no-button stock-only gate.
+
+Completed:
+
+- Built a complete standard ZIP with exact V42 `lk.bin` and every other required file
+  exact official stock.
+- Verified the original V42 source ZIP and LK hashes.
+- Verified exact official scatter and that V42 LK fits the UBOOT partition.
+- Passed 13/13 dedicated checks and the generic full-package validator.
+- Produced two byte-identical builds with SHA-256
+  `9DB7AA190C5D433D9AB6690184DEF5C7520F469E8DBB0F360281AF30FCA1FCBD`.
+
+Next:
+
+1. Restore official stock and re-prove UI readiness, timeout, sleep/wake, long-power,
+   USB, post-USB sleep/wake, and unplugged sleep/wake.
+2. Only after every stock baseline item passes, flash V48 with the proven full-ZIP
+   manual `Download Only` workflow; never use automatic Format All.
+3. Run the same normal no-button stock gate and stop at the first failure.
+4. Do not test Rockbox, Boot Settings, Volume-key routes, or FASTBOOT.
+
+## 2026-07-16 - V47 Rejected at Stock-UI Readiness
+
+Status: V42 system alone causes a black stock surface until a USB-off transition exposes
+language selection; power controls subsequently work; preserve evidence before reboot
+
+Observed:
+
+- Logo appeared, followed by a black screen with only the top-right menu affordance.
+- Idle timeout and short-power sleep/wake worked but returned to the black surface.
+- USB storage required a second cable insertion.
+- Turning USB storage off exposed language selection and then the stock root UI.
+- After unplugging, stock UI, sleep/wake, timeout, and the long-power menu worked.
+- No alternate boot route was tested.
+
+Conclusion: exact V42 `system.img` is sufficient for a clean stock UI/readiness failure
+against otherwise official images, but did not independently reproduce the complete V42
+power failure. Stop V47 and preserve SD evidence before another boot. A casual second
+boot after completing language selection is not equivalent to the original first boot.
+
+SD inspection found no fresh V47 directory; only the preserved pre-V45 archive and old
+root markers exist. The collector missed the mount again and no prior session is
+relabeled as V47 evidence.
+
+Next after evidence recovery: restore/re-prove official stock before deciding between
+isolating V42 LK and a deliberate interaction test. Recovery remains irrelevant to the
+normal no-button path.
+
+## 2026-07-16 - V47 Full-Package System Isolation Ready
+
+Status: exact V42 system is the only official-stock delta; 14/14 dedicated checks,
+generic validation, and reproducibility all pass
+
+Completed:
+
+- Built a complete standard firmware ZIP with exact V42 `system.img` and every other
+  required file exact official stock.
+- Verified the original V42 source ZIP and system hashes.
+- Verified the sparse image contains only valid RAW/DONT_CARE chunks and its expanded
+  size fits the official ANDROID partition.
+- Passed exact-member ZIP integrity and complete official-reference comparison.
+- Passed 14/14 dedicated checks and the generic Y2 package validator.
+- Produced two byte-identical builds with SHA-256
+  `B1711DB75DC6CC94C6EBB22E52C9FCCCAAC891C0936289B4743B5568B0C0F3AF`.
+
+Next:
+
+1. Flash V47 only through the proven full-ZIP manual `Download Only` workflow; never use
+   the automatic updater/Format All.
+2. Run only the normal no-button stock timeout, power, USB, and post-USB gate.
+3. Stop at the first failure. Do not test Rockbox, Boot Settings, Volume-key routes, or
+   FASTBOOT during component isolation.
+4. If V47 passes, restore/re-prove official stock before isolating V42 LK.
+
+## 2026-07-16 - V46 Passed; V42 System Isolation Next
+
+Status: exact V42 boot over the complete official image set passed every stock power/USB
+gate; proceed to a full-stock/V42-system package
+
+Completed:
+
+- Passed V46 idle timeout and short-power sleep/wake.
+- Passed the three-second power menu.
+- Passed stock USB-storage enable/disable.
+- Passed sleep/wake after USB storage and again after unplugging.
+- Did not run Rockbox or another alternate route.
+- Cleared the exact V42 boot image as a sufficient cause when paired with all other
+  official images.
+
+Next:
+
+1. Build and validate V47 with exact V42 `system.img` and every other required file exact
+   official stock.
+2. Flash V47 only through the proven full-ZIP manual `Download Only` workflow.
+3. Run the same no-button timeout, sleep/wake, long-power, USB, and post-USB gate.
+4. Stop at the first failure and do not run Rockbox.
+
+## 2026-07-16 - V46 Full-Package Boot Isolation Ready
+
+Status: V46 built reproducibly; only V42 `boot.img` differs from official stock; 13/13
+dedicated checks and generic full-package validation pass
+
+Completed:
+
+- Accepted the tester constraint that the flash input must be a complete ZIP.
+- Built a standard 13-file package from exact official stock with only the verified
+  original V42 `boot.img` substituted.
+- Verified the original V42 source ZIP and boot hashes.
+- Verified every non-boot payload is byte-identical to the complete official reference.
+- Verified ZIP integrity/members, BOOTIMG partition fit, manifest hashes, and scatter.
+- Produced the complete ZIP twice with identical SHA-256
+  `68B1EC37EC149B1F57C178BBE83FC4A089C600D800F14FE6BE1CAB02FD365262`.
+- Reconfirmed that the official-stock physical baseline passed immediately beforehand.
+
+Next, in strict gates:
+
+1. Flash `12_build_outputs/y2-v46-full-stock-v42-boot-isolation.zip` only through the
+   proven manual `Download Only` workflow. Never use the automatic updater/Format All.
+2. Normal no-button boot; wait 60 seconds and require idle timeout.
+3. If it passes, require three short-power sleep/wake cycles and the long-power menu.
+4. If those pass, require one stock USB on/off cycle and post-USB sleep/wake.
+5. Stop at the first failure and never run Rockbox during this isolation test.
+6. If V46 passes, restore/re-prove stock and build a full-stock/V42-system isolation ZIP.
+
+## 2026-07-16 - Exact V42 Failed Clean Gate A; Bisect from Official Stock
+
+Status: exact original V42 failed timeout, short-power sleep/wake, and stock USB before
+Rockbox; previous V42 initial passes are not reproducible
+
+Official stock has now been restored after that failure and the complete factory
+baseline passed again. Proceed directly to the isolated V42 `BOOTIMG` test; do not build
+another combined prototype first.
+
+Completed:
+
+- Re-proved the complete official factory power/USB baseline immediately before V42.
+- Flashed the exact original V42 package and stopped at its first no-key stock gate.
+- Confirmed stock UI boot and the three-second power menu still work.
+- Confirmed idle timeout, short-power sleep/wake, and stock USB storage fail.
+- Did not run Rockbox or another alternate route.
+- Inspected drive D read-only; only the preserved pre-V45 diagnostic archive exists, so
+  no old session was mislabelled as a fresh V42 capture.
+
+Next, in strict gates:
+
+1. Restore official `UBOOT`, `BOOTIMG`, `RECOVERY`, and `ANDROID` with manual Download
+   Only and re-prove the complete factory baseline.
+2. Flash only V42 `BOOTIMG`; leave every other partition unchecked.
+3. Run the no-key stock gate: 60-second settle, timeout, three sleep/wake cycles,
+   long-power menu, one USB cycle, and post-USB sleep/wake. Stop at the first failure.
+4. Restore and re-prove official stock before another isolated test.
+5. If boot-only passes, flash only V42 `ANDROID` and repeat the same gate.
+6. Do not test recovery yet; normal no-key boot does not execute it. Defer LK unless
+   boot-only and system-only both pass.
+
+## 2026-07-16 - Exact V42 Gate-A Reproduction Is Next
+
+Status: V45 failed first-stock sleep/wake after a complete passing official baseline;
+V45 rejected; exact V42 package verified for a no-alternate-route A/B
+
+Completed:
+
+- Re-proved official stock across sleep/wake, timeout, USB, and post-USB sleep.
+- Stopped V45 when its first no-key stock UI again could not sleep/wake.
+- Confirmed the long-power menu still works and no alternate route ran.
+- Preserved the old SD sessions without mislabelling them as V45; the one-shot collector
+  missed the external-card mount even after its old destination was renamed.
+- Verified the original V42 ZIP SHA-256 as
+  `EB7851903E8C6AA752364AF9E82CB580F23ED0CDFE249785D65AA87A4BC48E3A`.
+- Confirmed V42 and V45 have exact LK/system images and differ only in boot/recovery.
+
+Next, in strict gates:
+
+1. Restore official stock again and require the complete factory power/USB baseline.
+2. Flash the exact original V42 package with manual `Download Only`.
+3. Run only no-key stock: 60-second settle, idle timeout, three sleep/wake cycles,
+   long-power menu, one USB cycle, and one post-USB sleep/wake.
+4. Stop at the first failure. Never boot V42 Rockbox during this A/B.
+5. If V42 passes, isolate the V42/V45 boot-recovery delta. If V42 fails, begin a clean
+   prototype bisect from official stock rather than another forward fix.
+
+## 2026-07-16 - V45 Rolls Back the Immediate Stock-Power Regression
+
+Status: V44 failed clean Gate A; V45 built twice reproducibly; 18/18 structural checks
+passed; official-stock recovery baseline required before any V45 flash
+
+Completed:
+
+- Proved official stock sleep/wake, idle timeout, USB storage, and post-USB sleep/wake.
+- Stopped V44 when its first no-key stock boot loaded the root UI but failed sleep/wake,
+  idle timeout, and USB before any alternate route ran.
+- Preserved the current SD-card boot snapshot and Windows composite-device evidence.
+- Isolated the immediate boundary to the V43 system image inherited by V44: V42's first
+  stock gate passed and V43 changed only `system.img`.
+- Composed V45 from exact V42 `system.img` plus exact V44 boot/recovery images.
+- Verified that V45 differs from V42 only in boot/recovery and from V44 only in system.
+- Fixed the generic validator so an explicitly supplied but incomplete official
+  comparison reference now fails instead of rendering an ambiguous empty diff.
+- Built `12_build_outputs/y2-v45-v42-system-nonstopping-guard.zip` with SHA-256
+  `F4E5D532DC08AA72296472681BEA4294DDC0CC3A4B720906564186ED3D61778B`.
+
+Next, in strict gates:
+
+1. Restore official stock with the proven manual `Download Only` workflow.
+2. Re-prove stock sleep/wake, long-power menu, idle timeout, USB, and post-USB sleep.
+3. Only then flash V45 and repeat the complete no-key stock gate.
+4. If Gate A passes, cold boot Volume Down and prove Rockbox sleep/wake without USB.
+5. Return to no-key stock and repeat sleep/wake plus USB; this is the direct V42
+   post-Rockbox regression test.
+6. Defer Rockbox USB, Settings, FASTBOOT, and theme work until all earlier gates pass.
+
+Test details: `00_project_docs/Y2_V44_PHYSICAL_CLEAN_STOCK_FAILURE_AND_V45_BUILD.md`.
+
+## 2026-07-16 - V44 Removes Persistent Force-Stop State
+
+Status: built twice reproducibly; 24/24 structural checks passed; official-stock
+recovery baseline required before any V44 flash
+
+Completed:
+
+- Stopped V43 at its first stock gate when the normal root UI loaded but sleep/wake did
+  not work before Rockbox or USB ran.
+- Rejected the V43 Java wake/restoration theory as a recovery for the existing state.
+- Traced the repeated V41-V43 post-route stock failures back to the V40 root guard's
+  once-per-second `am force-stop com.innioasis.y2` loop.
+- Verified in Android 4.4.2 AOSP that force-stop sets per-user package stopped state and
+  schedules package restrictions for persistence.
+- Replaced package force-stop with exact-name process-only termination on alternate
+  routes; no package stopped/enabled state is mutated.
+- Kept normal stock init, all init route hooks, kernels, LK, the V43 system/APK, USB
+  behavior, and every other firmware file unchanged.
+- Built `12_build_outputs/y2-v44-nonstopping-route-guard.zip` with SHA-256
+  `335EA54E0E90B14C0597924D9C01046C2BA494267ABD3672A51D9EEC8545987D`.
+
+Next, in strict gates:
+
+1. Restore official stock with the proven recovery workflow.
+2. Prove stock short-power sleep/wake, long-power menu, idle timeout, and one USB cycle.
+3. Only if that baseline passes, flash V44 and repeat the complete stock gate.
+4. Cold boot Volume Down, wait 60 seconds, and prove Rockbox sleep/wake without USB.
+5. Cold boot no-key stock and repeat sleep/wake plus stock USB. This is the decisive
+   V40 force-stop hypothesis test.
+6. Defer Rockbox USB, Settings, FASTBOOT, and theme work until all preceding gates pass.
+
+Test details: `00_project_docs/Y2_V43_PHYSICAL_INITIAL_STOCK_FAILURE_AND_V44_BUILD.md`.
+
 ## 2026-07-16 - V43 Stock Power Isolation Is the Next Candidate
 
 Status: built twice reproducibly; 31/31 structural checks passed; physical test pending

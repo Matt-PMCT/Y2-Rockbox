@@ -1,0 +1,244 @@
+{
+  "build": "y2-v56-bootclasspath-bounded-route",
+  "passed": true,
+  "checks_passed": 30,
+  "checks_total": 30,
+  "checks": {
+    "zip_integrity": {
+      "passed": true,
+      "detail": {
+        "bad_member": null
+      }
+    },
+    "zip_has_no_duplicates": {
+      "passed": true,
+      "detail": [
+        "EBR1",
+        "EBR2",
+        "MBR",
+        "MT6582_Android_scatter.txt",
+        "boot.img",
+        "cache.img",
+        "lk.bin",
+        "logo.bin",
+        "preloader_eastaeon82_wet_kk.bin",
+        "recovery.img",
+        "secro.img",
+        "system.img",
+        "userdata.img",
+        "y2-v56-bootclasspath-bounded-route.json",
+        "y2-v56-bootclasspath-bounded-route.md"
+      ]
+    },
+    "zip_members_exact": {
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "zip_matches_output": {
+      "passed": true,
+      "detail": "all ZIP members match the output directory"
+    },
+    "firmware_delta_recovery_only": {
+      "passed": true,
+      "detail": [
+        "recovery.img"
+      ]
+    },
+    "v55_base_zip_exact": {
+      "passed": true,
+      "detail": "8B9F6CCA32820A4C402FEC990BC69E0CCA81EC4B43F9CB6F0DB5A54A916A555A"
+    },
+    "recovery_cpio_delta_three_scripts_only": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v36route.sh",
+        "sbin/y2v40routeguard.sh",
+        "sbin/y2v54earlydiag.sh"
+      ]
+    },
+    "recovery_kernel_static_header_label_exact_v55": {
+      "passed": true,
+      "detail": {
+        "static_header_fields_exact": true,
+        "kernel_sha256": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D",
+        "mtk_label": "RECOVERY"
+      }
+    },
+    "recovery_init_environment_usb_exact_v55": {
+      "passed": true,
+      "detail": [
+        "init.rc",
+        "init.environ.rc",
+        "sbin/y2v39usbguard.sh"
+      ]
+    },
+    "embedded_scripts_exact_sources": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": {
+          "embedded": "B3F6FA1FDD790EB81CB17246B8719C01A221BABB54D12EB25B0A7AADB0C6E1E5",
+          "source": "B3F6FA1FDD790EB81CB17246B8719C01A221BABB54D12EB25B0A7AADB0C6E1E5"
+        },
+        "sbin/y2v40routeguard.sh": {
+          "embedded": "BDC889C9C67CAE6ACE5DA465E020A3FB2C993A989957785196DDFA580DDC2E8B",
+          "source": "BDC889C9C67CAE6ACE5DA465E020A3FB2C993A989957785196DDFA580DDC2E8B"
+        },
+        "sbin/y2v54earlydiag.sh": {
+          "embedded": "7F3CE77763FD093BDB02A96BCC705B133BC88CC7330199F813DB63261DB87C0D",
+          "source": "7F3CE77763FD093BDB02A96BCC705B133BC88CC7330199F813DB63261DB87C0D"
+        }
+      }
+    },
+    "external_expr_absent_from_all_changed_scripts": {
+      "passed": true,
+      "detail": "all affected counters use shell built-in arithmetic"
+    },
+    "builtin_counter_arithmetic_present": {
+      "passed": true,
+      "detail": "route, guard, and early diagnostic counters are explicit"
+    },
+    "canonical_bootclasspath_exact_recovery_init_environment": {
+      "passed": true,
+      "detail": {
+        "init_bootclasspath": "/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar",
+        "route_has_exact_value": true,
+        "guard_has_exact_value": true
+      }
+    },
+    "environment_repaired_before_am_clients": {
+      "passed": true,
+      "detail": "route broadcast and guard reassert inherit the repaired environment"
+    },
+    "environment_and_command_audit_contract": {
+      "passed": true,
+      "detail": "inherited/effective environment, executable, jar, process, and memory evidence"
+    },
+    "native_receiver_readiness_precedes_dispatch": {
+      "passed": true,
+      "detail": "native services and registered receiver are required before dispatch"
+    },
+    "storage_observed_not_early_dispatch_blocker": {
+      "passed": true,
+      "detail": "storage state is recorded while the existing activity owns its bounded gate"
+    },
+    "bounded_output_validated_dispatch_and_fallback": {
+      "passed": true,
+      "detail": "two bounded early attempts and one bounded boot-complete fallback path"
+    },
+    "wrapper_exit_code_not_treated_as_success": {
+      "passed": true,
+      "detail": "V55 proved the wrapper exit code alone is unreliable"
+    },
+    "expanded_route_diagnostic_contract": {
+      "passed": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    "staged_copy_avoids_continuous_large_file_storm": {
+      "passed": true,
+      "detail": "small checkpoints exclude growing large files; full copies are bounded"
+    },
+    "route_capture_window_bounded": {
+      "passed": true,
+      "detail": "route diagnostics stop after 300 monitored seconds"
+    },
+    "early_capture_window_bounded": {
+      "passed": true,
+      "detail": "early diagnostics stop after 600 seconds"
+    },
+    "guard_fail_safe_and_counter_diagnostics": {
+      "passed": true,
+      "detail": "guard cannot clean stock until target focus is proved"
+    },
+    "all_changed_shell_sources_parse": {
+      "passed": true,
+      "detail": {
+        "00_tools\\y2v56route.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "00_tools\\y2v56routeguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "00_tools\\y2v56earlydiag.sh": {
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    },
+    "boot_lk_system_exact_v55": {
+      "passed": true,
+      "detail": {
+        "lk.bin": "C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45",
+        "boot.img": "0ACF5C819084B1C1996473D5507AFE8D5A2EF5EC4FA39B67AD633C4CD071E65F",
+        "system.img": "479D3F98E06B431579BDF16B1F975EAF234075715964700749420F8EE862E34E"
+      }
+    },
+    "all_images_fit_partitions": {
+      "passed": true,
+      "detail": {
+        "lk": {
+          "size": 242440,
+          "partition": 393216
+        },
+        "boot": {
+          "size": 5799936,
+          "partition": 16777216
+        },
+        "recovery": {
+          "size": 5793792,
+          "partition": 16777216
+        },
+        "system": {
+          "size": 859832320,
+          "partition": 859832320
+        }
+      }
+    },
+    "inherited_system_sparse_valid_no_fill": {
+      "passed": true,
+      "detail": {
+        "major": 1,
+        "minor": 0,
+        "file_header_size": 28,
+        "chunk_header_size": 12,
+        "block_size": 4096,
+        "total_blocks": 209920,
+        "total_chunks": 200,
+        "expanded_size": 859832320,
+        "checksum": 0,
+        "chunk_counts": {
+          "0xcac1": 137,
+          "0xcac3": 63
+        }
+      }
+    },
+    "generic_firmware_shape_passes": {
+      "passed": true,
+      "detail": {
+        "is_y2_package": true,
+        "official_reference_complete": true,
+        "sp_flash_config_ok": true,
+        "missing_required_files": []
+      }
+    },
+    "packaged_manifest_reports_exact_delta": {
+      "passed": true,
+      "detail": {
+        "changed_firmware_files": [
+          "recovery.img"
+        ],
+        "changed_cpio_entries": [
+          "sbin/y2v36route.sh",
+          "sbin/y2v40routeguard.sh",
+          "sbin/y2v54earlydiag.sh"
+        ]
+      }
+    }
+  }
+}

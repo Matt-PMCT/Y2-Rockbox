@@ -6,8 +6,39 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 
 ## Current Status
 
-- Current physical-test candidate: `12_build_outputs/y2-v43-stock-power-isolation.zip`,
-  SHA-256 `D24D9887397A822BDD1616DB565DA8D4F9346C46BE11DC261A59BC71F0DD131E`.
+- Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V56.md`.
+- V55 passed its no-key stock boot but failed its first Volume Down route. LK/recovery
+  selection, native Binder services, receiver registration, and storage mount all
+  worked.
+- Removable-SD evidence proves V55's `post-fs-data` service inherited no Android
+  `BOOTCLASSPATH`. All 72 `am` clients failed `JNI_CreateJavaVM`; Activity Manager
+  received zero route broadcasts. An `expr` counter defect also created an unbounded
+  retry storm.
+- Current offline-validated candidate:
+  `12_build_outputs/y2-v56-bootclasspath-bounded-route.zip`, SHA-256
+  `4A2AFE83305C48666061B57DF2FF739BFEC705293C56360CB99E0C040D4089B7`.
+- V56 is a recovery-only correction. It reproduced byte-for-byte and passed 30/30
+  checks; exact V55 LK, normal-stock boot, system/APK, recovery kernel/init, USB guard,
+  and every unrelated firmware/ramdisk entry remain unchanged.
+- V56 restores the exact recovery `init.environ.rc` boot class path before `am`, removes
+  `expr` from all three affected scripts, makes two bounded output-validated early
+  attempts plus one boot-complete fallback, and records staged environment, route,
+  foreground, process, storage, memory, marker, and logcat evidence under
+  `Y2_V56_DEBUG`.
+- V53 passed its complete no-key stock gate and fixed V52's relaunch/kill loop. Rockbox
+  launched and became healthy, but stock HOME was visible for about five seconds first
+  because route dispatch still waited for Android boot completion.
+- V54 moved alternate-route dispatch to `post-fs-data`, but its Java readiness command
+  was not usable that early. V55 fixed readiness but exposed the missing boot-class-path
+  environment inherited by the early service. V56 repairs that exact boundary.
+- V52 passed its complete no-button stock gate, then failed its first Volume Down boot
+  in a repeating Innioasis startup/logo loop. Root ADB recovery preserved a guard log
+  proving 256 successful kills of the relaunched Innioasis HOME process.
+- A reproducible complete official-stock recovery ZIP is available at
+  `12_build_outputs/y2-official-stock-v3.1.7-20260601-full.zip`, SHA-256
+  `AD9B935F8C1E3914821E7C3759C6030D093DFB791E7E4C8DBCCAE15CD79B1306`.
+- V55 removable-SD diagnostics preserved 132/132 hash-matched files. Analysis is in
+  `00_project_docs/Y2_V55_PHYSICAL_BOOTCLASSPATH_FAILURE_AND_V56_PLAN.md`.
 - V39 physically proved all four firmware-owned paths: no key to stock, Volume Down to
   Rockbox, Volume Up to Boot Settings, and both volume buttons to LK fastboot.
 - V40 physically proved clean no-key stock, Volume Down Rockbox, and USB export, but
@@ -22,10 +53,25 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - V43 removes all Rockbox-app display-wake flag acquisition, makes RockboxService
   non-sticky, rechecks firmware authority whenever Rockbox is re-entered, and performs
   explicit stock-route cleanup while retaining V42's USB-session fix.
-- V43 passed 31/31 structural checks and reproduced byte-for-byte. It changes only
-  `system.img` from V42; all boot-critical files and 42 native libraries remain exact.
-- Ordered V43 test instructions are in
-  [Y2_V42_PHYSICAL_STOCK_POWER_FAILURE_AND_V43_BUILD.md](00_project_docs/Y2_V42_PHYSICAL_STOCK_POWER_FAILURE_AND_V43_BUILD.md).
+- V43 failed its first physical stock gate: the normal root UI loaded, but sleep/wake
+  still did not work before Rockbox or USB ran. Its Java isolation did not recover the
+  failed V42 state.
+- V44 replaces V40's persistent package `force-stop` loop with exact process-only
+  termination. It changes only the route-guard script inside `boot.img` and
+  `recovery.img`; the complete V43 system/APK and both kernels remain exact.
+- V44 passed 24/24 structural checks and reproduced byte-for-byte. It must be tested
+  only after restored official stock passes the full power/USB baseline.
+- Clean V42 component tests proved boot-only and LK-only pass, while system-only causes
+  a stock-UI readiness failure but retains working power. Exact V42 boot+system together
+  reproducibly break stock sleep/wake with official LK/recovery.
+- V50 kept the firmware HOME activity resident. Stock eventually loaded after a brief
+  black/top-right surface, but sleep/wake still failed, rejecting that correction.
+- V51 retains exact V42 boot and restores exact compiled V42 HOME code, but removes its
+  manifest HOME filter. Only the diagnostic marker class differs from V42; all 42 native
+  libraries remain exact. Dedicated validation passed 25/25 and the APK, system, and ZIP
+  each reproduced byte-for-byte.
+- V51 analysis and ordered gate are in
+  [Y2_V51_FULL_STOCK_V42_BOOT_NO_FIRMWARE_HOME_BUILD.md](00_project_docs/Y2_V51_FULL_STOCK_V42_BOOT_NO_FIRMWARE_HOME_BUILD.md).
 
 - Y1 Rockbox Android fork has been added as a shallow submodule under `11_rockbox_android/rockbox-y1`.
 - Y1 Android source hazards are documented: root calls, HOME intent, Y1-specific keycode swaps, and `/sdcard/.rockbox` assumptions.
@@ -87,6 +133,8 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 - V41 build and physical test contract: [00_project_docs/Y2_V41_USB_STABILITY_BUILD_AND_TEST.md](00_project_docs/Y2_V41_USB_STABILITY_BUILD_AND_TEST.md)
 - V41 cold-boot failure and V42 build/test contract: [00_project_docs/Y2_V41_PHYSICAL_COLD_BOOT_FAILURE_AND_V42_BUILD.md](00_project_docs/Y2_V41_PHYSICAL_COLD_BOOT_FAILURE_AND_V42_BUILD.md)
 - V42 stock-power failure and V43 build/test contract: [00_project_docs/Y2_V42_PHYSICAL_STOCK_POWER_FAILURE_AND_V43_BUILD.md](00_project_docs/Y2_V42_PHYSICAL_STOCK_POWER_FAILURE_AND_V43_BUILD.md)
+- V43 initial-stock failure and V44 build/test contract: [00_project_docs/Y2_V43_PHYSICAL_INITIAL_STOCK_FAILURE_AND_V44_BUILD.md](00_project_docs/Y2_V43_PHYSICAL_INITIAL_STOCK_FAILURE_AND_V44_BUILD.md)
+- V51 no-firmware-HOME control and physical gate: [00_project_docs/Y2_V51_FULL_STOCK_V42_BOOT_NO_FIRMWARE_HOME_BUILD.md](00_project_docs/Y2_V51_FULL_STOCK_V42_BOOT_NO_FIRMWARE_HOME_BUILD.md)
 - Codex working instructions: [CODEX.md](CODEX.md)
 - Original handoff copy: [00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md](00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md)
 

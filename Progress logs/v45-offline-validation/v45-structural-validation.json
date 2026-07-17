@@ -1,0 +1,130 @@
+{
+  "build": "y2-v45-v42-system-nonstopping-guard",
+  "passed": true,
+  "check_count": 18,
+  "zip_sha256": "F4E5D532DC08AA72296472681BEA4294DDC0CC3A4B720906564186ED3D61778B",
+  "system_sha256": "D3D406C4839F48680C792E31B114384BF1CAE6BFA28B91DC3763A6FA761C4D4F",
+  "boot_sha256": "9E5FEE21C454BE01324D08AD97B16BA6848014AC55BFB06EEAD20ED0BB687FB4",
+  "recovery_sha256": "E9FE80114357A1A01A554A153D4D0E2E5428DB68361C7A459C3C33FF893D7365",
+  "checks": {
+    "zip_integrity": {
+      "passed": true,
+      "detail": {
+        "bad_member": null
+      }
+    },
+    "zip_members": {
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "zip_members_match_output": {
+      "passed": true,
+      "detail": "all ZIP members exactly match the output directory"
+    },
+    "only_boot_and_recovery_changed_from_v42": {
+      "passed": true,
+      "detail": [
+        "boot.img",
+        "recovery.img"
+      ]
+    },
+    "only_system_changed_from_v44": {
+      "passed": true,
+      "detail": [
+        "system.img"
+      ]
+    },
+    "system_is_exact_v42": {
+      "passed": true,
+      "detail": "D3D406C4839F48680C792E31B114384BF1CAE6BFA28B91DC3763A6FA761C4D4F"
+    },
+    "boot_and_recovery_are_exact_v44": {
+      "passed": true,
+      "detail": {
+        "boot.img": "9E5FEE21C454BE01324D08AD97B16BA6848014AC55BFB06EEAD20ED0BB687FB4",
+        "recovery.img": "E9FE80114357A1A01A554A153D4D0E2E5428DB68361C7A459C3C33FF893D7365"
+      }
+    },
+    "all_other_firmware_identical_across_v42_v44_v45": {
+      "passed": true,
+      "detail": [
+        "EBR1",
+        "EBR2",
+        "MBR",
+        "MT6582_Android_scatter.txt",
+        "cache.img",
+        "lk.bin",
+        "logo.bin",
+        "preloader_eastaeon82_wet_kk.bin",
+        "secro.img",
+        "userdata.img"
+      ]
+    },
+    "v42_system_sparse_no_fill_chunks": {
+      "passed": true,
+      "detail": {
+        "chunk_counts": {
+          "0xcac1": 137,
+          "0xcac3": 63
+        },
+        "block_size": 4096,
+        "total_chunks": 200
+      }
+    },
+    "boot.img_only_guard_changed_from_v42": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v40routeguard.sh"
+      ]
+    },
+    "boot.img_exact_v44_nonstopping_guard": {
+      "passed": true,
+      "detail": "AC021B04E680AFE3B9AFEF32D0BD58DAF07FF39B5B757BB9EDB38384078C354B"
+    },
+    "boot.img_kernel_label_and_route_hook_preserved": {
+      "passed": true,
+      "detail": {
+        "changed_entries_from_v42": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel_unchanged": true,
+        "label": "ROOTFS"
+      }
+    },
+    "recovery.img_only_guard_changed_from_v42": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v40routeguard.sh"
+      ]
+    },
+    "recovery.img_exact_v44_nonstopping_guard": {
+      "passed": true,
+      "detail": "AC021B04E680AFE3B9AFEF32D0BD58DAF07FF39B5B757BB9EDB38384078C354B"
+    },
+    "recovery.img_kernel_label_and_route_hook_preserved": {
+      "passed": true,
+      "detail": {
+        "changed_entries_from_v42": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel_unchanged": true,
+        "label": "RECOVERY"
+      }
+    },
+    "normal_stock_init_never_starts_guard": {
+      "passed": true,
+      "detail": "normal no-key init selects stock and contains no alternate-route guard hook"
+    },
+    "manifest_hashes_match": {
+      "passed": true,
+      "detail": "all firmware hashes match the V45 manifest"
+    },
+    "manifest_encodes_physical_boundary": {
+      "passed": true,
+      "detail": "Restore and re-prove official stock first. Gate A is no-key stock sleep/wake, idle timeout, and USB. Do not run Rockbox unless Gate A passes."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "build": "y2-v44-nonstopping-route-guard",
+  "passed": true,
+  "runs": 2,
+  "first_zip_sha256": "335EA54E0E90B14C0597924D9C01046C2BA494267ABD3672A51D9EEC8545987D",
+  "second_zip_sha256": "335EA54E0E90B14C0597924D9C01046C2BA494267ABD3672A51D9EEC8545987D",
+  "byte_identical": true
+}

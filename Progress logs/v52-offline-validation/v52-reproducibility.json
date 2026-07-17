@@ -1,0 +1,36 @@
+{
+  "build": "y2-v52-observable-routes",
+  "reproduced": true,
+  "artifacts": {
+    "apk": {
+      "first_sha256": "7B0AA2216F500BA5ED2558E786E5B2BF838A1442FC6C822029939223D8D56ADF",
+      "second_sha256": "7B0AA2216F500BA5ED2558E786E5B2BF838A1442FC6C822029939223D8D56ADF",
+      "match": true
+    },
+    "system": {
+      "first_sha256": "33839DFA1CB97AFD70A9E1C4EB9CF166F4B4FE239073F02A6B64380A7ADE3D79",
+      "second_sha256": "33839DFA1CB97AFD70A9E1C4EB9CF166F4B4FE239073F02A6B64380A7ADE3D79",
+      "match": true
+    },
+    "boot": {
+      "first_sha256": "5B151A14709A763642ABDB7D7E2382856AFBEB4DF046E0B3B29B7D16D7C1642A",
+      "second_sha256": "5B151A14709A763642ABDB7D7E2382856AFBEB4DF046E0B3B29B7D16D7C1642A",
+      "match": true
+    },
+    "recovery": {
+      "first_sha256": "515DA68BF493856A5520E1E02B9597546B918F349F415C2ECF1B66A93EDDCAB5",
+      "second_sha256": "515DA68BF493856A5520E1E02B9597546B918F349F415C2ECF1B66A93EDDCAB5",
+      "match": true
+    },
+    "zip": {
+      "first_sha256": "FB678C063B942F8F6EAC3A3F92D30A2A715E42E8B0DA87D87709BC17F18A1716",
+      "second_sha256": "FB678C063B942F8F6EAC3A3F92D30A2A715E42E8B0DA87D87709BC17F18A1716",
+      "match": true
+    }
+  },
+  "final_validation": {
+    "v52_structural_checks_passed": 34,
+    "v52_structural_checks_total": 34,
+    "generic_y2_package_shape": true
+  }
+}

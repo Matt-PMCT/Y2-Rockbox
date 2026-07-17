@@ -2,6 +2,10 @@
 
 This project is a safety-first Android-hosted Rockbox port for the Innioasis Y2.
 
+Current restart handoff:
+`00_project_docs/Y2_SESSION_HANDOFF_20260717_V56.md`. Read it before any new device
+action; it supersedes older candidate references in historical documents.
+
 ## Non-Negotiable Safety Rules
 
 Do not run, write, generate, or recommend commands that modify the real Y2 unless the user explicitly approves the action and a verified backup/recovery path exists.
@@ -48,10 +52,10 @@ Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
 Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
-Current package candidate: 12_build_outputs/y2-v43-stock-power-isolation.zip
-Current candidate SHA-256: D24D9887397A822BDD1616DB565DA8D4F9346C46BE11DC261A59BC71F0DD131E
-Latest physical baseline: V42 passed initial stock, Rockbox, Rockbox sleep/wake, and one USB return; after the Rockbox transition, stock sleep/wake failed after restart and again after a full no-key boot
-V43 scope: remove all Rockbox-app wake flag acquisition; route-guard every Rockbox task re-entry; make RockboxService non-sticky; explicitly clean up Rockbox on stock; retain V42 USB state scoping and unchanged V42 boot-critical/native payloads
+Current package candidate: 12_build_outputs/y2-v56-bootclasspath-bounded-route.zip
+Current candidate SHA-256: 4A2AFE83305C48666061B57DF2FF739BFEC705293C56360CB99E0C040D4089B7
+Latest physical result: V55 passed its no-key stock boot; Volume Down selected the Rockbox recovery ramdisk and proved native receiver/storage readiness, but its early service inherited no Android BOOTCLASSPATH. All 72 am clients failed JNI_CreateJavaVM, no firmware-route broadcast was delivered, and an expr counter defect created a retry storm.
+V56 scope: exact V55 except recovery.img; inside recovery only the route, foreground-guard, and early-diagnostic scripts change. It restores the exact init.environ.rc BOOTCLASSPATH, uses built-in arithmetic, makes two bounded output-validated early attempts plus one boot-complete fallback, expands staged diagnostics, reproduced byte-for-byte, and passed 30/30 plus generic package-shape validation.
 ```
 
 Keycodes to target:

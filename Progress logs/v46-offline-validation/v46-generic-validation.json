@@ -1,0 +1,297 @@
+{
+  "changed_app_payload_files_vs_official": [],
+  "changed_critical_files_vs_official": [
+    "boot.img"
+  ],
+  "changed_files_vs_official": [
+    "boot.img"
+  ],
+  "dry_run_only": true,
+  "files": [
+    {
+      "exists": true,
+      "matches_official": true,
+      "name": "MT6582_Android_scatter.txt",
+      "official_exists": true,
+      "official_sha256": "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e",
+      "sha256": "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e",
+      "size": 7666
+    },
+    {
+      "exists": true,
+      "matches_official": true,
+      "name": "preloader_eastaeon82_wet_kk.bin",
+      "official_exists": true,
+      "official_sha256": "4621b206b4211bf6f4bc14b7a52564a54ec87b0386fed0e3f6679f3f34caa1e7",
+      "sha256": "4621b206b4211bf6f4bc14b7a52564a54ec87b0386fed0e3f6679f3f34caa1e7",
+      "size": 120384
+    },
+    {
+      "exists": true,
+      "matches_official": true,
+      "name": "MBR",
+      "official_exists": true,
+      "official_sha256": "4be9c92be18ba4169d4b050e18811c6650eab27a487f1c67f4a49efa01cd32a1",
+      "sha256": "4be9c92be18ba4169d4b050e18811c6650eab27a487f1c67f4a49efa01cd32a1",
+      "size": 512
+    },
+    {
+      "exists": true,
+      "matches_official": true,
+      "name": "EBR1",
+      "official_exists": true,
+      "official_sha256": "0eca0f26847ffd17426ffd7c9e976a7e28017cf6bc454d6478c68d3b2c52a64e",
+      "sha256": "0eca0f26847ffd17426ffd7c9e976a7e28017cf6bc454d6478c68d3b2c52a64e",
+      "size": 512
+    },
+    {
+      "exists": true,
+      "matches_official": true,
+      "name": "EBR2",
+      "official_exists": true,
+      "official_sha256": "699e1e33054e944e7b1776a539cd41551f4a066abc51535ccfc3d50b44c4ffc7",
+      "sha256": "699e1e33054e944e7b1776a539cd41551f4a066abc51535ccfc3d50b44c4ffc7",
+      "size": 512
+    },
+    {
+      "exists": true,
+      "matches_official": true,
+      "name": "lk.bin",
+      "official_exists": true,
+      "official_sha256": "bb1a93b4c1f02eab09ebad1314a8fdc25d94d3ca99771fc14e21cb18a289964a",
+      "sha256": "bb1a93b4c1f02eab09ebad1314a8fdc25d94d3ca99771fc14e21cb18a289964a",
+      "size": 242440
+    },
+    {
+      "exists": true,
+      "matches_official": false,
+      "name": "boot.img",
+      "official_exists": true,
+      "official_sha256": "8131020fafddb864d252b13f6bc7e83584487bd182d371d7e51f6244e2412f02",
+      "sha256": "1287ba77fe4e911cf47835032f0923e1e8623fc50369704e2f6da955a7884940",
+      "size": 5797888
+    },
+    {
+      "exists": true,
+      "matches_official": true,
+      "name": "recovery.img",
+      "official_exists": true,
+      "official_sha256": "1c14b5316bfc0542b4b3b3c6c75208ff6da99e7302ef7c397aaa77e33cc6292c",
+      "sha256": "1c14b5316bfc0542b4b3b3c6c75208ff6da99e7302ef7c397aaa77e33cc6292c",
+      "size": 6039552
+    },
+    {
+      "exists": true,
+      "matches_official": true,
+      "name": "secro.img",
+      "official_exists": true,
+      "official_sha256": "acaf48de55477d23437a81e27241ec4cfb59186369919fdd942eae41bc262fb6",
+      "sha256": "acaf48de55477d23437a81e27241ec4cfb59186369919fdd942eae41bc262fb6",
+      "size": 135168
+    },
+    {
+      "exists": true,
+      "matches_official": true,
+      "name": "logo.bin",
+      "official_exists": true,
+      "official_sha256": "028d12afefef0a9b3b24879bbc95a6dfb179e55955625474d9528fd5263b105d",
+      "sha256": "028d12afefef0a9b3b24879bbc95a6dfb179e55955625474d9528fd5263b105d",
+      "size": 102593
+    },
+    {
+      "exists": true,
+      "matches_official": true,
+      "name": "system.img",
+      "official_exists": true,
+      "official_sha256": "ca05f82cbb5374dc8c41163aa8c7276de2f8af4c56d7ada7b6f2c581330a8455",
+      "sha256": "ca05f82cbb5374dc8c41163aa8c7276de2f8af4c56d7ada7b6f2c581330a8455",
+      "size": 517713688
+    },
+    {
+      "exists": true,
+      "matches_official": true,
+      "name": "cache.img",
+      "official_exists": true,
+      "official_sha256": "4aaf54d75eb29fd157c8d796bb8434fef94f8117b9d5c2736bc81ab4a1a6a76a",
+      "sha256": "4aaf54d75eb29fd157c8d796bb8434fef94f8117b9d5c2736bc81ab4a1a6a76a",
+      "size": 6316180
+    },
+    {
+      "exists": true,
+      "matches_official": true,
+      "name": "userdata.img",
+      "official_exists": true,
+      "official_sha256": "552e325ecf2faffeb9351022147bbfda3b7cebe25df491b2d732e85c5c68f27c",
+      "sha256": "552e325ecf2faffeb9351022147bbfda3b7cebe25df491b2d732e85c5c68f27c",
+      "size": 15290768
+    }
+  ],
+  "is_y2_package": true,
+  "missing_official_files": [],
+  "missing_required_files": [],
+  "mtk_offset_script_preview": [
+    "wo 0x0 0x1d640 preloader_eastaeon82_wet_kk.bin --parttype boot1",
+    "wo 0x0 0x1d640 preloader_eastaeon82_wet_kk.bin --parttype boot2",
+    "wo 0x0 0x200 MBR",
+    "wo 0x80000 0x200 EBR1",
+    "wo 0x4700000 0x200 EBR2",
+    "wo 0x1d20000 0x3b308 lk.bin",
+    "wo 0x1d80000 0x587800 boot.img",
+    "wo 0x2d80000 0x5c2800 recovery.img",
+    "wo 0x3d80000 0x21000 secro.img",
+    "wo 0x4400000 0x190c1 logo.bin",
+    "wo 0x5180000 0x1edbaf18 system.img",
+    "wo 0x38580000 0x606094 cache.img",
+    "wo 0x40380000 0xe95190 userdata.img"
+  ],
+  "official_reference_complete": true,
+  "official_reference_requested": true,
+  "payload_root": "C:\\Users\\bryce\\AppData\\Local\\Temp\\y2_fw_validate_al5c8nzg",
+  "platform_mt6582": true,
+  "project_eastaeon82": true,
+  "sp_flash_config": {
+    "auto_format_flag": "FormatAll",
+    "chip_name": "MT6582",
+    "download_agent": "MTK_AllInOne_DA.bin",
+    "enabled_commands": [
+      "format-download"
+    ],
+    "exists": true,
+    "path": "13_external_tools\\Innioasis-Updater\\install_rom_sp_y2.xml",
+    "rom_files": [
+      "preloader_eastaeon82_wet_kk.bin",
+      "MBR",
+      "EBR1",
+      "lk.bin",
+      "boot.img",
+      "recovery.img",
+      "secro.img",
+      "logo.bin",
+      "system.img",
+      "cache.img",
+      "userdata.img"
+    ],
+    "scatter": "MT6582_Android_scatter.txt"
+  },
+  "sp_flash_config_ok": true,
+  "write_plan": [
+    {
+      "file": "preloader_eastaeon82_wet_kk.bin",
+      "is_download": true,
+      "partition": "PRELOADER",
+      "partition_size": "0x1400000",
+      "parttype": "boot1",
+      "physical_start_addr": "0x0",
+      "region": "EMMC_BOOT_1"
+    },
+    {
+      "file": "preloader_eastaeon82_wet_kk.bin",
+      "is_download": true,
+      "partition": "PRELOADER",
+      "partition_size": "0x1400000",
+      "parttype": "boot2",
+      "physical_start_addr": "0x0",
+      "region": "EMMC_BOOT_1"
+    },
+    {
+      "file": "MBR",
+      "is_download": true,
+      "partition": "MBR",
+      "partition_size": "0x80000",
+      "parttype": "user",
+      "physical_start_addr": "0x0",
+      "region": "EMMC_USER"
+    },
+    {
+      "file": "EBR1",
+      "is_download": true,
+      "partition": "EBR1",
+      "partition_size": "0x80000",
+      "parttype": "user",
+      "physical_start_addr": "0x80000",
+      "region": "EMMC_USER"
+    },
+    {
+      "file": "EBR2",
+      "is_download": true,
+      "partition": "EBR2",
+      "partition_size": "0x80000",
+      "parttype": "user",
+      "physical_start_addr": "0x4700000",
+      "region": "EMMC_USER"
+    },
+    {
+      "file": "lk.bin",
+      "is_download": true,
+      "partition": "UBOOT",
+      "partition_size": "0x60000",
+      "parttype": "user",
+      "physical_start_addr": "0x1d20000",
+      "region": "EMMC_USER"
+    },
+    {
+      "file": "boot.img",
+      "is_download": true,
+      "partition": "BOOTIMG",
+      "partition_size": "0x1000000",
+      "parttype": "user",
+      "physical_start_addr": "0x1d80000",
+      "region": "EMMC_USER"
+    },
+    {
+      "file": "recovery.img",
+      "is_download": true,
+      "partition": "RECOVERY",
+      "partition_size": "0x1000000",
+      "parttype": "user",
+      "physical_start_addr": "0x2d80000",
+      "region": "EMMC_USER"
+    },
+    {
+      "file": "secro.img",
+      "is_download": true,
+      "partition": "SEC_RO",
+      "partition_size": "0x600000",
+      "parttype": "user",
+      "physical_start_addr": "0x3d80000",
+      "region": "EMMC_USER"
+    },
+    {
+      "file": "logo.bin",
+      "is_download": true,
+      "partition": "LOGO",
+      "partition_size": "0x300000",
+      "parttype": "user",
+      "physical_start_addr": "0x4400000",
+      "region": "EMMC_USER"
+    },
+    {
+      "file": "system.img",
+      "is_download": true,
+      "partition": "ANDROID",
+      "partition_size": "0x33400000",
+      "parttype": "user",
+      "physical_start_addr": "0x5180000",
+      "region": "EMMC_USER"
+    },
+    {
+      "file": "cache.img",
+      "is_download": true,
+      "partition": "CACHE",
+      "partition_size": "0x7e00000",
+      "parttype": "user",
+      "physical_start_addr": "0x38580000",
+      "region": "EMMC_USER"
+    },
+    {
+      "file": "userdata.img",
+      "is_download": true,
+      "partition": "USRDATA",
+      "partition_size": "0x32000000",
+      "parttype": "user",
+      "physical_start_addr": "0x40380000",
+      "region": "EMMC_USER"
+    }
+  ],
+  "y1_marker_hits": []
+}

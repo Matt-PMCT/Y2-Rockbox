@@ -1,0 +1,7 @@
+{
+  "build": "y2-v45-v42-system-nonstopping-guard",
+  "passed": true,
+  "run_1_sha256": "F4E5D532DC08AA72296472681BEA4294DDC0CC3A4B720906564186ED3D61778B",
+  "run_2_sha256": "F4E5D532DC08AA72296472681BEA4294DDC0CC3A4B720906564186ED3D61778B",
+  "byte_identical": true
+}

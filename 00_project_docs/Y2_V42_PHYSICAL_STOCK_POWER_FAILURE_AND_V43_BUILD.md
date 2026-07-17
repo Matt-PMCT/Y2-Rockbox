@@ -4,9 +4,18 @@ Date: 2026-07-16 (Australia/Sydney)
 
 ## Decision
 
-V42 failed physical acceptance and must not be tested further. V43 is the next complete
-ZIP candidate. It preserves the V42 USB-session correction and confines its new changes
-to Android-side stock display-power and Rockbox restoration isolation.
+V42 failed physical acceptance and must not be tested further. V43 also failed its
+first physical stock gate and is superseded by V44. V43 preserved the V42 USB-session
+correction and confined its changes to Android-side stock display-power and Rockbox
+restoration isolation, but those changes did not recover stock sleep/wake when V43 was
+flashed over the failed V42 state.
+
+Update from the later controlled reproduction: after a complete passing official-stock
+baseline, the exact original V42 package failed its first no-key stock gate before
+Rockbox ran. Stock UI boot and the long-power menu worked, but idle timeout, short-power
+sleep/wake, and stock USB storage failed. The initial passes recorded below remain the
+observed first-run history, but they were not reproducible and must not be used as a
+known-good V42 boundary.
 
 ## V42 Physical Sequence
 

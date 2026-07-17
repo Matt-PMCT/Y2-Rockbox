@@ -280,6 +280,8 @@ def validate_y2(root: Path, official_root: Path | None) -> dict[str, object]:
 
     return {
         "payload_root": str(root),
+        "official_reference_requested": official_root is not None,
+        "official_reference_complete": official_root is None or not missing_official_files,
         "platform_mt6582": platform_ok,
         "project_eastaeon82": project_ok,
         "y1_marker_hits": y1_marker_hits,
@@ -312,6 +314,7 @@ def render_markdown(report: dict[str, object]) -> str:
         f"- Y1 marker hits: `{', '.join(report['y1_marker_hits']) if report['y1_marker_hits'] else 'none'}`",
         f"- Missing required files: `{', '.join(report['missing_required_files']) if report['missing_required_files'] else 'none'}`",
         f"- Valid Y2 package shape: `{report['is_y2_package']}`",
+        f"- Official comparison reference complete: `{report['official_reference_complete']}`",
         f"- Y2 SP Flash config matches expected full-restore plan: `{report['sp_flash_config_ok']}`",
         f"- Changed files vs official: `{', '.join(report['changed_files_vs_official']) if report['changed_files_vs_official'] else 'none'}`",
         f"- Changed critical files vs official: `{', '.join(report['changed_critical_files_vs_official']) if report['changed_critical_files_vs_official'] else 'none'}`",
@@ -436,6 +439,9 @@ def main() -> int:
         print(f"Valid Y2 package shape: {report['is_y2_package']}")
         if not report["is_y2_package"] or not report["sp_flash_config_ok"]:
             return 2
+        if official is not None and not report["official_reference_complete"]:
+            print("Official comparison reference is missing one or more required files.")
+            return 5
         if args.fail_on_critical_diff and report["changed_critical_files_vs_official"]:
             print("Critical files differ from official stock.")
             return 3

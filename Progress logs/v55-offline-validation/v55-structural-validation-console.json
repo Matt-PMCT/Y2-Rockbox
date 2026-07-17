@@ -1,0 +1,182 @@
+﻿{
+  "build": "y2-v55-native-readiness-route",
+  "passed": true,
+  "checks_passed": 20,
+  "checks_total": 20,
+  "checks": {
+    "zip_integrity": {
+      "passed": true,
+      "detail": {
+        "bad_member": null
+      }
+    },
+    "zip_has_no_duplicates": {
+      "passed": true,
+      "detail": [
+        "EBR1",
+        "EBR2",
+        "MBR",
+        "MT6582_Android_scatter.txt",
+        "boot.img",
+        "cache.img",
+        "lk.bin",
+        "logo.bin",
+        "preloader_eastaeon82_wet_kk.bin",
+        "recovery.img",
+        "secro.img",
+        "system.img",
+        "userdata.img",
+        "y2-v55-native-readiness-route.json",
+        "y2-v55-native-readiness-route.md"
+      ]
+    },
+    "zip_members_exact": {
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "zip_matches_output": {
+      "passed": true,
+      "detail": "all ZIP members match the output directory"
+    },
+    "firmware_delta_recovery_only": {
+      "passed": true,
+      "detail": [
+        "recovery.img"
+      ]
+    },
+    "v54_base_zip_exact": {
+      "passed": true,
+      "detail": "3315591077496075BE65C60428953D2235A978C8CA0787EA93D7853FE27A26FF"
+    },
+    "recovery_cpio_delta_route_script_only": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v36route.sh"
+      ]
+    },
+    "recovery_kernel_static_header_label_exact_v54": {
+      "passed": true,
+      "detail": {
+        "static_header_fields_exact": true,
+        "expected_changed_header_fields": [
+          "image_id",
+          "ramdisk",
+          "ramdisk_size"
+        ],
+        "kernel_sha256": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D",
+        "mtk_label": "RECOVERY"
+      }
+    },
+    "recovery_init_guard_early_usb_exact_v54": {
+      "passed": true,
+      "detail": [
+        "init.rc",
+        "sbin/y2v40routeguard.sh",
+        "sbin/y2v54earlydiag.sh",
+        "sbin/y2v39usbguard.sh"
+      ]
+    },
+    "embedded_route_script_exact_source": {
+      "passed": true,
+      "detail": {
+        "embedded_sha256": "113B41789D88E20C454F2D710E1573D44AB0DAB0E31A890E8120EA78200F236F",
+        "source_sha256": "113B41789D88E20C454F2D710E1573D44AB0DAB0E31A890E8120EA78200F236F"
+      }
+    },
+    "native_readiness_and_dispatch_contract": {
+      "passed": true,
+      "detail": {
+        "missing_tokens": []
+      }
+    },
+    "early_java_pm_probe_absent": {
+      "passed": true,
+      "detail": "no Java pm client is invoked by the V55 early route script"
+    },
+    "readiness_precedes_broadcast": {
+      "passed": true,
+      "detail": "native readiness is proven and copied before the broadcast loop"
+    },
+    "fail_safe_paths_copy_before_exit": {
+      "passed": true,
+      "detail": "readiness and broadcast failure paths preserve evidence and leave guard safe"
+    },
+    "route_shell_source_parses": {
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "stderr": ""
+      }
+    },
+    "boot_lk_system_exact_v54": {
+      "passed": true,
+      "detail": {
+        "lk.bin": "C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45",
+        "boot.img": "0ACF5C819084B1C1996473D5507AFE8D5A2EF5EC4FA39B67AD633C4CD071E65F",
+        "system.img": "479D3F98E06B431579BDF16B1F975EAF234075715964700749420F8EE862E34E"
+      }
+    },
+    "all_changed_images_fit_partitions": {
+      "passed": true,
+      "detail": {
+        "lk": {
+          "size": 242440,
+          "partition": 393216
+        },
+        "boot": {
+          "size": 5799936,
+          "partition": 16777216
+        },
+        "recovery": {
+          "size": 5791744,
+          "partition": 16777216
+        },
+        "system": {
+          "size": 859832320,
+          "partition": 859832320
+        }
+      }
+    },
+    "inherited_system_sparse_valid_no_fill": {
+      "passed": true,
+      "detail": {
+        "major": 1,
+        "minor": 0,
+        "file_header_size": 28,
+        "chunk_header_size": 12,
+        "block_size": 4096,
+        "total_blocks": 209920,
+        "total_chunks": 200,
+        "expanded_size": 859832320,
+        "checksum": 0,
+        "chunk_counts": {
+          "0xcac1": 137,
+          "0xcac3": 63
+        }
+      }
+    },
+    "generic_firmware_shape_passes": {
+      "passed": true,
+      "detail": {
+        "is_y2_package": true,
+        "official_reference_complete": true,
+        "sp_flash_config_ok": true,
+        "missing_required_files": []
+      }
+    },
+    "packaged_manifest_reports_recovery_only": {
+      "passed": true,
+      "detail": {
+        "changed_firmware_files": [
+          "recovery.img"
+        ],
+        "changed_cpio_entries": [
+          "sbin/y2v36route.sh"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "build": "y2-v54-prehome-route",
+  "passed": true,
+  "checks_passed": 25,
+  "checks_total": 25,
+  "checks": {
+    "zip_integrity": {
+      "passed": true,
+      "detail": {
+        "bad_member": null
+      }
+    },
+    "zip_has_no_duplicates": {
+      "passed": true,
+      "detail": [
+        "EBR1",
+        "EBR2",
+        "MBR",
+        "MT6582_Android_scatter.txt",
+        "boot.img",
+        "cache.img",
+        "lk.bin",
+        "logo.bin",
+        "preloader_eastaeon82_wet_kk.bin",
+        "recovery.img",
+        "secro.img",
+        "system.img",
+        "userdata.img",
+        "y2-v54-prehome-route.json",
+        "y2-v54-prehome-route.md"
+      ]
+    },
+    "zip_members_exact": {
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "zip_matches_output": {
+      "passed": true,
+      "detail": "all ZIP members match the output directory"
+    },
+    "expected_official_delta_only": {
+      "passed": true,
+      "detail": [
+        "lk.bin",
+        "boot.img",
+        "recovery.img",
+        "system.img"
+      ]
+    },
+    "lk_exact_v53": {
+      "passed": true,
+      "detail": "C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45"
+    },
+    "boot.img_cpio_delta_exact": {
+      "passed": true,
+      "detail": {
+        "changed_entries": [
+          "factory_init.rc",
+          "init.rc",
+          "sbin/y2v36route.sh",
+          "sbin/y2v40routeguard.sh",
+          "sbin/y2v53earlydiag.sh",
+          "sbin/y2v54earlydiag.sh"
+        ],
+        "kernel_unchanged": true,
+        "label": "ROOTFS"
+      }
+    },
+    "boot.img_v54_scripts_exact": {
+      "passed": true,
+      "detail": {
+        "early_sha256": "755FFEE7FD21553FB668F4DE3B516F77CC2524CA92E14B38585590767BE970E3",
+        "guard_sha256": "B63F135F7A1163A2DA8183E5CED97794C6594E42D02B78D8E03F0DC0D293C5D6"
+      }
+    },
+    "recovery.img_cpio_delta_exact": {
+      "passed": true,
+      "detail": {
+        "changed_entries": [
+          "init.rc",
+          "sbin/y2v36route.sh",
+          "sbin/y2v39usbguard.sh",
+          "sbin/y2v40routeguard.sh",
+          "sbin/y2v53earlydiag.sh",
+          "sbin/y2v54earlydiag.sh"
+        ],
+        "kernel_unchanged": true,
+        "label": "RECOVERY"
+      }
+    },
+    "recovery.img_v54_scripts_exact": {
+      "passed": true,
+      "detail": {
+        "early_sha256": "755FFEE7FD21553FB668F4DE3B516F77CC2524CA92E14B38585590767BE970E3",
+        "guard_sha256": "B63F135F7A1163A2DA8183E5CED97794C6594E42D02B78D8E03F0DC0D293C5D6"
+      }
+    },
+    "sd_diagnostics_all_routes_at_post_fs_data": {
+      "passed": true,
+      "detail": "all Android routes retain V54 SD-first diagnostics"
+    },
+    "alternate_routes_dispatch_before_boot_complete": {
+      "passed": true,
+      "detail": "Settings and Rockbox dispatch at post-fs-data, route first and guard second"
+    },
+    "normal_stock_route_still_waits_for_boot_complete": {
+      "passed": true,
+      "detail": "normal no-key stock sequencing is not moved early"
+    },
+    "sd_first_contract_complete": {
+      "passed": true,
+      "detail": "post-fs-data logger copies immediately when removable SD mounts"
+    },
+    "package_ready_route_broadcast": {
+      "passed": true,
+      "detail": "pre-HOME service waits for Package Manager, then broadcasts the fixed route"
+    },
+    "foreground_guard_fail_safe": {
+      "passed": true,
+      "detail": "early guard still cannot clean stock until target foreground is proven"
+    },
+    "new_shell_sources_parse": {
+      "passed": true,
+      "detail": {
+        "y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "y2v54routeguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "build_rockbox_y2_v54_prehome_route_wsl.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "build_y2_rockbox_v54_system.sh": {
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    },
+    "firmware_home_registration_absent": {
+      "passed": true,
+      "detail": {
+        "home_category_count": 0
+      }
+    },
+    "all_42_native_libraries_exact_v42": {
+      "passed": true,
+      "detail": {
+        "library_count": 42
+      }
+    },
+    "compiled_class_delta_exact": {
+      "passed": true,
+      "detail": [
+        "org/rockbox/Y2FirmwareRouteReceiver.smali",
+        "org/rockbox/Y2Marker.smali"
+      ]
+    },
+    "compiled_v54_identity_and_sd_paths": {
+      "passed": true,
+      "detail": "V54 marker identity, removable SD aliases and route message are compiled"
+    },
+    "system_contains_exact_v54_apk": {
+      "passed": true,
+      "detail": "53C29448158480E0A72472FC9C8A4D6371441D0718FE8C1C6AC779566F97EDAE"
+    },
+    "changed_images_fit_partitions": {
+      "passed": true,
+      "detail": {
+        "lk": {
+          "size": 242440,
+          "partition": 393216
+        },
+        "boot": {
+          "size": 5799936,
+          "partition": 16777216
+        },
+        "recovery": {
+          "size": 5791744,
+          "partition": 16777216
+        },
+        "system": {
+          "size": 859832320,
+          "partition": 859832320
+        }
+      }
+    },
+    "system_sparse_valid_no_fill": {
+      "passed": true,
+      "detail": {
+        "major": 1,
+        "minor": 0,
+        "file_header_size": 28,
+        "chunk_header_size": 12,
+        "block_size": 4096,
+        "total_blocks": 209920,
+        "total_chunks": 200,
+        "expanded_size": 859832320,
+        "checksum": 0,
+        "chunk_counts": {
+          "0xcac1": 137,
+          "0xcac3": 63
+        }
+      }
+    },
+    "generic_firmware_shape_passes": {
+      "passed": true,
+      "detail": {
+        "is_y2_package": true,
+        "official_reference_complete": true,
+        "sp_flash_config_ok": true,
+        "missing_required_files": []
+      }
+    }
+  }
+}
