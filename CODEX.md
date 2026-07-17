@@ -3,7 +3,7 @@
 This project is a safety-first Android-hosted Rockbox port for the Innioasis Y2.
 
 Current restart handoff:
-`00_project_docs/Y2_SESSION_HANDOFF_20260717_V58.md`. Read it before any new device
+`00_project_docs/Y2_SESSION_HANDOFF_20260717_V59.md`. Read it before any new device
 action; it supersedes older candidate references in historical documents.
 
 ## Non-Negotiable Safety Rules
@@ -52,10 +52,10 @@ Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
 Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
-Current package candidate: 12_build_outputs/y2-v58-inline-focus-takeover.zip
-Current candidate SHA-256: E9EAB2FDD8945E7D5CCF4A9C63DCB51976291EB95E3CBEEC03C72A5EA67BC662
-Latest physical result: V57 passed the complete no-key stock gate. Volume Down delivered the validated route and the route process proved Rockbox focused, but stock requested MainActivity 586 ms after RockboxActivity creation. Rockbox resumed for 91 ms before stock reclaimed foreground; Rockbox remained alive and healthy.
-V58 scope: exact V57 except recovery.img; inside recovery only the route, foreground-guard, and early-diagnostic scripts change. It performs exact process-only stock cleanup and target reassertion at the route process's existing same-snapshot selected-target proof before heavy capture, retains the independent guard and bounded deep diagnostics, reproduced across three complete builds, and passed 38/38 plus generic Y2/official/SP Flash validation.
+Current package candidate: 12_build_outputs/y2-v59-boot-completion-bridge.zip
+Current candidate SHA-256: CA5CB4B1D1CAE074E0353A791E92508C7B1B2F80C426C1E6269160FA04A5DDDB
+Latest physical result: V58 passed the complete no-key stock gate and then retained usable Rockbox foreground; the operator navigated it and selected SNAZZ3. Six short-power requests reached Android's sleep path but were rejected while mBootCompleted=false because V58 killed stock HOME before its HOME-stack idle event. Rockbox remained healthy with no persistent wake lock.
+V59 scope: exact V58 except recovery.img; inside recovery only the route, foreground-guard, and early-diagnostic scripts change. It preserves all stock processes, allows one bounded HOME-idle boot-completion bridge, returns Rockbox on real sys.boot_completed=1, suppresses target starts while power is asleep/screen-off, retains and extends bounded deep diagnostics, reproduced across three complete builds, and passed 41/41 plus generic Y2/official/SP Flash validation.
 ```
 
 Keycodes to target:

@@ -2,6 +2,53 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-17 - V58 Power Gate Proven; V59 Ready
+
+Status: V58 stock and interactive Rockbox passed; Android boot completion was blocked;
+48/48 evidence files preserved; V59 reproduced and passed 41/41
+
+- Accepted V58's early foreground correction: Rockbox remained usable and the operator
+  selected SNAZZ3.
+- Proved Rockbox framebuffer/native main health and rejected crash, ANR, low-memory,
+  and persistent-wake-lock theories.
+- Counted six short-power requests reaching `goToSleepNoUpdateLocked()`.
+- Proved every request was rejected while `mBootCompleted=false`.
+- Proved Activity Manager stayed `mBooting=true`, user 0 stayed `BOOTING`, and
+  `sys.boot_completed` stayed empty.
+- Identified the exact cause: V58 killed stock HOME before its HOME activity could
+  report idle; Rockbox was in a separate application task.
+- Preserved 48 SD files and 11,948,973 bytes with 48/48 matching hashes.
+- Safely ejected the expected FAT32 removable SD and confirmed `D:` absent.
+- Kept every V58 firmware member except recovery exact.
+- Changed only the route, guard, and early-diagnostic recovery scripts.
+- Replaced all stock-process kills with exact observation and preservation.
+- Added one bounded natural HOME-idle bridge and one exact, single-use bounded fallback.
+- Returns Rockbox when real `sys.boot_completed=1` appears; never forges the property.
+- Added a sleep-aware steady guard that holds all target starts unless power is awake
+  and the screen is on.
+- Added dedicated boot bridge, Activity Manager boot, PowerManager gate, focus,
+  process, command-result, and sleep-hold diagnostics.
+- Reproduced the complete ZIP across three builds.
+- Passed 41/41 dedicated checks plus generic Y2/official/SP Flash validation.
+
+Artifact: `12_build_outputs/y2-v59-boot-completion-bridge.zip`
+
+SHA-256: `CA5CB4B1D1CAE074E0353A791E92508C7B1B2F80C426C1E6269160FA04A5DDDB`
+
+Next:
+
+1. Restore and pass official stock.
+2. Reinstall the safely ejected SD.
+3. Flash only the complete V59 ZIP through manual Download Only.
+4. Pass the full no-button V59 stock gate.
+5. Only if stock passes, cold-boot Volume Down once without USB.
+6. Do not press keys during the expected bounded HOME-idle bridge.
+7. Require automatic return to Rockbox and 30 seconds of responsiveness.
+8. Test three controlled sleep/wake cycles before USB.
+9. Power off and preserve `Y2_V59_DEBUG`; do not retry a failure.
+
+Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V59.md`.
+
 ## 2026-07-17 - V57 Inline Window Miss; V58 Ready
 
 Status: V57 stock passed and route-side Rockbox focus was proved; stock won the

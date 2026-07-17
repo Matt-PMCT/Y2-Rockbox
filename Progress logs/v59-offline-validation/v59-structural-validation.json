@@ -1,0 +1,333 @@
+{
+  "build": "y2-v59-boot-completion-bridge",
+  "passed": true,
+  "checks_passed": 41,
+  "checks_total": 41,
+  "checks": {
+    "zip_crc_clean": {
+      "passed": true,
+      "detail": null
+    },
+    "zip_members_unique": {
+      "passed": true,
+      "detail": {
+        "entries": 15,
+        "unique": 15
+      }
+    },
+    "zip_member_set_exact": {
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "zip_matches_output": {
+      "passed": true,
+      "detail": "all ZIP members match the output directory"
+    },
+    "v58_base_zip_exact": {
+      "passed": true,
+      "detail": "E9EAB2FDD8945E7D5CCF4A9C63DCB51976291EB95E3CBEEC03C72A5EA67BC662"
+    },
+    "firmware_delta_recovery_only": {
+      "passed": true,
+      "detail": [
+        "recovery.img"
+      ]
+    },
+    "recovery_cpio_delta_three_scripts_only": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v36route.sh",
+        "sbin/y2v40routeguard.sh",
+        "sbin/y2v54earlydiag.sh"
+      ]
+    },
+    "recovery_kernel_static_header_label_exact_v58": {
+      "passed": true,
+      "detail": {
+        "static_header_fields_exact": true,
+        "kernel_sha256": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D",
+        "mtk_label": "RECOVERY"
+      }
+    },
+    "recovery_init_environment_usb_exact_v58": {
+      "passed": true,
+      "detail": [
+        "init.rc",
+        "init.environ.rc",
+        "sbin/y2v39usbguard.sh"
+      ]
+    },
+    "embedded_scripts_exact_generated_sources": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": {
+          "embedded": "3A77201D0C689C5519E65BD5F278E1A305C742726B4268BD0F9151E37C04E759",
+          "generated": "3A77201D0C689C5519E65BD5F278E1A305C742726B4268BD0F9151E37C04E759"
+        },
+        "sbin/y2v40routeguard.sh": {
+          "embedded": "FE8596B1CB20BAA2A8FF56CAFEC7FBC3F7C4E7FE15C9C26F14EF8F76E8D7B776",
+          "generated": "FE8596B1CB20BAA2A8FF56CAFEC7FBC3F7C4E7FE15C9C26F14EF8F76E8D7B776"
+        },
+        "sbin/y2v54earlydiag.sh": {
+          "embedded": "7B32ECEEB7EB285A3802DC73772E1DCEA21B3AB980912E4C381F88A1E542ABCE",
+          "generated": "7B32ECEEB7EB285A3802DC73772E1DCEA21B3AB980912E4C381F88A1E542ABCE"
+        }
+      }
+    },
+    "embedded_script_metadata_exact": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": {
+          "mode": "0o100750",
+          "uid": 0,
+          "gid": 0,
+          "mtime": 1784271600
+        },
+        "sbin/y2v40routeguard.sh": {
+          "mode": "0o100750",
+          "uid": 0,
+          "gid": 0,
+          "mtime": 1784271600
+        },
+        "sbin/y2v54earlydiag.sh": {
+          "mode": "0o100750",
+          "uid": 0,
+          "gid": 0,
+          "mtime": 1784271600
+        }
+      }
+    },
+    "all_exact_embedded_shell_scripts_parse": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": {
+          "path": "Progress logs/v59-offline-validation/embedded-scripts/y2v36route.sh",
+          "sha256": "3A77201D0C689C5519E65BD5F278E1A305C742726B4268BD0F9151E37C04E759",
+          "returncode": 0,
+          "stderr": ""
+        },
+        "sbin/y2v40routeguard.sh": {
+          "path": "Progress logs/v59-offline-validation/embedded-scripts/y2v40routeguard.sh",
+          "sha256": "FE8596B1CB20BAA2A8FF56CAFEC7FBC3F7C4E7FE15C9C26F14EF8F76E8D7B776",
+          "returncode": 0,
+          "stderr": ""
+        },
+        "sbin/y2v54earlydiag.sh": {
+          "path": "Progress logs/v59-offline-validation/embedded-scripts/y2v54earlydiag.sh",
+          "sha256": "7B32ECEEB7EB285A3802DC73772E1DCEA21B3AB980912E4C381F88A1E542ABCE",
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    },
+    "v59_identity_and_current_debug_roots_exact": {
+      "passed": true,
+      "detail": "all scripts use V59 current output; route retains explicit V58 inheritance"
+    },
+    "unsupported_head_cut_expr_invocations_absent": {
+      "passed": true,
+      "detail": {
+        "| head": 0,
+        "\nhead ": 0,
+        " head -": 0,
+        "| cut": 0,
+        "\ncut ": 0,
+        " cut -": 0,
+        "$(expr": 0,
+        "\nexpr ": 0
+      }
+    },
+    "full_current_boot_id_in_all_scripts": {
+      "passed": true,
+      "detail": "route, guard, and early logger use the full boot ID"
+    },
+    "canonical_bootclasspath_exact_recovery_environment": {
+      "passed": true,
+      "detail": "/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar"
+    },
+    "environment_repaired_before_all_am_clients": {
+      "passed": true,
+      "detail": "all route, target, and HOME am clients inherit the repaired environment"
+    },
+    "bounded_output_validated_dispatch_retained": {
+      "passed": true,
+      "detail": "validated early delivery and bounded fallback remain"
+    },
+    "current_boot_dispatch_signal_precedes_inline_action": {
+      "passed": true,
+      "detail": {
+        "signal": 21129,
+        "inline_log": 21584,
+        "monitor": 22324
+      }
+    },
+    "route_supports_exact_rockbox_and_settings_targets": {
+      "passed": true,
+      "detail": "both alternate routes retain same-snapshot selected-target proof"
+    },
+    "same_snapshot_activity_and_window_target_proof": {
+      "passed": true,
+      "detail": "package and class must match the same combined manager snapshot"
+    },
+    "inline_action_strictly_proof_preserve_reassert_then_heavy_capture": {
+      "passed": true,
+      "detail": {
+        "proof": 23264,
+        "preserve": 23497,
+        "reassert": 23610,
+        "heavy_capture": 24460
+      }
+    },
+    "no_stock_process_kill_package_mutation_or_boot_forgery": {
+      "passed": true,
+      "detail": {
+        "kill -9 \"$PID\"": 0,
+        "kill-exact-process": 0,
+        "kill-background-stock-process": 0,
+        "force-stop": 0,
+        "pm disable": 0,
+        "pm clear": 0,
+        "setprop sys.boot_completed": 0
+      }
+    },
+    "inline_stock_preservation_contract": {
+      "passed": true,
+      "detail": "inline takeover records exact stock rows and preserves them"
+    },
+    "guard_signal_proof_then_bounded_bridge_order": {
+      "passed": true,
+      "detail": {
+        "proof": 8736,
+        "natural_wait": 9089,
+        "fallback_definition": 5151,
+        "boot_success": 10612
+      }
+    },
+    "natural_home_reclaim_is_preserved_and_observed": {
+      "passed": true,
+      "detail": "guard permits a bounded natural HOME idle transition"
+    },
+    "single_exact_bounded_stock_home_fallback": {
+      "passed": true,
+      "detail": {
+        "explicit_home_command_count": 1,
+        "fallback_wait": 20
+      }
+    },
+    "real_boot_completion_controls_target_return": {
+      "passed": true,
+      "detail": "target return is explicit on both measured completion and bounded fail-safe"
+    },
+    "steady_guard_is_sleep_aware": {
+      "passed": true,
+      "detail": "guard cannot reassert the target while Android reports sleep/screen-off"
+    },
+    "dedicated_bridge_evidence_contract": {
+      "passed": true,
+      "detail": "bridge log joins boot, focus, power, and exact process state"
+    },
+    "bridge_evidence_copied_by_route_and_early_collectors": {
+      "passed": true,
+      "detail": "current V59 bridge and inherited V58 takeover evidence are preserved"
+    },
+    "deep_route_and_power_gate_diagnostics_retained": {
+      "passed": true,
+      "detail": []
+    },
+    "deep_independent_early_boot_power_diagnostics_retained": {
+      "passed": true,
+      "detail": []
+    },
+    "staged_copy_excludes_all_growing_files": {
+      "passed": true,
+      "detail": "large live files copy only at bounded full checkpoints"
+    },
+    "diagnostic_windows_remain_bounded": {
+      "passed": true,
+      "detail": "route and independent early capture retain finite windows"
+    },
+    "boot_lk_system_exact_v58": {
+      "passed": true,
+      "detail": {
+        "lk.bin": "C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45",
+        "boot.img": "0ACF5C819084B1C1996473D5507AFE8D5A2EF5EC4FA39B67AD633C4CD071E65F",
+        "system.img": "479D3F98E06B431579BDF16B1F975EAF234075715964700749420F8EE862E34E"
+      }
+    },
+    "all_images_fit_partitions": {
+      "passed": true,
+      "detail": {
+        "lk": {
+          "size": 242440,
+          "partition": 393216
+        },
+        "boot": {
+          "size": 5799936,
+          "partition": 16777216
+        },
+        "recovery": {
+          "size": 5795840,
+          "partition": 16777216
+        },
+        "system": {
+          "size": 859832320,
+          "partition": 859832320
+        }
+      }
+    },
+    "inherited_system_sparse_valid_no_fill": {
+      "passed": true,
+      "detail": {
+        "major": 1,
+        "minor": 0,
+        "file_header_size": 28,
+        "chunk_header_size": 12,
+        "block_size": 4096,
+        "total_blocks": 209920,
+        "total_chunks": 200,
+        "expanded_size": 859832320,
+        "checksum": 0,
+        "chunk_counts": {
+          "0xcac1": 137,
+          "0xcac3": 63
+        }
+      }
+    },
+    "generic_firmware_shape_official_reference_and_flash_config_pass": {
+      "passed": true,
+      "detail": {
+        "is_y2_package": true,
+        "official_reference_complete": true,
+        "sp_flash_config_ok": true,
+        "missing_required_files": []
+      }
+    },
+    "packaged_manifest_reports_exact_delta": {
+      "passed": true,
+      "detail": {
+        "changed_firmware_files": [
+          "recovery.img"
+        ],
+        "changed_cpio_entries": [
+          "sbin/y2v36route.sh",
+          "sbin/y2v40routeguard.sh",
+          "sbin/y2v54earlydiag.sh"
+        ]
+      }
+    },
+    "packaged_manifest_records_v58_physical_boundary": {
+      "passed": true,
+      "detail": {
+        "v58_stock_gate": "passed",
+        "v58_rockbox_route": "passed; Rockbox remained interactive and the operator selected SNAZZ3",
+        "v58_power_input": "six short-power requests reached goToSleepNoUpdateLocked",
+        "v58_power_gate": "mBootCompleted=false, mWakefulness=Awake and mScreenOn=true through every request; no persistent Rockbox wake lock",
+        "v58_home_lifecycle": "stock HOME PID 1175 was killed before HOME idle; Activity Manager remained mBooting=true and user 0 remained BOOTING",
+        "v58_sd_evidence": "48 files, 11,948,973 bytes, 48/48 source-to-copy SHA-256 matches"
+      }
+    }
+  }
+}

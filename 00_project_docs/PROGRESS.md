@@ -2,6 +2,65 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-17 - V58 Rockbox Functional Pass; V59 Reproduced
+
+Status: V58 stock and usable Rockbox passed; sleep rejected by Android's incomplete-boot
+gate; 48/48 SD files preserved; V59 reproducible; validation 41/41 passed
+
+V58 is the first build in this sequence to retain usable Rockbox foreground. The
+operator navigated Rockbox and selected the SNAZZ3 theme. Rockbox attached its 480x360
+framebuffer, entered native main, reached the 20-second healthy checkpoint, and remained
+the resumed/focused activity. There was no Java crash, native fatal signal, ANR,
+low-memory kill, persistent wake lock, or spontaneous process death.
+
+All six short-power requests reached Window Manager and
+`PowerManagerService.goToSleepNoUpdateLocked()`, but none produced a sleep transition.
+Power remained `mWakefulness=Awake`, `mScreenOn=true`, and `mBootCompleted=false`.
+Activity Manager remained `mBooting=true`, user 0 stayed `BOOTING`, and
+`sys.boot_completed` remained empty.
+
+V58 killed stock HOME PID 1175 before its HOME-stack activity could report idle.
+Rockbox lived in a separate application task, so its healthy lifecycle could not
+complete Android boot. Android 4.4 rejects sleep while `mBootCompleted` is false. This
+is the exact power failure; it is not a Rockbox wake-lock or input issue.
+
+Preserved the complete V58 SD evidence: 48 files, 11,948,973 bytes, and 48/48 matching
+source/copy SHA-256 comparisons. Four root marker/snapshot files were also preserved.
+The expected FAT32 `D:` / `SD_CARD` was safely ejected and confirmed absent.
+
+Built `y2-v59-boot-completion-bridge.zip`, size 363,891,919 bytes, SHA-256
+`CA5CB4B1D1CAE074E0353A791E92508C7B1B2F80C426C1E6269160FA04A5DDDB`.
+V59 is exact V58 except `recovery.img`; within recovery only the route, guard, and early
+diagnostic scripts change.
+
+V59 retains the early takeover but replaces all stock-process termination with exact
+process observation/preservation. It permits one bounded natural HOME-idle bridge,
+uses the exact stock HOME intent once only as a bounded fallback, returns Rockbox on
+real `sys.boot_completed=1`, and never forges boot completion or mutates package/HOME
+state. Its steady guard requires both `mWakefulness=Awake` and `mScreenOn=true` before
+reasserting a lost Rockbox target, so it cannot wake the screen during the sleep test.
+
+Three complete builds produced identical ZIP and recovery hashes. The exact embedded
+scripts parse, the ZIP CRC/member set is clean, all images fit, and the package passed
+41/41 dedicated checks plus generic Y2 shape, official-reference, and SP Flash
+validation.
+
+Evidence and reports:
+
+```text
+Progress logs/v58-physical-rockbox-pass-sleep-wake-failure/
+Progress logs/v59-offline-validation/v59-reproducibility.md
+Progress logs/v59-offline-validation/v59-structural-validation.md
+Progress logs/v59-offline-validation/v59-generic-firmware-validation.md
+```
+
+Next: pass restored official stock, reinstall the safely ejected SD, flash the complete
+V59 package through manual Download Only, pass its no-key stock gate, then perform one
+disconnected Volume Down cold boot. Allow the bounded bridge to finish without input,
+then test three Rockbox sleep/wake cycles before USB.
+
+Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V59.md`.
+
 # 2026-07-17 - V57 Inline Proof Window Found; V58 Reproduced
 
 Status: V57 complete stock gate passed; route and immediate Rockbox focus proved; stock

@@ -2,6 +2,10 @@
 
 Date: 2026-07-17 (Australia/Sydney)
 
+> Superseded after physical testing. V58 launched usable Rockbox but blocked Android
+> boot completion and therefore sleep/wake. Continue from
+> `00_project_docs/Y2_SESSION_HANDOFF_20260717_V59.md`.
+
 ## Resume here
 
 V57 passed its complete no-key stock gate. The operator described that boot as normal

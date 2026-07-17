@@ -6,22 +6,21 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 
 ## Current Status
 
-- Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V58.md`.
-- V57 passed its complete stock gate and proved the validated route plus immediate
-  Rockbox foreground. Stock requested MainActivity 586 ms after RockboxActivity
-  creation; Rockbox resumed for 91 ms before stock reclaimed the UI.
-- V57's separate guard noticed the current-boot signal about 620 ms after creation,
-  missed the route-side proof window, and safely performed no process action. Rockbox
-  remained healthy; this was not a crash.
+- Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260717_V59.md`.
+- V58 passed its complete no-key stock gate and then launched usable Rockbox. Rockbox
+  remained foreground, reached its healthy native-main checkpoint, and the operator
+  navigated it and selected SNAZZ3.
+- Six short-power requests reached Android's sleep path but were rejected while
+  `mBootCompleted=false`. V58 had killed stock HOME before HOME idle; Activity Manager
+  stayed booting and Rockbox's separate application task could not complete the gate.
 - Current offline-validated candidate:
-  `12_build_outputs/y2-v58-inline-focus-takeover.zip`, SHA-256
-  `E9EAB2FDD8945E7D5CCF4A9C63DCB51976291EB95E3CBEEC03C72A5EA67BC662`.
-- V58 is exact V57 except for the same three recovery scripts. At the route process's
-  existing selected-target proof, it records proof, kills only exact running Innioasis
-  process names, reasserts the selected target, and only then performs heavy capture.
-  Without validated delivery and same-snapshot target proof, it performs no cleanup.
-- V58 retains the independent guard and deep bounded diagnostics under `Y2_V58_DEBUG`.
-  It reproduced across three complete builds and passed 38/38 dedicated checks plus
+  `12_build_outputs/y2-v59-boot-completion-bridge.zip`, SHA-256
+  `CA5CB4B1D1CAE074E0353A791E92508C7B1B2F80C426C1E6269160FA04A5DDDB`.
+- V59 is exact V58 except for the same three recovery scripts. It preserves all stock
+  processes, permits one bounded HOME-idle boot-completion bridge, returns Rockbox on
+  real boot completion, and never reasserts while power is asleep/screen-off.
+- V59 retains and extends the deep bounded diagnostics under `Y2_V59_DEBUG`. It
+  reproduced across three complete builds and passed 41/41 dedicated checks plus
   generic Y2, official-reference, and SP Flash validation.
 - V55 passed its no-key stock boot but failed its first Volume Down route. LK/recovery
   selection, native Binder services, receiver registration, and storage mount all
