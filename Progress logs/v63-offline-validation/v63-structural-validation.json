@@ -1,0 +1,206 @@
+{
+  "build": "y2-v63-usb-return-hardening",
+  "passed": true,
+  "checks_passed": 21,
+  "checks_total": 21,
+  "checks": {
+    "zip_crc_clean": {
+      "passed": true,
+      "detail": null
+    },
+    "zip_members_unique_and_exact": {
+      "passed": true,
+      "detail": {
+        "entries": 15,
+        "unique": 15,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "zip_matches_output": {
+      "passed": true,
+      "detail": "all ZIP members match the output directory"
+    },
+    "v62_base_zip_exact": {
+      "passed": true,
+      "detail": "B71FD137477BDA7384F68D19700FF027BF379B79FBB26D3ADE31EC397393EBAE"
+    },
+    "firmware_delta_recovery_only": {
+      "passed": true,
+      "detail": [
+        "recovery.img"
+      ]
+    },
+    "recovery_cpio_delta_three_scripts_only": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v36route.sh",
+        "sbin/y2v40routeguard.sh",
+        "sbin/y2v54earlydiag.sh"
+      ]
+    },
+    "recovery_kernel_static_header_label_exact_v62": {
+      "passed": true,
+      "detail": {
+        "static_header_fields_exact": true,
+        "kernel_sha256": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D",
+        "mtk_label": "RECOVERY"
+      }
+    },
+    "recovery_init_environment_usb_launcher_exact_v62": {
+      "passed": true,
+      "detail": [
+        "init.rc",
+        "init.environ.rc",
+        "sbin/y2v39usbguard.sh"
+      ]
+    },
+    "embedded_scripts_exact_generated_sources": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": {
+          "embedded": "EC76B75F631F27622040F45507FCE5EBC1D1934BD9D3DB8C43B2D6FC19B777E1",
+          "generated": "EC76B75F631F27622040F45507FCE5EBC1D1934BD9D3DB8C43B2D6FC19B777E1"
+        },
+        "sbin/y2v40routeguard.sh": {
+          "embedded": "9B4D352E2D313EB53AF873E56A59518CA62E83D95094097277587E482F61B7BC",
+          "generated": "9B4D352E2D313EB53AF873E56A59518CA62E83D95094097277587E482F61B7BC"
+        },
+        "sbin/y2v54earlydiag.sh": {
+          "embedded": "52FF7472EE5650E7F87AAEAB165F31D36808E67C359983B3EC6E62AD44203963",
+          "generated": "52FF7472EE5650E7F87AAEAB165F31D36808E67C359983B3EC6E62AD44203963"
+        }
+      }
+    },
+    "route_and_early_scripts_identity_only": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v36route.sh",
+        "sbin/y2v54earlydiag.sh"
+      ]
+    },
+    "guard_exact_bounded_post_usb_patch": {
+      "passed": true,
+      "detail": "9B4D352E2D313EB53AF873E56A59518CA62E83D95094097277587E482F61B7BC"
+    },
+    "v63_identity_and_debug_roots_exact": {
+      "passed": true,
+      "detail": "all patched scripts use V63 identity and current debug namespace"
+    },
+    "bounded_eight_second_post_usb_window_present": {
+      "passed": true,
+      "detail": {
+        "POST_USB_FAST_SECONDS=8": 1,
+        "USB_ACTIVITY_OBSERVED=0": 2,
+        "USB_ACTIVITY_OBSERVED=1": 1,
+        "POST_USB_FAST_UNTIL": 9,
+        "guard=post-usb-fast-window action=armed": 1,
+        "request_target \"post-usb-fast-focus-loss\"": 1,
+        "action=complete": 1,
+        "bounded-eight-second-rapid-focus-guard-then-idle-cadence": 1
+      }
+    },
+    "rapid_window_has_no_unconditional_sleep": {
+      "passed": true,
+      "detail": "monotonic uptime drives the bounded window; sleep remains for idle cadence"
+    },
+    "v62_boot_sleep_usb_and_idle_contract_retained": {
+      "passed": true,
+      "detail": {
+        "preserve-stock-processes-never-kill-allow-one-home-idle-bridge": 1,
+        "NATURAL_BRIDGE_WAIT=8": 1,
+        "power=not-awake-or-screen-off action=hold-for-sleep": 1,
+        "usb_policy=preserve-systemui-usb-storage-activity-while-cable-active": 1,
+        "guard=usb-storage-foreground": 1,
+        "action=preserve-usb-activity": 1,
+        "CONNECTED|CONFIGURED": 1,
+        "request_target \"steady-guard-awake-focus-loss\"": 1
+      }
+    },
+    "no_stock_process_kill_package_mutation_or_boot_forgery": {
+      "passed": true,
+      "detail": {
+        "kill -9 \"$PID\"": 0,
+        "kill-exact-process": 0,
+        "force-stop": 0,
+        "pm disable": 0,
+        "pm clear": 0,
+        "setprop sys.boot_completed": 0
+      }
+    },
+    "all_exact_embedded_shell_scripts_parse": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": {
+          "path": "Progress logs/v63-offline-validation/embedded-scripts/y2v36route.sh",
+          "sha256": "EC76B75F631F27622040F45507FCE5EBC1D1934BD9D3DB8C43B2D6FC19B777E1",
+          "returncode": 0,
+          "stderr": ""
+        },
+        "sbin/y2v40routeguard.sh": {
+          "path": "Progress logs/v63-offline-validation/embedded-scripts/y2v40routeguard.sh",
+          "sha256": "9B4D352E2D313EB53AF873E56A59518CA62E83D95094097277587E482F61B7BC",
+          "returncode": 0,
+          "stderr": ""
+        },
+        "sbin/y2v54earlydiag.sh": {
+          "path": "Progress logs/v63-offline-validation/embedded-scripts/y2v54earlydiag.sh",
+          "sha256": "52FF7472EE5650E7F87AAEAB165F31D36808E67C359983B3EC6E62AD44203963",
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    },
+    "boot_lk_system_exact_v62": {
+      "passed": true,
+      "detail": {
+        "lk.bin": "C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45",
+        "boot.img": "0ACF5C819084B1C1996473D5507AFE8D5A2EF5EC4FA39B67AD633C4CD071E65F",
+        "system.img": "479D3F98E06B431579BDF16B1F975EAF234075715964700749420F8EE862E34E"
+      }
+    },
+    "all_images_fit_partitions": {
+      "passed": true,
+      "detail": {
+        "lk": {
+          "size": 242440,
+          "partition": 393216
+        },
+        "boot": {
+          "size": 5799936,
+          "partition": 16777216
+        },
+        "recovery": {
+          "size": 5797888,
+          "partition": 16777216
+        },
+        "system": {
+          "size": 859832320,
+          "partition": 859832320
+        }
+      }
+    },
+    "generic_firmware_shape_official_reference_and_flash_config_pass": {
+      "passed": true,
+      "detail": {
+        "is_y2_package": true,
+        "official_reference_complete": true,
+        "sp_flash_config_ok": true
+      }
+    },
+    "packaged_manifest_reports_exact_delta_and_usb_return_gate": {
+      "passed": true,
+      "detail": {
+        "changed_firmware_files": [
+          "recovery.img"
+        ],
+        "changed_cpio_entries": [
+          "sbin/y2v36route.sh",
+          "sbin/y2v40routeguard.sh",
+          "sbin/y2v54earlydiag.sh"
+        ],
+        "purpose": "Prevent visible stock foreground exposure after USB storage closes and cover cancel, unplug-before-enable, normal safe return, and repeated USB sessions without continuous rapid polling."
+      }
+    }
+  }
+}

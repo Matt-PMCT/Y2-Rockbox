@@ -1,0 +1,196 @@
+{
+  "build": "y2-v61-usb-activity-handoff",
+  "passed": true,
+  "checks_passed": 20,
+  "checks_total": 20,
+  "checks": {
+    "zip_crc_clean": {
+      "passed": true,
+      "detail": null
+    },
+    "zip_members_unique": {
+      "passed": true,
+      "detail": {
+        "entries": 15,
+        "unique": 15
+      }
+    },
+    "zip_member_set_exact": {
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "zip_matches_output": {
+      "passed": true,
+      "detail": "all ZIP members match the output directory"
+    },
+    "v60_base_zip_exact": {
+      "passed": true,
+      "detail": "004EFAEF8A2774422A30751E193776A09AAD45E89EBF5AC51B06AA2618E208B2"
+    },
+    "firmware_delta_recovery_only": {
+      "passed": true,
+      "detail": [
+        "recovery.img"
+      ]
+    },
+    "recovery_cpio_delta_three_scripts_only": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v36route.sh",
+        "sbin/y2v40routeguard.sh",
+        "sbin/y2v54earlydiag.sh"
+      ]
+    },
+    "recovery_kernel_static_header_label_exact_v60": {
+      "passed": true,
+      "detail": {
+        "static_header_fields_exact": true,
+        "kernel_sha256": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D",
+        "mtk_label": "RECOVERY"
+      }
+    },
+    "recovery_init_environment_usb_launcher_exact_v60": {
+      "passed": true,
+      "detail": [
+        "init.rc",
+        "init.environ.rc",
+        "sbin/y2v39usbguard.sh"
+      ]
+    },
+    "embedded_scripts_exact_generated_sources": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": {
+          "embedded": "E6BBCF92105E06C1B8B1006CF5B72EF9238FFE516ABAB4B496DDEED19C653019",
+          "generated": "E6BBCF92105E06C1B8B1006CF5B72EF9238FFE516ABAB4B496DDEED19C653019"
+        },
+        "sbin/y2v40routeguard.sh": {
+          "embedded": "B9A462BCC49E4379024B71A62E3AA8FF3E1C9CD43AE3995A5DFF4D511AED7711",
+          "generated": "B9A462BCC49E4379024B71A62E3AA8FF3E1C9CD43AE3995A5DFF4D511AED7711"
+        },
+        "sbin/y2v54earlydiag.sh": {
+          "embedded": "E86D89DC706D80BC0A5855F8DB48B79D652BA80E67B342DF7B8FF0674725AB41",
+          "generated": "E86D89DC706D80BC0A5855F8DB48B79D652BA80E67B342DF7B8FF0674725AB41"
+        }
+      }
+    },
+    "v61_identity_and_debug_roots_exact": {
+      "passed": true,
+      "detail": "all patched scripts use V61 identity and current debug namespace"
+    },
+    "v60_boot_bridge_and_sleep_contract_retained": {
+      "passed": true,
+      "detail": "V61 retains the passing V60 bridge, proof, and sleep-aware guard"
+    },
+    "usb_activity_exemption_exact_and_precedes_reassert": {
+      "passed": true,
+      "detail": {
+        "tokens_present": {
+          "USB_STATE_FILE=\"/sys/class/android_usb/android0/state\"": true,
+          "USB_ACTIVITY_PACKAGE=\"com.android.systemui\"": true,
+          "USB_ACTIVITY_CLASS=\"UsbStorageActivity\"": true,
+          "snapshot_has_usb_storage_activity()": true,
+          "usb_cable_active()": true,
+          "CONNECTED|CONFIGURED)": true,
+          "guard=usb-storage-foreground": true,
+          "action=preserve-usb-activity": true
+        },
+        "usb_branch_position": 12962,
+        "steady_request_position": 13897
+      }
+    },
+    "usb_exemption_is_rockbox_route_and_cable_state_scoped": {
+      "passed": true,
+      "detail": "SystemUI USB activity is exempt only on Rockbox and only while USB is active"
+    },
+    "no_stock_process_kill_package_mutation_or_boot_forgery": {
+      "passed": true,
+      "detail": {
+        "kill -9 \"$PID\"": 0,
+        "kill-exact-process": 0,
+        "force-stop": 0,
+        "pm disable": 0,
+        "pm clear": 0,
+        "setprop sys.boot_completed": 0
+      }
+    },
+    "all_exact_embedded_shell_scripts_parse": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": {
+          "path": "Progress logs/v61-offline-validation/embedded-scripts/y2v36route.sh",
+          "sha256": "E6BBCF92105E06C1B8B1006CF5B72EF9238FFE516ABAB4B496DDEED19C653019",
+          "returncode": 0,
+          "stderr": ""
+        },
+        "sbin/y2v40routeguard.sh": {
+          "path": "Progress logs/v61-offline-validation/embedded-scripts/y2v40routeguard.sh",
+          "sha256": "B9A462BCC49E4379024B71A62E3AA8FF3E1C9CD43AE3995A5DFF4D511AED7711",
+          "returncode": 0,
+          "stderr": ""
+        },
+        "sbin/y2v54earlydiag.sh": {
+          "path": "Progress logs/v61-offline-validation/embedded-scripts/y2v54earlydiag.sh",
+          "sha256": "E86D89DC706D80BC0A5855F8DB48B79D652BA80E67B342DF7B8FF0674725AB41",
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    },
+    "boot_lk_system_exact_v60": {
+      "passed": true,
+      "detail": {
+        "lk.bin": "C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45",
+        "boot.img": "0ACF5C819084B1C1996473D5507AFE8D5A2EF5EC4FA39B67AD633C4CD071E65F",
+        "system.img": "479D3F98E06B431579BDF16B1F975EAF234075715964700749420F8EE862E34E"
+      }
+    },
+    "all_images_fit_partitions": {
+      "passed": true,
+      "detail": {
+        "lk": {
+          "size": 242440,
+          "partition": 393216
+        },
+        "boot": {
+          "size": 5799936,
+          "partition": 16777216
+        },
+        "recovery": {
+          "size": 5797888,
+          "partition": 16777216
+        },
+        "system": {
+          "size": 859832320,
+          "partition": 859832320
+        }
+      }
+    },
+    "generic_firmware_shape_official_reference_and_flash_config_pass": {
+      "passed": true,
+      "detail": {
+        "is_y2_package": true,
+        "official_reference_complete": true,
+        "sp_flash_config_ok": true,
+        "missing_required_files": []
+      }
+    },
+    "packaged_manifest_reports_exact_delta_and_usb_handoff": {
+      "passed": true,
+      "detail": {
+        "changed_firmware_files": [
+          "recovery.img"
+        ],
+        "changed_cpio_entries": [
+          "sbin/y2v36route.sh",
+          "sbin/y2v40routeguard.sh",
+          "sbin/y2v54earlydiag.sh"
+        ],
+        "behavior_delta": "The Rockbox steady foreground guard now treats focused SystemUI UsbStorageActivity as an allowed foreground while the kernel USB state is CONNECTED or CONFIGURED. Once USB is no longer active, normal V60 Rockbox return enforcement resumes."
+      }
+    }
+  }
+}

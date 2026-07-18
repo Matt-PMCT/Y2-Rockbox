@@ -1,0 +1,183 @@
+{
+  "build": "y2-v64-usb-session-latch",
+  "passed": true,
+  "checks_passed": 20,
+  "checks_total": 20,
+  "checks": {
+    "zip_crc_clean": {
+      "passed": true,
+      "detail": null
+    },
+    "zip_members_unique_and_exact": {
+      "passed": true,
+      "detail": {
+        "entries": 15,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "zip_matches_output": {
+      "passed": true,
+      "detail": "all packaged members match the output directory"
+    },
+    "v63_base_zip_exact": {
+      "passed": true,
+      "detail": "58185E7D80330130E684713151DFC51AF6339F03ABA4E8E50EA7195D09F20359"
+    },
+    "firmware_delta_recovery_only": {
+      "passed": true,
+      "detail": [
+        "recovery.img"
+      ]
+    },
+    "recovery_cpio_delta_three_scripts_only": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v36route.sh",
+        "sbin/y2v40routeguard.sh",
+        "sbin/y2v54earlydiag.sh"
+      ]
+    },
+    "recovery_kernel_static_header_label_exact_v63": {
+      "passed": true,
+      "detail": {
+        "static_headers": true,
+        "mtk_label": "RECOVERY"
+      }
+    },
+    "recovery_init_environment_usb_launcher_exact_v63": {
+      "passed": true,
+      "detail": [
+        "init.rc",
+        "init.environ.rc",
+        "sbin/y2v39usbguard.sh"
+      ]
+    },
+    "embedded_scripts_exact_generated_sources": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": "05AB6FCEDDE5A946587BBB3B924FFDDD9F5E8B53E242FD43196EA8074194C390",
+        "sbin/y2v40routeguard.sh": "91757FA9E597C6F7BF837BAF69C53C7091489728102DF13EC1A3A6262E40C45B",
+        "sbin/y2v54earlydiag.sh": "3A331BA2DEB1C60D0C0CB0AA1669BAFA455FF6E38D19521B33A6CCBBD29299F2"
+      }
+    },
+    "v64_identity_and_debug_roots_exact": {
+      "passed": true,
+      "detail": "all changed scripts use the V64 identity"
+    },
+    "usb_session_latch_and_disconnect_rearm_present": {
+      "passed": true,
+      "detail": {
+        "USB_SESSION_LATCHED=0": 2,
+        "USB_SESSION_LATCHED=1": 2,
+        "USB_CABLE_NOW=0": 1,
+        "guard=usb-session action=latched": 1,
+        "arm_post_usb_fast_window \"cable-disconnected\"": 1,
+        "arm_post_usb_fast_window \"activity-closed-cable-still-active\"": 1,
+        "session-latched-disconnect-rearm-plus-bounded-rapid-focus-guard": 1
+      }
+    },
+    "disconnect_rearm_is_bounded_and_idle_cadence_retained": {
+      "passed": true,
+      "detail": "bounded rapid window plus one-second idle cadence"
+    },
+    "early_diagnostics_cover_twenty_minutes": {
+      "passed": true,
+      "detail": {
+        "MAX_SECONDS=1200": 1,
+        "capture_window_seconds=$MAX_SECONDS": 1,
+        "900|1200": 2,
+        "completion=bounded-1200-seconds": 1
+      }
+    },
+    "v63_boot_sleep_usb_and_idle_contract_retained": {
+      "passed": true,
+      "detail": {
+        "preserve-stock-processes-never-kill-allow-one-home-idle-bridge": 1,
+        "NATURAL_BRIDGE_WAIT=8": 1,
+        "power=not-awake-or-screen-off action=hold-for-sleep": 1,
+        "usb_policy=preserve-systemui-usb-storage-activity-while-cable-active": 1,
+        "guard=usb-storage-foreground": 1,
+        "request_target \"steady-guard-awake-focus-loss\"": 1
+      }
+    },
+    "no_stock_process_kill_package_mutation_or_boot_forgery": {
+      "passed": true,
+      "detail": {
+        "kill -9 \"$PID\"": 0,
+        "kill-exact-process": 0,
+        "force-stop": 0,
+        "pm disable": 0,
+        "pm clear": 0,
+        "setprop sys.boot_completed": 0
+      }
+    },
+    "all_exact_embedded_shell_scripts_parse": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": {
+          "returncode": 0,
+          "stderr": "",
+          "sha256": "05AB6FCEDDE5A946587BBB3B924FFDDD9F5E8B53E242FD43196EA8074194C390"
+        },
+        "sbin/y2v40routeguard.sh": {
+          "returncode": 0,
+          "stderr": "",
+          "sha256": "91757FA9E597C6F7BF837BAF69C53C7091489728102DF13EC1A3A6262E40C45B"
+        },
+        "sbin/y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": "",
+          "sha256": "3A331BA2DEB1C60D0C0CB0AA1669BAFA455FF6E38D19521B33A6CCBBD29299F2"
+        }
+      }
+    },
+    "lk_boot_system_userdata_exact_v63": {
+      "passed": true,
+      "detail": {
+        "lk.bin": "C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45",
+        "boot.img": "0ACF5C819084B1C1996473D5507AFE8D5A2EF5EC4FA39B67AD633C4CD071E65F",
+        "system.img": "479D3F98E06B431579BDF16B1F975EAF234075715964700749420F8EE862E34E",
+        "userdata.img": "552E325ECF2FAFFEB9351022147BBFDA3B7CEBE25DF491B2D732E85C5C68F27C"
+      }
+    },
+    "all_images_fit_partitions": {
+      "passed": true,
+      "detail": {
+        "lk": {
+          "size": 242440,
+          "partition": 393216
+        },
+        "boot": {
+          "size": 5799936,
+          "partition": 16777216
+        },
+        "recovery": {
+          "size": 5797888,
+          "partition": 16777216
+        },
+        "system": {
+          "size": 859832320,
+          "partition": 859832320
+        }
+      }
+    },
+    "generic_firmware_shape_official_reference_and_flash_config_pass": {
+      "passed": true,
+      "detail": {
+        "is_y2_package": true,
+        "official_reference_complete": true,
+        "sp_flash_config_ok": true
+      }
+    },
+    "packaged_manifest_reports_exact_delta_and_physical_gate": {
+      "passed": true,
+      "detail": {
+        "changed_firmware_files": [
+          "recovery.img"
+        ],
+        "purpose": "Keep each Rockbox-route USB session latched until physical cable disconnect, then re-arm the bounded rapid foreground guard so delayed stock HOME reclaim cannot render after the original activity-close window has expired."
+      }
+    }
+  }
+}

@@ -2,6 +2,265 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-18 - V64 Unplug Root Cause; V65 Ready
+
+Status: V64 USB session latch passed but shell recovery remained too late; V65
+reproduced and passed 20/20
+
+- Accepted V64 stock, Rockbox, playback, volume, power, sleep/wake, USB activity,
+  export, safe disable, and Rockbox-return behavior.
+- Rejected physical unplug because stock `MainActivity` remained visible for about one
+  second.
+- Proved the V64 latch and disconnect re-arm worked.
+- Attributed the remaining flash to stock `BaseReceiver.toHome()` handling
+  `BATTERY_CHANGED` before the kernel-state shell guard can execute.
+- Rejected stock APK replacement because its private platform signing key is
+  unavailable.
+- Retained the earlier prohibition on package force-stop/disable and whole stock
+  process termination.
+- Added four bounded Android-side Rockbox task reasserts over 350 ms, with route,
+  launch-authority, and screen-on checks.
+- Kept the V64 shell guard as fallback.
+- Preserved 161/161 V64 evidence files and safely ejected the SD before V65 work.
+- Reproduced the complete V65 package and passed 20/20 validation.
+
+Artifact: `12_build_outputs/y2-v65-android-unplug-reassert.zip`
+
+SHA-256: `BE5AE3678FDE195ED6BD7396DF68F85F6A586AC1A7928DAB266BE7FC8E54D42C`
+
+Next ten builds:
+
+1. **V65 Android unplug reassert:** eliminate visible stock after normal physical
+   disconnect and unplug-before-enable while preserving USB, sleep, and stock boot.
+2. **V66 route quiescence and popup gate:** after real boot completion, suppress only
+   unnecessary stock launcher/database foreground work and media/storage dialogs.
+3. **V67 centre-wake diagnosis and correction gate:** require device-wide, sub-second
+   visible wake in stock and Rockbox with no select-through.
+4. **V68 boot-mapping persistence bridge:** make No Button, Volume Down, and Volume Up
+   mappings durable, update-safe, and non-locking.
+5. **V69 editable boot mapping gate, critical:** prove the user can swap the no-button
+   Stock/Rockbox default and assign alternate UI plus Boot Settings to volume keys.
+6. **V70 update-safe install and navigation:** preserve themes/settings and map Y2
+   Back/Menu from Now Playing directly to Rockbox root.
+7. **V71 battery and long-sleep gate:** compare stock/Rockbox idle behavior after
+   quiescence and require reliable overnight wake.
+8. **V72 Rockbox compatibility polish:** resolve top-row residue and verify expected
+   Y1/iPod-class theme, volume, database, shortcut, and playback behavior.
+9. **V73 integrated regression and recovery:** repeat boot, USB, themes, controls,
+   power, settings, update, rollback, and recovery matrices.
+10. **V74 public release candidate:** freeze binaries, installer, checksums, security
+    posture, recovery package, documentation, and known limitations.
+
+Tomorrow handoff:
+`00_project_docs/Y2_SESSION_HANDOFF_20260718_END_OF_DAY_V65_READY.md`.
+
+## 2026-07-18 - V63 Debrief; V64 USB Session Latch Ready
+
+Status: V63 core playback/volume/USB passed; clean disconnect return failed; 56/56
+evidence files verified; V64 reproduced and passed 20/20
+
+- Accepted no-button stock boot, Volume Down Rockbox routing, playback, both volume
+  directions, normal sleep/wake, the three-second power menu, and usable USB storage.
+- Rejected V63's clean-return gate because stock HOME was briefly visible after both
+  normal physical disconnect and unplug-before-enable.
+- Confirmed MacClassic was expected because the controlled baseline/full-package
+  sequence left no `config.cfg` or OneBit resources for first Rockbox startup.
+- Recorded that the scatter does not download FAT directly; public updates must avoid
+  the destructive baseline process and preserve both user storage and Android app state.
+- Kept the media-scan and storage-change dialogs as known current stock activity, not
+  accepted release behavior.
+- Added a V64 USB-session latch that survives activity close and starts a fresh bounded
+  guard at physical cable disconnect.
+- Extended early diagnostics from ten to twenty minutes.
+- Preserved V63 LK, boot, system, userdata, Rockbox payload, recovery kernel/init,
+  USB launcher, boot-completion bridge, and sleep policy.
+- Reproduced three identical V64 packages and passed 20/20 validation.
+
+Artifact: `12_build_outputs/y2-v64-usb-session-latch.zip`
+
+SHA-256: `9AFB5AED2C61DA2871B8C5622BC6CA00509326189844D2BAB241195CD12F0443`
+
+Revised next ten builds:
+
+1. **V64 USB session disconnect gate:** cover delayed physical disconnect and
+   unplug-before-enable without visible stock HOME.
+2. **V65 route quiescence and popup gate:** after real boot completion, suppress only
+   unnecessary stock launcher/database foreground work and its media/storage dialogs.
+3. **V66 device-wide centre-wake diagnostics:** isolate Android input/power-policy
+   latency in both stock and Rockbox routes and identify select-through.
+4. **V67 centre-wake correction:** target one deliberate press, sub-second visible
+   wake, both routes, and no accidental selection.
+5. **V68 boot-settings persistence contract:** define durable, update-safe No Button,
+   Volume Down, and Volume Up mappings with a non-lockout invariant.
+6. **V69 editable boot mapping gate:** critical end-to-end UI and LK proof that users
+   can choose the default UI and assign the alternate UI plus Boot Settings.
+7. **V70 update-safe install and Rockbox navigation:** preserve themes/settings in the
+   public update profile and map the Y2 Back/Menu control from Now Playing to root.
+8. **V71 battery and long-sleep gate:** compare stock and Rockbox idle/sleep behavior
+   after quiescence and require reliable overnight wake.
+9. **V72 integrated regression and recovery gate:** repeat boot, playback, controls,
+   USB, themes, settings, power, update, rollback, and recovery tests.
+10. **V73 public release candidate:** freeze binaries, security posture, installer,
+    checksums, recovery package, documentation, and known limitations.
+
+Restart handoff:
+`00_project_docs/Y2_SESSION_HANDOFF_20260718_V64_USB_SESSION_LATCH.md`.
+
+## 2026-07-18 - V62 Theme Gate Passed; V63 USB Return Hardening Ready
+
+Status: V62 theme workflow passed; 108/108 evidence files verified; V63 reproduced and
+passed 21/21
+
+- Accepted USB export, complete OneBit_OLED transfer, theme selection, and cold-boot
+  persistence.
+- Accepted Rockbox sleep/wake and the three-second power menu.
+- Confirmed OneBit's large Home, graphical battery, and menu are intentional 480x360
+  theme content.
+- Classified the tiny duplicate Rockbox/percentage text as separate skin/framebuffer
+  residue because OneBit does not define it.
+- Recorded that OneBit volume feedback exists on Now Playing, not the root menu;
+  audible volume remains a V63 physical gate.
+- Measured the delayed post-USB stock `MainActivity` interval at about 0.760 seconds.
+- Preserved 108 evidence files with 108/108 matching source/copy hashes.
+- Added an eight-second rapid foreground window after each USB activity closes, then
+  returns to the existing one-second idle cadence.
+- Kept all stock processes and V62 boot, sleep, USB activity, LK, boot, system, and
+  native Rockbox behavior.
+- Reproduced three identical complete V63 packages and passed 21/21 validation.
+
+Artifact: `12_build_outputs/y2-v63-usb-return-hardening.zip`
+
+SHA-256: `58185E7D80330130E684713151DFC51AF6339F03ABA4E8E50EA7195D09F20359`
+
+Next: flash V63, prove volume during playback, then prove normal and cancel/unplug USB
+returns without any visible stock root interval.
+
+Restart handoff:
+`00_project_docs/Y2_SESSION_HANDOFF_20260718_V63_USB_RETURN_HARDENING.md`.
+
+## 2026-07-18 - V61 USB Gate Passed; V62 Theme Round Trip Ready
+
+Status: V61 USB export/return passed; 53/53 evidence files preserved; V62 reproduced
+and passed 18/18
+
+- Accepted V61 stock, Rockbox boot/return, sleep/wake, power menu, persistent USB
+  storage activity, both Windows volumes, remount, and Rockbox return.
+- Measured Centre wake at 2.199 seconds from raw key down to screen-on; visible result
+  remained about three seconds.
+- Confirmed upper-right startup marks are not Rockbox status information because both
+  status-bar modes are disabled.
+- Measured post-disconnect stock `MainActivity` exposure at about 1.2 seconds and kept
+  its correction in V63.
+- Preserved 53 evidence files and 44,326,437 bytes with 53/53 matching hashes.
+- Built V62 as exact V61 behavior with only recovery diagnostic identity changed.
+- Selected the external, non-bundled OneBit_OLED theme as the controlled USB payload.
+- Reproduced three identical complete V62 packages and passed 18/18 validation.
+
+Artifact: `12_build_outputs/y2-v62-usb-theme-roundtrip.zip`
+
+SHA-256: `B71FD137477BDA7384F68D19700FF027BF379B79FBB26D3ADE31EC397393EBAE`
+
+Next: flash V62, copy the complete OneBit_OLED `.rockbox` tree to exported internal
+storage, safely return, load it, and prove theme persistence across a cold Volume Down
+boot.
+
+Restart handoff:
+`00_project_docs/Y2_SESSION_HANDOFF_20260718_V62_USB_THEME_ROUNDTRIP.md`.
+
+## 2026-07-18 - V60 Debrief; V61 USB Activity Handoff Ready
+
+Status: V60 USB failure attributed to foreground-guard policy; V61 reproduced and
+passed 20/20
+
+- Accepted V60 stock, Rockbox boot/return, sleep/wake, power menu, and centre wake.
+- Recorded centre wake as functional but too slow: roughly four seconds visible.
+- Rejected a Rockbox-crash interpretation of the startup stock flash.
+- Proved the deliberate HOME-idle bridge completed Android boot and resumed the same
+  Rockbox process.
+- Proved both USB attempts successfully launched SystemUI `UsbStorageActivity`.
+- Proved the V60 steady guard displaced that activity one cycle later.
+- Preserved 55 evidence files and 51,942,147 bytes with 55/55 matching hashes.
+- Added a V61 guard exemption for focused USB storage only while USB is connected.
+- Kept LK, boot, system, APK/native payload, recovery kernel, init/environment, and
+  USB-launcher exact V60.
+- Reproduced V61 across three complete builds and passed 20/20 validation.
+
+Artifact: `12_build_outputs/y2-v61-usb-activity-handoff.zip`
+
+SHA-256: `226F8CBAA1D0999502E4EA78B096350F34F50F343AB8A6A5A5B66DE57848C9BA`
+
+Revised development sequence:
+
+1. **V61 USB activity handoff:** keep the USB screen foreground and prove one export
+   and automatic Rockbox return.
+2. **V62 USB theme installation:** copy one complete `.rockbox` theme tree, safely
+   return, load it, and prove reboot persistence.
+3. **V63 USB return hardening:** cover cancel, unplug-before-enable, safe eject,
+   repeated connection, and no-stuck-volume cases.
+4. **V64 route quiescence/battery gate:** after real boot completion, suppress only
+   unnecessary stock launcher/database work and measure idle/sleep behaviour; retain
+   Android platform services and avoid package force-stop/disable.
+5. **V65 centre-wake latency diagnostics:** isolate the 2.2-2.6 second raw-event to
+   Android-wake delay and check select-through.
+6. **V66 centre-wake latency correction:** target a single deliberate press with
+   sub-second visible wake and no accidental Rockbox activation.
+7. **V67 Boot Settings persistence contract:** reduce settings to No Button, Volume
+   Down, and Volume Up; make No Button choose Rockbox or Stock.
+8. **V68 volume-route mapping bridge:** make the two proven LK volume routes consume
+   durable saved actions; no front-button detection work.
+9. **V69 editable boot mapping gate:** critical physical proof that Boot Settings can
+   swap the no-button default and assign the other UI plus Boot Settings to the volume
+   keys without creating a lockout.
+10. **V70 integrated release candidate:** combine USB/themes, route quiescence, centre
+    wake, and editable volume-only boot settings before Bluetooth/Wi-Fi/FM expansion.
+
+Removed from scope:
+
+- MENU, Centre, Left, Right, and Play/Pause boot-time detection;
+- Rockbox-facing `Switch to Stock` and `Boot Settings` actions;
+- the former V64 in-session escape hatch;
+- the former V68 front-button probe.
+
+Final boot interaction is power-cycle based. No button launches the user's preferred
+UI. One volume key launches the alternate UI, and the other launches Boot Settings.
+
+## 2026-07-18 - V59 Power Gate Passed; V60 USB Gate Ready
+
+Status: V59 passed stock, Rockbox route, boot completion, sleep/wake, and power-menu
+checks; 53/53 evidence files preserved; V60 reproduced and passed 18/18
+
+- Accepted V59 as the first clean Rockbox sleep/wake pass.
+- Preserved 53 SD evidence files and 18,797,301 bytes with 53/53 matching hashes.
+- Proved the bridge completed with real `sys.boot_completed=1`.
+- Proved no explicit stock-HOME fallback was needed.
+- Proved Rockbox was already foreground after boot completion.
+- Proved real Android sleep with `mWakefulness=Asleep` and `mScreenOn=false`.
+- Classified media-scan and storage-changed popups as normal preserved stock activity.
+- Kept V60 behavior identical to the passing V59 behavior.
+- Changed only V60 recovery script identity/debug namespace for isolated USB-gate logs.
+- Kept LK, boot, system, APK/native payload, recovery kernel, recovery init,
+  environment, and USB guard exact V59.
+- Reproduced the complete V60 ZIP across three builds.
+- Passed 18/18 focused checks plus generic Y2/official/SP Flash validation.
+
+Artifact: `12_build_outputs/y2-v60-rockbox-usb-gate.zip`
+
+SHA-256: `004EFAEF8A2774422A30751E193776A09AAD45E89EBF5AC51B06AA2618E208B2`
+
+Next:
+
+1. Restore and pass official stock.
+2. Reinstall the SD.
+3. Flash only the complete V60 ZIP through manual Download Only.
+4. Pass the full no-button V60 stock gate.
+5. Cold-boot Volume Down once without USB.
+6. Require automatic Rockbox return after the stock bridge.
+7. Confirm one short sleep/wake cycle still works.
+8. Run exactly one Rockbox USB export/return cycle.
+9. Power off and preserve `Y2_V60_DEBUG`; do not retry a failure.
+
+Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260718_V60_USB_GATE.md`.
+
 ## 2026-07-17 - V58 Power Gate Proven; V59 Ready
 
 Status: V58 stock and interactive Rockbox passed; Android boot completion was blocked;

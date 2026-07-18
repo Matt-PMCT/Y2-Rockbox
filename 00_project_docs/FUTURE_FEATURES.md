@@ -2,6 +2,89 @@
 
 Newest updates go at the top of this file. Add new ideas using the template at the end.
 
+## 2026-07-18 - V64 Unplug Evidence; V65 Android-Side Response
+
+V64 proved its cable-session latch and disconnect re-arm, but stock still rendered for
+about one second because its in-process `BATTERY_CHANGED` handler ran before the shell
+guard's later kernel-state response. V65 moves only that response into Rockbox's live
+battery receiver and retains the V64 guard as fallback.
+
+The response is bounded to four task reasserts over 350 ms, checks the Rockbox route
+and launch state every time, and refuses to wake a sleeping display. Stock is not
+killed, force-stopped, disabled, cleared, or modified.
+
+V65 is a clean-unplug gate, not the full quiescence build. Route-aware stock
+launcher/database and popup quiescence moves to V66. Device-wide centre-wake work is
+V67. The critical editable volume-only Boot Settings gate remains V69.
+
+## 2026-07-18 - V63 Core Pass; V64 Disconnect Latch
+
+V63 physically accepted playback, both volume directions, sleep/wake, the power menu,
+and usable USB storage. It did not eliminate stock HOME after physical disconnect.
+The original fast window was tied to USB activity close and could expire while the
+cable remained connected. V64 latches the entire cable session and re-arms a bounded
+window at physical disconnect.
+
+MacClassic was expected in V63 because the controlled baseline/full-package process
+left neither the previous configuration nor OneBit resources. The custom scatter does
+not download FAT directly, so public update work must distinguish the destructive
+development baseline from a user-facing update. Public updates must preserve user
+storage, Android app state, Rockbox configuration, and third-party themes.
+
+The media-scan and storage-change dialogs are normal for the currently preserved stock
+launcher/database process, but they are not accepted release behavior. V65 will target
+route-aware quiescence after real Android boot completion.
+
+Rockbox on Y2 is Android-hosted. Android MountService, SystemUI, and the kernel gadget
+provide USB mass storage. The public requirement is therefore a clean Rockbox-facing
+workflow even when Android supplies the storage mechanism underneath.
+
+Standard Rockbox Back from Now Playing returns to the file-browser context. A direct
+Y2 Back/Menu-to-root mapping is now part of the pre-release navigation gate.
+
+## 2026-07-18 - V62 Theme Gate Passed; V63 Return Race
+
+V62 physically proved that a user can export internal storage from Rockbox, merge a
+complete external `.rockbox` tree, select the theme, and retain it across a cold boot.
+Direct file copy remains the preferred public theme workflow.
+
+The OneBit test photo shows a working native 480x360 theme. Its large layout is
+intentional. Tiny duplicate top-row text is not defined by the skin and is now tracked
+as Rockbox visual compatibility rather than stock Android UI.
+
+The remaining USB routing fault is exact: after the USB activity closes, the stock
+receiver can display `MainActivity` for about 0.760 seconds before the one-second guard
+reacts. V63 adds a bounded eight-second rapid focus window after each USB session and
+then resumes the low-duty cadence. It does not alter the stock process, storage
+services, or Rockbox payload.
+
+V63 also adds the missing physical volume proof: play audio, use both volume keys, and
+require audible change plus OneBit's three-second Now Playing indicator.
+
+## 2026-07-18 - V61 USB Pass; V62 Theme Gate
+
+V61 physically proved persistent SystemUI USB storage, dual-volume Windows access,
+storage remount, and Rockbox return. V62 retains that behavior exactly and isolates
+the release-critical user workflow: install an external complete `.rockbox` theme tree,
+load it, and prove it survives a cold reboot.
+
+The brief stock `MainActivity` exposure after cable disconnect is now measured at about
+1.2 seconds and remains assigned to V63. Centre wake remains functional but delayed:
+V61 measured 2.199 seconds from raw Centre down to Android screen-on, so V65/V66 remain
+unchanged.
+
+## 2026-07-18 - Current Direction
+
+V60 proved that centre wake is supported, though visible wake takes about four seconds,
+and isolated the USB failure to the Rockbox foreground guard displacing SystemUI's USB
+activity. V61 corrects that one policy conflict.
+
+Boot routing is now intentionally limited to the two proven volume keys. The final
+Boot Settings UI will configure No Button, Volume Down, and Volume Up only. No Button
+selects Rockbox or Stock; one volume key must remain the alternate UI and the other must
+remain Boot Settings so users cannot lock themselves out. No Rockbox-side switch action
+is planned.
+
 ## 2026-07-16 - Pre-Release Feature Backlog
 
 These items are intentionally separate from the current boot-route and baseline-stability work. USB theme access is a release requirement. The other features should be investigated and either implemented or given a clear documented limitation before public release.
@@ -16,11 +99,15 @@ These items are intentionally separate from the current boot-route and baseline-
 
 | Feature | Priority | Current position | Next milestone |
 | --- | --- | --- | --- |
-| USB access from the Rockbox route and user-installed themes | Release gate | V42 proved one Rockbox USB export/return but stock sleep/wake later failed. V43 did not recover that state. V44 preserves the USB/theme safeguards while removing V40's package force-stop behavior. | Restore and prove official stock, then pass all V44 stock/Rockbox power gates before two Rockbox USB cycles with SNAZZ3 preserved. |
+| USB access from the Rockbox route and user-installed themes | Release gate | V64 passed the full USB workflow and its disconnect latch worked, but the shell response followed a one-second stock flash. V65 adds a bounded Android-side unplug response. | Prove normal physical disconnect and unplug-before-enable with no visible stock root, while preserving storage, sleep, and stock boot. |
+| Update-safe Rockbox settings and themes | Release gate | The development stock-baseline/full-package sequence left V63 without the prior `config.cfg` or OneBit resources, so MacClassic was regenerated. The scatter does not download FAT directly, but current testing does not represent a safe public update. | Define a public install/update profile that preserves user storage, Android app state, Rockbox configuration, third-party themes, and rollback safety. |
+| Volume-only editable Boot Settings | Release gate | LK already proves No Button, Volume Down, Volume Up, and both-volume states. The UI exists but saved settings do not yet drive LK. Front-button boot detection is retired. | Persist No Button plus both volume mappings durably, enforce a non-lockout mapping, and make LK consume it by V69. |
+| Rockbox-route stock UI/database quiescence | Pre-release target, high priority | V64 still shows the deliberate initial HOME bridge plus stock media-scan and storage-change dialogs. Whole-package force-stop previously broke power/route behaviour. | In V66, suppress only unnecessary stock launcher/database foreground work after real boot completion, retain Android platform services, and compare idle/sleep battery behavior. |
 | Bluetooth | Pre-release target, high priority | Firmware contains the Android/MTK Bluetooth stack and settings entry points. End-to-end pairing and audio are not yet proven. | Open Bluetooth settings from Rockbox, pair an audio device, and validate A2DP plus media controls. |
 | Wi-Fi | Pre-release target | Firmware contains Wi-Fi settings, permissions, firmware, and MTK configuration. Physical Wi-Fi operation is not yet proven. | Open Wi-Fi settings from Rockbox, scan, join a network, obtain an address, reconnect, and test suspend/resume. |
 | FM radio | Pre-release target | Firmware contains the FM app, MT6627 configuration/firmware, libraries, and launcher references. Physical tuning and audio routing are not yet proven. | Launch the stock FM activity, tune/seek, and validate antenna and audio behavior. |
-| Centre press to wake screen | Pre-release target | Centre works as select while awake. Delivery of the centre event while the display is off is not yet known. | Capture the real input event with the display off, then implement wake without also selecting an item. |
+| Centre press to wake screen | Pre-release target | V64 still has roughly three-second Rockbox centre wake, while normal power sleep/wake remains reliable. | In V67, isolate and remove the delay device-wide, target sub-second visible wake, and prevent the wake press from selecting through. |
+| Now Playing direct root navigation | Pre-release target | Standard Rockbox Back returns to the originating file-browser context. On Y2 this requires repeated Back presses and does not match the requested Back/Menu behavior. | Map the physical Y2 Back/Menu control from Now Playing directly to the Rockbox root while retaining deliberate context access elsewhere. |
 | Power button hold/lock and wheel unlock | Optional polish | Design recorded; real power/wheel input behavior still needs validation. | Probe the event stream and prototype an app-level lock. |
 | Volume long-press track skip | Optional polish | Design recorded; repeat/long-press behavior still needs validation. | Probe repeat events and preserve short-press volume behavior. |
 | Route-specific Rockbox boot logo/GIF | Optional polish | Fastboot already avoids the Android branding because it stays in LK. V44 intentionally leaves `logo.bin` and Android boot animation unchanged while route/power/USB stability is tested. | After V44 passes, map which branding layer can vary by the LK-selected init route, then add a Rockbox image/animation without changing stock or fastboot recovery behavior. |
@@ -105,6 +192,12 @@ Primary Y1 references:
 - V44 keeps the complete V43 system/APK and replaces V40's package force-stop route
   guard with process-only termination. It requires a proved official-stock baseline,
   then must pass the stock/Rockbox power gates before USB testing resumes.
+- V59/V60 restored real boot completion and sleep/wake while preserving the stock
+  process. V60 launched the correct USB activity twice.
+- V60 failed USB only because its steady Rockbox guard treated the focused USB activity
+  as an unwanted foreground takeover.
+- V61 preserves the USB activity while the gadget state is connected/configured and
+  otherwise retains V60 behaviour.
 
 Related Y2 notes:
 
@@ -123,12 +216,11 @@ Related Y2 notes:
 
 ### Current release-gate sequence
 
-1. Restore and prove official stock, then pass the V44 stock-power, cold Rockbox, and
-   post-Rockbox stock gates.
-2. Confirm SNAZZ3 remains active after each of two USB enable/disable cycles and after a
-   reboot into Rockbox.
-3. Mount the internal volume on the host, merge a complete compatible `.rockbox` theme
-   tree, eject safely, and load it from Rockbox.
+1. Prove one complete V61 USB enable/export/eject/disable/return cycle.
+2. In V62, mount the internal volume, merge a complete compatible `.rockbox` theme tree,
+   eject safely, return to Rockbox, load the theme, and prove reboot persistence.
+3. In V63, cover cancellation, unplug-before-enable, repeated connection, and
+   no-stuck-volume cases.
 4. If direct file copy is reliable, document it as the primary release workflow.
 5. Build the desktop installer only if host file managers or platform-specific hidden
    folder handling make the direct workflow unreliable.
