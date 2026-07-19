@@ -1,0 +1,173 @@
+{
+  "build": "y2-v68-clean-scan-display-return",
+  "passed": true,
+  "checks_passed": 20,
+  "checks_total": 20,
+  "checks": {
+    "zip_crc_clean": {
+      "passed": true,
+      "detail": null
+    },
+    "zip_members_unique_and_exact": {
+      "passed": true,
+      "detail": {
+        "entries": 15,
+        "expected": 15
+      }
+    },
+    "published_zip_hash_exact": {
+      "passed": true,
+      "detail": "7F924592301EFF67681C4441F0D56E509DDACA0C736C87402238FD43E7FFA747"
+    },
+    "v67_base_zip_exact": {
+      "passed": true,
+      "detail": "4D53BA76B2AB3A2FD4899BFA79A859624A766330A9C84575B58426C7456E6484"
+    },
+    "firmware_delta_system_and_recovery_only": {
+      "passed": true,
+      "detail": [
+        "recovery.img",
+        "system.img"
+      ]
+    },
+    "system_image_exact_staged_v68": {
+      "passed": true,
+      "detail": "836BB870574856C10DEAE162937ED7CE1F6E865DAC8A336215DADE023A9AF98F"
+    },
+    "recovery_delta_generated_scripts_only": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v36route.sh",
+        "sbin/y2v40routeguard.sh",
+        "sbin/y2v54earlydiag.sh"
+      ]
+    },
+    "recovery_kernel_headers_label_exact_v67": {
+      "passed": true,
+      "detail": {
+        "static_headers": true,
+        "label": "RECOVERY"
+      }
+    },
+    "recovery_init_environment_usb_launcher_exact_v67": {
+      "passed": true,
+      "detail": "critical boot/USB entries"
+    },
+    "event_driven_exact_scan_cancel_present": {
+      "passed": true,
+      "detail": {
+        "stock_scan_event_guard()": 1,
+        "logcat -b main -v time ActivityThread:D '*:S'": 1,
+        "SVC-SERVICE_ARGS*ACTION_REFRESH_DATABASE*DatabaseRefreshService": 1,
+        "event_guard=refresh-detected": 1,
+        "action=immediate-cancel-job-only": 1,
+        "stock_scan_event_guard &": 1
+      }
+    },
+    "fast_window_no_longer_polls_scan_service": {
+      "passed": true,
+      "detail": "event stream replaces repeated dumpsys/cancel polling"
+    },
+    "no_persistent_package_process_or_platform_mutation": {
+      "passed": true,
+      "detail": {
+        "am force-stop": 0,
+        "kill -9": 0,
+        "pm disable": 0,
+        "pm clear": 0,
+        "setprop sys.boot_completed": 0,
+        "am stopservice": 0,
+        "com.android.providers.media/.MediaScannerService": 0
+      }
+    },
+    "v68_identity_exact": {
+      "passed": true,
+      "detail": "all generated scripts use V68 identity"
+    },
+    "full_surface_clear_and_refresh_source_exact": {
+      "passed": true,
+      "detail": "dirty updates become full, black-cleared surface posts"
+    },
+    "guarded_two_second_usb_return_source_exact": {
+      "passed": true,
+      "detail": "two-second settle retains both storage-readiness gates"
+    },
+    "theme_and_settings_retention_contract_preserved": {
+      "passed": true,
+      "detail": "valid user config survives restart; Rockbox tagcache remains separate"
+    },
+    "all_embedded_shell_scripts_parse": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "sbin/y2v40routeguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "sbin/y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    },
+    "images_fit_and_sparse_has_no_fill_chunks": {
+      "passed": true,
+      "detail": {
+        "fit": {
+          "lk": [
+            242440,
+            393216
+          ],
+          "boot": [
+            5799936,
+            16777216
+          ],
+          "recovery": [
+            5797888,
+            16777216
+          ],
+          "system": [
+            859832320,
+            859832320
+          ]
+        },
+        "sparse": {
+          "major": 1,
+          "minor": 0,
+          "file_header_size": 28,
+          "chunk_header_size": 12,
+          "block_size": 4096,
+          "total_blocks": 209920,
+          "total_chunks": 200,
+          "expanded_size": 859832320,
+          "checksum": 0,
+          "chunk_counts": {
+            "0xcac1": 137,
+            "0xcac3": 63
+          }
+        }
+      }
+    },
+    "generic_firmware_reference_and_flash_config_pass": {
+      "passed": true,
+      "detail": {
+        "is_y2_package": true,
+        "official_reference_complete": true,
+        "sp_flash_config_ok": true
+      }
+    },
+    "manifest_scope_database_theme_and_flash_safety_exact": {
+      "passed": true,
+      "detail": {
+        "changed": [
+          "recovery.img",
+          "system.img"
+        ],
+        "flash_safety": "Complete ZIP, Download Only; never Format All."
+      }
+    }
+  }
+}
