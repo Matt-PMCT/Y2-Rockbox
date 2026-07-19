@@ -2,6 +2,23 @@
 
 Newest updates go at the top of this file. Add new ideas using the template at the end.
 
+## 2026-07-19 - V66 Regression; V67 Integrated Theme Gate
+
+V66 retained the core V65 functions but regressed clean presentation. Its new
+quiescence fast window was unpaced, and immediate service destruction could bypass the
+stock service's dialog-cleanup path. The storage-changed prompt also comes from
+`BootCompletedReceiver`, not the scan service.
+
+V67 paces the guard, preserves service cleanup, and dismisses only an exact focused
+stock window before restoring Rockbox. Its physical gate also selects SNAZZ3, completes
+USB return, powers off fully, and proves the theme remains selected on the next cold
+Rockbox boot.
+
+Theme persistence itself is already implemented and physically proved by V62. The
+remaining release requirement is a non-destructive public update/install profile that
+preserves the existing `.rockbox` tree and settings without requiring the development
+stock-baseline process.
+
 ## 2026-07-19 - V65 Unplug Gate Passed; V66 Route Quiescence
 
 V65 physically passed both clean-unplug paths without visible stock root UI and

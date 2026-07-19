@@ -1,0 +1,204 @@
+{
+  "build": "y2-v67-paced-overlay-recovery",
+  "passed": true,
+  "checks_passed": 21,
+  "checks_total": 21,
+  "checks": {
+    "zip_crc_clean": {
+      "passed": true,
+      "detail": null
+    },
+    "zip_members_unique_and_exact": {
+      "passed": true,
+      "detail": {
+        "entries": 15,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "published_zip_hash_exact": {
+      "passed": true,
+      "detail": "4D53BA76B2AB3A2FD4899BFA79A859624A766330A9C84575B58426C7456E6484"
+    },
+    "v66_base_zip_exact": {
+      "passed": true,
+      "detail": "7569277666541C141C24515917FD7AD9FBBA86E9BBE3C5C1AD72F9810B51A7A7"
+    },
+    "firmware_delta_recovery_only": {
+      "passed": true,
+      "detail": [
+        "recovery.img"
+      ]
+    },
+    "recovery_cpio_delta_three_diagnostic_scripts_only": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v36route.sh",
+        "sbin/y2v40routeguard.sh",
+        "sbin/y2v54earlydiag.sh"
+      ]
+    },
+    "recovery_kernel_static_header_label_exact_v66": {
+      "passed": true,
+      "detail": {
+        "static_headers": true,
+        "mtk_label": "RECOVERY"
+      }
+    },
+    "recovery_init_environment_usb_launcher_exact_v66": {
+      "passed": true,
+      "detail": [
+        "init.rc",
+        "init.environ.rc",
+        "sbin/y2v39usbguard.sh"
+      ]
+    },
+    "embedded_scripts_exact_generated_sources": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": "099A06BC18D88F088F398C29E0ECE1B1994D78F6EA888E8092D6179D065DB2FC",
+        "sbin/y2v40routeguard.sh": "970704456B8BB313B084B6472E7D9432D78347267E574DF19BF85554E24B4B4F",
+        "sbin/y2v54earlydiag.sh": "E29849A097CE2E224AC1497BE4CFD59E703AF67863A7C13EA8E925335AC80AB1"
+      }
+    },
+    "v67_identity_and_debug_roots_exact": {
+      "passed": true,
+      "detail": "all changed scripts use the V67 identity"
+    },
+    "quiescence_is_bounded_cooldown_limited_and_paced": {
+      "passed": true,
+      "detail": {
+        "QUIESCENCE_BOOT_FAST_SECONDS=16": 1,
+        "QUIESCENCE_REARM_FAST_SECONDS=8": 1,
+        "QUIESCENCE_CANCEL_COOLDOWN_SECONDS=2": 1,
+        "STOCK_OVERLAY_BACK_COOLDOWN_SECONDS=2": 1,
+        "sleep 1\n                    continue": 1
+      }
+    },
+    "database_scan_uses_own_cancel_without_immediate_service_destroy": {
+      "passed": true,
+      "detail": {
+        "STOCK_DATABASE_COMPONENT=\"com.innioasis.y2/com.innioasis.y1.service.DatabaseRefreshService\"": 1,
+        "STOCK_DATABASE_CANCEL_ACTION=\"com.innioasis.y1.CANCEL_SCAN\"": 1,
+        "stock_database_service_active": 2,
+        "am startservice -a \"$STOCK_DATABASE_CANCEL_ACTION\"": 1,
+        "action=cancel-job-only-preserve-service-cleanup": 1
+      }
+    },
+    "focused_stock_overlay_gets_bounded_back_then_target_recovery": {
+      "passed": true,
+      "detail": {
+        "snapshot_has_stock_overlay": 2,
+        "dismiss_stock_overlay_once": 2,
+        "input keyevent 4": 1,
+        "action=back-on-exact-focused-stock-window": 1,
+        "request_target \"route-quiescence-stock-overlay\"": 1
+      }
+    },
+    "overlay_dismissal_is_route_boot_power_and_focus_gated": {
+      "passed": true,
+      "detail": "Rockbox route + real boot + exact stock focus + awake screen"
+    },
+    "no_package_process_platform_or_persistent_mutation": {
+      "passed": true,
+      "detail": {
+        "am force-stop": 0,
+        "kill -9": 0,
+        "pm disable": 0,
+        "pm clear": 0,
+        "setprop sys.boot_completed": 0,
+        "com.android.providers.media/.MediaScannerService": 0,
+        "com.android.systemui/.SystemUIService": 0
+      }
+    },
+    "v66_lk_boot_system_userdata_exact": {
+      "passed": true,
+      "detail": {
+        "lk.bin": "C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45",
+        "boot.img": "0ACF5C819084B1C1996473D5507AFE8D5A2EF5EC4FA39B67AD633C4CD071E65F",
+        "system.img": "44216A481A04D167EED8151B3DAF693FC38417C9823F98F6323B3C7FB22714A4",
+        "userdata.img": "552E325ECF2FAFFEB9351022147BBFDA3B7CEBE25DF491B2D732E85C5C68F27C"
+      }
+    },
+    "theme_and_settings_retention_contract_preserved": {
+      "passed": true,
+      "detail": "user-written config is retained and system.img is exact V66"
+    },
+    "all_exact_embedded_shell_scripts_parse": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": {
+          "returncode": 0,
+          "stderr": "",
+          "sha256": "099A06BC18D88F088F398C29E0ECE1B1994D78F6EA888E8092D6179D065DB2FC"
+        },
+        "sbin/y2v40routeguard.sh": {
+          "returncode": 0,
+          "stderr": "",
+          "sha256": "970704456B8BB313B084B6472E7D9432D78347267E574DF19BF85554E24B4B4F"
+        },
+        "sbin/y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": "",
+          "sha256": "E29849A097CE2E224AC1497BE4CFD59E703AF67863A7C13EA8E925335AC80AB1"
+        }
+      }
+    },
+    "all_images_fit_partitions_and_sparse_has_no_fill_chunks": {
+      "passed": true,
+      "detail": {
+        "partitions": {
+          "lk": {
+            "size": 242440,
+            "partition": 393216
+          },
+          "boot": {
+            "size": 5799936,
+            "partition": 16777216
+          },
+          "recovery": {
+            "size": 5797888,
+            "partition": 16777216
+          },
+          "system": {
+            "size": 859832320,
+            "partition": 859832320
+          }
+        },
+        "sparse": {
+          "major": 1,
+          "minor": 0,
+          "file_header_size": 28,
+          "chunk_header_size": 12,
+          "block_size": 4096,
+          "total_blocks": 209920,
+          "total_chunks": 200,
+          "expanded_size": 859832320,
+          "checksum": 0,
+          "chunk_counts": {
+            "0xcac1": 137,
+            "0xcac3": 63
+          }
+        }
+      }
+    },
+    "generic_firmware_shape_official_reference_and_flash_config_pass": {
+      "passed": true,
+      "detail": {
+        "is_y2_package": true,
+        "official_reference_complete": true,
+        "sp_flash_config_ok": true
+      }
+    },
+    "packaged_manifest_reports_exact_scope_safety_and_integrated_gate": {
+      "passed": true,
+      "detail": {
+        "changed": [
+          "recovery.img"
+        ],
+        "flash_safety": "Complete ZIP Download Only; never Format All.",
+        "theme_contract": "V67 retains V41's generated-and-stale-only default-config rule and exact V66 system/APK payload. User-selected SNAZZ3 or another complete theme must survive USB return and a full power-off cold Rockbox boot."
+      }
+    }
+  }
+}

@@ -2,6 +2,39 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-19 - V66 Failed Presentation; V67 Integrated Recovery Ready
+
+Status: V66 core function passed but clean boot/USB presentation failed; V67 reproduced
+and passed 21/21
+
+- Identified V66's unpaced sixteen-second guard loop as a new regression absent in V65.
+- Removed immediate scan-service destruction so the stock cancel action can complete
+  its own dialog cleanup.
+- Added cooldown-limited Back only for an exact focused stock window, followed by
+  Rockbox restoration.
+- Preserved the stock process, Android platform services, LK, boot, system, userdata,
+  Rockbox APK/native payload, power, USB, and theme/config behavior.
+- Combined clean boot, clean USB return, SNAZZ3 selection, and cold-boot theme
+  persistence into one V67 physical gate.
+- Kept update-safe public installation, editable boot mappings, centre wake, recovery,
+  battery, and long regression as explicit release work.
+
+Artifact: `12_build_outputs/y2-v67-paced-overlay-recovery.zip`
+
+SHA-256: `4D53BA76B2AB3A2FD4899BFA79A859624A766330A9C84575B58426C7456E6484`
+
+Accelerated release sequence:
+
+1. **V67 integrated route/USB/theme gate:** clean Rockbox boot and USB return, no stock
+   dialogs, SNAZZ3 survives USB and a full cold boot.
+2. **Release-candidate integration:** resolve any remaining top-row/black transition,
+   define the non-destructive update profile, and freeze fixed safe boot mappings.
+3. **Release qualification:** recovery/rollback, battery/long sleep, repeated USB and
+   boot cycles, checksums, installer, documentation, and known limitations.
+
+Build and test:
+`00_project_docs/Y2_V67_PACED_OVERLAY_RECOVERY_BUILD_AND_TEST.md`.
+
 ## 2026-07-19 - V65 Passed; V66 Route Quiescence Ready
 
 Status: V65 passed the full physical unplug gate; V66 reproduced and passed 20/20

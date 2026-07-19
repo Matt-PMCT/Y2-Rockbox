@@ -2,6 +2,44 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-19 - V66 Presentation Regression; V67 Paced Recovery Built
+
+Status: V66 retained core function but failed clean presentation; V67 passed 21/21
+offline validation and reproduced three times
+
+V66 physically retained sleep/wake, the three-second power menu, playback volume, USB
+activity, and both Windows volumes. It failed because stock root UI and media/storage
+dialogs displaced Rockbox after boot. USB return also showed black transitions,
+Rockbox-title flashes, and top-row artifacts before Rockbox recovered.
+
+The V66 delta contained an unpaced sixteen-second foreground/service probe loop. It also
+sent `CANCEL_SCAN` and immediately stopped `DatabaseRefreshService`, even though the
+service dismisses its dialog from coroutine completion. The separate storage-change
+prompt is created by `BootCompletedReceiver`, so service-only handling was incomplete.
+
+V67 restores one-second pacing, sends cooldown-limited scan cancellation without
+immediately destroying the service cleanup path, and sends one cooldown-limited Back
+event only to an exact focused stock window before restoring Rockbox. The behavior is
+Rockbox-route-only, real-boot-completion-gated, and screen-awake-gated.
+
+V67 is exact V66 except `recovery.img`; inside recovery only the three established
+diagnostic scripts change. LK, boot, system, userdata, Rockbox APK/native payload,
+theme/config behavior, USB launcher, power behavior, and recovery kernel/init remain
+exact V66.
+
+Theme persistence is not deferred: V41 implemented user-config ownership and V62
+physically passed cold-boot theme persistence. The V67 physical gate now combines
+SNAZZ3 selection, USB return, full power-off, and cold-boot persistence.
+
+Artifact:
+`12_build_outputs/y2-v67-paced-overlay-recovery.zip`
+
+SHA-256:
+`4D53BA76B2AB3A2FD4899BFA79A859624A766330A9C84575B58426C7456E6484`
+
+Build and test:
+`00_project_docs/Y2_V67_PACED_OVERLAY_RECOVERY_BUILD_AND_TEST.md`.
+
 # 2026-07-19 - V65 Full Physical Pass; V66 Route Quiescence Built
 
 Status: V65 passed both unplug paths; 49/49 evidence files verified; V66 passed 20/20
