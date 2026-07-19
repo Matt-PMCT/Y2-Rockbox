@@ -2,6 +2,59 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-19 - V65 Passed; V66 Route Quiescence Ready
+
+Status: V65 passed the full physical unplug gate; V66 reproduced and passed 20/20
+
+- Accepted normal stock boot, direct Rockbox boot, playback, both volume directions,
+  sleep/wake, power menu, USB export/return, normal physical unplug, and
+  unplug-before-enable.
+- Accepted both unplug paths with no visible stock root UI and responsive Rockbox.
+- Preserved and verified 49/49 V65 evidence files before safely ejecting the SD.
+- Attributed the remaining media/storage dialog to the exact stock
+  `DatabaseRefreshService` after real boot completion and during USB remount.
+- Recorded a separate stock Toast during remount.
+- Added a bounded Rockbox-route-only sixteen-second post-boot quiescence window and
+  eight-second re-arm on observed stock overlay.
+- Cancelled and stopped only the exact stock database service, while preserving the
+  stock process, HOME task, SystemUI, platform media provider, USB, power, audio,
+  Bluetooth, FM, and storage services.
+- Retained V65's Android unplug reassert and shell fallback exactly.
+- Rejected package force-stop/disable, process kill, stock APK modification, platform
+  service suppression, persistent package mutation, and forged boot completion.
+- Recorded the brief upper-menu artifact for later display polish rather than mixing
+  it into the route-quiescence safety gate.
+- Reproduced three identical V66 packages and passed 20/20 validation.
+
+Artifact: `12_build_outputs/y2-v66-route-quiescence.zip`
+
+SHA-256: `7569277666541C141C24515917FD7AD9FBBA86E9BBE3C5C1AD72F9810B51A7A7`
+
+Next nine builds:
+
+1. **V66 route quiescence physical gate:** eliminate the stock scan dialog during
+   Rockbox boot and USB remount while preserving stock boot, power, USB, and both
+   clean-unplug paths.
+2. **V67 centre-wake diagnosis and correction gate:** require device-wide, sub-second
+   visible wake in stock and Rockbox with no select-through.
+3. **V68 boot-mapping persistence bridge:** make No Button, Volume Down, and Volume Up
+   mappings durable, update-safe, and non-locking.
+4. **V69 editable boot mapping gate, critical:** prove the user can swap the no-button
+   Stock/Rockbox default and assign alternate UI plus Boot Settings to volume keys.
+5. **V70 update-safe install and navigation:** preserve themes/settings and map Y2
+   Back/Menu from Now Playing directly to Rockbox root.
+6. **V71 battery and long-sleep gate:** compare stock/Rockbox idle behavior after
+   quiescence and require reliable overnight wake.
+7. **V72 Rockbox compatibility polish:** resolve top-row residue and verify expected
+   Y1/iPod-class theme, volume, database, shortcut, and playback behavior.
+8. **V73 integrated regression and recovery:** repeat boot, USB, themes, controls,
+   power, settings, update, rollback, and recovery matrices.
+9. **V74 public release candidate:** freeze binaries, installer, checksums, security
+   posture, recovery package, documentation, and known limitations.
+
+Build and test:
+`00_project_docs/Y2_V66_ROUTE_QUIESCENCE_BUILD_AND_TEST.md`.
+
 ## 2026-07-18 - V64 Unplug Root Cause; V65 Ready
 
 Status: V64 USB session latch passed but shell recovery remained too late; V65

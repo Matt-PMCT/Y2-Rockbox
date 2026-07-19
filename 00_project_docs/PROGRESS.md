@@ -2,6 +2,53 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-19 - V65 Full Physical Pass; V66 Route Quiescence Built
+
+Status: V65 passed both unplug paths; 49/49 evidence files verified; V66 passed 20/20
+and reproduced exactly across three builds
+
+V65 passed normal stock boot, cold Volume Down Rockbox boot, playback, both audible
+volume directions, normal sleep/wake, the three-second power menu, dual-volume USB
+export, safe eject/disable, physical unplug after the full storage cycle, and
+unplug-before-enable. Neither unplug path visibly exposed stock root UI, and Rockbox
+remained responsive.
+
+The stock media-scan and storage-change popups remained. The evidence attributes the
+foreground dialog to the preserved Innioasis `DatabaseRefreshService`, first after
+real boot completion and again during USB storage remount. A stock Toast also appeared
+during remount. These are separate from Android's required media provider, MountService,
+SystemUI, and USB stack.
+
+Preserved 49 files and 46,522,765 bytes with 49/49 matching source/copy hashes and byte
+counts under:
+
+```text
+Progress logs/v65-physical-full-pass-stock-popups-menu-artifacts/
+```
+
+Windows safely ejected `D:` and confirmed it absent before V66 work.
+
+V66 adds bounded Rockbox-route quiescence after real `sys.boot_completed=1`. It checks
+for the exact stock database service, sends that service's own `CANCEL_SCAN` action,
+stops only that service, and reasserts the existing Rockbox task if a stock overlay
+takes focus. It does not force-stop/disable the package, signal the stock process,
+patch the stock APK, stop Android platform media services, clear data, mutate HOME, or
+forge boot completion.
+
+Built `y2-v66-route-quiescence.zip`, size 363,894,565 bytes, SHA-256
+`7569277666541C141C24515917FD7AD9FBBA86E9BBE3C5C1AD72F9810B51A7A7`.
+V66 is exact V65 except `recovery.img`; inside recovery only three diagnostic scripts
+change. LK, boot, system, userdata, V65's Android unplug response, all Rockbox native
+libraries, stock APK, recovery kernel/init/environment, and USB launcher remain exact.
+
+Validation passed 20/20. Three complete package builds were byte-identical.
+
+The operator's brief upper-menu artifact is recorded as separate display/framebuffer
+residue and is not mixed into V66. Centre-button wake latency remains the V67 gate.
+
+Build and test:
+`00_project_docs/Y2_V66_ROUTE_QUIESCENCE_BUILD_AND_TEST.md`.
+
 # 2026-07-18 - V64 Final Debrief; V65 Built and Reproduced
 
 Status: V64 core and USB workflow passed but clean physical unplug failed; 161/161

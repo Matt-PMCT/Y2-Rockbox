@@ -1,0 +1,8 @@
+build=y2-v65-android-unplug-reassert
+route=rockbox
+session=20220101-000125-rockbox-route-d7b20bed-07ac-4018-a3f4-b1d43895c3ff-111
+boot_id=d7b20bed-07ac-4018-a3f4-b1d43895c3ff
+dispatch_phase=early
+broadcast_output_validated=yes
+created_date=Sat Jan  1 00:01:40 GMT 2022
+created_uptime=19.52 37.85

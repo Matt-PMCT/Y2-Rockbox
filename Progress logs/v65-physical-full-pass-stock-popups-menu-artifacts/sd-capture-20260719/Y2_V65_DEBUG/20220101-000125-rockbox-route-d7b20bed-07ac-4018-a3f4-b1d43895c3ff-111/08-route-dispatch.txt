@@ -1,0 +1,37 @@
+build=y2-v65-android-unplug-reassert
+route=rockbox
+readiness=proven
+readiness_attempts=7
+environment_repaired=1
+effective_BOOTCLASSPATH=/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar
+storage_is_not_dispatch_blocker=RockboxActivity has a bounded 20-second storage gate
+command=am broadcast -a org.rockbox.y2.FIRMWARE_ROUTE --es route rockbox
+ready_date=Sat Jan  1 00:01:34 GMT 2022
+ready_uptime=13.21 26.76
+dispatch_phase=early attempt=0 total_attempt=0 wrapper_result=1 has_broadcasting=1 has_completed=0 date=Sat Jan  1 00:01:35 GMT 2022 uptime=14.00 32.78
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Broadcasting: Intent { act=org.rockbox.y2.FIRMWARE_ROUTE (has extras) }
+java.lang.IllegalStateException: Cannot broadcast before boot completed
+	at android.os.Parcel.readException(Parcel.java:1473)
+	at android.os.Parcel.readException(Parcel.java:1419)
+	at android.app.ActivityManagerProxy.broadcastIntent(ActivityManagerNative.java:2451)
+	at com.android.commands.am.Am.sendBroadcast(Am.java:802)
+	at com.android.commands.am.Am.onRun(Am.java:284)
+	at com.android.internal.os.BaseCommand.run(BaseCommand.java:47)
+	at com.android.commands.am.Am.main(Am.java:76)
+	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:243)
+	at dalvik.system.NativeStart.main(Native Method)
+dispatch_phase=early attempt=1 total_attempt=1 wrapper_result=0 has_broadcasting=1 has_completed=1 date=Sat Jan  1 00:01:40 GMT 2022 uptime=19.49 37.84
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Broadcasting: Intent { act=org.rockbox.y2.FIRMWARE_ROUTE (has extras) }
+Broadcast completed: result=0
+dispatch=success
+successful_phase=early
+successful_total_attempt=1
+success_date=Sat Jan  1 00:01:40 GMT 2022
+success_uptime=19.51 37.85
+dispatch_signal=/data/local/tmp/Y2_V65_DEBUG/route-dispatched-d7b20bed-07ac-4018-a3f4-b1d43895c3ff-rockbox.txt
+inline_takeover_log=/data/local/tmp/Y2_V65_DEBUG/inline-takeover-d7b20bed-07ac-4018-a3f4-b1d43895c3ff-rockbox.txt

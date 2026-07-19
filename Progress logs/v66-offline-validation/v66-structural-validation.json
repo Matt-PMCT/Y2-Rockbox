@@ -1,0 +1,214 @@
+{
+  "build": "y2-v66-route-quiescence",
+  "passed": true,
+  "checks_passed": 20,
+  "checks_total": 20,
+  "checks": {
+    "zip_crc_clean": {
+      "passed": true,
+      "detail": null
+    },
+    "zip_members_unique_and_exact": {
+      "passed": true,
+      "detail": {
+        "entries": 15,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "published_zip_hash_exact": {
+      "passed": true,
+      "detail": "7569277666541C141C24515917FD7AD9FBBA86E9BBE3C5C1AD72F9810B51A7A7"
+    },
+    "v65_base_zip_exact": {
+      "passed": true,
+      "detail": "BE5AE3678FDE195ED6BD7396DF68F85F6A586AC1A7928DAB266BE7FC8E54D42C"
+    },
+    "firmware_delta_recovery_only": {
+      "passed": true,
+      "detail": [
+        "recovery.img"
+      ]
+    },
+    "recovery_cpio_delta_three_diagnostic_scripts_only": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v36route.sh",
+        "sbin/y2v40routeguard.sh",
+        "sbin/y2v54earlydiag.sh"
+      ]
+    },
+    "recovery_kernel_static_header_label_exact_v65": {
+      "passed": true,
+      "detail": {
+        "static_headers": true,
+        "mtk_label": "RECOVERY"
+      }
+    },
+    "recovery_init_environment_usb_launcher_exact_v65": {
+      "passed": true,
+      "detail": [
+        "init.rc",
+        "init.environ.rc",
+        "sbin/y2v39usbguard.sh"
+      ]
+    },
+    "embedded_scripts_exact_generated_sources": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": "75FF668340CCEAC81E49AD352B7AE975C771FFE3A86405CE0BD986176B9F734F",
+        "sbin/y2v40routeguard.sh": "D3BE998A3E8CB88120AC4360D8F1EB3E637BC2F22F35D446E54EBBDCEFC8FEFE",
+        "sbin/y2v54earlydiag.sh": "2F17F5A4B4D0D7865286B30511AD1E6B0D47E643FB2D2629F1C51F51D6359EF4"
+      }
+    },
+    "v66_identity_and_debug_roots_exact": {
+      "passed": true,
+      "detail": "all changed scripts use the V66 identity"
+    },
+    "route_guard_has_exact_service_scoped_quiescence": {
+      "passed": true,
+      "detail": {
+        "STOCK_DATABASE_CLASS=\"com.innioasis.y1.service.DatabaseRefreshService\"": 1,
+        "STOCK_DATABASE_COMPONENT=\"com.innioasis.y2/com.innioasis.y1.service.DatabaseRefreshService\"": 1,
+        "STOCK_DATABASE_CANCEL_ACTION=\"com.innioasis.y1.CANCEL_SCAN\"": 1,
+        "if [ \"$ROUTE\" != \"rockbox\" ]": 1,
+        "getprop sys.boot_completed": 8,
+        "stock_database_service_active": 2,
+        "am startservice -a \"$STOCK_DATABASE_CANCEL_ACTION\"": 1,
+        "am stopservice -n \"$STOCK_DATABASE_COMPONENT\"": 1,
+        "action=cancel-job-and-stop-service-only": 1,
+        "request_target \"route-quiescence-stock-overlay\"": 1
+      }
+    },
+    "quiescence_is_bounded_and_real_boot_gated": {
+      "passed": true,
+      "detail": {
+        "boot_seconds": 1,
+        "rearm_seconds": 1
+      }
+    },
+    "no_package_process_platform_or_persistent_mutation": {
+      "passed": true,
+      "detail": {
+        "am force-stop": 0,
+        "kill -9": 0,
+        "pm disable": 0,
+        "pm clear": 0,
+        "setprop sys.boot_completed": 0,
+        "com.android.providers.media/.MediaScannerService": 0,
+        "com.android.systemui/.SystemUIService": 0
+      }
+    },
+    "v65_lk_boot_system_userdata_exact": {
+      "passed": true,
+      "detail": {
+        "lk.bin": "C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45",
+        "boot.img": "0ACF5C819084B1C1996473D5507AFE8D5A2EF5EC4FA39B67AD633C4CD071E65F",
+        "system.img": "44216A481A04D167EED8151B3DAF693FC38417C9823F98F6323B3C7FB22714A4",
+        "userdata.img": "552E325ECF2FAFFEB9351022147BBFDA3B7CEBE25DF491B2D732E85C5C68F27C"
+      }
+    },
+    "packaged_and_output_system_exact_v65": {
+      "passed": true,
+      "detail": {
+        "packaged": "44216A481A04D167EED8151B3DAF693FC38417C9823F98F6323B3C7FB22714A4",
+        "output": "44216A481A04D167EED8151B3DAF693FC38417C9823F98F6323B3C7FB22714A4"
+      }
+    },
+    "v65_android_unplug_logic_preserved": {
+      "passed": true,
+      "detail": {
+        "apk_sha256": "C306FCA3F67783C94EA5944B181E33AF058F9B6704CEED54B8C7282202FB6A6B",
+        "tokens": {
+          "BatteryMonitor:Y2 unplug reassert scheduled": 1,
+          "battery-unplug-reassert-": 2,
+          "BatteryMonitor:Y2 unplug reassert requested delayMs=": 1
+        }
+      }
+    },
+    "all_exact_embedded_shell_scripts_parse": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": {
+          "returncode": 0,
+          "stderr": "",
+          "sha256": "75FF668340CCEAC81E49AD352B7AE975C771FFE3A86405CE0BD986176B9F734F"
+        },
+        "sbin/y2v40routeguard.sh": {
+          "returncode": 0,
+          "stderr": "",
+          "sha256": "D3BE998A3E8CB88120AC4360D8F1EB3E637BC2F22F35D446E54EBBDCEFC8FEFE"
+        },
+        "sbin/y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": "",
+          "sha256": "2F17F5A4B4D0D7865286B30511AD1E6B0D47E643FB2D2629F1C51F51D6359EF4"
+        }
+      }
+    },
+    "all_images_fit_partitions_and_sparse_has_no_fill_chunks": {
+      "passed": true,
+      "detail": {
+        "partitions": {
+          "lk": {
+            "size": 242440,
+            "partition": 393216
+          },
+          "boot": {
+            "size": 5799936,
+            "partition": 16777216
+          },
+          "recovery": {
+            "size": 5797888,
+            "partition": 16777216
+          },
+          "system": {
+            "size": 859832320,
+            "partition": 859832320
+          }
+        },
+        "sparse": {
+          "major": 1,
+          "minor": 0,
+          "file_header_size": 28,
+          "chunk_header_size": 12,
+          "block_size": 4096,
+          "total_blocks": 209920,
+          "total_chunks": 200,
+          "expanded_size": 859832320,
+          "checksum": 0,
+          "chunk_counts": {
+            "0xcac1": 137,
+            "0xcac3": 63
+          }
+        }
+      }
+    },
+    "generic_firmware_shape_official_reference_and_flash_config_pass": {
+      "passed": true,
+      "detail": {
+        "is_y2_package": true,
+        "official_reference_complete": true,
+        "sp_flash_config_ok": true
+      }
+    },
+    "packaged_manifest_reports_exact_scope_safety_and_gate": {
+      "passed": true,
+      "detail": {
+        "changed": [
+          "recovery.img"
+        ],
+        "quiescence": {
+          "route": "rockbox-only",
+          "boot_gate": "sys.boot_completed=1",
+          "component": "com.innioasis.y2/com.innioasis.y1.service.DatabaseRefreshService",
+          "cancel_action": "com.innioasis.y1.CANCEL_SCAN",
+          "boot_fast_seconds": 16,
+          "rearm_fast_seconds": 8,
+          "process_preserved": "com.innioasis.y2"
+        },
+        "flash_step": "Flash complete V66 ZIP with Download Only; never use Format All."
+      }
+    }
+  }
+}

@@ -1,0 +1,2257 @@
+===== target-first-foreground-after-stock-preservation date=Sat Jan  1 00:01:42 GMT 2022 uptime=21.37 38.46 =====
+MemTotal:         994204 kB
+MemFree:          594116 kB
+Buffers:           26068 kB
+Cached:           179540 kB
+SwapCached:            0 kB
+Active:           172668 kB
+Inactive:         156532 kB
+Active(anon):     123980 kB
+Inactive(anon):      188 kB
+Active(file):      48688 kB
+Inactive(file):   156344 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+HighTotal:        493568 kB
+HighFree:         343492 kB
+LowTotal:         500636 kB
+LowFree:          250624 kB
+SwapTotal:        524284 kB
+SwapFree:         524284 kB
+Dirty:              5844 kB
+Writeback:             0 kB
+AnonPages:        123904 kB
+Mapped:            72496 kB
+Shmem:               232 kB
+Slab:              22032 kB
+SReclaimable:      10588 kB
+SUnreclaim:        11444 kB
+KernelStack:        5088 kB
+PageTables:         6304 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1021384 kB
+Committed_AS:    9190128 kB
+VmallocTotal:     499712 kB
+VmallocUsed:      131652 kB
+VmallocChunk:     110596 kB
+--- vmstat ---
+nr_free_pages 148529
+nr_inactive_anon 47
+nr_active_anon 30995
+nr_inactive_file 39086
+nr_active_file 12172
+nr_unevictable 0
+nr_mlock 0
+nr_anon_pages 30976
+nr_mapped 18124
+nr_file_pages 51402
+nr_dirty 1461
+nr_writeback 0
+nr_slab_reclaimable 2647
+nr_slab_unreclaimable 2861
+nr_page_table_pages 1576
+nr_kernel_stack 636
+nr_unstable 0
+nr_bounce 0
+nr_vmscan_write 0
+nr_vmscan_immediate_reclaim 0
+nr_writeback_temp 0
+nr_isolated_anon 0
+nr_isolated_file 0
+nr_shmem 58
+nr_dirtied 4957
+nr_written 3496
+nr_anon_transparent_hugepages 0
+nr_dirty_threshold 21659
+nr_dirty_background_threshold 5414
+pgpgin 225213
+pgpgout 17368
+pswpin 0
+pswpout 0
+pgalloc_normal 130076
+pgalloc_high 139851
+pgalloc_movable 0
+pgfree 419349
+pgactivate 14885
+pgdeactivate 0
+pgfault 463373
+pgmajfault 1508
+pgfmfault 1508
+pgrefill_normal 0
+pgrefill_high 0
+pgrefill_movable 0
+pgsteal_kswapd_normal 0
+pgsteal_kswapd_high 0
+pgsteal_kswapd_movable 0
+pgsteal_direct_normal 0
+pgsteal_direct_high 0
+pgsteal_direct_movable 0
+pgscan_kswapd_normal 0
+pgscan_kswapd_high 0
+pgscan_kswapd_movable 0
+pgscan_direct_normal 0
+pgscan_direct_high 0
+pgscan_direct_movable 0
+pginodesteal 0
+slabs_scanned 0
+kswapd_inodesteal 0
+kswapd_low_wmark_hit_quickly 0
+kswapd_high_wmark_hit_quickly 0
+kswapd_skip_congestion_wait 0
+pageoutrun 0
+allocstall 1
+pgrotated 0
+compact_blocks_moved 6
+compact_pages_moved 0
+compact_pagemigrate_failed 0
+compact_stall 0
+compact_fail 0
+compact_success 0
+unevictable_pgs_culled 0
+unevictable_pgs_scanned 0
+unevictable_pgs_rescued 0
+unevictable_pgs_mlocked 0
+unevictable_pgs_munlocked 0
+unevictable_pgs_cleared 0
+unevictable_pgs_stranded 0
+unevictable_pgs_mlockfreed 0
+--- loadavg ---
+5.01 1.16 0.38 6/607 1910
+--- relevant status/environ files ---
+USER     PID   PPID  VSIZE  RSS     WCHAN    PC         NAME
+root      1     0     896    748   c011769c 0001be64 S /init
+root      2     0     0      0     c0065efc 00000000 S kthreadd
+root      3     2     0      0     c00509ac 00000000 S ksoftirqd/0
+root      4     2     0      0     00000000 00000000 R kworker/0:0
+root      5     2     0      0     c0061530 00000000 S kworker/u:0
+root      6     2     0      0     c00ba298 00000000 S migration/0
+root      7     2     0      0     c00ba298 00000000 S migration/1
+root      8     2     0      0     c0061530 00000000 S kworker/1:0
+root      9     2     0      0     c00509ac 00000000 S ksoftirqd/1
+root      16    2     0      0     c0061328 00000000 S khelper
+root      17    2     0      0     c0061328 00000000 S fs_sync
+root      18    2     0      0     c0061328 00000000 S suspend
+root      19    2     0      0     c00e4f2c 00000000 S sync_supers
+root      20    2     0      0     c00e5d38 00000000 S bdi-default
+root      21    2     0      0     c0061328 00000000 S kblockd
+root      22    2     0      0     c02e177c 00000000 S khubd
+root      23    2     0      0     c0061530 00000000 S kworker/1:1
+root      24    2     0      0     c0061328 00000000 S cfg80211
+root      25    2     0      0     c04b5e50 00000000 D pmic_thread_kth
+root      26    2     0      0     c0061328 00000000 S emi_mpu
+root      27    2     0      0     c00df390 00000000 S kswapd0
+root      28    2     0      0     c013eec8 00000000 S fsnotify_mark
+root      29    2     0      0     c0061328 00000000 S crypto
+root      43    2     0      0     c0061530 00000000 S kworker/u:1
+root      50    2     0      0     c0061328 00000000 S uether
+root      51    2     0      0     c0061328 00000000 S binder
+root      52    2     0      0     c0055f58 00000000 D hang_detect
+root      53    2     0      0     c02935e0 00000000 S ion_mm_heap
+root      55    2     0      0     c03a121c 00000000 D bat_thread_kthr
+root      56    2     0      0     c039fe00 00000000 S mtk charger_hv_
+root      57    2     0      0     c03bf500 00000000 S btif_rxd
+root      58    2     0      0     c0490ca8 00000000 S conn-md-thread
+root      59    2     0      0     c0061328 00000000 S mtk_vibrator
+root      60    2     0      0     c0061328 00000000 S cs43131_hp
+root      61    2     0      0     c0530764 00000000 S disp_config_upd
+root      62    2     0      0     c0065a9c 00000000 D disp_captureovl
+root      63    2     0      0     c051110c 00000000 S disp_capturefb_
+root      64    2     0      0     c0513504 00000000 S disp_config_upd
+root      65    2     0      0     c050f684 00000000 S disp_clean_up_k
+root      66    2     0      0     c051137c 00000000 S disp_ovl_kthrea
+root      67    2     0      0     c033b8a0 00000000 D mmcqd/0
+root      68    2     0      0     c034a658 00000000 S mmcqd/0boot0
+root      69    2     0      0     c034a658 00000000 S mmcqd/0boot1
+root      70    2     0      0     c0061328 00000000 S accdet
+root      71    2     0      0     c0560da8 00000000 S keyEvent_send
+root      72    2     0      0     c0061328 00000000 S accdet_eint
+root      73    2     0      0     c0061328 00000000 S accdet_disable
+root      74    2     0      0     c04a3964 00000000 S mtk-tpd
+root      76    2     0      0     c0061530 00000000 S kworker/0:1
+root      77    2     0      0     c034a658 00000000 S mmcqd/1
+root      78    2     0      0     c0061328 00000000 S deferwq
+root      79    2     0      0     c0061328 00000000 S f_mtp
+root      80    2     0      0     c0305d34 00000000 S file-storage
+root      81    2     0      0     c0055f58 00000000 D wdtk-0
+root      82    2     0      0     c0055f58 00000000 D wdtk-1
+root      83    2     0      0     c0055f58 00000000 D wdtk-2
+root      84    2     0      0     c0055f58 00000000 D wdtk-3
+root      85    1     740    260   c011769c 0001be64 S /sbin/ueventd
+root      88    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p5-
+root      89    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      91    2     0      0     c012a540 00000000 S flush-179:0
+root      96    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p7-
+root      97    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      103   2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p6-
+root      104   2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      110   2     0      0     c02a9050 00000000 S loop0
+root      111   1     1100   516   c00119ec b6e83370 S /system/bin/sh
+root      112   1     1068   484   c010e4a4 b6f2a528 S /system/bin/sh
+root      113   1     1068   484   c011769c b6ed7938 S /system/bin/sh
+system    145   1     1380   296   c05a7640 b6ed84e0 S /system/bin/drvbd
+root      156   1     2472   4     c01427dc 00011644 S /sbin/healthd
+system    158   1     1132   180   c0361b3c b6f707ec S /system/bin/servicemanager
+root      159   1     5056   1304  ffffffff b6f4d0e4 S /system/xbin/vold
+system    161   1     988    168   c011769c b6f1ca24 S /system/bin/logwrapper
+system    164   161   1064   196   c011769c b6f67a24 S /system/bin/6620_launcher
+system    165   1     1528   608   c03cd9b8 b6eae528 S /system/bin/ccci_mdinit
+root      169   1     1776   540   c011769c b6ee5a24 S /system/bin/debuggerd
+shell     171   1     2440   584   ffffffff b6f400e4 S /system/bin/mobile_log_d
+root      172   1     9944   1172  ffffffff b6eb60e4 S /system/bin/netd
+shell     173   1     3180   696   ffffffff b6f4db6c S /system/bin/netdiag
+system    179   1     43564  5456  ffffffff b6e9099c S /system/bin/surfaceflinger
+root      180   1     506336 45512 ffffffff 400b5938 S zygote
+drm       181   1     30092  9768  ffffffff b6e027ec S /system/bin/drmserver
+media     182   1     47196  10040 ffffffff b6e417ec S /system/bin/mediaserver
+system    183   1     4580   564   ffffffff b6eb17ec S /system/bin/matv
+install   186   1     1128   476   c065f288 b6f46528 S /system/bin/installd
+keystore  188   1     4712   1048  c0361b3c b6f1f7ec S /system/bin/keystore
+gps       189   1     29320  1568  ffffffff b6e88b6c S /system/bin/mtk_agpsd
+shell     193   1     1052   192   c006a928 b6ec90e4 S /system/bin/batterywarning
+media     195   1     4728   712   ffffffff b6ec77ec S /system/bin/MtkCodecService
+system    196   1     2080   196   ffffffff b6f084e0 S /system/bin/fotabinder
+system    205   1     5092   968   ffffffff b6eb87ec S /system/bin/dm_agent_binder
+system    209   1     4784   736   ffffffff b6e897ec S /system/bin/ppl_agent
+bluetooth 212   1     13792  4304  ffffffff b6dcf938 S /system/bin/mtkbt
+nvram     214   1     1032   464   c00119ec b6ecb370 S /system/bin/sh
+system    222   1     4732   724   ffffffff b6eca7ec S /system/bin/nvram_agent_binder
+system    224   1     1088   224   c006a928 b6e890e4 S /system/bin/thermal
+system    226   1     1048   192   c006a928 b6f630e4 S /system/bin/thermald
+system    228   1     1048   192   c006a928 b6f430e4 S /system/bin/sn
+root      232   1     1044   488   c028689c b6edb528 S /system/bin/sh
+nvram     233   1     26204  8232  ffffffff b6eb10e4 S /system/bin/em_svr
+root      238   1     3472   4     ffffffff 00017118 S /sbin/adbd
+root      253   2     0      0     c040ab0c 00000000 S mtk_stp_psm
+root      254   2     0      0     c040ab0c 00000000 S mtk_stp_btm
+root      271   113   2600   1556  c011769c b6f10938 S logcat
+root      273   113   1372   488   c011769c b6f59a24 S getevent
+root      274   113   1036   408   c011769c b6f18938 S logcat
+root      278   2     0      0     c040a928 00000000 S mtk_wmtd
+root      279   2     0      0     c0061328 00000000 S fm_timer_wq
+root      281   2     0      0     c0061328 00000000 S fm_eint_wq
+root      317   111   2892   1792  c011769c b6f1d938 S logcat
+root      318   111   1372   488   c011769c b6f24a24 S getevent
+root      319   111   1036   412   c011769c b6f30938 S logcat
+nvram     364   214   1072   168   c006a928 b6f2d0e4 S /sbchk/sbchk
+root      412   2     0      0     c012a52c 00000000 S flush-253:0
+graphics  496   1     31800  7960  ffffffff b6eb77ec S /system/bin/bootanimation
+root      584   2     0      0     c0061530 00000000 S kworker/0:2
+system    849   180   601228 47172 ffffffff 400b699c S system_server
+root      953   2     0      0     c00ba298 00000000 S migration/2
+root      954   2     0      0     c0061530 00000000 S kworker/2:0
+root      955   2     0      0     00000000 00000000 R ksoftirqd/2
+root      963   2     0      0     c0061530 00000000 S kworker/2:1
+root      975   2     0      0     c00ba298 00000000 S migration/3
+root      976   2     0      0     c0061530 00000000 S kworker/3:0
+root      977   2     0      0     c00509ac 00000000 S ksoftirqd/3
+root      982   2     0      0     c0061530 00000000 S kworker/3:1
+root      983   2     0      0     c0061530 00000000 S kworker/u:2
+u0_a7     991   180   547432 35524 ffffffff 400b699c S com.android.systemui
+ccci      1009  1     1512   568   c03d2b24 b6eac7ec S /system/bin/ccci_fsd
+system    1011  180   517120 19480 ffffffff 400b699c S com.mediatek.security
+shell     1077  1     2736   816   ffffffff b6ef35b8 S /system/bin/mdlogger
+radio     1078  1     15456  440   ffffffff b6f050e4 S /system/bin/gsm0710muxd
+media_rw  1084  1     3648   436   ffffffff b6ef8528 S /system/bin/sdcard
+root      1098  2     0      0     c012a52c 00000000 S flush-0:19
+u0_a5     1112  180   526784 23796 ffffffff 400b699c S android.process.media
+u0_a27    1135  180   528252 25408 ffffffff 400b699c S com.android.inputmethod.latin
+radio     1154  180   539936 33248 ffffffff 400b699c S com.android.phone
+u0_a49    1167  180   562804 21224 ffffffff 400b699c S com.mediatek.voicecommand
+bluetooth 1183  180   518924 21312 ffffffff 400b699c S com.mediatek.bluetooth
+system    1204  180   581056 53108 ffffffff 400b699c S com.innioasis.y2
+u0_a39    1220  180   518220 19064 ffffffff 400b699c S com.android.printspooler
+u0_a2     1242  180   535600 29688 ffffffff 400b699c S android.process.acore
+radio     1303  1     28652  788   ffffffff b6f590e4 S /system/bin/rild
+u0_a6     1342  180   518088 19504 ffffffff 400b699c S com.android.externalstorage
+root      1429  2     0      0     c012a540 00000000 S flush-179:96
+media_rw  1431  1     3644   436   ffffffff b6f77528 S /system/bin/sdcard
+u0_a32    1440  180   517300 19944 ffffffff 400b699c S com.mediatek.mtklogger
+u0_a43    1456  180   520748 24648 ffffffff 400b5d28 S org.rockbox
+system    1489  180   522336 21336 ffffffff 400b699c S com.android.settings
+u0_a2     1511  180   524488 24248 ffffffff 400b699c S com.android.contacts
+root      1541  2     0      0     c012a52c 00000000 S flush-0:20
+u0_a8     1544  180   537476 25044 ffffffff 400b699c S com.android.mms
+root      1629  1     1044   484   c011769c b6ec5938 S /system/bin/sh
+u0_a4     1714  180   525296 23012 ffffffff 400b699c S com.android.dialer
+u0_a1     1852  180   517688 19112 ffffffff 418ec322 R com.android.providers.calendar
+root      1911  111   1372   484   00000000 b6f02528 R ps
+root      1912  112   1068   264   c00119ec b6f2b370 S /system/bin/sh
+root      1914  1912  0      0     00000000 00000000 R grep
+===== elapsed-5 date=Sat Jan  1 00:01:51 GMT 2022 uptime=30.41 43.96 =====
+MemTotal:         994204 kB
+MemFree:          417752 kB
+Buffers:           35252 kB
+Cached:           319496 kB
+SwapCached:            0 kB
+Active:           203392 kB
+Inactive:         290656 kB
+Active(anon):     139524 kB
+Inactive(anon):      304 kB
+Active(file):      63868 kB
+Inactive(file):   290352 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+HighTotal:        493568 kB
+HighFree:         328488 kB
+LowTotal:         500636 kB
+LowFree:           89264 kB
+SwapTotal:        524284 kB
+SwapFree:         524284 kB
+Dirty:              1592 kB
+Writeback:         10080 kB
+AnonPages:        139680 kB
+Mapped:            76292 kB
+Shmem:               348 kB
+Slab:              33492 kB
+SReclaimable:      19848 kB
+SUnreclaim:        13644 kB
+KernelStack:        5128 kB
+PageTables:         7572 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1021384 kB
+Committed_AS:   11733208 kB
+VmallocTotal:     499712 kB
+VmallocUsed:      141872 kB
+VmallocChunk:      98112 kB
+--- vmstat ---
+nr_free_pages 104438
+nr_inactive_anon 76
+nr_active_anon 34881
+nr_inactive_file 72588
+nr_active_file 15967
+nr_unevictable 0
+nr_mlock 0
+nr_anon_pages 34920
+nr_mapped 19073
+nr_file_pages 88687
+nr_dirty 398
+nr_writeback 2436
+nr_slab_reclaimable 4962
+nr_slab_unreclaimable 3411
+nr_page_table_pages 1893
+nr_kernel_stack 641
+nr_unstable 0
+nr_bounce 0
+nr_vmscan_write 0
+nr_vmscan_immediate_reclaim 0
+nr_writeback_temp 0
+nr_isolated_anon 0
+nr_isolated_file 0
+nr_shmem 87
+nr_dirtied 19917
+nr_written 17152
+nr_anon_transparent_hugepages 0
+nr_dirty_threshold 21051
+nr_dirty_background_threshold 5262
+pgpgin 262562
+pgpgout 81186
+pswpin 0
+pswpout 0
+pgalloc_normal 206924
+pgalloc_high 181150
+pgalloc_movable 0
+pgfree 493039
+pgactivate 18678
+pgdeactivate 0
+pgfault 642951
+pgmajfault 1613
+pgfmfault 1613
+pgrefill_normal 0
+pgrefill_high 0
+pgrefill_movable 0
+pgsteal_kswapd_normal 0
+pgsteal_kswapd_high 0
+pgsteal_kswapd_movable 0
+pgsteal_direct_normal 0
+pgsteal_direct_high 0
+pgsteal_direct_movable 0
+pgscan_kswapd_normal 0
+pgscan_kswapd_high 0
+pgscan_kswapd_movable 0
+pgscan_direct_normal 0
+pgscan_direct_high 0
+pgscan_direct_movable 0
+pginodesteal 0
+slabs_scanned 0
+kswapd_inodesteal 0
+kswapd_low_wmark_hit_quickly 0
+kswapd_high_wmark_hit_quickly 0
+kswapd_skip_congestion_wait 0
+pageoutrun 0
+allocstall 1
+pgrotated 0
+compact_blocks_moved 6
+compact_pages_moved 0
+compact_pagemigrate_failed 0
+compact_stall 0
+compact_fail 0
+compact_success 0
+unevictable_pgs_culled 0
+unevictable_pgs_scanned 0
+unevictable_pgs_rescued 0
+unevictable_pgs_mlocked 0
+unevictable_pgs_munlocked 0
+unevictable_pgs_cleared 0
+unevictable_pgs_stranded 0
+unevictable_pgs_mlockfreed 0
+--- loadavg ---
+6.31 1.57 0.52 2/635 2655
+--- relevant status/environ files ---
+USER     PID   PPID  VSIZE  RSS     WCHAN    PC         NAME
+root      1     0     896    748   c011769c 0001be64 S /init
+root      2     0     0      0     c0065efc 00000000 S kthreadd
+root      3     2     0      0     c00509ac 00000000 S ksoftirqd/0
+root      4     2     0      0     c0061530 00000000 S kworker/0:0
+root      5     2     0      0     c0061530 00000000 S kworker/u:0
+root      6     2     0      0     c00ba298 00000000 S migration/0
+root      7     2     0      0     c00ba298 00000000 S migration/1
+root      8     2     0      0     c0061530 00000000 S kworker/1:0
+root      9     2     0      0     c00509ac 00000000 S ksoftirqd/1
+root      16    2     0      0     c0061328 00000000 S khelper
+root      17    2     0      0     c0061328 00000000 S fs_sync
+root      18    2     0      0     c0061328 00000000 S suspend
+root      19    2     0      0     c00e4f2c 00000000 S sync_supers
+root      20    2     0      0     c00e5d38 00000000 S bdi-default
+root      21    2     0      0     c0061328 00000000 S kblockd
+root      22    2     0      0     c02e177c 00000000 S khubd
+root      23    2     0      0     c0061530 00000000 S kworker/1:1
+root      24    2     0      0     c0061328 00000000 S cfg80211
+root      25    2     0      0     c04b5e50 00000000 D pmic_thread_kth
+root      26    2     0      0     c0061328 00000000 S emi_mpu
+root      27    2     0      0     c00df390 00000000 S kswapd0
+root      28    2     0      0     c013eec8 00000000 S fsnotify_mark
+root      29    2     0      0     c0061328 00000000 S crypto
+root      43    2     0      0     c0061530 00000000 S kworker/u:1
+root      50    2     0      0     c0061328 00000000 S uether
+root      51    2     0      0     c0061328 00000000 S binder
+root      52    2     0      0     c0055f58 00000000 D hang_detect
+root      53    2     0      0     c02935e0 00000000 S ion_mm_heap
+root      55    2     0      0     c03a121c 00000000 D bat_thread_kthr
+root      56    2     0      0     c039fe00 00000000 S mtk charger_hv_
+root      57    2     0      0     c03bf500 00000000 S btif_rxd
+root      58    2     0      0     c0490ca8 00000000 S conn-md-thread
+root      59    2     0      0     c0061328 00000000 S mtk_vibrator
+root      60    2     0      0     c0061328 00000000 S cs43131_hp
+root      61    2     0      0     c0530764 00000000 S disp_config_upd
+root      62    2     0      0     c0065a9c 00000000 D disp_captureovl
+root      63    2     0      0     c051110c 00000000 S disp_capturefb_
+root      64    2     0      0     c0513504 00000000 S disp_config_upd
+root      65    2     0      0     c050f684 00000000 S disp_clean_up_k
+root      66    2     0      0     c051137c 00000000 S disp_ovl_kthrea
+root      67    2     0      0     c033b8a0 00000000 D mmcqd/0
+root      68    2     0      0     c034a658 00000000 S mmcqd/0boot0
+root      69    2     0      0     c034a658 00000000 S mmcqd/0boot1
+root      70    2     0      0     c0061328 00000000 S accdet
+root      71    2     0      0     c0560da8 00000000 S keyEvent_send
+root      72    2     0      0     c0061328 00000000 S accdet_eint
+root      73    2     0      0     c0061328 00000000 S accdet_disable
+root      74    2     0      0     c04a3964 00000000 S mtk-tpd
+root      76    2     0      0     c0061530 00000000 S kworker/0:1
+root      77    2     0      0     c033b8a0 00000000 D mmcqd/1
+root      78    2     0      0     c0061328 00000000 S deferwq
+root      79    2     0      0     c0061328 00000000 S f_mtp
+root      80    2     0      0     c0305d34 00000000 S file-storage
+root      81    2     0      0     c0055f58 00000000 D wdtk-0
+root      82    2     0      0     c0055f58 00000000 D wdtk-1
+root      83    2     0      0     c0055f58 00000000 D wdtk-2
+root      84    2     0      0     c0055f58 00000000 D wdtk-3
+root      85    1     740    260   c011769c 0001be64 S /sbin/ueventd
+root      88    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p5-
+root      89    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      91    2     0      0     c012a540 00000000 S flush-179:0
+root      96    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p7-
+root      97    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      103   2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p6-
+root      104   2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      110   2     0      0     c02a9050 00000000 S loop0
+root      111   1     1112   532   c00119ec b6e83370 S /system/bin/sh
+root      112   1     1080   496   c011769c b6f2a938 S /system/bin/sh
+root      113   1     1068   484   c011769c b6ed7938 S /system/bin/sh
+system    145   1     1380   296   c05a7640 b6ed84e0 S /system/bin/drvbd
+root      156   1     2472   4     c01427dc 00011644 S /sbin/healthd
+system    158   1     1132   180   c0361b3c b6f707ec S /system/bin/servicemanager
+root      159   1     5056   1304  ffffffff b6f4d0e4 S /system/xbin/vold
+system    161   1     988    168   c011769c b6f1ca24 S /system/bin/logwrapper
+system    164   161   1064   196   c011769c b6f67a24 S /system/bin/6620_launcher
+system    165   1     1528   608   c03cd9b8 b6eae528 S /system/bin/ccci_mdinit
+root      169   1     1776   540   c011769c b6ee5a24 S /system/bin/debuggerd
+shell     171   1     2440   584   ffffffff b6f400e4 S /system/bin/mobile_log_d
+root      172   1     9944   1172  ffffffff b6eb60e4 S /system/bin/netd
+shell     173   1     3180   696   ffffffff b6f4db6c S /system/bin/netdiag
+system    179   1     43132  5468  ffffffff b6e9099c S /system/bin/surfaceflinger
+root      180   1     506336 45520 ffffffff 400b5938 S zygote
+drm       181   1     30092  9768  ffffffff b6e027ec S /system/bin/drmserver
+media     182   1     53448  11952 ffffffff b6e417ec S /system/bin/mediaserver
+system    183   1     4580   564   ffffffff b6eb17ec S /system/bin/matv
+install   186   1     1128   476   c065f288 b6f46528 S /system/bin/installd
+keystore  188   1     4712   1048  c0361b3c b6f1f7ec S /system/bin/keystore
+gps       189   1     29320  1568  ffffffff b6e88b6c S /system/bin/mtk_agpsd
+shell     193   1     1052   192   c006a928 b6ec90e4 S /system/bin/batterywarning
+media     195   1     4728   712   ffffffff b6ec77ec S /system/bin/MtkCodecService
+system    196   1     2080   196   ffffffff b6f084e0 S /system/bin/fotabinder
+system    205   1     5092   968   ffffffff b6eb87ec S /system/bin/dm_agent_binder
+system    209   1     4784   736   ffffffff b6e897ec S /system/bin/ppl_agent
+bluetooth 212   1     13792  4304  ffffffff b6dcf938 S /system/bin/mtkbt
+system    222   1     4732   724   ffffffff b6eca7ec S /system/bin/nvram_agent_binder
+system    224   1     1088   224   c006a928 b6e890e4 S /system/bin/thermal
+system    226   1     1048   192   c006a928 b6f630e4 S /system/bin/thermald
+system    228   1     1048   192   c006a928 b6f430e4 S /system/bin/sn
+root      232   1     1044   488   c028689c b6edb528 S /system/bin/sh
+nvram     233   1     26204  8232  ffffffff b6eb10e4 S /system/bin/em_svr
+root      238   1     3476   4     ffffffff 00017118 S /sbin/adbd
+root      253   2     0      0     c040ab0c 00000000 S mtk_stp_psm
+root      254   2     0      0     c040ab0c 00000000 S mtk_stp_btm
+root      271   113   1392   744   c00cf328 b6f10548 D logcat
+root      273   113   1372   488   c011769c b6f59a24 S getevent
+root      274   113   1036   408   c011769c b6f18938 S logcat
+root      278   2     0      0     c040a928 00000000 S mtk_wmtd
+root      279   2     0      0     c0061328 00000000 S fm_timer_wq
+root      281   2     0      0     c0061328 00000000 S fm_eint_wq
+root      317   111   1392   744   c00cf328 b6f1d548 D logcat
+root      318   111   1372   488   c011769c b6f24a24 S getevent
+root      319   111   1036   412   c011769c b6f30938 S logcat
+root      412   2     0      0     c012a52c 00000000 S flush-253:0
+root      584   2     0      0     c0061530 00000000 S kworker/0:2
+system    849   180   598816 46516 ffffffff 400b699c S system_server
+root      953   2     0      0     c00ba298 00000000 S migration/2
+root      954   2     0      0     c0061530 00000000 R kworker/2:0
+root      955   2     0      0     c00509ac 00000000 S ksoftirqd/2
+root      963   2     0      0     c0061530 00000000 S kworker/2:1
+root      975   2     0      0     c00ba298 00000000 S migration/3
+root      976   2     0      0     c0061530 00000000 S kworker/3:0
+root      977   2     0      0     c00509ac 00000000 S ksoftirqd/3
+root      982   2     0      0     c0061530 00000000 S kworker/3:1
+root      983   2     0      0     c0061530 00000000 S kworker/u:2
+u0_a7     991   180   548484 35944 ffffffff 400b699c S com.android.systemui
+media_rw  1084  1     3700   436   ffffffff b6ef8528 S /system/bin/sdcard
+root      1098  2     0      0     c012a52c 00000000 S flush-0:19
+u0_a5     1112  180   533100 26540 ffffffff 400b699c S android.process.media
+u0_a27    1135  180   528256 25864 ffffffff 400b699c S com.android.inputmethod.latin
+radio     1154  180   540024 31792 ffffffff 400b699c S com.android.phone
+u0_a49    1167  180   562804 21224 ffffffff 400b699c S com.mediatek.voicecommand
+bluetooth 1183  180   518924 21312 ffffffff 400b699c S com.mediatek.bluetooth
+system    1204  180   585392 55844 ffffffff 400b699c S com.innioasis.y2
+u0_a39    1220  180   518220 19064 ffffffff 400b699c S com.android.printspooler
+u0_a2     1242  180   535600 29688 ffffffff 400b699c S android.process.acore
+root      1429  2     0      0     c012a540 00000000 S flush-179:96
+media_rw  1431  1     3824   436   ffffffff b6f77528 S /system/bin/sdcard
+u0_a32    1440  180   517300 19944 ffffffff 400b699c S com.mediatek.mtklogger
+u0_a43    1456  180   542324 31908 ffffffff 400b699c S org.rockbox
+system    1489  180   523896 21548 ffffffff 400b699c S com.android.settings
+u0_a2     1511  180   527140 24248 ffffffff 400b699c S com.android.contacts
+root      1541  2     0      0     c012a52c 00000000 S flush-0:20
+u0_a8     1544  180   540932 25324 ffffffff 400b699c S com.android.mms
+root      1629  1     1044   484   c011769c b6ec5938 S /system/bin/sh
+u0_a4     1714  180   525296 23012 ffffffff 400b699c S com.android.dialer
+u0_a1     1852  180   520692 22148 ffffffff 400b699c S com.android.providers.calendar
+u0_a10    2206  180   517040 19160 ffffffff 400b699c S com.android.onetimeinitializer
+system    2223  180   518032 18648 ffffffff 400b699c S com.mediatek.batterywarning
+u0_a19    2254  180   520984 21392 ffffffff 400b699c S com.android.deskclock
+u0_a24    2323  180   523464 21432 ffffffff 400b699c S com.android.gallery3d
+system    2337  180   516936 18388 ffffffff 400b699c S com.mediatek.thermalmanager
+system    2350  180   517092 20888 ffffffff 400b699c S com.mediatek.schpwronoff
+u0_a42    2371  180   520408 20760 ffffffff 400b699c S com.android.quicksearchbox
+system    2394  180   517052 18900 ffffffff 400b699c S com.mediatek.videofavorites
+ccci      2621  1     1512   568   c03d2b24 b6edb7ec S /system/bin/ccci_fsd
+shell     2640  1     2736   816   ffffffff b6efb5b8 S /system/bin/mdlogger
+root      2641  1     1112   440   c011769c b6ec0938 S /system/bin/gsm0710muxd
+root      2656  111   1372   484   00000000 b6ee7528 R ps
+===== elapsed-10 date=Sat Jan  1 00:02:01 GMT 2022 uptime=40.38 55.86 =====
+MemTotal:         994204 kB
+MemFree:          234432 kB
+Buffers:           24952 kB
+Cached:           522724 kB
+SwapCached:            0 kB
+Active:           178688 kB
+Inactive:         506992 kB
+Active(anon):      66804 kB
+Inactive(anon):    72032 kB
+Active(file):     111884 kB
+Inactive(file):   434960 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+HighTotal:        493568 kB
+HighFree:         229784 kB
+LowTotal:         500636 kB
+LowFree:            4648 kB
+SwapTotal:        524284 kB
+SwapFree:         524284 kB
+Dirty:              2076 kB
+Writeback:             0 kB
+AnonPages:        138472 kB
+Mapped:            48832 kB
+Shmem:               356 kB
+Slab:              26176 kB
+SReclaimable:      12660 kB
+SUnreclaim:        13516 kB
+KernelStack:        5384 kB
+PageTables:         7284 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1021384 kB
+Committed_AS:   11322064 kB
+VmallocTotal:     499712 kB
+VmallocUsed:      139828 kB
+VmallocChunk:      98112 kB
+--- vmstat ---
+nr_free_pages 58732
+nr_inactive_anon 18008
+nr_active_anon 16701
+nr_inactive_file 108650
+nr_active_file 27971
+nr_unevictable 0
+nr_mlock 0
+nr_anon_pages 34618
+nr_mapped 12208
+nr_file_pages 136807
+nr_dirty 519
+nr_writeback 0
+nr_slab_reclaimable 3165
+nr_slab_unreclaimable 3379
+nr_page_table_pages 1821
+nr_kernel_stack 673
+nr_unstable 0
+nr_bounce 0
+nr_vmscan_write 0
+nr_vmscan_immediate_reclaim 0
+nr_writeback_temp 0
+nr_isolated_anon 0
+nr_isolated_file 0
+nr_shmem 89
+nr_dirtied 22301
+nr_written 21214
+nr_anon_transparent_hugepages 0
+nr_dirty_threshold 21396
+nr_dirty_background_threshold 5349
+pgpgin 631809
+pgpgout 87936
+pswpin 0
+pswpout 0
+pgalloc_normal 393045
+pgalloc_high 322294
+pgalloc_movable 0
+pgfree 774726
+pgactivate 30793
+pgdeactivate 18048
+pgfault 853316
+pgmajfault 1706
+pgfmfault 1706
+pgrefill_normal 0
+pgrefill_high 0
+pgrefill_movable 18048
+pgsteal_kswapd_normal 0
+pgsteal_kswapd_high 133182
+pgsteal_kswapd_movable 0
+pgsteal_direct_normal 0
+pgsteal_direct_high 0
+pgsteal_direct_movable 0
+pgscan_kswapd_normal 0
+pgscan_kswapd_high 147107
+pgscan_kswapd_movable 0
+pgscan_direct_normal 0
+pgscan_direct_high 0
+pgscan_direct_movable 0
+pginodesteal 0
+slabs_scanned 0
+kswapd_inodesteal 33280
+kswapd_low_wmark_hit_quickly 0
+kswapd_high_wmark_hit_quickly 445
+kswapd_skip_congestion_wait 11
+pageoutrun 0
+allocstall 2412
+pgrotated 0
+compact_blocks_moved 6
+compact_pages_moved 0
+compact_pagemigrate_failed 0
+compact_stall 0
+compact_fail 0
+compact_success 0
+unevictable_pgs_culled 0
+unevictable_pgs_scanned 0
+unevictable_pgs_rescued 0
+unevictable_pgs_mlocked 0
+unevictable_pgs_munlocked 0
+unevictable_pgs_cleared 0
+unevictable_pgs_stranded 0
+unevictable_pgs_mlockfreed 0
+--- loadavg ---
+7.40 1.96 0.66 3/669 3196
+--- relevant status/environ files ---
+USER     PID   PPID  VSIZE  RSS     WCHAN    PC         NAME
+root      1     0     896    748   c011769c 0001be64 S /init
+root      2     0     0      0     c0065efc 00000000 S kthreadd
+root      3     2     0      0     c00509ac 00000000 S ksoftirqd/0
+root      4     2     0      0     c0061530 00000000 S kworker/0:0
+root      5     2     0      0     c0061530 00000000 S kworker/u:0
+root      6     2     0      0     c00ba298 00000000 S migration/0
+root      7     2     0      0     c00ba298 00000000 S migration/1
+root      8     2     0      0     c0061530 00000000 S kworker/1:0
+root      9     2     0      0     c00509ac 00000000 S ksoftirqd/1
+root      16    2     0      0     c0061328 00000000 S khelper
+root      17    2     0      0     c0061328 00000000 S fs_sync
+root      18    2     0      0     c0061328 00000000 S suspend
+root      19    2     0      0     c00e4f2c 00000000 S sync_supers
+root      20    2     0      0     c00e5d38 00000000 S bdi-default
+root      21    2     0      0     c0061328 00000000 S kblockd
+root      22    2     0      0     c02e177c 00000000 S khubd
+root      23    2     0      0     c0061530 00000000 S kworker/1:1
+root      24    2     0      0     c0061328 00000000 S cfg80211
+root      25    2     0      0     c04b5e50 00000000 D pmic_thread_kth
+root      26    2     0      0     c0061328 00000000 S emi_mpu
+root      27    2     0      0     c00df288 00000000 S kswapd0
+root      28    2     0      0     c013eec8 00000000 S fsnotify_mark
+root      29    2     0      0     c0061328 00000000 S crypto
+root      43    2     0      0     c0061530 00000000 S kworker/u:1
+root      50    2     0      0     c0061328 00000000 S uether
+root      51    2     0      0     c0061328 00000000 S binder
+root      52    2     0      0     c0055f58 00000000 D hang_detect
+root      53    2     0      0     c02935e0 00000000 S ion_mm_heap
+root      55    2     0      0     c03a121c 00000000 D bat_thread_kthr
+root      56    2     0      0     c039fe00 00000000 S mtk charger_hv_
+root      57    2     0      0     c03bf500 00000000 S btif_rxd
+root      58    2     0      0     c0490ca8 00000000 S conn-md-thread
+root      59    2     0      0     c0061328 00000000 S mtk_vibrator
+root      60    2     0      0     c0061328 00000000 S cs43131_hp
+root      61    2     0      0     c0530764 00000000 S disp_config_upd
+root      62    2     0      0     c0065a9c 00000000 D disp_captureovl
+root      63    2     0      0     c051110c 00000000 S disp_capturefb_
+root      64    2     0      0     c0513504 00000000 S disp_config_upd
+root      65    2     0      0     c050f684 00000000 S disp_clean_up_k
+root      66    2     0      0     c051137c 00000000 S disp_ovl_kthrea
+root      67    2     0      0     c034a658 00000000 S mmcqd/0
+root      68    2     0      0     c034a658 00000000 S mmcqd/0boot0
+root      69    2     0      0     c034a658 00000000 S mmcqd/0boot1
+root      70    2     0      0     c0061328 00000000 S accdet
+root      71    2     0      0     c0560da8 00000000 S keyEvent_send
+root      72    2     0      0     c0061328 00000000 S accdet_eint
+root      73    2     0      0     c0061328 00000000 S accdet_disable
+root      74    2     0      0     c04a3964 00000000 S mtk-tpd
+root      76    2     0      0     c0061530 00000000 S kworker/0:1
+root      77    2     0      0     00000000 00000000 R mmcqd/1
+root      78    2     0      0     c0061328 00000000 S deferwq
+root      79    2     0      0     c0061328 00000000 S f_mtp
+root      80    2     0      0     c0305d34 00000000 S file-storage
+root      81    2     0      0     c0055f58 00000000 D wdtk-0
+root      82    2     0      0     c0055f58 00000000 D wdtk-1
+root      83    2     0      0     c0055f58 00000000 D wdtk-2
+root      84    2     0      0     c0055f58 00000000 D wdtk-3
+root      85    1     740    260   c011769c 0001be64 S /sbin/ueventd
+root      88    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p5-
+root      89    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      91    2     0      0     c012a540 00000000 S flush-179:0
+root      96    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p7-
+root      97    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      103   2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p6-
+root      104   2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      110   2     0      0     c02a9050 00000000 S loop0
+root      111   1     1112   532   c00119ec b6e83370 S /system/bin/sh
+root      112   1     1080   496   c011769c b6f2a938 S /system/bin/sh
+root      113   1     1068   484   c00119ec b6ed8370 S /system/bin/sh
+system    145   1     1380   296   c05a7640 b6ed84e0 S /system/bin/drvbd
+root      156   1     2472   4     c01427dc 00011644 S /sbin/healthd
+system    158   1     1132   180   c0361b3c b6f707ec S /system/bin/servicemanager
+root      159   1     5056   1300  ffffffff b6f4d0e4 S /system/xbin/vold
+system    161   1     988    168   c011769c b6f1ca24 S /system/bin/logwrapper
+system    164   161   1064   436   c011769c b6f67a24 S /system/bin/6620_launcher
+system    165   1     1528   608   c03cd9b8 b6eae528 S /system/bin/ccci_mdinit
+root      169   1     1776   716   c011769c b6ee5a24 S /system/bin/debuggerd
+shell     171   1     2440   584   ffffffff b6f400e4 S /system/bin/mobile_log_d
+root      172   1     9944   1172  ffffffff b6eb60e4 S /system/bin/netd
+shell     173   1     3180   696   ffffffff b6f4db6c S /system/bin/netdiag
+system    179   1     41368  5464  ffffffff b6e9099c S /system/bin/surfaceflinger
+root      180   1     506336 42508 ffffffff 400b5938 S zygote
+drm       181   1     30092  9768  ffffffff b6e027ec S /system/bin/drmserver
+media     182   1     60732  13628 ffffffff b6e417ec S /system/bin/mediaserver
+system    183   1     4580   564   ffffffff b6eb17ec S /system/bin/matv
+install   186   1     1128   476   c065f288 b6f46528 S /system/bin/installd
+keystore  188   1     4712   1048  c0361b3c b6f1f7ec S /system/bin/keystore
+gps       189   1     29320  1548  ffffffff b6e88b6c S /system/bin/mtk_agpsd
+shell     193   1     1052   192   c006a928 b6ec90e4 S /system/bin/batterywarning
+media     195   1     4728   712   ffffffff b6ec77ec S /system/bin/MtkCodecService
+system    196   1     2080   196   ffffffff b6f084e0 S /system/bin/fotabinder
+system    205   1     5092   968   ffffffff b6eb87ec S /system/bin/dm_agent_binder
+system    209   1     4784   736   ffffffff b6e897ec S /system/bin/ppl_agent
+bluetooth 212   1     13792  4304  ffffffff b6dcf938 S /system/bin/mtkbt
+system    222   1     4732   724   ffffffff b6eca7ec S /system/bin/nvram_agent_binder
+system    224   1     1088   224   c006a928 b6e890e4 S /system/bin/thermal
+system    226   1     1048   192   c006a928 b6f630e4 S /system/bin/thermald
+system    228   1     1048   192   c006a928 b6f430e4 S /system/bin/sn
+root      232   1     1044   488   c028689c b6edb528 S /system/bin/sh
+nvram     233   1     26204  8232  ffffffff b6eb10e4 S /system/bin/em_svr
+root      238   1     3476   4     ffffffff 00017118 S /sbin/adbd
+root      253   2     0      0     c040ab0c 00000000 S mtk_stp_psm
+root      254   2     0      0     c040ab0c 00000000 S mtk_stp_btm
+root      271   113   1472   744   c011769c b6f10938 S logcat
+root      273   113   1372   488   c011769c b6f59a24 S getevent
+root      274   113   1036   408   c011769c b6f18938 S logcat
+root      278   2     0      0     c040a928 00000000 S mtk_wmtd
+root      279   2     0      0     c0061328 00000000 S fm_timer_wq
+root      281   2     0      0     c0061328 00000000 S fm_eint_wq
+root      317   111   1468   744   c011769c b6f1d938 S logcat
+root      318   111   1372   488   c011769c b6f24a24 S getevent
+root      319   111   1036   412   c011769c b6f30938 S logcat
+root      412   2     0      0     c012a52c 00000000 S flush-253:0
+root      584   2     0      0     c0061530 00000000 S kworker/0:2
+system    849   180   604960 45012 ffffffff 400b699c S system_server
+root      953   2     0      0     c00ba298 00000000 S migration/2
+root      954   2     0      0     c0061530 00000000 S kworker/2:0
+root      955   2     0      0     c00509ac 00000000 S ksoftirqd/2
+root      963   2     0      0     c0061530 00000000 S kworker/2:1
+root      975   2     0      0     c00ba298 00000000 S migration/3
+root      976   2     0      0     c0061530 00000000 S kworker/3:0
+root      977   2     0      0     c00509ac 00000000 S ksoftirqd/3
+root      982   2     0      0     c0061530 00000000 S kworker/3:1
+root      983   2     0      0     c0061530 00000000 S kworker/u:2
+u0_a7     991   180   548484 34820 ffffffff 400b699c S com.android.systemui
+media_rw  1084  1     3700   628   ffffffff b6ef8528 S /system/bin/sdcard
+root      1098  2     0      0     c012a52c 00000000 S flush-0:19
+u0_a5     1112  180   533100 25616 ffffffff 400b699c S android.process.media
+u0_a27    1135  180   528256 24884 ffffffff 400b699c S com.android.inputmethod.latin
+radio     1154  180   540024 29232 ffffffff 400b699c S com.android.phone
+u0_a49    1167  180   562804 21136 ffffffff 400b699c S com.mediatek.voicecommand
+bluetooth 1183  180   518924 21040 ffffffff 400b699c S com.mediatek.bluetooth
+system    1204  180   584652 49376 ffffffff 400b699c S com.innioasis.y2
+u0_a39    1220  180   518220 18944 ffffffff 400b699c S com.android.printspooler
+u0_a2     1242  180   535600 28228 ffffffff 400b699c S android.process.acore
+root      1429  2     0      0     c012a52c 00000000 S flush-179:96
+media_rw  1431  1     3844   436   ffffffff b6f77528 S /system/bin/sdcard
+u0_a43    1456  180   542292 29768 ffffffff 400b699c S org.rockbox
+system    1489  180   523896 20704 ffffffff 400b699c S com.android.settings
+u0_a2     1511  180   527140 22700 ffffffff 400b699c S com.android.contacts
+root      1541  2     0      0     c012a52c 00000000 S flush-0:20
+u0_a8     1544  180   540932 23928 ffffffff 400b699c S com.android.mms
+root      1629  1     1044   484   c011769c b6ec5938 S /system/bin/sh
+u0_a4     1714  180   525296 21920 ffffffff 400b699c S com.android.dialer
+u0_a1     1852  180   520692 21580 ffffffff 400b699c S com.android.providers.calendar
+u0_a10    2206  180   517040 19084 ffffffff 400b699c S com.android.onetimeinitializer
+system    2223  180   518032 18644 ffffffff 400b699c S com.mediatek.batterywarning
+u0_a19    2254  180   520984 20916 ffffffff 400b699c S com.android.deskclock
+u0_a24    2323  180   523464 20028 ffffffff 400b699c S com.android.gallery3d
+system    2337  180   516936 18364 ffffffff 400b699c S com.mediatek.thermalmanager
+system    2350  180   517092 20832 ffffffff 400b699c S com.mediatek.schpwronoff
+u0_a42    2371  180   520408 20232 ffffffff 400b699c S com.android.quicksearchbox
+system    2394  180   517052 18972 ffffffff 400b699c S com.mediatek.videofavorites
+root      2909  2     0      0     c0061530 00000000 S kworker/2:2
+ccci      3008  1     1512   568   c03d2b24 b6f177ec S /system/bin/ccci_fsd
+shell     3013  1     2736   816   ffffffff b6ee25b8 S /system/bin/mdlogger
+radio     3014  1     15456  440   ffffffff b6ec60e4 S /system/bin/gsm0710muxd
+radio     3084  1     28652  788   ffffffff b6ef20e4 S /system/bin/rild
+root      3197  111   1372   484   00000000 b6eb8528 R ps
+===== elapsed-15 date=Sat Jan  1 00:02:09 GMT 2022 uptime=48.49 66.38 =====
+MemTotal:         994204 kB
+MemFree:          176308 kB
+Buffers:           22200 kB
+Cached:           581860 kB
+SwapCached:            0 kB
+Active:           199924 kB
+Inactive:         544284 kB
+Active(anon):      69128 kB
+Inactive(anon):    71912 kB
+Active(file):     130796 kB
+Inactive(file):   472372 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+HighTotal:        493568 kB
+HighFree:         170884 kB
+LowTotal:         500636 kB
+LowFree:            5424 kB
+SwapTotal:        524284 kB
+SwapFree:         524284 kB
+Dirty:              1536 kB
+Writeback:             0 kB
+AnonPages:        140748 kB
+Mapped:            49096 kB
+Shmem:               356 kB
+Slab:              26532 kB
+SReclaimable:      12912 kB
+SUnreclaim:        13620 kB
+KernelStack:        5480 kB
+PageTables:         7264 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1021384 kB
+Committed_AS:   11323824 kB
+VmallocTotal:     499712 kB
+VmallocUsed:      139828 kB
+VmallocChunk:      98112 kB
+--- vmstat ---
+nr_free_pages 44077
+nr_inactive_anon 17978
+nr_active_anon 17282
+nr_inactive_file 118093
+nr_active_file 32699
+nr_unevictable 0
+nr_mlock 0
+nr_anon_pages 35187
+nr_mapped 12274
+nr_file_pages 151015
+nr_dirty 384
+nr_writeback 0
+nr_slab_reclaimable 3228
+nr_slab_unreclaimable 3405
+nr_page_table_pages 1816
+nr_kernel_stack 685
+nr_unstable 0
+nr_bounce 0
+nr_vmscan_write 0
+nr_vmscan_immediate_reclaim 41
+nr_writeback_temp 0
+nr_isolated_anon 0
+nr_isolated_file 0
+nr_shmem 89
+nr_dirtied 24728
+nr_written 23479
+nr_anon_transparent_hugepages 0
+nr_dirty_threshold 21385
+nr_dirty_background_threshold 5346
+pgpgin 1007839
+pgpgout 96927
+pswpin 0
+pswpout 0
+pgalloc_normal 590158
+pgalloc_high 449361
+pgalloc_movable 0
+pgfree 1084124
+pgactivate 35551
+pgdeactivate 18048
+pgfault 1046853
+pgmajfault 1822
+pgfmfault 1822
+pgrefill_normal 0
+pgrefill_high 0
+pgrefill_movable 18048
+pgsteal_kswapd_normal 0
+pgsteal_kswapd_high 304593
+pgsteal_kswapd_movable 0
+pgsteal_direct_normal 0
+pgsteal_direct_high 0
+pgsteal_direct_movable 0
+pgscan_kswapd_normal 0
+pgscan_kswapd_high 318737
+pgscan_kswapd_movable 0
+pgscan_direct_normal 0
+pgscan_direct_high 0
+pgscan_direct_movable 0
+pginodesteal 0
+slabs_scanned 0
+kswapd_inodesteal 60672
+kswapd_low_wmark_hit_quickly 0
+kswapd_high_wmark_hit_quickly 1012
+kswapd_skip_congestion_wait 12
+pageoutrun 0
+allocstall 5586
+pgrotated 0
+compact_blocks_moved 47
+compact_pages_moved 0
+compact_pagemigrate_failed 0
+compact_stall 0
+compact_fail 0
+compact_success 0
+unevictable_pgs_culled 0
+unevictable_pgs_scanned 0
+unevictable_pgs_rescued 0
+unevictable_pgs_mlocked 0
+unevictable_pgs_munlocked 0
+unevictable_pgs_cleared 0
+unevictable_pgs_stranded 0
+unevictable_pgs_mlockfreed 0
+--- loadavg ---
+7.69 2.11 0.72 3/667 3682
+--- relevant status/environ files ---
+USER     PID   PPID  VSIZE  RSS     WCHAN    PC         NAME
+root      1     0     896    748   c011769c 0001be64 S /init
+root      2     0     0      0     c0065efc 00000000 S kthreadd
+root      3     2     0      0     c00509ac 00000000 S ksoftirqd/0
+root      4     2     0      0     c0061530 00000000 S kworker/0:0
+root      5     2     0      0     c0061530 00000000 S kworker/u:0
+root      6     2     0      0     c00ba298 00000000 S migration/0
+root      7     2     0      0     c00ba298 00000000 S migration/1
+root      8     2     0      0     c0061530 00000000 S kworker/1:0
+root      9     2     0      0     c00509ac 00000000 S ksoftirqd/1
+root      16    2     0      0     c0061328 00000000 S khelper
+root      17    2     0      0     c0061328 00000000 S fs_sync
+root      18    2     0      0     c0061328 00000000 S suspend
+root      19    2     0      0     c00e4f2c 00000000 S sync_supers
+root      20    2     0      0     c00e5d38 00000000 S bdi-default
+root      21    2     0      0     c0061328 00000000 S kblockd
+root      22    2     0      0     c02e177c 00000000 S khubd
+root      23    2     0      0     c0061530 00000000 S kworker/1:1
+root      24    2     0      0     c0061328 00000000 S cfg80211
+root      25    2     0      0     c04b5e50 00000000 D pmic_thread_kth
+root      26    2     0      0     c0061328 00000000 S emi_mpu
+root      27    2     0      0     c00df288 00000000 S kswapd0
+root      28    2     0      0     c013eec8 00000000 S fsnotify_mark
+root      29    2     0      0     c0061328 00000000 S crypto
+root      43    2     0      0     c0061530 00000000 S kworker/u:1
+root      50    2     0      0     c0061328 00000000 S uether
+root      51    2     0      0     c0061328 00000000 S binder
+root      52    2     0      0     c0055f58 00000000 D hang_detect
+root      53    2     0      0     c02935e0 00000000 S ion_mm_heap
+root      55    2     0      0     c03a121c 00000000 D bat_thread_kthr
+root      56    2     0      0     c039fe00 00000000 S mtk charger_hv_
+root      57    2     0      0     c03bf500 00000000 S btif_rxd
+root      58    2     0      0     c0490ca8 00000000 S conn-md-thread
+root      59    2     0      0     c0061328 00000000 S mtk_vibrator
+root      60    2     0      0     c0061328 00000000 S cs43131_hp
+root      61    2     0      0     c0530764 00000000 S disp_config_upd
+root      62    2     0      0     c0065a9c 00000000 D disp_captureovl
+root      63    2     0      0     c051110c 00000000 S disp_capturefb_
+root      64    2     0      0     c0513504 00000000 S disp_config_upd
+root      65    2     0      0     c050f684 00000000 S disp_clean_up_k
+root      66    2     0      0     c051137c 00000000 S disp_ovl_kthrea
+root      67    2     0      0     c034a658 00000000 S mmcqd/0
+root      68    2     0      0     c034a658 00000000 S mmcqd/0boot0
+root      69    2     0      0     c034a658 00000000 S mmcqd/0boot1
+root      70    2     0      0     c0061328 00000000 S accdet
+root      71    2     0      0     c0560da8 00000000 S keyEvent_send
+root      72    2     0      0     c0061328 00000000 S accdet_eint
+root      73    2     0      0     c0061328 00000000 S accdet_disable
+root      74    2     0      0     c04a3964 00000000 S mtk-tpd
+root      76    2     0      0     c0061530 00000000 S kworker/0:1
+root      77    2     0      0     c033b8a0 00000000 D mmcqd/1
+root      78    2     0      0     c0061328 00000000 S deferwq
+root      79    2     0      0     c0061328 00000000 S f_mtp
+root      80    2     0      0     c0305d34 00000000 S file-storage
+root      81    2     0      0     c0055f58 00000000 D wdtk-0
+root      82    2     0      0     c0055f58 00000000 D wdtk-1
+root      83    2     0      0     c0055f58 00000000 D wdtk-2
+root      84    2     0      0     c0055f58 00000000 D wdtk-3
+root      85    1     740    260   c011769c 0001be64 S /sbin/ueventd
+root      88    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p5-
+root      89    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      91    2     0      0     c012a540 00000000 S flush-179:0
+root      96    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p7-
+root      97    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      103   2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p6-
+root      104   2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      110   2     0      0     c02a9050 00000000 S loop0
+root      111   1     1112   532   c00119ec b6e83370 S /system/bin/sh
+root      112   1     1080   496   c011769c b6f2a938 S /system/bin/sh
+root      113   1     1068   484   c011769c b6ed7938 S /system/bin/sh
+system    145   1     1380   296   c05a7640 b6ed84e0 S /system/bin/drvbd
+root      156   1     2472   4     c01427dc 00011644 S /sbin/healthd
+system    158   1     1132   180   c0361b3c b6f707ec S /system/bin/servicemanager
+root      159   1     5056   1300  ffffffff b6f4d0e4 S /system/xbin/vold
+system    161   1     988    168   c011769c b6f1ca24 S /system/bin/logwrapper
+system    164   161   1064   436   c011769c b6f67a24 S /system/bin/6620_launcher
+system    165   1     1528   608   c03cd9b8 b6eae528 S /system/bin/ccci_mdinit
+root      169   1     1776   716   c011769c b6ee5a24 S /system/bin/debuggerd
+shell     171   1     2440   584   ffffffff b6f400e4 S /system/bin/mobile_log_d
+root      172   1     9944   1172  ffffffff b6eb60e4 S /system/bin/netd
+shell     173   1     3180   696   ffffffff b6f4db6c S /system/bin/netdiag
+system    179   1     41368  5464  ffffffff b6e9099c S /system/bin/surfaceflinger
+root      180   1     506336 42508 ffffffff 400b5938 S zygote
+drm       181   1     30092  9768  ffffffff b6e027ec S /system/bin/drmserver
+media     182   1     60780  15412 ffffffff b6e417ec S /system/bin/mediaserver
+system    183   1     4580   564   ffffffff b6eb17ec S /system/bin/matv
+install   186   1     1128   476   c065f288 b6f46528 S /system/bin/installd
+keystore  188   1     4712   1048  c0361b3c b6f1f7ec S /system/bin/keystore
+gps       189   1     29320  1548  ffffffff b6e88b6c S /system/bin/mtk_agpsd
+shell     193   1     1052   192   c006a928 b6ec90e4 S /system/bin/batterywarning
+media     195   1     4728   712   ffffffff b6ec77ec S /system/bin/MtkCodecService
+system    196   1     2080   196   ffffffff b6f084e0 S /system/bin/fotabinder
+system    205   1     5092   968   ffffffff b6eb87ec S /system/bin/dm_agent_binder
+system    209   1     4784   736   ffffffff b6e897ec S /system/bin/ppl_agent
+bluetooth 212   1     13792  4304  ffffffff b6dcf938 S /system/bin/mtkbt
+system    222   1     4732   724   ffffffff b6eca7ec S /system/bin/nvram_agent_binder
+system    224   1     1088   224   c006a928 b6e890e4 S /system/bin/thermal
+system    226   1     1048   192   c006a928 b6f630e4 S /system/bin/thermald
+system    228   1     1048   192   c006a928 b6f430e4 S /system/bin/sn
+root      232   1     1044   488   c028689c b6edb528 S /system/bin/sh
+nvram     233   1     26204  8232  ffffffff b6eb10e4 S /system/bin/em_svr
+root      238   1     3476   4     ffffffff 00017118 S /sbin/adbd
+root      253   2     0      0     c040ab0c 00000000 S mtk_stp_psm
+root      254   2     0      0     c040ab0c 00000000 S mtk_stp_btm
+root      271   113   1472   744   c011769c b6f10938 S logcat
+root      273   113   1372   488   c011769c b6f59a24 S getevent
+root      274   113   1036   408   c011769c b6f18938 S logcat
+root      278   2     0      0     c040a928 00000000 S mtk_wmtd
+root      279   2     0      0     c0061328 00000000 S fm_timer_wq
+root      281   2     0      0     c0061328 00000000 S fm_eint_wq
+root      317   111   1468   744   c011769c b6f1d938 S logcat
+root      318   111   1372   488   c011769c b6f24a24 S getevent
+root      319   111   1036   412   c011769c b6f30938 S logcat
+root      412   2     0      0     c012a52c 00000000 S flush-253:0
+root      584   2     0      0     c0061530 00000000 S kworker/0:2
+system    849   180   604960 44764 ffffffff 400b699c S system_server
+root      953   2     0      0     c00ba298 00000000 S migration/2
+root      954   2     0      0     c0061530 00000000 S kworker/2:0
+root      955   2     0      0     c00509ac 00000000 S ksoftirqd/2
+root      963   2     0      0     c0061530 00000000 S kworker/2:1
+root      975   2     0      0     c00ba298 00000000 S migration/3
+root      976   2     0      0     c0061530 00000000 S kworker/3:0
+root      977   2     0      0     c00509ac 00000000 S ksoftirqd/3
+root      982   2     0      0     c0061530 00000000 S kworker/3:1
+root      983   2     0      0     c0061530 00000000 S kworker/u:2
+u0_a7     991   180   548484 34760 ffffffff 400b699c S com.android.systemui
+media_rw  1084  1     3704   628   ffffffff b6ef8528 S /system/bin/sdcard
+root      1098  2     0      0     c012a52c 00000000 S flush-0:19
+u0_a5     1112  180   533100 25616 ffffffff 400b699c S android.process.media
+u0_a27    1135  180   528256 24884 ffffffff 400b699c S com.android.inputmethod.latin
+radio     1154  180   540024 29240 ffffffff 400b699c S com.android.phone
+u0_a49    1167  180   562804 21136 ffffffff 400b699c S com.mediatek.voicecommand
+bluetooth 1183  180   518924 21040 ffffffff 400b699c S com.mediatek.bluetooth
+system    1204  180   584712 50268 ffffffff 400b699c S com.innioasis.y2
+u0_a39    1220  180   518220 18944 ffffffff 400b699c S com.android.printspooler
+u0_a2     1242  180   535600 28228 ffffffff 400b699c S android.process.acore
+root      1429  2     0      0     c012a52c 00000000 S flush-179:96
+media_rw  1431  1     3856   436   ffffffff b6f77528 S /system/bin/sdcard
+u0_a43    1456  180   542292 29768 ffffffff 400b699c S org.rockbox
+system    1489  180   523896 20704 ffffffff 400b699c S com.android.settings
+u0_a2     1511  180   527140 22700 ffffffff 400b699c S com.android.contacts
+root      1541  2     0      0     c012a52c 00000000 S flush-0:20
+u0_a8     1544  180   540932 23928 ffffffff 400b699c S com.android.mms
+root      1629  1     1044   484   c011769c b6ec5938 S /system/bin/sh
+u0_a4     1714  180   525296 21920 ffffffff 400b699c S com.android.dialer
+u0_a1     1852  180   520692 21580 ffffffff 400b699c S com.android.providers.calendar
+u0_a10    2206  180   517040 19084 ffffffff 400b699c S com.android.onetimeinitializer
+system    2223  180   518032 18644 ffffffff 400b699c S com.mediatek.batterywarning
+u0_a19    2254  180   520984 20916 ffffffff 400b699c S com.android.deskclock
+u0_a24    2323  180   523464 20028 ffffffff 400b699c S com.android.gallery3d
+system    2337  180   516936 18364 ffffffff 400b699c S com.mediatek.thermalmanager
+system    2350  180   517092 20832 ffffffff 400b699c S com.mediatek.schpwronoff
+u0_a42    2371  180   520408 20232 ffffffff 400b699c S com.android.quicksearchbox
+system    2394  180   517052 18972 ffffffff 400b699c S com.mediatek.videofavorites
+root      2909  2     0      0     c0061530 00000000 S kworker/2:2
+ccci      3502  1     1512   568   c03d2b24 b6efb7ec S /system/bin/ccci_fsd
+shell     3524  1     2736   816   ffffffff b6f4d5b8 S /system/bin/mdlogger
+radio     3525  1     15456  440   ffffffff b6f560e4 S /system/bin/gsm0710muxd
+radio     3584  1     28652  788   ffffffff b6f3a0e4 S /system/bin/rild
+root      3683  111   1372   484   00000000 b6e83528 R ps
+===== elapsed-30 date=Sat Jan  1 00:02:31 GMT 2022 uptime=69.77 93.25 =====
+MemTotal:         994204 kB
+MemFree:           23136 kB
+Buffers:           22380 kB
+Cached:           736772 kB
+SwapCached:            0 kB
+Active:           256444 kB
+Inactive:         640380 kB
+Active(anon):      66592 kB
+Inactive(anon):    71768 kB
+Active(file):     189852 kB
+Inactive(file):   568612 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+HighTotal:        493568 kB
+HighFree:          18116 kB
+LowTotal:         500636 kB
+LowFree:            5020 kB
+SwapTotal:        524284 kB
+SwapFree:         524284 kB
+Dirty:              1840 kB
+Writeback:             0 kB
+AnonPages:        138192 kB
+Mapped:            48964 kB
+Shmem:               356 kB
+Slab:              27608 kB
+SReclaimable:      14028 kB
+SUnreclaim:        13580 kB
+KernelStack:        5176 kB
+PageTables:         7080 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1021384 kB
+Committed_AS:   10902088 kB
+VmallocTotal:     499712 kB
+VmallocUsed:      137784 kB
+VmallocChunk:      98112 kB
+--- vmstat ---
+nr_free_pages 5784
+nr_inactive_anon 17942
+nr_active_anon 16648
+nr_inactive_file 142210
+nr_active_file 47463
+nr_unevictable 0
+nr_mlock 0
+nr_anon_pages 34548
+nr_mapped 12241
+nr_file_pages 189844
+nr_dirty 460
+nr_writeback 0
+nr_slab_reclaimable 3507
+nr_slab_unreclaimable 3395
+nr_page_table_pages 1770
+nr_kernel_stack 647
+nr_unstable 0
+nr_bounce 0
+nr_vmscan_write 0
+nr_vmscan_immediate_reclaim 61
+nr_writeback_temp 0
+nr_isolated_anon 0
+nr_isolated_file 0
+nr_shmem 89
+nr_dirtied 30883
+nr_written 28947
+nr_anon_transparent_hugepages 0
+nr_dirty_threshold 21383
+nr_dirty_background_threshold 5345
+pgpgin 2007175
+pgpgout 118689
+pswpin 0
+pswpout 0
+pgalloc_normal 1104503
+pgalloc_high 781657
+pgalloc_movable 0
+pgfree 1892478
+pgactivate 50320
+pgdeactivate 18368
+pgfault 1523027
+pgmajfault 2078
+pgfmfault 2078
+pgrefill_normal 0
+pgrefill_high 0
+pgrefill_movable 18368
+pgsteal_kswapd_normal 0
+pgsteal_kswapd_high 761159
+pgsteal_kswapd_movable 0
+pgsteal_direct_normal 0
+pgsteal_direct_high 0
+pgsteal_direct_movable 0
+pgscan_kswapd_normal 0
+pgscan_kswapd_high 775509
+pgscan_kswapd_movable 0
+pgscan_direct_normal 0
+pgscan_direct_high 0
+pgscan_direct_movable 0
+pginodesteal 0
+slabs_scanned 0
+kswapd_inodesteal 141696
+kswapd_low_wmark_hit_quickly 0
+kswapd_high_wmark_hit_quickly 2511
+kswapd_skip_congestion_wait 18
+pageoutrun 0
+allocstall 15111
+pgrotated 0
+compact_blocks_moved 67
+compact_pages_moved 0
+compact_pagemigrate_failed 0
+compact_stall 0
+compact_fail 0
+compact_success 0
+unevictable_pgs_culled 0
+unevictable_pgs_scanned 0
+unevictable_pgs_rescued 0
+unevictable_pgs_mlocked 0
+unevictable_pgs_munlocked 0
+unevictable_pgs_cleared 0
+unevictable_pgs_stranded 0
+unevictable_pgs_mlockfreed 0
+--- loadavg ---
+9.02 2.78 0.97 2/618 4755
+--- relevant status/environ files ---
+USER     PID   PPID  VSIZE  RSS     WCHAN    PC         NAME
+root      1     0     896    748   c011769c 0001be64 S /init
+root      2     0     0      0     c0065efc 00000000 S kthreadd
+root      3     2     0      0     c00509ac 00000000 S ksoftirqd/0
+root      4     2     0      0     c0061530 00000000 S kworker/0:0
+root      5     2     0      0     c0061530 00000000 S kworker/u:0
+root      6     2     0      0     c00ba298 00000000 S migration/0
+root      7     2     0      0     c00ba298 00000000 S migration/1
+root      8     2     0      0     c0061530 00000000 S kworker/1:0
+root      9     2     0      0     c00509ac 00000000 S ksoftirqd/1
+root      16    2     0      0     c0061328 00000000 S khelper
+root      17    2     0      0     c0061328 00000000 S fs_sync
+root      18    2     0      0     c0061328 00000000 S suspend
+root      19    2     0      0     c00e4f2c 00000000 S sync_supers
+root      20    2     0      0     c00e5d38 00000000 S bdi-default
+root      21    2     0      0     c0061328 00000000 S kblockd
+root      22    2     0      0     c02e177c 00000000 S khubd
+root      23    2     0      0     c0061530 00000000 S kworker/1:1
+root      24    2     0      0     c0061328 00000000 S cfg80211
+root      25    2     0      0     c04b5e50 00000000 D pmic_thread_kth
+root      26    2     0      0     c0061328 00000000 S emi_mpu
+root      27    2     0      0     c00df288 00000000 S kswapd0
+root      28    2     0      0     c013eec8 00000000 S fsnotify_mark
+root      29    2     0      0     c0061328 00000000 S crypto
+root      43    2     0      0     c0061530 00000000 S kworker/u:1
+root      50    2     0      0     c0061328 00000000 S uether
+root      51    2     0      0     c0061328 00000000 S binder
+root      52    2     0      0     c0055f58 00000000 D hang_detect
+root      53    2     0      0     c02935e0 00000000 S ion_mm_heap
+root      55    2     0      0     c03a121c 00000000 D bat_thread_kthr
+root      56    2     0      0     c039fe00 00000000 S mtk charger_hv_
+root      57    2     0      0     c03bf500 00000000 S btif_rxd
+root      58    2     0      0     c0490ca8 00000000 S conn-md-thread
+root      59    2     0      0     c0061328 00000000 S mtk_vibrator
+root      60    2     0      0     c0061328 00000000 S cs43131_hp
+root      61    2     0      0     c0530764 00000000 S disp_config_upd
+root      62    2     0      0     c0065a9c 00000000 D disp_captureovl
+root      63    2     0      0     c051110c 00000000 S disp_capturefb_
+root      64    2     0      0     c0513504 00000000 S disp_config_upd
+root      65    2     0      0     c050f684 00000000 S disp_clean_up_k
+root      66    2     0      0     c051137c 00000000 S disp_ovl_kthrea
+root      67    2     0      0     c034a658 00000000 S mmcqd/0
+root      68    2     0      0     c034a658 00000000 S mmcqd/0boot0
+root      69    2     0      0     c034a658 00000000 S mmcqd/0boot1
+root      70    2     0      0     c0061328 00000000 S accdet
+root      71    2     0      0     c0560da8 00000000 S keyEvent_send
+root      72    2     0      0     c0061328 00000000 S accdet_eint
+root      73    2     0      0     c0061328 00000000 S accdet_disable
+root      74    2     0      0     c04a3964 00000000 S mtk-tpd
+root      76    2     0      0     c0061530 00000000 S kworker/0:1
+root      77    2     0      0     c033b8a0 00000000 D mmcqd/1
+root      78    2     0      0     c0061328 00000000 S deferwq
+root      79    2     0      0     c0061328 00000000 S f_mtp
+root      80    2     0      0     c0305d34 00000000 S file-storage
+root      81    2     0      0     c0055f58 00000000 D wdtk-0
+root      82    2     0      0     c0055f58 00000000 D wdtk-1
+root      83    2     0      0     c0055f58 00000000 D wdtk-2
+root      84    2     0      0     c0055f58 00000000 D wdtk-3
+root      85    1     740    260   c011769c 0001be64 S /sbin/ueventd
+root      88    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p5-
+root      89    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      91    2     0      0     c012a540 00000000 S flush-179:0
+root      96    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p7-
+root      97    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      103   2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p6-
+root      104   2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      110   2     0      0     c02a9050 00000000 S loop0
+root      111   1     1112   532   c00119ec b6e83370 S /system/bin/sh
+root      112   1     1080   496   c011769c b6f2a938 S /system/bin/sh
+root      113   1     1068   484   c011769c b6ed7938 S /system/bin/sh
+system    145   1     1380   296   c05a7640 b6ed84e0 S /system/bin/drvbd
+root      156   1     2472   4     c01427dc 00011644 S /sbin/healthd
+system    158   1     1132   180   c0361b3c b6f707ec S /system/bin/servicemanager
+root      159   1     5056   1300  ffffffff b6f4d0e4 S /system/xbin/vold
+system    161   1     988    168   c011769c b6f1ca24 S /system/bin/logwrapper
+system    164   161   1064   436   c011769c b6f67a24 S /system/bin/6620_launcher
+system    165   1     1528   608   c006a928 b6eaf0e4 S /system/bin/ccci_mdinit
+root      169   1     1776   716   c011769c b6ee5a24 S /system/bin/debuggerd
+shell     171   1     2440   584   ffffffff b6f400e4 S /system/bin/mobile_log_d
+root      172   1     9944   1172  ffffffff b6eb60e4 S /system/bin/netd
+shell     173   1     3180   696   ffffffff b6f4db6c S /system/bin/netdiag
+system    179   1     39672  5472  ffffffff b6e9099c S /system/bin/surfaceflinger
+root      180   1     506336 42508 ffffffff 400b5938 S zygote
+drm       181   1     30092  9768  ffffffff b6e027ec S /system/bin/drmserver
+media     182   1     59812  14024 ffffffff b6e417ec S /system/bin/mediaserver
+system    183   1     4580   564   ffffffff b6eb17ec S /system/bin/matv
+install   186   1     1128   476   c065f288 b6f46528 S /system/bin/installd
+keystore  188   1     4712   1048  c0361b3c b6f1f7ec S /system/bin/keystore
+gps       189   1     29320  1548  ffffffff b6e88b6c S /system/bin/mtk_agpsd
+shell     193   1     1052   192   c006a928 b6ec90e4 S /system/bin/batterywarning
+media     195   1     4728   712   ffffffff b6ec77ec S /system/bin/MtkCodecService
+system    196   1     2080   196   ffffffff b6f084e0 S /system/bin/fotabinder
+system    205   1     5092   968   ffffffff b6eb87ec S /system/bin/dm_agent_binder
+system    209   1     4784   736   ffffffff b6e897ec S /system/bin/ppl_agent
+bluetooth 212   1     13792  4304  ffffffff b6dcf938 S /system/bin/mtkbt
+system    222   1     4732   724   ffffffff b6eca7ec S /system/bin/nvram_agent_binder
+system    224   1     1088   224   c006a928 b6e890e4 S /system/bin/thermal
+system    226   1     1048   192   c006a928 b6f630e4 S /system/bin/thermald
+system    228   1     1048   192   c006a928 b6f430e4 S /system/bin/sn
+root      232   1     1044   488   c028689c b6edb528 S /system/bin/sh
+nvram     233   1     26204  8232  ffffffff b6eb10e4 S /system/bin/em_svr
+root      238   1     3476   4     ffffffff 00017118 S /sbin/adbd
+root      253   2     0      0     c040ab0c 00000000 S mtk_stp_psm
+root      254   2     0      0     c040ab0c 00000000 S mtk_stp_btm
+root      271   113   1472   744   c011769c b6f10938 S logcat
+root      273   113   1372   488   c011769c b6f59a24 S getevent
+root      274   113   1036   408   c011769c b6f18938 S logcat
+root      278   2     0      0     c040a928 00000000 S mtk_wmtd
+root      279   2     0      0     c0061328 00000000 S fm_timer_wq
+root      281   2     0      0     c0061328 00000000 S fm_eint_wq
+root      317   111   1468   744   c011769c b6f1d938 S logcat
+root      318   111   1372   488   c011769c b6f24a24 S getevent
+root      319   111   1036   412   c011769c b6f30938 S logcat
+root      412   2     0      0     c012a52c 00000000 S flush-253:0
+root      584   2     0      0     c0061530 00000000 S kworker/0:2
+system    849   180   604960 45500 ffffffff 400b699c S system_server
+root      953   2     0      0     c00ba298 00000000 S migration/2
+root      954   2     0      0     c0061530 00000000 S kworker/2:0
+root      955   2     0      0     c00509ac 00000000 S ksoftirqd/2
+root      963   2     0      0     c0061530 00000000 S kworker/2:1
+root      975   2     0      0     c00ba298 00000000 S migration/3
+root      976   2     0      0     c0061530 00000000 S kworker/3:0
+root      977   2     0      0     c00509ac 00000000 S ksoftirqd/3
+root      982   2     0      0     c0061530 00000000 S kworker/3:1
+root      983   2     0      0     c02a5270 00000000 S kworker/u:2
+u0_a7     991   180   549636 34984 ffffffff 400b699c S com.android.systemui
+media_rw  1084  1     3712   628   ffffffff b6ef8528 S /system/bin/sdcard
+root      1098  2     0      0     c012a52c 00000000 S flush-0:19
+u0_a5     1112  180   533100 25712 ffffffff 400b699c S android.process.media
+u0_a27    1135  180   528256 24884 ffffffff 400b699c S com.android.inputmethod.latin
+radio     1154  180   540024 29276 ffffffff 400b699c S com.android.phone
+u0_a49    1167  180   562804 21136 ffffffff 400b699c S com.mediatek.voicecommand
+bluetooth 1183  180   518924 21040 ffffffff 400b699c S com.mediatek.bluetooth
+system    1204  180   587212 50092 ffffffff 400b699c S com.innioasis.y2
+u0_a2     1242  180   535600 28228 ffffffff 400b699c S android.process.acore
+root      1429  2     0      0     c012a52c 00000000 S flush-179:96
+media_rw  1431  1     3880   944   ffffffff b6f77528 S /system/bin/sdcard
+u0_a43    1456  180   541748 30488 ffffffff 400b699c S org.rockbox
+system    1489  180   523896 20704 ffffffff 400b699c S com.android.settings
+u0_a2     1511  180   525988 22968 ffffffff 400b699c S com.android.contacts
+root      1541  2     0      0     c012a52c 00000000 S flush-0:20
+u0_a8     1544  180   540932 23928 ffffffff 400b699c S com.android.mms
+root      1629  1     1044   484   c011769c b6ec5938 S /system/bin/sh
+u0_a4     1714  180   525296 21920 ffffffff 400b699c S com.android.dialer
+u0_a1     1852  180   520692 21580 ffffffff 400b699c S com.android.providers.calendar
+u0_a10    2206  180   517040 19084 ffffffff 400b699c S com.android.onetimeinitializer
+system    2223  180   518032 18644 ffffffff 400b699c S com.mediatek.batterywarning
+u0_a19    2254  180   520984 20916 ffffffff 400b699c S com.android.deskclock
+u0_a24    2323  180   523464 20028 ffffffff 400b699c S com.android.gallery3d
+system    2337  180   516936 18364 ffffffff 400b699c S com.mediatek.thermalmanager
+system    2350  180   517092 20832 ffffffff 400b699c S com.mediatek.schpwronoff
+u0_a42    2371  180   520408 20232 ffffffff 400b699c S com.android.quicksearchbox
+system    2394  180   517052 18972 ffffffff 400b699c S com.mediatek.videofavorites
+root      2909  2     0      0     c0061530 00000000 S kworker/2:2
+root      3928  2     0      0     c0061530 00000000 S kworker/3:2
+shell     4368  1     2736   816   ffffffff b6e965b8 S /system/bin/mdlogger
+root      4587  2     0      0     c0061530 00000000 S kworker/u:3
+root      4756  111   1372   484   00000000 b6f03528 R ps
+===== elapsed-60 date=Sat Jan  1 00:03:07 GMT 2022 uptime=105.81 140.70 =====
+MemTotal:         994204 kB
+MemFree:           10460 kB
+Buffers:            2856 kB
+Cached:           762440 kB
+SwapCached:            0 kB
+Active:           303896 kB
+Inactive:         606120 kB
+Active(anon):      71216 kB
+Inactive(anon):    74800 kB
+Active(file):     232680 kB
+Inactive(file):   531320 kB
+Unevictable:         736 kB
+Mlocked:               0 kB
+HighTotal:        493568 kB
+HighFree:           5592 kB
+LowTotal:         500636 kB
+LowFree:            4868 kB
+SwapTotal:        524284 kB
+SwapFree:         524284 kB
+Dirty:              1720 kB
+Writeback:             0 kB
+AnonPages:        145740 kB
+Mapped:            40516 kB
+Shmem:               356 kB
+Slab:              25352 kB
+SReclaimable:      11692 kB
+SUnreclaim:        13660 kB
+KernelStack:        5376 kB
+PageTables:         7192 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1021384 kB
+Committed_AS:   10903540 kB
+VmallocTotal:     499712 kB
+VmallocUsed:      137784 kB
+VmallocChunk:      98112 kB
+--- vmstat ---
+nr_free_pages 2584
+nr_inactive_anon 18700
+nr_active_anon 17823
+nr_inactive_file 132849
+nr_active_file 58170
+nr_unevictable 184
+nr_mlock 0
+nr_anon_pages 36463
+nr_mapped 10129
+nr_file_pages 191324
+nr_dirty 430
+nr_writeback 0
+nr_slab_reclaimable 2923
+nr_slab_unreclaimable 3415
+nr_page_table_pages 1798
+nr_kernel_stack 672
+nr_unstable 0
+nr_bounce 0
+nr_vmscan_write 0
+nr_vmscan_immediate_reclaim 144
+nr_writeback_temp 0
+nr_isolated_anon 0
+nr_isolated_file 0
+nr_shmem 89
+nr_dirtied 39572
+nr_written 37048
+nr_anon_transparent_hugepages 0
+nr_dirty_threshold 21457
+nr_dirty_background_threshold 5364
+pgpgin 3580907
+pgpgout 151141
+pswpin 0
+pswpout 0
+pgalloc_normal 1894171
+pgalloc_high 1286809
+pgalloc_movable 0
+pgfree 3184361
+pgactivate 76226
+pgdeactivate 34220
+pgfault 2207152
+pgmajfault 2627
+pgfmfault 2627
+pgrefill_normal 0
+pgrefill_high 18072
+pgrefill_movable 19168
+pgsteal_kswapd_normal 0
+pgsteal_kswapd_high 1475375
+pgsteal_kswapd_movable 60057
+pgsteal_direct_normal 0
+pgsteal_direct_high 0
+pgsteal_direct_movable 0
+pgscan_kswapd_normal 0
+pgscan_kswapd_high 1490858
+pgscan_kswapd_movable 60263
+pgscan_direct_normal 0
+pgscan_direct_high 0
+pgscan_direct_movable 0
+pginodesteal 0
+slabs_scanned 0
+kswapd_inodesteal 290816
+kswapd_low_wmark_hit_quickly 0
+kswapd_high_wmark_hit_quickly 4870
+kswapd_skip_congestion_wait 32
+pageoutrun 0
+allocstall 34196
+pgrotated 0
+compact_blocks_moved 150
+compact_pages_moved 0
+compact_pagemigrate_failed 0
+compact_stall 0
+compact_fail 0
+compact_success 0
+unevictable_pgs_culled 0
+unevictable_pgs_scanned 184
+unevictable_pgs_rescued 0
+unevictable_pgs_mlocked 0
+unevictable_pgs_munlocked 0
+unevictable_pgs_cleared 0
+unevictable_pgs_stranded 0
+unevictable_pgs_mlockfreed 0
+--- loadavg ---
+10.33 3.90 1.42 3/666 6252
+--- relevant status/environ files ---
+USER     PID   PPID  VSIZE  RSS     WCHAN    PC         NAME
+root      1     0     896    748   c011769c 0001be64 S /init
+root      2     0     0      0     c0065efc 00000000 S kthreadd
+root      3     2     0      0     c00509ac 00000000 S ksoftirqd/0
+root      4     2     0      0     c0061530 00000000 S kworker/0:0
+root      5     2     0      0     c0061530 00000000 S kworker/u:0
+root      6     2     0      0     c00ba298 00000000 S migration/0
+root      7     2     0      0     c00ba298 00000000 S migration/1
+root      8     2     0      0     c0061530 00000000 S kworker/1:0
+root      9     2     0      0     c00509ac 00000000 S ksoftirqd/1
+root      16    2     0      0     c0061328 00000000 S khelper
+root      17    2     0      0     c0061328 00000000 S fs_sync
+root      18    2     0      0     c0061328 00000000 S suspend
+root      19    2     0      0     c00e4f2c 00000000 S sync_supers
+root      20    2     0      0     c00e5d38 00000000 S bdi-default
+root      21    2     0      0     c0061328 00000000 S kblockd
+root      22    2     0      0     c02e177c 00000000 S khubd
+root      23    2     0      0     c0061530 00000000 S kworker/1:1
+root      24    2     0      0     c0061328 00000000 S cfg80211
+root      25    2     0      0     c04b5e50 00000000 D pmic_thread_kth
+root      26    2     0      0     c0061328 00000000 S emi_mpu
+root      27    2     0      0     c00df288 00000000 S kswapd0
+root      28    2     0      0     c013eec8 00000000 S fsnotify_mark
+root      29    2     0      0     c0061328 00000000 S crypto
+root      43    2     0      0     c0061530 00000000 S kworker/u:1
+root      50    2     0      0     c0061328 00000000 S uether
+root      51    2     0      0     c0061328 00000000 S binder
+root      52    2     0      0     c0055f58 00000000 D hang_detect
+root      53    2     0      0     c02935e0 00000000 S ion_mm_heap
+root      55    2     0      0     c0055f58 00000000 D bat_thread_kthr
+root      56    2     0      0     c039fe00 00000000 S mtk charger_hv_
+root      57    2     0      0     c03bf500 00000000 S btif_rxd
+root      58    2     0      0     c0490ca8 00000000 S conn-md-thread
+root      59    2     0      0     c0061328 00000000 S mtk_vibrator
+root      60    2     0      0     c0061328 00000000 S cs43131_hp
+root      61    2     0      0     c0530764 00000000 S disp_config_upd
+root      62    2     0      0     c0065a9c 00000000 D disp_captureovl
+root      63    2     0      0     c051110c 00000000 S disp_capturefb_
+root      64    2     0      0     c0513504 00000000 S disp_config_upd
+root      65    2     0      0     c050f684 00000000 S disp_clean_up_k
+root      66    2     0      0     c051137c 00000000 S disp_ovl_kthrea
+root      67    2     0      0     c034a658 00000000 S mmcqd/0
+root      68    2     0      0     c034a658 00000000 S mmcqd/0boot0
+root      69    2     0      0     c034a658 00000000 S mmcqd/0boot1
+root      70    2     0      0     c0061328 00000000 S accdet
+root      71    2     0      0     c0560da8 00000000 S keyEvent_send
+root      72    2     0      0     c0061328 00000000 S accdet_eint
+root      73    2     0      0     c0061328 00000000 S accdet_disable
+root      74    2     0      0     c04a3964 00000000 S mtk-tpd
+root      76    2     0      0     c0061530 00000000 S kworker/0:1
+root      77    2     0      0     00000000 00000000 S mmcqd/1
+root      78    2     0      0     c0061328 00000000 S deferwq
+root      79    2     0      0     c0061328 00000000 S f_mtp
+root      80    2     0      0     c0305d34 00000000 S file-storage
+root      81    2     0      0     c0055f58 00000000 D wdtk-0
+root      82    2     0      0     c0055f58 00000000 D wdtk-1
+root      83    2     0      0     c0055f58 00000000 D wdtk-2
+root      84    2     0      0     c0055f58 00000000 D wdtk-3
+root      85    1     740    260   c011769c 0001be64 S /sbin/ueventd
+root      88    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p5-
+root      89    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      91    2     0      0     c012a540 00000000 S flush-179:0
+root      96    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p7-
+root      97    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      103   2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p6-
+root      104   2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      110   2     0      0     c02a9050 00000000 S loop0
+root      111   1     1112   532   c00119ec b6e83370 S /system/bin/sh
+root      112   1     1080   496   c011769c b6f2a938 S /system/bin/sh
+root      113   1     1068   484   c011769c b6ed7938 S /system/bin/sh
+system    145   1     1380   296   c05a7640 b6ed84e0 S /system/bin/drvbd
+root      156   1     2472   4     c01427dc 00011644 S /sbin/healthd
+system    158   1     1132   368   c0361b3c b6f707ec S /system/bin/servicemanager
+root      159   1     5056   1300  ffffffff b6f4d0e4 S /system/xbin/vold
+system    161   1     988    168   c011769c b6f1ca24 S /system/bin/logwrapper
+system    164   161   1064   436   c011769c b6f67a24 S /system/bin/6620_launcher
+system    165   1     1528   608   c03cd9b8 b6eae528 S /system/bin/ccci_mdinit
+root      169   1     1776   716   c011769c b6ee5a24 S /system/bin/debuggerd
+shell     171   1     2440   584   ffffffff b6f400e4 S /system/bin/mobile_log_d
+root      172   1     9944   1168  ffffffff b6eb60e4 S /system/bin/netd
+shell     173   1     3180   696   ffffffff b6f4db6c S /system/bin/netdiag
+system    179   1     41464  5472  ffffffff b6e9099c S /system/bin/surfaceflinger
+root      180   1     506336 35492 ffffffff 400b5938 S zygote
+drm       181   1     30092  9768  ffffffff b6e027ec S /system/bin/drmserver
+media     182   1     59896  13144 ffffffff b6e417ec S /system/bin/mediaserver
+system    183   1     4580   564   ffffffff b6eb17ec S /system/bin/matv
+install   186   1     1128   476   c065f288 b6f46528 S /system/bin/installd
+keystore  188   1     4712   1048  c0361b3c b6f1f7ec S /system/bin/keystore
+gps       189   1     29320  1548  ffffffff b6e88b6c S /system/bin/mtk_agpsd
+shell     193   1     1052   376   c006a928 b6ec90e4 S /system/bin/batterywarning
+media     195   1     4728   712   ffffffff b6ec77ec S /system/bin/MtkCodecService
+system    196   1     2080   196   ffffffff b6f084e0 S /system/bin/fotabinder
+system    205   1     5092   968   ffffffff b6eb87ec S /system/bin/dm_agent_binder
+system    209   1     4784   736   ffffffff b6e897ec S /system/bin/ppl_agent
+bluetooth 212   1     13792  4304  ffffffff b6dcf938 S /system/bin/mtkbt
+system    222   1     4732   724   ffffffff b6eca7ec S /system/bin/nvram_agent_binder
+system    224   1     1088   224   c006a928 b6e890e4 S /system/bin/thermal
+system    226   1     1048   192   c006a928 b6f630e4 S /system/bin/thermald
+root      232   1     1044   488   c028689c b6edb528 S /system/bin/sh
+nvram     233   1     26204  8232  ffffffff b6eb10e4 S /system/bin/em_svr
+root      238   1     3476   4     ffffffff 00017118 S /sbin/adbd
+root      253   2     0      0     c040ab0c 00000000 S mtk_stp_psm
+root      254   2     0      0     c040ab0c 00000000 S mtk_stp_btm
+root      271   113   1472   712   c011769c b6f10938 S logcat
+root      273   113   1372   488   c011769c b6f59a24 S getevent
+root      274   113   1036   476   c011769c b6f18938 S logcat
+root      278   2     0      0     c040a928 00000000 S mtk_wmtd
+root      279   2     0      0     c0061328 00000000 S fm_timer_wq
+root      281   2     0      0     c0061328 00000000 S fm_eint_wq
+root      317   111   1472   712   c011769c b6f1d938 S logcat
+root      318   111   1372   488   c011769c b6f24a24 S getevent
+root      319   111   1036   476   c011769c b6f30938 S logcat
+root      412   2     0      0     c012a52c 00000000 S flush-253:0
+root      584   2     0      0     c0061530 00000000 S kworker/0:2
+system    849   180   604960 40904 ffffffff 400b699c S system_server
+root      953   2     0      0     c00ba298 00000000 S migration/2
+root      954   2     0      0     c0061530 00000000 S kworker/2:0
+root      955   2     0      0     c00509ac 00000000 S ksoftirqd/2
+root      963   2     0      0     c0061530 00000000 S kworker/2:1
+root      975   2     0      0     c00ba298 00000000 S migration/3
+root      976   2     0      0     c0061530 00000000 S kworker/3:0
+root      977   2     0      0     c00509ac 00000000 S ksoftirqd/3
+root      982   2     0      0     c0061530 00000000 S kworker/3:1
+root      983   2     0      0     c02a5270 00000000 S kworker/u:2
+u0_a7     991   180   549764 30128 ffffffff 400b699c S com.android.systemui
+media_rw  1084  1     3728   788   ffffffff b6ef8528 S /system/bin/sdcard
+root      1098  2     0      0     c012a52c 00000000 S flush-0:19
+u0_a5     1112  180   540044 21580 ffffffff 400b699c S android.process.media
+u0_a27    1135  180   528256 20308 ffffffff 400b699c S com.android.inputmethod.latin
+radio     1154  180   540028 25128 ffffffff 400b699c S com.android.phone
+u0_a49    1167  180   562804 18108 ffffffff 400b699c S com.mediatek.voicecommand
+bluetooth 1183  180   518924 17688 ffffffff 400b699c S com.mediatek.bluetooth
+system    1204  180   586272 45156 ffffffff 400b699c S com.innioasis.y2
+u0_a2     1242  180   535600 22288 ffffffff 400b699c S android.process.acore
+root      1429  2     0      0     c012a52c 00000000 S flush-179:96
+media_rw  1431  1     3908   944   ffffffff b6f77528 S /system/bin/sdcard
+u0_a43    1456  180   543704 33272 ffffffff 400b699c S org.rockbox
+system    1489  180   523896 17300 ffffffff 400b699c S com.android.settings
+u0_a2     1511  180   525988 18796 ffffffff 400b699c S com.android.contacts
+root      1541  2     0      0     c012a52c 00000000 S flush-0:20
+u0_a8     1544  180   540932 19684 ffffffff 400b699c S com.android.mms
+root      1629  1     1044   484   c011769c b6ec5938 S /system/bin/sh
+u0_a4     1714  180   525296 18008 ffffffff 400b699c S com.android.dialer
+u0_a1     1852  180   519540 18072 ffffffff 400b699c S com.android.providers.calendar
+u0_a10    2206  180   517040 16456 ffffffff 400b699c S com.android.onetimeinitializer
+system    2223  180   518032 16064 ffffffff 400b699c S com.mediatek.batterywarning
+u0_a19    2254  180   520984 17436 ffffffff 400b699c S com.android.deskclock
+u0_a24    2323  180   523464 16480 ffffffff 400b699c S com.android.gallery3d
+system    2337  180   516936 15984 ffffffff 400b699c S com.mediatek.thermalmanager
+system    2350  180   517092 17596 ffffffff 400b699c S com.mediatek.schpwronoff
+u0_a42    2371  180   520408 17024 ffffffff 400b699c S com.android.quicksearchbox
+system    2394  180   517052 16136 ffffffff 400b699c S com.mediatek.videofavorites
+root      2909  2     0      0     c0061530 00000000 S kworker/2:2
+root      3928  2     0      0     c0061530 00000000 S kworker/3:2
+root      4587  2     0      0     c0061530 00000000 S kworker/u:3
+root      5098  2     0      0     c0061530 00000000 S kworker/u:4
+ccci      6072  1     1512   564   c03d2b24 b6e887ec S /system/bin/ccci_fsd
+shell     6078  1     2736   816   ffffffff b6f5d5b8 S /system/bin/mdlogger
+radio     6079  1     15456  432   ffffffff b6f6b0e4 S /system/bin/gsm0710muxd
+radio     6124  1     28652  788   ffffffff b6ee70e4 S /system/bin/rild
+root      6253  111   1372   484   00000000 b6f15528 R ps
+===== elapsed-120 date=Sat Jan  1 00:04:19 GMT 2022 uptime=178.08 272.14 =====
+MemTotal:         994204 kB
+MemFree:            7968 kB
+Buffers:            3608 kB
+Cached:           756248 kB
+SwapCached:            0 kB
+Active:           319436 kB
+Inactive:         592960 kB
+Active(anon):      76632 kB
+Inactive(anon):    77448 kB
+Active(file):     242804 kB
+Inactive(file):   515512 kB
+Unevictable:         736 kB
+Mlocked:               0 kB
+HighTotal:        493568 kB
+HighFree:           2828 kB
+LowTotal:         500636 kB
+LowFree:            5140 kB
+SwapTotal:        524284 kB
+SwapFree:         524284 kB
+Dirty:              1644 kB
+Writeback:            76 kB
+AnonPages:        153720 kB
+Mapped:            20796 kB
+Shmem:               356 kB
+Slab:              24356 kB
+SReclaimable:      10420 kB
+SUnreclaim:        13936 kB
+KernelStack:        5480 kB
+PageTables:         7732 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1021384 kB
+Committed_AS:   11754772 kB
+VmallocTotal:     499712 kB
+VmallocUsed:      139828 kB
+VmallocChunk:      98112 kB
+--- vmstat ---
+nr_free_pages 1930
+nr_inactive_anon 19362
+nr_active_anon 19158
+nr_inactive_file 128897
+nr_active_file 60701
+nr_unevictable 184
+nr_mlock 0
+nr_anon_pages 38458
+nr_mapped 5199
+nr_file_pages 189992
+nr_dirty 411
+nr_writeback 19
+nr_slab_reclaimable 2605
+nr_slab_unreclaimable 3484
+nr_page_table_pages 1933
+nr_kernel_stack 685
+nr_unstable 0
+nr_bounce 0
+nr_vmscan_write 0
+nr_vmscan_immediate_reclaim 465
+nr_writeback_temp 0
+nr_isolated_anon 0
+nr_isolated_file 0
+nr_shmem 89
+nr_dirtied 51514
+nr_written 48080
+nr_anon_transparent_hugepages 0
+nr_dirty_threshold 21443
+nr_dirty_background_threshold 5360
+pgpgin 6734049
+pgpgout 196523
+pswpin 0
+pswpout 0
+pgalloc_normal 3453187
+pgalloc_high 2261826
+pgalloc_movable 0
+pgfree 5794758
+pgactivate 124226
+pgdeactivate 80249
+pgfault 3501129
+pgmajfault 3897
+pgfmfault 3897
+pgrefill_normal 0
+pgrefill_high 64126
+pgrefill_movable 19840
+pgsteal_kswapd_normal 0
+pgsteal_kswapd_high 2886631
+pgsteal_kswapd_movable 179469
+pgsteal_direct_normal 0
+pgsteal_direct_high 7148
+pgsteal_direct_movable 2013
+pgscan_kswapd_normal 0
+pgscan_kswapd_high 2905042
+pgscan_kswapd_movable 179941
+pgscan_direct_normal 0
+pgscan_direct_high 7176
+pgscan_direct_movable 2013
+pginodesteal 0
+slabs_scanned 0
+kswapd_inodesteal 592896
+kswapd_low_wmark_hit_quickly 0
+kswapd_high_wmark_hit_quickly 9449
+kswapd_skip_congestion_wait 347
+pageoutrun 0
+allocstall 72780
+pgrotated 188
+compact_blocks_moved 471
+compact_pages_moved 5418
+compact_pagemigrate_failed 63996
+compact_stall 11110
+compact_fail 485
+compact_success 63
+unevictable_pgs_culled 342
+unevictable_pgs_scanned 184
+unevictable_pgs_rescued 0
+unevictable_pgs_mlocked 0
+unevictable_pgs_munlocked 0
+unevictable_pgs_cleared 0
+unevictable_pgs_stranded 0
+unevictable_pgs_mlockfreed 0
+--- loadavg ---
+10.93 5.44 2.14 8/684 9122
+--- relevant status/environ files ---
+USER     PID   PPID  VSIZE  RSS     WCHAN    PC         NAME
+root      1     0     896    748   c011769c 0001be64 S /init
+root      2     0     0      0     c0065efc 00000000 S kthreadd
+root      3     2     0      0     c00509ac 00000000 S ksoftirqd/0
+root      4     2     0      0     c0061530 00000000 S kworker/0:0
+root      5     2     0      0     c0061530 00000000 S kworker/u:0
+root      6     2     0      0     c00ba298 00000000 S migration/0
+root      7     2     0      0     c00ba298 00000000 S migration/1
+root      8     2     0      0     c0061530 00000000 S kworker/1:0
+root      9     2     0      0     c00509ac 00000000 S ksoftirqd/1
+root      16    2     0      0     c0061328 00000000 S khelper
+root      17    2     0      0     c0061328 00000000 S fs_sync
+root      18    2     0      0     c0061328 00000000 S suspend
+root      19    2     0      0     c00e4f2c 00000000 S sync_supers
+root      20    2     0      0     c00e5d38 00000000 S bdi-default
+root      21    2     0      0     c0061328 00000000 S kblockd
+root      22    2     0      0     c02e177c 00000000 S khubd
+root      23    2     0      0     c0061530 00000000 S kworker/1:1
+root      24    2     0      0     c0061328 00000000 S cfg80211
+root      25    2     0      0     c04b5e50 00000000 D pmic_thread_kth
+root      26    2     0      0     c0061328 00000000 S emi_mpu
+root      27    2     0      0     c00df288 00000000 S kswapd0
+root      28    2     0      0     c013eec8 00000000 S fsnotify_mark
+root      29    2     0      0     c0061328 00000000 S crypto
+root      43    2     0      0     c0061530 00000000 S kworker/u:1
+root      50    2     0      0     c0061328 00000000 S uether
+root      51    2     0      0     c0061328 00000000 S binder
+root      52    2     0      0     c0055f58 00000000 D hang_detect
+root      53    2     0      0     c02935e0 00000000 S ion_mm_heap
+root      55    2     0      0     c0055f58 00000000 D bat_thread_kthr
+root      56    2     0      0     c039fe00 00000000 S mtk charger_hv_
+root      57    2     0      0     c03bf500 00000000 S btif_rxd
+root      58    2     0      0     c0490ca8 00000000 S conn-md-thread
+root      59    2     0      0     c0061328 00000000 S mtk_vibrator
+root      60    2     0      0     c0061328 00000000 S cs43131_hp
+root      61    2     0      0     c0530764 00000000 S disp_config_upd
+root      62    2     0      0     c0065a9c 00000000 D disp_captureovl
+root      63    2     0      0     c051110c 00000000 S disp_capturefb_
+root      64    2     0      0     c0513504 00000000 S disp_config_upd
+root      65    2     0      0     c050f684 00000000 S disp_clean_up_k
+root      66    2     0      0     c051137c 00000000 S disp_ovl_kthrea
+root      67    2     0      0     c034a658 00000000 S mmcqd/0
+root      68    2     0      0     c034a658 00000000 S mmcqd/0boot0
+root      69    2     0      0     c034a658 00000000 S mmcqd/0boot1
+root      70    2     0      0     c0061328 00000000 S accdet
+root      71    2     0      0     c0560da8 00000000 S keyEvent_send
+root      72    2     0      0     c0061328 00000000 S accdet_eint
+root      73    2     0      0     c0061328 00000000 S accdet_disable
+root      74    2     0      0     c04a3964 00000000 S mtk-tpd
+root      76    2     0      0     c0061530 00000000 S kworker/0:1
+root      77    2     0      0     c034a658 00000000 S mmcqd/1
+root      78    2     0      0     c0061328 00000000 S deferwq
+root      79    2     0      0     c0061328 00000000 S f_mtp
+root      80    2     0      0     c0305d34 00000000 S file-storage
+root      81    2     0      0     c0055f58 00000000 D wdtk-0
+root      82    2     0      0     c0055f58 00000000 D wdtk-1
+root      83    2     0      0     c0055f58 00000000 D wdtk-2
+root      84    2     0      0     c0055f58 00000000 D wdtk-3
+root      85    1     740    260   c011769c 0001be64 S /sbin/ueventd
+root      88    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p5-
+root      89    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      91    2     0      0     c012a540 00000000 S flush-179:0
+root      96    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p7-
+root      97    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      103   2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p6-
+root      104   2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      110   2     0      0     c02a9050 00000000 S loop0
+root      111   1     1112   532   c00119ec b6e83370 S /system/bin/sh
+root      112   1     1080   496   c010e4a4 b6f2a528 S /system/bin/sh
+root      113   1     1068   484   c011769c b6ed7938 S /system/bin/sh
+system    145   1     1380   288   c05a7640 b6ed84e0 S /system/bin/drvbd
+root      156   1     2472   4     c01427dc 00011644 S /sbin/healthd
+system    158   1     1132   368   c0361b3c b6f707ec S /system/bin/servicemanager
+root      159   1     5056   1092  ffffffff b6f4d0e4 S /system/xbin/vold
+system    161   1     988    156   c011769c b6f1ca24 S /system/bin/logwrapper
+system    164   161   1064   428   c011769c b6f67a24 S /system/bin/6620_launcher
+system    165   1     1528   688   c03cd9b8 b6eae528 S /system/bin/ccci_mdinit
+root      169   1     1776   668   c011769c b6ee5a24 S /system/bin/debuggerd
+shell     171   1     2440   532   ffffffff b6f400e4 S /system/bin/mobile_log_d
+root      172   1     9944   896   ffffffff b6eb60e4 S /system/bin/netd
+shell     173   1     3180   460   ffffffff b6f4db6c S /system/bin/netdiag
+system    179   1     41464  2964  ffffffff b6e9099c S /system/bin/surfaceflinger
+root      180   1     506336 20580 ffffffff 400b5938 S zygote
+drm       181   1     30092  3032  ffffffff b6e027ec S /system/bin/drmserver
+media     182   1     56824  4676  ffffffff b6e417ec S /system/bin/mediaserver
+system    183   1     4580   560   ffffffff b6eb17ec S /system/bin/matv
+install   186   1     1128   448   c065f288 b6f46528 S /system/bin/installd
+keystore  188   1     4712   672   c0361b3c b6f1f7ec S /system/bin/keystore
+gps       189   1     29320  720   ffffffff b6e88b6c S /system/bin/mtk_agpsd
+shell     193   1     1052   376   c006a928 b6ec90e4 S /system/bin/batterywarning
+media     195   1     4728   676   ffffffff b6ec77ec S /system/bin/MtkCodecService
+system    196   1     2080   180   ffffffff b6f084e0 S /system/bin/fotabinder
+system    205   1     5092   916   ffffffff b6eb87ec S /system/bin/dm_agent_binder
+system    209   1     4784   712   ffffffff b6e897ec S /system/bin/ppl_agent
+bluetooth 212   1     13792  2028  ffffffff b6dcf938 S /system/bin/mtkbt
+system    222   1     4732   708   ffffffff b6eca7ec S /system/bin/nvram_agent_binder
+system    224   1     1088   224   c006a928 b6e890e4 S /system/bin/thermal
+system    226   1     1048   192   c006a928 b6f630e4 S /system/bin/thermald
+root      232   1     1044   484   c028689c b6edb528 S /system/bin/sh
+nvram     233   1     26204  2736  ffffffff b6eb10e4 S /system/bin/em_svr
+root      238   1     3476   4     ffffffff 00017118 S /sbin/adbd
+root      253   2     0      0     c040ab0c 00000000 S mtk_stp_psm
+root      254   2     0      0     c040ab0c 00000000 S mtk_stp_btm
+root      271   113   1448   712   c011769c b6f10938 S logcat
+root      273   113   1372   488   c011769c b6f59a24 S getevent
+root      274   113   1036   472   c011769c b6f18938 S logcat
+root      278   2     0      0     c040a928 00000000 S mtk_wmtd
+root      279   2     0      0     c0061328 00000000 S fm_timer_wq
+root      281   2     0      0     c0061328 00000000 S fm_eint_wq
+root      317   111   1452   716   c011769c b6f1d938 S logcat
+root      318   111   1372   488   c011769c b6f24a24 S getevent
+root      319   111   1036   472   c011769c b6f30938 S logcat
+root      412   2     0      0     c012a52c 00000000 S flush-253:0
+root      584   2     0      0     c0061530 00000000 S kworker/0:2
+system    849   180   605984 35260 ffffffff 400b699c S system_server
+root      953   2     0      0     c00ba298 00000000 S migration/2
+root      954   2     0      0     c0061530 00000000 S kworker/2:0
+root      955   2     0      0     c00509ac 00000000 S ksoftirqd/2
+root      963   2     0      0     c0061530 00000000 S kworker/2:1
+root      983   2     0      0     c02a5270 00000000 S kworker/u:2
+u0_a7     991   180   549864 28556 ffffffff 400b699c S com.android.systemui
+media_rw  1084  1     3736   788   ffffffff b6ef8528 S /system/bin/sdcard
+root      1098  2     0      0     c012a52c 00000000 S flush-0:19
+u0_a5     1112  180   543516 20312 ffffffff 400b699c S android.process.media
+u0_a27    1135  180   528256 18964 ffffffff 400b699c S com.android.inputmethod.latin
+radio     1154  180   540028 22496 ffffffff 400b699c S com.android.phone
+u0_a49    1167  180   562804 16644 ffffffff 400b699c S com.mediatek.voicecommand
+bluetooth 1183  180   518924 17080 ffffffff 400b699c S com.mediatek.bluetooth
+system    1204  180   586912 40364 ffffffff 400b699c S com.innioasis.y2
+u0_a2     1242  180   535600 20460 ffffffff 400b699c S android.process.acore
+root      1429  2     0      0     c012a52c 00000000 S flush-179:96
+media_rw  1431  1     3980   944   ffffffff b6f77528 S /system/bin/sdcard
+u0_a43    1456  180   544856 33048 ffffffff 400b55fc R org.rockbox
+system    1489  180   523896 16848 ffffffff 400b699c S com.android.settings
+u0_a2     1511  180   525988 17412 ffffffff 400b699c S com.android.contacts
+root      1541  2     0      0     c012a52c 00000000 S flush-0:20
+u0_a8     1544  180   540932 18324 ffffffff 400b699c S com.android.mms
+root      1629  1     1044   484   c00119ec b6ec6370 S /system/bin/sh
+u0_a4     1714  180   525296 17052 ffffffff 400b699c S com.android.dialer
+u0_a1     1852  180   519540 17504 ffffffff 400b699c S com.android.providers.calendar
+u0_a10    2206  180   517040 16328 ffffffff 400b699c S com.android.onetimeinitializer
+system    2223  180   518032 15964 ffffffff 400b699c S com.mediatek.batterywarning
+u0_a19    2254  180   520984 16908 ffffffff 400b699c S com.android.deskclock
+u0_a24    2323  180   523464 16336 ffffffff 400b699c S com.android.gallery3d
+system    2337  180   516936 15904 ffffffff 400b699c S com.mediatek.thermalmanager
+system    2350  180   517092 17060 ffffffff 400b699c S com.mediatek.schpwronoff
+u0_a42    2371  180   520408 16380 ffffffff 400b699c S com.android.quicksearchbox
+system    2394  180   517052 16016 ffffffff 400b699c S com.mediatek.videofavorites
+root      2909  2     0      0     c0061530 00000000 S kworker/2:2
+root      4587  2     0      0     c0061530 00000000 S kworker/u:3
+root      5098  2     0      0     c0061530 00000000 S kworker/u:4
+root      7712  2     0      0     c0061530 00000000 S kworker/0:3
+ccci      8902  1     1512   568   c03d2b24 b6f027ec S /system/bin/ccci_fsd
+shell     8911  1     2736   816   ffffffff b6eed5b8 S /system/bin/mdlogger
+radio     8912  1     15456  440   ffffffff b6f450e4 S /system/bin/gsm0710muxd
+radio     8979  1     28652  788   ffffffff b6ee80e4 S /system/bin/rild
+u0_a32    9020  180   515716 19208 ffffffff 400b699c S com.mediatek.mtklogger
+root      9056  2     0      0     c00ba298 00000000 S migration/3
+root      9057  2     0      0     c0061530 00000000 S kworker/3:0
+root      9058  2     0      0     c00509ac 00000000 S ksoftirqd/3
+root      9061  2     0      0     c0061530 00000000 S kworker/3:1
+root      9112  1629  10916  3028  00000000 b6fcab94 R app_process
+root      9123  111   1372   484   00000000 b6f13528 R ps
+root      9124  112   1080   276   c00119ec b6f2b370 S /system/bin/sh
+===== elapsed-180 date=Sat Jan  1 00:05:32 GMT 2022 uptime=251.61 467.63 =====
+MemTotal:         994204 kB
+MemFree:          578224 kB
+Buffers:           25556 kB
+Cached:           174892 kB
+SwapCached:            0 kB
+Active:           133052 kB
+Inactive:         204408 kB
+Active(anon):      64092 kB
+Inactive(anon):    74228 kB
+Active(file):      68960 kB
+Inactive(file):   130180 kB
+Unevictable:         736 kB
+Mlocked:               0 kB
+HighTotal:        493568 kB
+HighFree:         318544 kB
+LowTotal:         500636 kB
+LowFree:          259680 kB
+SwapTotal:        524284 kB
+SwapFree:         524284 kB
+Dirty:               152 kB
+Writeback:             0 kB
+AnonPages:        138108 kB
+Mapped:            25232 kB
+Shmem:               336 kB
+Slab:              29396 kB
+SReclaimable:      16104 kB
+SUnreclaim:        13292 kB
+KernelStack:        5336 kB
+PageTables:         7092 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1021384 kB
+Committed_AS:   10880428 kB
+VmallocTotal:     499712 kB
+VmallocUsed:      137784 kB
+VmallocChunk:      98112 kB
+--- vmstat ---
+nr_free_pages 144556
+nr_inactive_anon 18557
+nr_active_anon 16023
+nr_inactive_file 32545
+nr_active_file 17240
+nr_unevictable 184
+nr_mlock 0
+nr_anon_pages 34527
+nr_mapped 6308
+nr_file_pages 50112
+nr_dirty 38
+nr_writeback 0
+nr_slab_reclaimable 4026
+nr_slab_unreclaimable 3323
+nr_page_table_pages 1773
+nr_kernel_stack 667
+nr_unstable 0
+nr_bounce 0
+nr_vmscan_write 0
+nr_vmscan_immediate_reclaim 493
+nr_writeback_temp 0
+nr_isolated_anon 0
+nr_isolated_file 0
+nr_shmem 84
+nr_dirtied 74272
+nr_written 70452
+nr_anon_transparent_hugepages 0
+nr_dirty_threshold 21274
+nr_dirty_background_threshold 5318
+pgpgin 8038440
+pgpgout 288664
+pswpin 0
+pswpout 0
+pgalloc_normal 4211534
+pgalloc_high 2767566
+pgalloc_movable 0
+pgfree 7243657
+pgactivate 159077
+pgdeactivate 101892
+pgfault 4533301
+pgmajfault 4998
+pgfmfault 4998
+pgrefill_normal 0
+pgrefill_high 86631
+pgrefill_movable 20384
+pgsteal_kswapd_normal 0
+pgsteal_kswapd_high 3423826
+pgsteal_kswapd_movable 225490
+pgsteal_direct_normal 0
+pgsteal_direct_high 9815
+pgsteal_direct_movable 2013
+pgscan_kswapd_normal 0
+pgscan_kswapd_high 3445068
+pgscan_kswapd_movable 226093
+pgscan_direct_normal 0
+pgscan_direct_high 9859
+pgscan_direct_movable 2013
+pginodesteal 0
+slabs_scanned 0
+kswapd_inodesteal 709632
+kswapd_low_wmark_hit_quickly 0
+kswapd_high_wmark_hit_quickly 11220
+kswapd_skip_congestion_wait 535
+pageoutrun 0
+allocstall 87487
+pgrotated 258
+compact_blocks_moved 501
+compact_pages_moved 8450
+compact_pagemigrate_failed 98699
+compact_stall 17036
+compact_fail 726
+compact_success 98
+unevictable_pgs_culled 515
+unevictable_pgs_scanned 184
+unevictable_pgs_rescued 0
+unevictable_pgs_mlocked 0
+unevictable_pgs_munlocked 0
+unevictable_pgs_cleared 0
+unevictable_pgs_stranded 0
+unevictable_pgs_mlockfreed 0
+--- loadavg ---
+10.54 6.56 2.79 3/663 12759
+--- relevant status/environ files ---
+USER     PID   PPID  VSIZE  RSS     WCHAN    PC         NAME
+root      1     0     896    748   c011769c 0001be64 S /init
+root      2     0     0      0     c0065efc 00000000 S kthreadd
+root      3     2     0      0     c00509ac 00000000 S ksoftirqd/0
+root      4     2     0      0     c0061530 00000000 S kworker/0:0
+root      5     2     0      0     c0061530 00000000 S kworker/u:0
+root      6     2     0      0     c00ba298 00000000 S migration/0
+root      16    2     0      0     c0061328 00000000 S khelper
+root      17    2     0      0     c0061328 00000000 S fs_sync
+root      18    2     0      0     c0061328 00000000 S suspend
+root      19    2     0      0     c00e4f2c 00000000 S sync_supers
+root      20    2     0      0     c00e5d38 00000000 S bdi-default
+root      21    2     0      0     c0061328 00000000 S kblockd
+root      22    2     0      0     c02e177c 00000000 S khubd
+root      24    2     0      0     c0061328 00000000 S cfg80211
+root      25    2     0      0     c04b5e50 00000000 D pmic_thread_kth
+root      26    2     0      0     c0061328 00000000 S emi_mpu
+root      27    2     0      0     c00df390 00000000 S kswapd0
+root      28    2     0      0     c013eec8 00000000 S fsnotify_mark
+root      29    2     0      0     c0061328 00000000 S crypto
+root      43    2     0      0     c0061530 00000000 S kworker/u:1
+root      50    2     0      0     c0061328 00000000 S uether
+root      51    2     0      0     c0061328 00000000 S binder
+root      52    2     0      0     c0055f58 00000000 D hang_detect
+root      53    2     0      0     c02935e0 00000000 S ion_mm_heap
+root      55    2     0      0     c03a121c 00000000 D bat_thread_kthr
+root      56    2     0      0     c039fe00 00000000 S mtk charger_hv_
+root      57    2     0      0     c03bf500 00000000 S btif_rxd
+root      58    2     0      0     c0490ca8 00000000 S conn-md-thread
+root      59    2     0      0     c0061328 00000000 S mtk_vibrator
+root      60    2     0      0     c0061328 00000000 S cs43131_hp
+root      61    2     0      0     c0530764 00000000 S disp_config_upd
+root      62    2     0      0     c0065a9c 00000000 D disp_captureovl
+root      63    2     0      0     c051110c 00000000 S disp_capturefb_
+root      64    2     0      0     c0513504 00000000 S disp_config_upd
+root      65    2     0      0     c050f684 00000000 S disp_clean_up_k
+root      66    2     0      0     c051137c 00000000 S disp_ovl_kthrea
+root      67    2     0      0     c034a658 00000000 S mmcqd/0
+root      68    2     0      0     c034a658 00000000 S mmcqd/0boot0
+root      69    2     0      0     c034a658 00000000 S mmcqd/0boot1
+root      70    2     0      0     c0061328 00000000 S accdet
+root      71    2     0      0     c0560da8 00000000 S keyEvent_send
+root      72    2     0      0     c0061328 00000000 S accdet_eint
+root      73    2     0      0     c0061328 00000000 S accdet_disable
+root      74    2     0      0     c04a3964 00000000 S mtk-tpd
+root      76    2     0      0     c0061530 00000000 S kworker/0:1
+root      77    2     0      0     c033b8a0 00000000 D mmcqd/1
+root      78    2     0      0     c0061328 00000000 S deferwq
+root      79    2     0      0     c0061328 00000000 S f_mtp
+root      80    2     0      0     c0305d34 00000000 S file-storage
+root      81    2     0      0     c0055f58 00000000 D wdtk-0
+root      82    2     0      0     c0055f58 00000000 D wdtk-1
+root      83    2     0      0     c0055f58 00000000 D wdtk-2
+root      84    2     0      0     c0055f58 00000000 D wdtk-3
+root      85    1     740    444   c011769c 0001be64 S /sbin/ueventd
+root      88    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p5-
+root      89    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      91    2     0      0     c012a540 00000000 S flush-179:0
+root      96    2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p7-
+root      97    2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      103   2     0      0     c01c5f08 00000000 S jbd2/mmcblk0p6-
+root      104   2     0      0     c0061328 00000000 S ext4-dio-unwrit
+root      110   2     0      0     c02a9050 00000000 S loop0
+root      111   1     1112   532   c00119ec b6e83370 S /system/bin/sh
+root      112   1     1080   496   c011769c b6f2a938 S /system/bin/sh
+root      113   1     1068   484   c011769c b6ed7938 S /system/bin/sh
+system    145   1     1380   288   c05a7640 b6ed84e0 S /system/bin/drvbd
+root      156   1     2472   4     c01427dc 00011644 S /sbin/healthd
+system    158   1     1132   368   c0361b3c b6f707ec S /system/bin/servicemanager
+root      159   1     5056   1120  ffffffff b6f4d0e4 S /system/xbin/vold
+system    161   1     988    156   c011769c b6f1ca24 S /system/bin/logwrapper
+system    164   161   1064   428   c011769c b6f67a24 S /system/bin/6620_launcher
+system    165   1     1528   680   c03cd9b8 b6eae528 S /system/bin/ccci_mdinit
+root      169   1     1776   660   c011769c b6ee5a24 S /system/bin/debuggerd
+shell     171   1     2440   532   ffffffff b6f400e4 S /system/bin/mobile_log_d
+root      172   1     9944   880   ffffffff b6eb60e4 S /system/bin/netd
+shell     173   1     3180   460   ffffffff b6f4db6c S /system/bin/netdiag
+system    179   1     42964  3316  ffffffff b6e9099c S /system/bin/surfaceflinger
+root      180   1     506336 19172 ffffffff 400b5938 S zygote
+drm       181   1     30092  3032  ffffffff b6e027ec S /system/bin/drmserver
+media     182   1     55812  7236  ffffffff b6e42b6c S /system/bin/mediaserver
+system    183   1     4580   560   ffffffff b6eb17ec S /system/bin/matv
+install   186   1     1128   448   c065f288 b6f46528 S /system/bin/installd
+keystore  188   1     4712   672   c0361b3c b6f1f7ec S /system/bin/keystore
+gps       189   1     29320  720   ffffffff b6e88b6c S /system/bin/mtk_agpsd
+shell     193   1     1052   376   c006a928 b6ec90e4 S /system/bin/batterywarning
+media     195   1     4728   676   ffffffff b6ec77ec S /system/bin/MtkCodecService
+system    196   1     2080   180   ffffffff b6f084e0 S /system/bin/fotabinder
+system    205   1     5092   916   ffffffff b6eb87ec S /system/bin/dm_agent_binder
+system    209   1     4784   712   ffffffff b6e897ec S /system/bin/ppl_agent
+bluetooth 212   1     13792  2028  ffffffff b6dcf938 S /system/bin/mtkbt
+system    222   1     4732   708   ffffffff b6eca7ec S /system/bin/nvram_agent_binder
+system    224   1     1088   224   c006a928 b6e890e4 S /system/bin/thermal
+system    226   1     1048   192   c006a928 b6f630e4 S /system/bin/thermald
+root      232   1     1044   484   c028689c b6edb528 S /system/bin/sh
+nvram     233   1     26204  2736  ffffffff b6eb10e4 S /system/bin/em_svr
+root      238   1     3476   4     ffffffff 00017118 S /sbin/adbd
+root      253   2     0      0     c040ab0c 00000000 S mtk_stp_psm
+root      254   2     0      0     c040ab0c 00000000 S mtk_stp_btm
+root      271   113   1348   488   c011769c b6f10938 S logcat
+root      273   113   1372   488   c011769c b6f59a24 S getevent
+root      274   113   1036   472   c011769c b6f18938 S logcat
+root      278   2     0      0     c040a928 00000000 S mtk_wmtd
+root      279   2     0      0     c0061328 00000000 S fm_timer_wq
+root      281   2     0      0     c0061328 00000000 S fm_eint_wq
+root      317   111   1348   492   c011769c b6f1d938 S logcat
+root      318   111   1372   488   c011769c b6f24a24 S getevent
+root      319   111   1036   472   c011769c b6f30938 S logcat
+root      412   2     0      0     c012a52c 00000000 S flush-253:0
+root      584   2     0      0     c0061530 00000000 S kworker/0:2
+system    849   180   607564 37584 ffffffff 400b699c S system_server
+root      983   2     0      0     c02a5270 00000000 S kworker/u:2
+u0_a7     991   180   556996 32876 ffffffff 400b699c S com.android.systemui
+u0_a5     1112  180   545884 22268 ffffffff 400b699c S android.process.media
+u0_a27    1135  180   528256 18364 ffffffff 400b699c S com.android.inputmethod.latin
+radio     1154  180   540028 22528 ffffffff 400b699c S com.android.phone
+u0_a49    1167  180   562804 16412 ffffffff 400b699c S com.mediatek.voicecommand
+bluetooth 1183  180   518940 17344 ffffffff 400b699c S com.mediatek.bluetooth
+system    1204  180   587960 44200 ffffffff 400b6b6c S com.innioasis.y2
+root      1429  2     0      0     c012a52c 00000000 S flush-179:96
+system    1489  180   523896 16396 ffffffff 400b699c S com.android.settings
+u0_a2     1511  180   525988 17012 ffffffff 400b699c S com.android.contacts
+u0_a8     1544  180   540932 17836 ffffffff 400b699c S com.android.mms
+root      1629  1     1044   484   c011769c b6ec5938 S /system/bin/sh
+u0_a1     1852  180   519540 16984 ffffffff 400b699c S com.android.providers.calendar
+u0_a10    2206  180   517040 16012 ffffffff 400b699c S com.android.onetimeinitializer
+system    2223  180   518032 15644 ffffffff 400b699c S com.mediatek.batterywarning
+u0_a19    2254  180   520984 16460 ffffffff 400b699c S com.android.deskclock
+u0_a24    2323  180   523464 17272 ffffffff 400b699c S com.android.gallery3d
+system    2337  180   516936 15592 ffffffff 400b699c S com.mediatek.thermalmanager
+system    2350  180   517092 16616 ffffffff 400b699c S com.mediatek.schpwronoff
+u0_a42    2371  180   520408 16052 ffffffff 400b699c S com.android.quicksearchbox
+system    2394  180   517052 15884 ffffffff 400b699c S com.mediatek.videofavorites
+root      4587  2     0      0     c0061530 00000000 S kworker/u:3
+root      5098  2     0      0     c0061530 00000000 S kworker/u:4
+root      7712  2     0      0     c0061530 00000000 S kworker/0:3
+u0_a32    10206 180   517284 19316 ffffffff 400b699c S com.mediatek.mtklogger
+u0_a6     10455 180   516936 19764 ffffffff 400b699c S com.android.externalstorage
+u0_a43    10471 180   524108 22680 ffffffff 400b699c S org.rockbox
+root      12282 2     0      0     c00ba298 00000000 S migration/1
+root      12285 2     0      0     c0061530 00000000 S kworker/1:0
+root      12286 2     0      0     c00509ac 00000000 S ksoftirqd/1
+root      12292 2     0      0     c0061530 00000000 S kworker/1:1
+root      12312 2     0      0     c00ba298 00000000 S migration/2
+root      12313 2     0      0     c0061530 00000000 S kworker/2:0
+root      12314 2     0      0     c00509ac 00000000 S ksoftirqd/2
+root      12318 2     0      0     c00ba298 00000000 S migration/3
+root      12321 2     0      0     c0061530 00000000 S kworker/3:0
+root      12322 2     0      0     c00509ac 00000000 S ksoftirqd/3
+root      12327 2     0      0     c0061530 00000000 S kworker/2:1
+root      12328 2     0      0     c0061530 00000000 S kworker/3:1
+media_rw  12338 1     3652   436   ffffffff b6efc528 S /system/bin/sdcard
+root      12429 2     0      0     c012a52c 00000000 S flush-0:19
+ccci      12477 1     1512   568   c03d2b24 b6ec07ec S /system/bin/ccci_fsd
+shell     12492 1     2736   816   ffffffff b6f155b8 S /system/bin/mdlogger
+radio     12493 1     15456  440   ffffffff b6e940e4 S /system/bin/gsm0710muxd
+media_rw  12494 1     3824   436   ffffffff b6f51528 S /system/bin/sdcard
+root      12562 2     0      0     c012a52c 00000000 S flush-0:20
+radio     12590 1     28652  788   ffffffff b6f1e0e4 S /system/bin/rild
+root      12760 111   1372   484   00000000 b6f18528 R ps

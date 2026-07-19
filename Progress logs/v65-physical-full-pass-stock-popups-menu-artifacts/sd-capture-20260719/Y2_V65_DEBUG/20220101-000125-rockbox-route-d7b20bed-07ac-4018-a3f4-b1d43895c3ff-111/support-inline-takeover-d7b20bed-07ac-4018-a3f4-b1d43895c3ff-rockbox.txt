@@ -1,0 +1,32 @@
+build=y2-v65-android-unplug-reassert
+route=rockbox
+session=20220101-000125-rockbox-route-d7b20bed-07ac-4018-a3f4-b1d43895c3ff-111
+boot_id=d7b20bed-07ac-4018-a3f4-b1d43895c3ff
+dispatch_signal=/data/local/tmp/Y2_V65_DEBUG/route-dispatched-d7b20bed-07ac-4018-a3f4-b1d43895c3ff-rockbox.txt
+target_package=org.rockbox
+target_class=RockboxActivity
+target_component=org.rockbox/.RockboxActivity
+stock_package=com.innioasis.y2
+policy=validated-current-boot-dispatch-plus-same-snapshot-target-proof
+started_date=Sat Jan  1 00:01:40 GMT 2022
+started_uptime=19.54 37.87
+build=y2-v65-android-unplug-reassert date=Sat Jan  1 00:01:40 GMT 2022 uptime=19.66 37.90 inline=target-foreground-proved elapsed=0 action=preserve-stock-processes-for-home-idle-before-heavy-capture
+--- foreground proof ---
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+build=y2-v65-android-unplug-reassert date=Sat Jan  1 00:01:40 GMT 2022 uptime=19.74 37.91 inline=stock-processes-preserved-for-home-idle
+system 1204 180 577900 47360 ffffffff 400b568c R com.innioasis.y2 
+inline=stock-process-preservation target_foreground=proved action=observe-only-no-kill
+build=y2-v65-android-unplug-reassert date=Sat Jan  1 00:01:41 GMT 2022 uptime=20.67 38.39 inline=target-reassert result=0 has_start_output=1 component=org.rockbox/.RockboxActivity
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { cmp=org.rockbox/.RockboxActivity }
+Warning: Activity not started, its current task has been brought to the front
+--- post-action foreground ---
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+--- post-action exact stock processes ---
+system 1204 180 581320 53036 ffffffff 400b699c S com.innioasis.y2 

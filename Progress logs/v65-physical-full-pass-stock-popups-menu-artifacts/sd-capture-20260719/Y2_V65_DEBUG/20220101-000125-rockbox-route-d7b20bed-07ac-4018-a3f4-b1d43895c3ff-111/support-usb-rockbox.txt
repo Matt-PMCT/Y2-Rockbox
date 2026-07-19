@@ -1,0 +1,8 @@
+build=y2-v54-prehome-route date=Sat Jan  1 00:01:41 GMT 2022 uptime=19.78 37.93 guard=start route=rockbox
+build=y2-v54-prehome-route date=Sat Jan  1 00:01:41 GMT 2022 uptime=19.81 37.96 usb_state_change previous=unknown current=DISCONNECTED config=mass_storage,adb framework_state=mass_storage,adb
+build=y2-v54-prehome-route date=Sat Jan  1 00:04:19 GMT 2022 uptime=177.94 272.08 usb_state_change previous=DISCONNECTED current=CONFIGURED config=mass_storage,adb framework_state=mass_storage,adb
+build=y2-v54-prehome-route date=Sat Jan  1 00:04:19 GMT 2022 uptime=177.96 272.08 usb=CONFIGURED action=start-usb-storage-activity
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { cmp=com.android.systemui/.usb.UsbStorageActivity }
+build=y2-v54-prehome-route date=Sat Jan  1 00:04:20 GMT 2022 uptime=179.46 272.88 usb=CONFIGURED action=start-result result=0

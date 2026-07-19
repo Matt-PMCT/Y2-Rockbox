@@ -1,0 +1,1672 @@
+<5>[    2.293546] (0)[0:swapper/0][PTP] AGEVOFFSETIN = 0x0 
+<7>[    2.293555] (0)[0:swapper/0][PTP] PTPINITEN    = 0x1
+<7>[    2.293564] (0)[0:swapper/0][PTP] PTPMONEN     = 0x1
+<7>[    2.293572] (0)[0:swapper/0][PTP] MDES         = 0x15
+<7>[    2.293581] (0)[0:swapper/0][PTP] BDES         = 0x75
+<7>[    2.293590] (0)[0:swapper/0][PTP] DCMDET       = 0x16
+<7>[    2.293599] (0)[0:swapper/0][PTP] DCCONFIG     = 0x555555
+<7>[    2.293608] (0)[0:swapper/0][PTP] DCBDET       = 0xe1
+<7>[    2.293616] (0)[0:swapper/0][PTP] AGECONFIG    = 0x0
+<7>[    2.293625] (0)[0:swapper/0][PTP] AGEM         = 0x0
+<7>[    2.293634] (0)[0:swapper/0][PTP] AGEDELTA     = 0x88
+<7>[    2.293642] (0)[0:swapper/0][PTP] DVTFIXED     = 0x7
+<7>[    2.293651] (0)[0:swapper/0][PTP] MTDES        = 0xa4
+<7>[    2.293660] (0)[0:swapper/0][PTP] VCO          = 0x30
+<7>[    2.293669] (0)[0:swapper/0][PTP] DCVOFFSETIN  = 0xffffffc4
+<7>[    2.293678] (0)[0:swapper/0][PTP] AGEVOFFSETIN = 0x0
+<7>[    2.293686] (0)[0:swapper/0][PTP] FREQPCT0     = 108
+<7>[    2.293695] (0)[0:swapper/0][PTP] FREQPCT1     = 99
+<7>[    2.293704] (0)[0:swapper/0][PTP] FREQPCT2     = 86
+<7>[    2.293712] (0)[0:swapper/0][PTP] FREQPCT3     = 0
+<7>[    2.293720] (0)[0:swapper/0][PTP] FREQPCT4     = 0
+<7>[    2.293729] (0)[0:swapper/0][PTP] FREQPCT5     = 0
+<7>[    2.293737] (0)[0:swapper/0][PTP] FREQPCT6     = 0
+<7>[    2.293745] (0)[0:swapper/0][PTP] FREQPCT7     = 0
+<7>[    2.293754] (0)[0:swapper/0][PTP] PTPCHKSHIFT  = 103
+<7>[    2.293774] (0)[0:swapper/0][PTP] PTPINTSTS = 0x1
+<7>[    2.293783] (0)[0:swapper/0][PTP] PTP_PTPEN = 0x5
+<7>[    2.293792] (0)[0:swapper/0][PTP] *(0x1100b240) = 0x25affc4
+<7>[    2.293801] (0)[0:swapper/0][PTP] *(0x1100b27c) = 0x249024d
+<7>[    2.293811] (0)[0:swapper/0][PTP] ptp_volt_0 = 0x52
+<7>[    2.293819] (0)[0:swapper/0][PTP] ptp_volt_1 = 0x51
+<7>[    2.293828] (0)[0:swapper/0][PTP] ptp_volt_2 = 0x4f
+<7>[    2.293837] (0)[0:swapper/0][PTP] ptp_volt_3 = 0x48
+<7>[    2.293845] (0)[0:swapper/0][PTP] ptp_volt_4 = 0x48
+<7>[    2.293854] (0)[0:swapper/0][PTP] ptp_volt_5 = 0x48
+<7>[    2.293862] (0)[0:swapper/0][PTP] ptp_volt_6 = 0x48
+<7>[    2.293871] (0)[0:swapper/0][PTP] ptp_volt_7 = 0x48
+<7>[    2.293879] (0)[0:swapper/0][PTP] ptp_level  = 0x0
+<5>[    2.293890] (0)[0:swapper/0][PTP] PTP_MON_MODE() start (ptp_level = 0x0).
+<4>[    2.293904] (0)[0:swapper/0]ts_MTS=492, ts_BTS=1751
+<7>[    2.293913] (0)[0:swapper/0][PTP] PTPINITEN   = 0x1
+<7>[    2.293921] (0)[0:swapper/0][PTP] PTPMONEN    = 0x1
+<7>[    2.293930] (0)[0:swapper/0][PTP] MDES        = 0x15
+<7>[    2.293939] (0)[0:swapper/0][PTP] BDES        = 0x75
+<7>[    2.293947] (0)[0:swapper/0][PTP] DCMDET      = 0x16
+<7>[    2.293956] (0)[0:swapper/0][PTP] DCCONFIG    = 0x555555
+<7>[    2.293965] (0)[0:swapper/0][PTP] DCBDET      = 0xe1
+<7>[    2.293974] (0)[0:swapper/0][PTP] AGECONFIG   = 0x0
+<7>[    2.293982] (0)[0:swapper/0][PTP] AGEM        = 0x0
+<7>[    2.293991] (0)[0:swapper/0][PTP] AGEDELTA    = 0x88
+<7>[    2.293999] (0)[0:swapper/0][PTP] DVTFIXED    = 0x7
+<7>[    2.294008] (0)[0:swapper/0][PTP] MTDES       = 0xa4
+<7>[    2.294017] (0)[0:swapper/0][PTP] VCO         = 0x30
+<7>[    2.294026] (0)[0:swapper/0][PTP] MTS         = 0x1ec
+<7>[    2.294034] (0)[0:swapper/0][PTP] BTS         = 0x6d7
+<7>[    2.294043] (0)[0:swapper/0][PTP] FREQPCT0    = 108
+<7>[    2.294051] (0)[0:swapper/0][PTP] FREQPCT1    = 99
+<7>[    2.294060] (0)[0:swapper/0][PTP] FREQPCT2    = 86
+<7>[    2.294068] (0)[0:swapper/0][PTP] FREQPCT3    = 0
+<7>[    2.294077] (0)[0:swapper/0][PTP] FREQPCT4    = 0
+<7>[    2.294085] (0)[0:swapper/0][PTP] FREQPCT5    = 0
+<7>[    2.294093] (0)[0:swapper/0][PTP] FREQPCT6    = 0
+<7>[    2.294102] (0)[0:swapper/0][PTP] FREQPCT7    = 0
+<7>[    2.294110] (0)[0:swapper/0][PTP] PTPCHKSHIFT = 103
+<5>[    2.297959] (2)[55:bat_thread_kthr][Power/BatMeter] [oam_run] 10,60,0,17,0,17,16,0
+<5>[    2.297978] (2)[55:bat_thread_kthr][Power/BatMeter] [oam_total_s] 84,84,84,84,84,83,83,84,84,84
+<5>[    2.297996] (2)[55:bat_thread_kthr][Power/BatMeter] [oam_init_inf] 3886, 27, 84, 16, 3974, 25
+<5>[    2.298015] (2)[55:bat_thread_kthr][Power/BatMeter] [oam_run_inf] 3967, 3974, 3844, 6132, 6132, 201, 201, 1, 1, 1300, 25, 16
+<6>[    2.298032] (0)[76:kworker/0:1][Power/BatMeter] [oam_result_inf] 16, 16, 17, 17, 16, 0
+<5>[    2.298043] (2)[55:bat_thread_kthr][[FH]] current freq:1040000 target freq:1300000
+<6>[    2.298052] (0)[76:kworker/0:1][[FH]] current freq:1040000 target freq:1300000
+<6>[    2.298065] (0)[76:kworker/0:1][[FH]] current dds(ARMPLL_CON1): 0xa0000
+<5>[    2.298075] (2)[55:bat_thread_kthr][[FH]] target dds: 0xc7ffb
+<6>[    2.298083] (0)[76:kworker/0:1][Power/Battery] [BATTERY] BATTERY_NOTIFY_CASE_0001_VCHARGER (0)
+<5>[    2.298093] (2)[55:bat_thread_kthr][[FH]] EN: mt_fh_hal_dvfs:
+<6>[    2.298101] (0)[76:kworker/0:1][Power/Battery] [BATTERY] BATTERY_NOTIFY_CASE_0002_VBATTEMP (0)
+<5>[    2.298112] (2)[55:bat_thread_kthr][Power/Battery] [BATTERY] BATTERY_NOTIFY_CASE_0002_VBATTEMP (0)
+<5>[    2.298139] (2)[55:bat_thread_kthr][Power/Battery] UI_SOC=(84), resetBatteryMeter=(0)
+<5>[    2.298353] (2)[55:bat_thread_kthr][Power/Battery] [BAT_thread]Cable out 
+<4>[    2.298361] (2)[55:bat_thread_kthr][MUSB] USB is ready for disconnect
+<5>[    2.298412] (2)[54:kworker/2:1][Power/Battery] [wireless_get_property] start
+<5>[    2.298424] (2)[54:kworker/2:1][Power/Battery] [wireless_get_property] data->WIRELESS_ONLINE 0
+<5>[    2.298450] (2)[54:kworker/2:1][Power/Battery] [wireless_get_property] start
+<5>[    2.298462] (2)[54:kworker/2:1][Power/Battery] [wireless_get_property] data->WIRELESS_ONLINE 0
+<6>[    2.313136] (1)[1:swapper/0]TuxOnIce 3.3 (http://tuxonice.net)
+<7>[    2.313583] (2)[2:kthreadd][2:2:kthreadd] fork [78:78:kthreadd] flag=0x800711
+<6>[    2.313763] (3)[1:swapper/0]android usb init android_usb
+<6>[    2.313779] (3)[1:swapper/0][USB] usb_composite_probe: driver->name = android_usb
+<7>[    2.313802] (3)[1:swapper/0][MUSB]musb_gadget_pullup 2280: is_on=0, softconnect=0 ++
+<7>[    2.313817] (3)[1:swapper/0][MUSB]usb_cable_connected 300: iddig_state = 1
+<6>[    2.313841] (3)[1:swapper/0][USB] android_init_functions: f->dev_name = f_ffs, f->name = ffs
+<6>[    2.313899] (3)[1:swapper/0]file system registered
+<6>[    2.313910] (3)[1:swapper/0][USB] android_init_functions: init ffs success!!
+<6>[    2.313927] (3)[1:swapper/0][USB] android_init_functions: f->dev_name = f_adb, f->name = adb
+<6>[    2.314007] (3)[1:swapper/0][USB] android_init_functions: init adb success!!
+<6>[    2.314020] (3)[1:swapper/0][USB] android_init_functions: f->dev_name = f_acm, f->name = acm
+<6>[    2.314236] (3)[1:swapper/0][USB] android_init_functions: init acm success!!
+<6>[    2.314256] (3)[1:swapper/0][USB] android_init_functions: f->dev_name = f_mtp, f->name = mtp
+<7>[    2.314354] (0)[2:kthreadd][2:2:kthreadd] fork [79:79:kthreadd] flag=0x800711
+<6>[    2.314444] (2)[1:swapper/0][USB] android_init_functions: init mtp success!!
+<6>[    2.314459] (2)[1:swapper/0][USB] android_init_functions: f->dev_name = f_ptp, f->name = ptp
+<6>[    2.314506] (2)[1:swapper/0][USB] android_init_functions: init ptp success!!
+<6>[    2.314520] (2)[1:swapper/0][USB] android_init_functions: f->dev_name = f_ecm, f->name = ecm
+<6>[    2.314568] (2)[1:swapper/0][USB] android_init_functions: init ecm success!!
+<6>[    2.314585] (2)[1:swapper/0][USB] android_init_functions: f->dev_name = f_eem, f->name = eem
+<6>[    2.314627] (2)[1:swapper/0][USB] android_init_functions: init eem success!!
+<6>[    2.314644] (2)[1:swapper/0][USB] android_init_functions: f->dev_name = f_gser, f->name = gser
+<6>[    2.314686] (2)[1:swapper/0][USB] android_init_functions: init gser success!!
+<6>[    2.314703] (2)[1:swapper/0][USB] android_init_functions: f->dev_name = f_rndis, f->name = rndis
+<6>[    2.314745] (2)[1:swapper/0][USB] android_init_functions: init rndis success!!
+<6>[    2.314771] (2)[1:swapper/0][USB] android_init_functions: f->dev_name = f_mass_storage, f->name = mass_storage
+<7>[    2.314912] (3)[2:kthreadd][2:2:kthreadd] fork [80:80:kthreadd] flag=0x800711
+<6>[    2.314959] (1)[1:swapper/0] gadget: Mass Storage Function, version: 2009/09/11
+<6>[    2.314972] (1)[1:swapper/0] gadget: Number of LUNs=2
+<6>[    2.314985] (1)[1:swapper/0] lun0: LUN: removable file: (no medium)
+<6>[    2.314997] (1)[1:swapper/0] lun1: LUN: removable file: (no medium)
+<6>[    2.315021] (1)[1:swapper/0][USB] android_init_functions: init mass_storage success!!
+<6>[    2.315041] (1)[1:swapper/0][USB] android_init_functions: f->dev_name = f_accessory, f->name = accessory
+<6>[    2.315127] (1)[1:swapper/0][USB] android_init_functions: init accessory success!!
+<6>[    2.315143] (1)[1:swapper/0][USB] android_init_functions: f->dev_name = f_audio_source, f->name = audio_source
+<6>[    2.315192] (1)[1:swapper/0][USB] android_init_functions: init audio_source success!!
+<6>[    2.315218] (1)[1:swapper/0] gadget: android_usb ready
+<7>[    2.315229] (1)[1:swapper/0][MUSB]musb_gadget_start 2494: musb_gadget_start
+<6>[    2.315242] (1)[1:swapper/0]musb-hdrc musb-hdrc.0: MUSB HDRC host driver
+<6>[    2.315273] (1)[1:swapper/0]musb-hdrc musb-hdrc.0: new USB bus registered, assigned bus number 1
+<6>[    2.315599] (1)[1:swapper/0]hub 1-0:1.0: USB hub found
+<6>[    2.315619] (1)[1:swapper/0]hub 1-0:1.0: 1 port detected
+<7>[    2.315643] (1)[1:swapper/0][MUSB]musb_hub_control 383: try to call musb_start in virthub
+<6>[    2.315874] (1)[1:swapper/0]mt-rtc mt-rtc: setting system clock to 2022-01-01 00:01:23 UTC (1640995283)
+<1>[    2.315892] (1)[1:swapper/0][LMK]total_low_ratio[2] - totalram_pages[248496] - totalhigh_pages[123392]
+<4>[    2.317063] (1)[1:swapper/0]wd api_size=18
+<4>[    2.317565] (1)[1:swapper/0]p[1]=c0398554
+<4>[    2.318077] (1)[1:swapper/0]p[2]=c0398524
+<4>[    2.318567] (1)[1:swapper/0]p[3]=c0398508
+<4>[    2.319066] (1)[1:swapper/0]p[4]=c03984ec
+<4>[    2.319565] (1)[1:swapper/0]p[5]=c03984a8
+<4>[    2.320064] (1)[1:swapper/0]p[6]=c0398474
+<4>[    2.320563] (1)[1:swapper/0]p[7]=c0398454
+<4>[    2.321062] (1)[1:swapper/0]p[8]=c0398490
+<4>[    2.321561] (1)[1:swapper/0]p[9]=c0398434
+<4>[    2.322060] (1)[1:swapper/0]p[10]=c039841c
+<4>[    2.322569] (1)[1:swapper/0]p[11]=c0398408
+<4>[    2.323079] (1)[1:swapper/0]p[12]=c03983f4
+<4>[    2.323589] (1)[1:swapper/0]p[13]=c03983e0
+<4>[    2.324098] (1)[1:swapper/0]p[14]=c03983cc
+<4>[    2.324608] (1)[1:swapper/0]p[15]=c0398600
+<4>[    2.325118] (1)[1:swapper/0]p[16]=c0398590
+<4>[    2.325627] (1)[1:swapper/0]p[17]=c039856c
+<4>[    2.326136] (1)[1:swapper/0]wd_api init ok
+<7>[    2.326706] (2)[2:kthreadd][2:2:kthreadd] fork [81:81:kthreadd] flag=0x800711
+<4>[    2.326752] (0)[1:swapper/0][wdk]bind thread[81] to cpu[0]
+<7>[    2.327477] (1)[2:kthreadd][2:2:kthreadd] fork [82:82:kthreadd] flag=0x800711
+<4>[    2.327520] (3)[1:swapper/0][wdk]bind thread[82] to cpu[1]
+<4>[    2.327899] (0)[0:swapper/0][printk_delayed:start]
+<4>[    2.327910] (0)[0:swapper/0][WDK], local_bit:0x0, cpu:0,RT[2327458153]
+<4>[    2.327916] (0)[0:swapper/0][WDK], local_bit:0x1, cpu:0, check bit0x:f,RT[2327462076]
+<4>[    2.327923] (0)[0:swapper/0][thread:81][RT:2327467922] 2022-01-01 00:01:23.511617 UTC; android time 2022-01-01 00:01:23.511617
+<4>[    2.327932] (0)[0:swapper/0][printk_delayed:done]
+<7>[    2.332661] (0)[2:kthreadd][2:2:kthreadd] fork [83:83:kthreadd] flag=0x800711
+<4>[    2.332702] (2)[1:swapper/0][wdk]bind thread[83] to cpu[2]
+<7>[    2.333419] (3)[2:kthreadd][2:2:kthreadd] fork [84:84:kthreadd] flag=0x800711
+<4>[    2.333459] (1)[1:swapper/0][wdk]bind thread[84] to cpu[3]
+<4>[    2.334136] (1)[1:swapper/0][WDK] WDT start kicker  done
+<4>[    2.334795] (1)[1:swapper/0][WDK] fwq start_kicker_thread_with_default_setting done
+<4>[    2.335767] (1)[1:swapper/0][WDK] Initialize proc
+<4>[    2.336349] (1)[1:swapper/0][cpu_ntf] <39>c06e2fe4 (wk_cpu_callback)
+<4>[    2.337136] (1)[1:swapper/0][WDK] init_wk done
+<5>[    2.337724] (1)[1:swapper/0][Power/RTC] RTC_IRQ_EN = 0x0, RTC_PDN1 = 0x0
+<4>[    2.337891] (2)[0:swapper/2][printk_delayed:start]
+<4>[    2.337899] (3)[0:swapper/3][WDK], local_bit:0x0, cpu:2,RT[2333396922]
+<4>[    2.337906] (3)[0:swapper/3][WDK], local_bit:0x4, cpu:2, check bit0x:f,RT[2333400076]
+<4>[    2.337912] (3)[0:swapper/3][thread:83][RT:2333404076] 2022-01-01 00:01:23.517555 UTC; android time 2022-01-01 00:01:23.517555
+<4>[    2.337923] (2)[0:swapper/2][WDK], local_bit:0x0, cpu:3,RT[2334150076]
+<4>[    2.337929] (2)[0:swapper/2][WDK], local_bit:0x8, cpu:3, check bit0x:f,RT[2334153230]
+<4>[    2.337935] (2)[0:swapper/2][thread:84][RT:2334157076] 2022-01-01 00:01:23.518308 UTC; android time 2022-01-01 00:01:23.518308
+<4>[    2.337946] (3)[0:swapper/3][WDK], local_bit:0x0, cpu:3,RT[2334150076]
+<4>[    2.337952] (3)[0:swapper/3][WDK], local_bit:0x8, cpu:3, check bit0x:f,RT[2334153230]
+<4>[    2.337958] (3)[0:swapper/3][thread:84][RT:2334157076] 2022-01-01 00:01:23.518308 UTC; android time 2022-01-01 00:01:23.518308
+<4>[    2.337967] (2)[0:swapper/2][printk_delayed:done]
+<4>[    2.337973] (3)[0:swapper/3][printk_delayed:done]
+<4>[    2.349966] (1)[1:swapper/0][printk_delayed:start]
+<4>[    2.350557] (1)[1:swapper/0][WDK], local_bit:0x0, cpu:1,RT[2332624691]
+<4>[    2.350563] (1)[1:swapper/0][WDK], local_bit:0x2, cpu:1, check bit0x:f,RT[2332628460]
+<4>[    2.350570] (1)[1:swapper/0][thread:82][RT:2332632460] 2022-01-01 00:01:23.516783 UTC; android time 2022-01-01 00:01:23.516783
+<4>[    2.353774] (1)[1:swapper/0][printk_delayed:done]
+<5>[    2.354367] (1)[1:swapper/0][Power/RTC] There is Crystal
+<3>[    2.357836] (1)[1:swapper/0]ram_console: create last_kmsg2 ok.
+<3>[    2.358569] (1)[1:swapper/0]ram console old log is null!
+<5>[    2.359229] (1)[1:swapper/0][DEVAPC] [DEVAPC] module init. 
+<5>[    2.360079] (1)[1:swapper/0][DEVAPC] [DEVAPC] module probe. 
+<4>[    2.361003] (1)[1:swapper/0][HIB/SwSuspHlper] register func(0:0xc054c214) with device NULL
+<6>[    2.362088] (1)[1:swapper/0]ALSA device list:
+<6>[    2.362097] (1)[1:swapper/0]  No soundcards found.
+<4>[    2.362295] (1)[1:swapper/0]SLEEP_EN = 0x1
+<5>[    2.362817] (1)[1:swapper/0]Linux default SW Flow Control
+<4>[    2.363542] (0)[1:swapper/0][HIB/TOI] [try_to_open_resume_device()]skip scanning for image...
+<4>[    2.364643] (0)[1:swapper/0]TuxOnIce: Can't translate "" into a device id yet.
+<6>[    2.365537] (0)[1:swapper/0]TuxOnIce: No matching enabled allocator found. Resuming disabled.
+<6>[    2.365727] (0)[1:swapper/0]Freeing init memory: 220K
+<4>[    2.365740] (0)[1:swapper/0]BOOTPROF:      2365.735307:Kernel_init_done
+<7>[    2.366899] (1)[1:init][exec] /init(3)
+<7>[    2.368761] (1)[23:kworker/1:1]release_one_tty: grab tty(ttyMT0/df3c0000)'s work df3c00c8 before free it
+<5>[    2.369684] (1)[1:init]init: serial number=0123456789ABCDEF
+<6>[    2.370383] (1)[1:init]init: PropSet [ro.boot.serialno:0123456789ABCDEF] Start>>
+<6>[    2.370419] (1)[1:init]init: PropSet [ro.boot.serialno:0123456789ABCDEF] Done
+<6>[    2.370437] (1)[1:init]init: PropSet [ro.serialno:0123456789ABCDEF] Start>>
+<6>[    2.370462] (1)[1:init]init: PropSet [ro.serialno:0123456789ABCDEF] Done
+<6>[    2.370479] (1)[1:init]init: PropSet [ro.bootmode:unknown] Start>>
+<6>[    2.370502] (1)[1:init]init: PropSet [ro.bootmode:unknown] Done
+<6>[    2.370518] (1)[1:init]init: PropSet [ro.baseband:unknown] Start>>
+<6>[    2.370542] (1)[1:init]init: PropSet [ro.baseband:unknown] Done
+<6>[    2.370558] (1)[1:init]init: PropSet [ro.bootloader:unknown] Start>>
+<6>[    2.370581] (1)[1:init]init: PropSet [ro.bootloader:unknown] Done
+<6>[    2.370600] (1)[1:init]init: PropSet [ro.hardware:mt6582] Start>>
+<6>[    2.370623] (1)[1:init]init: PropSet [ro.hardware:mt6582] Done
+<6>[    2.370641] (1)[1:init]init: PropSet [ro.revision:0] Start>>
+<6>[    2.370665] (1)[1:init]init: PropSet [ro.revision:0] Done
+<6>[    2.370680] (1)[1:init]init: PropSet [ro.factorytest:0] Start>>
+<6>[    2.370704] (1)[1:init]init: PropSet [ro.factorytest:0] Done
+<6>[    2.370755] (1)[1:init]init: loading selinux policy
+<7>[    2.375611] (1)[1:init]SELinux: 2048 avtab hash slots, 9723 rules.
+<7>[    2.380384] (1)[1:init]SELinux: 2048 avtab hash slots, 9723 rules.
+<7>[    2.380423] (1)[1:init]SELinux:  1 users, 2 roles, 1104 types, 1 bools, 1 sens, 1024 cats
+<7>[    2.380441] (1)[1:init]SELinux:  84 classes, 9723 rules
+<7>[    2.382851] (1)[1:init]SELinux:  Completing initialization.
+<7>[    2.382867] (1)[1:init]SELinux:  Setting up existing superblocks.
+<7>[    2.382902] (1)[1:init]SELinux: initialized (dev sysfs, type sysfs), uses genfs_contexts
+<7>[    2.382936] (1)[1:init]SELinux: initialized (dev rootfs, type rootfs), uses genfs_contexts
+<7>[    2.383019] (1)[1:init]SELinux: initialized (dev bdev, type bdev), not configured for labeling
+<7>[    2.383039] (1)[1:init]SELinux: initialized (dev proc, type proc), uses genfs_contexts
+<7>[    2.383066] (1)[1:init]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[    2.383098] (1)[1:init]SELinux: initialized (dev sockfs, type sockfs), uses task SIDs
+<7>[    2.383119] (1)[1:init]SELinux: initialized (dev debugfs, type debugfs), uses genfs_contexts
+<7>[    2.383303] (1)[1:init]SELinux: initialized (dev pipefs, type pipefs), uses task SIDs
+<7>[    2.383320] (1)[1:init]SELinux: initialized (dev anon_inodefs, type anon_inodefs), not configured for labeling
+<7>[    2.383340] (1)[1:init]SELinux: initialized (dev devpts, type devpts), uses transition SIDs
+<7>[    2.383368] (1)[1:init]SELinux: initialized (dev selinuxfs, type selinuxfs), uses genfs_contexts
+<7>[    2.383442] (1)[1:init]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[    2.383483] (1)[1:init]SELinux: initialized (dev sysfs, type sysfs), uses genfs_contexts
+<6>[    2.407934] (1)[23:kworker/1:1][Power/clkmgr] [clkmux_enable_op]: mux->name=MUX_USB20
+<7>[    2.407954] (1)[23:kworker/1:1]enable(1), count(1) res=0
+<7>[    2.407967] (1)[23:kworker/1:1][MUSB]musb_readb 121: [MUSB]:access musb_readb function when usb clock is off 0x60
+<6>[    2.407984] (1)[23:kworker/1:1][Power/clkmgr] [clkmux_disable_op]: mux->name=MUX_USB20
+<7>[    2.407999] (1)[23:kworker/1:1]enable(0), count(0) res=0
+<7>[    2.408011] (1)[23:kworker/1:1][MUSB]musb_hub_control 365: port status 00000100,devctl=0x98
+<7>[    2.586538] (0)[0:swapper/0][PTP] PTPINTSTS = 0x70000
+<7>[    2.586561] (0)[0:swapper/0][PTP] PTP_PTPEN = 0x2
+<7>[    2.586580] (0)[0:swapper/0][PTP] *(0x1100b240) = 0x25affc4
+<7>[    2.586598] (0)[0:swapper/0][PTP] *(0x1100b27c) = 0x249024d
+<7>[    2.586618] (0)[0:swapper/0][PTP] ptp_volt_0 = 0x4d
+<7>[    2.586636] (0)[0:swapper/0][PTP] ptp_volt_1 = 0x4c
+<7>[    2.586653] (0)[0:swapper/0][PTP] ptp_volt_2 = 0x49
+<7>[    2.586671] (0)[0:swapper/0][PTP] ptp_volt_3 = 0x48
+<7>[    2.586688] (0)[0:swapper/0][PTP] ptp_volt_4 = 0x48
+<7>[    2.586705] (0)[0:swapper/0][PTP] ptp_volt_5 = 0x48
+<7>[    2.586723] (0)[0:swapper/0][PTP] ptp_volt_6 = 0x48
+<7>[    2.586740] (0)[0:swapper/0][PTP] ptp_volt_7 = 0x48
+<7>[    2.586757] (0)[0:swapper/0][PTP] ptp_level = 0x0
+<7>[    2.586775] (0)[0:swapper/0][PTP] ISR : TEMPSPARE1 = 0x0
+<5>[    2.639069] (0)[1:init]type=1403 audit(1640995283.820:2): policy loaded auid=4294967295 ses=4294967295
+<4>[    2.640548] (0)[1:init]SELinux: Loaded policy from /sepolicy
+<6>[    2.664860] (0)[1:init]init: SELinux: Loaded property contexts from /property_contexts
+<6>[    2.664911] (0)[1:init]init: SELinux: security_setenforce(1)
+<5>[    2.665116] (0)[1:init]type=1404 audit(1640995283.840:3): enforcing=1 old_enforcing=0 auid=4294967295 ses=4294967295
+<7>[    3.157952] (0)[76:kworker/0:1]dbs_check_cpu: dbs_check_cpu_count = 19, jiffies = -29691
+<5>[    3.337950] (3)[55:bat_thread_kthr][Power/Battery] AvgVbat=(3847),bat_vol=(3841),AvgI=(13),I=(0),VChr=(132),AvgT=(25),T=(25),pre_SOC=(84),SOC=(84),ZCV=(3886)
+<5>[    3.339716] (3)[55:bat_thread_kthr][Power/Battery] [BATTERY] BATTERY_NOTIFY_CASE_0001_VCHARGER (0)
+<5>[    3.340830] (3)[55:bat_thread_kthr][Power/Battery] [BATTERY] BATTERY_NOTIFY_CASE_0002_VBATTEMP (0)
+<5>[    3.341982] (3)[75:kworker/3:1][Power/Battery] [wireless_get_property] start
+<5>[    3.342856] (3)[75:kworker/3:1][Power/Battery] [wireless_get_property] data->WIRELESS_ONLINE 0
+<5>[    3.343949] (3)[75:kworker/3:1][Power/Battery] [wireless_get_property] start
+<5>[    3.344822] (3)[75:kworker/3:1][Power/Battery] [wireless_get_property] data->WIRELESS_ONLINE 0
+<5>[    3.345923] (3)[55:bat_thread_kthr][Power/Battery] UI_SOC=(84), resetBatteryMeter=(0)
+<6>[    3.905591] (2)[1:init]init: property init
+<6>[    3.905668] (2)[1:init]init: PropSet [ro.secure:0] Start>>
+<6>[    3.905713] (2)[1:init]init: PropSet [ro.secure:0] Done
+<6>[    3.905729] (2)[1:init]init: PropSet [ro.allow.mock.location:0] Start>>
+<6>[    3.905755] (2)[1:init]init: PropSet [ro.allow.mock.location:0] Done
+<6>[    3.905772] (2)[1:init]init: PropSet [persist.mtk.aee.aed:on] Start>>
+<6>[    3.905797] (2)[1:init]init: PropSet [persist.mtk.aee.aed:on] Done
+<6>[    3.905812] (2)[1:init]init: PropSet [ro.debuggable:1] Start>>
+<6>[    3.905836] (2)[1:init]init: PropSet [ro.debuggable:1] Done
+<6>[    3.905851] (2)[1:init]init: PropSet [ro.adb.secure:0] Start>>
+<6>[    3.905875] (2)[1:init]init: PropSet [ro.adb.secure:0] Done
+<6>[    3.905897] (2)[1:init]init: PropSet [persist.sys.usb.config:mass_storage,adb] Start>>
+<6>[    3.905924] (2)[1:init]init: PropSet [persist.sys.usb.config:mass_storage,adb] Done
+<6>[    3.905942] (2)[1:init]init: PropSet [persist.service.acm.enable:0] Start>>
+<6>[    3.905968] (2)[1:init]init: PropSet [persist.service.acm.enable:0] Done
+<6>[    3.905983] (2)[1:init]init: PropSet [ro.mount.fs:EXT4] Start>>
+<6>[    3.906009] (2)[1:init]init: PropSet [ro.mount.fs:EXT4] Done
+<6>[    3.906025] (2)[1:init]init: PropSet [ro.persist.partition.support:no] Start>>
+<6>[    3.906051] (2)[1:init]init: PropSet [ro.persist.partition.support:no] Done
+<6>[    3.906066] (2)[1:init]init: PropSet [service.adb.root:1] Start>>
+<6>[    3.906092] (2)[1:init]init: PropSet [service.adb.root:1] Done
+<5>[    3.906186] (2)[1:init]init: [reading mem config file] Start
+<5>[    3.907030] (2)[1:init]init: [reading mem config file] done 994204 kB
+<6>[    3.907834] (2)[1:init]init: PropSet [ro.config.low_ram:false] Start>>
+<6>[    3.907864] (2)[1:init]init: PropSet [ro.config.low_ram:false] Done
+<6>[    3.907920] (2)[1:init]init: PropSet [ro.mtprof.disable:1] Start>>
+<6>[    3.907950] (2)[1:init]init: PropSet [ro.mtprof.disable:1] Done
+<6>[    3.907963] (2)[1:init]init: reading AEE config file
+<5>[    3.908014] (2)[1:init]init: <<Parsing /init.aee.customer.rc>>
+<6>[    3.908769] (2)[1:init]init: reading config file
+<5>[    3.909009] (2)[1:init]init: <<Parsing /init.rc>>
+<6>[    3.909607] (2)[1:init]init: found import '/init.usb.rc', adding to import list
+<6>[    3.909626] (2)[1:init]init: found import '/init.trace.rc', adding to import list
+<6>[    3.909645] (2)[1:init]init: found import '/FWUpgradeInit.rc', adding to import list
+<6>[    3.909663] (2)[1:init]init: found import 'init.xlog.rc', adding to import list
+<6>[    3.912002] (2)[1:init]init: importing '/init.usb.rc'
+<5>[    3.912127] (2)[1:init]init: <<Parsing /init.usb.rc>>
+<6>[    3.913417] (2)[1:init]init: importing '/init.trace.rc'
+<5>[    3.913477] (2)[1:init]init: <<Parsing /init.trace.rc>>
+<6>[    3.914185] (2)[1:init]init: importing '/FWUpgradeInit.rc'
+<5>[    3.914220] (2)[1:init]init: <<Parsing /FWUpgradeInit.rc>>
+<6>[    3.914916] (2)[1:init]init: importing 'init.xlog.rc'
+<5>[    3.914951] (2)[1:init]init: <<Parsing init.xlog.rc>>
+<5>[    3.915678] (2)[1:init]init: <<Parsing /init.project.rc>>
+<3>[    3.916428] (2)[1:init]init: /init.project.rc: 88: invalid command 'oneshot'
+<5>[    3.917412] (2)[1:init]init: <<Parsing /init.no_ssd.rc>>
+<5>[    3.918503] (2)[1:init]init: <<Parsing /init.modem.rc>>
+<3>[    3.919335] (2)[1:init]init: /init.modem.rc: 74: ignored duplicate definition of service 'md_minilog_util'
+<5>[    3.920685] (2)[1:init]init: processing action 0x5a318 (early-init)
+<4>[    3.921517] (2)[1:init]init (1): /proc/1/oom_adj is deprecated, please use /proc/1/oom_score_adj instead.
+<6>[    3.922751] (2)[1:init]init: command 'write' r=0
+<6>[    3.922986] (2)[1:init]init: command 'setcon' r=0
+<6>[    3.923165] (2)[1:init]init: computing context for service '/sbin/ueventd'
+<5>[    3.924727] (2)[1:init]init: starting 'ueventd'
+<7>[    3.925477] (2)[1:init][1:1:init] fork [85:85:init] flag=0x11
+<6>[    3.925584] (2)[1:init]init: PropSet [init.svc.ueventd:running] Start>>
+<6>[    3.925630] (2)[1:init]init: PropSet [init.svc.ueventd:running] Done
+<6>[    3.925650] (2)[1:init]init: command 'start' r=0
+<6>[    3.925873] (2)[1:init]init: command 'mkdir' r=0
+<5>[    3.925937] (2)[1:init]init: processing action 0x72eb8 (early-init)
+<7>[    3.926366] (0)[85:ueventd][exec] /sbin/ueventd(3)
+<6>[    3.926735] (2)[1:init]init: PropSet [y2.firmware.route:rockbox] Start>>
+<6>[    3.926772] (2)[1:init]init: PropSet [y2.firmware.route:rockbox] Done
+<6>[    3.926789] (2)[1:init]init: command 'setprop' r=0
+<5>[    3.926816] (2)[1:init]init: processing action 0x7f0c0 (early-init)
+<6>[    3.926871] (0)[85:ueventd]init: starting ueventd
+<6>[    3.927382] (0)[85:ueventd]init: /sys/ rule /sys/kernel/ccci modem_info
+<6>[    3.927405] (0)[85:ueventd]init: /sys/ rule /sys/kernel/ccci md1_postfix
+<6>[    3.927422] (0)[85:ueventd]init: /sys/ rule /sys/kernel/ccci md2_postfix
+<6>[    3.927456] (0)[85:ueventd]init: /sys/ rule /sys/devices/virtual/input/input* enable
+<6>[    3.927471] (0)[85:ueventd]init: /sys/ rule /sys/devices/virtual/input/input* poll_delay
+<6>[    3.927487] (0)[85:ueventd]init: /sys/ rule /sys/devices/virtual/usb_composite/* enable
+<6>[    3.927503] (0)[85:ueventd]init: /sys/ rule /sys/devices/platform/leds-mt65xx/leds/green delay_on
+<6>[    3.927520] (0)[85:ueventd]init: /sys/ rule /sys/devices/platform/leds-mt65xx/leds/green delay_off
+<6>[    3.927536] (0)[85:ueventd]init: /sys/ rule /sys/devices/platform/leds-mt65xx/leds/red delay_on
+<6>[    3.927553] (0)[85:ueventd]init: /sys/ rule /sys/devices/platform/leds-mt65xx/leds/red delay_off
+<6>[    3.927569] (0)[85:ueventd]init: /sys/ rule /sys/devices/platform/leds-mt65xx/leds/blue delay_on
+<6>[    3.927585] (0)[85:ueventd]init: /sys/ rule /sys/devices/platform/leds-mt65xx/leds/blue delay_off
+<5>[    3.927617] (2)[1:init]init: processing action 0x81990 (wait_for_coldboot_done)
+<6>[    3.927943] (0)[76:kworker/0:1][TO] 00, dvfs kworker, 100 ms, +180 ms
+<6>[    3.928561] (2)[1:init]init: wait for /dev/.coldboot_done
+<5>[    3.944768] (0)[85:ueventd]type=1400 audit(1640995285.120:4): avc:  denied  { create } for  pid=85 comm="ueventd" name="random" scontext=u:r:init:s0 tcontext=u:object_r:random_device:s0 tclass=chr_file
+<5>[    3.947056] (0)[85:ueventd]type=1400 audit(1640995285.120:5): avc:  denied  { setattr } for  pid=85 comm="ueventd" name="random" dev="tmpfs" ino=42 scontext=u:r:init:s0 tcontext=u:object_r:random_device:s0 tclass=chr_file
+<5>[    3.949858] (0)[85:ueventd]type=1400 audit(1640995285.130:6): avc:  denied  { create } for  pid=85 comm="ueventd" name="urandom" scontext=u:r:init:s0 tcontext=u:object_r:urandom_device:s0 tclass=chr_file
+<5>[    3.952167] (0)[85:ueventd]type=1400 audit(1640995285.130:7): avc:  denied  { setattr } for  pid=85 comm="ueventd" name="urandom" dev="tmpfs" ino=43 scontext=u:r:init:s0 tcontext=u:object_r:urandom_device:s0 tclass=chr_file
+<5>[    3.959147] (0)[85:ueventd]type=1400 audit(1640995285.140:8): avc:  denied  { setattr } for  pid=85 comm="ueventd" name="pmt" dev="tmpfs" ino=44 scontext=u:r:init:s0 tcontext=u:object_r:device:s0 tclass=chr_file
+<5>[    3.961885] (0)[85:ueventd]type=1400 audit(1640995285.140:9): avc:  denied  { create } for  pid=85 comm="ueventd" name="ppp" scontext=u:r:init:s0 tcontext=u:object_r:ppp_device:s0 tclass=chr_file
+<5>[    3.964109] (0)[85:ueventd]type=1400 audit(1640995285.140:10): avc:  denied  { setattr } for  pid=85 comm="ueventd" name="ppp" dev="tmpfs" ino=45 scontext=u:r:init:s0 tcontext=u:object_r:ppp_device:s0 tclass=chr_file
+<6>[    3.998845] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input1/enable 0 1004 0660
+<6>[    3.999088] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input1/poll_delay 0 1004 0660
+<6>[    3.999395] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input1/event1/enable 0 1004 0660
+<6>[    3.999524] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input1/event1/poll_delay 0 1004 0660
+<6>[    4.000222] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input2/enable 0 1004 0660
+<6>[    4.000339] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input2/poll_delay 0 1004 0660
+<6>[    4.000590] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input2/event2/enable 0 1004 0660
+<6>[    4.000713] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input2/event2/poll_delay 0 1004 0660
+<6>[    4.001290] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input2/mouse0/enable 0 1004 0660
+<6>[    4.001413] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input2/mouse0/poll_delay 0 1004 0660
+<6>[    4.002046] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input3/enable 0 1004 0660
+<6>[    4.002157] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input3/poll_delay 0 1004 0660
+<6>[    4.002403] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input3/event3/enable 0 1004 0660
+<6>[    4.002525] (0)[85:ueventd]init: fixup /sys/devices/virtual/input/input3/event3/poll_delay 0 1004 0660
+<6>[    4.026426] (0)[85:ueventd]init: adding platform device CLK (/devices/platform/CLK)
+<6>[    4.026554] (0)[85:ueventd]init: adding platform device masp (/devices/platform/masp)
+<6>[    4.026671] (0)[85:ueventd]init: adding platform device uibc (/devices/platform/uibc)
+<6>[    4.027187] (0)[85:ueventd]init: adding platform device Accdet_Driver (/devices/platform/Accdet_Driver)
+<6>[    4.027309] (0)[85:ueventd]init: adding platform device mtk_jpeg.0 (/devices/platform/mtk_jpeg.0)
+<6>[    4.027433] (0)[85:ueventd]init: adding platform device mtk_vibrator (/devices/platform/mtk_vibrator)
+<6>[    4.027552] (0)[85:ueventd]init: adding platform device MTK_SMI.0 (/devices/platform/MTK_SMI.0)
+<6>[    4.027672] (0)[85:ueventd]init: adding platform device mtkfb_vsync.0 (/devices/platform/mtkfb_vsync.0)
+<6>[    4.027790] (0)[85:ueventd]init: adding platform device mt3326-gps (/devices/platform/mt3326-gps)
+<6>[    4.027937] (0)[85:ueventd]init: adding platform device mtk_btif (/devices/platform/mtk_btif)
+<6>[    4.028065] (0)[85:ueventd]init: adding platform device hid-keyboard (/devices/platform/hid-keyboard)
+<6>[    4.028657] (0)[85:ueventd]init: adding platform device M4U_device.0 (/devices/platform/M4U_device.0)
+<6>[    4.028776] (0)[85:ueventd]init: adding platform device image_sensor_bus2 (/devices/platform/image_sensor_bus2)
+<6>[    4.028898] (0)[85:ueventd]init: adding platform device battery_meter (/devices/platform/battery_meter)
+<6>[    4.029028] (0)[85:ueventd]init: adding platform device image_sensor (/devices/platform/image_sensor)
+<6>[    4.029144] (0)[85:ueventd]init: adding platform device alarmtimer (/devices/platform/alarmtimer)
+<6>[    4.029261] (0)[85:ueventd]init: adding platform device mt-cpufreq (/devices/platform/mt-cpufreq)
+<6>[    4.029378] (0)[85:ueventd]init: adding platform device mt-i2c.0 (/devices/platform/mt-i2c.0)
+<6>[    4.029794] (0)[85:ueventd]init: adding platform device mt-i2c.1 (/devices/platform/mt-i2c.1)
+<6>[    4.030428] (0)[85:ueventd]init: adding platform device mt-i2c.2 (/devices/platform/mt-i2c.2)
+<6>[    4.030647] (0)[85:ueventd]init: adding platform device sim-switch (/devices/platform/sim-switch)
+<6>[    4.030767] (0)[85:ueventd]init: adding platform device leds-mt65xx (/devices/platform/leds-mt65xx)
+<6>[    4.031014] (0)[85:ueventd]init: adding platform device dummy_eeprom.0 (/devices/platform/dummy_eeprom.0)
+<6>[    4.031136] (0)[85:ueventd]init: adding platform device mali-utgard.0 (/devices/platform/mali-utgard.0)
+<6>[    4.031652] (0)[85:ueventd]init: adding platform device mt-pwm.0 (/devices/platform/mt-pwm.0)
+<6>[    4.031771] (0)[85:ueventd]init: adding platform device mt-spi.0 (/devices/platform/mt-spi.0)
+<6>[    4.032143] (0)[85:ueventd]init: adding platform device eemcs-helper.0 (/devices/platform/eemcs-helper.0)
+<6>[    4.032264] (0)[85:ueventd]init: adding platform device lens_actuator0 (/devices/platform/lens_actuator0)
+<6>[    4.032380] (0)[85:ueventd]init: adding platform device lens_actuator1 (/devices/platform/lens_actuator1)
+<6>[    4.032496] (0)[85:ueventd]init: adding platform device lens_actuator2 (/devices/platform/lens_actuator2)
+<6>[    4.032612] (0)[85:ueventd]init: adding platform device lens_actuator3 (/devices/platform/lens_actuator3)
+<6>[    4.032728] (0)[85:ueventd]init: adding platform device lens_actuator4 (/devices/platform/lens_actuator4)
+<6>[    4.032847] (0)[85:ueventd]init: adding platform device lens_actuator5 (/devices/platform/lens_actuator5)
+<6>[    4.032961] (0)[85:ueventd]init: adding platform device lens_actuator6 (/devices/platform/lens_actuator6)
+<6>[    4.033078] (0)[85:ueventd]init: adding platform device lens_actuator7 (/devices/platform/lens_actuator7)
+<6>[    4.033194] (0)[85:ueventd]init: adding platform device fiq_debugger (/devices/platform/fiq_debugger)
+<6>[    4.033325] (0)[85:ueventd]init: adding platform device ccci-helper.0 (/devices/platform/ccci-helper.0)
+<6>[    4.033447] (0)[85:ueventd]init: adding platform device devapc (/devices/platform/devapc)
+<6>[    4.033564] (0)[85:ueventd]init: adding platform device mt-auxadc (/devices/platform/mt-auxadc)
+<6>[    4.033712] (0)[85:ueventd]init: adding platform device mt-gpio (/devices/platform/mt-gpio)
+<6>[    4.033830] (0)[85:ueventd]init: adding platform device mt-pmic (/devices/platform/mt-pmic)
+<6>[    4.033982] (0)[85:ueventd]init: adding platform device mt-wifi (/devices/platform/mt-wifi)
+<6>[    4.034102] (0)[85:ueventd]init: adding platform device mt-i2cd.0 (/devices/platform/mt-i2cd.0)
+<6>[    4.034219] (0)[85:ueventd]init: adding platform device mtk-kpd (/devices/platform/mtk-kpd)
+<6>[    4.035437] (0)[85:ueventd]init: adding platform device mtk-tpd (/devices/platform/mtk-tpd)
+<6>[    4.035561] (0)[85:ueventd]init: adding platform device mtkfb.0 (/devices/platform/mtkfb.0)
+<6>[    4.036394] (0)[85:ueventd]init: adding platform device mt-ptp (/devices/platform/mt-ptp)
+<6>[    4.036515] (0)[85:ueventd]init: adding platform device mt-rtc (/devices/platform/mt-rtc)
+<6>[    4.036961] (0)[85:ueventd]init: adding platform device mt6605 (/devices/platform/mt6605)
+<6>[    4.037080] (0)[85:ueventd]init: adding platform device pmic_mt6323 (/devices/platform/pmic_mt6323)
+<6>[    4.037202] (0)[85:ueventd]init: adding platform device AudDrv_driver_device.0 (/devices/platform/AudDrv_driver_device.0)
+<6>[    4.037320] (0)[85:ueventd]init: adding platform device mt_usb (/devices/platform/mt_usb)
+<6>[    4.040872] (0)[85:ueventd]init: adding platform device USB_ACM_Temp_Driver (/devices/platform/USB_ACM_Temp_Driver)
+<6>[    4.040997] (0)[85:ueventd]init: adding platform device dummy_char.0 (/devices/platform/dummy_char.0)
+<6>[    4.041122] (0)[85:ueventd]init: adding platform device mtk-spm-mcdi (/devices/platform/mtk-spm-mcdi)
+<6>[    4.041240] (0)[85:ueventd]init: adding platform device swsusp-helper (/devices/platform/swsusp-helper)
+<6>[    4.041358] (0)[85:ueventd]init: adding platform device battery (/devices/platform/battery)
+<5>[    4.041735] (0)[85:ueventd][Power/Battery] [wireless_get_property] start
+<5>[    4.042569] (0)[85:ueventd][Power/Battery] [wireless_get_property] data->WIRELESS_ONLINE 0
+<6>[    4.043915] (0)[85:ueventd]init: adding platform device dbg_reg_dump.0 (/devices/platform/dbg_reg_dump.0)
+<6>[    4.044035] (0)[85:ueventd]init: adding platform device CAM_CAL_DRV.0 (/devices/platform/CAM_CAL_DRV.0)
+<6>[    4.044154] (0)[85:ueventd]init: adding platform device camera-isp.0 (/devices/platform/camera-isp.0)
+<6>[    4.044277] (0)[85:ueventd]init: adding platform device mtk-wdt.0 (/devices/platform/mtk-wdt.0)
+<6>[    4.044396] (0)[85:ueventd]init: adding platform device mtk-msdc.0 (/devices/platform/mtk-msdc.0)
+<6>[    4.044908] (0)[85:ueventd]init: found platform device mtk-msdc.0
+<6>[    4.045959] (0)[85:ueventd]init: found platform device mtk-msdc.0
+<6>[    4.047098] (0)[85:ueventd]init: found platform device mtk-msdc.0
+<6>[    4.048546] (0)[85:ueventd]init: found platform device mtk-msdc.0
+<6>[    4.049652] (0)[85:ueventd]init: found platform device mtk-msdc.0
+<6>[    4.050730] (0)[85:ueventd]init: found platform device mtk-msdc.0
+<6>[    4.051787] (0)[85:ueventd]init: found platform device mtk-msdc.0
+<6>[    4.052850] (0)[85:ueventd]init: found platform device mtk-msdc.0
+<6>[    4.053922] (0)[85:ueventd]init: found platform device mtk-msdc.0
+<6>[    4.055088] (0)[85:ueventd]init: found platform device mtk-msdc.0
+<6>[    4.056016] (0)[85:ueventd]init: found platform device mtk-msdc.0
+<6>[    4.056906] (0)[85:ueventd]init: adding platform device mtk-msdc.1 (/devices/platform/mtk-msdc.1)
+<6>[    4.057420] (0)[85:ueventd]init: found platform device mtk-msdc.1
+<6>[    4.058211] (0)[85:ueventd]init: found platform device mtk-msdc.1
+<6>[    4.059386] (0)[85:ueventd]init: adding platform device mtk-thermal (/devices/platform/mtk-thermal)
+<6>[    4.059510] (0)[85:ueventd]init: adding platform device AudioMTKBTCVSD.0 (/devices/platform/AudioMTKBTCVSD.0)
+<6>[    4.059633] (0)[85:ueventd]init: adding platform device kd_camera_flashlight.0 (/devices/platform/kd_camera_flashlight.0)
+<6>[    4.059750] (0)[85:ueventd]init: adding platform device ion-drv.0 (/devices/platform/ion-drv.0)
+<6>[    4.059869] (0)[85:ueventd]init: adding platform device regulatory.0 (/devices/platform/regulatory.0)
+<6>[    4.059991] (0)[85:ueventd]init: adding platform device camera-sysram.0 (/devices/platform/camera-sysram.0)
+<6>[    4.060108] (0)[85:ueventd]init: adding platform device mtk-therm-mon (/devices/platform/mtk-therm-mon)
+<6>[    4.060226] (0)[85:ueventd]init: adding platform device mtk-uart.0 (/devices/platform/mtk-uart.0)
+<6>[    4.060732] (0)[85:ueventd]init: adding platform device mtk-uart.1 (/devices/platform/mtk-uart.1)
+<6>[    4.061295] (0)[85:ueventd]init: adding platform device mtk-uart.2 (/devices/platform/mtk-uart.2)
+<6>[    4.061824] (0)[85:ueventd]init: adding platform device mtk-uart.3 (/devices/platform/mtk-uart.3)
+<6>[    4.062299] (0)[85:ueventd]init: adding platform device nop_usb_xceiv (/devices/platform/nop_usb_xceiv)
+<6>[    4.062421] (0)[85:ueventd]init: adding platform device mtk_almk.0 (/devices/platform/mtk_almk.0)
+<6>[    4.062542] (0)[85:ueventd]init: adding platform device lens_actuator (/devices/platform/lens_actuator)
+<6>[    4.062661] (0)[85:ueventd]init: adding platform device mt-battery (/devices/platform/mt-battery)
+<6>[    4.062781] (0)[85:ueventd]init: adding platform device mtk_disp.0 (/devices/platform/mtk_disp.0)
+<6>[    4.062900] (0)[85:ueventd]init: adding platform device camera-pipemgr (/devices/platform/camera-pipemgr)
+<6>[    4.063019] (0)[85:ueventd]init: adding platform device mt-freqhopping (/devices/platform/mt-freqhopping)
+<6>[    4.070016] (0)[1:init]init: command 'wait_for_coldboot_done' r=0
+<5>[    4.070057] (0)[1:init]init: processing action 0x819d8 (mix_hwrng_into_linux_rng)
+<3>[    4.071014] (0)[1:init]init: /dev/hw_random not found
+<6>[    4.071641] (0)[1:init]init: command 'mix_hwrng_into_linux_rng' r=0
+<5>[    4.071658] (0)[1:init]init: processing action 0x81a20 (keychord_init)
+<6>[    4.072478] (0)[1:init]init: command 'keychord_init' r=0
+<5>[    4.072506] (0)[1:init]init: processing action 0x81a68 (console_init)
+<4>[    4.073448] (0)[1:init]SLEEP_EN = 0x1
+<5>[    4.073916] (0)[1:init]Linux default SW Flow Control
+<7>[    4.075609] (0)[76:kworker/0:1]release_one_tty: grab tty(ttyMT0/dfb7c000)'s work dfb7c0c8 before free it
+<6>[    4.075670] (0)[1:init]init: command 'console_init' r=0
+<5>[    4.075700] (0)[1:init]init: processing action 0x5a230 (init)
+<6>[    4.076468] (0)[1:init]init: command 'write' r=0
+<5>[    4.076489] (0)[1:init]init: processing action 0x48cb0 (init)
+<6>[    4.077227] (0)[1:init]init: command 'sysclktz' r=0
+<6>[    4.077244] (0)[1:init]init: command 'loglevel' r=0
+<4>[    4.077309] (0)[1:init]BOOTPROF:      4077.302461:INIT: on init start
+<6>[    4.078914] (0)[1:init]init: command 'write' r=0
+<6>[    4.078952] (0)[1:init]init: command 'export' r=0
+<6>[    4.078972] (0)[1:init]init: command 'export' r=0
+<6>[    4.078988] (0)[1:init]init: command 'export' r=0
+<6>[    4.079004] (0)[1:init]init: command 'export' r=0
+<6>[    4.079021] (0)[1:init]init: command 'export' r=0
+<6>[    4.079036] (0)[1:init]init: command 'export' r=0
+<6>[    4.079053] (0)[1:init]init: command 'export' r=0
+<6>[    4.079069] (0)[1:init]init: command 'export' r=0
+<6>[    4.079085] (0)[1:init]init: command 'export' r=0
+<6>[    4.079101] (0)[1:init]init: command 'export' r=0
+<6>[    4.079190] (0)[1:init]init: command 'symlink' r=0
+<6>[    4.079236] (0)[1:init]init: command 'symlink' r=0
+<6>[    4.079279] (0)[1:init]init: command 'symlink' r=0
+<6>[    4.079424] (0)[1:init]init: command 'mkdir' r=0
+<5>[    4.079451] (0)[1:init]init: ro.crypto.state=''
+<7>[    4.148352] (1)[1:init]SELinux: initialized (dev cgroup, type cgroup), uses genfs_contexts
+<6>[    4.148479] (1)[1:init]init: command 'mount' r=0
+<6>[    4.148959] (1)[1:init]init: command 'mkdir' r=0
+<5>[    4.149012] (1)[1:init]init: ro.crypto.state=''
+<7>[    4.149814] (1)[1:init]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<6>[    4.149909] (1)[1:init]init: command 'mount' r=0
+<6>[    4.150282] (1)[1:init]init: command 'mkdir' r=0
+<5>[    4.150329] (1)[1:init]init: ro.crypto.state=''
+<6>[    4.151047] (1)[1:init][MNT_TAG] mount_fs, mount error -2
+<6>[    4.151073] (1)[1:init][MNT_TAG] do_kern_mount, vfs_kern_mount, mount_fs error
+<6>[    4.151110] (1)[1:init][MNT_TAG] do_new_mount, do_kern_mount error
+<6>[    4.151133] (1)[1:init][MNT_TAG] do_mount, do_new_mount: -2
+<6>[    4.151170] (1)[1:init]init: command 'mount' r=-1
+<6>[    4.151416] (1)[1:init]init: command 'write' r=0
+<6>[    4.151497] (1)[1:init]init: command 'chown' r=-2
+<6>[    4.151565] (1)[1:init]init: command 'chmod' r=-2
+<6>[    4.151889] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.152054] (1)[1:init]init: command 'write' r=0
+<6>[    4.152210] (1)[1:init]init: command 'write' r=0
+<6>[    4.152286] (1)[1:init]init: command 'chown' r=-2
+<6>[    4.152353] (1)[1:init]init: command 'chmod' r=-2
+<6>[    4.152667] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.152971] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.153335] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.153539] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.153740] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.153913] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.154171] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.154373] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.154590] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.154797] (1)[1:init]init: command 'mkdir' r=0
+<5>[    4.154839] (1)[1:init]init: ro.crypto.state=''
+<7>[    4.155613] (1)[1:init]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<6>[    4.155685] (1)[1:init]init: command 'mount' r=0
+<6>[    4.155947] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.156212] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.156567] (1)[1:init]init: command 'mkdir' r=0
+<5>[    4.156611] (1)[1:init]init: ro.crypto.state=''
+<7>[    4.157378] (1)[1:init]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<6>[    4.157447] (1)[1:init]init: command 'mount' r=0
+<6>[    4.157661] (1)[1:init]init: command 'mkdir' r=0
+<5>[    4.157703] (1)[1:init]init: ro.crypto.state=''
+<7>[    4.158508] (1)[1:init]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<6>[    4.158578] (1)[1:init]init: command 'mount' r=0
+<6>[    4.158771] (1)[1:init]init: command 'write' r=0
+<6>[    4.158851] (1)[1:init]init: command 'write' r=-2
+<6>[    4.158999] (1)[1:init]init: command 'write' r=0
+<6>[    4.159115] (1)[1:init]init: command 'write' r=0
+<6>[    4.159224] (1)[1:init]init: command 'write' r=0
+<6>[    4.159295] (1)[1:init]init: command 'write' r=-2
+<6>[    4.159396] (1)[1:init]init: command 'write' r=0
+<6>[    4.159502] (1)[1:init]init: command 'write' r=0
+<6>[    4.159610] (1)[1:init]init: command 'write' r=0
+<6>[    4.159731] (1)[1:init]init: command 'write' r=0
+<6>[    4.159930] (1)[1:init]init: command 'write' r=0
+<6>[    4.160095] (1)[1:init]init: command 'write' r=0
+<6>[    4.160214] (1)[1:init]init: command 'write' r=0
+<6>[    4.160325] (1)[1:init]init: command 'write' r=0
+<6>[    4.163832] (1)[1:init]init: command 'mkdir' r=0
+<5>[    4.163884] (1)[1:init]init: ro.crypto.state=''
+<7>[    4.228144] (2)[1:init]SELinux: initialized (dev cgroup, type cgroup), uses genfs_contexts
+<6>[    4.228240] (2)[1:init]init: command 'mount' r=0
+<6>[    4.228395] (2)[1:init]init: command 'chown' r=0
+<6>[    4.228558] (2)[1:init]init: command 'chown' r=0
+<6>[    4.228631] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.228717] (2)[1:init]init: command 'write' r=-22
+<6>[    4.228796] (2)[1:init]init: command 'write' r=0
+<6>[    4.228870] (2)[1:init]init: command 'write' r=0
+<6>[    4.229510] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.229598] (2)[1:init]init: command 'chown' r=0
+<6>[    4.229668] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.229743] (2)[1:init]init: command 'write' r=0
+<6>[    4.229822] (2)[1:init]init: command 'write' r=0
+<6>[    4.229899] (2)[1:init]init: command 'write' r=0
+<6>[    4.230606] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.230695] (2)[1:init]init: command 'chown' r=0
+<6>[    4.230767] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.230850] (2)[1:init]init: command 'write' r=0
+<6>[    4.230935] (2)[1:init]init: command 'write' r=0
+<6>[    4.231016] (2)[1:init]init: command 'write' r=0
+<6>[    4.231485] (2)[1:init]init: command 'chown' r=0
+<6>[    4.231853] (2)[1:init]init: command 'chown' r=0
+<6>[    4.231984] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.232045] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.232175] (2)[1:init]init: command 'chown' r=0
+<6>[    4.232301] (2)[1:init]init: command 'chmod' r=0
+<5>[    4.232338] (2)[1:init]init: processing action 0x78bb0 (init)
+<6>[    4.233073] (2)[1:init]init: PropSet [sys.usb.vid:0BB4] Start>>
+<6>[    4.233146] (2)[1:init]init: PropSet [sys.usb.vid:0BB4] Done
+<6>[    4.233177] (2)[1:init]init: command 'setprop' r=0
+<3>[    4.233214] (2)[1:init]init: using deprecated syntax for specifying property 'ro.serialno', use ${name} instead
+<6>[    4.234655] (2)[1:init]init: command 'write' r=0
+<3>[    4.234698] (2)[1:init]init: using deprecated syntax for specifying property 'sys.usb.vid', use ${name} instead
+<6>[    4.236080] (2)[1:init]init: command 'write' r=0
+<5>[    4.236117] (2)[1:init]init: processing action 0x7f0f0 (init)
+<6>[    4.237093] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.237316] (2)[1:init]init: command 'mkdir' r=0
+<5>[    4.237356] (2)[1:init]init: processing action 0x7fe70 (init)
+<6>[    4.238353] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.238595] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.238807] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.239025] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.239071] (2)[1:init]init: command 'export' r=0
+<6>[    4.239168] (2)[1:init]init: command 'symlink' r=0
+<6>[    4.239258] (2)[1:init]init: command 'symlink' r=0
+<6>[    4.239346] (2)[1:init]init: command 'symlink' r=0
+<5>[    4.239397] (2)[1:init]init: processing action 0x81ab0 (queue_fs_propety_triggers)
+<6>[    4.240424] (2)[1:init]init: command 'queue_fs_propety_triggers' r=0
+<5>[    4.240462] (2)[1:init]init: processing action 0x68438 (fs_property:ro.mount.fs=EXT4)
+<4>[    4.241530] (2)[1:init]BOOTPROF:      4241.517307:INIT:eMMC:Mount_START
+<6>[    4.242398] (2)[1:init]init: command 'write' r=0
+<7>[    4.242690] (2)[1:init][1:1:init] fork [86:86:init] flag=0x11
+<7>[    4.244036] (0)[86:e2fsck][exec] /sbin/e2fsck(3)
+<6>[    4.245928] (1)[67:mmcqd/0][BLOCK_TAG] mmcqd:67 Workload < 1%, duty 0, period 2592008846, req_cnt=0 
+<6>[    4.245968] (1)[67:mmcqd/0][BLOCK_TAG] mmcqd:67 Read Diversity=72696 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<7>[    4.251321] (0)[86:e2fsck][86:e2fsck] exit
+<7>[    4.251573] (0)[86:e2fsck][86:e2fsck] sig 17 to [1:init]
+<7>[    4.251941] (1)[1:init][1:1:init] fork [87:87:init] flag=0x11
+<7>[    4.252943] (3)[87:e2fsck][exec] /sbin/e2fsck(3)
+<7>[    4.347519] (2)[87:e2fsck][87:e2fsck] exit
+<7>[    4.347689] (2)[87:e2fsck][87:e2fsck] sig 17 to [1:init]
+<6>[    4.347778] (3)[1:init]init: command 'exec' r=0
+<5>[    4.347904] (3)[1:init]init: ro.crypto.state=''
+<7>[    4.351627] (3)[2:kthreadd][2:2:kthreadd] fork [88:88:kthreadd] flag=0x800711
+<7>[    4.351802] (0)[2:kthreadd][2:2:kthreadd] fork [89:89:kthreadd] flag=0x800711
+<7>[    4.352457] (3)[2:kthreadd][2:2:kthreadd] fork [90:90:kthreadd] flag=0x800711
+<6>[    4.352547] (1)[1:init]EXT4-fs (mmcblk0p5): mounted filesystem with ordered data mode. Opts: commit=1,noauto_da_alloc
+<7>[    4.352585] (1)[1:init]SELinux: initialized (dev mmcblk0p5, type ext4), uses xattr
+<6>[    4.352729] (1)[1:init]init: command 'mount' r=0
+<6>[    4.353555] (2)[1:init]init: command 'chown' r=0
+<6>[    4.353610] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.353993] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.355539] (2)[1:init]init: command 'chown' r=0
+<6>[    4.355586] (2)[1:init]init: command 'chmod' r=0
+<5>[    4.355637] (2)[1:init]init: ro.crypto.state=''
+<7>[    4.356294] (0)[2:kthreadd][2:2:kthreadd] fork [91:91:kthreadd] flag=0x800711
+<6>[    4.360343] (2)[1:init]EXT4-fs (mmcblk0p5): re-mounted. Opts: (null)
+<6>[    4.360653] (0)[1:init]init: command 'mount' r=0
+<7>[    4.360855] (0)[1:init][1:1:init] fork [92:92:init] flag=0x11
+<7>[    4.361452] (2)[92:e2fsck][exec] /sbin/e2fsck(3)
+<7>[    4.370754] (2)[92:e2fsck][92:e2fsck] exit
+<7>[    4.370872] (2)[92:e2fsck][92:e2fsck] sig 17 to [1:init]
+<7>[    4.371082] (3)[1:init][1:1:init] fork [93:93:init] flag=0x11
+<7>[    4.371642] (1)[93:e2fsck][exec] /sbin/e2fsck(3)
+<7>[    4.461589] (2)[93:e2fsck][93:e2fsck] exit
+<7>[    4.461755] (2)[93:e2fsck][93:e2fsck] sig 17 to [1:init]
+<6>[    4.461836] (3)[1:init]init: command 'exec' r=0
+<7>[    4.462052] (3)[1:init][1:1:init] fork [94:94:init] flag=0x11
+<7>[    4.462656] (1)[94:tune2fs][exec] /sbin/tune2fs(3)
+<7>[    4.464669] (2)[94:tune2fs][94:tune2fs] exit
+<7>[    4.464782] (2)[94:tune2fs][94:tune2fs] sig 17 to [1:init]
+<6>[    4.464849] (3)[1:init]init: command 'exec' r=0
+<7>[    4.465035] (3)[1:init][1:1:init] fork [95:95:init] flag=0x11
+<7>[    4.470115] (2)[95:ext4_resize][exec] /system/bin/ext4_resize(3)
+<7>[    4.484170] (2)[95:ext4_resize][95:ext4_resize] exit
+<7>[    4.484364] (2)[95:ext4_resize][95:ext4_resize] sig 17 to [1:init]
+<6>[    4.484442] (3)[1:init]init: command 'exec' r=0
+<4>[    4.484512] (3)[1:init][dumchar_open][init] will open /dev/block/mmcblk0 for misc!
+<5>[    4.485890] (2)[1:init]init: ro.crypto.state=''
+<7>[    4.488185] (3)[2:kthreadd][2:2:kthreadd] fork [96:96:kthreadd] flag=0x800711
+<7>[    4.488337] (0)[2:kthreadd][2:2:kthreadd] fork [97:97:kthreadd] flag=0x800711
+<6>[    4.488925] (2)[1:init]EXT4-fs (mmcblk0p7): mounted filesystem with ordered data mode. Opts: noauto_da_alloc,discard
+<7>[    4.488960] (2)[1:init]SELinux: initialized (dev mmcblk0p7, type ext4), uses xattr
+<4>[    4.489098] (2)[1:init][LK_ENV]get_env unlock_erase
+<4>[    4.489701] (2)[1:init][lk_env]cann't find unlock_erase
+<3>[    4.490364] (2)[1:init]init: unlock_erase stats = 
+<3>[    4.490958] (2)[1:init]init: There is not a sucessfully unlock erase(May be not excute unlock erase or excute fail).
+<6>[    4.492292] (2)[1:init]init: PropSet [ro.crypto.fs_type:ext4] Start>>
+<6>[    4.492331] (2)[1:init]init: PropSet [ro.crypto.fs_type:ext4] Done
+<6>[    4.492348] (2)[1:init]init: PropSet [ro.crypto.fs_real_blkdev:/emmc@usrdata] Start>>
+<6>[    4.492376] (2)[1:init]init: PropSet [ro.crypto.fs_real_blkdev:/emmc@usrdata] Done
+<6>[    4.492392] (2)[1:init]init: PropSet [ro.crypto.fs_mnt_point:/data] Start>>
+<6>[    4.492420] (2)[1:init]init: PropSet [ro.crypto.fs_mnt_point:/data] Done
+<6>[    4.492436] (2)[1:init]init: PropSet [ro.crypto.fs_options:noauto_da_alloc,discard] Start>>
+<6>[    4.492464] (2)[1:init]init: PropSet [ro.crypto.fs_options:noauto_da_alloc,discard] Done
+<6>[    4.492485] (2)[1:init]init: PropSet [ro.crypto.fs_flags:0x00000406] Start>>
+<6>[    4.492512] (2)[1:init]init: PropSet [ro.crypto.fs_flags:0x00000406] Done
+<7>[    4.492568] (2)[1:init][1:1:init] fork [98:98:init] flag=0x4111
+<7>[    4.494524] (2)[98:sh][exec] /system/bin/sh(3)
+<7>[    4.498595] (2)[98:sh][98:98:sh] fork [99:99:sh] flag=0x11
+<7>[    4.500705] (2)[99:rm][exec] /system/bin/rm(3)
+<7>[    4.506361] (2)[99:rm][99:rm] exit
+<7>[    4.506563] (2)[99:rm][99:rm] sig 17 to [98:sh]
+<7>[    4.506860] (3)[98:sh][98:sh] exit
+<7>[    4.506998] (3)[98:sh][98:sh] sig 17 to [1:init]
+<6>[    4.513204] (2)[1:init]init: PropSet [ro.crypto.state:unencrypted] Start>>
+<6>[    4.513247] (2)[1:init]init: PropSet [ro.crypto.state:unencrypted] Done
+<6>[    4.513314] (2)[1:init]init: command 'mount' r=0
+<7>[    4.513513] (2)[1:init][1:1:init] fork [100:100:init] flag=0x11
+<7>[    4.514083] (0)[100:e2fsck][exec] /sbin/e2fsck(3)
+<7>[    4.520895] (2)[100:e2fsck][100:e2fsck] exit
+<7>[    4.521015] (2)[100:e2fsck][100:e2fsck] sig 17 to [1:init]
+<7>[    4.521233] (3)[1:init][1:1:init] fork [101:101:init] flag=0x11
+<7>[    4.521800] (1)[101:e2fsck][exec] /sbin/e2fsck(3)
+<7>[    4.560476] (2)[101:e2fsck][101:e2fsck] exit
+<7>[    4.560628] (2)[101:e2fsck][101:e2fsck] sig 17 to [1:init]
+<6>[    4.560706] (3)[1:init]init: command 'exec' r=0
+<7>[    4.560922] (3)[1:init][1:1:init] fork [102:102:init] flag=0x11
+<7>[    4.561513] (1)[102:tune2fs][exec] /sbin/tune2fs(3)
+<7>[    4.563747] (2)[102:tune2fs][102:tune2fs] exit
+<7>[    4.563845] (2)[102:tune2fs][102:tune2fs] sig 17 to [1:init]
+<6>[    4.563913] (3)[1:init]init: command 'exec' r=0
+<5>[    4.563991] (3)[1:init]init: ro.crypto.state='unencrypted'
+<7>[    4.566170] (3)[2:kthreadd][2:2:kthreadd] fork [103:103:kthreadd] flag=0x800711
+<7>[    4.566311] (0)[2:kthreadd][2:2:kthreadd] fork [104:104:kthreadd] flag=0x800711
+<6>[    4.566903] (2)[1:init]EXT4-fs (mmcblk0p6): mounted filesystem with ordered data mode. Opts: noauto_da_alloc,discard
+<7>[    4.566936] (2)[1:init]SELinux: initialized (dev mmcblk0p6, type ext4), uses xattr
+<7>[    4.567037] (2)[1:init][1:1:init] fork [105:105:init] flag=0x4111
+<7>[    4.567490] (0)[105:sh][exec] /system/bin/sh(3)
+<7>[    4.570648] (2)[105:sh][105:105:sh] fork [106:106:sh] flag=0x11
+<7>[    4.571448] (0)[106:rm][exec] /system/bin/rm(3)
+<7>[    4.573991] (0)[106:rm][106:rm] exit
+<7>[    4.574180] (0)[106:rm][106:rm] sig 17 to [105:sh]
+<7>[    4.574480] (1)[105:sh][105:sh] exit
+<7>[    4.574619] (1)[105:sh][105:sh] sig 17 to [1:init]
+<6>[    4.574706] (2)[1:init]init: command 'mount' r=0
+<7>[    4.574901] (2)[1:init][1:1:init] fork [107:107:init] flag=0x11
+<7>[    4.575450] (0)[107:e2fsck][exec] /sbin/e2fsck(3)
+<7>[    4.576103] (0)[107:e2fsck][107:e2fsck] exit
+<7>[    4.576188] (0)[107:e2fsck][107:e2fsck] sig 17 to [1:init]
+<7>[    4.576386] (1)[1:init][1:1:init] fork [108:108:init] flag=0x11
+<7>[    4.576885] (3)[108:e2fsck][exec] /sbin/e2fsck(3)
+<7>[    4.577560] (3)[108:e2fsck][108:e2fsck] exit
+<7>[    4.577641] (3)[108:e2fsck][108:e2fsck] sig 17 to [1:init]
+<6>[    4.577714] (0)[1:init]init: command 'exec' r=0
+<5>[    4.577754] (0)[1:init]init: ro.crypto.state='unencrypted'
+<6>[    4.578520] (0)[1:init][MNT_TAG] lookup_bdev, kern_path error:-2
+<6>[    4.578533] (0)[1:init][MNT_TAG] blkdev_get_by_path, lookup_bdev error
+<6>[    4.578545] (0)[1:init][MNT_TAG] blkdev_get_by_path error: /emmc@custom
+<6>[    4.578556] (0)[1:init][MNT_TAG] mount_fs, mount error -2
+<6>[    4.578567] (0)[1:init][MNT_TAG] do_kern_mount, vfs_kern_mount, mount_fs error
+<6>[    4.578584] (0)[1:init][MNT_TAG] do_new_mount, do_kern_mount error
+<6>[    4.578594] (0)[1:init][MNT_TAG] do_mount, do_new_mount: -2
+<7>[    4.578740] (0)[1:init][1:1:init] fork [109:109:init] flag=0x11
+<7>[    4.580205] (2)[109:make_ext4fs][exec] /system/bin/make_ext4fs(3)
+<7>[    4.585896] (2)[109:make_ext4fs][109:make_ext4fs] exit
+<7>[    4.586074] (2)[109:make_ext4fs][109:make_ext4fs] sig 17 to [1:init]
+<6>[    4.586163] (3)[1:init]init: command 'mount' r=-1
+<4>[    4.586262] (3)[1:init]BOOTPROF:      4586.255307:INIT:eMMC:Mount_END
+<6>[    4.587087] (3)[1:init]init: command 'write' r=0
+<5>[    4.587114] (3)[1:init]init: processing action 0x68ac8 (fs)
+<6>[    4.587969] (0)[76:kworker/0:1][[FH]] EN: mt_fh_hal_dfs_armpll:
+<6>[    4.587984] (0)[76:kworker/0:1][[FH]] current freq:1300000 target freq:1040000
+<6>[    4.587996] (0)[76:kworker/0:1][[FH]] current dds(ARMPLL_CON1): 0xc8000
+<6>[    4.588010] (0)[76:kworker/0:1][[FH]] target dds: 0x9fffc
+<6>[    4.588020] (0)[76:kworker/0:1][[FH]] EN: mt_fh_hal_dvfs:
+<7>[    4.588616] (0)[2:kthreadd][2:2:kthreadd] fork [110:110:kthreadd] flag=0x800711
+<7>[    4.589276] (1)[1:init]ISO 9660 Extensions: Microsoft Joliet Level 3
+<7>[    4.589836] (3)[1:init]ISOFS: changing to secondary root
+<7>[    4.589955] (1)[1:init]SELinux: initialized (dev loop0, type iso9660), not configured for labeling
+<6>[    4.590038] (1)[1:init]init: command 'mount' r=0
+<5>[    4.590086] (1)[1:init]init: processing action 0x68b28 (post-fs)
+<5>[    4.590847] (1)[1:init]init: ro.crypto.state='unencrypted'
+<6>[    4.591608] (1)[1:init]init: command 'mount' r=0
+<6>[    4.591667] (1)[1:init]init: command 'chown' r=0
+<6>[    4.591740] (1)[1:init]init: command 'chown' r=0
+<6>[    4.591781] (1)[1:init]init: command 'chown' r=0
+<6>[    4.591816] (1)[1:init]init: command 'chmod' r=0
+<6>[    4.591851] (1)[1:init]init: command 'chmod' r=0
+<6>[    4.591887] (1)[1:init]init: command 'chmod' r=0
+<5>[    4.591911] (1)[1:init]init: ro.crypto.state='unencrypted'
+<6>[    4.592610] (1)[1:init]init: command 'mount' r=0
+<6>[    4.592723] (1)[1:init]init: command 'chown' r=0
+<6>[    4.592776] (1)[1:init]init: command 'chmod' r=0
+<6>[    4.593246] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.593302] (1)[1:init]init: command 'chown' r=0
+<6>[    4.593350] (1)[1:init]init: command 'chmod' r=0
+<6>[    4.593456] (1)[1:init]init: command 'chown' r=0
+<6>[    4.593539] (1)[1:init]init: command 'chmod' r=0
+<6>[    4.593610] (1)[1:init]init: command 'chown' r=-2
+<6>[    4.593740] (1)[1:init]init: command 'chown' r=0
+<6>[    4.593854] (1)[1:init]init: command 'chown' r=0
+<6>[    4.593979] (1)[1:init]init: command 'chown' r=0
+<6>[    4.594091] (1)[1:init]init: command 'chown' r=0
+<6>[    4.594211] (1)[1:init]init: command 'chown' r=0
+<6>[    4.594324] (1)[1:init]init: command 'chown' r=0
+<6>[    4.594434] (1)[1:init]init: command 'chown' r=0
+<6>[    4.594522] (1)[1:init]init: command 'chown' r=0
+<6>[    4.594597] (1)[1:init]init: command 'chmod' r=0
+<6>[    4.594640] (1)[1:init]init: command 'chown' r=-2
+<6>[    4.594675] (1)[1:init]init: command 'chmod' r=-2
+<6>[    4.594938] (1)[1:init]init: command 'mkdir' r=0
+<6>[    4.595026] (1)[1:init]init: command 'chown' r=0
+<6>[    4.595133] (1)[1:init]init: command 'chown' r=0
+<5>[    4.595165] (1)[1:init]init: processing action 0x69028 (post-fs-data)
+<6>[    4.596017] (1)[1:init]init: command 'chown' r=0
+<6>[    4.596061] (1)[1:init]init: command 'chmod' r=0
+<6>[    4.596096] (1)[1:init]init: command 'chown' r=-30
+<6>[    4.596126] (1)[1:init]init: command 'chmod' r=-30
+<6>[    4.597183] (2)[1:init]init: command 'copy' r=0
+<6>[    4.597621] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.597677] (2)[1:init]init: command 'copy' r=-1
+<6>[    4.598101] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.598138] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.598179] (2)[1:init]init: command 'copy' r=-1
+<6>[    4.598221] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.598248] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.598290] (2)[1:init]init: command 'write' r=-2
+<6>[    4.598915] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.599148] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.599481] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.599779] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.600075] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.600360] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.600618] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.600867] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.601123] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.601356] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.601631] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.601925] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.602201] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.602627] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.602677] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.602920] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.603523] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.603753] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.604024] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.604363] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.604627] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.604866] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.605082] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.605322] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.605946] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.605990] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.606254] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.606882] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.606932] (2)[1:init]init: command 'chown' r=0
+<6>[    4.606977] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.607276] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.607760] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.608237] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.608562] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.608931] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.608983] (2)[1:init]init: command 'chown' r=0
+<6>[    4.609340] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.609392] (2)[1:init]init: command 'chown' r=0
+<6>[    4.609654] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.610191] (2)[1:init]init: command 'chmod' r=-30
+<6>[    4.610553] (2)[1:init]init: command 'insmod' r=-1
+<6>[    4.610630] (2)[1:init]init: command 'chown' r=0
+<6>[    4.610688] (2)[1:init]init: command 'chown' r=0
+<6>[    4.610743] (2)[1:init]init: command 'chown' r=0
+<6>[    4.610798] (2)[1:init]init: command 'chown' r=0
+<6>[    4.610853] (2)[1:init]init: command 'chown' r=0
+<6>[    4.610907] (2)[1:init]init: command 'chown' r=0
+<6>[    4.610962] (2)[1:init]init: command 'chown' r=0
+<6>[    4.611017] (2)[1:init]init: command 'chown' r=0
+<6>[    4.611072] (2)[1:init]init: command 'chown' r=0
+<6>[    4.611127] (2)[1:init]init: command 'chown' r=0
+<6>[    4.611184] (2)[1:init]init: command 'chown' r=0
+<6>[    4.611238] (2)[1:init]init: command 'chown' r=0
+<6>[    4.611274] (2)[1:init]init: command 'chmod' r=-2
+<4>[    4.611346] (2)[1:init][WDK] mode=0 interval=20 timeout=30 enable =-561173888
+<4>[    4.612237] (2)[1:init]mtk_wdt_swsysret_config(0x20000000,0x0) 
+<4>[    4.612970] (2)[1:init]do not handle this command 
+<4>[    4.623551] (2)[1:init]mtk_wdt_swsysret_config done
+<4>[    4.624162] (2)[1:init][WDK] use reboot mod 
+<6>[    4.624744] (2)[1:init]init: command 'write' r=0
+<6>[    4.624792] (2)[1:init]init: command 'chown' r=0
+<6>[    4.625110] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.625155] (2)[1:init]init: command 'chown' r=0
+<6>[    4.625192] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.625220] (2)[1:init]init: command 'setrlimit' r=0
+<6>[    4.625254] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625284] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625315] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625344] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625374] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625415] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625449] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625482] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625516] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625549] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625582] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625615] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625652] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625686] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625719] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625753] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625787] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.625818] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.625849] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.625879] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.625910] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.625940] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.625975] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.626008] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.626042] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.626076] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.626109] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.626142] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.626176] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.626286] (2)[1:init]init: command 'chown' r=0
+<6>[    4.626362] (2)[1:init]init: command 'mknod' r=0
+<6>[    4.626400] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.626438] (2)[1:init]init: command 'chown' r=0
+<6>[    4.626544] (2)[1:init]init: command 'chown' r=0
+<6>[    4.626603] (2)[1:init]init: command 'chown' r=0
+<6>[    4.626879] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.627148] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.627404] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.627664] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.628120] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.628568] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.628619] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.628658] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.628699] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.628735] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.628768] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.628837] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.628894] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.628955] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.628991] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.629026] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.629059] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.629093] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.629127] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.629833] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.629909] (2)[1:init]init: command 'chown' r=0
+<6>[    4.629986] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.630028] (2)[1:init]init: command 'chown' r=0
+<6>[    4.630094] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.630133] (2)[1:init]init: command 'chown' r=0
+<6>[    4.630198] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.630236] (2)[1:init]init: command 'chown' r=0
+<6>[    4.630287] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.630314] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.630355] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.630393] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.630429] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.630482] (2)[1:init]init: command 'chown' r=0
+<6>[    4.630519] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.630555] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.630588] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.630639] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.630777] (2)[1:init]init: command 'chown' r=0
+<6>[    4.630890] (2)[1:init]init: command 'chown' r=0
+<6>[    4.631004] (2)[1:init]init: command 'chown' r=0
+<6>[    4.631114] (2)[1:init]init: command 'chown' r=0
+<6>[    4.631233] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.631345] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.631463] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.631572] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.631634] (2)[1:init]init: command 'chown' r=0
+<6>[    4.632018] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.632093] (2)[1:init]init: command 'mknod' r=0
+<6>[    4.632131] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.632167] (2)[1:init]init: command 'chown' r=0
+<6>[    4.632219] (2)[1:init]init: command 'mknod' r=0
+<6>[    4.632254] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.632290] (2)[1:init]init: command 'chown' r=0
+<3>[    4.632315] (2)[1:init]init: init: mknod failed
+<6>[    4.632858] (2)[1:init]init: command 'mknod' r=-1
+<6>[    4.632930] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.632968] (2)[1:init]init: command 'chown' r=0
+<6>[    4.633036] (2)[1:init]init: command 'chown' r=0
+<6>[    4.633073] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.633348] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.633425] (2)[1:init]init: command 'chown' r=0
+<6>[    4.633462] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.633535] (2)[1:init]init: command 'chown' r=0
+<6>[    4.633574] (2)[1:init]init: command 'chown' r=0
+<6>[    4.633609] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.633642] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.633676] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.633706] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.633772] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.633810] (2)[1:init]init: command 'chown' r=0
+<6>[    4.633844] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.633910] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.633948] (2)[1:init]init: command 'chown' r=0
+<6>[    4.634013] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.634078] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.634144] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.634177] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.634243] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.634276] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.634306] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.634336] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.634366] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.634396] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.634425] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.634455] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.634520] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.634553] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.634584] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.634622] (2)[1:init]init: command 'chown' r=0
+<6>[    4.634658] (2)[1:init]init: command 'chown' r=0
+<6>[    4.634695] (2)[1:init]init: command 'chown' r=0
+<6>[    4.634727] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.634764] (2)[1:init]init: command 'chown' r=0
+<6>[    4.634796] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.634827] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.634857] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.634894] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.634925] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.634956] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.634987] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.635018] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.635049] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.635086] (2)[1:init]init: command 'chown' r=0
+<6>[    4.635120] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.635155] (2)[1:init]init: command 'chown' r=0
+<6>[    4.635186] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.635218] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.635287] (2)[1:init]init: command 'chown' r=0
+<6>[    4.635323] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.635355] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.635387] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.635417] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.635448] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.635513] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.635551] (2)[1:init]init: command 'chown' r=0
+<6>[    4.635581] (2)[1:init]init: command 'chmod' r=-22
+<6>[    4.635607] (2)[1:init]init: command 'chown' r=-22
+<6>[    4.635638] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.635667] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.635695] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.635724] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.635753] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.635782] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.635811] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.635840] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.635868] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.635897] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.635926] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.635955] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.635982] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.636011] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.636040] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.636068] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.636127] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.636185] (2)[1:init]init: command 'chown' r=0
+<6>[    4.636251] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.636290] (2)[1:init]init: command 'chown' r=0
+<6>[    4.636356] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.636394] (2)[1:init]init: command 'chown' r=0
+<6>[    4.636427] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.636691] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.636774] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.636834] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.636886] (2)[1:init]init: command 'chown' r=0
+<6>[    4.636933] (2)[1:init]init: command 'chown' r=0
+<6>[    4.636978] (2)[1:init]init: command 'chown' r=0
+<6>[    4.637033] (2)[1:init]init: command 'chown' r=0
+<6>[    4.637084] (2)[1:init]init: command 'chown' r=0
+<6>[    4.637136] (2)[1:init]init: command 'chown' r=0
+<6>[    4.637184] (2)[1:init]init: command 'chown' r=0
+<6>[    4.637281] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.637370] (2)[1:init]init: command 'chown' r=0
+<5>[    4.637405] (2)[1:init]init: processing action 0x72e48 (post-fs-data)
+<5>[    4.638381] (2)[1:init]init: starting 'y2v38rbroute'
+<7>[    4.639173] (2)[1:init][1:1:init] fork [111:111:init] flag=0x11
+<6>[    4.639300] (2)[1:init]init: PropSet [init.svc.y2v38rbroute:running] Start>>
+<6>[    4.639356] (2)[1:init]init: PropSet [init.svc.y2v38rbroute:running] Done
+<6>[    4.639377] (2)[1:init]init: command 'start' r=0
+<5>[    4.639585] (2)[1:init]init: starting 'y2v40routeguard'
+<7>[    4.640394] (2)[1:init][1:1:init] fork [112:112:init] flag=0x11
+<7>[    4.640467] (0)[111:sh][exec] /system/bin/sh(3)
+<6>[    4.640524] (2)[1:init]init: PropSet [init.svc.y2v40routeguard:running] Start>>
+<6>[    4.640578] (2)[1:init]init: PropSet [init.svc.y2v40routeguard:running] Done
+<6>[    4.640604] (2)[1:init]init: command 'start' r=0
+<5>[    4.640680] (2)[1:init]init: processing action 0x731b8 (post-fs-data)
+<5>[    4.641666] (2)[1:init]init: starting 'y2v54earlydiag'
+<7>[    4.641727] (1)[112:sh][exec] /system/bin/sh(3)
+<7>[    4.642505] (2)[1:init][1:1:init] fork [113:113:init] flag=0x11
+<6>[    4.642648] (2)[1:init]init: PropSet [init.svc.y2v54earlydiag:running] Start>>
+<6>[    4.642705] (2)[1:init]init: PropSet [init.svc.y2v54earlydiag:running] Done
+<6>[    4.642735] (2)[1:init]init: command 'start' r=0
+<5>[    4.642837] (2)[1:init]init: processing action 0x78c58 (post-fs-data)
+<7>[    4.643793] (0)[111:sh][111:111:sh] fork [114:114:sh] flag=0x11
+<7>[    4.643830] (3)[113:sh][exec] /system/bin/sh(3)
+<6>[    4.643854] (2)[1:init]init: command 'chown' r=0
+<6>[    4.644094] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.644246] (2)[1:init]init: command 'chown' r=0
+<6>[    4.644407] (2)[1:init]init: command 'chmod' r=0
+<7>[    4.644488] (1)[112:sh][112:112:sh] fork [115:115:sh] flag=0x11
+<6>[    4.644550] (2)[1:init]init: command 'chown' r=0
+<6>[    4.644705] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.644832] (2)[1:init]init: command 'write' r=0
+<6>[    4.644961] (2)[1:init]init: command 'write' r=0
+<3>[    4.645001] (2)[1:init]init: using deprecated syntax for specifying property 'sys.usb.vid', use ${name} instead
+<7>[    4.645283] (0)[114:date][exec] /system/bin/date(3)
+<7>[    4.645495] (1)[115:mkdir][exec] /system/bin/mkdir(3)
+<7>[    4.646347] (3)[113:sh][113:113:sh] fork [116:116:sh] flag=0x11
+<6>[    4.646390] (2)[1:init]init: command 'write' r=0
+<5>[    4.646427] (2)[1:init]init: processing action 0x7f180 (post-fs-data)
+<6>[    4.647360] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.647422] (2)[1:init]init: command 'chown' r=0
+<6>[    4.647506] (2)[1:init]init: command 'insmod' r=-1
+<6>[    4.647611] (2)[1:init]init: command 'mknod' r=0
+<6>[    4.647688] (2)[1:init]init: command 'mknod' r=0
+<7>[    4.647726] (3)[116:date][exec] /system/bin/date(3)
+<6>[    4.647756] (2)[1:init]init: command 'mknod' r=0
+<6>[    4.647808] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.647856] (2)[1:init]init: command 'chown' r=0
+<6>[    4.648007] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.648057] (2)[1:init]init: commamt_fh_hal_dfs_armpll:
+<6>[    4.648066] (0)[76:kworker/0:1][[FH]] EN: mt_fh_hal_dfs_armpll:
+<6>[    4.648084] (0)[76:kworker/0:1][[FH]] current freq:1040000 target freq:1300000
+<6>[    4.648100] (0)[76:kworker/0:1][[FH]] current dds(ARMPLL_CON1): 0x9fffc
+<6>[    4.648119] (0)[76:kworker/0:1][[FH]] target dds: 0xc7ffb
+<6>[    4.648131] (0)[76:kworker/0:1][[FH]] EN: mt_fh_hal_dvfs:
+<6>[    4.648150] (2)[1:init]init: command 'mknod' r=0
+<6>[    4.648195] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.648238] (2)[1:init]init: command 'chown' r=0
+<6>[    4.648279] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.648322] (2)[1:init]init: command 'chown' r=0
+<6>[    4.648363] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.648412] (2)[1:init]init: command 'chown' r=0
+<6>[    4.648465] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.648510] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.648554] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.648593] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.648633] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.648679] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.649048] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.649414] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.649758] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.649831] (2)[1:init]init: command 'chown' r=0
+<6>[    4.650146] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.650243] (2)[1:init]init: command 'mknod' r=0
+<7>[    4.650269] (0)[115:mkdir][115:mkdir] exit
+<6>[    4.650293] (2)[1:init]init: command 'chown' r=0
+<6>[    4.650340] (2)[1:init]init: command 'chmod' r=0
+<5>[    4.650368] (2)[1:init]init: processing action 0x7f6c8 (post-fs-data)
+<7>[    4.650495] (0)[115:mkdir][115:mkdir] sig 17 to [112:sh]
+<7>[    4.651037] (3)[114:date][114:date] exit
+<7>[    4.651061] (1)[112:sh][112:112:sh] fork [117:117:sh] flag=0x11
+<7>[    4.651253] (3)[114:date][114:daommand 'chmod' r=-2
+<6>[    4.651261] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.651302] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.651352] (2)[1:init]init: command 'chmod' r=0
+<7>[    4.651796] (0)[111:sh][111:111:sh] fork [118:118:sh] flag=0x11
+<7>[    4.651971] (1)[117:chmod][exec] /system/bin/chmod(3)
+<6>[    4.652108] (3)[1:init]init: computing context for service '/system/xbin/preloadfiles.sh'
+<5>[    4.652327] (3)[1:init]init: starting 'preloadfiles'
+<7>[    4.652843] (2)[118:sh][118:sh] exit
+<7>[    4.652974] (2)[118:sh][118:sh] sig 17 to [111:sh]
+<7>[    4.653114] (3)[1:init][1:1:init] fork [119:119:init] flag=0x11
+<6>[    4.653232] (3)[1:init]init: PropSet [init.svc.preloadfiles:running] Start>>
+<6>[    4.653288] (3)[1:init]init: PropSet [init.svc.preloadfiles:running] Done
+<6>[    4.653306] (3)[1:init]init: command 'start' r=0
+<5>[    4.653390] (3)[1:init]init: processing action 0x80e88 (post-fs-data)
+<7>[    4.653663] (0)[111:sh][111:111:sh] fork [120:120:sh] flag=0x11
+<7>[    4.654324] (0)[116:date][116:date] exit
+<4>[    4.654374] (3)[1:init]BOOTPROF:      4654.365153:post-fs-data: on modem start
+<7>[    4.654545] (0)[116:date][116:date] sig 17 to [113:sh]
+<7>[    4.654553] (2)[120:mkdir][exec] /system/bin/mkdir(3)
+<7>[    4.655018] (0)[119:preloadfiles.sh][exec] /system/xbin/preloadfiles.sh(3)
+<7>[    4.655405] (1)[117:chmod][117:chmod] exit
+<7>[    4.655595] (1)[117:chmod][117:chmod] sig 17 to [112:sh]
+<7>[    4.655868] (3)[113:sh][113:113:sh] fork [121:121:sh] flag=0x11
+<6>[    4.656055] (3)[1:init]init: command 'write' r=0
+<7>[    4.656245] (1)[112:sh][112:112:sh] fork [122:122:sh] flag=0x11
+<6>[    4.657161] (0)[1:init]init: command 'mkdir' r=0
+<6>[    4.657273] (0)[1:init]init: command 'chown' r=0
+<6>[    4.657308] (0)[1:init]init: PropSet [vold.post_fs_data_done:1] Start>>
+<6>[    4.657357] (0)[1:init]init: PropSet [vold.post_fs_data_done:1] Done
+<6>[    4.657379] (0)[1:init]init: command 'setprop' r=0
+<5>[    4.657407] (0)[1:init]i122:sh] exit
+<7>[    4.657416] (1)[122:sh][122:sh] exit
+<7>[    4.657543] (1)[122:sh][122:sh] sig 17 to [112:sh]
+<7>[    4.657582] (3)[121:sh][121:sh] exit
+<7>[    4.657685] (3)[121:sh][121:sh] sig 17 to [113:sh]
+<7>[    4.657812] (2)[120:mkdir][120:mkdir] exit
+<3>[    4.657949] (0)[1:init]init: /dev/hw_random not found
+<7>[    4.658094] (1)[112:sh][112:112:sh] fork [123:123:sh] flag=0x11
+<7>[    4.658125] (2)[120:mkdir][120:mkdir] sig 17 to [111:sh]
+<7>[    4.658230] (3)[113:sh][113:113:sh] fork [124:124:sh] flag=0x11
+<7>[    4.658912] (3)[119:preloadfiles.sh][119:119:preloadfiles.sh] fork [125:125:preloadfiles.sh] flag=0x11
+<7>[    4.659000] (0)[111:sh][111:111:sh] fork [126:126:sh] flag=0x11
+<7>[    4.659131] (1)[124:mkdir][exec] /system/bin/mkdir(3)
+<6>[    4.659151] (0)[1:init]init: command 'mix_hwrng_into_linux_rng' r=0
+<5>[    4.659202] (0)[1:init]init: processing action 0x81b40 (property_service_init)
+<7>[    4.659238] (2)[123:getprop][exec] /system/bin/getprop(3)
+<7>[    4.659936] (3)[125:mkdir][exec] /system/bin/mkdir(3)
+<7>[    4.660459] (3)[126:chmod][exec] /system/bin/chmod(3)
+<6>[    4.660949] (1)[1:init]init: PropSet [ro.sw.version:Y2-v1.0.0] Start>>
+<6>[    4.661000] (1)[1:init]init: PropSet [ro.sw.version:Y2-v1.0.0] Done
+<6>[    4.661019] (1)[1:init]init: PropSet [ro.sw.version.incremental:A01] Start>>
+<6>[    4.661050] (1)[1:init]init: PropSet [ro.sw.version.incremental:A01] Done
+<6>[    4.661075] (1)[1:init]init: PropSet [ro.custom.btname:Y2] Start>>
+<6>[    4.661107] (1)[1:init]init: PropSet [ro.custom.btname:Y2] Done
+<6>[    4.661128] (1)[1:init]init: PropSet [ro.build.id:KOT49H] Start>>
+<6>[    4.661158] (1)[1:init]init: PropSet [ro.build.id:KOT49H] Done
+<6>[    4.661181] (1)[1:init]init: PropSet [ro.build.display.id:Y2-v1.0.0] Start>>
+<6>[    4.661214] (1)[1:init]init: PropSet [ro.build.display.id:Y2-v1.0.0] Done
+<6>[    4.661232] (1)[1:init]init: PropSet [ro.build.version.incremental:eng.build.1780305951] Start>>
+<6>[    4.661262] (1)[1:init]init: PropSet [ro.build.version.incremental:eng.build.1780305951] Done
+<6>[    4.661281] (1)[1:init]init: PropSet [ro.custom.build.version:1780305951] Start>>
+<6>[    4.661311] (1)[1:init]init: PropSet [ro.custom.build.version:1780305951] Done
+<6>[    4.661330] (1)[1:init]init: PropSet [ro.build.version.sdk:19] Start>>
+<6>[    4.661366] (1)[1:init]init: PropSet [ro.build.version.sdk:19] Done
+<6>[    4.661384] (1)[1:init]init: PropSet [ro.build.version.codename:REL] Start>>
+<6>[    4.661414] (1)[1:init]init: PropSet [ro.build.version.codename:REL] Done
+<6>[    4.661431] (1)[1:init]init: PropSet [ro.build.version.release:4.4.2] Start>>
+<6>[    4.661461] (1)[1:init]init: PropSet [ro.build.version.release:4.4.2] Done
+<6>[    4.661480] (1)[1:init]init: PropSet [ro.build.date:2026年 06月 01日 星期一 17:27:10 CST] Start>>
+<6>[    4.661515] (1)[1:init]init: PropSet [ro.build.date:2026年 06月 01日 星期一 17:27:10 CST] Done
+<6>[    4.661535] (1)[1:init]init: PropSet [ro.build.date.utc:1780306030] Start>>
+<6>[    4.661563] (1)[1:init]init: PropSet [ro.build.date.utc:1780306030] Done
+<6>[    4.661583] (1)[1:init]init: PropSet [ro.build.type:user] Start>>
+<6>[    4.661612] (1)[1:init]init: PropSet [ro.build.type:user] Done
+<6>[    4.661629] (1)[1:init]init: PropSet [ro.build.user:build] Start>>
+<6>[    4.661658] (1)[1:init]init: PropSet [ro.build.user:build] Done
+<6>[    4.661680] (1)[1:init]init: PropSet [ro.build.host:113] Start>>
+<6>[    4.661714] (1)[1:init]init: PropSet [ro.build.host:113] Done
+<6>[    4.661731] (1)[1:init]init: PropSet [ro.build.tags:test-keys] Start>>
+<6>[    4.661763] (1)[1:init]init: PropSet [ro.build.tags:test-keys] Done
+<6>[    4.661785] (1)[1:init]init: PropSet [ro.product.model:Y2] Start>>
+<6>[    4.661820] (1)[1:init]init: PropSet [ro.product.model:Y2] Done
+<6>[    4.661843] (1)[1:init]init: PropSet [ro.product.brand:Y2] Start>>
+<6>[    4.661873] (1)[1:init]init: PropSet [ro.product.brand:Y2] Done
+<6>[    4.661894] (1)[1:init]init: PropSet [ro.product.name:Y2] Start>>
+<6>[    4.661926] (1)[1:init]init: PropSet [ro.product.name:Y2] Done
+<6>[    4.661950] (1)[1:init]init: PropSet [ro.product.device:Y2] Start>>
+<6>[    4.661987] (1)[1:init]init: PropSet [ro.product.device:Y2] Done
+<6>[    4.662008] (1)[1:init]init: PropSet [ro.product.board:Y2] Start>>
+<6>[    4.662047] (1)[1:init]init: PropSet [ro.product.board:Y2] Done
+<6>[    4.662071] (1)[1:init]init: PropSet [ro.product.cpu.abi:armeabi-v7a] Start>>
+<6>[    4.662104] (1)[1:init]init: PropSet [ro.product.cpu.abi:armeabi-v7a] Done
+<6>[    4.662125] (1)[1:init]init: PropSet [ro.product.cpu.abi2:armeabi] Start>>
+<6>[    4.662157] (1)[1:init]init: PropSet [ro.product.cpu.abi2:armeabi] Done
+<7>[    4.662209] (2)[123:getprop][123:getprop] exit
+<7>[    4.662407] (2)[123:getprop][123:getprop] sig 17 to [112:sh]
+<7>[    4.662470] (0)[124:mkdir][124:mkdir] exit
+<7>[    4.662648] (0)[124:mkdir][124:mkdir] sig 17 to [113:sh]
+<7>[    4.663128] (2)[113:sh][113:113:sh] fork [127:127:sh] flag=0x11
+<7>[    4.663193] (3)[126:chmod][126:chmod] exit
+<7>[    4.663403] (3)[126:chmod][126:chmod] sig 17 to [111:sh]
+<7>[    4.663915] (0)[111:sh][111:111:sh] fork [128:128:sh] flag=0x11
+<7>[    4.664048] (2)[127:chmod][exec] /system/bin/chmod(3)
+<7>[    4.664815] (0)[128:setprop][exec] /system/bin/setprop(3)
+<7>[    4.665228] (3)[125:mkdir][125:mkdir] exit
+<7>[    4.665446] (3)[125:mkdir][125:mkdir] sig 17 to [119:preloadfiles.sh]
+<7>[    4.665998] (3)[119:preloadfiles.sh][119:119:preloadfiles.sh] fork [129:129:preloadfiles.sh] flag=0x11
+<7>[    4.666840] (2)[127:chmod][127:chmod] exit
+<7>[    4.666905] (0)[129:mkdir][exec] /system/bin/mkdir(3)
+<7>[    4.667042] (2)[127:chmod][127:chmod] sig 17 to [113:sh]
+<7>[    4.667680] (1)[112:sh][112:112:sh] fork [130:130:sh] flag=0x11
+<7>[    4.667812] (3)[128:setprop][128:setprop] exit
+<6>[    4.667867] (1)[1:init]init: PropSet [ro.product.manufacturer:Y2] Start>>
+<6>[    4.667959] (1)[1:init]init: PropSet [ro.product.manufacturer:Y2] Done
+<6>[    4.667981] (1)[1:init]init: PropSet [ro.product.locale.language:en] Start>>
+<6>[    4.668013] (1)[1:init]init: PropSet [ro.product.locale.language:en] Done
+<6>[    4.668032] (1)[1:init]init: PropSet [ro.product.locale.region:US] Start>>
+<6>[    4.668063] (1)[1:init]init: PropSet [ro.product.locale.region:US] Done
+<6>[    4.668082] (1)[1:init]init:setprop] sig 17 to [111:sh]
+<7>[    4.668094] (3)[128:setprop][128:setprop] sig 17 to [111:sh]
+<6>[    4.668128] (1)[1:init]init: PropSet [ro.wifi.channels:] Done
+<6>[    4.668146] (1)[1:init]init: PropSet [ro.board.platform:] Start>>
+<6>[    4.668183] (1)[1:init]init: PropSet [ro.board.platform:] Done
+<6>[    4.668205] (1)[1:init]init: PropSet [ro.build.product:Y2] Start>>
+<6>[    4.668240] (1)[1:init]init: PropSet [ro.build.product:Y2] Done
+<6>[    4.668261] (1)[1:init]init: PropSet [ro.build.description:Y2-user 4.4.2 KOT49H eng.build.1780305951 test-keys] Start>>
+<6>[    4.668301] (1)[1:init]init: PropSet [ro.build.description:Y2-user 4.4.2 KOT49H eng.build.1780305951 test-keys] Done
+<6>[    4.668331] (1)[1:init]init: PropSet [ro.build.fingerprint:Y2/Y2/Y2:4.4.2/KOT49H/1780305951:user/test-keys] Start>>
+<6>[    4.668370] (1)[1:init]init: PropSet [ro.build.fingerprint:Y2/Y2/Y2:4.4.2/KOT49H/1780305951:user/test-keys] Done
+<6>[    4.668394] (1)[1:init][113:113:sh] fork [131:131:sh] flag=0x11
+<7>[    4.668408] (2)[113:sh][113:113:sh] fork [131:131:sh] flag=0x11
+<6>[    4.668441] (1)[1:init]init: PropSet [ro.build.flavor:] Done
+<6>[    4.668468] (1)[1:init]init: PropSet [ro.build.characteristics:default] Start>>
+<6>[    4.668506] (1)[1:init]init: PropSet [ro.build.characteristics:default] Done
+<6>[    4.668527] (1)[1:init]init: PropSet [ro.mediatek.version.release:Y2-v1.0.0] Start>>
+<6>[    4.668559] (1)[1:init]init: PropSet [ro.mediatek.version.release:Y2-v1.0.0] Done
+<6>[    4.668579] (1)[1:init]init: PropSet [ro.mediatek.platform:MT6582] Start>>
+<6>[    4.668615] (1)[1:init]init: PropSet [ro.mediatek.platform:MT6582] Done
+<6>[    4.668640] (1)[1:init]init: PropSet [ro.mediatek.chip_ver:S01] Start>>
+<6>[    4.668675] (1)[1:init]init: PropSet [ro.mediatek.chip_ver:S01] Done
+<6>[    4.668695] (1)[1:init]init: PropSet [ro.mediatek.version.branch:KK1.MP1] Start>>
+<6>[    4.668730] (1)[1:init]init: PropSet [ro.mediatek.version.branch:KK1.MP1] Done
+<6>[    4.668754] (1)[1:init]init: PropSet [ro.mediatek.version.sdk:2] Start>>
+<6>[    4.668788] (1)[1:init]init: PropSet [ro.mediatek.version.sdk:2] Done
+<6>[    4.668812] (1)[1:init]init: PropSet [rild.libpath:/system/lib/mtk-ril.so] Start>>
+<6>[    4.668848] (1)[1:init]init: PropSet [rild.libpath:/system/lib/mtk-ril.so] Done
+<6>[    4.668873] (1)[1:init]init: PropSet [rild.libargs:-d /dev/ttyC0] Start>>
+<6>[    4.668905] (1)[1:init]init: PropSet [rild.libargs:-d /dev/ttyC0] Done
+<6>[    4.668922] (1)[1:init]init: PropSet [wifi.interface:wlan0] Start>>
+<6>[    4.668950] (1)[1:init]init: PropSet [wifi.interface:wlan0] Done
+<6>[    4.668971] (1)[1:init]init: PropSet [ro.mediatek.wlan.wsc:1] Start>>
+<6>[    4.669002] (1)[1:init]init: PropSet [ro.mediatek.wlan.wsc:1] Done
+<6>[    4.669020] (1)[1:init]init: PropSet [ro.mediatek.wlan.p2p:1] Start>>
+<6>[    4.669049] (1)[1:init]init: PropSet [ro.mediatek.wlan.p2p:1] Done
+<6>[    4.669072] (1)[1:init]init: PropSet [mediatek.wlan.ctia:0] Start>>
+<6>[    4.669103] (1)[1:init]init: PropSet [mediatek.wlan.ctia:0] Done
+<6>[    4.669123] (1)[1:init]init: PropSet [wifi.tethering.interface:ap0] Start>>
+<6>[    4.669154] (1)[1:init]init: PropSet [wifi.tethering.interface:ap0] Done
+<6>[    4.669172] (1)[1:init]init: PropSet [ro.opengles.version:131072] Start>>
+<6>[    4.669203] (1)[1:init]init: PropSet [ro.opengles.version:131072] Done
+<6>[    4.669222] (1)[1:init]init: PropSet [wifi.direct.interface:p2p0] Start>>
+<6>[    4.669250] (1)[1:init]init: PropSet [wifi.direct.interface:p2p0] Done
+<6>[    4.669267] (1)[1:init]init: PropSet [dalvik.vm.heapgrowthlimit:128m] Start>>
+<7>[    4.669278] (3)[130:date][exec] /system/bin/date(3)
+<6>[    4.669296] (1)[1:init]init: PropSet [dalvik.vm.heapgrowthlimit:128m] Done
+<6>[    4.669319] (1)[1:init]init: PropSet [dalvik.vm.heapsize:256m] Start>>
+<6>[    4.669350] (1)[1:init]init: PropSet [dalvik.vm.heapsize:256m] Done
+<6>[    4.669373] (1)[1:init]init: PropSet [ro.sys.usb.mtp.whql.enable:0] Start>>
+<6>[    4.669408] (1)[1:init]init: PropSet [ro.sys.usb.mtp.whql.enable:0] Done
+<6>[    4.669429] (1)[1:init]init: PropSet [sys.ipo.pwrdncap:2] Start>>
+<6>[    4.669459] (1)[1:init]init: PropSet [sys.ipo.pwrdncap:2] Done
+<6>[    4.669482] (1)[1:init]init: PropSet [ro.sys.usb.s3)
+<7>[    4.669491] (2)[131:getprop][exec] /system/bin/getprop(3)
+<6>[    4.669522] (1)[1:init]init: PropSet [ro.sys.usb.storage.type:mtp,mass_storage] Done
+<6>[    4.669542] (1)[1:init]init: PropSet [ro.sys.usb.bicr:yes] Start>>
+<6>[    4.669571] (1)[1:init]init: PropSet [ro.sys.usb.bicr:yes] Done
+<6>[    4.669594] (1)[1:init]init: PropSet [ro.sys.usb.charging.only:yes] Start>>
+<6>[    4.669628] (1)[1:init]init: PropSet [ro.sys.usb.charging.only:yes] Done
+<6>[    4.669650] (1)[1:init]init: PropSet [ro.camera.sound.forced:0] Start>>
+<6>[    4.669680] (1)[1:init]init: PropSet [ro.camera.sound.forced:0] Done
+<6>[    4.669697] (1)[1:init]init: PropSet [ro.audio.silent:0] Start>>
+<6>[    4.669726] (1)[1:init]init: PropSet [ro.audio.silent:0] Done
+<6>[    4.669748] (1)[1:init]init: PropSet [ro.zygote.preload.enable:0] Start>>
+<6>[    4.669779] (1)[1:init]init: PropSet [ro.zygote.preload.enable:0] Done
+<6>[    4.669795] (1)[1:init]init: PropSet [qemu.hw.mainkeys:1] Start>>
+<6>[    4.669822] (1)[1:init]init: PropSet [qemu.hw.mainkeys:1] Done
+<6>[    4.669841] (1)[1:init]init: PropSet [ro.btstack:blueangel] Start>>
+<6>[    4.669872] (1)[1:init]init: PropSet [ro.btstack:blueangel] Done
+<6>[    4.669896] (1)[1:init]init: PropSet [persist.gemini.sim_num:1] Start>>
+<6>[    4.669929] (1)[1:init]init: PropSet [persist.gemini.sim_num:1] Done
+<6>[    4.669951] (1)[1:init]init: PropSet [ro.gemini.smart_sim_switch:false] Start>>
+<6>[    4.669984] (1)[1:init]init: PropSet [ro.gemini.smart_sim_switch:false] Done
+<6>[    4.670009] (1)[1:init]init: PropSet [ro.gemini.smart_3g_switch:0] Start>>
+<6>[    4.670047] (1)[1:init]init: PropSet [ro.gemini.smart_3g_switch:0] Done
+<6>[    4.670071] (1)[1:init]init: PropSet [ril.specific.sm_cause:0] Start>>
+<6>[    4.670102] (1)[1:init]init: PropSet [ril.specific.sm_cause:0] Done
+<6>[    4.670119] (1)[1:init]init: PropSet [ril.external.md:0] Start>>
+<6>[    4.670147] (1)[1:init]init: PropSet [ril.external.md:0] Done
+<6>[    4.670163] (1)[1:init]init: PropSet [ro.btstack:blueangel] Start>>
+<3>[    4.670181] (1)[1:init]init: PropSet Error:[ro.btstack:blueangel]  ro.* properties may NEVER be modified once set
+<7>[    4.670721] (0)[111:sh][111:111:sh] fork [132:132:sh] flag=0x11
+<6>[    4.671487] (1)[1:init]init: PropSet [ro.sf.hwrotation:0] Start>>
+<6>[    4.671531] (1)[1:init]init: PropSet [ro.sf.hwrotation:0] Done
+<6>[    4.671550] (1)[1:init]init: PropSet [ril.current.share_modem:1] Start>>
+<6>[    4.671581] (1)[1:init]init: PropSet [ril.current.share_modem:1] Done
+<6>[    4.671602] (1)[1:init]init: PropSet [launcherplus.allappsgrid:2d] Start>>
+<6>[    4.671632] (1)[1:init]init: PropSet [launcherplus.allappsgrid:2d] Done
+<6>[    4.671657] (1)[1:init]init: PropSet [curlockscreen:1] Start>>
+<6>[    4.671691] (1)[1:init]init: PropSet [curlockscreen:1] Done
+<6>[    4.671713] (1)[1:init]init: PropSet [ro.mediatek.gemini_support:false] Start>>
+<6>[    4.671743] (1)[1:init]init: PropSet [ro.mediatek.gemini_support:false] Done
+<6>[    4.671767] (1)[1:init]init: PropSet [drm.service.enabled:true] Start>>
+<6>[    4.671800] (1)[1:init]init: PropSet [drm.service.enabled:true] Done
+<6>[    4.671822] (1)[1:init]init: PropSet [fmradio.driver.enable:1] Start>>
+<6>[    4.671856] (1)[1:init]init: PropSet [fmradio.driver.enable:1] Done
+<6>[    4.671877] (1)[1:init]init: PropSet [ril.flightmode.poweroffMD:1] Start>>
+<6>[    4.671909] (1)[1:init]init: PropSet [ril.flightmode.poweroffMD:1] Done
+<6>[    4.671933] (1)[1:init]init: PropSet [ril.telephony.mode:3] Start>>
+<6>[    4.671970] (1)[1:init]init: PropSet [ril.telephony.mode:3] Done
+<6>[    4.671994] (1)[1:init]init: PropSet [dalvik.vm.mtk-stack-trace-file:/data/anr/mtk_traces.txt] Start>>
+<6>[    4.672032] (1)[1:init]init: PropSet [dalvik.vm.mtk-stack-trace-file:/data/anr/mtk_traces.txt] Done
+<6>[    4.672057] (1)[1:init]init: PropSet [persist.mtk.anr.mechanism:1] Start>>
+<6>[    4.672091] (1)[1:init]init: PropSet [persist.mtk.anr.mechanism:1] Done
+<6>[    4.672113] (1)[1:init]init: PropSet [mediatek.wlan.chip:CONSYS_MT6582] Start>>
+<6>[    4.672148] (1)[1:init]init: PropSet [mediatek.wlan.chip:CONSYS_MT6582] Done
+<6>[    4.672172] (1)[1:init]init: PropSet [mediatek.wlan.module.postfix:_consys_mt6582] Start>>
+<6>[    4.672205] (1)[1:init]init: PropSet [mediatek.wlan.module.postfix:_consys_mt6582] Done
+<6>[    4.672228] (1)[1:init]init: PropSet [ril.radiooff.poweroffMD:0] Start>>
+<6>[    4.672260] (1)[1:init]init: PropSet [ril.radiooff.poweroffMD:0] Done
+<6>[    4.672280] (1)[1:init][nit: PropSet [ro.config.notification_sound:Proxima.ogg] Start>>
+<7>[    4.672291] (2)[131:getprop][131:getprop] exit
+<6>[    4.672323] (1)[1:init]init: PropSet [ro.config.notification_sound:Proxima.ogg] Done
+<6>[    4.672346] (1)[1:init]init: PropSet [ro.config.alarm_alert:Alarm_Classic.ogg] Start>>
+<6>[    4.672379] (1)[1:init]init: PropSet [ro.config.alarm_alert:Alarm_Classic.ogg] Done
+<6>[    4.672397] (1)[1:init][129:mkdir] exit
+<7>[    4.672406] (0)[129:mkdir][129:mkdir] exit
+<6>[    4.672434] (1)[1:init]init: PropSet [ro.config.ringtone:Backroad.ogg] Done
+<6>[    4.672452] (1)[1:init]init: PropSet [persist.mtk.wcn.combo.chipid:-1] Start>>
+<6>[    4.672480] (1)[1:init]init: PropSet [persist.mtk.wcsh]
+<7>[    4.672490] (2)[131:getprop][131:getprop] sig 17 to [113:sh]
+<6>[    4.672506] (1)[1:init]init: PropSet [ro.fota.oem:MTK_KK] Start>>
+<6>[    4.672532] (1)[1:init]init: PropSet [ro.fota.oem:MTK_KK] Done
+<6>[    4.672550] (1)[1:init]init: PropSet [ro.fota.platform:MTK_KK] Start>>
+<7>[    4.672570] (0)[129:mkdir][129:mkdir] sig 17fota.platform:MTK_KK] Done
+<6>[    4.672579] (1)[1:init]init: PropSet [ro.fota.platform:MTK_KK] Done
+<6>[    4.672593] (1)[1:init]init: PropSet [ro.fota.type:phone] Start>>
+<6>[    4.672622] (1)[1:init]init: PropSet [ro.fota.type:phone] Done
+<6>[    4.672639] (1)[1:init]init: PropSet [ter.service.enable:0] Start>>
+<6>[    4.672668] (1)[1:init]init: PropSet [ter.service.enable:0] Done
+<6>[    4.672691] (1)[1:init]init: PropSet [mediatek.extmd.usbport:0] Start>>
+<6>[    4.672725] (1)[1:init]init: PropSet [mediatek.extmd.usbport:0] Done
+<6>[    4.672748] (1)[1:init]init: PropSet [ro.lte.dc.support:0] Start>>
+<6>[    4.672780] (1)[1:init]init: PropSet [ro.lte.dc.support:0] Done
+<6>[    4.672797] (1)[1:init]init: PropSet [ril.active.md:0] Start>>
+<6>[    4.672824] (1)[1:init]init: PropSet [ril.active.md:0] Done
+<6>[    4.672847] (1)[1:init]init: PropSet [persist.sys.dalvik.vm.lib:libdvm.so] Start>>
+<6>[    4.672881] (1)[1:init]init: PropSet [persist.sys.dalvik.vm.lib:libdvm.so] Done
+<6>[    4.672903] (1)[1:init]init: PropSet [net.bt.name:Android] Start>>
+<6>[    4.672934] (1)[1:init]init: PropSet [net.change:net.bt.name] Start>>
+<6>[    4.672968] (1)[1:init]init: PropSet [net.change:net.bt.name] Done
+<6>[    4.672990] (1)[1:init]init: PropSet [net.bt.name:Android] Done
+<6>[    4.673011] (1)[1:init]init: PropSet [dalvik.vm.stack-trace-file:/data/anr/traces.txt] Start>>
+<6>[    4.673041] (1)[1:init]init: PropSet [dalvik.vm.stack-trace-file:/data/anr/traces.txt] Done
+<7>[    4.673199] (2)[113:sh][113:113:sh] fork [133:133:sh] flag=0x11
+<7>[    4.673213] (3)[119:preloadfiles.sh][119:119:preloadfiles.sh] fork [134:134:preloadfiles.sh] flag=0x11
+<7>[    4.673945] (2)[132:date][exec] /system/bin/date(3)
+<6>[    4.674044] (0)[1:init]init: PropSet [persist.mtk.wcn.combo.chipid:0x6582] Start>>
+<6>[    4.674101] (0)[1:init]init: PropSet [persist.mtk.wcn.combo.chipid:0x6582] Done
+<6>[    4.674489] (3)[1:init]init: PropSet [persist.bt.fwdump:0] Start>>
+<6>[    4.674532] (3)[1:init]init: PropSet [persist.bt.fwdump:0] Done
+<6>[    4.674660] (3)[1:init]init: PropSet [persist.ril.cfu.querytype:] Start>>
+<6>[    4.674699] (3)[1:init]init: PropSet [persist.ril.cfu.querytype:] Done
+<7>[    4.674791] (1)[134:ls][exec] /system/bin/ls(3)
+<6>[    4.674807] (3)[1:init]init: PropSet [persist.service.acm.enable:] Start>>
+<6>[    4.674855] (3)[1:init]init: PropSet [persist.service.acm.enable:] Done
+<7>[    4.674882] (0)[133:date][exec] /system/bin/date(3)
+<6>[    4.675312] (1)[1:init]init: PropSet [persist.sys.profiler_ms:0] Start>>
+<6>[    4.675357] (1)[1:init]init: PropSet [persist.sys.profiler_ms:0] Done
+<6>[    4.675727] (0)[1:init]init: PropSet [persist.sys.mute.state:2] Start>>
+<6>[    4.675767] (0)[1:init]init: PropSet [persist.sys.mute.state:2] Done
+<7>[    4.676115] (3)[130:date][130:date] exit
+<6>[    4.676190] (3)[1:init]init: PropSet [persist.first_boot:0] Start>>
+<6>[    4.676232] (3)[1:init]init: PropSet [persist.first_boot:0] Done
+<6>[    4.676620] (1)[1:init]init: PropSet [persist.sys.first_time_boot:false] Start>>
+<6>[    4.676667] (1)[1:init]init: PropSet [persist.sys.first_time_boot:false] Done
+<7>[    4.676729] (0)[130:date][130:date] sig 17 to [112:sh]
+<7>[    4.677268] (0)[112:sh][112:112:sh] fork [135:135:sh] flag=0x11
+<6>[    4.677425] (0)[1:init]init: PropSet [persist.radio.default_sim_mode:0] Start>>
+<6>[    4.677472] (0)[1:init]init: PropSet [persist.radio.default_sim_mode:0] Done
+<6>[    4.678887] (0)[1:init]init: PropSet [persist.sys.language:en] Start>>
+<6>[    4.678942] (0)[1:init]init: PropSet [persist.sys.language:en] Done
+<7>[    4.678956] (1)[135:sh][135:sh] exit
+<6>[    4.679125] (0)[1:init]init: PropSet [persist.sys.country:] Start>>
+<6>[    4.679169] (0)[1:init]init: PropSet [persist.sys.country:] Done
+<7>[    4.679189] (2)[132:date][132:date] exit
+<7>[    4.679206] (1)[135:sh][135:sh] sig 17 to [112:sh]
+<6>[    4.679254] (0)[1:init]init: PropSet [persist.sys.localevar:] Start>>
+<6>[    4.679287] (0)[1:init]init: PropSet [persist.sys.localevar:] Done
+<7>[    4.679381] (2)[132:date][132:date] sig 17 to [111:sh]
+<6>[    4.679758] (2)[1:init]init: PropSet [persist.sys.sd.defaultpath:/storage/sdcard0] Start>>
+<6>[    4.679803] (2)[1:init]init: PropSet [persist.sys.sd.defaultpath:/storage/sdcard0] Done
+<7>[    4.679836] (1)[111:sh][111:111:sh] fork [136:136:sh] flag=0x11
+<6>[    4.679911] (2)[1:init]init: PropSet [ro.sf.lcd_density:160] Start>>
+<7>[    4.679940] (0)[112:sh][112:112:sh] fork [137:137:sh] flag=0x11
+<6>[    4.679948] (2)[1:init]init: PropSet [ro.sf.lcd_density:160] Done
+<6>[    4.680523] (2)[1:init]init: Created socket '/dev/socket/property_service' with mode '666', user '0', group '0'
+<6>[    4.680580] (2)[1:init]init: command 'property_service_init' r=0
+<7>[    4.680610] (3)[133:date][133:date] exit
+<5>[    4.680627] (2)[1:init]init: processing action 0x81b88 (signal_init)
+<7>[    4.680830] (3)[133:date][133:date] sig 17 to [113:sh]
+<7>[    4.680930] (0)[137:chmod][exec] /system/bin/chmod(3)
+<7>[    4.681081] (1)[136:sh][136:sh] exit
+<7>[    4.681208] (1)[136:sh][136:sh] sig 17 to [111:sh]
+<7>[    4.681353] (3)[113:sh][113:113:sh] fork [138:138:sh] flag=0x11
+<6>[    4.681547] (2)[1:init]init: command 'signal_init' r=0
+<5>[    4.681591] (2)[1:init][111:111:sh] fork [139:139:sh] flag=0x11
+<7>[    4.681603] (1)[111:sh][111:111:sh] fork [139:139:sh] flag=0x11
+<6>[    4.682451] (2)[1:init]init: command 'check_startup' r=0
+<5>[    4.682504] (2)[1:init]init: processing action 0x81c18 (queue_early_propety_triggers)
+<7>[    4.682560] (3)[138:sh][138:sh] exit
+<7>[    4.682692] (3)[138:sh][138:sh] sig 17 to [113:sh]
+<7>[    4.683009] (1)[139:id][exec] /system/bin/id(3)
+<7>[    4.683138] (3)[113:sh][113:113:sh] fork [140:140:sh] flag=0x11
+<6>[    4.683573] (2)[1:init]init: command 'queue_early_propety_triggers' r=0
+<5>[    4.683617] (2)[1:init]init: processing action 0x48c58 (early_property:ro.hardware=*)
+<7>[    4.683705] (3)[134:ls][134:ls] exit
+<7>[    4.683925] (3)[134:ls][134:ls] sig 17 to [119:preloadfiles.sh]
+<7>[    4.683982] (0)[137:chmod][137:chmod] exit
+<7>[    4.684142] (0)[137:chmod][137:chmod] sig 17 to [112:sh]
+<7>[    4.684542] (3)[119:preloadfiles.sh][119:preloadfiles.sh] exit
+<6>[    4.684617] (2)[1:init]init: PropSet [ro.mtk.hardware:mt6582] Start>>
+<7>[    4.684635] (0)[112:sh][112:112:sh] fork [141:141:sh] flag=0x11
+<6>[    4.684664] (2)[1:init]init: PropSet [ro.mtk.hardware:mt6582] Done
+<6>[    4.684682] (2)[1:init][119:preloadfiles.sh] sig 17 to [1:init]
+<7>[    4.684692] (3)[119:preloadfiles.sh][119:preloadfiles.sh] sig 17 to [1:init]
+<6>[    4.684881] (2)[1:init]init: waitpid returned pid 119, status = 00000100
+<5>[    4.684916] (2)[1:init]init: process 'preloadfiles', pid 119 exited
+<5>[    4.685720] (2)[1:init]init: process 'preloadfiles' killing any children in process group
+<7>[    4.686039] (0)[141:date][exec] /system/bin/date(3)
+<7>[    4.686048] (3)[140:id][exec] /system/bin/id(3)
+<7>[    4.686392] (1)[139:id][139:id] exit
+<7>[    4.686588] (1)[139:id][139:id] sig 17 to [111:sh]
+<6>[    4.686775] (2)[1:init]init: PropSet [init.svc.preloadfiles:restarting] Start>>
+<6>[    4.686826] (2)[1:init]init: PropSet [init.svc.preloadfiles:restarting] Done
+<5>[    4.686861] (2)[1:init]init: processing action 0x48a88 (early_property:ro.build.type=user)
+<7>[    4.687102] (0)[111:sh][111:111:sh] fork [142:142:sh] flag=0x11
+<4>[    4.688004] (2)[1:init]BOOTPROF:      4687.990614:INIT: user build setting
+<7>[    4.688708] (1)[142:getenforce][exec] /system/bin/getenforce(3)
+<6>[    4.688915] (2)[1:init]init: command 'write' r=0
+<6>[    4.688978] (2)[1:init]init: command 'export' r=0
+<6>[    4.689015] (2)[1:init]init: command 'export' r=0
+<5>[    4.689055] (2)[1:init]init: processing action 0x6ba40 (boot)
+<7>[    4.689570] (3)[140:id][140:id] exit
+<7>[    4.689765] (3)[140:id][140:id] sig 17 to [113:sh]
+<6>[    4.689820] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.689860] (2)[1:init]init: command 'chmod' r=-2
+<7>[    4.690054] (2)[1:init][1:1:init] fork [143:143:init] flag=0x11
+<7>[    4.690283] (3)[113:sh][113:113:sh] fork [144:144:sh] flag=0x11
+<7>[    4.690367] (2)[143:init][exec] /remount.sh(3)
+<7>[    4.690430] (2)[143:init][143:init] exit
+<7>[    4.690562] (2)[143:init][143:init] sig 17 to [1:init]
+<6>[    4.690695] (2)[1:init]init: command 'exec' r=0
+<6>[    4.690969] (2)[1:init]init: computing context for service '/system/bin/drvbd'
+<5>[    4.691188] (2)[1:init]init: starting 'drvbd'
+<7>[    4.691437] (0)[141:date][141:date] exit
+<7>[    4.691500] (3)[144:sh][144:sh] exit
+<7>[    4.691619] (3)[144:sh][144:sh] sig 17 to [113:sh]
+<7>[    4.691649] (0)[141:date][141:date] sig 17 to [112:sh]
+<7>[    4.691916] (2)[1:init][1:1:init] fork [145:145:init] flag=0x11
+<7>[    4.691975] (0)[112:sh][112:112:sh] fork [146:146:sh] flag=0x11
+<7>[    4.692002] (1)[142:getenforce][142:getenforce] exit
+<6>[    4.692027] (2)[1:init]init: PropSet [init.svc.drvbd:running] Start>>
+<6>[    4.692071] (2)[1:init]init: PropSet [init.svc.drvbd:running] Done
+<6>[    4.692093] (2)[1:init]init: command 'start' r=0
+<7>[    4.692206] (1)[142:getenforce][142:getenforce] sig 17 to [111:sh]
+<6>[    4.692460] (2)[1:init]init: computing context for service '/system/bin/xlog'
+<5>[    4.692669] (2)[1:init]init: stash] fork [148:148:sh] flag=0x11
+<7>[    4.692680] (3)[113:sh][113:113:sh] fork [147:147:sh] flag=0x11
+<7>[    4.692690] (0)[111:sh][111:111:sh] fork [148:148:sh] flag=0x11
+<7>[    4.693611] (2)[1:init][1:1:init] fork [149:149:init] flag=0x11
+<6>[    4.693722] (2)[1:init]init: PropSet [init.svc.xlogboot:running] Start>>
+<6>[    4.693774] (2)[1:init]init: PropSet [init.svc.xlogboot:running] Done
+<6>[    4.693796] (2)[1:init]init: command 'start' r=0
+<6>[    4.693960] (2)[1:init][mtk_net][sched]dev_activate dev = lo 
+<7>[    4.694039] (0)[146:sh][146:sh] exit
+<7>[    4.694367] (3)[147:getprop][exec] /system/bin/getprop(3)
+<7>[    4.694383] (0)[146:sh][146:sh] sig 17 to [112:sh]
+<7>[    4.694694] (1)[148:getprop][exec] /system/bin/getprop(3)
+<6>[    4.694707] (2)[1:init]init: command 'ifup' r=0
+<6>[    4.694841] (2)[1:init]init: command 'hostname' r=0
+<6>[    4.694924] (2)[1:init]init: command 'domainname' r=0
+<6>[    4.694959] (2)[1:init]init: command 'setrlimit' r=0
+<6>[    4.695034] (2)[1:init]init: command 'write' r=0
+<6>[    4.695106] (2)[1:init]init: command 'write' r=0
+<6>[    4.695184] (2)[1:init]init: command 'chown' r=0
+<6>[    4.695238] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.695301] (2)[1:init]init: command 'chown' r=0
+<6>[    4.695368] (2)[1:init]init: command 'chmod' r=0
+<7>[    4.695434] (3)[112:sh][112:112:sh] fork [150:150:sh] flag=0x11
+<6>[    4.695468] (2)[1:init]init: command 'write' r=0
+<6>[    4.695563] (2)[1:init]init: command 'write' r=0
+<6>[    4.695644] (2)[1:init]init: command 'write' r=0
+<7>[    4.695671] (3)[145:drvbd][exec] /system/bin/drvbd(3)
+<6>[    4.695716] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.695767] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.695814] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.695861] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.695904] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.695970] (2)[1:init]init: command 'chown' r=0
+<6>[    4.696028] (2)[1:init]init: command 'chown' r=0
+<6>[    4.696081] (2)[1:init]init: command 'chown' r=0
+<6>[    4.696190] (2)[1:init]init: command 'chown' r=0
+<6>[    4.696264] (2)[1:init]init: command 'chown' r=0
+<6>[    4.696323] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.696374] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.696441] (2)[1:init]init: command 'chmod' r=0
+<7>[    4.696488] (0)[150:chmod][exec] /system/bin/chmod(3)
+<6>[    4.696498] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.696614] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.696680] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.696738] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.696789] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.696840] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.696885] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.696934] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.696980] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.697016] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.697053] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.697097] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.697144] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.697186] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.697224] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.697269] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.697315] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.697369] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.697415] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.697465] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.697511] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.697599] (2)[1:init]init: command 'chown' r=0
+<6>[    4.697676] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.697728] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.697772] (2)[1:init]init: command 'chmod' r=-2
+<6>[    4.697818] (1)[148:getprop]init: command 'chown' r=-2
+<6>[    4.697826] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.697866] (2)[1:init]init: command 'chmod' r=-2
+<7>[    4.698056] (1)[148:getprop][148:getprop] sig 17 to [111:sh]
+<6>[    4.698136] (2)[1:init]init: command 'chown' r=0
+<6>[    4.698217] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.698342] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.698469] (2)[1:init]init: command 'chown' r=0
+<6>[    4.698525] (2)[1:init]init: command 'chown' r=-2
+<7>[    4.698564] (0)[111:sh][111:111:sh] fork [151:151:sh] flag=0x11
+<6>[    4.698654] (2)[1:init]init: command 'chown' r=0
+<6>[    4.698713] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.698760] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.698810] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.698860] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.698908] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.698957] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.699000] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.699033] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.699137] (2)[1:init]init: command 'chown' r=0
+<6>[    4.699178] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.699229] (2)[1:init]init: command 'chown' r=0
+<6>[    4.699277] (2)[1:init]init: command 'chown' r=0
+<6>[    4.699333] (2)[1:init]init: command 'chown' r=0
+<6>[    4.699385] (2)[1:init]init: command 'chown' r=0
+<6>[    4.699442] (2)[1:init]init: command 'chown' r=0
+<6>[    4.699500] (2)[1:init]init: command 'chown' r=0
+<6>[    4.699553] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.699602] (2)[1:init]init: command 'chown' r=-2
+<7>[    4.699732] (3)[147:getprop][147:getprop] exit
+<6>[    4.699742] (2)[1:init]init: command 'chown' r=0
+<6>[    4.699820] (2)[1:init]init: command 'chown' r=0
+<6>[    4.699892] (2)[1:init]init: command 'chown' r=0
+<7>[    4.699975] (3)[147:getprop][147:getprop] sig 17 to [113:sh]
+<6>[    4.700001] (2)[1:init]init: command 'chown' r=0
+<6>[    4.700105] (2)[1:init]init: command 'chown' r=0
+<6>[    4.700208] (2)[1:init]init: command 'chown' r=0
+<6>[    4.700255] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.700302] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.700349] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.700388] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.700434] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.700482] (2)[1:init]init: command 'chown' r=-2
+<6>[    4.700548] (2)[1:init]init: command 'chown' r=0
+<6>[    4.700612] (2)[1:init]init: command 'chown' r=0
+<6>[    4.700674] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.700742] (2)[1:init]init: command 'chmod' r=0
+<7>[    4.700805] (3)[113:sh][113:113:sh] fork [152:152:sh] flag=0x11
+<7>[    4.700913] (0)[151:getprop][exec] /system/bin/getprop(3)
+<7>[    4.701043] (1)[150:chmod][150:chmod] exit
+<6>[    4.701224] (2)[1:init]init: command 'mkdir' r=0
+<7>[    4.701260] (1)[150:chmod][150:chmod] sig 17 to [112:sh]
+<6>[    4.701624] (2)[1:init]init: command 'mkdir' r=0
+<6>[    4.701794] (2)[1:init]init: command 'chown' r=0
+<6>[    4.701949] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.702082] (2)[1:init]init: command 'chown' r=0
+<7>[    4.702109] (3)[112:sh][112:112:sh] fork [153:153:sh] flag=0x11
+<6>[    4.702353] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.702503] (2)[1:init]init: command 'chown' r=0
+<6>[    4.702729] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.702880] (2)[1:init]init: command 'chown' r=0
+<6>[    4.703015] (2)[1:init]init: command 'chmod' r=0
+<7>[    4.703073] (3)[149:xlog][exec] /system/bin/xlog(3)
+<6>[    4.703190] (2)[1:init]init: command 'chown' r=0
+<6>[    4.703326] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.703497] (2)[1:init][exec] /system/bin/date(3)
+<7>[    4.703508] (1)[153:date][exec] /system/bin/date(3)
+<6>[    4.703665] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.703843] (2)[1:init]init: command 'chown' r=0
+<6>[    4.703998] (2)[1:init]init: command 'chmod' r=0
+<7>[    4.704127] (0)[151:getprop][151:getprop] exit
+<6>[    4.704152] (2)[1:init]init: command 'chown' r=0
+<6>[    4.704304] (2)[1:init]init: command 'chmod' r=0
+<7>[    4.704349] (0)[151:getprop][151:getprop] sig 17 to [111:sh]
+<6>[    4.704446] (2)[1:init]init: command 'chown' r=0
+<6>[    4.704601] (2)[1:init]init: command 'chown' r=0
+<6>[    4.704754] (2)[1:init]init: command 'chown' r=0
+<7>[    4.704853] (1)[111:sh][111:111:sh] fork [154:154:sh] flag=0x11
+<6>[    4.704957] (2)[1:init]init: command 'chown' r=0
+<6>[    4.705107] (2)[1:init]init: command 'chown' r=0
+<6>[    4.705333] (2)[1:init]init: command 'chown' r=0
+<7>[    4.705380] (0)[152:dmesg][exec] /system/bin/dmesg(3)
+<6>[    4.705586] (2)[1:init]init: command 'chmod' r=0
+<6>[    4.705754] (2)[1:init]init: command 'chown' r=0
+<6>[    4.705931] (2)[1:init]init: command 'chown' r=0
+<6>[    4.706113] (2)[1:init]init: command 'chown' r=0
+<6>[    4.706327] (2)[1:init]init: command 'chown' r=0
+<6>[    4.706508] (2)[1:init]init: command 'chown' r=0
+<6>[    4.706685] (2)[1:init]init: command 'chown' r=0
+<6>[    4.706862] (2)[1:init]init: command 'chown' r=0
+<6>[    4.707049] (2)[1:init]init: command 'chown' r=0
+<6>[    4.707238] (2)[1:init]init: command 'chown' r=0
+<6>[    4.707438] (2)[1:init]init: command 'chown' r=0
+<6>[    4.707627] (2)[1:init]init: command 'chown' r=0
+<6>[    4.707848] (2)[1:init]init: command 'chown' r=0
+<6>[    4.708087] (2)[1:init]init: command 'chown' r=0

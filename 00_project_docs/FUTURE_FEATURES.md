@@ -2,6 +2,21 @@
 
 Newest updates go at the top of this file. Add new ideas using the template at the end.
 
+## 2026-07-19 - V65 Unplug Gate Passed; V66 Route Quiescence
+
+V65 physically passed both clean-unplug paths without visible stock root UI and
+preserved playback, volume, sleep/wake, power-menu, and USB behavior.
+
+The remaining media/storage dialog is now attributed to the exact stock
+`DatabaseRefreshService`, not Android's required media provider. V66 therefore uses a
+bounded Rockbox-route-only cancellation/stop of that service after real boot
+completion. The stock process, HOME task, platform services, and V65 unplug response
+remain intact.
+
+The observed brief upper-menu artifact remains display/framebuffer polish. It is not
+combined with V66. Device-wide centre wake remains V67, and editable volume-only Boot
+Settings remains V69.
+
 ## 2026-07-18 - V64 Unplug Evidence; V65 Android-Side Response
 
 V64 proved its cable-session latch and disconnect re-arm, but stock still rendered for
@@ -99,10 +114,10 @@ These items are intentionally separate from the current boot-route and baseline-
 
 | Feature | Priority | Current position | Next milestone |
 | --- | --- | --- | --- |
-| USB access from the Rockbox route and user-installed themes | Release gate | V64 passed the full USB workflow and its disconnect latch worked, but the shell response followed a one-second stock flash. V65 adds a bounded Android-side unplug response. | Prove normal physical disconnect and unplug-before-enable with no visible stock root, while preserving storage, sleep, and stock boot. |
+| USB access from the Rockbox route and user-installed themes | Release gate | V65 passed dual-volume USB, safe return, normal physical disconnect, and unplug-before-enable with no visible stock root UI. | Retain the V65 result through V66 quiescence and later integrated regression. |
 | Update-safe Rockbox settings and themes | Release gate | The development stock-baseline/full-package sequence left V63 without the prior `config.cfg` or OneBit resources, so MacClassic was regenerated. The scatter does not download FAT directly, but current testing does not represent a safe public update. | Define a public install/update profile that preserves user storage, Android app state, Rockbox configuration, third-party themes, and rollback safety. |
 | Volume-only editable Boot Settings | Release gate | LK already proves No Button, Volume Down, Volume Up, and both-volume states. The UI exists but saved settings do not yet drive LK. Front-button boot detection is retired. | Persist No Button plus both volume mappings durably, enforce a non-lockout mapping, and make LK consume it by V69. |
-| Rockbox-route stock UI/database quiescence | Pre-release target, high priority | V64 still shows the deliberate initial HOME bridge plus stock media-scan and storage-change dialogs. Whole-package force-stop previously broke power/route behaviour. | In V66, suppress only unnecessary stock launcher/database foreground work after real boot completion, retain Android platform services, and compare idle/sleep battery behavior. |
+| Rockbox-route stock UI/database quiescence | Pre-release target, high priority | V65 evidence identifies the exact stock `DatabaseRefreshService` dialog after boot completion and USB remount. Whole-package force-stop remains prohibited. V66 is built with bounded service-only quiescence. | Physically require no stock scan dialog while preserving stock boot, power, USB, clean unplug, and platform media services. |
 | Bluetooth | Pre-release target, high priority | Firmware contains the Android/MTK Bluetooth stack and settings entry points. End-to-end pairing and audio are not yet proven. | Open Bluetooth settings from Rockbox, pair an audio device, and validate A2DP plus media controls. |
 | Wi-Fi | Pre-release target | Firmware contains Wi-Fi settings, permissions, firmware, and MTK configuration. Physical Wi-Fi operation is not yet proven. | Open Wi-Fi settings from Rockbox, scan, join a network, obtain an address, reconnect, and test suspend/resume. |
 | FM radio | Pre-release target | Firmware contains the FM app, MT6627 configuration/firmware, libraries, and launcher references. Physical tuning and audio routing are not yet proven. | Launch the stock FM activity, tune/seek, and validate antenna and audio behavior. |

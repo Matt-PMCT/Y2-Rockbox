@@ -1,0 +1,878 @@
+elapsed=0 date=Sat Jan  1 00:01:40 GMT 2022 uptime=19.62 37.90 boot_completed=
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+event=target-first-foreground elapsed=0 date=Sat Jan  1 00:01:40 GMT 2022 uptime=19.65 37.90
+target_package=org.rockbox target_class=RockboxActivity target_component=org.rockbox/.RockboxActivity
+elapsed=1 date=Sat Jan  1 00:01:45 GMT 2022 uptime=24.34 39.65 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{41d5de48 u0 com.innioasis.y2}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=2 date=Sat Jan  1 00:01:46 GMT 2022 uptime=25.64 40.80 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{41dcea88 u0 com.innioasis.y2}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=3 date=Sat Jan  1 00:01:48 GMT 2022 uptime=26.93 41.59 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{41dcea88 u0 com.innioasis.y2}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=4 date=Sat Jan  1 00:01:49 GMT 2022 uptime=28.43 42.98 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{41dcea88 u0 com.innioasis.y2}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=5 date=Sat Jan  1 00:01:50 GMT 2022 uptime=29.75 43.76 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{41dcea88 u0 com.innioasis.y2}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=6 date=Sat Jan  1 00:01:56 GMT 2022 uptime=34.82 48.77 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{41d5de48 u0 com.innioasis.y2}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=7 date=Sat Jan  1 00:01:57 GMT 2022 uptime=36.09 50.44 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=8 date=Sat Jan  1 00:01:58 GMT 2022 uptime=37.37 52.22 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=9 date=Sat Jan  1 00:01:59 GMT 2022 uptime=38.60 53.84 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=10 date=Sat Jan  1 00:02:01 GMT 2022 uptime=39.83 55.62 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=11 date=Sat Jan  1 00:02:04 GMT 2022 uptime=42.92 59.17 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=12 date=Sat Jan  1 00:02:05 GMT 2022 uptime=44.20 60.95 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=13 date=Sat Jan  1 00:02:06 GMT 2022 uptime=45.43 62.83 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=14 date=Sat Jan  1 00:02:07 GMT 2022 uptime=46.68 64.19 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=15 date=Sat Jan  1 00:02:09 GMT 2022 uptime=47.92 65.99 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=16 date=Sat Jan  1 00:02:12 GMT 2022 uptime=51.50 69.74 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=17 date=Sat Jan  1 00:02:13 GMT 2022 uptime=52.73 71.63 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=18 date=Sat Jan  1 00:02:15 GMT 2022 uptime=53.96 73.34 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=19 date=Sat Jan  1 00:02:16 GMT 2022 uptime=55.21 74.93 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=20 date=Sat Jan  1 00:02:17 GMT 2022 uptime=56.45 76.71 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=21 date=Sat Jan  1 00:02:18 GMT 2022 uptime=57.71 78.31 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=22 date=Sat Jan  1 00:02:20 GMT 2022 uptime=58.94 79.88 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=23 date=Sat Jan  1 00:02:21 GMT 2022 uptime=60.19 81.40 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=24 date=Sat Jan  1 00:02:22 GMT 2022 uptime=61.42 83.15 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=25 date=Sat Jan  1 00:02:23 GMT 2022 uptime=62.66 84.26 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=26 date=Sat Jan  1 00:02:25 GMT 2022 uptime=63.91 86.01 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=27 date=Sat Jan  1 00:02:26 GMT 2022 uptime=65.15 87.82 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=28 date=Sat Jan  1 00:02:27 GMT 2022 uptime=66.40 89.61 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=29 date=Sat Jan  1 00:02:29 GMT 2022 uptime=67.82 91.02 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=30 date=Sat Jan  1 00:02:30 GMT 2022 uptime=69.09 92.88 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=31 date=Sat Jan  1 00:02:33 GMT 2022 uptime=72.18 96.08 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=32 date=Sat Jan  1 00:02:34 GMT 2022 uptime=73.32 96.92 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=33 date=Sat Jan  1 00:02:35 GMT 2022 uptime=74.41 98.18 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=34 date=Sat Jan  1 00:02:36 GMT 2022 uptime=75.49 99.58 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=35 date=Sat Jan  1 00:02:37 GMT 2022 uptime=76.57 101.04 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=36 date=Sat Jan  1 00:02:39 GMT 2022 uptime=78.37 103.14 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=37 date=Sat Jan  1 00:02:40 GMT 2022 uptime=79.48 104.79 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=38 date=Sat Jan  1 00:02:41 GMT 2022 uptime=80.57 106.31 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=39 date=Sat Jan  1 00:02:42 GMT 2022 uptime=81.67 108.02 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=40 date=Sat Jan  1 00:02:44 GMT 2022 uptime=82.76 109.73 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=41 date=Sat Jan  1 00:02:45 GMT 2022 uptime=84.06 111.53 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=42 date=Sat Jan  1 00:02:46 GMT 2022 uptime=85.14 112.65 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=43 date=Sat Jan  1 00:02:47 GMT 2022 uptime=86.23 114.08 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42139660 u0 GlobalActions}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=44 date=Sat Jan  1 00:02:48 GMT 2022 uptime=87.31 115.43 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=45 date=Sat Jan  1 00:02:49 GMT 2022 uptime=88.38 116.94 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=46 date=Sat Jan  1 00:02:50 GMT 2022 uptime=89.64 118.56 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=47 date=Sat Jan  1 00:02:51 GMT 2022 uptime=90.71 120.18 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=48 date=Sat Jan  1 00:02:53 GMT 2022 uptime=91.79 121.91 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=49 date=Sat Jan  1 00:02:54 GMT 2022 uptime=92.86 123.50 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=50 date=Sat Jan  1 00:02:55 GMT 2022 uptime=93.93 125.18 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=51 date=Sat Jan  1 00:02:56 GMT 2022 uptime=95.17 126.76 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=52 date=Sat Jan  1 00:02:57 GMT 2022 uptime=96.24 128.21 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=53 date=Sat Jan  1 00:02:58 GMT 2022 uptime=97.32 129.67 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=54 date=Sat Jan  1 00:02:59 GMT 2022 uptime=98.39 131.39 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=55 date=Sat Jan  1 00:03:00 GMT 2022 uptime=99.48 132.82 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=56 date=Sat Jan  1 00:03:01 GMT 2022 uptime=100.73 134.52 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=57 date=Sat Jan  1 00:03:03 GMT 2022 uptime=101.80 136.00 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=58 date=Sat Jan  1 00:03:04 GMT 2022 uptime=102.88 137.23 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=59 date=Sat Jan  1 00:03:05 GMT 2022 uptime=103.95 138.84 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=60 date=Sat Jan  1 00:03:06 GMT 2022 uptime=105.03 140.09 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=61 date=Sat Jan  1 00:03:11 GMT 2022 uptime=109.87 144.97 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=62 date=Sat Jan  1 00:03:12 GMT 2022 uptime=110.96 146.38 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=63 date=Sat Jan  1 00:03:13 GMT 2022 uptime=112.05 147.69 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=64 date=Sat Jan  1 00:03:14 GMT 2022 uptime=113.15 149.44 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=65 date=Sat Jan  1 00:03:15 GMT 2022 uptime=114.23 151.14 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=66 date=Sat Jan  1 00:03:16 GMT 2022 uptime=115.53 152.74 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=67 date=Sat Jan  1 00:03:17 GMT 2022 uptime=116.64 154.22 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=68 date=Sat Jan  1 00:03:18 GMT 2022 uptime=117.74 155.73 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=69 date=Sat Jan  1 00:03:20 GMT 2022 uptime=118.82 156.94 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=70 date=Sat Jan  1 00:03:21 GMT 2022 uptime=119.92 158.38 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=71 date=Sat Jan  1 00:03:22 GMT 2022 uptime=121.20 159.75 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=72 date=Sat Jan  1 00:03:23 GMT 2022 uptime=122.31 161.08 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=73 date=Sat Jan  1 00:03:24 GMT 2022 uptime=123.44 162.52 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=74 date=Sat Jan  1 00:03:25 GMT 2022 uptime=124.54 164.07 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=75 date=Sat Jan  1 00:03:26 GMT 2022 uptime=125.62 165.51 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=76 date=Sat Jan  1 00:03:28 GMT 2022 uptime=126.89 166.69 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=77 date=Sat Jan  1 00:03:29 GMT 2022 uptime=127.98 167.99 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=78 date=Sat Jan  1 00:03:30 GMT 2022 uptime=129.07 169.57 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=79 date=Sat Jan  1 00:03:31 GMT 2022 uptime=130.17 171.49 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=80 date=Sat Jan  1 00:03:32 GMT 2022 uptime=131.24 173.48 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=81 date=Sat Jan  1 00:03:33 GMT 2022 uptime=132.57 176.14 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=82 date=Sat Jan  1 00:03:34 GMT 2022 uptime=133.69 178.86 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=83 date=Sat Jan  1 00:03:36 GMT 2022 uptime=134.81 180.97 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=84 date=Sat Jan  1 00:03:37 GMT 2022 uptime=135.91 183.53 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=85 date=Sat Jan  1 00:03:38 GMT 2022 uptime=136.99 186.10 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=86 date=Sat Jan  1 00:03:39 GMT 2022 uptime=138.26 187.97 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=87 date=Sat Jan  1 00:03:40 GMT 2022 uptime=139.34 190.25 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=88 date=Sat Jan  1 00:03:41 GMT 2022 uptime=140.42 192.46 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=89 date=Sat Jan  1 00:03:42 GMT 2022 uptime=141.50 194.88 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=90 date=Sat Jan  1 00:03:43 GMT 2022 uptime=142.61 196.34 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=91 date=Sat Jan  1 00:03:45 GMT 2022 uptime=143.94 199.93 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=92 date=Sat Jan  1 00:03:46 GMT 2022 uptime=145.07 202.37 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=93 date=Sat Jan  1 00:03:47 GMT 2022 uptime=146.16 204.58 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=94 date=Sat Jan  1 00:03:48 GMT 2022 uptime=147.25 206.03 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=95 date=Sat Jan  1 00:03:49 GMT 2022 uptime=148.34 207.62 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=96 date=Sat Jan  1 00:03:50 GMT 2022 uptime=149.60 209.15 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=97 date=Sat Jan  1 00:03:52 GMT 2022 uptime=150.77 210.51 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=98 date=Sat Jan  1 00:03:53 GMT 2022 uptime=151.92 211.83 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=99 date=Sat Jan  1 00:03:54 GMT 2022 uptime=153.08 213.13 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=100 date=Sat Jan  1 00:03:55 GMT 2022 uptime=154.19 214.45 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=101 date=Sat Jan  1 00:03:56 GMT 2022 uptime=155.53 225.75 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=102 date=Sat Jan  1 00:03:57 GMT 2022 uptime=156.66 227.63 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=103 date=Sat Jan  1 00:03:59 GMT 2022 uptime=157.77 230.00 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=104 date=Sat Jan  1 00:04:00 GMT 2022 uptime=158.91 231.44 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=105 date=Sat Jan  1 00:04:01 GMT 2022 uptime=160.04 234.86 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=106 date=Sat Jan  1 00:04:02 GMT 2022 uptime=161.36 237.54 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=107 date=Sat Jan  1 00:04:03 GMT 2022 uptime=162.50 239.80 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=108 date=Sat Jan  1 00:04:04 GMT 2022 uptime=163.63 241.50 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=109 date=Sat Jan  1 00:04:05 GMT 2022 uptime=164.75 243.20 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=110 date=Sat Jan  1 00:04:07 GMT 2022 uptime=165.87 244.46 boot_completed=1
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=111 date=Sat Jan  1 00:04:08 GMT 2022 uptime=167.16 250.65 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=112 date=Sat Jan  1 00:04:09 GMT 2022 uptime=168.27 252.69 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=113 date=Sat Jan  1 00:04:10 GMT 2022 uptime=169.37 255.10 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=114 date=Sat Jan  1 00:04:11 GMT 2022 uptime=170.48 257.33 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=115 date=Sat Jan  1 00:04:12 GMT 2022 uptime=171.57 259.48 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=116 date=Sat Jan  1 00:04:14 GMT 2022 uptime=172.87 262.27 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=117 date=Sat Jan  1 00:04:15 GMT 2022 uptime=173.99 264.49 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=118 date=Sat Jan  1 00:04:16 GMT 2022 uptime=175.14 265.92 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=119 date=Sat Jan  1 00:04:17 GMT 2022 uptime=176.23 267.08 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=120 date=Sat Jan  1 00:04:18 GMT 2022 uptime=177.32 268.02 boot_completed=1
+    mResumedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mFocusedActivity: ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}
+  mCurrentFocus=Window{42107628 u0 org.rockbox/org.rockbox.RockboxActivity}
+  mFocusedApp=AppWindowToken{41dc7030 token=Token{41c854c0 ActivityRecord{41c85360 u0 org.rockbox/.RockboxActivity t2}}}
+elapsed=121 date=Sat Jan  1 00:04:22 GMT 2022 uptime=181.29 275.92 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=122 date=Sat Jan  1 00:04:23 GMT 2022 uptime=182.43 278.39 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=123 date=Sat Jan  1 00:04:24 GMT 2022 uptime=183.53 279.77 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=124 date=Sat Jan  1 00:04:25 GMT 2022 uptime=184.64 281.23 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=125 date=Sat Jan  1 00:04:26 GMT 2022 uptime=185.73 282.74 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=126 date=Sat Jan  1 00:04:28 GMT 2022 uptime=187.11 289.25 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=127 date=Sat Jan  1 00:04:29 GMT 2022 uptime=188.20 291.78 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=128 date=Sat Jan  1 00:04:30 GMT 2022 uptime=189.31 294.51 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=129 date=Sat Jan  1 00:04:31 GMT 2022 uptime=190.42 296.15 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=130 date=Sat Jan  1 00:04:32 GMT 2022 uptime=191.58 297.38 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=131 date=Sat Jan  1 00:04:34 GMT 2022 uptime=192.86 302.24 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=132 date=Sat Jan  1 00:04:35 GMT 2022 uptime=193.97 304.68 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=133 date=Sat Jan  1 00:04:36 GMT 2022 uptime=195.09 306.89 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=134 date=Sat Jan  1 00:04:37 GMT 2022 uptime=196.17 308.49 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=135 date=Sat Jan  1 00:04:38 GMT 2022 uptime=197.26 309.76 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=136 date=Sat Jan  1 00:04:39 GMT 2022 uptime=198.58 311.38 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=137 date=Sat Jan  1 00:04:40 GMT 2022 uptime=199.71 312.26 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41d7a820 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=138 date=Sat Jan  1 00:04:42 GMT 2022 uptime=200.81 313.82 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41d7a820 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=139 date=Sat Jan  1 00:04:43 GMT 2022 uptime=201.94 314.43 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=140 date=Sat Jan  1 00:04:44 GMT 2022 uptime=203.03 323.06 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=141 date=Sat Jan  1 00:04:46 GMT 2022 uptime=204.88 324.35 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=142 date=Sat Jan  1 00:04:47 GMT 2022 uptime=205.97 326.22 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=143 date=Sat Jan  1 00:04:48 GMT 2022 uptime=207.06 328.90 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=144 date=Sat Jan  1 00:04:49 GMT 2022 uptime=208.13 330.22 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=145 date=Sat Jan  1 00:04:50 GMT 2022 uptime=209.25 332.53 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=146 date=Sat Jan  1 00:04:51 GMT 2022 uptime=210.64 335.42 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=147 date=Sat Jan  1 00:04:53 GMT 2022 uptime=211.87 337.26 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=148 date=Sat Jan  1 00:04:54 GMT 2022 uptime=213.02 339.26 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=149 date=Sat Jan  1 00:04:55 GMT 2022 uptime=214.11 341.23 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=150 date=Sat Jan  1 00:04:56 GMT 2022 uptime=215.23 343.07 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=151 date=Sat Jan  1 00:04:57 GMT 2022 uptime=216.57 350.81 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=152 date=Sat Jan  1 00:04:58 GMT 2022 uptime=217.66 353.64 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=153 date=Sat Jan  1 00:04:59 GMT 2022 uptime=218.74 356.55 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=154 date=Sat Jan  1 00:05:01 GMT 2022 uptime=219.92 359.59 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=155 date=Sat Jan  1 00:05:02 GMT 2022 uptime=221.00 361.37 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=156 date=Sat Jan  1 00:05:03 GMT 2022 uptime=222.32 363.43 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=157 date=Sat Jan  1 00:05:04 GMT 2022 uptime=223.47 365.21 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=158 date=Sat Jan  1 00:05:05 GMT 2022 uptime=224.57 366.88 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=159 date=Sat Jan  1 00:05:06 GMT 2022 uptime=225.66 367.81 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=160 date=Sat Jan  1 00:05:08 GMT 2022 uptime=226.76 370.16 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=161 date=Sat Jan  1 00:05:09 GMT 2022 uptime=228.03 372.06 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=162 date=Sat Jan  1 00:05:10 GMT 2022 uptime=229.12 373.94 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=163 date=Sat Jan  1 00:05:11 GMT 2022 uptime=230.19 375.70 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=164 date=Sat Jan  1 00:05:12 GMT 2022 uptime=231.27 412.41 boot_completed=1
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=165 date=Sat Jan  1 00:05:13 GMT 2022 uptime=232.35 415.93 boot_completed=1
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=166 date=Sat Jan  1 00:05:14 GMT 2022 uptime=233.60 420.43 boot_completed=1
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=167 date=Sat Jan  1 00:05:15 GMT 2022 uptime=234.68 424.50 boot_completed=1
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=168 date=Sat Jan  1 00:05:17 GMT 2022 uptime=236.03 427.19 boot_completed=1
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=169 date=Sat Jan  1 00:05:18 GMT 2022 uptime=237.11 429.59 boot_completed=1
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=170 date=Sat Jan  1 00:05:19 GMT 2022 uptime=238.19 431.51 boot_completed=1
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=171 date=Sat Jan  1 00:05:20 GMT 2022 uptime=239.52 432.92 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=172 date=Sat Jan  1 00:05:21 GMT 2022 uptime=240.64 445.19 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=173 date=Sat Jan  1 00:05:23 GMT 2022 uptime=241.77 449.17 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=174 date=Sat Jan  1 00:05:24 GMT 2022 uptime=242.86 452.94 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=175 date=Sat Jan  1 00:05:25 GMT 2022 uptime=244.02 455.58 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=176 date=Sat Jan  1 00:05:26 GMT 2022 uptime=245.27 459.95 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{422217a8 u0 com.innioasis.y2}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=177 date=Sat Jan  1 00:05:27 GMT 2022 uptime=246.35 460.69 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{422217a8 u0 com.innioasis.y2}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=178 date=Sat Jan  1 00:05:28 GMT 2022 uptime=247.50 461.90 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41dc55f8 u0 com.android.systemui/com.android.systemui.usb.UsbStorageActivity}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=179 date=Sat Jan  1 00:05:29 GMT 2022 uptime=248.58 462.98 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41e4dda8 u0 com.innioasis.y2}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}
+elapsed=180 date=Sat Jan  1 00:05:30 GMT 2022 uptime=249.66 464.78 boot_completed=1
+    mResumedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mFocusedActivity: ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}
+  mCurrentFocus=Window{41e4dda8 u0 com.innioasis.y2}
+  mFocusedApp=AppWindowToken{4214be88 token=Token{4211d8f0 ActivityRecord{4211d790 u0 com.android.systemui/.usb.UsbStorageActivity t3}}}

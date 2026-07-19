@@ -1,0 +1,18 @@
+Y2 V65 bounded early diagnostics
+build=y2-v65-android-unplug-reassert
+route_argument=rockbox
+route_property=rockbox
+session=20220101-000125-rockbox-early-d7b20bed-07ac-4018-a3f4-b1d43895c3ff-113
+boot_id=d7b20bed-07ac-4018-a3f4-b1d43895c3ff
+start_trigger=post-fs-data
+internal_output=/data/local/tmp/Y2_V65_DEBUG/20220101-000125-rockbox-early-d7b20bed-07ac-4018-a3f4-b1d43895c3ff-113
+capture_window_seconds=1200
+counter_implementation=shell built-in arithmetic only
+date=Sat Jan  1 00:01:25 GMT 2022
+uptime=4.61 14.07
+id=uid=0(root) gid=0(root) groups=1000(system),1004(input),1007(log),1015(sdcard_rw),1023(media_rw),1028(sdcard_r),2000(shell) context=u:r:init_shell:s0
+cmdline=console=ttyMT0,921600n1 vmalloc=496M slub_max_order=0 lcm=0-st7701_hvga_dsi_vdo_boe fps=3704 bootprof.pl_t=418 bootprof.lk_t=1954 printk.disable_uart=0 boot_reason=0
+BOOTCLASSPATH=
+BOOTCLASSPATH_EX=
+ANDROID_ROOT=/system
+PATH=/sbin:/vendor/bin:/system/sbin:/system/bin:/system/xbin
