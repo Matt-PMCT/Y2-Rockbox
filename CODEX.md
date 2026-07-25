@@ -3,8 +3,8 @@
 This project is a safety-first Android-hosted Rockbox port for the Innioasis Y2.
 
 Current restart handoff:
-`00_project_docs/Y2_SESSION_HANDOFF_20260718_V59_POST_TEST.md`. Read it before any new device
-action; it supersedes older candidate references in historical documents.
+`00_project_docs/Y2_V81_CONTINUOUS_HANDOFF_BUILD_AND_TEST.md`. Read it before any new
+device action; it supersedes older candidate references in historical documents.
 
 ## Non-Negotiable Safety Rules
 
@@ -52,10 +52,12 @@ Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
 Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
-Current package candidate: 12_build_outputs/y2-v59-boot-completion-bridge.zip
-Current candidate SHA-256: CA5CB4B1D1CAE074E0353A791E92508C7B1B2F80C426C1E6269160FA04A5DDDB
-Latest physical result: V58 passed the complete no-key stock gate and then retained usable Rockbox foreground; the operator navigated it and selected SNAZZ3. Six short-power requests reached Android's sleep path but were rejected while mBootCompleted=false because V58 killed stock HOME before its HOME-stack idle event. Rockbox remained healthy with no persistent wake lock.
-V59 scope: exact V58 except recovery.img; inside recovery only the route, foreground-guard, and early-diagnostic scripts change. It preserves all stock processes, allows one bounded HOME-idle boot-completion bridge, returns Rockbox on real sys.boot_completed=1, suppresses target starts while power is asleep/screen-off, retains and extends bounded deep diagnostics, reproduced across three complete builds, and passed 41/41 plus generic Y2/official/SP Flash validation.
+Current package candidate: 12_build_outputs/y2-v81-continuous-handoff/y2-v81-continuous-handoff.zip
+Current candidate SHA-256: 3569C71678F772272FFB7E6036F298C80C53DAA447673A7A300322C292473C8E
+Current validation: V81 reproduced byte-for-byte and passed 24/24 dedicated offline checks plus generic Y2 package validation.
+Latest physical result: V80 passed the no-button Rockbox route and exposed two remaining defects: a static/black animation-to-Settings handoff and a route-dependent settings-save broker.
+V81 scope: exact physically tested V80 base except boot.img, recovery.img, and system.img. It continuously loops the SPYCE animation, launches Boot Settings on its narrower readiness gate, retains Rockbox's true-boot-complete and writable-storage gate, and uses a route-independent session-long broker for validated atomic mapping persistence, acknowledgement, and orderly reboot.
+Release state: physical V81 validation is required before declaring a public release.
 ```
 
 Keycodes to target:

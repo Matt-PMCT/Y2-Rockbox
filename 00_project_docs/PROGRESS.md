@@ -2,6 +2,282 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-25 - V81 Continuous Handoff Built and Reproduced
+
+Status: 24/24 offline validation pass; physical test is next
+
+V81 is built from the exact physically tested V80 ZIP. Its final artifact is:
+
+```text
+12_build_outputs/y2-v81-continuous-handoff/y2-v81-continuous-handoff.zip
+size=366,778,569 bytes
+SHA-256=3569C71678F772272FFB7E6036F298C80C53DAA447673A7A300322C292473C8E
+```
+
+The package rebuilt to the identical SHA-256. The workspace copy was also
+hash-verified against the staged artifact.
+
+V81 continuously repeats three exact 39-frame SPYCE cycles per animation part,
+with no static/dim section. Boot Settings now launches on package/activity
+readiness, while Rockbox retains the real boot-complete plus writable-storage
+gate. The root save broker is route-independent and session-long; it logs
+receipt, validates the complete permutation, atomically writes and rereads it,
+acknowledges the app, preserves the visible success delay and reboots.
+
+Only `boot.img`, `recovery.img` and `system.img` differ from V80. `lk.bin`,
+`logo.bin`, haptic/key timing and every other firmware partition are unchanged.
+
+Build and physical-test handoff:
+`00_project_docs/Y2_V81_CONTINUOUS_HANDOFF_BUILD_AND_TEST.md`
+
+# 2026-07-25 - V80 Physical Test Complete; V81 Root Cause Proven
+
+Status: no-button path passed; V81 approved and starting
+
+The complete V80 SD evidence was copied and SHA-256 verified: 323 files,
+91,216,327 bytes, zero mismatches. The no-button path passed and the SPYCE
+animation looks correct.
+
+The Settings save failure is proven. Request `124428` was submitted at uptime
+124.431 seconds and the app correctly timed out 15 seconds later. The root route
+guard had failed to read the effective route, remained outside its request loop
+for 240 seconds, and exited with an empty route. The settings broker must be
+route-independent and session-long in V81.
+
+Boot Settings itself rendered in 359 ms. The large blank interval belongs to the
+handoff before its launch: V80 plays the 39-frame GIF once, holds a separate
+static final frame, and delays the effective Settings dispatch until the global
+boot-complete gate. V81 will continuously loop the full GIF, remove dim/static
+pausing, target at least three loops, and launch Boot Settings on its narrower
+package/activity readiness boundary while retaining Rockbox's proven
+boot-complete plus writable-storage gate.
+
+Full evidence and scoped plan:
+`00_project_docs/Y2_V80_PHYSICAL_FINDINGS_AND_V81_PLAN_20260725.md`
+
+# 2026-07-25 - V80 Release Gate Built and Reproduced
+
+Status: 20/20 offline validation pass; physical release gate is next
+
+The returned V79 SD evidence was copied and SHA-256 verified before the exact
+USB reader was safely ejected. The foreground scorecard recorded release
+readiness at 7.8/10. V79's remaining failures were both isolated:
+
+- first-post-flash HOME dispatch occurred before `sys.boot_completed=1` and
+  writable primary storage;
+- Boot Settings submitted a valid request, but the root guard's
+  `grep | head | cut` route parser returned an empty route and exited, leaving
+  `Save & Exit` waiting for an acknowledgement that could never arrive.
+
+V80 replaces critical route/config pipelines with a shell-built-in parser,
+writes the effective route atomically, keeps the Stock component gate early,
+and delays HOME dispatch until true boot completion. Rockbox also requires
+writable primary storage. The root settings broker now writes, rereads and
+verifies the complete route map before acknowledging, pausing two seconds for
+the visible `Saved - restarting...` state, and rebooting.
+
+V80 also expands OneBitMono's menu viewport from `420 x 247` to
+`480 x 268`. The supplied 39-frame SPYCE GIF is converted to a stored
+480 x 360 Android boot animation and to RGB565 MediaTek logo slots 0 and 38.
+Logo slots 1 through 37, all charging/error assets, `lk.bin`, button latch
+timing and the stock haptic remain byte-for-byte unchanged.
+
+Artifact:
+`12_build_outputs/y2-v80-release-gate/y2-v80-release-gate.zip`
+
+SHA-256:
+`C16F8D89FFDB915E5DEAE1B00CC66F653B3E81029EE3303AEDAF2F67378D1C72`
+
+The complete package rebuilt to the same SHA-256 and passed all 20 offline
+gates again after that rebuild.
+
+# 2026-07-25 - V79 Boot Settings UI Pass; Save/Reboot Handoff Failed
+
+Status: captured for V80 while V79 testing continues
+
+Volume Down reached Boot Settings after a longer-than-desired black interval.
+All three dropdowns now contain Rockbox, Y2 Stock and Boot Settings, and their
+selections can be changed. `Save & Exit` only greyed itself: there was no
+confirmation, exit or restart, so persistence was not proven.
+
+V80 must shorten and instrument the pre-settings delay, atomically save and
+reread the complete unique mapping through the root broker, show
+`Saved — restarting...`, and perform an orderly automatic reboot. A failed
+save must re-enable the button and show a concrete error.
+
+# 2026-07-25 - V80 Theme and Boot Branding Requirements Captured
+
+Status: notes only while V79 physical testing continues
+
+OneBitMono loads and persists on V79 but appears inset instead of using the
+full 480 x 360 Y2 panel. V80 must correct the theme's viewports/assets without
+stretching its pixel artwork.
+
+The supplied SPYCE file is a real 540 x 540 GIF89a animation: 39 frames at
+50 ms each, 1.95 seconds per loop. V80 will convert it into the native LK/static
+logo and Android boot-animation formats, replacing all visible INNIOASIS
+stages. The existing stock haptic remains unchanged and will explicitly mean
+that the boot route has been latched and held buttons may be released.
+
+Full requirements:
+`00_project_docs/Y2_V80_THEME_AND_BOOT_BRANDING_NOTES_20260725.md`
+
+# 2026-07-25 - V79 First-Post-Flash Starting Loop Isolated
+
+Status: physical V79 testing continues; first-post-flash readiness fault is
+captured for V80
+
+The first no-button boot after flashing never launched Rockbox. The route
+receiver appeared only at uptime 28.60 seconds, root started the HOME router
+while storage and `sys.boot_completed` were still unavailable, and
+`am start -W` blocked for 28.344 seconds while Android ran first-post-flash
+`PRE_BOOT_COMPLETED` work. The owned route shield then correctly waited for
+boot completion, but the captured boot never published it. Every foreground
+sample through uptime 104 seconds remained the router HOME.
+
+The second no-button boot was normal: both storage volumes and
+`sys.boot_completed=1` were ready by uptime 19.40 seconds, Rockbox was already
+resumed in the first route-outcome sample, and V79 used one framebuffer. The
+visible four-second shield was normal Rockbox startup rather than the failed
+first-boot condition.
+
+V80 must keep the exclusive Stock/HOME gate early but defer router dispatch
+until real boot completion plus writable primary storage. It also needs a
+bounded post-completion recovery and a fix for the root guard's effective-route
+handoff timeout.
+
+Full finding:
+`00_project_docs/Y2_V79_FIRST_BOOT_STARTING_LOOP_FINDING_20260725.md`
+
+# 2026-07-24 - V78 Physical HOME/USB Pass; V79 Release Polish Built
+
+Status: V79 passed 22/22 focused offline checks, generic validation and byte-identical
+APK/system/firmware rebuilds; physical V79 release gate is next
+
+The V78 SD capture was copied and verified before eject: 433 files, 93,896,605 bytes,
+zero SHA-256 mismatches. All configured boot targets worked, Rockbox theme state
+persisted, and USB storage returned to Rockbox without Stock foreground.
+
+The logs exposed four hidden issues: Android rendered the Boot Settings Spinner list
+at zero height, app-side `su` execution prevented route-map saving, both root helpers
+raced a present-but-empty effective-route file, and later Rockbox boots attached two
+framebuffers. A Stock playback receiver also started a hidden Stock process during
+wake and later crashed against the intentionally disabled Stock Main activity.
+
+V79 uses explicit dropdowns, validates a complete unique route permutation, allows
+unchanged saves, delegates persistence/reboot to the root settings guard, waits for a
+valid route value, attaches one framebuffer, and route-gates the Stock playback
+receiver.
+
+Artifact: `12_build_outputs/y2-v79-release-polish/y2-v79-release-polish.zip`
+
+Size: 365,499,036 bytes
+
+SHA-256:
+`B49EB6181183241162E973BC2EDC36B3D21AE78529D87D8A5DB4B6BE2147406C`
+
+# 2026-07-24 - V77 HOME Handoff Root Cause Closed; V78 Hard Gate Built
+
+Status: V78 passed 22/22 focused offline checks, generic validation, all nine route
+transition simulations and two byte-identical full builds; physical test is next
+
+V77 logs prove the root bootstrap could return `Status: ok` while the actual Activity
+was Stock MainActivity. Volume Down correctly resolved to Boot Settings, but Stock
+remained foreground for the complete three-minute capture. The Rockbox bootstrap was
+not an Android HOME candidate, so Stock Splash remained the real HOME.
+
+V78 makes the Rockbox bootstrap a persistent preferred system HOME router. Non-Stock
+routes disable and force-stop both Stock Splash/Main activities before dispatch.
+Dispatch now requires the exact returned Activity, and every physical route registers
+an active root watchdog that repairs any later Stock foreground violation. Stock route
+restores its components through the same router.
+
+Artifact: `12_build_outputs/y2-v78-hard-home-gate/y2-v78-hard-home-gate.zip`
+
+Size: 365,496,008 bytes
+
+SHA-256:
+`55E87D33369FD19C8CDA356B2274D9354D1CA317035BC97F554445BADA81DD98`
+
+Logo, LK, boot animation, haptics, kernels, playback libraries, OneBitMono and the root
+USB broker are unchanged.
+
+# 2026-07-24 - Partial Test Identified as V75; V77 Release-Day Gate Built
+
+Status: V77 passed 17/17 focused offline checks, generic validation, root-USB
+diagnostic export and exact package reproducibility; physical test is next
+
+The supplied SD card contained no V76 directory or marker. The complete V75 evidence
+set—200 files, 47,964,250 bytes plus eight root markers—was copied and verified with
+zero SHA-256 mismatches before the exact reader accepted a no-veto eject.
+
+V75's later sessions confirm all three intended mappings, but also reconfirm the known
+ownership bugs. Stock Splash/Main were foreground before no-button Rockbox, Stock
+reclaimed Boot Settings 3.65 seconds after it launched, and the Rockbox app UID was
+denied SystemUI's non-exported USB Activity. No Rockbox crash or ANR occurred.
+
+V76's root-owned behavior had therefore never been physically tested. V77 freezes that
+behavior, advances every app/root/debug identity to V77 and adds SD export of the root
+USB-broker log so the next result cannot be confused or under-instrumented.
+
+Artifact: `12_build_outputs/y2-v77-release-day-gate/y2-v77-release-day-gate.zip`
+
+Size: 365,493,669 bytes
+
+SHA-256:
+`891985DFBF52F9018B14FB98C1DBD7EF6BD3C298FC6892336713850F014067F2`
+
+Logo, LK, boot animation, kernels, haptics, playback libraries and OneBitMono are
+unchanged.
+
+# 2026-07-22 - V75 Physical Root Cause Closed; V76 Root Route Built
+
+Status: V76 passed 17/17 focused offline checks, generic firmware validation and an
+exact reproducibility build; physical boot/USB validation is next
+
+The final V75 capture showed no Rockbox crash. Android rejected the early app broadcast
+until boot completion, letting Stock HOME win the screen. Stock also reclaimed Boot
+Settings at boot completion. The Rockbox app UID could not open SystemUI's non-exported
+USB Activity, and the resulting false handoff state left Stock foreground on unplug.
+
+V76 moves both contested operations to the proven root `init_shell` infrastructure.
+Init explicitly starts a black Rockbox bootstrap Activity with authenticated physical
+and effective routes, while the shield waits through vendor boot completion before
+showing Rockbox or Boot Settings. A root USB broker is now present in normal, factory
+and recovery paths and reads the effective Rockbox route. Cross-boot USB/settings state
+is cleared at route-session start.
+
+The package is `12_build_outputs/y2-v76-root-route/y2-v76-root-route.zip`, 365,493,538
+bytes, SHA-256
+`0709F663BB6911D88D894EEA9B432B393DEAB1791CE559EDE39B1C4222C08AD1`.
+Logo, LK, boot animation, haptic path, kernels, playback libraries and OneBitMono are
+unchanged. Boot-logo work remains deferred until this physical gate passes.
+
+# 2026-07-22 - V74 USB Root Cause Closed; V75 Reproducible Candidate Built
+
+Status: V75 passed 15/15 focused offline checks plus generic firmware validation and
+reproduced exactly
+
+The captured V74 logs separate two USB behaviors. Turn off USB storage legitimately
+remounted storage and restarted native Rockbox in about two seconds. Cable unplug hit
+a four-shot legacy relaunch and a stale cross-process USB-return latch, causing the
+flashes and 10–12 second black timeout. V75 makes the route process complete its own
+return, signals readiness from an existing activity, suppresses redundant USB
+relaunches, and replaces the unexplained black shield with a branded restore handoff.
+
+V75 also fixes the physical/effective boot-route split: the early button property is
+immutable evidence, while the mapped destination is broadcast separately. No-button
+dispatch now begins at post-fs-data and Boot Settings receives authenticated shield
+ownership. This directly targets visible Stock on Rockbox boot and the failed Volume
+Down Boot Settings route.
+
+The final package is `12_build_outputs/y2-v75-route-handoff/y2-v75-route-handoff.zip`,
+365,492,240 bytes, SHA-256
+`C5386532B8E7A0FC20E5CB1EC347985D5FF5193643511E3A27C262D46FEA26BD`.
+Logo, boot animation, haptic, playback native libraries and OneBitMono are unchanged.
+The boot visual formats have been decoded and documented for a later branding-only
+build after this stability gate passes physically.
+
 # 2026-07-19 - V66 Presentation Regression; V67 Paced Recovery Built
 
 Status: V66 retained core function but failed clean presentation; V67 passed 21/21

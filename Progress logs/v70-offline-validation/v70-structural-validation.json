@@ -1,0 +1,136 @@
+{
+  "build": "y2-v70-usb-return-guard",
+  "passed": true,
+  "checks_passed": 16,
+  "checks_total": 16,
+  "checks": {
+    "zip_crc_clean": {
+      "passed": true,
+      "detail": null
+    },
+    "zip_members_unique_and_exact": {
+      "passed": true,
+      "detail": {
+        "entries": 15,
+        "expected": 15
+      }
+    },
+    "published_zip_hash_exact": {
+      "passed": true,
+      "detail": {
+        "actual": "6F2DD09D6EF2AE516BF0EEF13B1ADECC77DCD5BE50FE4947FA4A2F9C84C38437",
+        "sidecar": "6F2DD09D6EF2AE516BF0EEF13B1ADECC77DCD5BE50FE4947FA4A2F9C84C38437"
+      }
+    },
+    "v69_base_zip_exact": {
+      "passed": true,
+      "detail": "2A74CE99B413270BEAA033C3F043A6E1361A24731E831FC156EAB15078574134"
+    },
+    "firmware_delta_system_only": {
+      "passed": true,
+      "detail": [
+        "system.img"
+      ]
+    },
+    "system_image_exact_staged_v70": {
+      "passed": true,
+      "detail": "D0615943C09A6C95F99272F364C12CA4520C6EF61237209260B0BCD7950CBFC0"
+    },
+    "guarded_apk_crc_tokens_and_native_boundary": {
+      "passed": true,
+      "detail": {
+        "apk_sha256": "056FEF6DDC9750F4F3FE1927510E9B923028B704647761A3926F2C770B4777A8",
+        "native_count": 42,
+        "tokens": {
+          "Y2StorageReceiver:ignore unarmed USB return action=": 1,
+          "Y2RouteShieldService:ignore unarmed USB return begin": 1,
+          "Y2RouteShieldService:ignore storage change without USB return": 1,
+          "Y2RouteShieldService:frame retry exhausted, fail-open hide": 1,
+          "RockboxFramebuffer:first frame signalled to route shield": 1
+        }
+      }
+    },
+    "unarmed_disconnect_rejected_before_service_start": {
+      "passed": true,
+      "detail": "if (\"com.innioasis.y1.PRE_MOUNT_SDCARD\".equals(action)\n                || \"android.intent.action.UMS_DISCONNECTED\".equals(action)) {\n            /*\n             * The Y2 emits UMS_DISCONNECTED during ordinary USB-state and\n             * boot transitions, even when mass storage was never exported.\n             * Raising the route shield for those broadcasts can cover a\n             * sleeping Rockbox surface indefinitely.  A real return is\n             * already armed by MEDIA_UNMOUNTED/EJECT/SHARED, so require that\n             * persisted session evidence before taking display ownership.\n             */\n            if (!Y2BootState.isUsbReturnPending(context)) {\n                Y2Marker.write(context,\n                        \"Y2StorageReceiver:ignore unarmed USB return action=\"\n                        + action);\n                return;\n            }\n            Intent coordinator = new Intent(context, Y2RouteShieldService.class);\n            coordinator.setAction(Y2RouteShieldService.ACTION_USB_RETURN_BEGIN);\n            context.startService(coordinator);\n            Y2Marker.write(context,\n                    \"Y2StorageReceiver:shielded USB return begin action=\" + action);\n            return;\n        }\n\n        "
+    },
+    "service_rechecks_latch_and_fails_open": {
+      "passed": true,
+      "detail": "receiver trust boundary is rechecked and the overlay retry is bounded"
+    },
+    "recreated_surface_can_acknowledge_new_owner": {
+      "passed": true,
+      "detail": "surfaceChanged resets the per-surface frame acknowledgement"
+    },
+    "route_process_manifest_preserved": {
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "route_process_count": 3
+      }
+    },
+    "staged_system_apk_and_keylayouts_exact": {
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "stdout": "4bdd1312fa2e281df22ab35ed1c5860c9d40e597b3fa8567fc4b5e496f1ffbdd  /tmp/y2-v70-packaged-system-validation/mtk-tpd.kl\n4bdd1312fa2e281df22ab35ed1c5860c9d40e597b3fa8567fc4b5e496f1ffbdd  /tmp/y2-v70-packaged-system-validation/mtk-tpd-kpd.kl\n056fef6ddc9750f4f3fe1927510e9b923028b704647761a3926f2c770b4777a8  /tmp/y2-v70-packaged-system-validation/Rockbox.apk",
+        "stderr": "debugfs 1.47.2 (1-Jan-2025)\ndebugfs 1.47.2 (1-Jan-2025)\ndebugfs 1.47.2 (1-Jan-2025)"
+      }
+    },
+    "system_sparse_has_no_fill_chunks": {
+      "passed": true,
+      "detail": {
+        "major": 1,
+        "minor": 0,
+        "file_header_size": 28,
+        "chunk_header_size": 12,
+        "block_size": 4096,
+        "total_blocks": 209920,
+        "total_chunks": 200,
+        "expanded_size": 859832320,
+        "checksum": 0,
+        "chunk_counts": {
+          "0xcac1": 137,
+          "0xcac3": 63
+        }
+      }
+    },
+    "all_images_fit_partitions": {
+      "passed": true,
+      "detail": {
+        "lk": [
+          242440,
+          393216
+        ],
+        "boot": [
+          5799936,
+          16777216
+        ],
+        "recovery": [
+          5793792,
+          16777216
+        ],
+        "system": [
+          859832320,
+          859832320
+        ]
+      }
+    },
+    "generic_firmware_reference_and_flash_config_pass": {
+      "passed": true,
+      "detail": {
+        "is_y2_package": true,
+        "official_reference_complete": true,
+        "sp_flash_config_ok": true
+      }
+    },
+    "manifest_scope_and_flash_safety": {
+      "passed": true,
+      "detail": {
+        "status": "targeted V69 physical-failure correction; physical validation required",
+        "firmware_delta": "Only system.img differs from V69. All other packaged partitions are byte-identical to the V69 candidate.",
+        "flash_safety": "Complete ZIP, Download Only; never Format All."
+      }
+    }
+  }
+}

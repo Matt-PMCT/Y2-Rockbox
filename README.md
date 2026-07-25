@@ -6,20 +6,37 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
 
 ## Current Status
 
-- Restart handoff: `00_project_docs/Y2_SESSION_HANDOFF_20260718_V59_POST_TEST.md`.
+- Current handoff:
+  `00_project_docs/Y2_V81_CONTINUOUS_HANDOFF_BUILD_AND_TEST.md`.
+- Current offline-validated candidate:
+  `12_build_outputs/y2-v81-continuous-handoff/y2-v81-continuous-handoff.zip`.
+- V81 SHA-256:
+  `3569C71678F772272FFB7E6036F298C80C53DAA447673A7A300322C292473C8E`.
+- V81 reproduced byte-for-byte and passed all 24 dedicated offline checks plus the
+  generic Y2 package validator.
+- V80 physically passed the no-button Rockbox route, but exposed an animation-to-UI
+  gap and a route-dependent settings-save broker. V81 is the constrained correction:
+  continuous SPYCE animation, early Boot Settings readiness, and a session-long,
+  route-independent atomic save-and-reboot broker.
+- The remaining release gate is the complete V81 physical test. Do not describe V81
+  as publicly releasable until every step in the handoff passes and the stock restore
+  path is reconfirmed.
+- Firmware ZIPs, vendor images, APKs, and device captures are intentionally excluded
+  from Git. Public distribution should use a user-side patch/build flow unless
+  firmware redistribution rights are established.
+
+## Historical Development Record
+
 - V58 passed its complete no-key stock gate and then launched usable Rockbox. Rockbox
   remained foreground, reached its healthy native-main checkpoint, and the operator
   navigated it and selected SNAZZ3.
 - Six short-power requests reached Android's sleep path but were rejected while
   `mBootCompleted=false`. V58 had killed stock HOME before HOME idle; Activity Manager
   stayed booting and Rockbox's separate application task could not complete the gate.
-- Current offline-validated candidate:
+- The historical V59 candidate was
   `12_build_outputs/y2-v59-boot-completion-bridge.zip`, SHA-256
   `CA5CB4B1D1CAE074E0353A791E92508C7B1B2F80C426C1E6269160FA04A5DDDB`.
-- V59 is exact V58 except for the same three recovery scripts. It preserves all stock
-  processes, permits one bounded HOME-idle boot-completion bridge, returns Rockbox on
-  real boot completion, and never reasserts while power is asleep/screen-off.
-- V59 retains and extends the deep bounded diagnostics under `Y2_V59_DEBUG`. It
+- V59 retained and extended the deep bounded diagnostics under `Y2_V59_DEBUG`. It
   reproduced across three complete builds and passed 41/41 dedicated checks plus
   generic Y2, official-reference, and SP Flash validation.
 - V55 passed its no-key stock boot but failed its first Volume Down route. LK/recovery
@@ -108,11 +125,14 @@ The current preferred strategy is an Android-hosted Rockbox app or launcher-repl
   gating to wait for mounted external storage. It has been superseded by the V40 route
   package listed above.
 - Y2 button keycodes and storage roots are documented.
-- Rockbox flashing, bootloader unlocks, and real-device `/proc` writes are not approved.
-- Key handling, storage browsing, and audio playback validation remain blocked until the Rockbox display is readable.
+- Bootloader unlocks and real-device `/proc` writes remain out of scope. Firmware
+  flashing requires explicit operator approval, a verified package hash, `Download
+  Only`, and a proven official-stock recovery path.
 
 ## Start Here
 
+- V81 build, validation, and physical gate:
+  [00_project_docs/Y2_V81_CONTINUOUS_HANDOFF_BUILD_AND_TEST.md](00_project_docs/Y2_V81_CONTINUOUS_HANDOFF_BUILD_AND_TEST.md)
 - Latest working notes: [00_project_docs/ROADMAP.md](00_project_docs/ROADMAP.md)
 - Running progress log: [00_project_docs/PROGRESS.md](00_project_docs/PROGRESS.md)
 - Safety rules: [00_project_docs/SAFETY.md](00_project_docs/SAFETY.md)

@@ -1,0 +1,115 @@
+Y2 Virtual Device Simulator Questions
+====================================
+
+Context
+-------
+Goal as I understand it:
+
+The current simulator is too narrow because it launches Rockbox directly.
+What you want is a virtual copy of the whole Innioasis Y2 device, close enough
+to the physical test unit that we can flash/test the same v55 builds, boot the
+stock UI, reproduce hardware-button actions with mouse input, collect logs, and
+find failures faster than using only the real device.
+
+Please answer the questions below directly in this file.
+
+
+Questions
+---------
+
+1. What exactly should count as a "v55 build" for the simulator?
+
+   For example: a full firmware image, boot image, system image, Rockbox APK,
+   patched stock firmware package, or another artifact from 12_build_outputs.
+
+   Answer: each of the 'V' builds inside the repository's `12_build_outputs` folder.
+
+
+2. What physical Y2 model/revision should the virtual device mimic?
+
+   Include anything printed on the unit, firmware version, storage size, board
+   revision, Android version, screen size/resolution, or known hardware details.
+
+   Answer: the innioasis y2 DAP we are building the firmware patches for.
+
+
+3. What is the real-world volume-down test sequence you want reproduced?
+
+   Please describe the exact steps: device power state, when volume down is
+   held, whether another button is also pressed, how long it is held, what you
+   expect on screen, and what failure currently happens.
+
+   Answer: read through the repo docs and familiarise yourself with what we are testing and what were trying to produce.
+
+
+4. Which boot paths must the simulator support first?
+
+   Examples: normal stock UI boot, Rockbox launch from stock UI, recovery,
+   bootloader/flash mode, firmware update flow, ADB-enabled boot, failed-boot
+   logging path.
+
+   Answer: the stock boot should be pretty standard, we are ideally trying to create a boot settings, stock ui and rockbox. boot path. read through repo docs.
+
+
+5. What should "flash the build" mean in the simulator?
+
+   Should it mimic the vendor flashing tool step-by-step, accept the same update
+   package the physical Y2 accepts, mount/replace partitions directly, or just
+   load a selected build artifact into an emulator/device model?
+
+   Answer: where we can have our stock firmware y2 and then use a virtual 'flasher' to flash the builds each round to this sim to see if it passes.
+
+
+6. What logs/debug outputs do you need the simulator to expose?
+
+   Examples: Android logcat, kernel dmesg, bootloader logs, firmware updater
+   logs, Rockbox logs, filesystem diffs, screen recording, button event traces,
+   crash dumps.
+
+   Answer: all debug and logs, all these answers are in the repo docs.
+
+
+7. How accurate does the virtual hardware UI need to be at the start?
+
+   Should it have a visual Y2 shell with clickable physical buttons, exact
+   screen dimensions and touch behavior, physical hold/long-press timing, USB
+   plug/unplug behavior, SD card behavior, battery/charging state, headphone
+   detection, or only the buttons needed for the v55 tests?
+
+   Answer: accurate. i want this to replace physical testing on the real physical y2.
+
+
+8. Do you already have full stock firmware images or device dumps that should
+   be treated as the simulator's base image?
+
+   If yes, list the paths or filenames. If not, describe what we can extract
+   from the physical Y2 or existing repo folders.
+
+   Answer: yes, in the repository's local `Y2 - Stock` folder.
+
+
+9. What host workflow do you want when running the simulator?
+
+   Examples: one command from PowerShell, desktop app window, browser UI,
+   Android emulator wrapper, QEMU-based virtual machine, CI/headless run, or a
+   script that runs repeated button/boot tests automatically.
+
+   Answer: whichever you think is best and easiest access from powershell and codex. you need to be able to read what is happening and see logs for debugging.
+
+
+10. What is the first concrete pass/fail test you want the simulator to make
+    faster?
+
+    Please name one build, one exact action sequence, the expected result, and
+    the broken result you are currently seeing on the physical Y2.
+
+    Answer: the simulator needs to speed up the physical test when flashing the patch builds.
+
+
+Extra Notes
+-----------
+Use this section for anything else that matters: photos/videos of the real
+device flow, links to firmware packages, known CPU/SoC information, vendor tool
+behavior, or what "stock UI" should look like.
+
+Answer:

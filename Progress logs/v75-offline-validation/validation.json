@@ -1,0 +1,139 @@
+{
+  "build": "y2-v75-route-handoff",
+  "passed": 15,
+  "total": 15,
+  "all_passed": true,
+  "checks": {
+    "zip_crc_members_hash": {
+      "passed": true,
+      "detail": {
+        "bad": null,
+        "members": 16,
+        "sha256": "C5386532B8E7A0FC20E5CB1EC347985D5FF5193643511E3A27C262D46FEA26BD"
+      }
+    },
+    "partition_delta_exact": {
+      "passed": true,
+      "detail": [
+        "boot.img",
+        "recovery.img",
+        "system.img"
+      ]
+    },
+    "logo_exact_v74": {
+      "passed": true,
+      "detail": "028D12AFEFEF0A9B3B24879BBC95A6DFB179E55955625474D9528FD5263B105D"
+    },
+    "system_exact_staged": {
+      "passed": true,
+      "detail": "D253B1E55AADF6AC3135AED48B31A95973260266BDEFE16BBB43F7831C52A7DB"
+    },
+    "system_sparse_no_fill": {
+      "passed": true,
+      "detail": {
+        "0xcac1": 137,
+        "0xcac3": 63
+      }
+    },
+    "boot.img_kernel_label_exact": {
+      "passed": true,
+      "detail": {
+        "label": "ROOTFS",
+        "kernel": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D"
+      }
+    },
+    "boot.img_effective_route_contract": {
+      "passed": true,
+      "detail": {
+        "physical_extra_count": 3,
+        "forbidden_setprop": 0
+      }
+    },
+    "boot_routes_early_and_immutable": {
+      "passed": true,
+      "detail": "no-button starts at post-fs-data; stock/settings physical properties retained"
+    },
+    "recovery.img_kernel_label_exact": {
+      "passed": true,
+      "detail": {
+        "label": "RECOVERY",
+        "kernel": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D"
+      }
+    },
+    "recovery.img_effective_route_contract": {
+      "passed": true,
+      "detail": {
+        "physical_extra_count": 3,
+        "forbidden_setprop": 0
+      }
+    },
+    "recovery_physical_route_immutable": {
+      "passed": true,
+      "detail": "Volume Down physical route remains rockbox"
+    },
+    "embedded_shell_parse": {
+      "passed": true,
+      "detail": {
+        "boot.img:sbin/y2v36route.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "boot.img:sbin/y2v40routeguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "boot.img:sbin/y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v36route.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v40routeguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v39usbguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    },
+    "apk_policy_native_theme": {
+      "passed": true,
+      "detail": {
+        "apk": "775F56A2A58C9683D4BD9E86F51D954C85FC5D7A788EC1E9072F64F319DA8BD0",
+        "tokens": {
+          "physical_route": 1,
+          "ROUTE_SHIELD_ACTIVITY_READY": 1,
+          "ROUTE_SHIELD_SETTINGS_READY": 1,
+          "route-coordinator-owns-usb-handoff": 1,
+          "Restoring storage": 1,
+          "y2_rockbox_v75_route_handoff_marker.txt": 1
+        },
+        "native_count": 41,
+        "onebitmono": true
+      }
+    },
+    "system_payload_and_bootanimation": {
+      "passed": true,
+      "detail": {
+        "apk": "775F56A2A58C9683D4BD9E86F51D954C85FC5D7A788EC1E9072F64F319DA8BD0",
+        "bootanimation": "BC7F4ADC94C8E08422F5862C020D6CC630BC6CACB273C4BF9FEE7DD7DFB9D69B"
+      }
+    },
+    "generic_y2_validator": {
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "stdout": "Wrote E:\\Y2-RockBox-build-intermediates\\v75-generic-validation.md\nWrote E:\\Y2-RockBox-build-intermediates\\v75-generic-validation.json\nValid Y2 package shape: True",
+        "stderr": ""
+      }
+    }
+  }
+}

@@ -6,70 +6,55 @@ Date: 2026-07-14
 
 Use the Y1-style install method on the Y2, but with a Y2-specific package based on the official Y2 3.1.7 firmware.
 
-This runbook is updated after the V14 landscape stability build and validation. V4 proved the package can flash and boot, but the stock launcher did not expose normal installed apps. V5 booted, but still opened the stock e-book UI because the generated flash zip contained a stale sparse `system.img`. V6 replaced stock `MyLauncher.apk` and then hung at the Innioasis logo on physical boot, so V6 is superseded and must not be reflashed. V7 preserved stock `MyLauncher.apk`, booted into stock UI, and wrote the boot marker from the system probe app. V8 preserved stock `MyLauncher.apk`, booted into stock UI, wrote the V8 launch marker, and automatically opened the probe UI after boot. V9 preserved stock `MyLauncher.apk`, auto-launched the input probe, and confirmed app-level hardware key delivery. V10 proved the Rockbox boot/autolaunch path but crashed after launch. V11 added marker logging and proved the blocker was native library loading for `/system/app/Rockbox.apk`. V12 installed the required Rockbox native bootstrap libraries into `/system/lib` and reached native `main()`, but rendered a corrupt repeated display. V13 forced portrait, left the stock UI sideways after crash, and used a 320-pixel-wide native framebuffer that conflicted with the existing 480-wide default config. V14 restores landscape and targets 480x360.
+The active candidate is V81. Its authoritative package identity and physical test
+contract are in `Y2_V81_CONTINUOUS_HANDOFF_BUILD_AND_TEST.md`. The older version notes
+below are retained as development history, not as recommendations to flash them.
 
-The superseded v1/v2/v3/v4/v5/v6 prototype packages must not be used again. V7, V8, and V9 are validated and physically passed. V10, V11, V12, and V13 are useful historical Rockbox diagnostics but should not be reflashed as the next test. V14 is the current flash candidate.
+All earlier prototype and V14-V80 packages are superseded for the active physical
+gate. Do not substitute an older package because filenames and partition boundaries
+changed throughout development.
 
 ```text
-12_build_outputs/y2-rockbox-system-prototype-rom-v14-landscape.zip
+12_build_outputs/y2-v81-continuous-handoff/y2-v81-continuous-handoff.zip
 ```
 
-V14 preserves stock `MyLauncher.apk`, keeps the delayed Rockbox auto-launch path, installs `/lib/librockbox.so` and `/lib/libmisc.so` alongside `/app/Rockbox.apk`, rebuilds Rockbox as 480x360 landscape, and keeps display/surface marker logging.
+Use SP Flash Tool `Download Only`. Never use `Format All`. Verify the ZIP hash before
+extracting or selecting any scatter file.
 
 ## Current Flash Candidate
 
-Prototype zip:
+Candidate ZIP:
 
 ```text
-12_build_outputs/y2-rockbox-system-prototype-rom-v14-landscape.zip
+12_build_outputs/y2-v81-continuous-handoff/y2-v81-continuous-handoff.zip
 ```
 
 SHA-256:
 
 ```text
-FEAFC0A013402EE9F6B8B4131FE4DD7C5A286AFCFDB699F11F71DA900BA055EC
+3569C71678F772272FFB7E6036F298C80C53DAA447673A7A300322C292473C8E
 ```
 
 Validation report:
 
 ```text
-00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_VALIDATION.md
+Progress logs/v81-offline-validation/validation-summary.txt
 ```
 
 Validation result:
 
 ```text
+Dedicated validation: 24/24 PASS
 Valid Y2 package shape: true
-Y2 SP Flash config matches expected full-restore plan: true
-Changed critical files vs official: none
-Changed files vs official: system.img
+Changed partitions vs V80: boot.img, recovery.img, system.img
+Unchanged safety-critical base: LK, preloader, partition tables, and all other partitions
 ```
 
-Official stock `system.img` SHA-256:
+Expected V81 physical markers:
 
 ```text
-CA05F82CBB5374DC8C41163AA8C7276DE2F8AF4C56D7ADA7B6F2C581330A8455
-```
-
-V14 prototype `system.img` SHA-256:
-
-```text
-FB176E566846310B9F1CA46960B3D91B3C963E2F70456FFE68E33A8F32FF3423
-```
-
-Injected system files:
-
-```text
-/app/Rockbox.apk
-/lib/librockbox.so
-/lib/libmisc.so
-```
-
-Expected V14 physical marker:
-
-```text
-F:\y2_rockbox_v14_landscape_marker.txt
-F:\Android\data\org.rockbox\files\y2_rockbox_v14_landscape_marker.txt
+y2_rockbox_v81_continuous_handoff_marker.txt
+y2_rockbox_v81_continuous_handoff_snapshot.txt
 ```
 
 Physical V9 result:
@@ -210,7 +195,8 @@ See:
 
 Do not use any Y1 package, scatter, preloader, or updater output.
 
-Do not flash Rockbox yet.
+Flash only an explicitly approved, hash-verified candidate under its documented
+physical test contract.
 
 Do not continue if validation reports any changed critical file:
 

@@ -1,0 +1,220 @@
+{
+  "build": "y2-v80-release-gate",
+  "passed": 20,
+  "total": 20,
+  "all_passed": true,
+  "checks": {
+    "zip_crc_members_hash": {
+      "passed": true,
+      "detail": {
+        "bad": null,
+        "members": 16,
+        "sha256": "C16F8D89FFDB915E5DEAE1B00CC66F653B3E81029EE3303AEDAF2F67378D1C72"
+      }
+    },
+    "partition_delta_exact": {
+      "passed": true,
+      "detail": [
+        "boot.img",
+        "recovery.img",
+        "logo.bin",
+        "system.img"
+      ]
+    },
+    "lk_haptic_key_timing_exact_v79": {
+      "passed": true,
+      "detail": "C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45"
+    },
+    "system_and_logo_exact_staged": {
+      "passed": true,
+      "detail": {
+        "system": "686A1F8E2894D2437C2D1539F1F003503E8010DA73757B9E82B173435638199B",
+        "logo": "75FC59FCD54485024B61FFDA82B13778ED517650A69506422BED84ECB5A1572F"
+      }
+    },
+    "system_sparse_no_fill": {
+      "passed": true,
+      "detail": {
+        "0xcac1": 137,
+        "0xcac3": 63
+      }
+    },
+    "boot.img_kernel_label_exact": {
+      "passed": true,
+      "detail": {
+        "label": "ROOTFS",
+        "kernel": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D"
+      }
+    },
+    "boot.img_true_readiness_and_atomic_route": {
+      "passed": true,
+      "detail": "E7D30FE867436CAB31B31A41731F85E5DA76D2F45095EB0D5F4A672E30969FC9"
+    },
+    "boot.img_pipeline_free_critical_parsers": {
+      "passed": true,
+      "detail": "critical route/config reads use shell built-ins"
+    },
+    "boot.img_verified_save_ack_reboot_order": {
+      "passed": true,
+      "detail": {
+        "verified": 4610,
+        "acknowledged": 4809,
+        "reboot": 5005
+      }
+    },
+    "recovery.img_kernel_label_exact": {
+      "passed": true,
+      "detail": {
+        "label": "RECOVERY",
+        "kernel": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D"
+      }
+    },
+    "recovery.img_true_readiness_and_atomic_route": {
+      "passed": true,
+      "detail": "E7D30FE867436CAB31B31A41731F85E5DA76D2F45095EB0D5F4A672E30969FC9"
+    },
+    "recovery.img_pipeline_free_critical_parsers": {
+      "passed": true,
+      "detail": "critical route/config reads use shell built-ins"
+    },
+    "recovery.img_verified_save_ack_reboot_order": {
+      "passed": true,
+      "detail": {
+        "verified": 4610,
+        "acknowledged": 4809,
+        "reboot": 5005
+      }
+    },
+    "boot_recovery_route_script_identical": {
+      "passed": true,
+      "detail": [
+        "E7D30FE867436CAB31B31A41731F85E5DA76D2F45095EB0D5F4A672E30969FC9",
+        "E7D30FE867436CAB31B31A41731F85E5DA76D2F45095EB0D5F4A672E30969FC9"
+      ]
+    },
+    "embedded_shell_parse": {
+      "passed": true,
+      "detail": {
+        "boot.img:sbin/y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "boot.img:sbin/y2v36route.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "boot.img:sbin/y2v39usbguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "boot.img:sbin/y2v40routeguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v36route.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v39usbguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v40routeguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    },
+    "logo_slots_and_charging_assets": {
+      "passed": true,
+      "detail": {
+        "slot0": "F45C5DF0814232EF77C75D299E2E00A597CFC5607CB05FE00685137476B7830D",
+        "slot38": "F45C5DF0814232EF77C75D299E2E00A597CFC5607CB05FE00685137476B7830D",
+        "preserved_slots_1_to_37": true
+      }
+    },
+    "apk_home_save_theme_native_contract": {
+      "passed": true,
+      "detail": {
+        "apk": "A9C7D73B99330995B425D45E6EDA3BF3AEF226577FD75432A017787C264B3E06",
+        "theme": true,
+        "native_count": 41,
+        "required": {
+          "y2_rockbox_v80_release_gate_marker.txt": 1,
+          "Saving...": 1,
+          "Saved - restarting...": 1,
+          "Save timed out. Nothing was changed; please try again.": 1,
+          "root verified save; waiting for root reboot": 1,
+          "Each boot input must use a different option.": 1,
+          "One boot input must launch Boot Settings.": 1,
+          "framebuffer attach skipped already attached": 1
+        }
+      }
+    },
+    "system_apk_and_spyce_animation_exact": {
+      "passed": true,
+      "detail": {
+        "apk": "A9C7D73B99330995B425D45E6EDA3BF3AEF226577FD75432A017787C264B3E06",
+        "bootanimation": "FC247F9DBD90E37EBB25190D7317D2DA49D5BCE79A04CDABF66CF691BA46855C",
+        "desc": [
+          "480 360 20",
+          "p 1 0 part0",
+          "p 0 0 part1"
+        ],
+        "part0": 39,
+        "part1": 1,
+        "stored": true
+      }
+    },
+    "route_map_permutation_model": {
+      "passed": true,
+      "detail": {
+        "accepted": [
+          [
+            "rockbox",
+            "stock",
+            "settings"
+          ],
+          [
+            "rockbox",
+            "settings",
+            "stock"
+          ],
+          [
+            "stock",
+            "rockbox",
+            "settings"
+          ],
+          [
+            "stock",
+            "settings",
+            "rockbox"
+          ],
+          [
+            "settings",
+            "rockbox",
+            "stock"
+          ],
+          [
+            "settings",
+            "stock",
+            "rockbox"
+          ]
+        ],
+        "count": 6
+      }
+    },
+    "generic_y2_validator": {
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "stdout": "Wrote E:\\Y2-RockBox-build-intermediates\\v80-generic-validation.md\nWrote E:\\Y2-RockBox-build-intermediates\\v80-generic-validation.json\nValid Y2 package shape: True",
+        "stderr": ""
+      }
+    }
+  }
+}

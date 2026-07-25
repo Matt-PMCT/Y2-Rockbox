@@ -2,7 +2,83 @@
 
 Date: 2026-07-15
 
-## 2026-07-15 Current Implementation State
+## 2026-07-19 Current Build and Release Gate
+
+V67 physical testing proved the current foundation:
+
+- Stock baseline passed.
+- Volume Down reached Rockbox and remained responsive.
+- Files playback, both volume directions, sleep/wake, and the three-second power menu passed.
+- USB exported both drives and Rockbox returned after safe eject/disable/unplug.
+- SNAZZ3 survived USB return and a full cold power cycle.
+
+The remaining V67 failures were presentation/timing faults: the Innioasis database scan
+windows briefly took focus, the Rockbox surface retained upper-row pixels until a
+sleep/wake surface recreation, and USB return included roughly four seconds of black.
+Captured logs prove the stock `DatabaseRefreshService` was genuinely traversing both
+storage roots and could be restarted after V67's cooldown cancellation.
+
+Rockbox does not depend on that stock database scan. The Files browser reads storage
+directly. Rockbox's Database menu uses its separate `.rockbox/database_*.tcd` tagcache;
+the current default keeps `tagcache_autoupdate` off.
+
+V68 integrates three fixes in one physical gate:
+
+```text
+Stock scan race -> event-driven exact ACTION_REFRESH_DATABASE cancellation
+Upper artifacts -> promote dirty updates to full, black-cleared surface posts
+Slow USB return -> 5-second settle reduced to 2 seconds, storage-readiness gates retained
+```
+
+Artifact: `12_build_outputs/y2-v68-clean-scan-display-return.zip`
+SHA-256: `7F924592301EFF67681C4441F0D56E509DDACA0C736C87402238FD43E7FFA747`
+Offline validation: 20/20 PASS; two independent builds were byte-identical.
+
+Only `recovery.img` and `system.img` differ from V67. V65 native playback libraries are
+retained byte-for-byte. There is no package disable, force-stop, process kill, stock APK
+change, or platform media-service stop.
+
+The next physical session is one integrated three-part test:
+
+1. Clean SNAZZ3 cold boot: no stock dialogs, black flash, or upper artifacts.
+2. Clean/faster USB round trip: both drives, safe eject, return in about 2-3 seconds.
+3. Select a second complete theme, cold-cycle, and repeat the core regression checks.
+
+Do not call V68 release-ready until all three parts pass twice. Use the complete ZIP with
+SP Flash Tool `Download Only`; never use `Format All`.
+
+## 2026-07-18 Scope Simplification
+
+This section supersedes the former front-button goal elsewhere in this historical
+handoff.
+
+Only the proven LK volume states remain in scope:
+
+```text
+No button
+Volume Down
+Volume Up
+Both volumes -> fastboot safety route
+```
+
+The final editable mapping is:
+
+```text
+No button   -> Rockbox or Stock, chosen by the user
+One volume  -> the alternate UI
+Other volume -> Boot Settings
+Both volumes -> fastboot safety route, not user-remapped
+```
+
+Boot Settings must expose only No Button, Volume Down, and Volume Up. Saving must keep
+one volume key assigned to Boot Settings and the other assigned to whichever UI is not
+the no-button default. This prevents an inaccessible settings screen or UI.
+
+MENU, Centre, Left, Right, and Play/Pause boot-time detection is retired. Do not port
+the APT32F front-button I2C path into LK. Boot Settings and UI switching are power-up
+routes only; do not add `Switch to Stock` or `Boot Settings` items to Rockbox.
+
+## Historical 2026-07-15 Implementation State
 
 The early held-button problem is no longer hypothetical:
 
@@ -23,7 +99,9 @@ Both volumes  -> fastboot safety route
 Artifact: `12_build_outputs/y2-v36-firmware-routes.zip`
 SHA-256: `FFEE50A1EC7EE34987C890D4CFAF25CDD63C9A571C9F4BF4724FDE516D157E5D`
 
-V36 must still pass physical testing. Its mapping is deliberately fixed and differs from the final requested front-button defaults below. Saved Boot Settings values do not yet control LK, and the APT32F front-button I2C path is not yet ported into LK.
+At that point V36 still required physical testing. Its mapping was deliberately fixed,
+and saved Boot Settings values did not yet control LK. The former plan to port the
+APT32F front-button I2C path was retired by the 2026-07-18 scope decision above.
 
 ## Goal
 
@@ -52,7 +130,7 @@ On the user's Nintendo DSi:
 
 The important property is early ownership. Unlaunch can see held buttons because it runs before the normal firmware has fully taken control.
 
-## Desired Y2 Default Mapping
+## Retired Front-Button Mapping
 
 Initial defaults requested by the user:
 
@@ -302,17 +380,22 @@ Do not flash a modified preloader unless:
 
 ## Plain-English Summary For The Next Agent
 
-The user wants the Y2 to behave like a DSi with Unlaunch:
+Current goal:
 
 ```text
-Power on normally -> Rockbox by default.
-Power on while holding MENU -> stock firmware.
-Power on while holding Centre -> Boot Settings.
-Boot Settings lets the user change what each held button does.
+Power on normally -> user-selected Rockbox or Stock default.
+Power on with one configured volume key -> alternate UI.
+Power on with the other configured volume key -> Boot Settings.
+Power on with both volume keys -> fastboot safety route.
 ```
 
-The important missing piece is not the settings UI. The missing piece is early held-button detection.
+The two volume keys are already detected in LK. The missing piece is a durable mapping
+format that both Boot Settings and LK can read and write safely.
 
-Do not spend more time assuming an Android activity can reliably detect buttons that were already held before Android booted. That path failed, and V34/V35 have now proved the replacement: LK reads active-low bits 0 and 1 from `0x10011004`.
+Do not spend more time on MENU, Centre, Left, Right, or Play/Pause boot detection. Do not
+add Rockbox-facing UI-switch or settings actions.
 
-The next work is physical V36 testing in the documented order. If fixed V36 routing passes, move saved mappings into a durable format that LK can consume and port the APT32F I2C read path for MENU/Centre/Left/Right/Play. Do not represent Android shared preferences as firmware settings until LK actually reads them.
+After the USB, battery, and centre-wake gates, reduce Boot Settings to No Button,
+Volume Down, and Volume Up; enforce the non-lockout mapping; then make LK consume the
+saved values. Do not represent Android shared preferences as firmware settings until LK
+actually reads them.

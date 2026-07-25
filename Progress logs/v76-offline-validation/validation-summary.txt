@@ -1,0 +1,17 @@
+PASS zip_crc_members_hash: {'bad': None, 'members': 16, 'sha256': '0709F663BB6911D88D894EEA9B432B393DEAB1791CE559EDE39B1C4222C08AD1'}
+PASS partition_delta_exact: ['boot.img', 'recovery.img', 'system.img']
+PASS branding_and_lk_exact_v75: {'logo.bin': '028D12AFEFEF0A9B3B24879BBC95A6DFB179E55955625474D9528FD5263B105D', 'lk.bin': 'C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45'}
+PASS system_exact_staged: B4EE36166BD4C344D23D9F093684EE7E62C02A414DB4159DC37FF66971F9CB65
+PASS system_sparse_no_fill: {'0xcac1': 137, '0xcac3': 63}
+PASS boot.img_kernel_label_exact: {'label': 'ROOTFS', 'kernel': 'B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D'}
+PASS boot.img_root_bootstrap_contract: {'activity_starts': 2, 'broadcast_starts': 0}
+PASS boot.img_root_usb_broker: {'present': True, 'sha256': 'B1B4F5941A125CCA1CB17F0C0FB8B3E307DE8D0BE84C18FE39BDE538784740C9'}
+PASS boot_routes_and_usb_services: physical routes immutable; root USB broker in normal and factory init
+PASS recovery.img_kernel_label_exact: {'label': 'RECOVERY', 'kernel': 'B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D'}
+PASS recovery.img_root_bootstrap_contract: {'activity_starts': 2, 'broadcast_starts': 0}
+PASS recovery.img_root_usb_broker: {'present': True, 'sha256': 'B1B4F5941A125CCA1CB17F0C0FB8B3E307DE8D0BE84C18FE39BDE538784740C9'}
+PASS recovery_route_and_usb_service: Volume Down physical path and root USB broker retained
+PASS embedded_shell_parse: {'boot.img:sbin/y2v40routeguard.sh': {'returncode': 0, 'stderr': ''}, 'boot.img:sbin/y2v54earlydiag.sh': {'returncode': 0, 'stderr': ''}, 'boot.img:sbin/y2v36route.sh': {'returncode': 0, 'stderr': ''}, 'boot.img:sbin/y2v39usbguard.sh': {'returncode': 0, 'stderr': ''}, 'recovery.img:sbin/y2v40routeguard.sh': {'returncode': 0, 'stderr': ''}, 'recovery.img:sbin/y2v54earlydiag.sh': {'returncode': 0, 'stderr': ''}, 'recovery.img:sbin/y2v36route.sh': {'returncode': 0, 'stderr': ''}, 'recovery.img:sbin/y2v39usbguard.sh': {'returncode': 0, 'stderr': ''}}
+PASS apk_policy_native_theme: {'apk': '3FAED13F9607F17D05BBE277BC6F30FDF99A70F616FEA07FA2DA7323A6237F73', 'tokens': {'FirmwareHome:onCreate root-bootstrap': 1, 'FirmwareHome:started root-owned route=': 1, 'ROUTE_SHIELD_USB_DISCONNECT_RECOVERY': 1, 'recover unexported USB disconnect': 1, 'rootBroker=authoritative': 1, 'sys.boot_completed': 1, 'y2_rockbox_v76_root_route_marker.txt': 1}, 'native_count': 41, 'onebitmono': True}
+PASS system_payload_and_bootanimation: {'apk': '3FAED13F9607F17D05BBE277BC6F30FDF99A70F616FEA07FA2DA7323A6237F73', 'bootanimation': 'BC7F4ADC94C8E08422F5862C020D6CC630BC6CACB273C4BF9FEE7DD7DFB9D69B'}
+PASS generic_y2_validator: {'returncode': 0, 'stdout': 'Wrote E:\\Y2-RockBox-build-intermediates\\v76-generic-validation.md\nWrote E:\\Y2-RockBox-build-intermediates\\v76-generic-validation.json\nValid Y2 package shape: True', 'stderr': ''}

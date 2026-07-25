@@ -11,7 +11,8 @@ Recommended direction:
 - Treat FM radio as likely present, but hidden/untested. Do not add it to the public Rockbox main menu until a physical probe proves the FM stack opens and can tune.
 - Treat Bluetooth as a release blocker. Rockbox should launch the Android Bluetooth settings screen directly, and the Y2 package must preserve the stock Bluetooth apps, libs, permissions, and firmware.
 - Keep user-changeable Rockbox themes under `/storage/sdcard0/.rockbox`, because this is the internal storage exposed to a PC by the stock Y2 USB storage mode.
-- Add a Rockbox-visible "Switch to Stock" route. The current default-boot code can boot stock, but after Rockbox is the remembered default there is no obvious user-facing way back from inside Rockbox.
+- Use the two proven volume-key power-up routes for UI switching and Boot Settings. Do
+  not add Rockbox-visible `Switch to Stock` or `Boot Settings` actions.
 
 ## FM Radio Evidence
 
@@ -165,42 +166,26 @@ Expected user workflow:
 
 ## Switching Back To Stock
 
-Current state:
+Current decision, 2026-07-18:
 
-- Boot chooser supports `Rockbox`, `Stock`, and `Boot Settings`.
-- Boot Settings supports `Boot Rockbox by default` and `Boot Stock by default`.
-- V18/V19 suppress the chooser after Rockbox is selected/defaulted.
+- No-button power-up launches the user's preferred UI: Rockbox or Stock.
+- Of the two proven volume keys, one launches the alternate UI and the other launches
+  Boot Settings.
+- Both volume keys remain the fastboot safety route.
+- Switching UI means powering off and booting with the configured volume key.
+- Boot Settings changes mappings, saves, and reboots.
+- No Rockbox-facing `Switch to Stock` or `Boot Settings` action is required or planned.
+- MENU, Centre, Left, Right, and Play/Pause are not boot selectors.
 
-Problem:
-
-Once Rockbox is default and the chooser is suppressed, users need an obvious way to switch back to stock without reflashing.
-
-Recommended fix:
-
-1. Add an Android activity/action in the Rockbox package:
-   - "Switch to Stock"
-   - sets `Y2BootState` default/selected firmware to `stock`
-   - stops Rockbox service/activity
-   - returns to the stock launcher
-2. Expose it from Rockbox as a shortcut/menu item.
-3. Add a second action:
-   - "Boot Settings"
-   - opens the existing `Y2BootSettingsActivity`
-4. Keep a physical fallback for development builds:
-   - show boot chooser when a specific hardware key is held during Android-level boot, if reliable.
-
-Expected public behavior:
-
-- If the user chooses `Boot Stock by default`, the next reboot stays in stock.
-- From stock, a visible Rockbox entry or boot chooser route should still allow returning to Rockbox.
-- If no stock-side entry exists yet, public docs must tell users how to reset the default before leaving Rockbox.
+This model guarantees that both UIs and Boot Settings remain reachable without adding
+runtime launcher integration or relying on unproven front-button detection.
 
 ## Priority
 
 For public readiness:
 
 1. Bluetooth launch/settings flow.
-2. Switch-to-stock escape hatch.
+2. Volume-only editable Boot Settings and no-button default selection.
 3. Theme access documentation and no-overwrite resource extraction.
 4. FM physical validation.
 5. Optional FM Rockbox shortcut if the stock FM app works.

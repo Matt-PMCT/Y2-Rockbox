@@ -1,0 +1,22 @@
+PASS zip_crc_members_hash: {'bad': None, 'members': 16, 'sha256': 'B49EB6181183241162E973BC2EDC36B3D21AE78529D87D8A5DB4B6BE2147406C'}
+PASS partition_delta_exact: ['boot.img', 'recovery.img', 'system.img']
+PASS branding_haptic_lk_exact_v78: {'logo.bin': '028D12AFEFEF0A9B3B24879BBC95A6DFB179E55955625474D9528FD5263B105D', 'lk.bin': 'C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45'}
+PASS system_exact_staged: EFEB694FA72DFB9115620B86A0C6FE99C4E961D41FF7272E8B15113D64C1EAEC
+PASS system_sparse_no_fill: {'0xcac1': 137, '0xcac3': 63}
+PASS boot.img_kernel_label_exact: {'label': 'ROOTFS', 'kernel': 'B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D'}
+PASS boot.img_v78_home_gate_retained: 0DF024AF7A8C4901FB6515A8F18AB20CC00F7F28AD7C5FD4FE6FF462CAE1B29C
+PASS boot.img_valid_route_wait: 358BD318EC129B86E5F99FA0490FD8FD427638333AEA1B8EAA6EF13B2A1D0BFF
+PASS boot.img_settings_root_broker: validated permutation, atomic config and root reboot
+PASS boot.img_usb_valid_route_broker: 4E367201E15544AF99D82818F09686579B8F9A2AE3E37F9741099F7680C74613
+PASS recovery.img_kernel_label_exact: {'label': 'RECOVERY', 'kernel': 'B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D'}
+PASS recovery.img_v78_home_gate_retained: 0DF024AF7A8C4901FB6515A8F18AB20CC00F7F28AD7C5FD4FE6FF462CAE1B29C
+PASS recovery.img_valid_route_wait: 358BD318EC129B86E5F99FA0490FD8FD427638333AEA1B8EAA6EF13B2A1D0BFF
+PASS recovery.img_settings_root_broker: validated permutation, atomic config and root reboot
+PASS recovery.img_usb_valid_route_broker: 4E367201E15544AF99D82818F09686579B8F9A2AE3E37F9741099F7680C74613
+PASS embedded_shell_parse: {'boot.img:sbin/y2v54earlydiag.sh': {'returncode': 0, 'stderr': ''}, 'boot.img:sbin/y2v39usbguard.sh': {'returncode': 0, 'stderr': ''}, 'boot.img:sbin/y2v36route.sh': {'returncode': 0, 'stderr': ''}, 'boot.img:sbin/y2v40routeguard.sh': {'returncode': 0, 'stderr': ''}, 'recovery.img:sbin/y2v54earlydiag.sh': {'returncode': 0, 'stderr': ''}, 'recovery.img:sbin/y2v39usbguard.sh': {'returncode': 0, 'stderr': ''}, 'recovery.img:sbin/y2v36route.sh': {'returncode': 0, 'stderr': ''}, 'recovery.img:sbin/y2v40routeguard.sh': {'returncode': 0, 'stderr': ''}}
+PASS route_map_permutation_model: {'accepted': [('rockbox', 'stock', 'settings'), ('rockbox', 'settings', 'stock'), ('stock', 'rockbox', 'settings'), ('stock', 'settings', 'rockbox'), ('settings', 'rockbox', 'stock'), ('settings', 'stock', 'rockbox')], 'count': 6}
+PASS apk_policy_home_native_theme: {'apk': '48B9F3527B6E9843F7E52E71A6D65804F6B74F15860C3B648217D9E08C0FDF4D', 'required': {'y2_rockbox_v79_release_polish_marker.txt': 1, 'Each boot input must use a different option.': 1, 'One boot input must launch Boot Settings.': 1, 'y2_boot_routes.request': 2, 'root broker owns post-save reboot': 1, 'framebuffer attach skipped already attached': 1, 'Could not save boot settings. Please try again.': 1}, 'forbidden': {'Could not save boot settings. No changes were applied.': 0, 'persist-boot-route-map': 0}, 'native_count': 41, 'onebitmono': True}
+PASS source_dropdown_and_single_framebuffer_contract: {'spinner_mode': 'MODE_DROPDOWN', 'framebuffer_constructors': 1}
+PASS system_payload_and_bootanimation: {'apk': '48B9F3527B6E9843F7E52E71A6D65804F6B74F15860C3B648217D9E08C0FDF4D', 'bootanimation': 'BC7F4ADC94C8E08422F5862C020D6CC630BC6CACB273C4BF9FEE7DD7DFB9D69B'}
+PASS v78_failure_signatures_reproduced: {'guard_empty_route': True, 'usb_empty_route': True, 'double_framebuffer': True, 'stock_background_crash': True}
+PASS generic_y2_validator: {'returncode': 0, 'stdout': 'Wrote E:\\Y2-RockBox-build-intermediates\\v79-generic-validation.md\nWrote E:\\Y2-RockBox-build-intermediates\\v79-generic-validation.json\nValid Y2 package shape: True', 'stderr': ''}

@@ -1,0 +1,90 @@
+Y2 Virtual Device Simulator Follow-Up Questions
+==============================================
+
+Context
+-------
+I read:
+
+- 00_project_docs/Y2_VIRTUAL_DEVICE_SIMULATOR_QUESTIONS.txt
+- 00_project_docs/Y2_SESSION_HANDOFF_20260717_V55.md
+- 00_project_docs/Y2_V55_PHYSICAL_BOOTCLASSPATH_FAILURE_AND_V56_PLAN.md
+- BOOT_FLOW_QUESTIONS.txt
+- README.md
+- CODEX.md
+- 00_project_docs/Y2_FIRMWARE_FLASH_RUNBOOK.md
+
+What is clear:
+
+- The existing y2-simulator is only a Rockbox UI simulator. It does not simulate the
+  whole Y2 firmware boot path.
+- The target is a virtual Y2-like test harness that can take the same complete Y2
+  build ZIPs from 12_build_outputs, start from stock firmware, apply/inspect a
+  virtual flash, simulate boot-button routes, and expose logs earlier than physical
+  testing.
+- The immediate failure to model is the no-key stock gate plus cold Volume Down route,
+  especially V54/V55/V56-style recovery-route dispatch failures.
+
+Please answer these follow-up questions directly in this file.
+
+
+Questions
+---------
+
+1. For the first useful version, is a behavioral simulator acceptable, or do you only
+   want work to continue if it can boot the real Android 4.4.2 stock firmware image?
+
+   A behavioral simulator would not run the real MT6582 kernel/system image. It would
+   unpack the same ZIPs, inspect changed partitions/scripts/APKs, simulate the known
+   boot timeline, button routes, storage mount readiness, BOOTCLASSPATH availability,
+   broadcast delivery, foreground/stock visibility, and generate pass/fail logs.
+
+   Answer: behavioral sim seems like it would work. need to be a virtual replica of the real physical y2.
+
+
+2. Should the first simulator be allowed to reject builds by static/dynamic inspection
+   before physical flashing, even if it cannot prove they would pass on hardware?
+
+   Example: V55 would be flagged because recovery `post-fs-data` launches Java `am`
+   without a proven Android boot class path and has an unbounded retry-counter risk.
+
+   Answer: yes, if the builds fail then this should be shown in the logs for debugging and then codex can start a new build based on the feedback. this is the purpose of the sim. ideally cut out physical flashing all together until there is a big stable build that needs real world testing. but for the most part trying to eliminate physical flashing is the goal here.
+
+
+3. Do you want the simulator UI to be required in the first pass, or should the first
+   milestone be a PowerShell/headless command that runs tests and writes logs?
+
+   UI option: virtual Y2 shell with clickable Volume Down, Volume Up, center, menu,
+   play/pause, wheel, stock screen, Rockbox screen, and boot settings screen.
+
+   Headless option: command such as `python ... --build y2-v56...zip --button voldown`
+   that produces a boot trace, pass/fail result, and evidence folder.
+
+   Answer: the stock ui of the simulator should be the stock firmware on the y2, then we can flash the builds and see if they pass, collect log info and then be able to 'reset' the sim ready for a new build to flash. the standard base firmware should be the stock y2 ui.
+
+
+4. For virtual flashing, should the simulator always begin from official stock
+   `Y2 - Stock/y2_v3.1.7-20260601/...`, or should it also support starting from the
+   last failed virtual state to mimic repeated physical test contamination?
+
+   The docs show some failures leave stock power/sleep/USB behavior contaminated until
+   official stock is restored, so this affects how strict the simulator should be.
+
+   Answer: always begin from the stock ui.
+
+
+5. What should the first automated test suite be named and gated on?
+
+   Suggested first suite:
+   `stock_then_voldown_route`
+
+   Suggested gates:
+   - flash ZIP structure/critical partition validation passes
+   - no-key boot resolves to stock and does not launch Rockbox
+   - Volume Down cold boot selects the Rockbox/recovery route
+   - route service has bounded retries
+   - Java `am` is only used when BOOTCLASSPATH is valid, or a boot-complete fallback is
+     explicitly logged
+   - no visible stock UI/popup before successful Rockbox route, unless the build is
+     intentionally using the V53-style fallback
+
+   Answer: dont start any tests. just create the virtual y2 and then we can do virtual testing shortly.

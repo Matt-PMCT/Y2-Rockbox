@@ -4,13 +4,17 @@ Date: 2026-07-14
 
 ## Current Position
 
-The current install path is a development-only firmware-package method for the Innioasis Y2. It uses the official Y2 firmware layout, changes `system.img`, and flashes through the MediaTek restore lane.
+The current install path remains a firmware-package method for the Innioasis Y2. It
+uses the official Y2 3.1.7 layout and flashes through the MediaTek restore lane.
 
-This is not ready for public release yet.
+V81 is reproducible and has passed 24/24 dedicated offline checks, but its complete
+physical gate is still in progress. Do not publish V81 as a general release until that
+gate passes, the stock restore path is reconfirmed, and the distribution/licensing
+questions below are resolved.
 
 ## Public Release Requirements
 
-Before a public tool or guide exists, the project needs:
+Already demonstrated on physical Y2 hardware:
 
 - A readable and usable Rockbox UI on physical Y2 hardware.
 - Basic input validation for wheel, previous/next, center, back, play/pause, and volume.
@@ -18,6 +22,18 @@ Before a public tool or guide exists, the project needs:
 - At least one real audio playback pass.
 - A tested restore path back to official stock firmware.
 - A package validator that refuses Y1 payloads, critical-file changes, and unexpected firmware shapes.
+
+Remaining public-release requirements:
+
+- Pass the complete V81 route, settings-save, reboot, animation, power, theme, and USB
+  regression gate.
+- Reconfirm official-stock restore after the final candidate.
+- Produce an end-user flow that does not redistribute vendor firmware without a clear
+  legal basis.
+- Publish the Rockbox fork from a reachable repository and update the parent
+  submodule URL.
+- Choose and document a license for the parent repository's original scripts and
+  documentation.
 - Clear warnings that the current full-restore flow can erase user data.
 
 ## Flasher Direction

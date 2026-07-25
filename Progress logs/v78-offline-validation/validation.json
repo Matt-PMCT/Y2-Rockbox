@@ -1,0 +1,266 @@
+{
+  "build": "y2-v78-hard-home-gate",
+  "passed": 22,
+  "total": 22,
+  "all_passed": true,
+  "checks": {
+    "zip_crc_members_hash": {
+      "passed": true,
+      "detail": {
+        "bad": null,
+        "members": 16,
+        "sha256": "55E87D33369FD19C8CDA356B2274D9354D1CA317035BC97F554445BADA81DD98"
+      }
+    },
+    "partition_delta_exact": {
+      "passed": true,
+      "detail": [
+        "boot.img",
+        "recovery.img",
+        "system.img"
+      ]
+    },
+    "branding_haptic_lk_exact_v77": {
+      "passed": true,
+      "detail": {
+        "logo.bin": "028D12AFEFEF0A9B3B24879BBC95A6DFB179E55955625474D9528FD5263B105D",
+        "lk.bin": "C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45"
+      }
+    },
+    "system_exact_staged": {
+      "passed": true,
+      "detail": "72F8F8799A270CD676E529A4ED967B3FA40C2AE73896BFB0DB9EF230B1533CD2"
+    },
+    "system_sparse_no_fill": {
+      "passed": true,
+      "detail": {
+        "0xcac1": 137,
+        "0xcac3": 63
+      }
+    },
+    "boot.img_kernel_label_exact": {
+      "passed": true,
+      "detail": {
+        "label": "ROOTFS",
+        "kernel": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D"
+      }
+    },
+    "boot.img_exclusive_home_contract": {
+      "passed": true,
+      "detail": {
+        "router_starts": 2,
+        "stock_activity_disables": 6
+      }
+    },
+    "boot.img_active_reclaim_guard": {
+      "passed": true,
+      "detail": "DD2782C5A5FC36FA0C00DD0289A2180CF4F46EB7B8D06CB0E426C5ACF79B8143"
+    },
+    "boot.img_root_usb_broker_retained": {
+      "passed": true,
+      "detail": "C72EC9A967DDB1DE5B622DD44A418BD7601E8DB5AE2560C92C506C466FFE284F"
+    },
+    "boot_route_and_guard_services": {
+      "passed": true,
+      "detail": "normal and factory init retain route, active guard, and USB services"
+    },
+    "recovery.img_kernel_label_exact": {
+      "passed": true,
+      "detail": {
+        "label": "RECOVERY",
+        "kernel": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D"
+      }
+    },
+    "recovery.img_exclusive_home_contract": {
+      "passed": true,
+      "detail": {
+        "router_starts": 2,
+        "stock_activity_disables": 6
+      }
+    },
+    "recovery.img_active_reclaim_guard": {
+      "passed": true,
+      "detail": "DD2782C5A5FC36FA0C00DD0289A2180CF4F46EB7B8D06CB0E426C5ACF79B8143"
+    },
+    "recovery.img_root_usb_broker_retained": {
+      "passed": true,
+      "detail": "C72EC9A967DDB1DE5B622DD44A418BD7601E8DB5AE2560C92C506C466FFE284F"
+    },
+    "recovery_route_and_guard_services": {
+      "passed": true,
+      "detail": "Volume Down physical path retains active route and USB guards"
+    },
+    "embedded_shell_parse": {
+      "passed": true,
+      "detail": {
+        "boot.img:sbin/y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "boot.img:sbin/y2v39usbguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "boot.img:sbin/y2v40routeguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "boot.img:sbin/y2v36route.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v39usbguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v40routeguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v36route.sh": {
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    },
+    "route_transition_and_false_success_simulation": {
+      "passed": true,
+      "detail": {
+        "passed": true,
+        "contracts": {
+          "all_nine_route_transitions": true,
+          "v77_stock_false_success_rejected": true,
+          "script_requires_expected_activity": true,
+          "non_stock_disables_both_stock_activities": true,
+          "non_stock_force_stops_stock": true,
+          "guard_repairs_stock_focus": true
+        },
+        "transitions": [
+          {
+            "previous": "rockbox",
+            "selected": "rockbox",
+            "router_enabled": true,
+            "stock_enabled": false,
+            "target": "org.rockbox/.RockboxActivity",
+            "passed": true
+          },
+          {
+            "previous": "rockbox",
+            "selected": "stock",
+            "router_enabled": true,
+            "stock_enabled": true,
+            "target": "com.innioasis.y2/com.innioasis.y1.activity.MainActivity",
+            "passed": true
+          },
+          {
+            "previous": "rockbox",
+            "selected": "settings",
+            "router_enabled": true,
+            "stock_enabled": false,
+            "target": "org.rockbox/.Y2BootSettingsActivity",
+            "passed": true
+          },
+          {
+            "previous": "stock",
+            "selected": "rockbox",
+            "router_enabled": true,
+            "stock_enabled": false,
+            "target": "org.rockbox/.RockboxActivity",
+            "passed": true
+          },
+          {
+            "previous": "stock",
+            "selected": "stock",
+            "router_enabled": true,
+            "stock_enabled": true,
+            "target": "com.innioasis.y2/com.innioasis.y1.activity.MainActivity",
+            "passed": true
+          },
+          {
+            "previous": "stock",
+            "selected": "settings",
+            "router_enabled": true,
+            "stock_enabled": false,
+            "target": "org.rockbox/.Y2BootSettingsActivity",
+            "passed": true
+          },
+          {
+            "previous": "settings",
+            "selected": "rockbox",
+            "router_enabled": true,
+            "stock_enabled": false,
+            "target": "org.rockbox/.RockboxActivity",
+            "passed": true
+          },
+          {
+            "previous": "settings",
+            "selected": "stock",
+            "router_enabled": true,
+            "stock_enabled": true,
+            "target": "com.innioasis.y2/com.innioasis.y1.activity.MainActivity",
+            "passed": true
+          },
+          {
+            "previous": "settings",
+            "selected": "settings",
+            "router_enabled": true,
+            "stock_enabled": false,
+            "target": "org.rockbox/.Y2BootSettingsActivity",
+            "passed": true
+          }
+        ]
+      }
+    },
+    "apk_home_router_native_theme": {
+      "passed": true,
+      "detail": {
+        "apk": "3972824F5D779BDDCAAED62AD0C35E2DD48908B45CDCD69DB669634D65CA5DD1",
+        "tokens": {
+          "FirmwareHome:preferred HOME pinned": 1,
+          "FirmwareHome:hold unauthenticated HOME invocation": 1,
+          "FirmwareHome:restored current-boot route": 1,
+          "root component gate remains": 1,
+          "y2_rockbox_v78_hard_home_gate_marker.txt": 1
+        },
+        "home": true,
+        "preferred_permission": true,
+        "native_count": 41,
+        "onebitmono": true
+      }
+    },
+    "binary_manifest_home_filter": {
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "stderr": "",
+        "home_count": 2
+      }
+    },
+    "system_payload_and_bootanimation": {
+      "passed": true,
+      "detail": {
+        "apk": "3972824F5D779BDDCAAED62AD0C35E2DD48908B45CDCD69DB669634D65CA5DD1",
+        "bootanimation": "BC7F4ADC94C8E08422F5862C020D6CC630BC6CACB273C4BF9FEE7DD7DFB9D69B"
+      }
+    },
+    "v77_failure_signature_reproduced": {
+      "passed": true,
+      "detail": {
+        "dispatch_files": 4,
+        "false_success_found": true
+      }
+    },
+    "generic_y2_validator": {
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "stdout": "Wrote E:\\Y2-RockBox-build-intermediates\\v78-generic-validation.md\nWrote E:\\Y2-RockBox-build-intermediates\\v78-generic-validation.json\nValid Y2 package shape: True",
+        "stderr": ""
+      }
+    }
+  }
+}

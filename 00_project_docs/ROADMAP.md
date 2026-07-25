@@ -2,6 +2,156 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-25 - V81 Continuous Branding and Settings Commit Gate
+
+Status: built, reproduced and 24/24 offline validated; physical gate is next
+
+Artifact:
+`12_build_outputs/y2-v81-continuous-handoff/y2-v81-continuous-handoff.zip`
+
+SHA-256:
+`3569C71678F772272FFB7E6036F298C80C53DAA447673A7A300322C292473C8E`
+
+- V81 starts from the exact physically tested V80 ZIP.
+- It replaces the one-loop-plus-static animation with continuous full-GIF looping.
+- Require at least three visible loops under normal boot timing, no dimming, and
+  no pause; use GIF frame 1 only if the platform forces a static hold.
+- Launch Boot Settings as soon as Package/Activity Manager and the RBOX package
+  are ready, then hand off directly from the animation without a black interval.
+- Keep Rockbox behind the V80 true-boot-complete and writable-storage gate.
+- Move route-map saving into a route-independent, session-long root broker.
+- Require request receipt, unique-map validation, atomic write, exact reread,
+  app acknowledgement, visible `Saved - restarting...`, and orderly reboot.
+- Preserve LK, button latch, haptic timing, Stock behavior, USB behavior,
+  OneBitMono, playback libraries, partition layout and flash safety.
+- Reproduce the complete package, validate it offline, then physically test the
+  no-button path, Boot Settings handoff, unchanged-map save, changed-map save,
+  automatic reboot and all three remapped inputs.
+
+Evidence:
+`00_project_docs/Y2_V80_PHYSICAL_FINDINGS_AND_V81_PLAN_20260725.md`
+
+## 2026-07-25 - V80 Final Physical Release Gate
+
+Status: reproducible 20/20 offline candidate; one disciplined hardware run is
+the release blocker
+
+- Flash the complete package with Download Only; never use Format All.
+- Treat the first post-flash no-button boot as a separate hard gate: SPYCE
+  appears, the normal haptic remains the held-button release cue, and Rockbox
+  opens once without a Starting loop or Stock UI.
+- Repeat no-button Rockbox twice and reject any top-row artifact.
+- Confirm Volume Up opens Stock and Volume Down opens Boot Settings.
+- Save the unchanged map, then a different valid permutation. Require visible
+  Saving and Saved/restarting states, automatic reboot, and correct behavior
+  for all three inputs.
+- Restore No button=Rockbox, Volume Up=Y2 Stock and Volume Down=Boot Settings.
+- Confirm OneBitMono fills the available menu width.
+- Recheck five sleep/centre-wake cycles, three-second power, theme persistence,
+  USB on/off, and cable-unplug return.
+- Recover the SD only after power-off and inspect V80 route, guard, save-verify
+  and USB-broker logs before release.
+
+Artifact: `12_build_outputs/y2-v80-release-gate/y2-v80-release-gate.zip`
+
+SHA-256: `C16F8D89FFDB915E5DEAE1B00CC66F653B3E81029EE3303AEDAF2F67378D1C72`
+
+## 2026-07-24 - V79 Release Polish Physical Gate
+
+Status: reproducible 22/22 offline candidate; final configurable-route test is next
+
+- Confirm each of the three dropdowns visibly contains Rockbox, Y2 Stock and Boot
+  Settings.
+- Confirm duplicate choices cannot save and one choice must remain Boot Settings.
+- Save the unchanged default map; it must persist and reboot without an error.
+- Save a different valid permutation and cold-boot all three inputs to prove it.
+- Restore No button=Rockbox, Volume Up=Y2 Stock, Volume Down=Boot Settings.
+- Cold-boot Rockbox three times and reject any upper-row artifact.
+- Recheck sleep/centre wake, theme persistence and one USB on/off/unplug cycle.
+- Inspect V79 guard logs for a non-empty route, active settings broker and active USB
+  broker. Reject any hidden Stock `PlayControllerReceiver` process on non-Stock routes.
+
+Artifact: `12_build_outputs/y2-v79-release-polish/y2-v79-release-polish.zip`
+
+SHA-256: `B49EB6181183241162E973BC2EDC36B3D21AE78529D87D8A5DB4B6BE2147406C`
+
+## 2026-07-24 - V78 Exclusive HOME Physical Gate
+
+Status: reproducible 22/22 offline candidate; physical route test is the blocker
+
+- Flash with Download Only; never Format All.
+- Test no-button Rockbox, five-minute sleep/wake, Volume Up Stock, and Volume Down
+  Boot Settings. Repeat all three cold routes once.
+- Reject any chooser, Stock frame on a non-Stock route, wrong Volume Down target, or
+  later Stock reclaim.
+- Test USB only after all six boot-route runs pass.
+- Reconfirm OneBitMono, centre wake without Select, and three-second power.
+- Power off before SD recovery and inspect V78 active-guard repair counters.
+- Defer custom boot-logo/GIF work until V78 boot and USB gates pass physically.
+
+Artifact: `12_build_outputs/y2-v78-hard-home-gate/y2-v78-hard-home-gate.zip`
+
+SHA-256: `55E87D33369FD19C8CDA356B2274D9354D1CA317035BC97F554445BADA81DD98`
+
+## 2026-07-24 - V77 Release-Day Physical Gate
+
+Status: reproducible offline candidate; first hardware run of root-owned V76/V77 logic
+
+- Flash only with Download Only; never Format All.
+- Prove no-button Rockbox, Volume Up Stock and Volume Down Boot Settings across cold
+  boots with no chooser, visible Stock, or late Stock reclaim.
+- Prove one-plug USB prompt, export, safe eject and clean Rockbox return for both
+  `Turn off USB storage` and cable unplug.
+- Reconfirm OneBitMono, five sleep/centre-wake cycles, no wake Select, three-second
+  power and a 20-minute sleep/wake.
+- Recover the SD only after power-off and require V77 app markers plus the root
+  USB-broker support log.
+- Release only if the complete ten-step V77 gate passes. Defer boot-logo replacement
+  until after routing/USB is frozen.
+
+Artifact: `12_build_outputs/y2-v77-release-day-gate/y2-v77-release-day-gate.zip`
+
+SHA-256: `891985DFBF52F9018B14FB98C1DBD7EF6BD3C298FC6892336713850F014067F2`
+
+## 2026-07-22 - V76 Root-Owned Boot/USB Gate Ready
+
+Status: reproducible offline candidate; physical boot and USB test is the blocker
+
+- Test no-button Rockbox, Volume Up Stock and Volume Down Boot Settings on cold boots.
+- Reject any HOME chooser, visible Stock foreground or late Stock reclaim on Rockbox
+  and Boot Settings routes.
+- Test USB prompt, export, safe eject and `Turn off USB storage`, then repeat with cable
+  unplug. Reject missing prompt, repeated relaunch, Stock foreground and long black
+  pauses.
+- Reconfirm OneBitMono, five sleep/centre-wake cycles, no wake Select, and three-second
+  power.
+- If V76 passes, freeze boot/USB routing before changing static logo or boot animation
+  assets. Preserve the existing haptic release cue.
+
+Artifact: `12_build_outputs/y2-v76-root-route/y2-v76-root-route.zip`
+
+SHA-256: `0709F663BB6911D88D894EEA9B432B393DEAB1791CE559EDE39B1C4222C08AD1`
+
+## 2026-07-22 - V75 Route/USB Stability Gate Ready
+
+Status: reproducible offline candidate; physical test is the release blocker
+
+- Test no-button=Rockbox, Volume Up=Y2 Stock and Volume Down=Boot Settings on cold
+  boots, with no chooser or Stock UI on alternate routes.
+- Test USB-off and cable-unplug separately. A brief branded storage restore is
+  acceptable; repeated launches, Stock foreground or blank black timeouts are not.
+- Reconfirm OneBitMono, five sleep/centre-wake cycles, no wake Select, and three-second
+  power.
+- If V75 passes, freeze route/USB behavior and create a branding-only candidate from
+  the custom GIF: replace the 480x360 bootanimation frames and the static Innioasis
+  logo slots in `logo.bin`, while preserving charging assets and the existing haptic.
+- Then complete repeated boot/USB cycles, battery/long-sleep, rollback/recovery,
+  public installer and release documentation gates.
+
+Artifact: `12_build_outputs/y2-v75-route-handoff/y2-v75-route-handoff.zip`
+
+SHA-256: `C5386532B8E7A0FC20E5CB1EC347985D5FF5193643511E3A27C262D46FEA26BD`
+
 ## 2026-07-19 - V66 Failed Presentation; V67 Integrated Recovery Ready
 
 Status: V66 core function passed but clean boot/USB presentation failed; V67 reproduced

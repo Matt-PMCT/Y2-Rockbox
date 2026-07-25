@@ -1,0 +1,206 @@
+{
+  "build": "y2-v69-route-ownership",
+  "passed": true,
+  "checks_passed": 23,
+  "checks_total": 23,
+  "checks": {
+    "zip_crc_clean": {
+      "passed": true,
+      "detail": null
+    },
+    "zip_members_unique_and_exact": {
+      "passed": true,
+      "detail": {
+        "entries": 15,
+        "expected": 15
+      }
+    },
+    "published_zip_hash_exact": {
+      "passed": true,
+      "detail": "2A74CE99B413270BEAA033C3F043A6E1361A24731E831FC156EAB15078574134"
+    },
+    "v68_base_zip_exact": {
+      "passed": true,
+      "detail": "7F924592301EFF67681C4441F0D56E509DDACA0C736C87402238FD43E7FFA747"
+    },
+    "firmware_delta_system_and_recovery_only": {
+      "passed": true,
+      "detail": [
+        "recovery.img",
+        "system.img"
+      ]
+    },
+    "system_image_exact_staged_v69": {
+      "passed": true,
+      "detail": "BD82F9E9141CA00F3FD826DBD9FA11ABF07E0519205F3F1121D925F150635BC1"
+    },
+    "recovery_delta_four_generated_scripts_only": {
+      "passed": true,
+      "detail": [
+        "sbin/y2v36route.sh",
+        "sbin/y2v39usbguard.sh",
+        "sbin/y2v40routeguard.sh",
+        "sbin/y2v54earlydiag.sh"
+      ]
+    },
+    "recovery_kernel_headers_label_exact_v68": {
+      "passed": true,
+      "detail": {
+        "static_headers": true,
+        "label": "RECOVERY"
+      }
+    },
+    "recovery_init_environment_exact_v68": {
+      "passed": true,
+      "detail": "critical recovery init and environment entries"
+    },
+    "early_exact_stock_receiver_policy_present": {
+      "passed": true,
+      "detail": {
+        "COMPONENT_POLICY_APPLIED=0": 1,
+        "restore-on-every-boot-then-isolate-only-popup-producing-receivers-on-rockbox": 1,
+        "Rockbox-route isolation before mount/boot broadcasts": 1,
+        "stock-component-policy-not-applied": 1,
+        "action=observe-only-single-owner-coordinator": 1
+      }
+    },
+    "receiver_policy_precedes_route_receiver_readiness": {
+      "passed": true,
+      "detail": "stock components are handled before route dispatch and mount delivery window"
+    },
+    "no_broad_stock_or_platform_mutation": {
+      "passed": true,
+      "detail": {
+        "am force-stop": 0,
+        "kill -9": 0,
+        "pm clear": 0,
+        "pm disable \"$STOCK_PACKAGE\"": 0,
+        "setprop sys.boot_completed": 0
+      }
+    },
+    "route_guard_is_passive_evidence_only": {
+      "passed": true,
+      "detail": {
+        "am start": 0,
+        "am broadcast": 0,
+        "pm disable": 0,
+        "input keyevent": 0,
+        "CANCEL_SCAN": 0
+      }
+    },
+    "shell_usb_guard_explicit_fallback_only": {
+      "passed": true,
+      "detail": "direct manifest receiver is primary; shell remains bounded fallback"
+    },
+    "all_embedded_shell_scripts_parse": {
+      "passed": true,
+      "detail": {
+        "sbin/y2v36route.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "sbin/y2v39usbguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "sbin/y2v40routeguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "sbin/y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    },
+    "route_owner_apk_crc_tokens_and_native_boundary": {
+      "passed": true,
+      "detail": {
+        "apk_sha256": "3A1834CF9306E7076834AD10597FD882109037BDBE43592DAB537D811D08249F",
+        "native_count": 42,
+        "tokens": {
+          "Y2RouteShieldService:shield shown reason=": 1,
+          "Y2RouteShieldService:single-owner launch reason=": 1,
+          "Y2StorageReceiver:UsbStorageActivity requested directly": 1,
+          "RockboxFramebuffer:first frame signalled to route shield": 1,
+          "scanner-finished is not a launch trigger": 1
+        }
+      }
+    },
+    "overlay_permission_and_route_process_manifest": {
+      "passed": true,
+      "detail": {
+        "permission_returncode": 0,
+        "manifest_returncode": 0,
+        "route_process_count": 3
+      }
+    },
+    "system_sparse_has_no_fill_chunks": {
+      "passed": true,
+      "detail": {
+        "major": 1,
+        "minor": 0,
+        "file_header_size": 28,
+        "chunk_header_size": 12,
+        "block_size": 4096,
+        "total_blocks": 209920,
+        "total_chunks": 200,
+        "expanded_size": 859832320,
+        "checksum": 0,
+        "chunk_counts": {
+          "0xcac1": 137,
+          "0xcac3": 63
+        }
+      }
+    },
+    "packaged_system_apk_and_device_keylayouts_exact": {
+      "passed": true,
+      "detail": {
+        "expanded_raw": "E:\\Y2-RockBox-build-intermediates\\v69-packaged-expanded.raw",
+        "returncode": 0,
+        "stdout": "4bdd1312fa2e281df22ab35ed1c5860c9d40e597b3fa8567fc4b5e496f1ffbdd  /tmp/y2-v69-packaged-system-validation/mtk-tpd.kl\n4bdd1312fa2e281df22ab35ed1c5860c9d40e597b3fa8567fc4b5e496f1ffbdd  /tmp/y2-v69-packaged-system-validation/mtk-tpd-kpd.kl\n3a1834cf9306e7076834ad10597fd882109037bdbe43592dab537d811d08249f  /tmp/y2-v69-packaged-system-validation/Rockbox.apk",
+        "stderr": "debugfs 1.47.2 (1-Jan-2025)\ndebugfs 1.47.2 (1-Jan-2025)\ndebugfs 1.47.2 (1-Jan-2025)"
+      }
+    },
+    "theme_and_settings_retention_preserved": {
+      "passed": true,
+      "detail": "valid user-selected Rockbox config is not overwritten"
+    },
+    "all_images_fit_partitions": {
+      "passed": true,
+      "detail": {
+        "lk": [
+          242440,
+          393216
+        ],
+        "boot": [
+          5799936,
+          16777216
+        ],
+        "recovery": [
+          5793792,
+          16777216
+        ],
+        "system": [
+          859832320,
+          859832320
+        ]
+      }
+    },
+    "generic_firmware_reference_and_flash_config_pass": {
+      "passed": true,
+      "detail": {
+        "is_y2_package": true,
+        "official_reference_complete": true,
+        "sp_flash_config_ok": true
+      }
+    },
+    "manifest_scope_status_and_flash_safety": {
+      "passed": true,
+      "detail": {
+        "status": "root-cause ownership candidate; physical validation required",
+        "flash_safety": "Complete ZIP, Download Only; never Format All."
+      }
+    }
+  }
+}

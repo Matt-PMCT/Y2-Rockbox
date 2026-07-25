@@ -1,0 +1,24 @@
+PASS zip_crc_members_hash: {'bad': None, 'members': 16, 'sha256': '3569C71678F772272FFB7E6036F298C80C53DAA447673A7A300322C292473C8E'}
+PASS partition_delta_exact: ['boot.img', 'recovery.img', 'system.img']
+PASS lk_haptic_key_timing_exact_v80: C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45
+PASS logo_static_first_frame_and_charging_exact_v80: 75FC59FCD54485024B61FFDA82B13778ED517650A69506422BED84ECB5A1572F
+PASS system_exact_staged: D681CFAF68E7A664EC35A15E4880C2771C887722EF96A6613B7C71F948AE62AC
+PASS system_sparse_no_fill: {'0xcac1': 137, '0xcac3': 63}
+PASS boot.img_kernel_label_exact: {'label': 'ROOTFS', 'kernel': 'B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D'}
+PASS boot.img_route_specific_readiness: 9B0B0F6A340E39101494CB1D9B17D238DD9D09CA90659D3885BD11F484CA2B11
+PASS boot.img_authenticated_route_property_and_file: root property with atomic file fallback
+PASS boot.img_session_long_route_independent_broker: {'loop': 5783, 'process': 5870, 'focus': 5900, 'received': 2903, 'verified': 4597, 'acknowledged': 4796, 'reboot': 4992}
+PASS boot.img_atomic_verified_save_contract: 2FF931AF6E444E82BA40D645E42A7F644C063260E1A72C02558068C656230570
+PASS recovery.img_kernel_label_exact: {'label': 'RECOVERY', 'kernel': 'B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D'}
+PASS recovery.img_route_specific_readiness: 9B0B0F6A340E39101494CB1D9B17D238DD9D09CA90659D3885BD11F484CA2B11
+PASS recovery.img_authenticated_route_property_and_file: root property with atomic file fallback
+PASS recovery.img_session_long_route_independent_broker: {'loop': 5783, 'process': 5870, 'focus': 5900, 'received': 2903, 'verified': 4597, 'acknowledged': 4796, 'reboot': 4992}
+PASS recovery.img_atomic_verified_save_contract: 2FF931AF6E444E82BA40D645E42A7F644C063260E1A72C02558068C656230570
+PASS boot_recovery_route_script_identical: ['9B0B0F6A340E39101494CB1D9B17D238DD9D09CA90659D3885BD11F484CA2B11', '9B0B0F6A340E39101494CB1D9B17D238DD9D09CA90659D3885BD11F484CA2B11']
+PASS boot_recovery_guard_script_identical: ['2FF931AF6E444E82BA40D645E42A7F644C063260E1A72C02558068C656230570', '2FF931AF6E444E82BA40D645E42A7F644C063260E1A72C02558068C656230570']
+PASS embedded_shell_parse: {'boot.img:sbin/y2v54earlydiag.sh': {'returncode': 0, 'stderr': ''}, 'boot.img:sbin/y2v40routeguard.sh': {'returncode': 0, 'stderr': ''}, 'boot.img:sbin/y2v36route.sh': {'returncode': 0, 'stderr': ''}, 'boot.img:sbin/y2v39usbguard.sh': {'returncode': 0, 'stderr': ''}, 'recovery.img:sbin/y2v54earlydiag.sh': {'returncode': 0, 'stderr': ''}, 'recovery.img:sbin/y2v40routeguard.sh': {'returncode': 0, 'stderr': ''}, 'recovery.img:sbin/y2v36route.sh': {'returncode': 0, 'stderr': ''}, 'recovery.img:sbin/y2v39usbguard.sh': {'returncode': 0, 'stderr': ''}}
+PASS apk_marker_home_save_theme_native_contract: {'apk': '5D9BC15150E91D11BFCF6707BF0923CA58F45AF59B3D2450BA35B060B8FE2F25', 'theme': True, 'native_count': 41}
+PASS continuous_three_cycle_animation_exact: {'sha256': '364BD717DFAA719CD0B00F57B97AB084D60123DEFD1931B3F41D5652FD3E1214', 'desc': ['480 360 20', 'p 0 0 part0'], 'part0': 117, 'part1': 0, 'stored': True, 'cycles_equal': True}
+PASS system_embeds_exact_apk_and_animation: {'apk': '5D9BC15150E91D11BFCF6707BF0923CA58F45AF59B3D2450BA35B060B8FE2F25', 'animation': '364BD717DFAA719CD0B00F57B97AB084D60123DEFD1931B3F41D5652FD3E1214'}
+PASS route_map_permutation_model: {'accepted': [('rockbox', 'stock', 'settings'), ('rockbox', 'settings', 'stock'), ('stock', 'rockbox', 'settings'), ('stock', 'settings', 'rockbox'), ('settings', 'rockbox', 'stock'), ('settings', 'stock', 'rockbox')], 'count': 6}
+PASS generic_y2_validator: {'returncode': 0, 'stdout': 'Wrote E:\\Y2-RockBox-build-intermediates\\v81-generic-validation.md\nWrote E:\\Y2-RockBox-build-intermediates\\v81-generic-validation.json\nValid Y2 package shape: True', 'stderr': ''}

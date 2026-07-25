@@ -1,0 +1,161 @@
+{
+  "build": "y2-v76-root-route",
+  "passed": 17,
+  "total": 17,
+  "all_passed": true,
+  "checks": {
+    "zip_crc_members_hash": {
+      "passed": true,
+      "detail": {
+        "bad": null,
+        "members": 16,
+        "sha256": "0709F663BB6911D88D894EEA9B432B393DEAB1791CE559EDE39B1C4222C08AD1"
+      }
+    },
+    "partition_delta_exact": {
+      "passed": true,
+      "detail": [
+        "boot.img",
+        "recovery.img",
+        "system.img"
+      ]
+    },
+    "branding_and_lk_exact_v75": {
+      "passed": true,
+      "detail": {
+        "logo.bin": "028D12AFEFEF0A9B3B24879BBC95A6DFB179E55955625474D9528FD5263B105D",
+        "lk.bin": "C17FCD4F010F856CE6D0CA11F0D6E886DBAC1A996659C22E51F7B295E0C55E45"
+      }
+    },
+    "system_exact_staged": {
+      "passed": true,
+      "detail": "B4EE36166BD4C344D23D9F093684EE7E62C02A414DB4159DC37FF66971F9CB65"
+    },
+    "system_sparse_no_fill": {
+      "passed": true,
+      "detail": {
+        "0xcac1": 137,
+        "0xcac3": 63
+      }
+    },
+    "boot.img_kernel_label_exact": {
+      "passed": true,
+      "detail": {
+        "label": "ROOTFS",
+        "kernel": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D"
+      }
+    },
+    "boot.img_root_bootstrap_contract": {
+      "passed": true,
+      "detail": {
+        "activity_starts": 2,
+        "broadcast_starts": 0
+      }
+    },
+    "boot.img_root_usb_broker": {
+      "passed": true,
+      "detail": {
+        "present": true,
+        "sha256": "B1B4F5941A125CCA1CB17F0C0FB8B3E307DE8D0BE84C18FE39BDE538784740C9"
+      }
+    },
+    "boot_routes_and_usb_services": {
+      "passed": true,
+      "detail": "physical routes immutable; root USB broker in normal and factory init"
+    },
+    "recovery.img_kernel_label_exact": {
+      "passed": true,
+      "detail": {
+        "label": "RECOVERY",
+        "kernel": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D"
+      }
+    },
+    "recovery.img_root_bootstrap_contract": {
+      "passed": true,
+      "detail": {
+        "activity_starts": 2,
+        "broadcast_starts": 0
+      }
+    },
+    "recovery.img_root_usb_broker": {
+      "passed": true,
+      "detail": {
+        "present": true,
+        "sha256": "B1B4F5941A125CCA1CB17F0C0FB8B3E307DE8D0BE84C18FE39BDE538784740C9"
+      }
+    },
+    "recovery_route_and_usb_service": {
+      "passed": true,
+      "detail": "Volume Down physical path and root USB broker retained"
+    },
+    "embedded_shell_parse": {
+      "passed": true,
+      "detail": {
+        "boot.img:sbin/y2v40routeguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "boot.img:sbin/y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "boot.img:sbin/y2v36route.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "boot.img:sbin/y2v39usbguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v40routeguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v54earlydiag.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v36route.sh": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img:sbin/y2v39usbguard.sh": {
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    },
+    "apk_policy_native_theme": {
+      "passed": true,
+      "detail": {
+        "apk": "3FAED13F9607F17D05BBE277BC6F30FDF99A70F616FEA07FA2DA7323A6237F73",
+        "tokens": {
+          "FirmwareHome:onCreate root-bootstrap": 1,
+          "FirmwareHome:started root-owned route=": 1,
+          "ROUTE_SHIELD_USB_DISCONNECT_RECOVERY": 1,
+          "recover unexported USB disconnect": 1,
+          "rootBroker=authoritative": 1,
+          "sys.boot_completed": 1,
+          "y2_rockbox_v76_root_route_marker.txt": 1
+        },
+        "native_count": 41,
+        "onebitmono": true
+      }
+    },
+    "system_payload_and_bootanimation": {
+      "passed": true,
+      "detail": {
+        "apk": "3FAED13F9607F17D05BBE277BC6F30FDF99A70F616FEA07FA2DA7323A6237F73",
+        "bootanimation": "BC7F4ADC94C8E08422F5862C020D6CC630BC6CACB273C4BF9FEE7DD7DFB9D69B"
+      }
+    },
+    "generic_y2_validator": {
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "stdout": "Wrote E:\\Y2-RockBox-build-intermediates\\v76-generic-validation.md\nWrote E:\\Y2-RockBox-build-intermediates\\v76-generic-validation.json\nValid Y2 package shape: True",
+        "stderr": ""
+      }
+    }
+  }
+}
