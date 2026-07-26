@@ -2,6 +2,30 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-26 - V82 Physical Save Failure Preserved
+
+Status: release stopped; SD evidence hash-verified; work continues with a new
+settings transport
+
+- The complete V82 diagnostic SD namespace and eight root marker files were
+  copied to
+  `evidence/v82-physical-settings-save-failure-20260726/`.
+- Copy verification covered 1,149 files and 188,537,074 bytes with zero
+  SHA-256 mismatches. The SD was then safely ejected.
+- V82 produced 409 broker receives and 409 invalid-permutation rejects, but
+  zero non-empty guard request IDs, verifications, acknowledgements, or
+  reboots.
+- The app marker proves a non-empty request was submitted and timed out. The
+  session broker was alive; the `run-as` private-mailbox transport staged no
+  readable fields.
+- Boot Settings remains required so users can remap the no-button, Volume Up,
+  and Volume Down destinations.
+- V82 is rejected. The next build must keep the validated root-owned route map
+  while using a verified narrow Android framework IPC transport.
+
+Restart handoff:
+`00_project_docs/Y2_V82_PHYSICAL_FAILURE_AND_V83_PLAN.md`
+
 # 2026-07-26 - Pre-Release Repository Hygiene
 
 Status: Git clean; recoverable bundles verified; license and physical gate

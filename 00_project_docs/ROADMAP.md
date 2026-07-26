@@ -2,6 +2,28 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-26 - V82 Failed; V83 Transport Investigation
+
+Status: V82 rejected at the physical settings-save gate; no V83 artifact yet
+
+- Keep Boot Settings and the editable three-way route permutation.
+- Abandon the device-incompatible `run-as` private app-data bridge.
+- First verify a narrow Android SettingsProvider request/response path; if its
+  Android 4.4 permissions are unsuitable, use a root/shell-restricted,
+  single-purpose Android IPC component.
+- Retain root-owned atomic persistence and exact reread of
+  `/data/system/y2_boot_routes.conf`.
+- Reject empty or incomplete staging, expose decisive transport diagnostics,
+  and prevent malformed requests from looping indefinitely.
+- Reproduce and offline-validate the eventual V83 artifact before requesting
+  any physical flash.
+- Require changed-map save/restart, the complete route matrix, idempotence,
+  invalid-map protection, fixed fastboot, full regressions, hashed evidence,
+  and official-stock rollback before release.
+
+Handoff:
+`00_project_docs/Y2_V82_PHYSICAL_FAILURE_AND_V83_PLAN.md`
+
 ## 2026-07-26 - Public Release Preparation
 
 Status: local repository hygiene complete; hardware and publication gates remain

@@ -2,7 +2,10 @@
 
 Date: 2026-07-26 (Australia/Sydney)
 
-Status: built, reproduced and 13/13 offline validated; one physical save/reboot gate remains
+Status: physical release gate failed; V82 is rejected and must not be released
+
+Superseded restart handoff:
+`00_project_docs/Y2_V82_PHYSICAL_FAILURE_AND_V83_PLAN.md`
 
 ## Artifact
 

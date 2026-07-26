@@ -3,7 +3,7 @@
 This project is a safety-first Android-hosted Rockbox port for the Innioasis Y2.
 
 Current restart handoff:
-`00_project_docs/Y2_V82_SETTINGS_COMMIT_BUILD_AND_TEST.md`. Read it before any new
+`00_project_docs/Y2_V82_PHYSICAL_FAILURE_AND_V83_PLAN.md`. Read it before any new
 device action; it supersedes older candidate references in historical documents.
 
 ## Non-Negotiable Safety Rules
@@ -52,12 +52,12 @@ Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
 Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
-Current package candidate: build-intermediates/y2-v82-settings-commit.zip
-Current candidate SHA-256: BDA35D7C730F6228717626848ACA79E01CA5DDAB8F03F22F29544B77756C0073
-Current validation: V82 reproduced byte-for-byte and passed 13/13 dedicated offline checks plus generic Y2 package validation.
-Latest physical result: V81 passed the near-release route, animation, control, power, USB, and theme behavior; its Boot Settings save timed out at the app-private mailbox boundary.
-V82 scope: exact physically tested V81 package except boot.img and recovery.img. In both ramdisks only sbin/y2v40routeguard.sh changes, using run-as org.rockbox for the private request read and atomic acknowledgement.
-Release state: physical V82 validation and one confirmed official-stock rollback are required before declaring a public release.
+Current package candidate: none; V82 failed its physical settings-save gate
+Rejected candidate: build-intermediates/y2-v82-settings-commit.zip
+Rejected candidate SHA-256: BDA35D7C730F6228717626848ACA79E01CA5DDAB8F03F22F29544B77756C0073
+Latest physical result: V82 retained the working V81 behavior but the run-as private-mailbox bridge staged an empty request 409 times, produced zero acknowledgements and left the app to time out.
+Next scope: retain Boot Settings and the root-owned route map, replace the private-file bridge with a verified narrow Android framework IPC transport, and reject empty/malformed staging before logging receipt.
+Release state: V83 is not yet built. A physical settings-save pass, full regression run and one confirmed official-stock rollback are required before declaring a public release.
 ```
 
 Keycodes to target:

@@ -1,5 +1,11 @@
 # V82 Physical Release Gate Checklist
 
+Status: **FAILED at changed-map save. V82 is rejected; do not release or
+reflash it.**
+
+Physical evidence and the next-build plan:
+`00_project_docs/Y2_V82_PHYSICAL_FAILURE_AND_V83_PLAN.md`
+
 Candidate: Y2 V82 Settings Commit
 
 Artifact:
