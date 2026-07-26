@@ -1,4 +1,4 @@
-﻿Using JADX folder: C:\Users\bryce\OneDrive\Documents\Github\Y2 RockBox\09_vendor_firmware_extracted\MyLauncher_jadx_decompiled_20260711_195253
+﻿Using JADX folder: 09_vendor_firmware_extracted\MyLauncher_jadx_decompiled_20260711_195253
 
 
 ================================================================================

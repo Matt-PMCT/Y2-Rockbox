@@ -428,6 +428,9 @@ def main() -> int:
     payload_root, tmp = find_payload_root(package)
     try:
         report = validate_y2(payload_root, official)
+        # Reports are tracked and compared across validation runs. Do not
+        # serialize the random extraction directory or a user's absolute path.
+        report["payload_root"] = package.name
         out_md = Path(args.out_md).resolve()
         out_json = Path(args.out_json).resolve()
         out_md.parent.mkdir(parents=True, exist_ok=True)

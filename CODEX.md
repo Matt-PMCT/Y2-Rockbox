@@ -3,7 +3,7 @@
 This project is a safety-first Android-hosted Rockbox port for the Innioasis Y2.
 
 Current restart handoff:
-`00_project_docs/Y2_V81_CONTINUOUS_HANDOFF_BUILD_AND_TEST.md`. Read it before any new
+`00_project_docs/Y2_V82_SETTINGS_COMMIT_BUILD_AND_TEST.md`. Read it before any new
 device action; it supersedes older candidate references in historical documents.
 
 ## Non-Negotiable Safety Rules
@@ -52,12 +52,12 @@ Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
 Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
-Current package candidate: 12_build_outputs/y2-v81-continuous-handoff/y2-v81-continuous-handoff.zip
-Current candidate SHA-256: 3569C71678F772272FFB7E6036F298C80C53DAA447673A7A300322C292473C8E
-Current validation: V81 reproduced byte-for-byte and passed 24/24 dedicated offline checks plus generic Y2 package validation.
-Latest physical result: V80 passed the no-button Rockbox route and exposed two remaining defects: a static/black animation-to-Settings handoff and a route-dependent settings-save broker.
-V81 scope: exact physically tested V80 base except boot.img, recovery.img, and system.img. It continuously loops the SPYCE animation, launches Boot Settings on its narrower readiness gate, retains Rockbox's true-boot-complete and writable-storage gate, and uses a route-independent session-long broker for validated atomic mapping persistence, acknowledgement, and orderly reboot.
-Release state: physical V81 validation is required before declaring a public release.
+Current package candidate: build-intermediates/y2-v82-settings-commit.zip
+Current candidate SHA-256: BDA35D7C730F6228717626848ACA79E01CA5DDAB8F03F22F29544B77756C0073
+Current validation: V82 reproduced byte-for-byte and passed 13/13 dedicated offline checks plus generic Y2 package validation.
+Latest physical result: V81 passed the near-release route, animation, control, power, USB, and theme behavior; its Boot Settings save timed out at the app-private mailbox boundary.
+V82 scope: exact physically tested V81 package except boot.img and recovery.img. In both ramdisks only sbin/y2v40routeguard.sh changes, using run-as org.rockbox for the private request read and atomic acknowledgement.
+Release state: physical V82 validation and one confirmed official-stock rollback are required before declaring a public release.
 ```
 
 Keycodes to target:

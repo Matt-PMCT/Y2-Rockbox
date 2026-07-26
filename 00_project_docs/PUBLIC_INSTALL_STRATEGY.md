@@ -33,8 +33,8 @@ Remaining public-release requirements:
   legal basis.
 - Publish the Rockbox fork from a reachable repository and update the parent
   submodule URL.
-- Choose and document a license for the parent repository's original scripts and
-  documentation.
+- Retain the documented GPL-2.0-or-later license for the parent repository's
+  original scripts and documentation.
 - Clear warnings that the current full-restore flow can erase user data.
 
 ## Flasher Direction
@@ -61,8 +61,8 @@ Do not describe the method as an exploit in public-facing docs unless there is a
 
 ## Recommended GitHub Publication Sequence
 
-1. Choose a license for the parent repository's original code and documentation that
-   is compatible with the Rockbox fork and every redistributed asset.
+1. Retain GPL-2.0-or-later for the parent repository's original code and
+   documentation, and preserve every third-party notice.
 2. Publish the modified Rockbox fork first, preserve its upstream history and license,
    and replace the parent repository's submodule URL with that reachable fork.
 3. Create a clean public parent repository containing source, patches, build tools,

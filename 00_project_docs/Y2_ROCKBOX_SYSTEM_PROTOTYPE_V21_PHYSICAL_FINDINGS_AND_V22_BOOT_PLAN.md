@@ -29,11 +29,11 @@ Progress logs/y2_rockbox_v21_rollback_stability_marker_physical_app.txt
 User videos reviewed:
 
 ```text
-C:\Users\bryce\Downloads\WhatsApp Video 2026-07-14 at 16.36.21.mp4
-C:\Users\bryce\Downloads\WhatsApp Video 2026-07-14 at 16.36.25.mp4
-C:\Users\bryce\Downloads\WhatsApp Video 2026-07-14 at 16.36.28.mp4
-C:\Users\bryce\Downloads\WhatsApp Video 2026-07-14 at 16.36.31.mp4
-C:\Users\bryce\Downloads\WhatsApp Video 2026-07-14 at 16.38.08.mp4
+WhatsApp Video 2026-07-14 at 16.36.21.mp4
+WhatsApp Video 2026-07-14 at 16.36.25.mp4
+WhatsApp Video 2026-07-14 at 16.36.28.mp4
+WhatsApp Video 2026-07-14 at 16.36.31.mp4
+WhatsApp Video 2026-07-14 at 16.38.08.mp4
 ```
 
 Generated review sheets:

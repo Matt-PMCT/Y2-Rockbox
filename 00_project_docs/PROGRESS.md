@@ -2,6 +2,24 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-26 - Pre-Release Repository Hygiene
+
+Status: Git clean; recoverable bundles verified; license and physical gate
+prepared
+
+- The parent and Rockbox submodule have zero staged, unstaged, untracked, or
+  stashed changes.
+- Complete parent and Rockbox Git bundles were created outside the working
+  repository and verified as complete histories.
+- The parent project's original code and documentation are now explicitly
+  GPL-2.0-or-later. Rockbox retains its upstream license set.
+- Personal workstation paths were removed from the tracked publication
+  snapshot.
+- The operator-ready V82 hardware procedure is
+  `00_project_docs/V82_PHYSICAL_RELEASE_GATE_CHECKLIST.md`.
+- Public publication remains blocked on the physical V82 pass, one official
+  stock rollback, a reachable Rockbox fork, and a clean curated public history.
+
 # 2026-07-26 - V81 Near-Release Pass; V82 Settings Commit Built
 
 Status: V82 reproduced; 13/13 offline validation pass; physical save/reboot gate next
@@ -51,10 +69,11 @@ remain byte-identical. Two complete builds produced the same ZIP SHA-256.
 Dedicated validation passed 13/13 plus the generic
 firmware validator.
 
-The complete workspace was hash-verified and moved from the OneDrive path to:
+The complete workspace was hash-verified and moved from the OneDrive path to
+the authoritative local workspace:
 
 ```text
-E:\Y2 RockBox
+<local-workspace>\Y2 RockBox
 ```
 
 Build intermediates, private evidence and local review files are consolidated

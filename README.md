@@ -193,6 +193,8 @@ Git. See [SAFETY.md](00_project_docs/SAFETY.md) and
 the engineering and distribution rules. The concrete pre-publication findings
 are in
 [PUBLIC_REPOSITORY_CLEANUP_20260726.md](00_project_docs/PUBLIC_REPOSITORY_CLEANUP_20260726.md).
+The operator-ready release test is
+[V82_PHYSICAL_RELEASE_GATE_CHECKLIST.md](00_project_docs/V82_PHYSICAL_RELEASE_GATE_CHECKLIST.md).
 
 ## Repository and licensing status
 
@@ -201,7 +203,10 @@ patch/build tools, validators, documentation, and a reachable Rockbox fork.
 Do not commit vendor firmware, generated firmware ZIPs, APKs, raw device dumps,
 private debug evidence, or third-party tools.
 
-The parent repository still needs an explicit license and the modified Rockbox
-submodule still needs a public fork before this repository can be called
-release-ready. Until those two items are resolved, this is a private
-pre-release engineering workspace.
+Original parent-project code and documentation are licensed under
+GPL-2.0-or-later; see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). The
+modified Rockbox submodule retains its upstream licenses and still needs a
+reachable public fork before this repository can be called release-ready.
+Until that fork, the physical V82 gate, official-stock rollback, and clean
+public export are complete, this remains a private pre-release engineering
+workspace.

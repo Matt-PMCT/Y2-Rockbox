@@ -2,6 +2,27 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-26 - Public Release Preparation
+
+Status: local repository hygiene complete; hardware and publication gates remain
+
+- Keep the current parent and submodule worktrees clean.
+- Preserve verified out-of-tree Git bundles until the public remotes exist.
+- Use GPL-2.0-or-later for original parent-project code and documentation;
+  preserve the Rockbox and third-party license files.
+- Run the complete V82 operator checklist and stop on any failed hard gate.
+- Reconfirm a complete official-stock rollback after the V82 pass.
+- Publish the 17-commit Rockbox fork before creating the public parent
+  repository.
+- Create the public parent from a curated clean history, not the private
+  development history.
+- Ship an open-source user-side patcher that verifies user-supplied
+  official Y2 3.1.7 firmware; do not ship the vendor-derived full firmware ZIP.
+
+Checklists:
+`00_project_docs/V82_PHYSICAL_RELEASE_GATE_CHECKLIST.md`
+`00_project_docs/PUBLIC_RELEASE_CHECKLIST.md`
+
 ## 2026-07-26 - V82 Final Settings Commit Gate
 
 Status: built, reproduced and 13/13 offline validated; one physical save/reboot and
@@ -29,8 +50,8 @@ SHA-256:
 - Repeat the same save for idempotence, reject duplicate selections, prove the
   fixed both-volume fastboot route, then run power, playback, USB and theme
   regressions.
-- After a pass, restore official stock once, reconfirm rollback, settle parent
-  licensing and the public Rockbox fork, and prepare the clean GitHub release.
+- After a pass, restore official stock once, reconfirm rollback, publish the
+  Rockbox fork, and prepare the clean GitHub release.
 
 Handoff:
 `00_project_docs/Y2_V82_SETTINGS_COMMIT_BUILD_AND_TEST.md`

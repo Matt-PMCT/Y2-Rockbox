@@ -4,10 +4,10 @@ Date: 2026-07-26 (Australia/Sydney)
 
 ## Workspace
 
-The authoritative workspace is:
+The authoritative local workspace is:
 
 ```text
-E:\Y2 RockBox
+<local-workspace>\Y2 RockBox
 ```
 
 The repository, Rockbox submodule, build intermediates, private evidence, and
@@ -54,22 +54,21 @@ Git history is not yet suitable for a direct push:
 
 1. Historical commits still contain a 24,014,626-byte raw physical logcat blob.
    Removing it from the current index does not remove it from history.
-2. The parent repository has no explicit license.
-3. The parent repository has no Git remote.
-4. The Rockbox submodule is 17 commits ahead of
+2. The parent repository has no Git remote.
+3. The Rockbox submodule is 17 commits ahead of
    `https://github.com/multiwirth/rockbox-y1.git` and still points to that
    upstream URL. The private commit cannot be resolved by a public clone until
    it is pushed to a reachable fork.
-5. Generated vendor-derived firmware must not be published unless
+4. Generated vendor-derived firmware must not be published unless
    redistribution rights are established.
-6. V82 still requires its physical save/reboot and complete regression gate,
+5. V82 still requires its physical save/reboot and complete regression gate,
    followed by one confirmed official-stock rollback.
 
 ## Recommended public export
 
 After the physical gate:
 
-1. Choose the parent license.
+1. Preserve the parent GPL-2.0-or-later license and all third-party notices.
 2. Create and push a public Rockbox fork, then update `.gitmodules` to that URL.
 3. Build a clean parent history from the reviewed current snapshot, excluding
    vendor firmware, raw captures, generated packages, local tools and private
