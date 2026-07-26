@@ -1,212 +1,207 @@
-# Innioasis Y2 Rockbox Port
+# Y2 RockBox
 
-This repository tracks a safety-first Rockbox port for the Innioasis Y2.
+Rockbox for the Innioasis Y2, hosted inside its original Android 4.4.2
+firmware. The project adds a full-screen Rockbox player, selectable cold-boot
+routes, USB mass-storage return, and normal Rockbox theme support while
+retaining the stock Y2 interface and a fixed fastboot safety route.
 
-The current preferred strategy is an Android-hosted Rockbox app or launcher-replacement path, not a bare-metal firmware replacement. The Y2 firmware is Android 4.4.2 on a MediaTek MT6582-family platform, and the stock launcher uses normal Android `KeyEvent` codes for its buttons.
+> [!WARNING]
+> Firmware flashing can erase user data or make the player unbootable. This
+> project is still a release candidate. Do not publish or flash a build unless
+> its exact SHA-256 is listed in the release notes and its physical release gate
+> has passed. Use **Download Only** in SP Flash Tool. Never use **Format All**,
+> **Firmware Upgrade**, or the Innioasis automatic updater with a modified
+> package.
 
-## Current Status
+## Supported hardware
 
-- Current handoff:
-  `00_project_docs/Y2_V81_CONTINUOUS_HANDOFF_BUILD_AND_TEST.md`.
-- Current offline-validated candidate:
-  `12_build_outputs/y2-v81-continuous-handoff/y2-v81-continuous-handoff.zip`.
-- V81 SHA-256:
-  `3569C71678F772272FFB7E6036F298C80C53DAA447673A7A300322C292473C8E`.
-- V81 reproduced byte-for-byte and passed all 24 dedicated offline checks plus the
-  generic Y2 package validator.
-- V80 physically passed the no-button Rockbox route, but exposed an animation-to-UI
-  gap and a route-dependent settings-save broker. V81 is the constrained correction:
-  continuous SPYCE animation, early Boot Settings readiness, and a session-long,
-  route-independent atomic save-and-reboot broker.
-- The remaining release gate is the complete V81 physical test. Do not describe V81
-  as publicly releasable until every step in the handoff passes and the stock restore
-  path is reconfirmed.
-- Firmware ZIPs, vendor images, APKs, and device captures are intentionally excluded
-  from Git. Public distribution should use a user-side patch/build flow unless
-  firmware redistribution rights are established.
-
-## Historical Development Record
-
-- V58 passed its complete no-key stock gate and then launched usable Rockbox. Rockbox
-  remained foreground, reached its healthy native-main checkpoint, and the operator
-  navigated it and selected SNAZZ3.
-- Six short-power requests reached Android's sleep path but were rejected while
-  `mBootCompleted=false`. V58 had killed stock HOME before HOME idle; Activity Manager
-  stayed booting and Rockbox's separate application task could not complete the gate.
-- The historical V59 candidate was
-  `12_build_outputs/y2-v59-boot-completion-bridge.zip`, SHA-256
-  `CA5CB4B1D1CAE074E0353A791E92508C7B1B2F80C426C1E6269160FA04A5DDDB`.
-- V59 retained and extended the deep bounded diagnostics under `Y2_V59_DEBUG`. It
-  reproduced across three complete builds and passed 41/41 dedicated checks plus
-  generic Y2, official-reference, and SP Flash validation.
-- V55 passed its no-key stock boot but failed its first Volume Down route. LK/recovery
-  selection, native Binder services, receiver registration, and storage mount all
-  worked.
-- Removable-SD evidence proves V55's `post-fs-data` service inherited no Android
-  `BOOTCLASSPATH`. All 72 `am` clients failed `JNI_CreateJavaVM`; Activity Manager
-  received zero route broadcasts. An `expr` counter defect also created an unbounded
-  retry storm.
-- Superseded V56 artifact:
-  `12_build_outputs/y2-v56-bootclasspath-bounded-route.zip`, SHA-256
-  `4A2AFE83305C48666061B57DF2FF739BFEC705293C56360CB99E0C040D4089B7`.
-- V56 is a recovery-only correction. It reproduced byte-for-byte and passed 30/30
-  checks; exact V55 LK, normal-stock boot, system/APK, recovery kernel/init, USB guard,
-  and every unrelated firmware/ramdisk entry remain unchanged.
-- V56 restores the exact recovery `init.environ.rc` boot class path before `am`, removes
-  `expr` from all three affected scripts, makes two bounded output-validated early
-  attempts plus one boot-complete fallback, and records staged environment, route,
-  foreground, process, storage, memory, marker, and logcat evidence under
-  `Y2_V56_DEBUG`.
-- V53 passed its complete no-key stock gate and fixed V52's relaunch/kill loop. Rockbox
-  launched and became healthy, but stock HOME was visible for about five seconds first
-  because route dispatch still waited for Android boot completion.
-- V54 moved alternate-route dispatch to `post-fs-data`, but its Java readiness command
-  was not usable that early. V55 fixed readiness but exposed the missing boot-class-path
-  environment inherited by the early service. V56 repairs that exact boundary.
-- V52 passed its complete no-button stock gate, then failed its first Volume Down boot
-  in a repeating Innioasis startup/logo loop. Root ADB recovery preserved a guard log
-  proving 256 successful kills of the relaunched Innioasis HOME process.
-- A reproducible complete official-stock recovery ZIP is available at
-  `12_build_outputs/y2-official-stock-v3.1.7-20260601-full.zip`, SHA-256
-  `AD9B935F8C1E3914821E7C3759C6030D093DFB791E7E4C8DBCCAE15CD79B1306`.
-- V55 removable-SD diagnostics preserved 132/132 hash-matched files. Analysis is in
-  `00_project_docs/Y2_V55_PHYSICAL_BOOTCLASSPATH_FAILURE_AND_V56_PLAN.md`.
-- V39 physically proved all four firmware-owned paths: no key to stock, Volume Down to
-  Rockbox, Volume Up to Boot Settings, and both volume buttons to LK fastboot.
-- V40 physically proved clean no-key stock, Volume Down Rockbox, and USB export, but
-  failed after remount: it reset SNAZZ3 to MacClassic and the second cycle produced a
-  database/process relaunch loop. Testing stopped safely before the remaining routes.
-- V41 physically failed before USB retesting: its first stock boot worked, but the next
-  cold Volume Down boot timed out with `Storage is not ready for Rockbox`; stock sleep
-  and USB control were then unreliable. Testing stopped and official stock was restored.
-- V42 fixed the cold Rockbox storage failure and passed its first Rockbox USB return,
-  but stock short-power sleep/wake failed after the Rockbox transition and again after
-  a full no-key stock boot. Testing stopped before the remaining routes.
-- V43 removes all Rockbox-app display-wake flag acquisition, makes RockboxService
-  non-sticky, rechecks firmware authority whenever Rockbox is re-entered, and performs
-  explicit stock-route cleanup while retaining V42's USB-session fix.
-- V43 failed its first physical stock gate: the normal root UI loaded, but sleep/wake
-  still did not work before Rockbox or USB ran. Its Java isolation did not recover the
-  failed V42 state.
-- V44 replaces V40's persistent package `force-stop` loop with exact process-only
-  termination. It changes only the route-guard script inside `boot.img` and
-  `recovery.img`; the complete V43 system/APK and both kernels remain exact.
-- V44 passed 24/24 structural checks and reproduced byte-for-byte. It must be tested
-  only after restored official stock passes the full power/USB baseline.
-- Clean V42 component tests proved boot-only and LK-only pass, while system-only causes
-  a stock-UI readiness failure but retains working power. Exact V42 boot+system together
-  reproducibly break stock sleep/wake with official LK/recovery.
-- V50 kept the firmware HOME activity resident. Stock eventually loaded after a brief
-  black/top-right surface, but sleep/wake still failed, rejecting that correction.
-- V51 retains exact V42 boot and restores exact compiled V42 HOME code, but removes its
-  manifest HOME filter. Only the diagnostic marker class differs from V42; all 42 native
-  libraries remain exact. Dedicated validation passed 25/25 and the APK, system, and ZIP
-  each reproduced byte-for-byte.
-- V51 analysis and ordered gate are in
-  [Y2_V51_FULL_STOCK_V42_BOOT_NO_FIRMWARE_HOME_BUILD.md](00_project_docs/Y2_V51_FULL_STOCK_V42_BOOT_NO_FIRMWARE_HOME_BUILD.md).
-
-- Y1 Rockbox Android fork has been added as a shallow submodule under `11_rockbox_android/rockbox-y1`.
-- Y1 Android source hazards are documented: root calls, HOME intent, Y1-specific keycode swaps, and `/sdcard/.rockbox` assumptions.
-- A harmless Android 4.4-compatible key/storage probe app has been built at `12_build_outputs/y2-key-storage-probe/y2-key-storage-probe-debug.apk`.
-- MTKClient progress logs are reviewed and summarized: official Y2 preloader reaches DRAM init, stage 2, and eMMC info; `printgpt` fails because the device uses MBR/EBR rather than GPT.
-- Offline pre-device readiness docs are in place for the next normal APK install test.
-- Future lock/wake/volume long-press features are documented as post-baseline branch work.
-- Official Y2 firmware package has been obtained and inspected offline.
-- `system.img` was converted from Android sparse format and extracted.
-- Stock `MyLauncher.apk` was extracted and decompiled with JADX.
-- Probe-only firmware prototypes have been flashed; V7 booted stock UI and confirmed the system probe receives `BOOT_COMPLETED` and can write to shared storage.
-- V8 physically passed its main goal: stock UI booted, the system probe auto-launched after boot, and `F:\y2_probe_v8_launch_marker.txt` confirmed `BOOT_COMPLETED`, delayed launch, and `MainActivity:onCreate`.
-- V9 physically passed its main goal: stock UI booted, the input probe auto-launched, and `F:\y2_probe_v9_input_marker.txt` confirmed app-level hardware key delivery for wheel up/down, previous/next, center, play/pause, back, and volume up/down.
-- V10 physically proved the Rockbox boot/autolaunch path but crashed after launch with Android reporting `Unfortunately, Rockbox has stopped`.
-- V11 physically confirmed the Rockbox activity/service launch path, then failed at `System.loadLibrary("rockbox")` because Android searched `/vendor/lib` and `/system/lib` and did not find `librockbox.so`.
-- V12 physically passed the native-library test: Rockbox loaded `librockbox.so`, extracted resources, entered native `main()`, and attached the framebuffer. The visible output was a repeated striped/grid display, indicating a framebuffer geometry/surface mismatch.
-- V13 physically failed after forcing portrait: Rockbox launched, but the device UI stayed sideways after the crash and the marker showed a 320x480 native framebuffer against a 360x480 Android surface.
-- Historical V14 restored landscape, rebuilt Rockbox as 480x360, and changed launch
-  gating to wait for mounted external storage. It has been superseded by the V40 route
-  package listed above.
-- Y2 button keycodes and storage roots are documented.
-- Bootloader unlocks and real-device `/proc` writes remain out of scope. Firmware
-  flashing requires explicit operator approval, a verified package hash, `Download
-  Only`, and a proven official-stock recovery path.
-
-## Start Here
-
-- V81 build, validation, and physical gate:
-  [00_project_docs/Y2_V81_CONTINUOUS_HANDOFF_BUILD_AND_TEST.md](00_project_docs/Y2_V81_CONTINUOUS_HANDOFF_BUILD_AND_TEST.md)
-- Latest working notes: [00_project_docs/ROADMAP.md](00_project_docs/ROADMAP.md)
-- Running progress log: [00_project_docs/PROGRESS.md](00_project_docs/PROGRESS.md)
-- Safety rules: [00_project_docs/SAFETY.md](00_project_docs/SAFETY.md)
-- Install path decision: [00_project_docs/Y2_INSTALL_PATH_DECISION.md](00_project_docs/Y2_INSTALL_PATH_DECISION.md)
-- ADB and firmware strategy visual explainer: [00_project_docs/Y2_ADB_AND_FIRMWARE_STRATEGY.html](00_project_docs/Y2_ADB_AND_FIRMWARE_STRATEGY.html)
-- V7 discovery and Rockbox roadmap: [00_project_docs/Y2_V7_DISCOVERY_AND_ROCKBOX_ROADMAP.html](00_project_docs/Y2_V7_DISCOVERY_AND_ROCKBOX_ROADMAP.html)
-- V8 physical result: [00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V8_PHYSICAL_RESULT.md](00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V8_PHYSICAL_RESULT.md)
-- V9 validation: [00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V9_INPUT_VALIDATION.md](00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V9_INPUT_VALIDATION.md)
-- V9 physical result: [00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V9_PHYSICAL_RESULT.md](00_project_docs/Y2_PROBE_SYSTEM_PROTOTYPE_V9_PHYSICAL_RESULT.md)
-- V10 Rockbox baseline build: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V10_BASELINE_BUILD.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V10_BASELINE_BUILD.md)
-- V10 validation: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V10_BASELINE_VALIDATION.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V10_BASELINE_VALIDATION.md)
-- V11 Rockbox launch-marker build: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V11_LAUNCH_MARKER_BUILD.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V11_LAUNCH_MARKER_BUILD.md)
-- V11 validation: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V11_LAUNCH_MARKER_VALIDATION.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V11_LAUNCH_MARKER_VALIDATION.md)
-- V12 Rockbox system-libs build: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V12_SYSTEM_LIBS_BUILD.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V12_SYSTEM_LIBS_BUILD.md)
-- V12 validation: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V12_SYSTEM_LIBS_VALIDATION.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V12_SYSTEM_LIBS_VALIDATION.md)
-- V13 Rockbox display build: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_BUILD.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_BUILD.md)
-- V13 validation: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_VALIDATION.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V13_DISPLAY_VALIDATION.md)
-- V14 Rockbox landscape build: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_BUILD.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_BUILD.md)
-- V14 validation: [00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_VALIDATION.md](00_project_docs/Y2_ROCKBOX_SYSTEM_PROTOTYPE_V14_LANDSCAPE_VALIDATION.md)
-- Public install strategy: [00_project_docs/PUBLIC_INSTALL_STRATEGY.md](00_project_docs/PUBLIC_INSTALL_STRATEGY.md)
-- Public access plan HTML: [00_project_docs/Y2_PUBLIC_ACCESS_PLAN.html](00_project_docs/Y2_PUBLIC_ACCESS_PLAN.html)
-- Repository layout: [00_project_docs/REPO_LAYOUT.md](00_project_docs/REPO_LAYOUT.md)
-- Y1 source review: [00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md](00_project_docs/Y1_ANDROID_SOURCE_REVIEW.md)
-- Y2 Rockbox patch plan: [00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md](00_project_docs/Y2_ROCKBOX_PATCH_PLAN.md)
-- Safe install path notes: [00_project_docs/SAFE_INSTALL_PATH_NOTES.md](00_project_docs/SAFE_INSTALL_PATH_NOTES.md)
-- Offline pre-device plan: [00_project_docs/OFFLINE_PRE_DEVICE_PLAN.md](00_project_docs/OFFLINE_PRE_DEVICE_PLAN.md)
-- Probe APK device checklist: [00_project_docs/PROBE_APK_DEVICE_TEST_CHECKLIST.md](00_project_docs/PROBE_APK_DEVICE_TEST_CHECKLIST.md)
-- Baseline Rockbox build notes: [00_project_docs/BASELINE_ROCKBOX_BUILD_NOTES.md](00_project_docs/BASELINE_ROCKBOX_BUILD_NOTES.md)
-- Baseline branch plan: [00_project_docs/BASELINE_BRANCH_PLAN.md](00_project_docs/BASELINE_BRANCH_PLAN.md)
-- MTKClient test history: [00_project_docs/MTKCLIENT_TEST_HISTORY.md](00_project_docs/MTKCLIENT_TEST_HISTORY.md)
-- Future features: [00_project_docs/FUTURE_FEATURES.md](00_project_docs/FUTURE_FEATURES.md)
-- V40 physical USB failure diagnosis: [00_project_docs/Y2_V40_PHYSICAL_USB_FAILURE_AND_V41_PLAN.md](00_project_docs/Y2_V40_PHYSICAL_USB_FAILURE_AND_V41_PLAN.md)
-- V41 build and physical test contract: [00_project_docs/Y2_V41_USB_STABILITY_BUILD_AND_TEST.md](00_project_docs/Y2_V41_USB_STABILITY_BUILD_AND_TEST.md)
-- V41 cold-boot failure and V42 build/test contract: [00_project_docs/Y2_V41_PHYSICAL_COLD_BOOT_FAILURE_AND_V42_BUILD.md](00_project_docs/Y2_V41_PHYSICAL_COLD_BOOT_FAILURE_AND_V42_BUILD.md)
-- V42 stock-power failure and V43 build/test contract: [00_project_docs/Y2_V42_PHYSICAL_STOCK_POWER_FAILURE_AND_V43_BUILD.md](00_project_docs/Y2_V42_PHYSICAL_STOCK_POWER_FAILURE_AND_V43_BUILD.md)
-- V43 initial-stock failure and V44 build/test contract: [00_project_docs/Y2_V43_PHYSICAL_INITIAL_STOCK_FAILURE_AND_V44_BUILD.md](00_project_docs/Y2_V43_PHYSICAL_INITIAL_STOCK_FAILURE_AND_V44_BUILD.md)
-- V51 no-firmware-HOME control and physical gate: [00_project_docs/Y2_V51_FULL_STOCK_V42_BOOT_NO_FIRMWARE_HOME_BUILD.md](00_project_docs/Y2_V51_FULL_STOCK_V42_BOOT_NO_FIRMWARE_HOME_BUILD.md)
-- Codex working instructions: [CODEX.md](CODEX.md)
-- Original handoff copy: [00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md](00_project_docs/handoff/Y2_Rockbox_Codex_Handoff.md)
-
-## Confirmed Y2 Facts
+The current build is only for:
 
 ```text
 Device: Innioasis Y2
-Firmware/system version: 3.1.7
-Android base: Android 4.4.2 / SDK 19
-Platform/SoC: MediaTek MT6582 family
-Board/platform: eastaeon82_wet_kk
-Partition layout: MBR/EBR, not GPT
+Official firmware: 3.1.7
+Android: 4.4.2 / SDK 19
+Platform: MediaTek MT6582
+Board: eastaeon82_wet_kk
 ```
 
-Confirmed key map:
+Do not use a Y1 package, a package for another Y2 firmware revision, or files
+from a different MediaTek device.
+
+## Current release status
+
+V82 is the current offline-validated candidate. It is the near-release V81
+build with one constrained fix to the Boot Settings save/acknowledgement
+broker. Only `boot.img` and `recovery.img` differ from V81; every other
+partition, including the Rockbox APK and `system.img`, is byte-identical.
 
 ```text
-19 = wheel/up movement
-20 = wheel/down movement
-21 = left / previous
-22 = right / next
-4  = back
-85 = play/pause
-66 = center / OK
-24 = volume up
-25 = volume down
+Candidate: y2-v82-settings-commit.zip
+SHA-256: BDA35D7C730F6228717626848ACA79E01CA5DDAB8F03F22F29544B77756C0073
+Offline validation: 13/13 passed
+Physical validation: REQUIRED before public release
 ```
 
-Likely storage roots:
+The definitive V82 hardware checklist is
+[Y2_V82_SETTINGS_COMMIT_BUILD_AND_TEST.md](00_project_docs/Y2_V82_SETTINGS_COMMIT_BUILD_AND_TEST.md).
 
-```text
-/storage/sdcard0
-/storage/sdcard0/Music
-/storage/sdcard1
-/storage/sdcard1/Music
-```
+## Back up before flashing
 
-## Repo Policy
+1. Copy all music and the complete `.rockbox` directory from both Y2 storage
+   volumes to the computer.
+2. Preserve any Boot Settings choices, playlists, database files, themes, and
+   `config.cfg`.
+3. Keep an extracted, hash-verified copy of the official Y2 3.1.7 restore
+   package available.
+4. Charge the Y2, use a reliable data cable, and avoid USB hubs.
+5. Close programs that may claim MediaTek USB devices.
 
-Generated firmware extractions, raw images, APK unpack trees, tool binaries, build outputs, and device dumps are ignored by git by default. Keep small analysis notes, patches, and source changes under version control.
+The current development package contains `cache.img` and `userdata.img`.
+Treat flashing it as potentially destructive even when SP Flash Tool is set to
+Download Only.
+
+## Flashing
+
+These instructions describe the controlled development workflow. Public
+releases should eventually use a user-side patcher that accepts the user's own
+official firmware rather than redistributing Innioasis images.
+
+1. Extract the candidate ZIP to a short local path. Do not flash from inside
+   the ZIP or from a cloud-synchronised directory.
+2. Verify the ZIP SHA-256 in PowerShell:
+
+   ```powershell
+   Get-FileHash -Algorithm SHA256 .\y2-v82-settings-commit.zip
+   ```
+
+3. Open the proven SP Flash Tool version used for the official Y2 3.1.7
+   recovery flow.
+4. Choose **Scatter-loading** and select
+   `MT6582_Android_scatter.txt` from the extracted candidate.
+5. Confirm the target paths all resolve inside that one extracted package.
+   Do not mix files from stock, V81, V82, or another directory.
+6. Select **Download Only**. Never select **Format All** or
+   **Firmware Upgrade**.
+7. Power the Y2 off fully and disconnect it from USB.
+8. Click **Download**, then connect the powered-off Y2 with the known-good
+   cable. Follow the official 3.1.7 driver/connection procedure if Windows
+   does not detect the preloader port.
+9. Do not touch the cable or computer until SP Flash Tool reports a successful
+   completion.
+10. Disconnect the Y2 and perform the first cold boot without USB attached.
+    The first boot can take longer while Android and Rockbox initialise.
+
+If SP Flash Tool reports a partition, scatter, checksum, or connection error,
+stop. Do not retry with formatting enabled.
+
+## Cold-boot routes
+
+Start from a fully powered-off Y2. For a button route, hold the button before
+pressing Power and keep it held until the normal haptic release cue.
+
+The default map after flashing is:
+
+| Input | Default destination |
+|---|---|
+| No volume button | Rockbox |
+| Volume Up | Y2 stock interface |
+| Volume Down | Boot Settings |
+| Volume Up + Volume Down | Fixed fastboot safety route |
+
+The first three destinations are remappable. The both-volume fastboot route is
+deliberately fixed and is not shown as a remappable option.
+
+## Boot Settings
+
+Boot Settings changes which of the first three inputs starts Rockbox, stock, or
+Boot Settings.
+
+1. Cold boot with Volume Down using the default map.
+2. Assign a destination to No button, Volume Up, and Volume Down.
+3. Each destination must be used exactly once. One input must always retain
+   Boot Settings, preventing the settings screen from being locked out.
+4. Select **Save**.
+5. Require `Saving...`, followed by `Saved - restarting...`.
+6. The Y2 should restart automatically. Cold boot all three inputs to confirm
+   the persisted map.
+
+A duplicate assignment is rejected without changing the saved map. If Save
+times out, does not restart, or boots with the old map, stop testing and retain
+the debug folder; do not repeatedly press Save.
+
+## Using Rockbox
+
+- The centre button confirms selections and wakes the display.
+- Previous/Next move left and right; the wheel moves through lists.
+- Play/Pause controls playback; Back returns to the previous screen.
+- Hold Power for roughly three seconds for the normal power action.
+- Music is read from the Y2's internal storage and microSD.
+
+After a first flash, allow Rockbox to finish its initial resource and storage
+setup before forcing a restart or connecting USB.
+
+## Installing themes
+
+Use themes designed for a 480 × 360 Rockbox screen or known-compatible Y1
+360p themes. A complete theme commonly includes files in several directories;
+copying only its `.cfg` file is not enough.
+
+1. Boot Rockbox and connect the Y2 to the computer.
+2. On the Y2 USB-storage screen, enable USB storage. Rockbox may close while
+   its storage is exported; that is expected.
+3. Open the exposed internal-storage volume and enable hidden-file display.
+4. Back up its existing `.rockbox` directory.
+5. Extract the downloaded theme and merge its complete `.rockbox` directory
+   into the existing directory at the root of internal storage. Typical paths
+   include:
+
+   ```text
+   .rockbox/themes/
+   .rockbox/wps/
+   .rockbox/fonts/
+   .rockbox/icons/
+   .rockbox/backdrops/
+   ```
+
+6. Never replace or delete the whole existing `.rockbox` tree. Merge only the
+   new theme's files.
+7. Eject every Y2 volume safely on the computer, turn USB storage off if the
+   Y2 screen requests it, and disconnect the cable.
+8. Wait for storage to remount and Rockbox to return.
+9. Open **Settings → Theme Settings → Browse Themes** (called
+   **Browse Theme Files** in some builds), select the theme, then cold boot
+   once to confirm it persists.
+
+If Rockbox cannot find music or a theme after USB use, disconnect safely and
+wait for storage to remount before restarting. Do not edit `.rockbox` while
+Rockbox is actively using the volume.
+
+## Recovery and troubleshooting
+
+- Keep the official Y2 3.1.7 package and its original flashing instructions.
+- Restore only with the proven manual SP Flash Tool **Download Only** flow.
+- Never substitute a preloader from another device.
+- A black screen, repeated boot logo, wrong route, missing storage, save
+  timeout, crash dialog, or failed power/USB behaviour is a stop condition.
+- Power off before removing the diagnostic microSD.
+- Copy the complete `Y2_V*_DEBUG` folder and the root marker/snapshot files
+  without modifying them. Hash the copy before analysis.
+
+Development evidence and large generated artifacts are deliberately ignored by
+Git. See [SAFETY.md](00_project_docs/SAFETY.md) and
+[PUBLIC_INSTALL_STRATEGY.md](00_project_docs/PUBLIC_INSTALL_STRATEGY.md) for
+the engineering and distribution rules. The concrete pre-publication findings
+are in
+[PUBLIC_REPOSITORY_CLEANUP_20260726.md](00_project_docs/PUBLIC_REPOSITORY_CLEANUP_20260726.md).
+
+## Repository and licensing status
+
+The intended public model is open source: publish the original source,
+patch/build tools, validators, documentation, and a reachable Rockbox fork.
+Do not commit vendor firmware, generated firmware ZIPs, APKs, raw device dumps,
+private debug evidence, or third-party tools.
+
+The parent repository still needs an explicit license and the modified Rockbox
+submodule still needs a public fork before this repository can be called
+release-ready. Until those two items are resolved, this is a private
+pre-release engineering workspace.

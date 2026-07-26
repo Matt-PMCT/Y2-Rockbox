@@ -1,8 +1,0 @@
-attempt=0 date=Sat Jan  1 00:01:26 GMT 2022 uptime=5.08 14.07 package_service=1 activity_service=1 route_receiver=0 primary_storage=0 secondary_storage=0 boot_completed= bootanim_exit=
-attempt=1 date=Sat Jan  1 00:01:28 GMT 2022 uptime=6.76 14.78 package_service=1 activity_service=1 route_receiver=0 primary_storage=0 secondary_storage=0 boot_completed= bootanim_exit=0
-attempt=2 date=Sat Jan  1 00:01:29 GMT 2022 uptime=7.81 17.55 package_service=1 activity_service=1 route_receiver=0 primary_storage=0 secondary_storage=0 boot_completed= bootanim_exit=0
-attempt=3 date=Sat Jan  1 00:01:30 GMT 2022 uptime=8.86 20.34 package_service=1 activity_service=1 route_receiver=0 primary_storage=0 secondary_storage=0 boot_completed= bootanim_exit=0
-attempt=4 date=Sat Jan  1 00:01:31 GMT 2022 uptime=9.92 22.39 package_service=1 activity_service=1 route_receiver=0 primary_storage=0 secondary_storage=0 boot_completed= bootanim_exit=0
-attempt=5 date=Sat Jan  1 00:01:32 GMT 2022 uptime=10.97 23.99 package_service=1 activity_service=1 route_receiver=0 primary_storage=0 secondary_storage=0 boot_completed= bootanim_exit=0
-attempt=6 date=Sat Jan  1 00:01:33 GMT 2022 uptime=12.11 25.83 package_service=1 activity_service=1 route_receiver=0 primary_storage=0 secondary_storage=0 boot_completed= bootanim_exit=0
-attempt=7 date=Sat Jan  1 00:01:34 GMT 2022 uptime=13.18 26.76 package_service=1 activity_service=1 route_receiver=1 primary_storage=0 secondary_storage=0 boot_completed= bootanim_exit=0

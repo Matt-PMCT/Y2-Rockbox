@@ -1,9 +1,0 @@
-build=y2-v65-android-unplug-reassert
-route=rockbox
-session=20220101-000125-rockbox-early-d7b20bed-07ac-4018-a3f4-b1d43895c3ff-113
-source=/data/local/tmp/Y2_V65_DEBUG/20220101-000125-rockbox-early-d7b20bed-07ac-4018-a3f4-b1d43895c3ff-113
-shared_copy=/storage/sdcard1/Y2_V65_DEBUG/20220101-000125-rockbox-early-d7b20bed-07ac-4018-a3f4-b1d43895c3ff-113
-target=/storage/sdcard1
-mode=full
-copied_date=Sat Jan  1 00:06:59 GMT 2022
-copied_uptime=338.31 628.03

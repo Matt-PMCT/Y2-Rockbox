@@ -2,6 +2,39 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-26 - V82 Final Settings Commit Gate
+
+Status: built, reproduced and 13/13 offline validated; one physical save/reboot and
+regression run remains
+
+Artifact:
+`build-intermediates/y2-v82-settings-commit.zip`
+
+SHA-256:
+`BDA35D7C730F6228717626848ACA79E01CA5DDAB8F03F22F29544B77756C0073`
+
+- V81 passed the near-release UI and route behaviour but timed out on changed-map
+  save request `37548`.
+- Its session-long root broker was alive. Direct access to the app-private
+  request left every parsed field blank and prevented a matching response.
+- V82 performs the private mailbox read and atomic response through Android
+  `run-as org.rockbox`; validation and the `/data/system` atomic map commit remain
+  root-owned.
+- Only the route guard in boot and recovery changes. System/APK, LK, logo,
+  animation, haptic, USB, themes, playback and all other partitions remain exact
+  V81 bytes.
+- Physically save No button=Stock, Volume Up=Rockbox and Volume Down=Settings.
+  Require a visible acknowledgement, automatic restart and correct cold boot for
+  every input.
+- Repeat the same save for idempotence, reject duplicate selections, prove the
+  fixed both-volume fastboot route, then run power, playback, USB and theme
+  regressions.
+- After a pass, restore official stock once, reconfirm rollback, settle parent
+  licensing and the public Rockbox fork, and prepare the clean GitHub release.
+
+Handoff:
+`00_project_docs/Y2_V82_SETTINGS_COMMIT_BUILD_AND_TEST.md`
+
 ## 2026-07-25 - V81 Continuous Branding and Settings Commit Gate
 
 Status: built, reproduced and 24/24 offline validated; physical gate is next

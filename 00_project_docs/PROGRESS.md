@@ -2,6 +2,69 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-26 - V81 Near-Release Pass; V82 Settings Commit Built
+
+Status: V82 reproduced; 13/13 offline validation pass; physical save/reboot gate next
+
+V81 reached the closest result yet to the release specification. The returned
+microSD was copied before analysis:
+
+```text
+evidence/v81-physical-near-release-settings-save-timeout-20260726/
+captured files=945
+captured bytes=133,451,127
+SHA-256 copy mismatches=0
+```
+
+The exact Apple SD Card Reader parent was then safely ejected. A foreground
+release scorecard recorded V81 at 9.2/10 with one blocker.
+
+The remaining failure is isolated. The app submitted request `37548` for:
+
+```text
+no_button=stock
+volume_up=rockbox
+volume_down=settings
+```
+
+The V81 session-long broker was alive and saw the private request every second,
+but it parsed an empty request ID and empty mapping. It then failed to replace
+the request with a matching rejection, so the app timed out after 15 seconds.
+The root cause is direct access from the `init_shell` broker to an app-owned
+private `0600` file.
+
+V82 uses the system's existing Android `run-as` bridge for only the request
+read and atomic response write under the debuggable `org.rockbox` package UID.
+It does not make files world-writable, relax SELinux, or modify the app.
+
+Artifact:
+
+```text
+build-intermediates/y2-v82-settings-commit.zip
+size=366,779,768 bytes
+SHA-256=BDA35D7C730F6228717626848ACA79E01CA5DDAB8F03F22F29544B77756C0073
+```
+
+Only `boot.img` and `recovery.img` differ from V81. Inside both ramdisks, only
+the route guard differs. Every other partition and the complete V81 system/APK
+remain byte-identical. Two complete builds produced the same ZIP SHA-256.
+Dedicated validation passed 13/13 plus the generic
+firmware validator.
+
+The complete workspace was hash-verified and moved from the OneDrive path to:
+
+```text
+E:\Y2 RockBox
+```
+
+Build intermediates, private evidence and local review files are consolidated
+inside that one workspace and ignored by Git. The old OneDrive folder contains
+zero project files; its empty directory shell remains held by the running
+session and can be removed after restart.
+
+Build and physical-test handoff:
+`00_project_docs/Y2_V82_SETTINGS_COMMIT_BUILD_AND_TEST.md`
+
 # 2026-07-25 - V81 Continuous Handoff Built and Reproduced
 
 Status: 24/24 offline validation pass; physical test is next

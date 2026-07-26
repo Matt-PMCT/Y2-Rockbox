@@ -90,6 +90,8 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 !00_tools/build_y2_v81_branding.py
 !00_tools/build_y2_v81_continuous_handoff.py
 !00_tools/validate_y2_v81_continuous_handoff.py
+!00_tools/build_y2_v82_settings_commit.py
+!00_tools/validate_y2_v82_settings_commit.py
 13_external_tools/
 hwparam.json
 
@@ -103,6 +105,10 @@ hwparam.json
 
 # Build products
 12_build_outputs/
+build-intermediates/
+evidence/
+local-review/
+.migration-empty-source/
 build/
 out/
 dist/

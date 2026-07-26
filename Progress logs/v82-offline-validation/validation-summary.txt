@@ -1,0 +1,13 @@
+PASS zip_crc_members_hash: {'bad': None, 'members': 16, 'sha256': 'BDA35D7C730F6228717626848ACA79E01CA5DDAB8F03F22F29544B77756C0073'}
+PASS partition_delta_exact: ['boot.img', 'recovery.img']
+PASS all_non_ramdisk_partitions_exact_v81: ['MT6582_Android_scatter.txt', 'preloader_eastaeon82_wet_kk.bin', 'MBR', 'EBR1', 'EBR2', 'lk.bin', 'secro.img', 'logo.bin', 'system.img', 'cache.img', 'userdata.img']
+PASS release_manifest_and_test_contract: offline validated candidate; physical save/reboot gate required
+PASS boot.img_guard_only_ramdisk_payload_delta: {'changed_entries': ['sbin/y2v40routeguard.sh'], 'kernel': 'B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D', 'label': 'ROOTFS'}
+PASS boot.img_run_as_private_transport_contract: 097766B311733A929B40D6791E7CEDF451634D52D95C34BE35BE19E7774DD3B6
+PASS recovery.img_guard_only_ramdisk_payload_delta: {'changed_entries': ['sbin/y2v40routeguard.sh'], 'kernel': 'B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D', 'label': 'RECOVERY'}
+PASS recovery.img_run_as_private_transport_contract: 097766B311733A929B40D6791E7CEDF451634D52D95C34BE35BE19E7774DD3B6
+PASS boot_recovery_guard_identical: ['097766B311733A929B40D6791E7CEDF451634D52D95C34BE35BE19E7774DD3B6', '097766B311733A929B40D6791E7CEDF451634D52D95C34BE35BE19E7774DD3B6']
+PASS embedded_guard_shell_parse: {'boot.img': {'returncode': 0, 'stderr': ''}, 'recovery.img': {'returncode': 0, 'stderr': ''}}
+PASS system_and_apk_dependency_exact_v81: D681CFAF68E7A664EC35A15E4880C2771C887722EF96A6613B7C71F948AE62AC
+PASS run_as_and_debuggable_app_dependencies: {'returncode': 0, 'run_as_0750': True, 'run_as_selinux_label': True, 'app_debuggable': True}
+PASS generic_y2_validator: {'returncode': 0, 'stdout': 'Wrote E:\\Y2 RockBox\\Progress logs\\v82-offline-validation\\v82-generic-validation.md\nWrote E:\\Y2 RockBox\\Progress logs\\v82-offline-validation\\v82-generic-validation.json\nValid Y2 package shape: True', 'stderr': ''}
