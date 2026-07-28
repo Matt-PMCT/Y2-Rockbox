@@ -2,6 +2,28 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-28 - V83 Boot Settings IPC Candidate
+
+Status: built and reproduced; 18/18 dedicated offline checks passed; physical
+gate next
+
+- Keep Boot Settings and the root-owned `0600` persisted route map.
+- Replace V82's disproven `run-as` private-file bridge with the narrow
+  caller-UID-gated Rockbox ContentProvider.
+- Reproduce the exact V83 ZIP:
+  `C704816312BDC4D156B493D3ED4E319DC225D7CED2934408D28880EF8CEEB63F`.
+- Run the V83 save/restart gate, all three remapped cold boots, idempotent
+  save, duplicate rejection, default-map restore, and fixed fastboot route.
+- Repeat playback, controls, sleep/wake, power, USB, and theme persistence.
+- Preserve and hash V83 diagnostics; require one non-empty ID across received,
+  verified, acknowledged, and reboot events.
+- Stop on any failed hard gate. After a pass, perform one official-stock
+  rollback, then complete the reachable fork, clean public history, patcher,
+  CI, and release-metadata gates.
+
+Handoff:
+`00_project_docs/Y2_V83_BOOT_SETTINGS_IPC_BUILD_AND_TEST.md`
+
 ## 2026-07-26 - V82 Failed; V83 Transport Investigation
 
 Status: V82 rejected at the physical settings-save gate; no V83 artifact yet

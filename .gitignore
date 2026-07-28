@@ -92,6 +92,10 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 !00_tools/validate_y2_v81_continuous_handoff.py
 !00_tools/build_y2_v82_settings_commit.py
 !00_tools/validate_y2_v82_settings_commit.py
+!00_tools/build_rockbox_y2_v83_boot_settings_ipc_wsl.sh
+!00_tools/build_y2_rockbox_v83_system.sh
+!00_tools/build_y2_v83_boot_settings_ipc.py
+!00_tools/validate_y2_v83_boot_settings_ipc.py
 13_external_tools/
 hwparam.json
 

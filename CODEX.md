@@ -3,8 +3,9 @@
 This project is a safety-first Android-hosted Rockbox port for the Innioasis Y2.
 
 Current restart handoff:
-`00_project_docs/Y2_V82_PHYSICAL_FAILURE_AND_V83_PLAN.md`. Read it before any new
-device action; it supersedes older candidate references in historical documents.
+`00_project_docs/Y2_V83_BOOT_SETTINGS_IPC_BUILD_AND_TEST.md`. Read it before any
+new device action; it supersedes older candidate references in historical
+documents.
 
 ## Non-Negotiable Safety Rules
 
@@ -52,12 +53,14 @@ Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
 Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
-Current package candidate: none; V82 failed its physical settings-save gate
+Current package candidate: V83 Boot Settings IPC; offline validated, physical gate required
 Rejected candidate: build-intermediates/y2-v82-settings-commit.zip
 Rejected candidate SHA-256: BDA35D7C730F6228717626848ACA79E01CA5DDAB8F03F22F29544B77756C0073
 Latest physical result: V82 retained the working V81 behavior but the run-as private-mailbox bridge staged an empty request 409 times, produced zero acknowledgements and left the app to time out.
-Next scope: retain Boot Settings and the root-owned route map, replace the private-file bridge with a verified narrow Android framework IPC transport, and reject empty/malformed staging before logging receipt.
-Release state: V83 is not yet built. A physical settings-save pass, full regression run and one confirmed official-stock rollback are required before declaring a public release.
+V83 artifact SHA-256: C704816312BDC4D156B493D3ED4E319DC225D7CED2934408D28880EF8CEEB63F
+V83 offline result: byte-for-byte reproduced; 18/18 dedicated checks plus generic validation passed.
+Next scope: run the V83 physical settings-save and full regression gate, preserve diagnostics, then confirm one official-stock rollback.
+Release state: V83 is not yet physically approved. A physical settings-save pass, full regression run, official-stock rollback, reachable Rockbox fork, clean public history and user-side patcher are required before public release.
 ```
 
 Keycodes to target:

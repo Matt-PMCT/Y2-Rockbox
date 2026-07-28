@@ -30,20 +30,20 @@ from a different MediaTek device.
 
 ## Current release status
 
-V82 is the current offline-validated candidate. It is the near-release V81
-build with one constrained fix to the Boot Settings save/acknowledgement
-broker. Only `boot.img` and `recovery.img` differ from V81; every other
-partition, including the Rockbox APK and `system.img`, is byte-identical.
+V83 is the current offline-validated candidate. It keeps the near-release V81
+behavior and replaces V82's rejected `run-as` private-file bridge with a
+single-purpose, caller-UID-gated Android IPC provider for Boot Settings.
 
 ```text
-Candidate: y2-v82-settings-commit.zip
-SHA-256: BDA35D7C730F6228717626848ACA79E01CA5DDAB8F03F22F29544B77756C0073
-Offline validation: 13/13 passed
+Candidate: y2-v83-boot-settings-ipc.zip
+SHA-256: C704816312BDC4D156B493D3ED4E319DC225D7CED2934408D28880EF8CEEB63F
+Offline validation: 18/18 plus generic package validation passed
 Physical validation: REQUIRED before public release
 ```
 
-The definitive V82 hardware checklist is
-[Y2_V82_SETTINGS_COMMIT_BUILD_AND_TEST.md](00_project_docs/Y2_V82_SETTINGS_COMMIT_BUILD_AND_TEST.md).
+V82 failed its physical save gate and must not be flashed or published. The
+definitive V83 build/test handoff is
+[Y2_V83_BOOT_SETTINGS_IPC_BUILD_AND_TEST.md](00_project_docs/Y2_V83_BOOT_SETTINGS_IPC_BUILD_AND_TEST.md).
 
 ## Back up before flashing
 
@@ -71,7 +71,7 @@ official firmware rather than redistributing Innioasis images.
 2. Verify the ZIP SHA-256 in PowerShell:
 
    ```powershell
-   Get-FileHash -Algorithm SHA256 .\y2-v82-settings-commit.zip
+   Get-FileHash -Algorithm SHA256 .\y2-v83-boot-settings-ipc.zip
    ```
 
 3. Open the proven SP Flash Tool version used for the official Y2 3.1.7
@@ -194,7 +194,7 @@ the engineering and distribution rules. The concrete pre-publication findings
 are in
 [PUBLIC_REPOSITORY_CLEANUP_20260726.md](00_project_docs/PUBLIC_REPOSITORY_CLEANUP_20260726.md).
 The operator-ready release test is
-[V82_PHYSICAL_RELEASE_GATE_CHECKLIST.md](00_project_docs/V82_PHYSICAL_RELEASE_GATE_CHECKLIST.md).
+[V83_PHYSICAL_RELEASE_GATE_CHECKLIST.md](00_project_docs/V83_PHYSICAL_RELEASE_GATE_CHECKLIST.md).
 
 ## Repository and licensing status
 
@@ -207,6 +207,6 @@ Original parent-project code and documentation are licensed under
 GPL-2.0-or-later; see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). The
 modified Rockbox submodule retains its upstream licenses and still needs a
 reachable public fork before this repository can be called release-ready.
-Until that fork, the physical V82 gate, official-stock rollback, and clean
+Until that fork, the physical V83 gate, official-stock rollback, and clean
 public export are complete, this remains a private pre-release engineering
 workspace.

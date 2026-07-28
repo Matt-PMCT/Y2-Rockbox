@@ -2,6 +2,35 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-28 - V83 Boot Settings IPC Built
+
+Status: byte-for-byte reproduced; 18/18 dedicated offline checks passed;
+physical release gate next
+
+- Rechecked the mounted V82 SD capture against its preserved inventory:
+  1,149 files, 188,537,074 bytes, zero SHA-256 mismatches.
+- Confirmed the existing finding: V82's `run-as` bridge staged empty fields
+  and could not acknowledge or reboot for a real non-empty app request.
+- Replaced the private-file bridge with a single-purpose, caller-UID-gated
+  Rockbox `ContentProvider` in an isolated process.
+- The provider accepts requests only from Rockbox and broker operations only
+  from root/system/shell, validates the six-permutation contract, and consumes
+  only a matching response.
+- Built `build-intermediates/y2-v83-boot-settings-ipc.zip`:
+  366,782,130 bytes,
+  SHA-256
+  `C704816312BDC4D156B493D3ED4E319DC225D7CED2934408D28880EF8CEEB63F`.
+- Dedicated validation passed 18/18 plus the generic Y2 package validator.
+- The APK, Rockbox resource ZIP, `system.img`, and complete firmware ZIP each
+  rebuilt to identical SHA-256 values.
+- Only boot, recovery, and system differ from V82; boot/recovery are
+  guard-only changes and all unrelated partitions remain byte-identical.
+- The V83 physical gate, full regression, and official-stock rollback remain
+  mandatory before public release.
+
+Build and test handoff:
+`00_project_docs/Y2_V83_BOOT_SETTINGS_IPC_BUILD_AND_TEST.md`
+
 # 2026-07-26 - V82 Physical Save Failure Preserved
 
 Status: release stopped; SD evidence hash-verified; work continues with a new

@@ -7,11 +7,13 @@ Date: 2026-07-14
 The current install path remains a firmware-package method for the Innioasis Y2. It
 uses the official Y2 3.1.7 layout and flashes through the MediaTek restore lane.
 
-V81 physically reached release behaviour except for its settings-save mailbox boundary.
-V82 changes only the route guard inside boot and recovery, has passed 13/13 dedicated
-offline checks, and now requires its physical save/reboot and regression gate. Do not
-publish V82 as a general release until that gate passes, the stock restore path is
-reconfirmed, and the distribution/licensing questions below are resolved.
+V81 physically reached release behaviour except for its settings-save mailbox
+boundary. V82's attempted `run-as` bridge failed physically and is rejected.
+V83 replaces it with narrow caller-UID-gated Android IPC, has passed 18/18
+dedicated offline checks plus generic validation, and now requires its physical
+save/reboot and regression gate. Do not publish V83 as a general release until
+that gate passes, the stock restore path is reconfirmed, and the
+distribution/licensing questions below are resolved.
 
 ## Public Release Requirements
 
@@ -26,7 +28,7 @@ Already demonstrated on physical Y2 hardware:
 
 Remaining public-release requirements:
 
-- Pass the complete V82 route, settings-save, reboot, animation, power, theme, and USB
+- Pass the complete V83 route, settings-save, reboot, animation, power, theme, and USB
   regression gate.
 - Reconfirm official-stock restore after the final candidate.
 - Produce an end-user flow that does not redistribute vendor firmware without a clear
@@ -78,7 +80,7 @@ Do not describe the method as an exploit in public-facing docs unless there is a
    do not attach a vendor-derived full firmware ZIP unless redistribution permission
    has been established.
 8. Add CI that builds or structurally validates the public artifacts, then tag the
-   first release only after the complete physical V82 gate and official rollback pass.
+   first release only after the complete physical V83 gate and official rollback pass.
 
 This publishes the work as open source without treating vendor firmware or private
 device evidence as project source. Publishing only a flashable binary would be less

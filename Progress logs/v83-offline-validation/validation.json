@@ -1,0 +1,165 @@
+{
+  "build": "y2-v83-boot-settings-ipc",
+  "passed": 18,
+  "total": 18,
+  "all_passed": true,
+  "checks": {
+    "zip_crc_members_hash": {
+      "passed": true,
+      "detail": {
+        "bad": null,
+        "members": 16,
+        "sha256": "C704816312BDC4D156B493D3ED4E319DC225D7CED2934408D28880EF8CEEB63F"
+      }
+    },
+    "partition_delta_exact": {
+      "passed": true,
+      "detail": [
+        "boot.img",
+        "recovery.img",
+        "system.img"
+      ]
+    },
+    "all_unrelated_partitions_exact_v82": {
+      "passed": true,
+      "detail": [
+        "MT6582_Android_scatter.txt",
+        "preloader_eastaeon82_wet_kk.bin",
+        "MBR",
+        "EBR1",
+        "EBR2",
+        "lk.bin",
+        "secro.img",
+        "logo.bin",
+        "cache.img",
+        "userdata.img"
+      ]
+    },
+    "system_exact_staged": {
+      "passed": true,
+      "detail": "91C245AF1B01BD6DC1887E2B919C8F4594F075CEEE91842DDB1E8D8AFB598E7F"
+    },
+    "release_manifest_and_test_contract": {
+      "passed": true,
+      "detail": "offline validation required; physical release gate required"
+    },
+    "portable_package_manifest": {
+      "passed": true,
+      "detail": "y2-v82-settings-commit.zip"
+    },
+    "boot.img_guard_only_ramdisk_payload_delta": {
+      "passed": true,
+      "detail": {
+        "changed_entries": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D",
+        "label": "ROOTFS"
+      }
+    },
+    "boot.img_narrow_provider_transport_contract": {
+      "passed": true,
+      "detail": {
+        "sha256": "287E66377C64D1D533A30DE96EE8DB3251700C3AC2CEBF8711A410A5AD81C655",
+        "invalid": 4650,
+        "received": 5062,
+        "verified": 5932,
+        "acknowledged": 6131,
+        "reboot": 6327
+      }
+    },
+    "recovery.img_guard_only_ramdisk_payload_delta": {
+      "passed": true,
+      "detail": {
+        "changed_entries": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D",
+        "label": "RECOVERY"
+      }
+    },
+    "recovery.img_narrow_provider_transport_contract": {
+      "passed": true,
+      "detail": {
+        "sha256": "287E66377C64D1D533A30DE96EE8DB3251700C3AC2CEBF8711A410A5AD81C655",
+        "invalid": 4650,
+        "received": 5062,
+        "verified": 5932,
+        "acknowledged": 6131,
+        "reboot": 6327
+      }
+    },
+    "boot_recovery_guard_identical": {
+      "passed": true,
+      "detail": [
+        "287E66377C64D1D533A30DE96EE8DB3251700C3AC2CEBF8711A410A5AD81C655",
+        "287E66377C64D1D533A30DE96EE8DB3251700C3AC2CEBF8711A410A5AD81C655"
+      ]
+    },
+    "embedded_guard_shell_parse": {
+      "passed": true,
+      "detail": {
+        "boot.img": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img": {
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    },
+    "provider_caller_uid_and_validation_contract": {
+      "passed": true,
+      "detail": "app-only request; matching root/system/shell response"
+    },
+    "app_ipc_client_no_private_mailbox": {
+      "passed": true,
+      "detail": "ContentResolver request/response with timeout cleanup"
+    },
+    "six_permutation_contract": {
+      "passed": true,
+      "detail": [
+        "rockbox/stock/settings",
+        "rockbox/settings/stock",
+        "stock/rockbox/settings",
+        "stock/settings/rockbox",
+        "settings/rockbox/stock",
+        "settings/stock/rockbox"
+      ]
+    },
+    "apk_provider_and_client_packaged": {
+      "passed": true,
+      "detail": {
+        "apk_sha256": "39B79A9600CDCAB263C84EDE811E8D8FBAB77B9052788704AABF09269E45E3E4",
+        "aapt_exit": 0
+      }
+    },
+    "packaged_android_ipc_dependencies": {
+      "passed": true,
+      "detail": {
+        "/bin/content": {
+          "returncode": 0,
+          "mode": true,
+          "label": true
+        },
+        "/priv-app/SettingsProvider.apk": {
+          "returncode": 0,
+          "mode": true,
+          "label": true
+        },
+        "/framework/content.jar": {
+          "returncode": 0,
+          "query_insert_delete_bind": true
+        }
+      }
+    },
+    "generic_y2_validator": {
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "valid_package_shape": true
+      }
+    }
+  }
+}
