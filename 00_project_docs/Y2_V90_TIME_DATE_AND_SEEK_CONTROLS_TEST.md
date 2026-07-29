@@ -1,10 +1,22 @@
 # Y2 V90 Time/Date and Seek Controls Test
 
+> **HOLD — DO NOT FLASH THIS PACKAGE**
+>
+> The package recorded below was built too early. It is only a preliminary
+> engineering artifact proving that the current time/date and seek changes
+> compile and package correctly. More features are still being collected for
+> the next physical build.
+>
+> V90 must be rebuilt after the remaining changes are agreed and implemented.
+> Its final filename, size, hashes, validation result, and physical-test plan
+> will replace the preliminary values below. Do not release, upload, flash, or
+> physically qualify the existing V90 ZIP.
+
 ## Status and scope
 
 V90 is a local-only physical-test candidate based on the physically accepted
-V88 source. It is not a public beta and must not be pushed or published until
-the tests below pass.
+V88 source. The existing package is now superseded before physical testing.
+It is not a public beta and must not be pushed or published.
 
 The isolated development branches are:
 
@@ -16,13 +28,17 @@ include V89.
 
 ## Candidate
 
+The following values identify the superseded preliminary package only. They
+are retained as an engineering record and are not the hashes of the future
+final V90 build.
+
 ```text
 File: build-intermediates/y2-v90-time-seek-controls-innioasis-full.zip
 Size: 366,782,503 bytes
 SHA-256: EE892BBDFBB365C92C6D5D9AAF6314DBBE65133C99AC04735F733B1D29F2422C
 Offline validation: 17/17 passed
 Reproducibility: identical SHA-256 across two full package builds
-Physical status: untested
+Physical status: superseded before testing — do not flash
 ```
 
 Additional payload hashes:
