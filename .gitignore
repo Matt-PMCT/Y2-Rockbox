@@ -10,6 +10,8 @@ desktop.ini
 .codex/sessions/
 .codex/tmp/
 .codex/visualizations/
+tmp/
+output/
 
 # Firmware images and dumps
 08_vendor_firmware_raw/
@@ -124,6 +126,12 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 !00_tools/build_y2_rockbox_v88_system.sh
 !00_tools/build_y2_v88_innioasis_updater_full.py
 !00_tools/validate_y2_v88_route_readback_repair.py
+!00_tools/build_y2_beta_v0_1_0_guide.py
+!00_tools/assemble_y2_beta_v0_1_0_release.py
+!00_tools/build_rockbox_y2_v89_usb_display_restore_wsl.sh
+!00_tools/build_y2_rockbox_v89_system.sh
+!00_tools/build_y2_v89_innioasis_updater_full.py
+!00_tools/validate_y2_v89_usb_display_restore.py
 13_external_tools/
 hwparam.json
 
@@ -175,6 +183,9 @@ Progress logs/**
 Progress logs/*-physical-/**
 !Progress logs/*-physical-*/README.md
 !Progress logs/*-physical-*/evidence-summary.md
+!Progress logs/v88-persistent-display-scaling-20260729/
+Progress logs/v88-persistent-display-scaling-20260729/**
+!Progress logs/v88-persistent-display-scaling-20260729/evidence-summary.md
 
 # Transient removable-media status pages.
 00_project_docs/SD_CARD_EJECTED*.html

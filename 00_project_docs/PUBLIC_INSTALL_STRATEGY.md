@@ -2,6 +2,39 @@
 
 Date: 2026-07-14
 
+## 2026-07-29 Beta v0.1.0 Addendum
+
+The project is preparing an explicitly labelled Beta v0.1.0 from the
+physically tested V88 full package. Since the original strategy was written,
+V88 passed saved boot-route readback, playback, controls, sleep/wake, theme
+persistence, internal and microSD playback, USB storage/return, power off and
+official-stock rollback.
+
+The apparent USB scaling report was resolved as SNAZZ3's intentional
+30-pixel-margin layout. V89 remains physically untested and is not the beta
+firmware.
+
+The local beta asset folder contains:
+
+- the byte-identical V88 firmware under a Beta v0.1.0 release filename;
+- InnioasisUpdater 1.1.2, as directed by the project owner;
+- an illustrated flashing, operation, USB and theme-install guide;
+- a plain-text quick start;
+- SHA-256 checksums;
+- GPL/notice files; and
+- a complete corresponding source archive containing the exact V88 Rockbox
+  commit.
+
+The beta prominently discloses destructive format-download flashing,
+Bluetooth as untested, the unavailable both-volume fastboot chord, unresolved
+date/time persistence and the unsigned updater executable. Generated vendor
+and firmware assets remain out of Git history.
+
+The public availability of the vendor updater and stock firmware is useful
+provenance, but it does not by itself amend the third-party rights statement in
+`NOTICE.md`. The project owner is responsible for confirming the terms of the
+selected release host before uploading third-party binaries.
+
 ## Current Position
 
 The current install path remains a firmware-package method for the Innioasis Y2. It

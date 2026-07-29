@@ -2,6 +2,79 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-29 - V88 Selected for Beta v0.1.0; SNAZZ3 Inset Resolved
+
+Status: physically tested V88 selected for Beta v0.1.0; release assets and
+illustrated user guide prepared
+
+- Side-by-side physical photographs showed MacClassic filling the LCD while
+  SNAZZ3 drew its UI with deliberate margins.
+- The packaged SNAZZ3 480x360 port defines
+  `%Vi(menuViewport,30,103,420,195,4)` and positions its header, lines and
+  footer 30 pixels from the screen edges. MacClassic uses
+  `ui viewport: 6,3,468,354,...`.
+- SNAZZ3's black background makes the intended 30-pixel margins appear like a
+  smaller framebuffer. The photographs therefore resolve the persistent
+  post-USB scaling report as theme layout, not Android display scaling.
+- V88's USB enable, file transfer, safe eject, disable, unplug and automatic
+  Rockbox return count as a physical pass.
+- V88 also passed saved boot routes, saving the already-selected choice,
+  repeated Rockbox/Stock boots, 15-minute playback, controls, sleep/wake,
+  theme persistence, internal and microSD playback, normal power off and
+  official-stock rollback.
+- Bluetooth remains untested. The both-volume fastboot chord did not open
+  fastboot. Date/time persistence remains unresolved and may be inherited from
+  stock firmware. These are disclosed Beta v0.1.0 limitations.
+- Beta v0.1.0 uses an outer-file rename of the byte-identical V88 firmware:
+  `Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip`, SHA-256
+  `40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE`.
+- V89 remains an offline-validated, physically untested surface-lifecycle
+  hardening experiment and is not included in Beta v0.1.0.
+- The local release assembly includes the beta firmware, InnioasisUpdater
+  1.1.2, illustrated PDF guide, quick-start README, checksums, licenses and the
+  complete corresponding source archive.
+
+Release record:
+`00_project_docs/Y2_ROCKBOX_BETA_V0.1.0_RELEASE.md`
+
+# 2026-07-29 - V88 USB Display Failure Diagnosed; V89 Built
+
+Status: V89 built, reproduced, and passed 21/21 offline checks; focused USB
+display-return physical gate required
+
+- Preserved twenty diagnostic sessions and ten current card-root files from
+  the first V88 USB-affected boot onward: 1,531 raw files, 169,230,606 bytes,
+  zero missing sources, and zero SHA-256 copy mismatches.
+- V88 USB storage transfer and automatic Rockbox return worked, but the
+  returned display appeared incorrectly scaled/inset and remained visibly
+  suspect on later boots.
+- Android, WindowManager, and Rockbox all continued to report a full 480x360
+  display, surface, bitmap, window, and destination rectangle.
+- The first affected return recorded a complete framebuffer update 58 ms
+  before `surfaceChanged`; V88 then replaced the populated bitmap, cleared the
+  recreated surface, and captured no later update.
+- V89 retains the last complete 480x360 bitmap, synchronizes cache access
+  across threads, and redraws it after `surfaceChanged`. Only a genuinely new
+  surface without a cached Rockbox frame clears to black.
+- The packaged OneBitMono SBS remains the full-width 2,230-byte resource using
+  `%Vi(menu,0,48,480,268,-)`; the older inset viewport is absent.
+- Built
+  `build-intermediates/y2-v89-usb-display-restore-innioasis-full.zip`,
+  366,781,990 bytes,
+  SHA-256
+  `58C7D205DFFD211F265515B840EC71A4283D126960D7E86D2632AA0A5361075B`.
+- Dedicated validation passed 21/21, the generic validator reports a valid Y2
+  package shape, and the APK, system image, and full ZIP reproduced
+  byte-for-byte.
+- Relative to V88, only `system.img` changes. V88 boot and recovery remain
+  exact.
+
+Build/test handoff:
+`00_project_docs/Y2_V89_USB_DISPLAY_RESTORE_BUILD_AND_TEST.md`
+
+Evidence:
+`Progress logs/v88-persistent-display-scaling-20260729/evidence-summary.md`
+
 # 2026-07-29 - V88 Saved-Route Readback Physically Passed
 
 Status: V88 defect-specific physical gate passed; full release regression and

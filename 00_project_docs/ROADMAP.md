@@ -2,6 +2,32 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-29 - Assemble Beta v0.1.0 from Physically Tested V88
+
+Status: V88 regression and rollback gates passed; local beta asset assembly in
+progress
+
+- Release the byte-identical V88 package under the public filename
+  `Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip`.
+- Count USB storage and automatic Rockbox return as passed. Comparison
+  photographs prove that SNAZZ3's apparent inset is its intentional
+  30-pixel-margin layout, not display scaling.
+- Keep V89 as a physically untested surface-lifecycle hardening experiment;
+  do not substitute it into the beta.
+- Disclose the open beta limitations: Bluetooth untested, both-volume fastboot
+  chord unavailable, date/time persistence unresolved, and destructive
+  format-download flashing.
+- Ship the firmware, InnioasisUpdater 1.1.2, illustrated PDF guide,
+  quick-start README, SHA-256 manifest, project notices and complete
+  corresponding source archive as separate release assets.
+- Do not add generated firmware, the vendor flasher or private debug evidence
+  to Git history.
+- After the beta, test Bluetooth and decide whether V89's cached-frame
+  hardening should receive a separate physical gate.
+
+Release record:
+`00_project_docs/Y2_ROCKBOX_BETA_V0.1.0_RELEASE.md`
+
 ## 2026-07-29 - V88 Saved-Route Readback Passed; Finish Release Gates
 
 Status: V88 reproduced and passed 24/24 offline checks; defect-specific

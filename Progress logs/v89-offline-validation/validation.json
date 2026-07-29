@@ -1,0 +1,134 @@
+{
+  "candidate": "E:\\Y2 RockBox\\build-intermediates\\y2-v89-usb-display-restore-innioasis-full.zip",
+  "bytes": 366781990,
+  "sha256": "58C7D205DFFD211F265515B840EC71A4283D126960D7E86D2632AA0A5361075B",
+  "checks_passed": 21,
+  "checks_total": 21,
+  "checks": {
+    "v89_distinct_physical_marker": {
+      "passed": true,
+      "detail": "build 89 marker and snapshot names"
+    },
+    "cached_frame_visibility_is_cross_thread_safe": {
+      "passed": true,
+      "detail": "volatile state plus bitmap synchronization"
+    },
+    "surface_recreation_reuses_fixed_native_bitmap": {
+      "passed": true,
+      "detail": "480x360 bitmap is replaced only when absent or dimensionally invalid"
+    },
+    "surface_changed_restores_cache_or_clears_initial_surface": {
+      "passed": true,
+      "detail": "cached USB-return frame is not destroyed by unconditional clear"
+    },
+    "cached_restore_draws_full_mapped_frame": {
+      "passed": true,
+      "detail": "cached bitmap redraw uses the current full destination rectangle"
+    },
+    "native_updates_populate_cache": {
+      "passed": true,
+      "detail": "every complete copied native frame becomes restorable"
+    },
+    "persistent_scaling_evidence_inventory_present": {
+      "passed": true,
+      "detail": {
+        "files": 1531,
+        "bytes": 169230606
+      }
+    },
+    "usb_failure_order_bound_to_physical_evidence": {
+      "passed": true,
+      "detail": {
+        "frame_clear_changed_positions": [
+          400616,
+          401293,
+          401595
+        ]
+      }
+    },
+    "physical_geometry_was_full_480x360": {
+      "passed": true,
+      "detail": "failure is lifecycle ordering, not a smaller Android destination"
+    },
+    "apk_crc_and_v89_display_tokens": {
+      "passed": true,
+      "detail": {
+        "crc": null,
+        "required_tokens": 6
+      }
+    },
+    "onebitmono_remains_full_width": {
+      "passed": true,
+      "detail": {
+        "sbs_bytes": 2230
+      }
+    },
+    "system_contains_exact_apk": {
+      "passed": true,
+      "detail": "6927FCEDE1A0EFA9C0E5A273E32518DF785E761BAA5DCD0EA3373722425A7F00"
+    },
+    "system_contains_exact_resource_payload": {
+      "passed": true,
+      "detail": "B1CD28C04529695D4F1630394B63D645D56EBA430D72058B34FB06F6033F2AE9"
+    },
+    "physically_proven_route_broker_unchanged": {
+      "passed": true,
+      "detail": "44580944235E3931B024217DB876C1ECD1EBF958080B392926A6C0A44E64BEF3"
+    },
+    "system_filesystem_clean": {
+      "passed": true,
+      "detail": "/mnt/e/Y2_RockBox/build-intermediates/y2-rockbox-system-prototype-v89-usb-display-restore/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134971/209920 blocks"
+    },
+    "full_package_crc_unique_exact_members": {
+      "passed": true,
+      "detail": {
+        "crc": null,
+        "members": 15
+      }
+    },
+    "full_stock_scatter_selects_all_12_images": {
+      "passed": true,
+      "detail": [
+        "ANDROID",
+        "BOOTIMG",
+        "CACHE",
+        "EBR1",
+        "EBR2",
+        "LOGO",
+        "MBR",
+        "PRELOADER",
+        "RECOVERY",
+        "SEC_RO",
+        "UBOOT",
+        "USRDATA"
+      ]
+    },
+    "only_system_changed_from_physically_accepted_v88": {
+      "passed": true,
+      "detail": [
+        "system.img"
+      ]
+    },
+    "v88_boot_and_recovery_retained_exactly": {
+      "passed": true,
+      "detail": {
+        "boot": "EFDA7C199677D4C28756CC159B9C5405556E84147F39C97F19C730F59391409A",
+        "recovery": "A17051D15E1A6997C2ABD1297A9656E6B2C6A089DC6B1CDF79DEC156768A63A0"
+      }
+    },
+    "package_system_is_exact_v89_system": {
+      "passed": true,
+      "detail": "FCA230B39425B6FE617FF59434159DD118AAB47FC5F805B2BFEDE091B45B4F4A"
+    },
+    "package_manifest_binds_repair_and_partition_delta": {
+      "passed": true,
+      "detail": {
+        "retain_last_native_frame_across_surface_recreation": true,
+        "restore_cached_frame_after_surfaceChanged": true,
+        "initial_surface_without_cache": "clear to black",
+        "native_framebuffer": "480x360 RGB565",
+        "destination": "full 480x360 Y2 surface"
+      }
+    }
+  }
+}
