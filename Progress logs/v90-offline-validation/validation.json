@@ -1,0 +1,119 @@
+{
+  "candidate": "V90 time/date and seek controls",
+  "status": "pass",
+  "passed": 17,
+  "total": 17,
+  "apk": {
+    "path": "E:\\Y2 RockBox\\tmp\\y2-time-seek-controls\\build-intermediates\\rockbox-android-y2-v90-time-seek-controls\\rockbox-y2-v90-time-seek-controls.apk",
+    "sha256": "F4CBD8364B99984A92326319D3DEF78DDAA59A3201A3E22E71F13DCFCD9DCE9F"
+  },
+  "package": {
+    "path": "E:\\Y2 RockBox\\tmp\\y2-time-seek-controls\\build-intermediates\\y2-v90-time-seek-controls-innioasis-full.zip",
+    "sha256": "EE892BBDFBB365C92C6D5D9AAF6314DBBE65133C99AC04735F733B1D29F2422C"
+  },
+  "checks": {
+    "source_uses_restricted_android_clock_api": {
+      "passed": true,
+      "detail": "SET_TIME + AlarmManager with no restored root shell"
+    },
+    "source_has_time_result_and_sd_diagnostics": {
+      "passed": true,
+      "detail": "request/result marker plus truthful UI status"
+    },
+    "source_has_v90_distinct_marker": {
+      "passed": true,
+      "detail": "local test build cannot be confused with V88"
+    },
+    "source_has_seek_repeat_and_stop_mappings": {
+      "passed": true,
+      "detail": "DPAD/media seek start and stop paths"
+    },
+    "apk_crc_and_java_tokens": {
+      "passed": true,
+      "detail": {
+        "crc": null,
+        "required_tokens": 4
+      }
+    },
+    "apk_requests_set_time": {
+      "passed": true,
+      "detail": "binary Android manifest contains SET_TIME"
+    },
+    "apk_contains_native_time_feedback": {
+      "passed": true,
+      "detail": "DE3A863C10CC54F4C541DE886C99DE1BB8A617E7935E89EA75F27DC44EE40201"
+    },
+    "snazz3_has_no_touch_control_override": {
+      "passed": true,
+      "detail": "SNAZZ3 is visual and contains a seeking indicator"
+    },
+    "only_core_and_resource_native_payloads_changed": {
+      "passed": true,
+      "detail": [
+        "lib/armeabi/libmisc.so",
+        "lib/armeabi/librockbox.so"
+      ]
+    },
+    "system_contains_exact_test_apk": {
+      "passed": true,
+      "detail": "F4CBD8364B99984A92326319D3DEF78DDAA59A3201A3E22E71F13DCFCD9DCE9F"
+    },
+    "system_filesystem_clean": {
+      "passed": true,
+      "detail": "/mnt/e/Y2_RockBox/tmp/y2-time-seek-controls/build-intermediates/y2-rockbox-system-prototype-v90-time-seek-controls/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134972/209920 blocks"
+    },
+    "full_package_crc_unique_exact_members": {
+      "passed": true,
+      "detail": {
+        "crc": null,
+        "members": 15
+      }
+    },
+    "only_system_partition_changed_from_accepted_v88": {
+      "passed": true,
+      "detail": [
+        "system.img"
+      ]
+    },
+    "package_system_is_exact_v90_system": {
+      "passed": true,
+      "detail": "B29D70B48BB6F3DA4CAAAA1B06F4A85F008DC2767E6B0DDFE6030F655CD8AF5E"
+    },
+    "full_stock_scatter_selects_all_12_images": {
+      "passed": true,
+      "detail": [
+        "ANDROID",
+        "BOOTIMG",
+        "CACHE",
+        "EBR1",
+        "EBR2",
+        "LOGO",
+        "MBR",
+        "PRELOADER",
+        "RECOVERY",
+        "SEC_RO",
+        "UBOOT",
+        "USRDATA"
+      ]
+    },
+    "manifest_binds_all_image_hashes": {
+      "passed": true,
+      "detail": [
+        "system.img"
+      ]
+    },
+    "build_script_shell_syntax": {
+      "passed": true,
+      "detail": {
+        "build_rockbox_y2_v90_time_seek_controls_wsl.sh": {
+          "exit": 0,
+          "stderr": ""
+        },
+        "build_y2_rockbox_v90_system.sh": {
+          "exit": 0,
+          "stderr": ""
+        }
+      }
+    }
+  }
+}
