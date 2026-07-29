@@ -99,6 +99,42 @@ V88 tagged held DPAD events as both release and repeat. Rockbox therefore
 could not match its seek action. V90 emits a pure repeat event for a held
 direction and adds the missing stop-seek mappings.
 
+### Bluetooth Settings launch
+
+Physical V88 result: selecting `Settings -> Bluetooth Settings` produces
+haptic feedback, but the Bluetooth screen does not open and Rockbox remains
+visible.
+
+Source and packaged-APK findings:
+
+- The visible Rockbox Bluetooth menu calls
+  `system("am start -a android.settings.BLUETOOTH_SETTINGS")`.
+- That native menu function ignores the command result and always returns
+  success, so a failed Android launch produces no error or diagnostic.
+- The Y2 vendor Settings manifest exposes both the standard Bluetooth Settings
+  action and an explicit Bluetooth Settings activity alias.
+- A safer Java launcher already exists in the Rockbox APK. It checks whether
+  the intent resolves, tries the standard action and vendor component
+  fallbacks, and records launch results through `Y2Marker`. The visible
+  Bluetooth menu is not wired to that launcher.
+- The V88 route guard does not reject `com.android.settings`, so the evidence
+  does not indicate that Rockbox is immediately reclaiming the screen.
+
+The strongly supported cause is therefore the blind native shell launch
+failing silently. Final runtime confirmation must come from V90 diagnostic
+markers.
+
+V90 must:
+
+- replace the native shell command with a dedicated JNI/Java call using the
+  existing resolved-intent and vendor-component fallback logic;
+- return the real launch result to Rockbox;
+- show `Could not open Bluetooth settings` when every launch route fails;
+- record the requested route, resolved activity, successful start, and any
+  failure or exception in the SD-card debug markers; and
+- restore Rockbox cleanly when leaving Android Settings, without exposing the
+  stock launcher.
+
 ## Build
 
 From PowerShell in this isolated worktree:
@@ -167,9 +203,27 @@ Use a local track at least three minutes long and start near its middle.
 Stop if a held key skips multiple tracks, seeking continues after release,
 Rockbox becomes unresponsive, or a short press starts seeking.
 
-### 4. Regression checks
+### 4. Open and test Bluetooth
 
-After both focused tests pass:
+1. Open `Settings -> Bluetooth Settings`.
+2. Confirm the Android Bluetooth screen opens instead of Rockbox remaining
+   unchanged.
+3. Return to Rockbox and confirm the selected theme, playback state, and
+   display scaling are unchanged.
+4. Inspect the SD-card debug markers and confirm they record the selected
+   launch route and resolved Android activity.
+5. Pair a Bluetooth audio device and confirm audio playback uses it.
+6. Power-cycle the Y2 and confirm the device can reconnect.
+7. Disconnect Bluetooth and confirm wired-headphone playback still works.
+8. Record whether Bluetooth play/pause, previous, and next controls work.
+
+Stop and preserve the SD-card debug files if the menu does nothing, the stock
+launcher appears, Rockbox immediately returns without showing Settings, or no
+launch marker is written.
+
+### 5. Regression checks
+
+After the focused tests pass:
 
 1. Play music for 15 minutes.
 2. Confirm pause/resume, volume, previous, next, and back navigation.
@@ -189,4 +243,8 @@ V90 can be considered for merging only after:
 - both forward and backward seek stop correctly on release;
 - short skip controls remain correct;
 - MacClassic and SNAZZ3 behave identically;
+- Bluetooth Settings opens through a resolved Android intent and records useful
+  success or failure diagnostics;
+- Bluetooth pairing, A2DP playback, reconnect, wired fallback, and AVRCP
+  results are recorded;
 - the short regression checks pass.
