@@ -1,0 +1,123 @@
+# Y2 V88 Route Readback Repair — Build and Physical Test
+
+## Candidate
+
+```text
+File: build-intermediates/y2-v88-route-readback-repair-innioasis-full.zip
+Size: 366,781,486 bytes
+SHA-256: 40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE
+Offline validation: 24/24 passed
+Reproducibility: identical SHA-256 across two package builds
+Physical status: not yet approved
+```
+
+Additional payload hashes:
+
+```text
+APK:
+7E10CA5A1CC5984CD4D895AB542C64EB11D8E74EDEE9415953851D50F7227063
+system.img:
+0F6169BD174C359439BB330CD7383D94B7B938A60855E855E2EA87734215E160
+```
+
+This is a complete 12-partition package. InnioasisUpdater 1.1.2 invokes SP
+Flash Tool in `format-download` mode, so back up every internal file before
+flashing.
+
+## Physical evidence and exact repair
+
+V87's Boot Settings save passed. Request `33249` selected Stock and the root
+broker recorded received, verified, acknowledged, synced, and reboot events.
+The immediate next boot nevertheless recorded:
+
+```text
+physical_route=stock
+route=rockbox
+route_map_key=no_button
+route_map_source=built-in-defaults
+```
+
+V86 had already physically proved that this Y2 vendor shell reports
+`printf: not found`. V87 removed `printf` from the save broker, but the
+separate route, route-guard, and USB-guard `read_kv()` functions embedded in
+boot and recovery still used it. The early reader therefore emitted an empty
+map version and deliberately selected the built-in Rockbox default.
+
+V88 makes one compatibility repair in those three readers:
+
+```sh
+# rejected on this device
+printf '%s\n' "${READ_KV_LINE#*=}"
+
+# V88
+echo "${READ_KV_LINE#*=}"
+```
+
+The `/data/system/y2_boot_routes.conf` format, its root-only permissions,
+atomic save, exact reread, default Rockbox map, and button semantics remain
+unchanged. V88 reuses the exact V87 echo-only save broker that physically
+passed.
+
+## Build
+
+From PowerShell in the repository root:
+
+```powershell
+wsl bash 00_tools/build_rockbox_y2_v88_route_readback_repair_wsl.sh
+wsl bash 00_tools/build_y2_rockbox_v88_system.sh
+python 00_tools/build_y2_v88_innioasis_updater_full.py
+python 00_tools/validate_y2_v88_route_readback_repair.py
+```
+
+The validator inspects the actual boot and recovery ramdisks. It requires the
+exact V88 route scripts, rejects `printf` in all three handoff readers, runs
+their shell syntax checks, executes the exact saved-map reader against a Stock
+map, verifies the complete 12-partition scatter, and binds every packaged image
+to the manifest hash.
+
+## Button map
+
+| Power-on input | Result |
+| --- | --- |
+| No volume button | Selected normal-boot player; Rockbox by default |
+| Volume Up | The other player |
+| Volume Down | Boot Settings |
+| Volume Up + Volume Down | Fixed fastboot safety route |
+
+Boot Settings changes only the normal-boot player. It does not ask the user to
+configure the other routes.
+
+## Short physical gate
+
+1. Back up the Y2 and verify the candidate SHA-256 exactly.
+2. Insert the diagnostic microSD into the powered-off Y2.
+3. Flash the complete V88 ZIP. Require `S_DONE(0)` and
+   `Download Succeeded`.
+4. Cold boot with Volume Down. Confirm the V88 marker and minimal Boot Settings
+   screen.
+5. Choose **Y2 Stock** and select **Save & Restart**.
+6. Require `Saving...`, `Saved - restarting...`, and an automatic normal boot
+   into Y2 Stock.
+7. Power off and cold boot with no buttons. Require Y2 Stock.
+8. Power off and cold boot with Volume Up. Require Rockbox.
+9. Cold boot with Volume Down, choose **Rockbox**, and save. Require the
+   automatic normal boot into Rockbox.
+10. Cold boot normally and require Rockbox; cold boot with Volume Up and
+    require Y2 Stock.
+11. Save the already-selected Rockbox choice. It must still verify,
+    acknowledge, and restart successfully.
+12. Confirm Volume Down still opens Boot Settings and both volume buttons still
+    enter the fixed fastboot route.
+13. Power off, remove the microSD, insert it into the PC, and preserve the
+    complete diagnostic tree before further work.
+
+Stop on any flash error, save error, wrong route, missing marker, or unexpected
+formatting behavior. Do not retry by changing SP Flash Tool modes.
+
+## Release gate remaining
+
+V88 is a physical-test candidate, not a public release. Public approval still
+requires the complete route matrix above, playback and power regressions,
+successful official-stock rollback, redistribution/licensing confirmation,
+release checksums, and the self-contained flasher/firmware asset set described
+in the repository README.

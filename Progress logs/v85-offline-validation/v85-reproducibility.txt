@@ -1,0 +1,12 @@
+Y2 V85 reproducibility check
+Date: 2026-07-29 Australia/Sydney
+
+Two clean scripted build passes produced identical outputs:
+
+5730E260688DF46847999AA08B90A64FA90295C8C785E52C8F007277B874DE03 *rockbox-y2-v85-simple-boot-choice.apk
+B1CD28C04529695D4F1630394B63D645D56EBA430D72058B34FB06F6033F2AE9 *rockbox-y2-v85-full.zip
+898CA5BB8C1529C23F58E0556C87245320430122892BF19612EB7C6739CA5339 *system.img
+7BFF85B0085D270BF6A03E25E2756D50082FF2AFAA018FA5717E2D3572DF13E5 *y2-v85-simple-boot-choice-innioasis-full.zip
+
+The dedicated offline validator passed 16/16 after each complete package
+build. Physical flashing and device behavior remain unproven.

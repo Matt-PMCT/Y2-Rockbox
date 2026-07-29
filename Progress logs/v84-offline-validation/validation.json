@@ -1,0 +1,304 @@
+{
+  "build": "y2-v84-coherent-boot-settings",
+  "passed": 23,
+  "total": 23,
+  "all_passed": true,
+  "checks": {
+    "full_zip_crc_members_hash": {
+      "passed": true,
+      "detail": {
+        "bad": null,
+        "members": 16,
+        "sha256": "DFE8A8E4D1D765C85383C8AC0B381681260FECCC75F92992775571AA39778BDB"
+      }
+    },
+    "partition_delta_exact": {
+      "passed": true,
+      "detail": [
+        "boot.img",
+        "recovery.img",
+        "system.img"
+      ]
+    },
+    "all_unrelated_partitions_exact_v83": {
+      "passed": true,
+      "detail": [
+        "MT6582_Android_scatter.txt",
+        "preloader_eastaeon82_wet_kk.bin",
+        "MBR",
+        "EBR1",
+        "EBR2",
+        "lk.bin",
+        "secro.img",
+        "logo.bin",
+        "cache.img",
+        "userdata.img"
+      ]
+    },
+    "system_exact_staged": {
+      "passed": true,
+      "detail": "F0A6059A5CE2F70AF4F51F254C8921FAC33439C859BFB396A2523FACFE1B64C2"
+    },
+    "release_manifest_and_test_contract": {
+      "passed": true,
+      "detail": "offline validation required; physical release gate required"
+    },
+    "portable_package_manifest": {
+      "passed": true,
+      "detail": "y2-v83-boot-settings-ipc.zip"
+    },
+    "boot.img_guard_only_ramdisk_payload_delta": {
+      "passed": true,
+      "detail": {
+        "changed_entries": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D",
+        "label": "ROOTFS"
+      }
+    },
+    "boot.img_stable_launcher_contract": {
+      "passed": true,
+      "detail": {
+        "sha256": "5BFC35C1725AFAEBCA38EF39ED43C76434F559E3596153254D724AAED284FCCB",
+        "size": 5382
+      }
+    },
+    "recovery.img_guard_only_ramdisk_payload_delta": {
+      "passed": true,
+      "detail": {
+        "changed_entries": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D",
+        "label": "RECOVERY"
+      }
+    },
+    "recovery.img_stable_launcher_contract": {
+      "passed": true,
+      "detail": {
+        "sha256": "5BFC35C1725AFAEBCA38EF39ED43C76434F559E3596153254D724AAED284FCCB",
+        "size": 5382
+      }
+    },
+    "boot_recovery_launcher_identical": {
+      "passed": true,
+      "detail": [
+        "5BFC35C1725AFAEBCA38EF39ED43C76434F559E3596153254D724AAED284FCCB",
+        "5BFC35C1725AFAEBCA38EF39ED43C76434F559E3596153254D724AAED284FCCB"
+      ]
+    },
+    "embedded_launcher_shell_parse": {
+      "passed": true,
+      "detail": {
+        "boot.img": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "recovery.img": {
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    },
+    "system_broker_transport_write_verify_contract": {
+      "passed": true,
+      "detail": {
+        "sha256": "A3C43C26E51DC37A1DDD6B84E19550375586E3DA1847898574437A6558E53299",
+        "parse": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "ordering": [
+          4666,
+          5501,
+          5688,
+          5868
+        ]
+      }
+    },
+    "provider_current_boot_coherence_contract": {
+      "passed": true,
+      "detail": "protocol + build + current Linux boot ID"
+    },
+    "app_pre_save_coherence_gate": {
+      "passed": true,
+      "detail": "Save disabled until exact current-boot broker handshake"
+    },
+    "six_permutation_contract": {
+      "passed": true,
+      "detail": [
+        "rockbox/stock/settings",
+        "rockbox/settings/stock",
+        "stock/rockbox/settings",
+        "stock/settings/rockbox",
+        "settings/rockbox/stock",
+        "settings/stock/rockbox"
+      ]
+    },
+    "system_broker_six_permutation_behavior": {
+      "passed": true,
+      "detail": {
+        "ready_returncode": 0,
+        "permutations": [
+          {
+            "map": "rockbox/stock/settings",
+            "returncode": 0,
+            "passed": true,
+            "assertions": {
+              "returncode": true,
+              "route_map": true,
+              "protocol": true,
+              "build": true,
+              "boot_id": true,
+              "request_id": true,
+              "status": true,
+              "reboot": true
+            }
+          },
+          {
+            "map": "rockbox/settings/stock",
+            "returncode": 0,
+            "passed": true,
+            "assertions": {
+              "returncode": true,
+              "route_map": true,
+              "protocol": true,
+              "build": true,
+              "boot_id": true,
+              "request_id": true,
+              "status": true,
+              "reboot": true
+            }
+          },
+          {
+            "map": "stock/rockbox/settings",
+            "returncode": 0,
+            "passed": true,
+            "assertions": {
+              "returncode": true,
+              "route_map": true,
+              "protocol": true,
+              "build": true,
+              "boot_id": true,
+              "request_id": true,
+              "status": true,
+              "reboot": true
+            }
+          },
+          {
+            "map": "stock/settings/rockbox",
+            "returncode": 0,
+            "passed": true,
+            "assertions": {
+              "returncode": true,
+              "route_map": true,
+              "protocol": true,
+              "build": true,
+              "boot_id": true,
+              "request_id": true,
+              "status": true,
+              "reboot": true
+            }
+          },
+          {
+            "map": "settings/rockbox/stock",
+            "returncode": 0,
+            "passed": true,
+            "assertions": {
+              "returncode": true,
+              "route_map": true,
+              "protocol": true,
+              "build": true,
+              "boot_id": true,
+              "request_id": true,
+              "status": true,
+              "reboot": true
+            }
+          },
+          {
+            "map": "settings/stock/rockbox",
+            "returncode": 0,
+            "passed": true,
+            "assertions": {
+              "returncode": true,
+              "route_map": true,
+              "protocol": true,
+              "build": true,
+              "boot_id": true,
+              "request_id": true,
+              "status": true,
+              "reboot": true
+            }
+          }
+        ],
+        "invalid_request_returncode": 6,
+        "invalid_request_passed": true
+      }
+    },
+    "apk_handshake_and_provider_packaged": {
+      "passed": true,
+      "detail": {
+        "apk_sha256": "019C8C93C21CC7756A43457AEACB8C5110DBCE203A9E433446841BD54AD58ECD",
+        "aapt_exit": 0
+      }
+    },
+    "app_and_broker_exact_in_same_system_image": {
+      "passed": true,
+      "detail": {
+        "/etc/y2_boot_route_broker.sh": {
+          "dump_exit": 0
+        },
+        "/app/Rockbox.apk": {
+          "dump_exit": 0
+        },
+        "coherence": {
+          "exact_helper": true,
+          "exact_apk": true,
+          "helper_mode_0644": true,
+          "helper_selinux_system_file": true
+        }
+      }
+    },
+    "targeted_update_zip_crc_members_hash": {
+      "passed": true,
+      "detail": {
+        "bad": null,
+        "members": 7,
+        "sha256": "224AED552B88AFEE7ACE9D426D5F08FF8EEABB2E633138192A01878F6AFC9B81"
+      }
+    },
+    "targeted_scatter_exact_three_required_partitions": {
+      "passed": true,
+      "detail": {
+        "BOOTIMG": "V84_BOOTIMG_REQUIRED.img",
+        "RECOVERY": "V84_RECOVERY_REQUIRED.img",
+        "ANDROID": "V84_SYSTEM_REQUIRED.img"
+      }
+    },
+    "targeted_images_exact_and_hash_bound": {
+      "passed": true,
+      "detail": {
+        "BOOTIMG": {
+          "exact_full_package_image": true,
+          "hash_matches_manifest": true
+        },
+        "RECOVERY": {
+          "exact_full_package_image": true,
+          "hash_matches_manifest": true
+        },
+        "ANDROID": {
+          "exact_full_package_image": true,
+          "hash_matches_manifest": true
+        }
+      }
+    },
+    "generic_y2_validator": {
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "valid_package_shape": true
+      }
+    }
+  }
+}

@@ -96,6 +96,34 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 !00_tools/build_y2_rockbox_v83_system.sh
 !00_tools/build_y2_v83_boot_settings_ipc.py
 !00_tools/validate_y2_v83_boot_settings_ipc.py
+!00_tools/build_rockbox_y2_v84_coherent_boot_settings_wsl.sh
+!00_tools/build_y2_rockbox_v84_system.sh
+!00_tools/y2_v84_boot_route_broker.sh
+!00_tools/build_y2_v84_coherent_boot_settings.py
+!00_tools/validate_y2_v84_coherent_boot_settings.py
+!00_tools/build_y2_v84r1_innioasis_updater_full.py
+!00_tools/validate_y2_v84r1_innioasis_updater_full.py
+!00_tools/build_rockbox_y2_v85_simple_boot_choice_wsl.sh
+!00_tools/build_y2_rockbox_v85_system.sh
+!00_tools/y2_v85_boot_choice_broker.sh
+!00_tools/build_y2_v85_innioasis_updater_full.py
+!00_tools/validate_y2_v85_simple_boot_choice.py
+!00_tools/build_rockbox_y2_v86_boot_save_repair_wsl.sh
+!00_tools/build_y2_rockbox_v86_system.sh
+!00_tools/y2_v86_boot_save_broker.sh
+!00_tools/build_y2_v86_innioasis_updater_full.py
+!00_tools/validate_y2_v86_boot_save_repair.py
+!00_tools/test_y2_v86_boot_save_broker.py
+!00_tools/build_rockbox_y2_v87_vendor_shell_save_wsl.sh
+!00_tools/build_y2_rockbox_v87_system.sh
+!00_tools/y2_v87_boot_save_broker.sh
+!00_tools/build_y2_v87_innioasis_updater_full.py
+!00_tools/validate_y2_v87_vendor_shell_save.py
+!00_tools/test_y2_v87_boot_save_broker.py
+!00_tools/build_rockbox_y2_v88_route_readback_repair_wsl.sh
+!00_tools/build_y2_rockbox_v88_system.sh
+!00_tools/build_y2_v88_innioasis_updater_full.py
+!00_tools/validate_y2_v88_route_readback_repair.py
 13_external_tools/
 hwparam.json
 
@@ -137,6 +165,8 @@ Progress logs/**
 !Progress logs/*-offline-validation/validation-summary.txt
 !Progress logs/*-offline-validation/v*-generic-*.md
 !Progress logs/*-offline-validation/v*-generic-*.json
+!Progress logs/*-offline-validation/v*-official-stock-*.md
+!Progress logs/*-offline-validation/v*-official-stock-*.json
 !Progress logs/*-offline-validation/v*-structural-*.md
 !Progress logs/*-offline-validation/v*-structural-*.json
 !Progress logs/*-offline-validation/v*-reproducibility.*

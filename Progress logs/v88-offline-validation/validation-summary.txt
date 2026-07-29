@@ -1,0 +1,25 @@
+PASS v88_distinct_physical_marker: build 88 marker and snapshot names
+PASS calm_minimal_boot_settings_ui_retained: short title, two choices and one save button
+PASS v87_echo_save_broker_reused_exactly: physically successful V87 save payload is unchanged
+PASS repair_bound_to_hash_clean_physical_evidence: V87 save pass and immediate readback failure documented
+PASS apk_crc_and_v88_tokens: {'crc': None, 'required': 6}
+PASS system_contains_exact_apk_and_proven_broker: dumped payloads match inputs byte-for-byte
+PASS system_filesystem_clean: /mnt/e/Y2_RockBox/build-intermediates/y2-rockbox-system-prototype-v88-route-readback-repair/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134971/209920 blocks
+PASS full_package_crc_unique_exact_members: {'crc': None, 'members': 15}
+PASS full_stock_scatter_selects_all_12_images: ['ANDROID', 'BOOTIMG', 'CACHE', 'EBR1', 'EBR2', 'LOGO', 'MBR', 'PRELOADER', 'RECOVERY', 'SEC_RO', 'UBOOT', 'USRDATA']
+PASS only_required_partitions_changed_from_v87: ['boot.img', 'recovery.img', 'system.img']
+PASS boot_embeds_exact_v88_scripts: {'sbin/y2v36route.sh': '04E6FC335892DA36D2EA4ACA57AE5E67B4B2559070F354CA14EB0F9418184CBF', 'sbin/y2v40routeguard.sh': '6D1F1E70E8BC33E42E629B7CA4ADD0EC2D0F34DEB47324AA89AC70AFCA75628B', 'sbin/y2v39usbguard.sh': 'D1D3C2AC84AFC5A4AE89680A62D719932C0E3DE312509D86AA7AE51477E8017F'}
+PASS recovery_embeds_exact_v88_scripts: {'sbin/y2v36route.sh': '04E6FC335892DA36D2EA4ACA57AE5E67B4B2559070F354CA14EB0F9418184CBF', 'sbin/y2v40routeguard.sh': '6D1F1E70E8BC33E42E629B7CA4ADD0EC2D0F34DEB47324AA89AC70AFCA75628B', 'sbin/y2v39usbguard.sh': 'D1D3C2AC84AFC5A4AE89680A62D719932C0E3DE312509D86AA7AE51477E8017F'}
+PASS boot_and_recovery_kernels_unchanged: B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D
+PASS package_system_is_exact_v88_system: 0F6169BD174C359439BB330CD7383D94B7B938A60855E855E2EA87734215E160
+PASS no_printf_in_any_boot_handoff_reader: ['sbin/y2v36route.sh', 'sbin/y2v39usbguard.sh', 'sbin/y2v40routeguard.sh']
+PASS all_boot_handoff_readers_use_echo: ['sbin/y2v36route.sh', 'sbin/y2v39usbguard.sh', 'sbin/y2v40routeguard.sh']
+PASS saved_route_map_path_and_defaults_unchanged: repair changes parser command, not routing semantics
+PASS v88_script_build_labels: distinct route, guard and USB labels
+PASS embedded_shell_syntax: {'sbin/y2v36route.sh': {'exit': 0, 'stderr': ''}, 'sbin/y2v40routeguard.sh': {'exit': 0, 'stderr': ''}, 'sbin/y2v39usbguard.sh': {'exit': 0, 'stderr': ''}}
+PASS exact_route_read_kv_behavior: saved Stock map read exactly
+PASS physically_proven_broker_behavior_regression: PASS: y2_v87_boot_save_broker.sh ready/error/Rockbox/stock behavior
+PASS: vendor-shell command allowlist
+PASS manifest_records_exact_physical_root_cause: {'v87_save_service': 'passed', 'v87_requested_normal_boot': 'stock', 'v87_saved_map_verified': True, 'v87_next_boot': 'rockbox', 'v87_next_boot_map_source': 'built-in-defaults', 'root_cause': 'early route, route-guard and USB read_kv retained the same vendor-shell-incompatible printf already proven by V86'}
+PASS manifest_binds_all_image_hashes: 12
+PASS package_hash_sidecar: 40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE

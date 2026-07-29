@@ -1,0 +1,23 @@
+PASS calm_minimal_boot_settings_ui: title, short label, two choices and one save button
+PASS simple_save_failure_copy: one concise recoverable error
+PASS single_choice_route_policy: normal boot selectable; Volume Up opposite; Volume Down settings
+PASS v86_marker: distinct V86 physical marker
+PASS protocol_and_current_boot_binding: protocol 3 and exact current Linux boot ID
+PASS real_provider_health_probe: ready invokes the real content query and validates its output
+PASS provider_errors_cannot_look_successful: exit-zero Java errors rejected; malformed output not deleted
+PASS atomic_verified_root_write: 0600 temp+rename, exact reread, ack, reboot
+PASS guard_repairs_bootclasspath_before_java_tools: canonical device classpath exported and every JAR checked
+PASS broker_only_runs_in_boot_settings: no provider polling during Rockbox or stock playback
+PASS guard_logs_into_existing_sd_collector_path: existing early diagnostic copier will collect exact V86 guard log
+PASS apk_crc_and_ui_tokens: {'crc': None, 'required': 7, 'forbidden': 3}
+PASS system_contains_exact_apk_and_broker: dumped system payloads match V86 source inputs
+PASS system_filesystem_clean: /mnt/e/Y2_RockBox/build-intermediates/y2-rockbox-system-prototype-v86-boot-save-repair/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134971/209920 blocks
+PASS full_package_crc_unique_exact_members: {'crc': None, 'members': 15}
+PASS full_stock_scatter_selects_all_12_images: ['ANDROID', 'BOOTIMG', 'CACHE', 'EBR1', 'EBR2', 'LOGO', 'MBR', 'PRELOADER', 'RECOVERY', 'SEC_RO', 'UBOOT', 'USRDATA']
+PASS only_required_partitions_changed_from_v85: ['boot.img', 'recovery.img', 'system.img']
+PASS boot_and_recovery_embed_exact_v86_guard: {'guard_sha256': 'CF7393832FC0B9D17A9BFDDE22C3E9DEED1D0B912752FF1FB5486D0DE2C5F557', 'boot_match': True, 'recovery_match': True}
+PASS boot_and_recovery_kernels_unchanged: {'boot_kernel_sha256': 'B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D', 'recovery_kernel_sha256': 'B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D'}
+PASS package_system_is_exact_v86_system: F3552D20A808409224555AA269B5CA5A11CE3D6D82EF67673052A4E546C0B5C4
+PASS manifest_binds_all_image_hashes: 12
+PASS package_hash_sidecar: 6E7E5DA2A39FC86BEA0CEAE32BFE179D0634F7F9304251DA3A28785E6795D7F8
+PASS broker_shell_syntax: bash -n passed

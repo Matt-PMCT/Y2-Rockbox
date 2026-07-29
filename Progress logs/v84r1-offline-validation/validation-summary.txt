@@ -1,0 +1,12 @@
+PASS zip_crc_unique_exact_members: {'bad': None, 'members': 15}
+PASS zip_hash_sidecar: 5E503D03E4615F14AE4EE307DBED14172A2240379CBD1AD89418F35DFE78A263
+PASS exact_official_scatter_and_full_selection: {'PRELOADER': 'preloader_eastaeon82_wet_kk.bin', 'MBR': 'MBR', 'EBR1': 'EBR1', 'UBOOT': 'lk.bin', 'BOOTIMG': 'boot.img', 'RECOVERY': 'recovery.img', 'SEC_RO': 'secro.img', 'LOGO': 'logo.bin', 'EBR2': 'EBR2', 'ANDROID': 'system.img', 'CACHE': 'cache.img', 'USRDATA': 'userdata.img'}
+PASS all_selected_images_present: ['EBR1', 'EBR2', 'MBR', 'boot.img', 'cache.img', 'lk.bin', 'logo.bin', 'preloader_eastaeon82_wet_kk.bin', 'recovery.img', 'secro.img', 'system.img', 'userdata.img']
+PASS preloader_tables_and_restore_images_exact_stock: {'EBR1': True, 'EBR2': True, 'MBR': True, 'cache.img': True, 'preloader_eastaeon82_wet_kk.bin': True, 'secro.img': True, 'userdata.img': True}
+PASS all_firmware_images_exact_reproduced_v84_full: {'preloader_eastaeon82_wet_kk.bin': True, 'MBR': True, 'EBR1': True, 'lk.bin': True, 'boot.img': True, 'recovery.img': True, 'secro.img': True, 'logo.bin': True, 'EBR2': True, 'system.img': True, 'cache.img': True, 'userdata.img': True, 'MT6582_Android_scatter.txt': True}
+PASS manifest_binds_every_image_hash: {'EBR1': True, 'EBR2': True, 'MBR': True, 'boot.img': True, 'cache.img': True, 'lk.bin': True, 'logo.bin': True, 'preloader_eastaeon82_wet_kk.bin': True, 'recovery.img': True, 'secro.img': True, 'system.img': True, 'userdata.img': True}
+PASS manifest_records_format_download_compatibility: InnioasisUpdater 1.1.2 hardcodes SP Flash Tool -c format-download; the rejected V84 three-partition package was incompatible with that frontend
+PASS readme_rejects_targeted_package_and_prioritizes_stock_recovery: explicit recovery warning present
+PASS physical_log_proves_unexpected_full_format: format 0x0+0x1d2880000 then 6104
+PASS physical_retry_proves_brom_dram_failure: raw BROM PID 0003; zero-length preloader/EMI source; then 5054
+PASS official_preloader_enabled_for_brom_emi: official preloader selected

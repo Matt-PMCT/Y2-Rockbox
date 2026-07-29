@@ -1,60 +1,90 @@
 # Y2 Firmware Package Flash Runbook
 
-Date: 2026-07-14
+Date: 2026-07-29
 
 ## Purpose
 
 Use the Y1-style install method on the Y2, but with a Y2-specific package based on the official Y2 3.1.7 firmware.
 
-The active candidate is V81. Its authoritative package identity and physical test
-contract are in `Y2_V81_CONTINUOUS_HANDOFF_BUILD_AND_TEST.md`. The older version notes
-below are retained as development history, not as recommendations to flash them.
-
-All earlier prototype and V14-V80 packages are superseded for the active physical
-gate. Do not substitute an older package because filenames and partition boundaries
-changed throughout development.
+The active physical-test candidate is V88. V87 physically saved and verified a
+Stock normal-boot selection, but the automatic restart still entered Rockbox.
+The returned evidence showed the early router selected built-in defaults.
+Offline inspection then found that all three early `read_kv()` paths retained
+`printf`, the same command V86 physically proved unavailable on this vendor
+shell. V88 replaces it with `echo` in boot and recovery while reusing V87's
+physically successful save broker.
 
 ```text
-12_build_outputs/y2-v81-continuous-handoff/y2-v81-continuous-handoff.zip
+ACTIVE CANDIDATE:
+build-intermediates/y2-v88-route-readback-repair-innioasis-full.zip
+366,781,486 bytes
+SHA-256: 40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE
+Offline validation: 24/24 passed; package rebuilt byte-for-byte
+Physical status: route matrix required; not release-approved
 ```
 
-Use SP Flash Tool `Download Only`. Never use `Format All`. Verify the ZIP hash before
-extracting or selecting any scatter file.
+The definitive instructions are in
+`Y2_V88_ROUTE_READBACK_REPAIR_BUILD_AND_TEST.md`.
 
-## Current Flash Candidate
+The V84 required three-partition update is rejected for InnioasisUpdater
+1.1.2. That frontend was proven to invoke SP Flash Tool `format-download`,
+which erased the full eMMC before writing the three selected images.
+The authoritative recovery state is in
+`Y2_V84R1_FLASH_FAILURE_RECOVERY_AND_BUILD.md` and
+`V84R1_RECOVERY_AND_PHYSICAL_GATE_CHECKLIST.md`. The older version notes below
+are development history, not recommendations to flash them.
 
-Candidate ZIP:
+All earlier prototypes and V14-V83 packages are superseded for the active
+physical gate. V83 physically produced a mixed V83-system/V81-boot installation
+and is rejected. The selective V84 package is also rejected for this updater.
 
 ```text
-12_build_outputs/y2-v81-continuous-handoff/y2-v81-continuous-handoff.zip
+REJECTED: build-intermediates/y2-v84-required-three-partition-update.zip
+OFFLINE CANDIDATE: build-intermediates/y2-v84r1-innioasis-updater-full.zip
 ```
 
-SHA-256:
+The immediate device action, after explicit approval, is official-stock
+recovery. Do not retry the selective package. The V84R1 package is not a
+substitute for first proving that stock recovery and normal boot still work.
+
+## Historical V84 Recovery Candidate
+
+Rejected selective ZIP:
 
 ```text
-3569C71678F772272FFB7E6036F298C80C53DAA447673A7A300322C292473C8E
+build-intermediates/y2-v84-required-three-partition-update.zip
+```
+
+V84R1 offline candidate:
+
+```text
+build-intermediates/y2-v84r1-innioasis-updater-full.zip
+366,783,952 bytes
+SHA-256 5E503D03E4615F14AE4EE307DBED14172A2240379CBD1AD89418F35DFE78A263
 ```
 
 Validation report:
 
 ```text
-Progress logs/v81-offline-validation/validation-summary.txt
+Progress logs/v84r1-offline-validation/validation-summary.txt
 ```
 
 Validation result:
 
 ```text
-Dedicated validation: 24/24 PASS
+Dedicated packaging validation: 12/12 PASS
 Valid Y2 package shape: true
-Changed partitions vs V80: boot.img, recovery.img, system.img
-Unchanged safety-critical base: LK, preloader, partition tables, and all other partitions
+Full official selection: 12 partitions including PRELOADER, MBR/EBRs,
+LK, BOOTIMG, RECOVERY, SEC_RO, LOGO, ANDROID, CACHE, and USRDATA
+Official-stock exact: preloader, MBR/EBRs, secro, cache, userdata
+Firmware payload: exact reproduced V84 images
 ```
 
 Expected V81 physical markers:
 
 ```text
-y2_rockbox_v81_continuous_handoff_marker.txt
-y2_rockbox_v81_continuous_handoff_snapshot.txt
+y2_rockbox_v84_coherent_boot_settings_marker.txt
+y2_rockbox_v84_coherent_boot_settings_snapshot.txt
 ```
 
 Physical V9 result:

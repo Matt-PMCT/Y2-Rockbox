@@ -1,0 +1,120 @@
+{
+  "package": "y2-v84r1-innioasis-updater-full",
+  "passed": 12,
+  "total": 12,
+  "all_passed": true,
+  "checks": {
+    "zip_crc_unique_exact_members": {
+      "passed": true,
+      "detail": {
+        "bad": null,
+        "members": 15
+      }
+    },
+    "zip_hash_sidecar": {
+      "passed": true,
+      "detail": "5E503D03E4615F14AE4EE307DBED14172A2240379CBD1AD89418F35DFE78A263"
+    },
+    "exact_official_scatter_and_full_selection": {
+      "passed": true,
+      "detail": {
+        "PRELOADER": "preloader_eastaeon82_wet_kk.bin",
+        "MBR": "MBR",
+        "EBR1": "EBR1",
+        "UBOOT": "lk.bin",
+        "BOOTIMG": "boot.img",
+        "RECOVERY": "recovery.img",
+        "SEC_RO": "secro.img",
+        "LOGO": "logo.bin",
+        "EBR2": "EBR2",
+        "ANDROID": "system.img",
+        "CACHE": "cache.img",
+        "USRDATA": "userdata.img"
+      }
+    },
+    "all_selected_images_present": {
+      "passed": true,
+      "detail": [
+        "EBR1",
+        "EBR2",
+        "MBR",
+        "boot.img",
+        "cache.img",
+        "lk.bin",
+        "logo.bin",
+        "preloader_eastaeon82_wet_kk.bin",
+        "recovery.img",
+        "secro.img",
+        "system.img",
+        "userdata.img"
+      ]
+    },
+    "preloader_tables_and_restore_images_exact_stock": {
+      "passed": true,
+      "detail": {
+        "EBR1": true,
+        "EBR2": true,
+        "MBR": true,
+        "cache.img": true,
+        "preloader_eastaeon82_wet_kk.bin": true,
+        "secro.img": true,
+        "userdata.img": true
+      }
+    },
+    "all_firmware_images_exact_reproduced_v84_full": {
+      "passed": true,
+      "detail": {
+        "preloader_eastaeon82_wet_kk.bin": true,
+        "MBR": true,
+        "EBR1": true,
+        "lk.bin": true,
+        "boot.img": true,
+        "recovery.img": true,
+        "secro.img": true,
+        "logo.bin": true,
+        "EBR2": true,
+        "system.img": true,
+        "cache.img": true,
+        "userdata.img": true,
+        "MT6582_Android_scatter.txt": true
+      }
+    },
+    "manifest_binds_every_image_hash": {
+      "passed": true,
+      "detail": {
+        "EBR1": true,
+        "EBR2": true,
+        "MBR": true,
+        "boot.img": true,
+        "cache.img": true,
+        "lk.bin": true,
+        "logo.bin": true,
+        "preloader_eastaeon82_wet_kk.bin": true,
+        "recovery.img": true,
+        "secro.img": true,
+        "system.img": true,
+        "userdata.img": true
+      }
+    },
+    "manifest_records_format_download_compatibility": {
+      "passed": true,
+      "detail": "InnioasisUpdater 1.1.2 hardcodes SP Flash Tool -c format-download; the rejected V84 three-partition package was incompatible with that frontend"
+    },
+    "readme_rejects_targeted_package_and_prioritizes_stock_recovery": {
+      "passed": true,
+      "detail": "explicit recovery warning present"
+    },
+    "physical_log_proves_unexpected_full_format": {
+      "passed": true,
+      "detail": "format 0x0+0x1d2880000 then 6104"
+    },
+    "physical_retry_proves_brom_dram_failure": {
+      "passed": true,
+      "detail": "raw BROM PID 0003; zero-length preloader/EMI source; then 5054"
+    },
+    "official_preloader_enabled_for_brom_emi": {
+      "passed": true,
+      "detail": "official preloader selected"
+    }
+  }
+}

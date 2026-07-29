@@ -2,6 +2,104 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-29 - Physically Gate V88 Saved-Route Readback
+
+Status: exact V87 readback cause found; V88 reproduced and passed 24/24
+offline checks; physical gate next
+
+- Retire V87 as a physical candidate. Its save service passed, but its early
+  boot reader retained the same unsupported `printf` command already proven
+  by V86.
+- Use only the complete V88 12-partition package with InnioasisUpdater after
+  its SHA-256 and offline gate are recorded.
+- First select Y2 Stock, save, and require the automatic restart itself to land
+  in Stock.
+- Then cold boot no-button Stock, Volume-Up Rockbox, and Volume-Down Boot
+  Settings.
+- Reverse the preference to Rockbox and require the automatic restart,
+  no-button Rockbox, and Volume-Up Stock.
+- Save the unchanged Rockbox choice and require the same verified,
+  acknowledged restart.
+- Confirm both volume buttons still enter the fixed fastboot safety route.
+- Inspect the returned V88 route summary and require
+  `route_map_source=saved-settings` for both normal-boot selections.
+- Repeat playback, controls, sleep/wake, power, USB, SD, and theme regressions,
+  then perform one successful official-stock rollback.
+- Only after those gates pass should the project prepare the public
+  self-contained flasher, complete firmware ZIP, checksums, release notes, and
+  licensing/redistribution decision.
+
+Handoff:
+`00_project_docs/Y2_V88_ROUTE_READBACK_REPAIR_BUILD_AND_TEST.md`
+
+## 2026-07-29 - Physically Gate V85 Simple Boot Choice
+
+Status: V85 reproduced and offline validated; physical gate next
+
+- Use only the complete
+  `y2-v85-simple-boot-choice-innioasis-full.zip` with InnioasisUpdater.
+- Require the updater to show all 12 selected restore images and the official
+  preloader before connecting the powered-off device.
+- Require one successful flash and normal boot before judging Boot Settings.
+- Prove both configurations: normal Rockbox/Volume-Up Stock and normal
+  Stock/Volume-Up Rockbox.
+- Save one unchanged choice and require the same root acknowledgement and
+  reboot; it must not refuse because no UI value changed.
+- Require Volume Down to remain Boot Settings and both volume buttons to
+  remain fixed fastboot.
+- Preserve V85 diagnostics and bind received, verified, acknowledged, and
+  reboot events to one request ID and current boot ID.
+- Repeat playback, control, sleep/wake, power, USB, SD, and theme regressions.
+- Perform one successful official-stock rollback.
+- Only then finish the public fork/history, reproducible build instructions,
+  CI, release notes, checksums, and downloadable release.
+
+Handoff:
+`00_project_docs/Y2_V85_SIMPLE_BOOT_CHOICE_BUILD_AND_TEST.md`
+
+## 2026-07-28 - Recover Full-Format Failure; Retire Selective Updater Package
+
+Status: device in raw BROM after the Innioasis updater formatted the full eMMC;
+V84R1 full package offline validated; physical recovery awaits approval
+
+- Never use `y2-v84-required-three-partition-update.zip` with
+  InnioasisUpdater 1.1.2; that frontend hardcodes `format-download`.
+- Recover with the hash-verified official Y2 3.1.7 full package first. Require
+  a normal stock boot before any further Rockbox test.
+- Preserve the failed-session evidence and treat internal eMMC data as erased.
+- If stock recovery passes, choose one verified physical lane:
+  a genuinely controlled SP Flash Tool Download Only path for selective
+  updates, or the full V84R1 package whose preloader and restore support files
+  are exact official-stock bytes.
+- Do not publish V84R1 until recovery, Boot Settings, route, regression, and
+  rollback gates all pass.
+
+Handoff:
+`00_project_docs/Y2_V84R1_FLASH_FAILURE_RECOVERY_AND_BUILD.md`
+
+## 2026-07-28 - V84 Partition-Coherent Boot Settings Gate
+
+Status: historical firmware result; selective physical package superseded by
+the V84R1 recovery plan above
+
+- Use the V84 required three-partition update, whose scatter selects only
+  `BOOTIMG`, `RECOVERY`, and `ANDROID` with unique required filenames.
+- Install the stable boot/recovery helper launcher and keep future changing
+  broker logic in `system.img` beside the Rockbox app.
+- Require the protocol/build/current-boot-ID handshake before enabling Save.
+- Stop immediately on `Firmware update incomplete`; never fall through to a
+  blind 15-second save timeout.
+- Physically prove changed-map save, idempotent unchanged-map save, exact
+  reread, acknowledgement, restart, all three cold-boot routes, duplicate
+  rejection, default-map restore, fixed fastboot, and full regressions.
+- Preserve V84 diagnostics and require one current boot ID and request ID
+  across broker ready, received, verified, acknowledged, and reboot events.
+- Keep V82 and V83 rejected. After a V84 pass, perform one official-stock
+  rollback and finish the public fork/history/patcher/CI gates.
+
+Handoff:
+`00_project_docs/Y2_V84_COHERENT_BOOT_SETTINGS_BUILD_AND_TEST.md`
+
 ## 2026-07-28 - V83 Boot Settings IPC Candidate
 
 Status: built and reproduced; 18/18 dedicated offline checks passed; physical

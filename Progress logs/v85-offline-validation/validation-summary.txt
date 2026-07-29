@@ -1,0 +1,16 @@
+PASS single_user_choice_ui: one two-option radio group; compatibility gate absent
+PASS derived_and_fixed_routes: Volume Up derived; Volume Down fixed in UI and root helper
+PASS unchanged_choice_can_be_saved: save button always submits; back alone uses dirty-state check
+PASS stable_minimal_protocol: protocol 3 carries only current-boot request/ack fields
+PASS caller_and_current_boot_guards: app/root caller separation and boot-ID binding retained
+PASS atomic_verified_root_write: 0600 temp+rename, exact reread, ack, reboot
+PASS v85_marker: V85 debug marker is distinct
+PASS apk_crc_and_v85_tokens: {'crc': None, 'tokens': 5}
+PASS system_contains_exact_apk_and_helper: dumped system payloads match inputs
+PASS system_filesystem_clean: /mnt/e/Y2_RockBox/build-intermediates/y2-rockbox-system-prototype-v85-simple-boot-choice/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134971/209920 blocks
+PASS full_package_crc_unique_exact_members: {'crc': None, 'members': 15}
+PASS full_stock_scatter_selects_12_images: ['ANDROID', 'BOOTIMG', 'CACHE', 'EBR1', 'EBR2', 'LOGO', 'MBR', 'PRELOADER', 'RECOVERY', 'SEC_RO', 'UBOOT', 'USRDATA']
+PASS only_system_changed_from_validated_v84r1: {'preloader_eastaeon82_wet_kk.bin': True, 'MBR': True, 'EBR1': True, 'lk.bin': True, 'boot.img': True, 'recovery.img': True, 'secro.img': True, 'logo.bin': True, 'EBR2': True, 'cache.img': True, 'userdata.img': True, 'MT6582_Android_scatter.txt': True}
+PASS manifest_binds_all_image_hashes: 12
+PASS package_hash_sidecar: 7BFF85B0085D270BF6A03E25E2756D50082FF2AFAA018FA5717E2D3572DF13E5
+PASS broker_shell_syntax: bash -n passed

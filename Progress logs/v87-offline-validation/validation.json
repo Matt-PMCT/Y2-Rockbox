@@ -1,0 +1,125 @@
+{
+  "package": "y2-v87-vendor-shell-save-innioasis-full",
+  "passed": 23,
+  "total": 23,
+  "all_passed": true,
+  "checks": {
+    "calm_minimal_boot_settings_ui": {
+      "passed": true,
+      "detail": "title, short label, two choices and one save button"
+    },
+    "v87_marker": {
+      "passed": true,
+      "detail": "distinct physical marker"
+    },
+    "protocol_and_current_boot_binding": {
+      "passed": true,
+      "detail": "protocol 3 and exact boot ID retained"
+    },
+    "physical_vendor_shell_allowlist": {
+      "passed": true,
+      "detail": {
+        "forbidden_retained": []
+      }
+    },
+    "echo_atomic_route_map_writer": {
+      "passed": true,
+      "detail": "no printf; echo block, 0600 temp and atomic rename"
+    },
+    "real_provider_health_probe": {
+      "passed": true,
+      "detail": "ready uses the real content provider"
+    },
+    "root_reread_ack_reboot": {
+      "passed": true,
+      "detail": "exact reread precedes acknowledgement and reboot"
+    },
+    "bootclasspath_repair_retained": {
+      "passed": true,
+      "detail": "V86 physical classpath/provider repair retained"
+    },
+    "broker_only_runs_in_boot_settings": {
+      "passed": true,
+      "detail": "no polling during Rockbox or stock playback"
+    },
+    "apk_crc_and_ui_tokens": {
+      "passed": true,
+      "detail": {
+        "crc": null,
+        "required": 7
+      }
+    },
+    "system_contains_exact_apk_and_broker": {
+      "passed": true,
+      "detail": "dumped payloads match inputs byte-for-byte"
+    },
+    "system_filesystem_clean": {
+      "passed": true,
+      "detail": "/mnt/e/Y2_RockBox/build-intermediates/y2-rockbox-system-prototype-v87-vendor-shell-save/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134971/209920 blocks"
+    },
+    "full_package_crc_unique_exact_members": {
+      "passed": true,
+      "detail": {
+        "crc": null,
+        "members": 15
+      }
+    },
+    "full_stock_scatter_selects_all_12_images": {
+      "passed": true,
+      "detail": [
+        "ANDROID",
+        "BOOTIMG",
+        "CACHE",
+        "EBR1",
+        "EBR2",
+        "LOGO",
+        "MBR",
+        "PRELOADER",
+        "RECOVERY",
+        "SEC_RO",
+        "UBOOT",
+        "USRDATA"
+      ]
+    },
+    "only_required_partitions_changed_from_v86": {
+      "passed": true,
+      "detail": [
+        "boot.img",
+        "recovery.img",
+        "system.img"
+      ]
+    },
+    "boot_and_recovery_embed_exact_v87_guard": {
+      "passed": true,
+      "detail": "C89E98390B0514814DFB1BA23D8934F83E7F9DE8ECF9D50C8CF726CDC936E93F"
+    },
+    "boot_and_recovery_kernels_unchanged": {
+      "passed": true,
+      "detail": "B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D"
+    },
+    "package_system_is_exact_v87_system": {
+      "passed": true,
+      "detail": "23417B59A49F32D186D132CB3B353A98D0067CBF4233430251B4BFFC3A583140"
+    },
+    "manifest_binds_all_image_hashes": {
+      "passed": true,
+      "detail": 12
+    },
+    "package_hash_sidecar": {
+      "passed": true,
+      "detail": "AE14E5091F0B39C9E10ACF5469D0B9F39C4A98E12E9E1C42ABF0AE463A06363C"
+    },
+    "repair_is_bound_to_physical_v86_evidence": {
+      "passed": true,
+      "detail": "hash-clean physical failure is documented"
+    },
+    "broker_shell_syntax": {
+      "passed": true,
+      "detail": "bash -n passed"
+    },
+    "broker_behavioral_test": {
+      "passed": true,
+      "detail": "PASS: y2_v87_boot_save_broker.sh ready/error/Rockbox/stock behavior\nPASS: vendor-shell command allowlist"
+    }
+  }
+}

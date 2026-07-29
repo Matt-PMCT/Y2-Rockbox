@@ -2,6 +2,163 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-29 - V87 Save Passed; V88 Route Readback Repair Built
+
+Status: V87 physically rejected for saved-map readback; V88 built,
+byte-for-byte reproduced, and passed 24/24 offline checks; physical route
+matrix required
+
+- Copied and SHA-256-verified the returned V87 microSD evidence before source
+  work: 245 files, 30,324,961 bytes, zero copy mismatches.
+- Safely ejected `D: (SD_CARD)`. Windows confirmed that it was no longer
+  mounted before the V88 repair and build began.
+- V87 request `33249` physically passed the complete save path for Stock:
+  received, derived Volume-Up Rockbox, verified the written map, acknowledged
+  `ok`, synced, and rebooted.
+- The immediate next boot still selected Rockbox and recorded
+  `route_map_source=built-in-defaults`.
+- Found the exact split repair: V87 removed the vendor-shell-incompatible
+  `printf` command from the save broker, but the independent route,
+  route-guard, and USB-guard `read_kv()` functions embedded in boot and
+  recovery still used it.
+- Because V86 already physically recorded `printf: not found`, the early
+  reader emitted no `version=1` value and deliberately selected the default
+  Rockbox map.
+- V88 replaces that one command with the physically proven `echo` path in all
+  three early readers. The map format, root-only save, default Rockbox route,
+  opposite Volume-Up route, fixed Volume-Down settings route, and fixed
+  both-volume fastboot route remain unchanged.
+- V88 deliberately reuses the exact V87 echo-only save broker that physically
+  passed.
+- Built the complete 12-partition package:
+  `build-intermediates/y2-v88-route-readback-repair-innioasis-full.zip`,
+  366,781,486 bytes, SHA-256
+  `40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE`.
+- Only `boot.img`, `recovery.img`, and `system.img` differ from V87. Both
+  packaged ramdisks contain the exact echo-only V88 scripts and retain the
+  unchanged V87 kernels.
+- The dedicated gate passed 24/24 twice. The exact repaired reader executed
+  against a saved Stock map and returned all four values correctly.
+- The package rebuilt byte-for-byte with the identical SHA-256.
+
+Build and physical-test handoff:
+`00_project_docs/Y2_V88_ROUTE_READBACK_REPAIR_BUILD_AND_TEST.md`
+
+# 2026-07-29 - V85 Simple Boot Choice Built and Reproduced
+
+Status: code complete; byte-for-byte reproduced; 16/16 offline checks passed;
+physical flash and route matrix required
+
+- Safely ejected `D: (SD_CARD)` before source inspection or edits, as
+  requested. Windows confirmed that the volume was no longer mounted.
+- The newest on-card debug files were therefore not copied. Diagnosis used
+  the SHA-256-preserved V83 capture, V84 source, reported compatibility
+  message, and preserved flash logs already on the PC.
+- Rejected V84's exact firmware compatibility preflight as an overcorrection.
+  It prevented the user from making the only required choice.
+- Boot Settings now offers one preference: normal boot starts Rockbox or Y2
+  Stock. Volume Up automatically starts the other player; Volume Down remains
+  Boot Settings; both volume buttons retain fixed fastboot.
+- Removed all three-way permutation editing, broker-build matching, status
+  endpoint, compatibility screen, and "nothing changed" behavior.
+- Saving an unchanged choice submits the same protocol-3 request and requires
+  the same root write, exact reread, matching acknowledgement, and reboot.
+- The root helper derives and writes a mode-0600 map atomically and remains
+  bound to the current Linux boot ID and app/root caller separation.
+- Built the complete InnioasisUpdater package:
+  `build-intermediates/y2-v85-simple-boot-choice-innioasis-full.zip`,
+  366,780,973 bytes, SHA-256
+  `7BFF85B0085D270BF6A03E25E2756D50082FF2AFAA018FA5717E2D3572DF13E5`.
+- The package uses the official all-12-partition scatter and changes only
+  `system.img` from the validated V84R1 full base.
+- APK SHA-256:
+  `5730E260688DF46847999AA08B90A64FA90295C8C785E52C8F007277B874DE03`.
+- Sparse `system.img` SHA-256:
+  `898CA5BB8C1529C23F58E0556C87245320430122892BF19612EB7C6739CA5339`.
+- APK, system image, and updater ZIP rebuilt byte-for-byte identically. The
+  dedicated gate passed 16/16 twice.
+- Do not call V85 released until the physical flash, both normal/Volume-Up
+  mappings, unchanged-choice save, fixed routes, regressions, and official
+  stock rollback pass.
+
+Build and test handoff:
+`00_project_docs/Y2_V85_SIMPLE_BOOT_CHOICE_BUILD_AND_TEST.md`
+
+# 2026-07-28 - V84 Selective Package Formatted Device; V84R1 Full Package Built
+
+Status: selective V84 package rejected for InnioasisUpdater; device requires
+official-stock recovery; V84R1 packaging revision reproduced and passed 12/12
+offline checks
+
+- Preserved and hash-verified all 12 SP Flash Tool logs from the successful
+  23:13 stock session, failed 23:17 V84 session, and failed 23:20 retry in
+  `evidence/v84-targeted-format-download-failure-20260728/`.
+- The installed InnioasisUpdater 1.1.2 Windows backend is hardcoded to
+  `flash_tool.exe -c format-download`, despite the selective V84 package
+  requiring Download Only.
+- SP Flash Tool created `DLPlugFmtAll`, erased
+  `0x0 + 0x1d2880000` (7.29 GiB, the complete eMMC), wrote the three V84
+  images, then returned error 6104.
+- The retry enumerated as raw BROM `0E8D:0003` and failed with 5054 because
+  the selective package omitted the official preloader/EMI source.
+- The immediately preceding official-stock full session selected the official
+  preloader and complete restore image set and ended with
+  `Download Succeeded`. This is the verified first recovery path.
+- Built `build-intermediates/y2-v84r1-innioasis-updater-full.zip`,
+  366,783,952 bytes, SHA-256
+  `5E503D03E4615F14AE4EE307DBED14172A2240379CBD1AD89418F35DFE78A263`.
+- V84R1 changes packaging only. It contains the reproduced V84 firmware
+  images plus the complete official restore set; preloader, MBR/EBRs, secro,
+  cache, and userdata are exact official-stock bytes.
+- The ZIP rebuilt byte-for-byte identically, passed 12/12 dedicated checks,
+  and passed the generic Y2 package validator.
+- Keep the device disconnected. After explicit approval, recover official
+  stock first and confirm a normal boot before deciding whether to test V84R1.
+
+Recovery and build handoff:
+`00_project_docs/Y2_V84R1_FLASH_FAILURE_RECOVERY_AND_BUILD.md`
+
+# 2026-07-28 - V83 Mixed Install Proven; V84 Coherent Broker Built
+
+Status: V83 rejected; V84 byte-for-byte reproduced; 23/23 dedicated offline
+checks plus generic validation passed; physical gate required
+
+- Preserved the complete returned SD capture in
+  `evidence/v83-physical-mixed-partition-save-timeout-20260728/`:
+  1,274 files, 223,881,449 bytes, zero SHA-256 copy mismatches.
+- The V83 app submitted request `36678` and timed out 15 seconds later.
+- The live root guard in the same boot identified itself as
+  `y2-v81-continuous-handoff`, polled the obsolete private mailbox, received
+  empty fields, and rejected them as invalid permutations.
+- This proves a mixed flash: V83 `system.img`/APK with a stale V81 `boot.img`.
+  V83's new provider broker was never running, so the physical session did not
+  test that transport.
+- V84 places only a stable helper launcher in boot/recovery. The changing root
+  broker now resides in `system.img` beside the Rockbox app, so future broker
+  and app updates are partition-coherent.
+- The provider, app and broker require an exact protocol, build ID, and current
+  Linux boot ID. Boot Settings disables Save on a mismatch and reports an
+  incomplete firmware update instead of waiting 15 seconds.
+- Built the recommended three-partition update:
+  `build-intermediates/y2-v84-required-three-partition-update.zip`,
+  366,451,605 bytes,
+  SHA-256
+  `224AED552B88AFEE7ACE9D426D5F08FF8EEABB2E633138192A01878F6AFC9B81`.
+- Its scatter selects exactly `BOOTIMG`, `RECOVERY`, and `ANDROID`, gives each
+  image a unique V84-required filename, and disables every unrelated
+  partition.
+- The full comparison artifact is
+  `build-intermediates/y2-v84-coherent-boot-settings.zip`,
+  366,784,468 bytes,
+  SHA-256
+  `DFE8A8E4D1D765C85383C8AC0B381681260FECCC75F92992775571AA39778BDB`.
+- The APK, `system.img`, full ZIP, and targeted update ZIP each rebuilt to the
+  identical SHA-256. V84 passed 23/23 dedicated checks plus the generic
+  firmware validator on the second build.
+
+Build and test handoff:
+`00_project_docs/Y2_V84_COHERENT_BOOT_SETTINGS_BUILD_AND_TEST.md`
+
 # 2026-07-28 - V83 Boot Settings IPC Built
 
 Status: byte-for-byte reproduced; 18/18 dedicated offline checks passed;

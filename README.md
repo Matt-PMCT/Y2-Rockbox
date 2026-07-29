@@ -9,9 +9,9 @@ retaining the stock Y2 interface and a fixed fastboot safety route.
 > Firmware flashing can erase user data or make the player unbootable. This
 > project is still a release candidate. Do not publish or flash a build unless
 > its exact SHA-256 is listed in the release notes and its physical release gate
-> has passed. Use **Download Only** in SP Flash Tool. Never use **Format All**,
-> **Firmware Upgrade**, or the Innioasis automatic updater with a modified
-> package.
+> has passed. The installed Innioasis Updater 1.1.2 has now been proven to
+> hardcode SP Flash Tool `format-download`; it is not a Download Only frontend.
+> Do not use the rejected V84 three-partition ZIP with it.
 
 ## Supported hardware
 
@@ -30,20 +30,32 @@ from a different MediaTek device.
 
 ## Current release status
 
-V83 is the current offline-validated candidate. It keeps the near-release V81
-behavior and replaces V82's rejected `run-as` private-file bridge with a
-single-purpose, caller-UID-gated Android IPC provider for Boot Settings.
+V88 is the current candidate. V87 physically proved that Boot Settings could
+save, verify, acknowledge, and restart with Stock selected. The restart still
+entered Rockbox because the independent early boot readers retained `printf`,
+the same vendor-shell command V86 had already proved unavailable. V88 replaces
+it with `echo` in the route, route-guard, and USB-guard readers while retaining
+the minimal Boot Settings UI and V87's physically successful save broker.
 
 ```text
-Candidate: y2-v83-boot-settings-ipc.zip
-SHA-256: C704816312BDC4D156B493D3ED4E319DC225D7CED2934408D28880EF8CEEB63F
-Offline validation: 18/18 plus generic package validation passed
-Physical validation: REQUIRED before public release
+Rejected: y2-v84-required-three-partition-update.zip
+Reason: InnioasisUpdater formatted the full eMMC before the selective write
+Physically rejected: y2-v85-simple-boot-choice-innioasis-full.zip
+Reason: Boot Settings save requests timed out without a root acknowledgement
+Physically rejected: y2-v86-boot-save-repair-innioasis-full.zip
+Reason: Provider worked; route-map write used unavailable shell command printf
+Physically rejected: y2-v87-vendor-shell-save-innioasis-full.zip
+Reason: Save passed; early route-map reader still used unavailable printf
+Candidate: y2-v88-route-readback-repair-innioasis-full.zip
+SHA-256: 40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE
+Offline validation: 24/24 checks; byte-for-byte package reproduction passed
+Physical flash/save/route/rollback validation: REQUIRED before public release
 ```
 
-V82 failed its physical save gate and must not be flashed or published. The
-definitive V83 build/test handoff is
-[Y2_V83_BOOT_SETTINGS_IPC_BUILD_AND_TEST.md](00_project_docs/Y2_V83_BOOT_SETTINGS_IPC_BUILD_AND_TEST.md).
+V82, V83, V84's compatibility-gated UI, and the selective V84 ZIP are
+rejected. V85 and V86 flashed successfully but failed their physical save
+gates. The current build/test handoff is
+[Y2_V88_ROUTE_READBACK_REPAIR_BUILD_AND_TEST.md](00_project_docs/Y2_V88_ROUTE_READBACK_REPAIR_BUILD_AND_TEST.md).
 
 ## Back up before flashing
 
@@ -56,43 +68,35 @@ definitive V83 build/test handoff is
 4. Charge the Y2, use a reliable data cable, and avoid USB hubs.
 5. Close programs that may claim MediaTek USB devices.
 
-The current development package contains `cache.img` and `userdata.img`.
-Treat flashing it as potentially destructive even when SP Flash Tool is set to
-Download Only.
+InnioasisUpdater uses SP Flash Tool `format-download`, so every candidate flash
+must be treated as a full-device erase. Never rely on internal eMMC as the only
+copy of music or settings.
 
 ## Flashing
 
-These instructions describe the controlled development workflow. Public
-releases should eventually use a user-side patcher that accepts the user's own
-official firmware rather than redistributing Innioasis images.
+V88 is a complete 12-partition package for InnioasisUpdater 1.1.2. Its unique
+filename also prevents reuse of an older extracted-package directory. Do not
+rename it to an older version, do not convert it into a selective update, and
+do not use the rejected three-partition package.
 
-1. Extract the candidate ZIP to a short local path. Do not flash from inside
-   the ZIP or from a cloud-synchronised directory.
-2. Verify the ZIP SHA-256 in PowerShell:
+Flashing is a real device write. Back up first, verify the exact SHA-256 above,
+and follow the V88 build/test handoff without improvising retries.
 
-   ```powershell
-   Get-FileHash -Algorithm SHA256 .\y2-v83-boot-settings-ipc.zip
-   ```
+## Planned release assets
 
-3. Open the proven SP Flash Tool version used for the official Y2 3.1.7
-   recovery flow.
-4. Choose **Scatter-loading** and select
-   `MT6582_Android_scatter.txt` from the extracted candidate.
-5. Confirm the target paths all resolve inside that one extracted package.
-   Do not mix files from stock, V81, V82, or another directory.
-6. Select **Download Only**. Never select **Format All** or
-   **Firmware Upgrade**.
-7. Power the Y2 off fully and disconnect it from USB.
-8. Click **Download**, then connect the powered-off Y2 with the known-good
-   cable. Follow the official 3.1.7 driver/connection procedure if Windows
-   does not detect the preloader port.
-9. Do not touch the cable or computer until SP Flash Tool reports a successful
-   completion.
-10. Disconnect the Y2 and perform the first cold boot without USB attached.
-    The first boot can take longer while Android and Rockbox initialise.
+A public release is intended to be self-contained. Users should not need to
+search the internet for a scatter file, Download Agent, stock image, or other
+firmware component. The release bundle must provide:
 
-If SP Flash Tool reports a partition, scatter, checksum, or connection error,
-stop. Do not retry with formatting enabled.
+- the Y2 flasher/installer;
+- one complete Y2 Rockbox firmware ZIP;
+- SHA-256 checksums;
+- a short flash-and-recovery README.
+
+The firmware ZIP is attached as a release asset rather than committed to Git.
+Public distribution still depends on confirming permission to redistribute the
+vendor firmware and flasher. If that permission is unavailable, the compliant
+fallback is a user-side patcher that consumes the user's official Y2 package.
 
 ## Cold-boot routes
 
@@ -108,26 +112,33 @@ The default map after flashing is:
 | Volume Down | Boot Settings |
 | Volume Up + Volume Down | Fixed fastboot safety route |
 
-The first three destinations are remappable. The both-volume fastboot route is
-deliberately fixed and is not shown as a remappable option.
+Boot Settings changes only the normal-boot player. Volume Up automatically
+becomes the other player. Volume Down and the both-volume fastboot route are
+fixed and are not shown as choices.
 
 ## Boot Settings
 
-Boot Settings changes which of the first three inputs starts Rockbox, stock, or
-Boot Settings.
+Boot Settings contains one choice: what starts when no volume button is held.
+The screen deliberately stays minimal; the complete button map is documented
+here.
 
 1. Cold boot with Volume Down using the default map.
-2. Assign a destination to No button, Volume Up, and Volume Down.
-3. Each destination must be used exactly once. One input must always retain
-   Boot Settings, preventing the settings screen from being locked out.
-4. Select **Save**.
-5. Require `Saving...`, followed by `Saved - restarting...`.
-6. The Y2 should restart automatically. Cold boot all three inputs to confirm
-   the persisted map.
+2. Select **Rockbox** or **Y2 Stock** under **Normal boot**.
+3. Select **Save & Restart**.
+4. Require `Saving...`, followed by `Saved - restarting...`.
+5. The Y2 should restart automatically into the selected normal-boot player.
+6. Cold boot with Volume Up and require the other player.
+7. Cold boot with Volume Down and require Boot Settings.
 
-A duplicate assignment is rejected without changing the saved map. If Save
-times out, does not restart, or boots with the old map, stop testing and retain
-the debug folder; do not repeatedly press Save.
+Saving the already-selected choice is valid and must still be written,
+verified, acknowledged, and followed by an automatic restart. If Save times
+out, does not restart, or boots with the old choice, stop testing and preserve
+the complete SD debug folder.
+
+Fastboot is the low-level USB recovery route used by flashing and repair tools
+when Android or the normal player cannot start. It is not part of everyday
+playback, so both volume buttons remain a fixed safety shortcut instead of a
+Boot Settings option.
 
 ## Using Rockbox
 
@@ -193,8 +204,8 @@ Git. See [SAFETY.md](00_project_docs/SAFETY.md) and
 the engineering and distribution rules. The concrete pre-publication findings
 are in
 [PUBLIC_REPOSITORY_CLEANUP_20260726.md](00_project_docs/PUBLIC_REPOSITORY_CLEANUP_20260726.md).
-The operator-ready release test is
-[V83_PHYSICAL_RELEASE_GATE_CHECKLIST.md](00_project_docs/V83_PHYSICAL_RELEASE_GATE_CHECKLIST.md).
+The current operator-ready release test is
+[Y2_V88_ROUTE_READBACK_REPAIR_BUILD_AND_TEST.md](00_project_docs/Y2_V88_ROUTE_READBACK_REPAIR_BUILD_AND_TEST.md).
 
 ## Repository and licensing status
 
