@@ -14,6 +14,31 @@ The isolated development branches are:
 V89 remains the separate, untested display-hardening candidate. V90 does not
 include V89.
 
+## Candidate
+
+```text
+File: build-intermediates/y2-v90-time-seek-controls-innioasis-full.zip
+Size: 366,782,503 bytes
+SHA-256: EE892BBDFBB365C92C6D5D9AAF6314DBBE65133C99AC04735F733B1D29F2422C
+Offline validation: 17/17 passed
+Reproducibility: identical SHA-256 across two full package builds
+Physical status: untested
+```
+
+Additional payload hashes:
+
+```text
+APK:
+F4CBD8364B99984A92326319D3DEF78DDAA59A3201A3E22E71F13DCFCD9DCE9F
+
+system.img:
+B29D70B48BB6F3DA4CAAAA1B06F4A85F008DC2767E6B0DDFE6030F655CD8AF5E
+```
+
+The full package uses the accepted V88 ZIP as its exact base. Offline
+validation confirms that `system.img` is the only changed partition and that
+the other 11 selected partition payloads remain byte-for-byte V88.
+
 ## What V90 changes
 
 ### Time and date
@@ -64,6 +89,9 @@ From PowerShell in this isolated worktree:
 
 ```powershell
 wsl bash 00_tools/build_rockbox_y2_v90_time_seek_controls_wsl.sh
+wsl bash 00_tools/build_y2_rockbox_v90_system.sh
+python 00_tools/build_y2_v90_innioasis_updater_full.py
+python 00_tools/validate_y2_v90_time_seek_controls.py
 ```
 
 Do not use the V88 wrapper for the final test package because its output and
@@ -72,13 +100,18 @@ marker names identify the wrong build.
 ## Focused physical test
 
 Use a microSD card so the V90 marker can be recovered after the test.
+Back up all internal files before flashing. InnioasisUpdater 1.1.2 uses a
+complete format-download operation for this package.
 
 ### 1. Confirm the build
 
-1. Cold boot normally into Rockbox.
-2. Confirm
+1. Verify the full ZIP's SHA-256 exactly.
+2. Flash it with InnioasisUpdater 1.1.2 and require both `S_DONE(0)` and
+   `Download Succeeded`.
+3. Cold boot normally into Rockbox.
+4. Confirm
    `y2_rockbox_v90_time_seek_controls_marker.txt` exists on the microSD.
-3. Do not continue if the marker still identifies V88 or V89.
+5. Do not continue if the marker still identifies V88 or V89.
 
 ### 2. Set the time and date
 
