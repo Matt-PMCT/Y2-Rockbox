@@ -1,22 +1,18 @@
-# Y2 V90 Time/Date and Seek Controls Test
+# Y2 V90 Local Feature Test
 
-> **HOLD — DO NOT FLASH THIS PACKAGE**
+> **READY FOR AN APPROVED PHYSICAL TEST — LOCAL ONLY**
 >
-> The package recorded below was built too early. It is only a preliminary
-> engineering artifact proving that the current time/date and seek changes
-> compile and package correctly. More features are still being collected for
-> the next physical build.
->
-> V90 must be rebuilt after the remaining changes are agreed and implemented.
-> Its final filename, size, hashes, validation result, and physical-test plan
-> will replace the preliminary values below. Do not release, upload, flash, or
-> physically qualify the existing V90 ZIP.
+> This candidate compiled successfully, passed all 20 offline validation
+> checks, and reproduced byte-for-byte across two complete builds. It has not
+> yet passed a physical test and must not be released, uploaded, or presented
+> as a public beta.
 
 ## Status and scope
 
 V90 is a local-only physical-test candidate based on the physically accepted
-V88 source. The existing package is now superseded before physical testing.
-It is not a public beta and must not be pushed or published.
+V88 source. It combines the time/date, seeking, PictureFlow menu, Bluetooth
+Settings, and manual USB-theme test scope requested for the next physical
+build. It is not a public beta and must not be pushed or published.
 
 The isolated development branches are:
 
@@ -28,27 +24,23 @@ include V89.
 
 ## Candidate
 
-The following values identify the superseded preliminary package only. They
-are retained as an engineering record and are not the hashes of the future
-final V90 build.
-
 ```text
 File: build-intermediates/y2-v90-time-seek-controls-innioasis-full.zip
-Size: 366,782,503 bytes
-SHA-256: EE892BBDFBB365C92C6D5D9AAF6314DBBE65133C99AC04735F733B1D29F2422C
-Offline validation: 17/17 passed
+Size: 366,777,802 bytes
+SHA-256: E83FAA7A18FDBB94E35141F7C8EF46E05E43B63832773001C16CAE6E1A78BA28
+Offline validation: 20/20 passed
 Reproducibility: identical SHA-256 across two full package builds
-Physical status: superseded before testing — do not flash
+Physical status: ready to test; not yet physically accepted
 ```
 
 Additional payload hashes:
 
 ```text
 APK:
-F4CBD8364B99984A92326319D3DEF78DDAA59A3201A3E22E71F13DCFCD9DCE9F
+18AE2F0A4806F27A2D02F5BF4B50D5C5BFAAE253D44E5681A8CBF02368F83AA6
 
 system.img:
-B29D70B48BB6F3DA4CAAAA1B06F4A85F008DC2767E6B0DDFE6030F655CD8AF5E
+72D311321E04F8E06F623FBC7405D926749C6BB431A5204838924AC3250931E1
 ```
 
 The full package uses the accepted V88 ZIP as its exact base. Offline
@@ -99,6 +91,23 @@ V88 tagged held DPAD events as both release and repeat. Rockbox therefore
 could not match its seek action. V90 emits a pure repeat event for a held
 direction and adds the missing stop-seek mappings.
 
+### PictureFlow menu access
+
+V88 delays the physical centre-button click until release so short presses are
+safe, but its one-second centre hold was consumed without sending an action to
+Rockbox. PictureFlow therefore could not receive its `PF_MENU` action.
+
+V90:
+
+- dispatches one Rockbox centre-repeat event after a one-second physical hold;
+- maps that event to `PF_MENU` only inside PictureFlow;
+- consumes the held-button release so it cannot become a second selection;
+- retains centre short press as normal PictureFlow select/enter; and
+- records `RockboxButton:center-long-press dispatched` in the SD-card marker.
+
+This does not remap the centre button globally. Its existing short-press
+behaviour in lists and Now Playing remains unchanged.
+
 ### Bluetooth Settings launch
 
 Physical V88 result: selecting `Settings -> Bluetooth Settings` produces
@@ -134,6 +143,22 @@ V90 must:
   failure or exception in the SD-card debug markers; and
 - restore Rockbox cleanly when leaving Android Settings, without exposing the
   stock launcher.
+
+### Manual theme installation
+
+No special theme format or installer is added in V90. The required physical
+test is the normal Rockbox workflow:
+
+- enable USB Storage from the Rockbox route;
+- merge a compatible theme's complete `.rockbox` directory into the existing
+  `.rockbox` directory at the root of internal storage;
+- safely eject, disable USB Storage, and unplug the cable;
+- load the theme through Rockbox's Theme Settings; and
+- prove the selected theme survives a restart.
+
+Copy the complete tree, not only the `.cfg` file. A theme may also require
+files under `.rockbox/wps`, `.rockbox/fonts`, `.rockbox/icons`,
+`.rockbox/backdrops`, and `.rockbox/themes`.
 
 ## Build
 
@@ -203,7 +228,47 @@ Use a local track at least three minutes long and start near its middle.
 Stop if a held key skips multiple tracks, seeking continues after release,
 Rockbox becomes unresponsive, or a short press starts seeking.
 
-### 4. Open and test Bluetooth
+### 4. Test PictureFlow centre hold
+
+1. Ensure the Rockbox database is available and launch PictureFlow from
+   Shortcuts.
+2. Short-press centre and confirm normal album/select behaviour remains.
+3. Return to the cover view, then hold centre for at least one second.
+4. Require `PictureFlow Main Menu` to open.
+5. Confirm its Settings menu is reachable.
+6. Confirm `Rebuild Cache` and `Update Cache` are visible and reachable without
+   accidentally starting either operation.
+7. Back out of the menu and confirm PictureFlow remains usable.
+8. Exit PictureFlow normally and confirm Rockbox returns to Shortcuts.
+9. Confirm the V90 marker contains
+   `RockboxButton:center-long-press dispatched`.
+
+Stop if the centre hold selects an album, exits PictureFlow, toggles the
+display, opens the Rockbox root menu, or produces no action.
+
+### 5. Install and persist a theme through USB Storage
+
+Prepare one compatible theme containing a complete `.rockbox` directory.
+
+1. From Rockbox, enable USB Storage and connect the Y2 to the computer.
+2. Back up the existing `.rockbox` directory before copying anything.
+3. Merge the theme's complete `.rockbox` directory into the existing one. Do
+   not delete or replace the whole existing directory.
+4. Confirm the expected theme, WPS, font, icon, backdrop, and bitmap files are
+   present where supplied.
+5. Safely eject the Y2 in the computer's operating system.
+6. Disable USB Storage, unplug the cable, and require a clean return to
+   Rockbox at the full 480x360 framebuffer size.
+7. Open `Settings -> Theme Settings -> Browse Themes` and load the new theme.
+8. Confirm menus and Now Playing render correctly.
+9. Restart the Y2 and confirm the selected theme persists.
+10. Confirm existing music, settings, and bundled themes remain intact.
+
+Stop if the computer reports filesystem errors, Rockbox does not return,
+display scaling changes unexpectedly, theme assets are missing, or existing
+files are lost.
+
+### 6. Open and test Bluetooth
 
 1. Open `Settings -> Bluetooth Settings`.
 2. Confirm the Android Bluetooth screen opens instead of Rockbox remaining
@@ -221,7 +286,7 @@ Stop and preserve the SD-card debug files if the menu does nothing, the stock
 launcher appears, Rockbox immediately returns without showing Settings, or no
 launch marker is written.
 
-### 5. Regression checks
+### 7. Regression checks
 
 After the focused tests pass:
 
@@ -243,6 +308,10 @@ V90 can be considered for merging only after:
 - both forward and backward seek stop correctly on release;
 - short skip controls remain correct;
 - MacClassic and SNAZZ3 behave identically;
+- centre short press remains PictureFlow select and centre hold opens
+  `PictureFlow Main Menu`;
+- a complete theme installs through USB, loads, and persists without deleting
+  existing files;
 - Bluetooth Settings opens through a resolved Android intent and records useful
   success or failure diagnostics;
 - Bluetooth pairing, A2DP playback, reconnect, wired fallback, and AVRCP

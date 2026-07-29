@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the local-only V90 time/date and seek-control test package."""
+"""Build the local-only V90 feature test package."""
 
 from __future__ import annotations
 
@@ -124,6 +124,18 @@ def main() -> None:
                 "pure held-DPAD repeat events plus stop-seek mappings for "
                 "DPAD and media previous/next"
             ),
+            "pictureflow": (
+                "Y2 centre hold opens PictureFlow Main Menu while centre "
+                "short press retains normal selection"
+            ),
+            "bluetooth_settings": (
+                "resolved Android intent with Y2 vendor component fallbacks, "
+                "truthful failure UI, and microSD launch diagnostics"
+            ),
+            "manual_theme_install": (
+                "physical gate for merging a complete .rockbox theme tree "
+                "over USB storage and proving load plus reboot persistence"
+            ),
             "controls": {
                 "center": "Rockbox main menu",
                 "wheel": "Now Playing volume",
@@ -147,19 +159,28 @@ def main() -> None:
             "short previous and next still skip exactly once",
             "held previous and next seek and stop on release",
             "MacClassic and SNAZZ3 controls match",
+            "centre hold opens PictureFlow Main Menu",
+            "Bluetooth Settings opens and records the resolved route",
+            "Bluetooth pairing, A2DP, reconnect and wired fallback recorded",
+            "complete theme tree installs over USB and persists after reboot",
             "sleep, wake, playback and USB regression pass",
         ],
     }
     readme = (
-        "Y2 V90 - TIME/DATE AND SEEK CONTROLS - FULL TEST PACKAGE\n\n"
+        "Y2 V90 - LOCAL FEATURE TEST - FULL FLASH PACKAGE\n\n"
         "LOCAL PHYSICAL-TEST CANDIDATE. NOT A PUBLIC BETA.\n\n"
         "This package uses the physically accepted V88 firmware as its exact "
         "base and changes only system.img. V90 replaces V88's disabled time "
-        "setter with Android's restricted system clock API and repairs held "
-        "previous/next seek events in Rockbox.\n\n"
+        "setter with Android's restricted system clock API, repairs held "
+        "previous/next seek events, maps centre-hold to PictureFlow's own "
+        "menu, and replaces the silent Bluetooth shell launch with a "
+        "resolved Android intent plus Y2 fallbacks and diagnostics.\n\n"
         "Expected Now Playing controls: centre opens the Rockbox main menu; "
         "the wheel changes volume; short previous/next skips; held previous/"
         "next seeks; release stops seeking.\n\n"
+        "The physical gate also covers Bluetooth pairing/audio/reconnect and "
+        "manual installation of a complete .rockbox theme tree through USB "
+        "storage. These remain unproved until the test is completed.\n\n"
         "This is a complete 12-partition package because InnioasisUpdater "
         "1.1.2 invokes SP Flash Tool in format-download mode. Back up all "
         "internal files before flashing. Follow "

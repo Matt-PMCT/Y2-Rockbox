@@ -2,6 +2,38 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-30 - Physically Gate the Local V90 Feature Candidate
+
+Status: V90 reproduced and passed 20/20 offline checks; physical gate next;
+keep local until accepted
+
+- Flash only
+  `y2-v90-time-seek-controls-innioasis-full.zip` after verifying SHA-256
+  `E83FAA7A18FDBB94E35141F7C8EF46E05E43B63832773001C16CAE6E1A78BA28`.
+- Prove time and date save successfully, advance normally, and persist through
+  sleep/wake, full power-off, and a Stock boot.
+- Prove short Previous/Next still changes tracks once and held
+  Previous/Next seeks cleanly in both directions and stops on release.
+- Prove PictureFlow centre short press still selects and a one-second centre
+  hold opens `PictureFlow Main Menu`.
+- Install one complete compatible `.rockbox` theme tree over USB Storage,
+  load it, restart, and prove persistence without losing existing files.
+- Open Android Bluetooth Settings from Rockbox, preserve the resolved-route
+  markers, and test pairing, A2DP playback, reconnect, AVRCP, and wired
+  fallback.
+- Repeat playback, controls, sleep/wake, power, USB return, full-size display,
+  theme, stock boot, and normal-boot regressions.
+- Preserve the complete V90 microSD marker and snapshot files before another
+  flash.
+- If every gate passes, V90 may become the next beta candidate. Until then,
+  do not push the branch or publish the package.
+- Continue macOS updater/flasher compatibility as a separate workstream; it
+  must prove device detection, flash success, and stock recovery before
+  replacing the Windows test path.
+
+Handoff:
+`00_project_docs/Y2_V90_TIME_DATE_AND_SEEK_CONTROLS_TEST.md`
+
 ## 2026-07-29 - V88 Saved-Route Readback Passed; Finish Release Gates
 
 Status: V88 reproduced and passed 24/24 offline checks; defect-specific

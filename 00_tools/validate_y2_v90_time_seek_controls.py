@@ -88,6 +88,22 @@ def main() -> None:
         / "button-android.c"
     ).read_text()
     screens = (SOURCE / "apps" / "screens.c").read_text()
+    framebuffer = (
+        SOURCE / "android" / "src" / "org" / "rockbox"
+        / "RockboxFramebuffer.java"
+    ).read_text()
+    external_apps = (
+        SOURCE / "android" / "src" / "org" / "rockbox" / "Helper"
+        / "ExternalAppsManager.java"
+    ).read_text()
+    external_bridge = (
+        SOURCE / "firmware" / "target" / "hosted" / "android"
+        / "external-apps-android.c"
+    ).read_text()
+    main_menu = (SOURCE / "apps" / "menus" / "main_menu.c").read_text()
+    pictureflow_source = (
+        SOURCE / "apps" / "plugins" / "pictureflow" / "pictureflow.c"
+    ).read_text()
 
     check(
         "source_uses_restricted_android_clock_api",
@@ -107,7 +123,7 @@ def main() -> None:
     )
     check(
         "source_has_v90_distinct_marker",
-        'BUILD_VERSION = "90-test-time-seek"' in marker
+        'BUILD_VERSION = "90-test-feature-suite"' in marker
         and "y2_rockbox_v90_time_seek_controls_marker.txt" in marker,
         "local test build cannot be confused with V88",
     )
@@ -118,6 +134,29 @@ def main() -> None:
         and "BUTTON_DPAD_RIGHT|BUTTON_REPEAT" in keymap
         and "BUTTON_DPAD_LEFT|BUTTON_REPEAT" in keymap,
         "DPAD/media seek start and stop paths",
+    )
+    check(
+        "source_has_pictureflow_center_hold_menu",
+        "RockboxButton:center-long-press dispatched" in framebuffer
+        and "buttonHandlerRepeat(CENTER_KEYCODE)" in framebuffer
+        and "CONFIG_KEYPAD == ANDROID_PAD" in pictureflow_source
+        and (
+            "{PF_MENU,         BUTTON_DPAD_CENTER|BUTTON_REPEAT,"
+            " BUTTON_NONE}"
+        ) in pictureflow_source,
+        "delayed Y2 centre hold maps only to PictureFlow PF_MENU",
+    )
+    check(
+        "source_has_resolved_bluetooth_launcher",
+        "android_bluetooth_settings_launch()" in main_menu
+        and 'system("am start -a android.settings.BLUETOOTH_SETTINGS")'
+        not in main_menu
+        and "launchBluetoothSettings" in external_bridge
+        and "BluetoothSettings:resolved route=" in external_apps
+        and "BluetoothSettings:started route=" in external_apps
+        and "BluetoothSettings:failed all routes" in external_apps
+        and "Could not open Bluetooth settings" in main_menu,
+        "JNI/Java resolved-intent path with fallbacks, diagnostics and UI failure",
     )
 
     with zipfile.ZipFile(APK) as archive:
@@ -131,6 +170,11 @@ def main() -> None:
         b"RockboxTime:request",
         b"RockboxTime:result",
         b"RockboxButton:repeat-start",
+        b"RockboxButton:center-long-press dispatched",
+        b"BluetoothSettings:request source=rockbox-settings-menu",
+        b"BluetoothSettings:resolved route=",
+        b"BluetoothSettings:started route=",
+        b"BluetoothSettings:failed all routes",
     )
     check(
         "apk_crc_and_java_tokens",
@@ -145,15 +189,33 @@ def main() -> None:
     check(
         "apk_contains_native_time_feedback",
         b"Time and date saved" in rockbox_so
-        and b"Time/date not saved" in rockbox_so,
+        and b"Time/date not saved" in rockbox_so
+        and b"Could not open Bluetooth settings" in rockbox_so
+        and b"am start -a android.settings.BLUETOOTH_SETTINGS"
+        not in rockbox_so,
         sha256_bytes(rockbox_so),
     )
     with zipfile.ZipFile(io.BytesIO(resources)) as resource_zip:
         snazz = resource_zip.read(".rockbox/wps/SNAZZ3.wps")
+        pictureflow = resource_zip.read(
+            ".rockbox/rocks/demos/pictureflow.rock")
     check(
         "snazz3_has_no_touch_control_override",
         b"%T" not in snazz and b"seeking_icon.bmp" in snazz,
         "SNAZZ3 is visual and contains a seeking indicator",
+    )
+    with zipfile.ZipFile(STABLE_APK) as stable_archive:
+        stable_resources = stable_archive.read("lib/armeabi/libmisc.so")
+    with zipfile.ZipFile(io.BytesIO(stable_resources)) as stable_resource_zip:
+        stable_pictureflow = stable_resource_zip.read(
+            ".rockbox/rocks/demos/pictureflow.rock")
+    check(
+        "apk_contains_rebuilt_pictureflow_plugin",
+        pictureflow != stable_pictureflow,
+        {
+            "stable_sha256": sha256_bytes(stable_pictureflow),
+            "v90_sha256": sha256_bytes(pictureflow),
+        },
     )
 
     old_native = native_payloads(STABLE_APK)
@@ -266,7 +328,7 @@ def main() -> None:
     passed = sum(item["passed"] for item in checks.values())
     total = len(checks)
     report = {
-        "candidate": "V90 time/date and seek controls",
+        "candidate": "V90 local feature test",
         "status": "pass" if passed == total else "fail",
         "passed": passed,
         "total": total,

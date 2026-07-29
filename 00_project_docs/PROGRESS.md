@@ -2,6 +2,43 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-30 - V90 Local Feature Candidate Built and Reproduced
+
+Status: local-only V90 full package built; 20/20 offline checks passed;
+physical flash and feature gate required
+
+- Kept the physically accepted V88 package as the exact firmware base and
+  changed only `system.img`.
+- Added Android `SET_TIME`/`AlarmManager` time and date saving with truthful
+  UI status and microSD diagnostics.
+- Added held Previous/Next seeking and stop-on-release while retaining normal
+  short track changes.
+- Added the Y2-specific PictureFlow centre-hold route to
+  `PictureFlow Main Menu` without changing short centre selection.
+- Replaced the silent Bluetooth Settings shell command with a JNI/Java
+  resolved-intent launcher, vendor component fallbacks, failure UI, and
+  detailed SD-card markers.
+- Expanded the physical gate to cover complete `.rockbox` theme installation
+  over USB Storage, theme loading, and restart persistence.
+- The first expanded validation run caught that the inherited packaging
+  wrapper had compiled but not packaged the new PictureFlow plugin. The wrapper
+  now injects only the freshly built plugin into the APK's nested resource ZIP.
+- The corrected APK, `system.img`, and complete updater ZIP reproduced
+  byte-for-byte across two full build cycles.
+- Final complete package:
+  `build-intermediates/y2-v90-time-seek-controls-innioasis-full.zip`,
+  366,777,802 bytes, SHA-256
+  `E83FAA7A18FDBB94E35141F7C8EF46E05E43B63832773001C16CAE6E1A78BA28`.
+- APK SHA-256:
+  `18AE2F0A4806F27A2D02F5BF4B50D5C5BFAAE253D44E5681A8CBF02368F83AA6`.
+- `system.img` SHA-256:
+  `72D311321E04F8E06F623FBC7405D926749C6BB431A5204838924AC3250931E1`.
+- V90 remains local and must not be pushed or released until the complete
+  physical checklist passes.
+
+Handoff:
+`00_project_docs/Y2_V90_TIME_DATE_AND_SEEK_CONTROLS_TEST.md`
+
 # 2026-07-29 - V88 Saved-Route Readback Physically Passed
 
 Status: V88 defect-specific physical gate passed; full release regression and

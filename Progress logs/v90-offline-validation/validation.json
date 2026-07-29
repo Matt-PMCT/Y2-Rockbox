@@ -1,15 +1,15 @@
 {
-  "candidate": "V90 time/date and seek controls",
+  "candidate": "V90 local feature test",
   "status": "pass",
-  "passed": 17,
-  "total": 17,
+  "passed": 20,
+  "total": 20,
   "apk": {
     "path": "E:\\Y2 RockBox\\tmp\\y2-time-seek-controls\\build-intermediates\\rockbox-android-y2-v90-time-seek-controls\\rockbox-y2-v90-time-seek-controls.apk",
-    "sha256": "F4CBD8364B99984A92326319D3DEF78DDAA59A3201A3E22E71F13DCFCD9DCE9F"
+    "sha256": "18AE2F0A4806F27A2D02F5BF4B50D5C5BFAAE253D44E5681A8CBF02368F83AA6"
   },
   "package": {
     "path": "E:\\Y2 RockBox\\tmp\\y2-time-seek-controls\\build-intermediates\\y2-v90-time-seek-controls-innioasis-full.zip",
-    "sha256": "EE892BBDFBB365C92C6D5D9AAF6314DBBE65133C99AC04735F733B1D29F2422C"
+    "sha256": "E83FAA7A18FDBB94E35141F7C8EF46E05E43B63832773001C16CAE6E1A78BA28"
   },
   "checks": {
     "source_uses_restricted_android_clock_api": {
@@ -28,11 +28,19 @@
       "passed": true,
       "detail": "DPAD/media seek start and stop paths"
     },
+    "source_has_pictureflow_center_hold_menu": {
+      "passed": true,
+      "detail": "delayed Y2 centre hold maps only to PictureFlow PF_MENU"
+    },
+    "source_has_resolved_bluetooth_launcher": {
+      "passed": true,
+      "detail": "JNI/Java resolved-intent path with fallbacks, diagnostics and UI failure"
+    },
     "apk_crc_and_java_tokens": {
       "passed": true,
       "detail": {
         "crc": null,
-        "required_tokens": 4
+        "required_tokens": 9
       }
     },
     "apk_requests_set_time": {
@@ -41,11 +49,18 @@
     },
     "apk_contains_native_time_feedback": {
       "passed": true,
-      "detail": "DE3A863C10CC54F4C541DE886C99DE1BB8A617E7935E89EA75F27DC44EE40201"
+      "detail": "5916047205786A030624121A5D20B508FBB32CA62EA80F72B8CE9CDD9963B97B"
     },
     "snazz3_has_no_touch_control_override": {
       "passed": true,
       "detail": "SNAZZ3 is visual and contains a seeking indicator"
+    },
+    "apk_contains_rebuilt_pictureflow_plugin": {
+      "passed": true,
+      "detail": {
+        "stable_sha256": "67DC0B56D0A96439EA11AF047BFBEB201CF65C77D42099D03B0250D453354987",
+        "v90_sha256": "18668AFCA2B3F6701765E48BBDEED9D8DA74317A19BA42DE0F2A8E5DD41FA7C5"
+      }
     },
     "only_core_and_resource_native_payloads_changed": {
       "passed": true,
@@ -56,11 +71,11 @@
     },
     "system_contains_exact_test_apk": {
       "passed": true,
-      "detail": "F4CBD8364B99984A92326319D3DEF78DDAA59A3201A3E22E71F13DCFCD9DCE9F"
+      "detail": "18AE2F0A4806F27A2D02F5BF4B50D5C5BFAAE253D44E5681A8CBF02368F83AA6"
     },
     "system_filesystem_clean": {
       "passed": true,
-      "detail": "/mnt/e/Y2_RockBox/tmp/y2-time-seek-controls/build-intermediates/y2-rockbox-system-prototype-v90-time-seek-controls/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134972/209920 blocks"
+      "detail": "/mnt/e/Y2_RockBox/tmp/y2-time-seek-controls/build-intermediates/y2-rockbox-system-prototype-v90-time-seek-controls/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134962/209920 blocks"
     },
     "full_package_crc_unique_exact_members": {
       "passed": true,
@@ -77,7 +92,7 @@
     },
     "package_system_is_exact_v90_system": {
       "passed": true,
-      "detail": "B29D70B48BB6F3DA4CAAAA1B06F4A85F008DC2767E6B0DDFE6030F655CD8AF5E"
+      "detail": "72D311321E04F8E06F623FBC7405D926749C6BB431A5204838924AC3250931E1"
     },
     "full_stock_scatter_selects_all_12_images": {
       "passed": true,
