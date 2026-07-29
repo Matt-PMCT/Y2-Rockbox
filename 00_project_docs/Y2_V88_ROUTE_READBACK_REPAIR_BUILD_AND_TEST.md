@@ -8,7 +8,7 @@ Size: 366,781,486 bytes
 SHA-256: 40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE
 Offline validation: 24/24 passed
 Reproducibility: identical SHA-256 across two package builds
-Physical status: not yet approved
+Physical status: saved-route readback repair passed; release gates remain
 ```
 
 Additional payload hashes:
@@ -58,6 +58,43 @@ atomic save, exact reread, default Rockbox map, and button semantics remain
 unchanged. V88 reuses the exact V87 echo-only save broker that physically
 passed.
 
+## Physical result
+
+The returned 2026-07-29 microSD evidence passes the defect-specific V88 gate.
+It contains seven V88 route sessions, all with successful dispatch:
+
+| Map key | Effective route | Map source | Physical result |
+| --- | --- | --- | --- |
+| `no_button` | Rockbox | `built-in-defaults` | Expected first-post-flash default passed |
+| `volume_down` | Settings | `built-in-defaults` | Initial Boot Settings route passed |
+| `no_button` | Stock | `saved-settings` | Automatic post-save boot passed |
+| `no_button` | Stock | `saved-settings` | Repeated cold boot passed |
+| `volume_up` | Rockbox | `saved-settings` | Opposite-player route under saved Stock passed |
+| `volume_down` | Settings | `saved-settings` | Boot Settings remained reachable |
+| `no_button` | Rockbox | `saved-settings` | Automatic post-save boot passed |
+
+Stock request `31296` and Rockbox request `29938` each reached `received`,
+`verified`, `acknowledged status=ok`, and `reboot`. The saved maps were:
+
+```text
+no_button=stock volume_up=rockbox volume_down=settings
+no_button=rockbox volume_up=stock volume_down=settings
+```
+
+All seven route dispatch records report `Status: ok` and
+`dispatch=success`. The V88 application marker contains both corresponding
+`BootSettings:saved` events and no uncaught exception, rapid Rockbox failure,
+relaunch block, save timeout, or save failure. Both captured Rockbox snapshots
+reached `RockboxService:healthy-20s`.
+
+One first-post-flash Rockbox session used the designed single bounded retry
+after a readiness timeout and then dispatched successfully. The settings
+provider also emitted transient not-ready polling messages during startup
+before reaching `provider-query-ok`; both saves then completed normally.
+
+Tracked evidence summary:
+`Progress logs/v88-physical-route-readback-pass/evidence-summary.md`
+
 ## Build
 
 From PowerShell in the repository root:
@@ -89,6 +126,10 @@ configure the other routes.
 
 ## Short physical gate
 
+The saved Stock and saved Rockbox readback portions below have passed. Items
+not represented by the returned evidence remain open for release
+qualification.
+
 1. Back up the Y2 and verify the candidate SHA-256 exactly.
 2. Insert the diagnostic microSD into the powered-off Y2.
 3. Flash the complete V88 ZIP. Require `S_DONE(0)` and
@@ -116,8 +157,10 @@ formatting behavior. Do not retry by changing SP Flash Tool modes.
 
 ## Release gate remaining
 
-V88 is a physical-test candidate, not a public release. Public approval still
-requires the complete route matrix above, playback and power regressions,
-successful official-stock rollback, redistribution/licensing confirmation,
-release checksums, and the self-contained flasher/firmware asset set described
-in the repository README.
+V88's saved-route readback repair is physically accepted, but V88 is not yet a
+public release. The returned evidence does not prove the unchanged-Rockbox
+save, Volume-Up Stock after Rockbox is selected, or fixed both-volume fastboot
+route. Public approval also still requires playback, controls, sleep/wake,
+power, USB, SD and theme regressions, successful official-stock rollback,
+redistribution/licensing confirmation, release checksums, and the
+self-contained flasher/firmware asset set described in the repository README.

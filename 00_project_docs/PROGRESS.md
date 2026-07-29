@@ -2,6 +2,45 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-29 - V88 Saved-Route Readback Physically Passed
+
+Status: V88 defect-specific physical gate passed; full release regression and
+rollback gates remain
+
+- Copied seven V88 route sessions, the V88 root marker/snapshot, and current
+  route pointers from `D: (SD_CARD)` into the ignored local evidence store.
+  SHA-256 comparison covered 457 source files and 54,128,766 bytes with zero
+  mismatches.
+- The first post-flash no-button boot correctly used the built-in Rockbox
+  default. After that, all recorded mapped routes used
+  `route_map_source=saved-settings`.
+- Stock request `31296` was received, derived Volume-Up Rockbox, exactly
+  reread and verified, acknowledged `ok`, and rebooted. The automatic restart
+  and a second no-button boot both dispatched Stock from saved settings.
+- The saved-Stock map also routed Volume Up to Rockbox and kept Volume Down
+  mapped to Boot Settings.
+- Rockbox request `29938` was received, derived Volume-Up Stock, exactly
+  reread and verified, acknowledged `ok`, and rebooted. The automatic
+  no-button boot dispatched Rockbox from saved settings.
+- All seven V88 `08-route-dispatch.txt` files record `Status: ok` and
+  `dispatch=success`.
+- The V88 application marker contains both `BootSettings:saved` events, zero
+  uncaught exceptions, zero rapid Rockbox failures, zero relaunch blocks, and
+  no save timeout/failure.
+- Both Rockbox snapshots reached `RockboxService:healthy-20s` with internal
+  and removable storage readable and writable.
+- One first-post-flash route-shield readiness timeout took its designed
+  bounded retry and then completed a successful Rockbox dispatch and healthy
+  snapshot. Settings provider polling was transiently not ready during
+  startup, then reached `provider-query-ok` before both successful saves.
+- This closes the V87/V88 saved-map readback defect. Remaining release work is
+  the unchanged-choice save, the final opposite Volume-Up case, fixed
+  fastboot, full playback/power/USB/SD/theme regressions, official-stock
+  rollback, and release/licensing preparation.
+
+Evidence:
+`Progress logs/v88-physical-route-readback-pass/evidence-summary.md`
+
 # 2026-07-29 - V87 Save Passed; V88 Route Readback Repair Built
 
 Status: V87 physically rejected for saved-map readback; V88 built,

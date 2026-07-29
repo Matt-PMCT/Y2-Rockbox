@@ -2,35 +2,34 @@
 
 Newest updates go at the top of this file.
 
-## 2026-07-29 - Physically Gate V88 Saved-Route Readback
+## 2026-07-29 - V88 Saved-Route Readback Passed; Finish Release Gates
 
-Status: exact V87 readback cause found; V88 reproduced and passed 24/24
-offline checks; physical gate next
+Status: V88 reproduced and passed 24/24 offline checks; defect-specific
+physical gate passed; release qualification remains
 
-- Retire V87 as a physical candidate. Its save service passed, but its early
-  boot reader retained the same unsupported `printf` command already proven
-  by V86.
-- Use only the complete V88 12-partition package with InnioasisUpdater after
-  its SHA-256 and offline gate are recorded.
-- First select Y2 Stock, save, and require the automatic restart itself to land
-  in Stock.
-- Then cold boot no-button Stock, Volume-Up Rockbox, and Volume-Down Boot
-  Settings.
-- Reverse the preference to Rockbox and require the automatic restart,
-  no-button Rockbox, and Volume-Up Stock.
-- Save the unchanged Rockbox choice and require the same verified,
-  acknowledged restart.
-- Confirm both volume buttons still enter the fixed fastboot safety route.
-- Inspect the returned V88 route summary and require
-  `route_map_source=saved-settings` for both normal-boot selections.
-- Repeat playback, controls, sleep/wake, power, USB, SD, and theme regressions,
-  then perform one successful official-stock rollback.
+- Accept the V88 repair for saved-map readback. Both Stock and Rockbox saves
+  were received, verified, acknowledged, and followed by a broker reboot.
+- Two no-button Stock sessions and the returned no-button Rockbox session
+  record `route_map_source=saved-settings` and successful dispatch.
+- Saved Stock also proved Volume-Up Rockbox, and Boot Settings remained
+  reachable after both configurations.
+- The V88 marker contains no crash, rapid-failure, relaunch-block, or save
+  timeout/failure evidence. Both Rockbox snapshots reached the healthy
+  20-second milestone.
+- Preserve V88 as the current qualified firmware base; do not reopen the
+  V87/V88 `printf` readback defect without contradictory physical evidence.
+- Complete the still-unrecorded unchanged-Rockbox save, Volume-Up Stock under
+  the Rockbox map, and fixed both-volume fastboot checks.
+- Repeat playback, controls, sleep/wake, power, USB, SD, and theme regressions.
+- Perform one successful official-stock rollback.
 - Only after those gates pass should the project prepare the public
   self-contained flasher, complete firmware ZIP, checksums, release notes, and
   licensing/redistribution decision.
 
-Handoff:
-`00_project_docs/Y2_V88_ROUTE_READBACK_REPAIR_BUILD_AND_TEST.md`
+Evidence and handoff:
+
+- `Progress logs/v88-physical-route-readback-pass/evidence-summary.md`
+- `00_project_docs/Y2_V88_ROUTE_READBACK_REPAIR_BUILD_AND_TEST.md`
 
 ## 2026-07-29 - Physically Gate V85 Simple Boot Choice
 

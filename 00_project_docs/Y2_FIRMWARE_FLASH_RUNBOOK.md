@@ -6,13 +6,12 @@ Date: 2026-07-29
 
 Use the Y1-style install method on the Y2, but with a Y2-specific package based on the official Y2 3.1.7 firmware.
 
-The active physical-test candidate is V88. V87 physically saved and verified a
-Stock normal-boot selection, but the automatic restart still entered Rockbox.
-The returned evidence showed the early router selected built-in defaults.
-Offline inspection then found that all three early `read_kv()` paths retained
-`printf`, the same command V86 physically proved unavailable on this vendor
-shell. V88 replaces it with `echo` in boot and recovery while reusing V87's
-physically successful save broker.
+The active qualified firmware base is V88. Its saved-route readback repair has
+passed physically: saved Stock and saved Rockbox no-button boots recorded
+`route_map_source=saved-settings`, and both save transactions were verified,
+acknowledged, and followed by automatic reboot. Full regressions, the
+remaining route checks, and official-stock rollback are still required before
+public release.
 
 ```text
 ACTIVE CANDIDATE:
@@ -20,7 +19,7 @@ build-intermediates/y2-v88-route-readback-repair-innioasis-full.zip
 366,781,486 bytes
 SHA-256: 40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE
 Offline validation: 24/24 passed; package rebuilt byte-for-byte
-Physical status: route matrix required; not release-approved
+Physical status: saved-route readback passed; regressions/rollback remain
 ```
 
 The definitive instructions are in

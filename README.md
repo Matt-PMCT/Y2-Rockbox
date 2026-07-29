@@ -30,12 +30,12 @@ from a different MediaTek device.
 
 ## Current release status
 
-V88 is the current candidate. V87 physically proved that Boot Settings could
-save, verify, acknowledge, and restart with Stock selected. The restart still
-entered Rockbox because the independent early boot readers retained `printf`,
-the same vendor-shell command V86 had already proved unavailable. V88 replaces
-it with `echo` in the route, route-guard, and USB-guard readers while retaining
-the minimal Boot Settings UI and V87's physically successful save broker.
+V88 is the current qualified firmware base. Its saved-route readback repair
+has passed physically: both Stock and Rockbox choices were saved, verified,
+acknowledged and rebooted, and the returned no-button boots used
+`route_map_source=saved-settings`. Repeated saved-Stock boots, saved-Stock
+Volume-Up Rockbox, and saved-Rockbox no-button boot all dispatched
+successfully. The full release regression and rollback gates remain open.
 
 ```text
 Rejected: y2-v84-required-three-partition-update.zip
@@ -49,13 +49,16 @@ Reason: Save passed; early route-map reader still used unavailable printf
 Candidate: y2-v88-route-readback-repair-innioasis-full.zip
 SHA-256: 40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE
 Offline validation: 24/24 checks; byte-for-byte package reproduction passed
-Physical flash/save/route/rollback validation: REQUIRED before public release
+Physical saved-route readback: PASSED
+Physical regressions/fastboot/rollback: REQUIRED before public release
 ```
 
 V82, V83, V84's compatibility-gated UI, and the selective V84 ZIP are
 rejected. V85 and V86 flashed successfully but failed their physical save
 gates. The current build/test handoff is
 [Y2_V88_ROUTE_READBACK_REPAIR_BUILD_AND_TEST.md](00_project_docs/Y2_V88_ROUTE_READBACK_REPAIR_BUILD_AND_TEST.md).
+The physical evidence result is recorded in
+[v88-physical-route-readback-pass](Progress%20logs/v88-physical-route-readback-pass/evidence-summary.md).
 
 ## Back up before flashing
 
