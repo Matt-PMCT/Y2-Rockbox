@@ -2,6 +2,30 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-31 - V92 BROM Timeout Isolated; V92R1 Retry Prepared
+
+Status: first V92 attempt wrote nothing because USB/BROM detection timed out;
+rebuilt package and fresh-extraction V92R1 retry prepared locally
+
+- Confirmed SP Flash Tool loaded the scatter and all 12 ROM entries before
+  failing at `SearchUSBPortPool` with `S_TIMEOUT(1042)`.
+- Confirmed no format or download operation began.
+- Verified all 15 extracted members against the V92 ZIP byte-for-byte with
+  zero mismatches.
+- Confirmed V91 and V92 use identical transport-critical files and differ only
+  in the intended V92 `system.img`.
+- Rebuilt V92 from source and reran the focused validator: 21/21 checks passed.
+- The rebuilt ZIP reproduced at 417,691,031 bytes and SHA-256
+  `D9012A58A2E687F33C62DE36110CDEDC116F1A350AB98E6B3A64A4A97653A1C8`.
+- Prepared the byte-identical local test package
+  `y2-v92r1-runtime-repair-innioasis-full.zip`; its new filename forces a
+  fresh extraction directory and removes stale extraction as a retry variable.
+- V92R1 remains local and untested. No device write, push, or release upload
+  was performed.
+
+Handoff:
+`00_project_docs/Y2_V92_RUNTIME_REPAIR_BUILD_AND_TEST.md`
+
 # 2026-07-31 - V91 Native Packaging Failure Found; V92 Built
 
 Status: V91 physically rejected for all requested runtime controls; local-only

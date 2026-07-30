@@ -1,8 +1,9 @@
 # Y2 V92 Runtime Repair Build and Physical Test
 
 Status: local-only V92 package built and byte-for-byte reproduced; 21/21
-focused offline checks passed; physical test required before any push or beta
-release
+focused offline checks passed; first connection attempt timed out before BROM
+and wrote nothing; V92R1 fresh-extraction retry prepared; physical test
+required before any push or beta release
 
 Final local artifacts:
 
@@ -23,6 +24,40 @@ The APK, system image, and complete package reproduced byte-for-byte. The
 package contains all 12 selected restore images, differs from the physically
 accepted V88 full package only at `system.img`, contains no sparse FILL
 chunks, and passes all five read-only filesystem check phases.
+
+## V92R1 Fresh-Extraction Retry
+
+The first V92 flashing attempt loaded the scatter and all 12 ROM entries, then
+failed while scanning for the MediaTek BROM USB port:
+
+```text
+SearchUSBPortPool failed!
+Connect BROM failed: S_TIMEOUT(1042)
+```
+
+No format or download operation began, so this was a connection timeout rather
+than a firmware write failure. Every one of the 15 ZIP members matched the
+reused extracted directory byte-for-byte. V91 and V92 also use identical
+scatter, preloader, boot, recovery, partition tables, LK, secro, logo, cache,
+and userdata files.
+
+The package was rebuilt from source and again produced the exact documented
+417,691,031-byte ZIP and SHA-256. A byte-identical copy is provided under the
+new physical-test filename:
+
+```text
+y2-v92r1-runtime-repair-innioasis-full.zip
+SHA-256 D9012A58A2E687F33C62DE36110CDEDC116F1A350AB98E6B3A64A4A97653A1C8
+```
+
+The new filename forces the local flashing wrapper to use a new
+`.y2-v92r1-runtime-repair-innioasis-full_extracted` directory. On the retry,
+require the wrapper to report `Extracting to` for that new directory rather
+than reusing the V92 directory. Fully power off and disconnect the Y2, start
+the flash command, then connect it when USB scanning begins. If detection
+still times out, keep the firmware unchanged and troubleshoot the USB cable,
+port, MediaTek preloader/BROM enumeration, and the previously proven
+cable-connected pinhole-reset sequence.
 
 ## Why V91 Failed
 

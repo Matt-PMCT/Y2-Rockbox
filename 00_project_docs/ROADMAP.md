@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-31 - Retry V92 as V92R1 After Pre-Write BROM Timeout
+
+Status: V92 payload integrity confirmed; first attempt never detected BROM and
+wrote nothing; V92R1 fresh-extraction retry is next
+
+- Flash only
+  `y2-v92r1-runtime-repair-innioasis-full.zip` after verifying SHA-256
+  `D9012A58A2E687F33C62DE36110CDEDC116F1A350AB98E6B3A64A4A97653A1C8`.
+- Require the wrapper to create the new
+  `.y2-v92r1-runtime-repair-innioasis-full_extracted` directory instead of
+  reusing the original V92 extraction.
+- Fully power off and disconnect the Y2 before starting. Connect it when SP
+  Flash Tool begins scanning for USB.
+- If detection fails, retry the proven cable-connected pinhole-reset sequence.
+  Do not rebuild or change firmware for another `S_TIMEOUT(1042)`.
+- After a successful flash, continue with the complete V92 physical gate below.
+
+Handoff:
+`00_project_docs/Y2_V92_RUNTIME_REPAIR_BUILD_AND_TEST.md`
+
 ## 2026-07-31 - Physically Gate V92 with the Correct Native Core
 
 Status: local-only V92 reproduced; 21/21 offline checks passed; physical gate
