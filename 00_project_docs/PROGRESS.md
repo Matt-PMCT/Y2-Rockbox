@@ -2,6 +2,42 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-31 - V91 Native Packaging Failure Found; V92 Built
+
+Status: V91 physically rejected for all requested runtime controls; local-only
+V92 built and byte-for-byte reproduced; 21/21 offline checks passed; physical
+gate required
+
+- Found that V91 placed its repaired `librockbox.so` in the APK but left the
+  old V88 `/system/lib/librockbox.so` in the firmware image.
+- Confirmed Android 4.4 loads the separate system copy and that the V91/V92
+  APK native core did not match the native core in the preliminary system
+  image.
+- Rebuilt the V92 system-image path to install and read back the exact APK
+  `librockbox.so`, with mode 0644 and the system-file SELinux label.
+- Retained the one-shot Android time/date save, complete held-seek event
+  sequence, resolved Bluetooth launcher, and immediate haptic preview.
+- Mapped centre press in Now Playing to play/pause instead of the Rockbox root
+  menu; the dedicated Menu key now owns the WPS menu action.
+- Added Wireless Settings and main Settings as final Bluetooth fallbacks.
+- Expanded haptic test durations so off and non-zero choices are physically
+  distinguishable and logged.
+- Rebuilt and reproduced the V92 APK; SHA-256
+  `D9E43F64244F6A945B340939C02B6B397114F7585C394BC9B6EC2BDBC5DEA8F4`.
+- Rebuilt and reproduced the no-FILL V92 `system.img`; SHA-256
+  `EDFE4DF645FB814596DC23B8C975BB39A7747BCC8275026EF4C02DE33EFACC45`.
+- Built and reproduced the complete 12-partition updater package, 417,691,031
+  bytes; SHA-256
+  `D9012A58A2E687F33C62DE36110CDEDC116F1A350AB98E6B3A64A4A97653A1C8`.
+- Focused validation passed 21/21 checks, including exact APK/system native
+  core equality, filesystem checks, no sparse FILL chunks, exact package
+  membership, and a system-only delta from V88.
+- V92 is local only. No repository push, release upload, or device write was
+  performed.
+
+Handoff:
+`00_project_docs/Y2_V92_RUNTIME_REPAIR_BUILD_AND_TEST.md`
+
 # 2026-07-30 - V90 Evidence Preserved; V91 Runtime Repairs Built
 
 Status: V90 rejected for four runtime features; SD evidence preserved and

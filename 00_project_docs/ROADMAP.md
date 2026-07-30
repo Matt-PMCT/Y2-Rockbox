@@ -2,6 +2,34 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-31 - Physically Gate V92 with the Correct Native Core
+
+Status: local-only V92 reproduced; 21/21 offline checks passed; physical gate
+next; do not push or release
+
+- Flash only
+  `y2-v92-runtime-repair-innioasis-full.zip` after verifying SHA-256
+  `D9012A58A2E687F33C62DE36110CDEDC116F1A350AB98E6B3A64A4A97653A1C8`.
+- Require `NativeCore:ready build=92 versionCode=92` in returned microSD
+  diagnostics before accepting any runtime result.
+- Prove centre press pauses/resumes Now Playing without opening the root menu,
+  and prove the dedicated Menu key still opens the WPS menu.
+- Prove short Previous/Next changes one track and held Previous/Next seeks in
+  both directions, stopping cleanly on release.
+- Prove time/date leaves the editor, reports success or failure without
+  freezing, advances, and persists through a full power cycle.
+- Prove Android Bluetooth Settings opens, then test pairing, A2DP playback,
+  reconnect, media controls, and wired fallback.
+- Prove 0 ms and 90 ms wheel haptic settings are observably different and
+  persist after restarting Rockbox.
+- Re-run normal boot, Volume-Up Stock, playback, controls, sleep/wake, USB
+  return, theme persistence, PictureFlow menu, and power-off regressions.
+- Preserve and inspect the complete V92 SD diagnostics before deciding whether
+  to push a new beta.
+
+Handoff:
+`00_project_docs/Y2_V92_RUNTIME_REPAIR_BUILD_AND_TEST.md`
+
 ## 2026-07-30 - Build and Physically Gate V91 Runtime Fixes
 
 Status: local-only V91 built and reproduced; 17/17 offline checks passed;
