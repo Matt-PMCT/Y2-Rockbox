@@ -2,6 +2,34 @@
 
 Newest updates go at the top of this file.
 
+## 2026-07-30 - Build and Physically Gate V91 Runtime Fixes
+
+Status: local-only V91 built and reproduced; 17/17 offline checks passed;
+physical gate next; do not push or release
+
+- Preserve V90 as rejected evidence for time/date save, seeking, Bluetooth
+  launch, and haptic-setting application.
+- Require `NativeCore:ready build=91 versionCode=91` in the next returned SD
+  log before judging the native repairs.
+- Prove short Previous/Next changes one track and held Previous/Next seeks in
+  both directions, stopping cleanly on release.
+- Prove time/date exits the editor, writes once, advances, and persists after
+  power-off/reboot without a forced shutdown.
+- Prove Bluetooth Settings opens Android settings or preserve the complete
+  resolved-route failure markers.
+- Prove 0 ms and 50 ms haptic settings are observably different and persist
+  after restart.
+- Re-run the accepted boot, Stock fallback, playback, controls, sleep/wake,
+  USB return, theme, PictureFlow menu, and power-off regressions.
+- Keep V91 local until every physical gate passes. Only then consider another
+  beta release.
+- Flash only
+  `y2-v91-runtime-fixes-innioasis-full.zip` after verifying SHA-256
+  `9638B76FC8F6796E9856C76CD295D1FEF4B25424B1CBAE647C9E175ED591511B`.
+
+Handoff:
+`00_project_docs/Y2_V91_RUNTIME_FIXES_BUILD_AND_TEST.md`
+
 ## 2026-07-30 - Physically Gate the Local V90 Feature Candidate
 
 Status: V90 reproduced and passed 20/20 offline checks; physical gate next;

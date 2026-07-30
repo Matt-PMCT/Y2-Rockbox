@@ -124,6 +124,11 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 !00_tools/build_y2_rockbox_v88_system.sh
 !00_tools/build_y2_v88_innioasis_updater_full.py
 !00_tools/validate_y2_v88_route_readback_repair.py
+!00_tools/prepare_y2_v91_local_baselines.sh
+!00_tools/build_rockbox_y2_v91_runtime_fixes_wsl.sh
+!00_tools/build_y2_rockbox_v91_system.sh
+!00_tools/build_y2_v91_innioasis_updater_full.py
+!00_tools/validate_y2_v91_runtime_fixes.py
 13_external_tools/
 hwparam.json
 

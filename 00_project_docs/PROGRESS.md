@@ -2,6 +2,42 @@
 
 Newest updates go at the top of this file.
 
+# 2026-07-30 - V90 Evidence Preserved; V91 Runtime Repairs Built
+
+Status: V90 rejected for four runtime features; SD evidence preserved and
+ejected; local-only V91 built and reproduced; physical gate required
+
+- Copied eight V90 marker/snapshot files (564,894 bytes) into
+  `evidence/v90-physical-four-feature-failures-20260730`; all copied-file
+  SHA-256 hashes matched.
+- Ejected the SD media and confirmed it was offline before starting V91 work.
+- Found held key markers for Previous/Next but no time, Bluetooth, or haptic
+  handler markers.
+- Reworked Previous/Next into a complete press/repeat/release sequence so
+  Rockbox can distinguish short skip from held seek.
+- Reworked time/date to save exactly once after leaving the complete editor,
+  through the existing service instance, rather than when leaving each field.
+- Retained the resolved Bluetooth launcher and added a V91 native-core marker
+  to prove the new native bridge is the code actually running.
+- Corrected the haptic default choice, made durations deterministic, added
+  immediate setting preview, and added exact duration diagnostics.
+- Bumped APK version code to 91 to force native-library refresh.
+- Built and byte-for-byte reproduced the V91 APK:
+  SHA-256
+  `7A57607D2D7A8AF21EE31A2A3F2D7F17270593334A806523879CC5582EF18712`.
+- Built the no-FILL V91 `system.img`; SHA-256
+  `A3E40B19C45E656DB82D07E2EF5E8B753DF710513C06B18B89AE7FA44EF014DF`.
+- Built and byte-for-byte reproduced the complete 12-partition Innioasis
+  updater package, 417,690,659 bytes; SHA-256
+  `9638B76FC8F6796E9856C76CD295D1FEF4B25424B1CBAE647C9E175ED591511B`.
+- Focused offline validation passed 17/17 checks. The package differs from the
+  physically accepted V88 base only at `system.img`.
+- V91 is local only and requires the complete physical gate before any push or
+  beta release.
+
+Handoff:
+`00_project_docs/Y2_V91_RUNTIME_FIXES_BUILD_AND_TEST.md`
+
 # 2026-07-30 - V90 Local Feature Candidate Built and Reproduced
 
 Status: local-only V90 full package built; 20/20 offline checks passed;
