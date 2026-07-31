@@ -2,6 +2,25 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-01 - Physically Gate V93 Runtime Fixes
+
+Status: local-only V93 built; 21/21 focused offline checks pass; physical test
+is next
+
+- Flash `y2-v93-runtime-fixes-innioasis-full.zip` only after verifying SHA-256
+  `8AB054B19B9D2C3B9E4EE0E8A6C291EC7BA6DBF307C2E60B46B34EB2C3F810AF`.
+- Prove the repaired JNI time bridge reaches Java, saves the requested clock,
+  and persists after full power-off.
+- Prove paired A2DP headphones receive Rockbox playback after returning from
+  Android Settings, including disconnect/reconnect.
+- Prove `0 ms` and a non-zero wheel haptic setting differ and persist.
+- Recheck Centre/Menu, short skip, held seek/release, normal and Stock boot,
+  playback, sleep/wake, USB Storage return, themes, and power-off.
+- Recover and inspect the complete V93 SD marker before accepting, pushing, or
+  publishing the build.
+
+See: `00_project_docs/Y2_V93_RUNTIME_FIXES_BUILD_AND_TEST.md`
+
 ## 2026-07-31 - Retry V92 as V92R1 After Pre-Write BROM Timeout
 
 Status: V92 payload integrity confirmed; first attempt never detected BROM and

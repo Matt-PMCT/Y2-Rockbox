@@ -2,6 +2,32 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-01 - V93 Runtime Fixes Built Locally
+
+Status: local-only V93 physical-test candidate built; 21/21 focused offline
+checks pass; no device write, push, or release upload performed
+
+- Preserved V92R1 physical evidence showing working seeking and Bluetooth
+  pairing, but failed time saving, Bluetooth audio routing, and haptic setting
+  propagation.
+- Repaired the time setter's JNI lifetime/thread handling and added stage logs
+  from native entry through Android permission, request, and readback.
+- Added Android A2DP state detection, media-route restoration, active
+  `AudioTrack` refresh, and before/after route diagnostics.
+- Repaired haptic preview JNI usage, explicitly propagated the selected index,
+  and separated setting-preview markers from normal wheel markers.
+- Retained V92's seek, Centre/Menu, PictureFlow, boot, USB, theme, and Stock
+  behavior.
+- Built the complete 12-partition Innioasis package from the accepted V88
+  base. Only `system.img` differs.
+- Final package SHA-256:
+  `8AB054B19B9D2C3B9E4EE0E8A6C291EC7BA6DBF307C2E60B46B34EB2C3F810AF`.
+
+Next: flash and run the focused V93 physical gate, then return the microSD
+marker before any push or beta release.
+
+See: `00_project_docs/Y2_V93_RUNTIME_FIXES_BUILD_AND_TEST.md`
+
 # 2026-07-31 - V92 BROM Timeout Isolated; V92R1 Retry Prepared
 
 Status: first V92 attempt wrote nothing because USB/BROM detection timed out;

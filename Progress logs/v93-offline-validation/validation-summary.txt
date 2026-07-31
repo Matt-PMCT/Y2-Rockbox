@@ -1,0 +1,25 @@
+# V93 Offline Validation
+
+Result: **21/21 checks passed**
+
+- [x] `source_has_v93_identity_and_version`: versionCode 93 plus Java/native runtime identity
+- [x] `source_time_saves_once_through_service`: single post-editor JNI save with permission/result/readback logging
+- [x] `source_seek_has_complete_sequence`: press/repeat/release plus separate short-skip and stop-seek mappings
+- [x] `source_centre_press_no_longer_opens_root_menu`: centre toggles playback; the dedicated menu key owns the WPS menu
+- [x] `source_haptic_setting_is_previewed_bounded_and_distinct`: 0 ms off plus clearly separated bounded previews and diagnostics
+- [x] `source_bluetooth_settings_and_a2dp_route_repair`: settings launcher plus A2DP state detection and media-route refresh
+- [x] `system_builder_installs_and_reads_back_native_core`: V93 replaces the Android 4.4 system-loaded librockbox.so
+- [x] `apk_crc_and_v93_java_tokens`: {'crc': None, 'tokens': 6}
+- [x] `apk_manifest_has_time_and_audio_route_permissions`: binary manifest contains clock, Bluetooth and audio-route permissions
+- [x] `apk_has_v93_native_feature_tokens`: DCC5E739E45FAE2DDAAA6AD10B108CBD67DB35EA91D1590F93D0D9AD7B0E2F75
+- [x] `apk_keeps_pictureflow_menu_repair`: {'v93': '18668AFCA2B3F6701765E48BBDEED9D8DA74317A19BA42DE0F2A8E5DD41FA7C5', 'stable': '67DC0B56D0A96439EA11AF047BFBEB201CF65C77D42099D03B0250D453354987'}
+- [x] `only_core_and_resource_native_payloads_changed`: ['lib/armeabi/libmisc.so', 'lib/armeabi/librockbox.so']
+- [x] `system_contains_exact_v93_apk`: F6DAD7449CB955414F3A8DFE72D3D33D1DDD7871643AF64CB028D3B0D527B879
+- [x] `system_contains_exact_v93_resource_library`: EAD04F07901299DF5679B9D63A8236EDEDA02216E03793072EAFCCB611F23180
+- [x] `system_contains_exact_v93_native_core`: {'system': 'DCC5E739E45FAE2DDAAA6AD10B108CBD67DB35EA91D1590F93D0D9AD7B0E2F75', 'apk': 'DCC5E739E45FAE2DDAAA6AD10B108CBD67DB35EA91D1590F93D0D9AD7B0E2F75'}
+- [x] `system_filesystem_passes_read_only_check`: /mnt/e/Y2_RockBox/14_test_builds/DEBUG_FILES/tmp_from_root_20260730/y2-v93-runtime-fixes/build-intermediates/y2-rockbox-system-prototype-v93-runtime-fixes/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134963/209920 blocks
+- [x] `system_sparse_image_has_no_fill_chunks`: {'0xcac1': 137, '0xcac3': 62}
+- [x] `package_crc_and_exact_members`: {'crc': None, 'members': 15}
+- [x] `only_system_changed_from_accepted_v88`: ['system.img']
+- [x] `package_contains_exact_v93_system`: 8358189261495AE7A84A8103DDD018D797B7F28829478BEA17C599C84C022527
+- [x] `shell_build_scripts_parse`: {'prepare_y2_v92_local_baselines.sh': 0, 'build_rockbox_y2_v93_runtime_fixes_wsl.sh': 0, 'build_y2_rockbox_v93_system.sh': 0}
