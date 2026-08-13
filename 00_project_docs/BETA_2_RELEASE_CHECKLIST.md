@@ -30,6 +30,9 @@ test builds, not Beta 2 releases.
      overall: the frame remained static for about four seconds, and the later
      animation dimmed, glitched, restarted, and ran another 5–10 seconds before
      Rockbox. Beta 2 issue 1 remains open.
+   - v3 is an offline-passing focused candidate for the later animation-owner
+     and Rockbox-ready handoff defect. Its physical result is pending. The
+     pre-Android static-frame interval remains an explicitly open limitation.
 
 2. [ ] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold

@@ -171,6 +171,59 @@ boot animation, route shield, and Rockbox activity overlap, followed by a
 timeout-driven relaunch. v3 must use one continuous Android animation owner and
 retire it only after Rockbox's first native framebuffer is ready.
 
+## v3 — offline candidate ready; physical result pending
+
+v3 is built on the active `beta2/01-boot-feedback-presentation` branch. It
+preserves the physically accepted v2 preloader, LK patch, immediate haptic,
+first visible SPYCE frame, logo image, route-button behavior, user-data policy,
+and partition layout.
+
+The focused change addresses the later Android-to-Rockbox failure measured in
+the v2 SD logs:
+
+1. Start the Rockbox route shield as soon as the Android route service is
+   available, before storage readiness delays Rockbox itself.
+2. Load all 117 SPYCE frames rather than restarting a 39-frame subset.
+3. Enter the shield at the elapsed boot-animation phase, hold normal brightness,
+   and keep the display awake.
+4. Wait for Android boot completion and quiet writable storage before starting
+   Rockbox behind the shield.
+5. Remove the six-second timeout relaunch and fail-open path. One Rockbox
+   activity remains the owner while readiness is pending.
+6. Keep the animation shield until Rockbox reports its root menu ready, trigger
+   the destination-ready haptic, then release the shield after 120 ms.
+
+Focused-test artifact:
+
+`build-intermediates/beta2-01-boot-feedback-v3-focused-test.zip`
+
+SHA-256:
+
+`359BCABF54482B49004AF6239769F8E2FD769F3065E191A86BE7D09B5FBD374B`
+
+The package rebuild is byte-identical. Independent candidate validation passes
+9/9, and the dedicated hash-pinned guarded-writer support passes 9/9. The
+candidate changes only `boot.img`, `recovery.img`, and `system.img` from v2;
+the two ramdisk changes are limited to `sbin/y2v36route.sh`, and both kernels
+remain unchanged. No device was accessed during construction or validation.
+
+The guarded launcher is
+`../y2-rbox-toolchains/Launch Y2 Beta2 Boot V3 Guarded Flash.command`. It is
+locked to the package and manifest hashes, retains the accepted 12-partition
+single-process write order, performs no whole-user erase, suppresses protected
+auxiliary resets, and requires the exact physical confirmation
+`FLASH BOOT V3`.
+
+Known boundary: v2 evidence places LK completion at 1.524 s and Android's first
+animated frame at approximately 5.967 s. The repository has no Y2 LK/kernel
+display source from which to build a safe animator across that pre-Android
+interval. v3 therefore retains the immediate haptic and first visible frame,
+but the frame may remain static until Android animation starts. Eliminating
+that interval remains open and cannot be claimed from this candidate. The v3
+physical test is specifically required to determine whether the late dim,
+glitch, restart, and delayed Rockbox handoff have been removed without route or
+data regressions.
+
 ## Acceptance criteria
 
 - [ ] Backlight, first haptic, and the first visible animation frame begin as

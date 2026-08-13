@@ -2,6 +2,39 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-13 - Beta 2 Boot Feedback v3 Ready for Focused Physical Test
+
+Status: candidate 9/9 and guarded writer 9/9 offline pass; no device accessed
+
+- v3 remains on `beta2/01-boot-feedback-presentation` and preserves v2's
+  physically accepted immediate LK haptic/visible-frame behavior.
+- The Android route shield now starts at route-service readiness, carries all
+  117 SPYCE frames at the elapsed boot phase, holds normal brightness, and
+  remains visible until Rockbox reports its root menu ready.
+- Rockbox launch remains gated by Android boot completion and quiet writable
+  storage. The prior six-second timeout relaunch/fail-open path is removed, so
+  the late handoff has one Rockbox activity and one visible shield owner.
+- The destination-ready haptic remains tied to Rockbox root readiness; the
+  shield is released 120 ms later, within the requested one-second handoff.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v3-focused-test.zip`
+  (`362361680` bytes), SHA-256
+  `359BCABF54482B49004AF6239769F8E2FD769F3065E191A86BE7D09B5FBD374B`.
+- A second package build is byte-identical. Independent artifact validation
+  passes 9/9, and dedicated guarded-writer validation passes 9/9 without device
+  access or physical execution.
+- v3 changes only `boot.img`, `recovery.img`, and `system.img` from v2. The
+  preloader, LK, logo, route-button safety, partition layout, and user-data
+  policy remain unchanged.
+- Known boundary: the exact pre-Android animation goal cannot yet be met safely.
+  SD evidence shows Android's animator cannot submit its first frame until
+  approximately 5.967 s, and this repository lacks Y2 LK/kernel display source
+  for an early animator. v3 retains the immediate haptic and visible frame, but
+  that frame may remain static until Android begins animation.
+- The hash-pinned launcher is
+  `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V3 Guarded Flash.command` and
+  requires `FLASH BOOT V3` before any physical write.
+
 # 2026-08-13 - Beta 2 Boot Feedback v2 Physical Result
 
 Status: immediate feedback passed; continuous boot presentation failed
