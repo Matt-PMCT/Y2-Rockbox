@@ -38,10 +38,11 @@ test builds, not Beta 2 releases.
      continuous into the Rockbox root UI without the previously reported
      black/glitch/restart sequence. The first visible frame still remained
      static, and the screen dimmed while animation was running.
-   - v5 must use phase-matched LK -> early-kernel -> native-Android animation
-     ownership. LK-only animation would delay Linux, while Android init begins
-     too late to remove the static interval. Keep this item open until that
-     three-stage handoff and fixed-brightness release pass physically.
+   - v5 is ready for a focused physical test of the v4 dim and delayed final
+     handoff defects. It preserves the exact kernel and accepted LK path, adds a
+     no-brightness-override wake lock, and bounds root-ready release to a
+     dedicated one-second watcher. The first LK frame may still remain static;
+     keep this item open even if v5's focused gates pass.
 
 2. [ ] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold

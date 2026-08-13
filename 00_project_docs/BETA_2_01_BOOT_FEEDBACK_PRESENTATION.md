@@ -384,6 +384,66 @@ The dimming is a separate but coupled failure. v5 must hold the existing
 normal brightness from native animation ownership through the Rockbox-ready
 release, without reintroducing v3's application-window brightness ramp.
 
+## v5 — offline focused-test candidate ready
+
+Further work against the exact v4 boot image recovered its Linux 3.4.67
+payload and 54,669-symbol kallsyms map, including `mtkfb_probe`,
+`mtkfb_set_fb_lk`, `mtkfb_fb_lk_copy_size`, `DISP_UpdateScreen`, and the
+panel-specific DSI paths. It also established a hard safety boundary:
+
+- the compressed kernel embeds no `IKCONFIG` build configuration;
+- the exact Y2 vendor build tree is unavailable;
+- an LK worker cannot continue executing after LK transfers control to Linux;
+- modifying the decompressed kernel requires recompressing and replacing the
+  complete kernel payload, not a bounded in-place bootloader delta;
+- a new early display thread would need exact framebuffer lifetime, cache, DSI,
+  scheduler, and shutdown behavior through the inherited-framebuffer copy.
+
+That is not a recoverable, independently bounded physical-test change. v5 does
+not insert a guessed kernel hook and does not claim that the first LK frame now
+moves. Instead it fixes the two defects directly measured in the v4 SD capture
+while preserving the accepted boot chain byte-for-byte:
+
+1. Start the Rockbox Android coordinator at package/activity readiness. The
+   coordinator remains invisible and its existing 100 ms storage gate launches
+   Rockbox only when writable storage is actually available behind the native
+   animation.
+2. Acquire a `SCREEN_BRIGHT_WAKE_LOCK` with no window brightness override for
+   all three routes. This prevents Android's 30-second timeout from dimming the
+   native animation while preserving the existing normal brightness.
+3. Move native release detection into a dedicated one-second root watcher.
+   Rockbox's authenticated boot-ID readiness is no longer delayed by unrelated
+   broker, focus-repair, or diagnostic work in the main guard loop. Keep the
+   no-override wake lock through a 1.2-second release grace so the screen cannot
+   dim in the final native-animation-to-Rockbox handoff.
+4. Preserve v4's custom native-animation release property and its direct
+   handoff to Rockbox, plus Android's normal Stock/Boot Settings release rule.
+
+Focused-test artifact:
+
+`build-intermediates/beta2-01-boot-feedback-v5-focused-test.zip`
+
+SHA-256:
+
+`D357F22B7C2900DE98771D8FA5B85997998A37D287BF611152A5AC4B3D620D93`
+
+Two complete APK/system/package builds are byte-identical. Independent
+candidate validation passes 9/9 and guarded-writer validation passes 9/9. The
+package changes only `boot.img`, `recovery.img`, and `system.img` from v4; the
+preloader, LK, logo, boot/recovery kernels, native bootanimation binary,
+partition layout, and route mapping are immutable.
+
+The guarded launcher is
+`../y2-rbox-toolchains/Launch Y2 Beta2 Boot V5 Guarded Flash.command`. It is
+hash-pinned to the candidate and manifest, retains the accepted 12-partition
+single-process write order, performs no whole-user erase, suppresses protected
+auxiliary resets, and requires the exact confirmation `FLASH BOOT V5`.
+
+Physical acceptance for v5 is deliberately focused: prove the animation no
+longer dims and that the second haptic is followed by Rockbox root within one
+second, while confirming the three routes and both-volume safety. The early
+static-frame criterion remains open even if those v5 checks pass.
+
 ## Acceptance criteria
 
 - [ ] Backlight, first haptic, and the first visible animation frame begin as

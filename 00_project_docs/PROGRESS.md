@@ -2,6 +2,44 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-13 - Beta 2 Boot Feedback v5 Ready for Focused Physical Test
+
+Status: candidate 9/9 and guarded writer 9/9 offline pass; no device accessed
+
+- v5 keeps the physically proven v2/v4 LK startup haptic, backlight, and first
+  SPYCE frame byte-for-byte. The exact v4 kernel is also preserved in both
+  boot images with SHA-256
+  `B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D`.
+- The Rockbox coordinator starts at Android service readiness again, while its
+  app-owned 100 ms gate waits for writable storage behind the still-running
+  native animation. This removes the slow shell storage gate measured in v4.
+- The coordinator acquires a bright-screen wake lock for Rockbox, Stock, and
+  Boot Settings without setting a window brightness. Native animation remains
+  the only visible Android boot surface at the existing normal brightness.
+- A dedicated root release watcher polls the authenticated boot-ID-bound
+  Rockbox readiness signal once per second. Unrelated broker/repair work can no
+  longer delay the final animation release beyond the next watcher poll. The
+  no-override wake lock remains held for a 1.2-second handoff grace after root
+  readiness so the final transition cannot trigger Android's dim state.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v5-focused-test.zip`
+  (`362364093` bytes), SHA-256
+  `D357F22B7C2900DE98771D8FA5B85997998A37D287BF611152A5AC4B3D620D93`.
+- Two complete APK/system/package builds are byte-identical. Independent
+  candidate validation passes 9/9 and dedicated guarded-writer validation
+  passes 9/9 without device access or physical execution.
+- The package changes only `boot.img`, `recovery.img`, and `system.img` from
+  v4. Preloader, LK, logo, native bootanimation binary, route-button behavior,
+  partition layout, and user-data policy remain unchanged.
+- Exact kernel recovery found the MediaTek framebuffer/display symbols, but the
+  image embeds no build configuration and no exact matching build tree exists.
+  A compressed-kernel display hook cannot be validated to the same standard as
+  the accepted recovery path. v5 therefore does not claim to remove the early
+  static LK frame; physical testing targets the dim and final handoff defects.
+- The hash-pinned launcher is
+  `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V5 Guarded Flash.command` and
+  requires `FLASH BOOT V5` before any physical write.
+
 # 2026-08-13 - Beta 2 Boot Feedback v4 Physical Result and v5 Root Cause
 
 Status: v4 final handoff improved; issue remains open; v5 binary safety gate in progress

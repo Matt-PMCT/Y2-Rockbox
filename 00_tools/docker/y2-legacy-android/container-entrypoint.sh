@@ -269,6 +269,11 @@ build_beta2_boot_v4_apk() {
     bash "$ROOT/00_tools/build_rockbox_y2_beta2_boot_v4_wsl.sh"
 }
 
+build_beta2_boot_v5_apk() {
+    prepare_v99_build_tree
+    bash "$ROOT/00_tools/build_rockbox_y2_beta2_boot_v5_wsl.sh"
+}
+
 validate_v96_package() {
     preflight
     python3 "$ROOT/00_tools/validate_y2_v96_full_package.py"
@@ -326,6 +331,10 @@ case "${1:-preflight}" in
         preflight
         build_beta2_boot_v4_apk
         ;;
+    build-beta2-boot-v5-apk)
+        preflight
+        build_beta2_boot_v5_apk
+        ;;
     validate-v96-package)
         validate_v96_package
         ;;
@@ -333,7 +342,7 @@ case "${1:-preflight}" in
         exec bash
         ;;
     *)
-        echo "Usage: $0 {preflight|prepare|build-v93|build-v94|build-v95|build-v96-binaries|validate-v96-binaries|build-v96-package|validate-v96-package|build-v97-binaries|validate-v97-binaries|build-v97-package|build-v98-binaries|build-v99-binaries|build-beta2-boot-v4-apk|shell}" >&2
+        echo "Usage: $0 {preflight|prepare|build-v93|build-v94|build-v95|build-v96-binaries|validate-v96-binaries|build-v96-package|validate-v96-package|build-v97-binaries|validate-v97-binaries|build-v97-package|build-v98-binaries|build-v99-binaries|build-beta2-boot-v4-apk|build-beta2-boot-v5-apk|shell}" >&2
         exit 2
         ;;
 esac
