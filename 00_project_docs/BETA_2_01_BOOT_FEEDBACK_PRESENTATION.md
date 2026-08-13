@@ -261,6 +261,61 @@ until Rockbox root readiness, followed by a direct surface handoff at fixed
 brightness. The pre-Android static interval remains a separate LK-source
 constraint.
 
+## v4 — offline candidate ready; physical result pending
+
+v4 implements the native-owner design on the active
+`beta2/01-boot-feedback-presentation` branch:
+
+1. The native `bootanimation` binary now watches the same-length custom
+   property `y2.bootanim.rootready`, so Android's generic exit request cannot
+   destroy its SurfaceFlinger surface early.
+2. Rockbox starts behind the still-running native animation once primary
+   storage is mounted and writable; it no longer waits for the generic Android
+   boot-complete property.
+3. When the Rockbox root menu has actually been drawn, the existing second
+   haptic fires and the app publishes a current-boot-ID, Rockbox-only readiness
+   signal through the authenticated provider mailbox.
+4. The root route guard validates that signal and releases the native animation
+   within its next one-second poll. Stock and Boot Settings instead mirror
+   Android's normal animation-exit signal.
+5. The v3 Java cold-boot overlay and its full-brightness window request are no
+   longer created, removing the competing surface and brightness ramp observed
+   in the v3 logs.
+6. A 120-cycle fail-open prevents an unsuccessful Rockbox start from leaving
+   the native animation on screen indefinitely.
+
+The 38,312-byte native binary retains its exact size, executable mode,
+`root:shell` owner, and `u:object_r:bootanimation_exec:s0` label. Its only
+changed bytes are the 20 differing bytes between the equal-length property
+names. The package changes only `boot.img`, `recovery.img`, and `system.img`
+from v3; preloader, LK, logo, boot/recovery kernels, route-button mapping,
+partition layout, and user-data policy remain unchanged.
+
+Focused-test artifact:
+
+`build-intermediates/beta2-01-boot-feedback-v4-focused-test.zip`
+
+SHA-256:
+
+`E8CE2B5C7E0A4DDA6D5C773CA0318216156BEA58558C564CFA4F588D4B4FB59D`
+
+Two full APK/system/package builds are byte-identical. Independent artifact
+validation passes 11/11 and dedicated guarded-writer validation passes 9/9.
+No device was accessed and no physical execution started.
+
+The guarded launcher is
+`../y2-rbox-toolchains/Launch Y2 Beta2 Boot V4 Guarded Flash.command`. It is
+hash-pinned to this package, retains the accepted 12-partition single-process
+write order, performs no whole-user erase, suppresses protected auxiliary
+resets, and requires the exact confirmation `FLASH BOOT V4`.
+
+The known pre-Android limitation is unchanged: LK can display and haptically
+acknowledge its first frame immediately, but the repository has no Y2 LK/kernel
+display source from which to build a safe animator before Android's native
+animation service starts. v4's physical test therefore targets the later
+native-animation-to-Rockbox handoff while verifying that v2's immediate
+feedback remains intact.
+
 ## Acceptance criteria
 
 - [ ] Backlight, first haptic, and the first visible animation frame begin as

@@ -2,6 +2,41 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-13 - Beta 2 Boot Feedback v4 Ready for Focused Physical Test
+
+Status: candidate 11/11 and guarded writer 9/9 offline pass; no device accessed
+
+- v4 remains on `beta2/01-boot-feedback-presentation` and preserves v2's
+  physically accepted immediate LK haptic and first visible SPYCE frame.
+- The native boot-animation binary now watches `y2.bootanim.rootready` instead
+  of Android's generic exit property. Both names are 21 bytes, and the patched
+  binary retains its exact 38,312-byte size, executable mode, owner, and SELinux
+  label.
+- Rockbox launches behind the native animation as soon as writable primary
+  storage is ready. The generic Android boot-complete gate and v3 Java
+  cold-boot overlay are removed from this handoff.
+- Rockbox root readiness publishes an authenticated current-boot-ID signal and
+  triggers the second haptic. The root guard releases native animation on its
+  next poll; Stock and Boot Settings retain Android's normal release timing.
+- A 120-cycle fail-open prevents an indefinite animation if Rockbox cannot
+  reach its root menu.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v4-focused-test.zip`
+  (`362363668` bytes), SHA-256
+  `E8CE2B5C7E0A4DDA6D5C773CA0318216156BEA58558C564CFA4F588D4B4FB59D`.
+- Two complete APK/system/package builds are byte-identical. Independent
+  candidate validation passes 11/11 and dedicated guarded-writer validation
+  passes 9/9 without device access or physical execution.
+- The v4 package changes only `boot.img`, `recovery.img`, and `system.img` from
+  v3. Preloader, LK, logo, route-button behavior, partition layout, and user
+  data policy remain unchanged.
+- Known boundary: the static pre-Android first frame cannot be safely animated
+  without Y2 LK/kernel display source. The v4 physical gate targets the later
+  native-animation-to-Rockbox surface handoff.
+- The hash-pinned launcher is
+  `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V4 Guarded Flash.command` and
+  requires `FLASH BOOT V4` before any physical write.
+
 # 2026-08-13 - Beta 2 Boot Feedback v3 Physical Result
 
 Status: single Rockbox owner passed; complete boot presentation failed

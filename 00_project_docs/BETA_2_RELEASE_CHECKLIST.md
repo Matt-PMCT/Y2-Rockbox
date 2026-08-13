@@ -34,6 +34,10 @@ test builds, not Beta 2 releases.
      boot-animation-to-application-window transition still glitched. SD logs
      prove the old Rockbox timeout/relaunch was removed, but also prove an
      application overlay cannot own the display above native `bootanimation`.
+   - v4 is ready for focused physical testing: native `bootanimation` now stays
+     alive until a boot-ID-bound Rockbox root-ready signal; the competing Java
+     cold-boot overlay and brightness request are removed. Offline candidate
+     validation passes 11/11 and guarded-writer validation passes 9/9.
 
 2. [ ] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold
