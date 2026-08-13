@@ -2,6 +2,22 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-13 - Beta 2 Boot Feedback v2 Physical Result
+
+Status: immediate feedback passed; continuous boot presentation failed
+
+- The guarded flash completed with `STEP:DONE`, `PROGRESS:100`, verified MBR,
+  EBR1, and EBR2, and skipped the already-matching preloader.
+- On the no-button cold boot, the first haptic and visible SPYCE frame appeared
+  together. This removes V99's approximately four-second backlight-only period.
+- The visible frame remained static for approximately four seconds before the
+  Android animation started.
+- After approximately 20 seconds the animation dimmed, glitched, and restarted;
+  a later haptic coincided with another dim transition. Animation then ran for
+  another approximately 5–10 seconds before reaching the Rockbox root UI.
+- v2 therefore fails issue 01 overall. v3 must preserve immediate LK feedback
+  while fixing continuous animation and the late Android-to-Rockbox handoff.
+
 # 2026-08-13 - Beta 2 Boot Feedback v2 Ready for Focused Physical Test
 
 Status: 29/29 independent offline checks pass; no device write performed

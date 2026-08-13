@@ -26,8 +26,10 @@ test builds, not Beta 2 releases.
    - Verify no-button Rockbox, Volume-Up Stock, and Volume-Down Boot Settings.
    - V99 fails: the backlight appears about four seconds before the haptic and
      animation.
-   - v2 focused candidate passes 29/29 offline checks and awaits physical
-     testing; Beta 2 issue 1 remains open until every route passes.
+   - v2 passed immediate coordinated haptic/visible-frame feedback, but failed
+     overall: the frame remained static for about four seconds, and the later
+     animation dimmed, glitched, restarted, and ran another 5–10 seconds before
+     Rockbox. Beta 2 issue 1 remains open.
 
 2. [ ] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold
@@ -129,6 +131,9 @@ move them into Beta 2 or mark them complete without an explicit scope decision.
 - [x] V99 normal boot reached the Rockbox root UI with MacClassic-Dark retained.
 - [x] V99 deterministic offline candidate gates passed: runtime/package `9/9`,
   guarded writer `7/7`, and execution wrapper/launcher `7/7`.
+- [x] Boot-feedback v2 guarded flash completed with `STEP:DONE`,
+  `PROGRESS:100`, and verified partition tables; immediate haptic and visible
+  SPYCE feedback began together on the no-button cold boot.
 
 ## Beta 2 approval
 

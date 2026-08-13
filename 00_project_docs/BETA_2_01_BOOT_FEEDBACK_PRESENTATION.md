@@ -71,7 +71,7 @@ The v2 candidate must not be built for physical use until exact binary
 preimages, patch offsets, control-flow targets, and rollback hashes pass an
 offline validator. Any uncertain LK modification remains analysis-only.
 
-## v2 — offline focused-test candidate ready
+## v2 — physical result: partial pass, failed overall
 
 The SD evidence and exact V88/V99 LK disassembly corrected a critical earlier
 assumption:
@@ -117,8 +117,10 @@ SHA-256:
 
 `1129D68507E8B3947455FEC03683511632A7DF6DE242E460581F6AB7510D44BF`
 
-Independent offline validation passes 29/29 checks. No device write has been
-performed. This remains an internal focused-test artifact, not a Beta 2 release.
+Independent offline validation passed 29/29 checks. The guarded physical flash
+also completed successfully with `STEP:DONE`, `PROGRESS:100`, partition-table
+verification, and no unnecessary preloader rewrite. This remains an internal
+focused-test artifact, not a Beta 2 release.
 
 Its dedicated guarded-writer support independently passes 9/9 safety checks.
 The launcher is
@@ -127,11 +129,21 @@ hash-pinned to this package, retains the accepted single-process write order,
 performs no whole-user erase, suppresses protected auxiliary resets, and
 requires the exact confirmation `FLASH BOOT V2` before physical execution.
 
-Known test boundary: LK can show the exact first Android animation frame at the
-first backlight/haptic event, but that frame may remain static while control
-passes through the kernel before Android resumes the 20 fps animation. Physical
-v2 evidence must measure that interval and decide whether it satisfies the
-presentation gate; issue 01 remains open until all acceptance criteria pass.
+Observed no-button cold boot:
+
+- the first haptic and visible SPYCE frame appeared together, removing V99's
+  backlight-only dead interval;
+- the SPYCE image then remained static for approximately four seconds before
+  animation began;
+- animation ran for approximately 20 seconds, dimmed, glitched, and restarted;
+- a later haptic coincided with another dim transition;
+- animation continued for another approximately 5–10 seconds before the
+  Rockbox root UI appeared.
+
+The coordinated first-feedback change therefore passes, but the static frame,
+dim/glitch/restart sequence, and discontinuous handoff fail the overall issue.
+Issue 01 remains open and v3 must address animation ownership and the late
+Android-to-Rockbox handoff without regressing the immediate LK feedback.
 
 ## Acceptance criteria
 
