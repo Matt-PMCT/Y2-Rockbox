@@ -30,9 +30,10 @@ test builds, not Beta 2 releases.
      overall: the frame remained static for about four seconds, and the later
      animation dimmed, glitched, restarted, and ran another 5–10 seconds before
      Rockbox. Beta 2 issue 1 remains open.
-   - v3 is an offline-passing focused candidate for the later animation-owner
-     and Rockbox-ready handoff defect. Its physical result is pending. The
-     pre-Android static-frame interval remains an explicitly open limitation.
+   - v3 failed physically: the pre-Android frame remained static and the native
+     boot-animation-to-application-window transition still glitched. SD logs
+     prove the old Rockbox timeout/relaunch was removed, but also prove an
+     application overlay cannot own the display above native `bootanimation`.
 
 2. [ ] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold

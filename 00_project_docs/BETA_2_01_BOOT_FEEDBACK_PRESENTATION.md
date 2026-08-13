@@ -224,6 +224,43 @@ physical test is specifically required to determine whether the late dim,
 glitch, restart, and delayed Rockbox handoff have been removed without route or
 data regressions.
 
+## v3 physical result — failed overall
+
+The guarded physical flash completed with `STEP:DONE`, `PROGRESS:100`, verified
+MBR/EBR1/EBR2, and no unnecessary preloader write. A no-button cold boot then
+reproduced the static first frame and a visible glitch during the later
+animation handoff.
+
+The post-test SD capture for boot ID
+`6c032c9f-6a21-4573-b16f-2f7199e5c838` explains both observations:
+
+- preloader completes at 0.421 s and LK at 1.470 s;
+- Android init starts at 4.116 s;
+- native `bootanimation` opens the SPYCE archive at approximately 5.843 s;
+- the first SPYCE frame must therefore remain static for roughly 4.4 s between
+  LK completion and Android animation ownership;
+- native `bootanimation` sees its exit property at approximately 16.350 s and
+  destroys its SurfaceFlinger surface immediately afterward;
+- the Rockbox firmware-home activity is not brought forward until
+  approximately 17.885 s, and Rockbox starts at approximately 18.152 s;
+- Rockbox is displayed at approximately 20.586 s;
+- display brightness remains at 128 during the gap, then the v3 application
+  window requests 255 and Android visibly ramps the backlight from 132 to 255;
+- this native-surface destruction, uncovered interval, application-surface
+  creation, and brightness ramp are the observed dim/glitch transition;
+- v3's 117-frame shield is present, but an Android application window cannot
+  cover the higher-priority native boot-animation surface. It becomes useful
+  only after that native surface has already exited;
+- the old six-second `frame-timeout-retry` is absent. There is one Rockbox
+  launch, one root-ready haptic/signal, and the final shield release occurs
+  about 150 ms later. The v3 single-owner Rockbox fix passes.
+
+v4 must not attempt another application-window overlay over native
+`bootanimation`. It needs one native animation owner whose exit is delayed
+until Rockbox root readiness, followed by a direct surface handoff at fixed
+brightness. The pre-Android static interval remains a separate LK-source
+constraint.
+
 ## Acceptance criteria
 
 - [ ] Backlight, first haptic, and the first visible animation frame begin as

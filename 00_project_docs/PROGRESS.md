@@ -2,6 +2,32 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-13 - Beta 2 Boot Feedback v3 Physical Result
+
+Status: single Rockbox owner passed; complete boot presentation failed
+
+- The guarded v3 flash completed with `STEP:DONE`, `PROGRESS:100`, verified
+  MBR/EBR1/EBR2, and skipped the already-matching preloader.
+- The no-button cold boot still showed the static first SPYCE frame before
+  animation and a visible glitch during the later handoff.
+- SD boot ID `6c032c9f-6a21-4573-b16f-2f7199e5c838` measures LK completion at
+  1.470 s, Android init at 4.116 s, and native animation archive open at
+  approximately 5.843 s. This retains the known roughly 4.4-second static
+  pre-Android interval.
+- Native `bootanimation` exits and destroys its SurfaceFlinger surface at
+  approximately 16.35 s. Firmware Home is brought forward at 17.885 s,
+  Rockbox starts at 18.152 s, and its activity is displayed at 20.586 s.
+- During this handoff brightness remains at 128, then the application requests
+  255 and Android ramps the hardware brightness upward. The surface gap plus
+  brightness ramp explains the observed dim/glitch.
+- v3's Java shield cannot appear above the native boot-animation surface. Its
+  ownership model is therefore structurally unable to make that transition
+  seamless.
+- The previous timeout relaunch is absent: one Rockbox process launches, emits
+  one root-ready haptic/signal, and releases the shield about 150 ms later.
+- v4 must retain native animation ownership until Rockbox root readiness and
+  make a direct fixed-brightness handoff. Issue 01 remains open.
+
 # 2026-08-13 - Beta 2 Boot Feedback v3 Ready for Focused Physical Test
 
 Status: candidate 9/9 and guarded writer 9/9 offline pass; no device accessed
