@@ -145,6 +145,32 @@ dim/glitch/restart sequence, and discontinuous handoff fail the overall issue.
 Issue 01 remains open and v3 must address animation ownership and the late
 Android-to-Rockbox handoff without regressing the immediate LK feedback.
 
+## v2 SD evidence
+
+The post-test SD capture for boot ID
+`4ec32d9a-22ea-485d-914c-9d62d5d5a9a6` brackets both failures:
+
+- preloader completes at 0.418 s and LK completes at 1.524 s;
+- Android init starts at 4.029 s;
+- Android's boot-animation service starts at 5.486 s and submits its first
+  `SPYCE_00000.jpg` frame at approximately 5.967 s;
+- therefore the LK first frame necessarily remains static for roughly 4.4 s
+  before the Android animator can replace it;
+- Rockbox route readiness remains false until primary storage becomes writable
+  at approximately 57.42 s;
+- route dispatch succeeds at approximately 60.07 s, while the Android
+  boot-animation process is still present and `service.bootanim.exit=0`;
+- the Rockbox route shield is shown at approximately 63.25 s;
+- its native-frame readiness timeout fires at approximately 68.14 s and causes
+  a bounded relaunch at approximately 68.31 s.
+
+This confirms two separate ownership defects. No Android log can cover the
+pre-Android static interval; LK would need to animate frames itself to eliminate
+it. The later dim/glitch/restart is an Android surface-handoff race: the stock
+boot animation, route shield, and Rockbox activity overlap, followed by a
+timeout-driven relaunch. v3 must use one continuous Android animation owner and
+retire it only after Rockbox's first native framebuffer is ready.
+
 ## Acceptance criteria
 
 - [ ] Backlight, first haptic, and the first visible animation frame begin as

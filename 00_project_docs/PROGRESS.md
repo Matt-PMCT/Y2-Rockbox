@@ -17,6 +17,14 @@ Status: immediate feedback passed; continuous boot presentation failed
   another approximately 5–10 seconds before reaching the Rockbox root UI.
 - v2 therefore fails issue 01 overall. v3 must preserve immediate LK feedback
   while fixing continuous animation and the late Android-to-Rockbox handoff.
+- SD boot ID `4ec32d9a-22ea-485d-914c-9d62d5d5a9a6` measures LK completion at
+  1.524 s, Android init at 4.029 s, and Android's first animated frame at
+  approximately 5.967 s. The early static interval cannot be observed or fixed
+  by Android logging because LK still owns the display then.
+- The same capture measures writable-storage readiness at 57.42 s, route
+  dispatch at 60.07 s, the Rockbox shield at 63.25 s, and its frame-timeout
+  relaunch at 68.31 s while the stock boot-animation surface is still active.
+  This overlapping ownership explains the observed dim/glitch/restart.
 
 # 2026-08-13 - Beta 2 Boot Feedback v2 Ready for Focused Physical Test
 
