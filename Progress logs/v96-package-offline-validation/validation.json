@@ -1,0 +1,117 @@
+{
+  "candidate": "V96 save readiness full package",
+  "status": "pass",
+  "passed": 12,
+  "total": 12,
+  "package": {
+    "path": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/build-intermediates/y2-v96-save-readiness-innioasis-full.zip",
+    "bytes": 362343223,
+    "sha256": "15F818151760486F0FD80D551806334063BEF733370B28A74C39E472897CAD6B"
+  },
+  "changed_from_v88": [
+    "system.img"
+  ],
+  "device_action": "none",
+  "checks": {
+    "v96_source_and_binary_gate": {
+      "passed": true,
+      "detail": "Y2 V96 save-readiness focused validation: PASS\nChecks: 10/10 passed\nBroker SHA-256: AB757062D1C79F00A3E5B8ABA33CE09ED954971E508BDD9A24D62C46CA736A17\nAPK SHA-256: 1864BC54F679E2E85381BF7D027D1BA22DF854690A6A4518ABEC310626DB9FFB\nSystem image SHA-256: 64988D9A18713D06E639DF6A68674F0827CBD82E4B242E9455A6BD87C82D5FF4"
+    },
+    "pinned_inputs": {
+      "passed": true,
+      "detail": {
+        "base": "40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE",
+        "system": "64988D9A18713D06E639DF6A68674F0827CBD82E4B242E9455A6BD87C82D5FF4",
+        "apk": "1864BC54F679E2E85381BF7D027D1BA22DF854690A6A4518ABEC310626DB9FFB",
+        "broker": "AB757062D1C79F00A3E5B8ABA33CE09ED954971E508BDD9A24D62C46CA736A17"
+      }
+    },
+    "package_crc_and_exact_members": {
+      "passed": true,
+      "detail": {
+        "crc": null,
+        "members": 15
+      }
+    },
+    "deterministic_zip_metadata": {
+      "passed": true,
+      "detail": {
+        "sorted": true,
+        "timestamp": [
+          2026,
+          8,
+          6,
+          18,
+          0,
+          0
+        ],
+        "mode": "0644"
+      }
+    },
+    "only_system_changed_from_accepted_v88": {
+      "passed": true,
+      "detail": [
+        "system.img"
+      ]
+    },
+    "package_contains_exact_v96_system": {
+      "passed": true,
+      "detail": "64988D9A18713D06E639DF6A68674F0827CBD82E4B242E9455A6BD87C82D5FF4"
+    },
+    "exact_complete_partition_selection": {
+      "passed": true,
+      "detail": {
+        "PRELOADER": "preloader_eastaeon82_wet_kk.bin",
+        "MBR": "MBR",
+        "EBR1": "EBR1",
+        "UBOOT": "lk.bin",
+        "BOOTIMG": "boot.img",
+        "RECOVERY": "recovery.img",
+        "SEC_RO": "secro.img",
+        "LOGO": "logo.bin",
+        "EBR2": "EBR2",
+        "ANDROID": "system.img",
+        "CACHE": "cache.img",
+        "USRDATA": "userdata.img"
+      }
+    },
+    "manifest_identity_and_hashes": {
+      "passed": true,
+      "detail": {
+        "apk": "1864BC54F679E2E85381BF7D027D1BA22DF854690A6A4518ABEC310626DB9FFB",
+        "broker": "AB757062D1C79F00A3E5B8ABA33CE09ED954971E508BDD9A24D62C46CA736A17",
+        "system.img": "64988D9A18713D06E639DF6A68674F0827CBD82E4B242E9455A6BD87C82D5FF4"
+      }
+    },
+    "package_is_fail_closed_for_physical_use": {
+      "passed": true,
+      "detail": {
+        "ordinary_innioasis_updater": "forbidden",
+        "required_writer": "guarded single-process writer",
+        "authorization": "separate explicit approval required"
+      }
+    },
+    "readme_states_exact_safety_boundary": {
+      "passed": true,
+      "detail": [
+        "NOT AUTHORIZED FOR DEVICE USE",
+        "changes only system.img",
+        "ordinary InnioasisUpdater path is forbidden",
+        "guarded single-process writer",
+        "separate explicit approval",
+        "offline validation only"
+      ]
+    },
+    "package_hash_record": {
+      "passed": true,
+      "detail": {
+        "sha256": "15F818151760486F0FD80D551806334063BEF733370B28A74C39E472897CAD6B",
+        "bytes": 362343223
+      }
+    },
+    "package_tools_parse": {
+      "passed": true,
+      "detail": ""
+    }
+  }
+}

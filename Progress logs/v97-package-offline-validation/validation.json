@@ -1,0 +1,136 @@
+{
+  "candidate": "V97 integrated full package",
+  "status": "pass",
+  "passed": 13,
+  "total": 13,
+  "package": {
+    "path": "/workspace/y2-rbox/build-intermediates/y2-v97-integrated-fixes-innioasis-full.zip",
+    "bytes": 362336606,
+    "sha256": "76519EF0042369589481B8A031AD45A843A54F6C0CBF7BAEC0A54755EDD6E50B"
+  },
+  "changed_from_v88": [
+    "logo.bin",
+    "system.img"
+  ],
+  "device_action": "none",
+  "checks": {
+    "v97_source_binary_gate": {
+      "passed": true,
+      "detail": "Checks: 14/14 passed\n{\n  \"status\": \"pass\",\n  \"apk_sha256\": \"C3075ABC3DD1706CC507860E4DD8B75B0D47BC75A17108AA5ACB1452DCDC14A5\",\n  \"system_sha256\": \"F9E374E029F9C226628152EC8F67AB1C25162D3FA2F328D72C7D32525BBF915E\",\n  \"logo_sha256\": \"59F0B0B7C85EF2C1FC40AF58501CCD6195611F579EA1349A4E39316F29018E0E\",\n  \"device_action\": \"none\"\n}"
+    },
+    "pinned_inputs": {
+      "passed": true,
+      "detail": {
+        "base": "40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE",
+        "system": "F9E374E029F9C226628152EC8F67AB1C25162D3FA2F328D72C7D32525BBF915E",
+        "apk": "C3075ABC3DD1706CC507860E4DD8B75B0D47BC75A17108AA5ACB1452DCDC14A5",
+        "logo": "59F0B0B7C85EF2C1FC40AF58501CCD6195611F579EA1349A4E39316F29018E0E",
+        "broker": "AB757062D1C79F00A3E5B8ABA33CE09ED954971E508BDD9A24D62C46CA736A17"
+      }
+    },
+    "crc_and_exact_members": {
+      "passed": true,
+      "detail": {
+        "crc": null,
+        "members": 15
+      }
+    },
+    "deterministic_metadata": {
+      "passed": true,
+      "detail": {
+        "sorted": true,
+        "timestamp": [
+          2026,
+          8,
+          7,
+          7,
+          0,
+          0
+        ],
+        "mode": "0644"
+      }
+    },
+    "only_logo_and_system_changed_from_v88": {
+      "passed": true,
+      "detail": [
+        "logo.bin",
+        "system.img"
+      ]
+    },
+    "exact_v97_partition_payloads": {
+      "passed": true,
+      "detail": {
+        "logo": "59F0B0B7C85EF2C1FC40AF58501CCD6195611F579EA1349A4E39316F29018E0E",
+        "system": "F9E374E029F9C226628152EC8F67AB1C25162D3FA2F328D72C7D32525BBF915E"
+      }
+    },
+    "complete_partition_selection": {
+      "passed": true,
+      "detail": {
+        "PRELOADER": "preloader_eastaeon82_wet_kk.bin",
+        "MBR": "MBR",
+        "EBR1": "EBR1",
+        "UBOOT": "lk.bin",
+        "BOOTIMG": "boot.img",
+        "RECOVERY": "recovery.img",
+        "SEC_RO": "secro.img",
+        "LOGO": "logo.bin",
+        "EBR2": "EBR2",
+        "ANDROID": "system.img",
+        "CACHE": "cache.img",
+        "USRDATA": "userdata.img"
+      }
+    },
+    "manifest_identity_and_hashes": {
+      "passed": true,
+      "detail": {
+        "apk": "C3075ABC3DD1706CC507860E4DD8B75B0D47BC75A17108AA5ACB1452DCDC14A5",
+        "broker": "AB757062D1C79F00A3E5B8ABA33CE09ED954971E508BDD9A24D62C46CA736A17",
+        "logo.bin": "59F0B0B7C85EF2C1FC40AF58501CCD6195611F579EA1349A4E39316F29018E0E",
+        "system.img": "F9E374E029F9C226628152EC8F67AB1C25162D3FA2F328D72C7D32525BBF915E"
+      }
+    },
+    "scope_and_deferred_items_recorded": {
+      "passed": true,
+      "detail": {
+        "boot_presentation": "normal MTK logo slots are black; Android animation continues in the route shield until the destination is visible",
+        "usb": "Stock first-connect directly requests UsbStorageActivity",
+        "runtime": [
+          "retained time/date and wheel haptic repairs",
+          "Bluetooth/A2DP and PictureFlow qualification",
+          "direct Now Playing root navigation",
+          "optional volume long-press track skip",
+          "FM component-probing launcher"
+        ],
+        "deferred": [
+          "power-button hold/lock and full-wheel unlock",
+          "Wi-Fi",
+          "public update-safe installer"
+        ]
+      }
+    },
+    "fail_closed_physical_policy": {
+      "passed": true,
+      "detail": {
+        "ordinary_innioasis_updater": "forbidden",
+        "required_writer": "guarded single-process writer",
+        "authorization": "separate explicit approval required"
+      }
+    },
+    "readme_safety_boundary": {
+      "passed": true,
+      "detail": "explicit offline/write boundary"
+    },
+    "package_hash_record": {
+      "passed": true,
+      "detail": {
+        "sha256": "76519EF0042369589481B8A031AD45A843A54F6C0CBF7BAEC0A54755EDD6E50B",
+        "bytes": 362336606
+      }
+    },
+    "package_tools_parse": {
+      "passed": true,
+      "detail": ""
+    }
+  }
+}

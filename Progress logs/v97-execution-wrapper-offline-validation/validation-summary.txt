@@ -1,0 +1,26 @@
+# V97 Execution-Wrapper Offline Validation
+
+Result: **10/10 checks passed**
+Status: `offline-pass-explicit-physical-approval-required`
+Wrapper SHA-256: `C35A0E08F7936158F75BABC9C96A41DBEC854A063A3C224CB01E2C363C78B1B8`
+Launcher SHA-256: `C1F7E245A9C075691DC37589346AA380586DEA05C4D31CBE6CBAB905F96D8221`
+Physical execution started: `false`
+Device accessed: `false`
+
+- [x] `offline_binding_gate`: {
+  "status": "offline-pass-explicit-physical-approval-required",
+  "passed": 9,
+  "total": 9,
+  "package_sha256": "76519ef0042369589481b8a031ad45a843a54f6c0cbf7baec0a54755edd6e50b",
+  "execution_enabled": false,
+  "device_accessed": false
+}
+- [x] `execution_artifacts_hash_pinned`: {'wrapper_sha256': 'c35a0e08f7936158f75babc9c96a41dbec854a063a3c224cb01e2c363c78b1b8', 'launcher_sha256': 'c1f7e245a9c075691dc37589346aa380586dea05c4d31cbe6cbab905f96d8221', 'binding_sha256': 'e6dec2aa9bcf8182c1af2dcd88fd44c58c65effba20a1d596eff1ede5dd75351', 'package_sha256': '76519ef0042369589481b8a031ad45a843a54f6c0cbf7baec0a54755edd6e50b'}
+- [x] `wrapper_orders_approval_plan_then_writer`: approval token -> validated plan -> exact in-process writer
+- [x] `repeated_execution_wrapper_offline_preflight`: {'identical': True, 'normalized_sha256': '611935232cf6055eea30d72d074c6d91b533a12f354b1f502803f1c10f81f7a1', 'physical_execution_started': False}
+- [x] `execution_cli_rejects_unapproved_paths`: {'missing_token': {'returncode': 1, 'output': 'V97 guarded execution failure: Exact V97 physical approval token required', 'passed': True}, 'wrong_token': {'returncode': 1, 'output': 'V97 guarded execution failure: Exact V97 physical approval token required', 'passed': True}, 'offline_token': {'returncode': 1, 'output': 'V97 guarded execution failure: Approval token is invalid in offline mode', 'passed': True}}
+- [x] `approved_path_mock_delegates_once`: {'mock_return': 73, 'mock_calls': 1, 'real_writer_called': False}
+- [x] `approved_path_rejects_plan_drift`: {'guard': "V97 guarded plan drifted: {'auxiliary_resets': {'expected': 0, 'actual': 1}}", 'mock_calls_before': 1, 'mock_calls_after': 1}
+- [x] `launcher_is_pinned_and_fail_closed`: {'syntax': 0, 'offline_before_prompt': True, 'two_confirmations_before_execute': True, 'zsh_readonly_status_avoided': True}
+- [x] `no_real_execution_or_device_access`: {'matching_processes': '', 'mediatek_usb_present': False, 'real_writer_called': False, 'updater_called': False, 'device_accessed': False}
+- [x] `execution_tools_parse`: 

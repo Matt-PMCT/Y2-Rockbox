@@ -2,6 +2,11 @@
 
 Date: 2026-07-14
 
+> **Historical strategy snapshot.** V81-V83 findings remain evidence, not the
+> current release gate. Use
+> `mac_support/Y2_CROSS_PLATFORM_DEVELOPMENT_ROADMAP_20260804.md` for the V88/V93
+> cross-platform release path.
+
 ## Current Position
 
 The current install path remains a firmware-package method for the Innioasis Y2. It

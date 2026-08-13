@@ -1,0 +1,36 @@
+[21:18:46] === Readback test started platform=Darwin ===
+[21:18:46] Log path: /var/folders/t7/vxsdrm7s79x5qnj_v0b7yblm0000gn/T/flash_ma1w96y6.log
+[21:18:46] Using pre-extracted directory: /var/folders/t7/vxsdrm7s79x5qnj_v0b7yblm0000gn/T/innioasis_82de32f6c4d1e804
+[21:18:46] Scatter file: /var/folders/t7/vxsdrm7s79x5qnj_v0b7yblm0000gn/T/innioasis_82de32f6c4d1e804/MT6582_Android_scatter.txt
+[21:18:46] Package platform: MT6582
+[21:18:46]   Legacy USER address bias: physical_start_addr + 0x800000
+[21:18:46]   Partition PRELOADER: preloader_eastaeon82_wet_kk.bin
+[21:18:46]   Partition MBR: MBR
+[21:18:46]   Partition EBR1: EBR1
+[21:18:46]   Partition UBOOT: lk.bin
+[21:18:46]   Partition BOOTIMG: boot.img
+[21:18:46]   Partition RECOVERY: recovery.img
+[21:18:46]   Partition SEC_RO: secro.img
+[21:18:46]   Partition LOGO: logo.bin
+[21:18:46]   Partition EBR2: EBR2
+[21:18:46]   Partition ANDROID: system.img
+[21:18:46]   Partition CACHE: cache.img
+[21:18:46]   Partition USRDATA: userdata.img
+[21:18:46] Using preloader to initialize readback session: preloader_eastaeon82_wet_kk.bin
+[21:18:47] Readback test failed with exception: Unable to find libfuse
+Traceback (most recent call last):
+  File "app/flash_service.py", line 6310, in run
+  File "app/flash_service.py", line 6351, in _do_readback
+  File "app/flash_service.py", line 6393, in _connect_readback_session
+  File "app/flash_service.py", line 1491, in _connect_with_cancel
+  File "/Applications/InnioasisUpdater.app/Contents/Resources/mtkclient/mtk_api.py", line 6, in <module>
+    from mtkclient.Library.DA.mtk_da_handler import DaHandler
+  File "/Applications/InnioasisUpdater.app/Contents/Resources/mtkclient/mtkclient/Library/DA/mtk_da_handler.py", line 15, in <module>
+    from mtkclient.Library.Filesystem.mtkdafs import MtkDaFS
+  File "/Applications/InnioasisUpdater.app/Contents/Resources/mtkclient/mtkclient/Library/Filesystem/mtkdafs.py", line 12, in <module>
+    from fuse import Operations, LoggingMixIn
+  File "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox-toolchains/innioasis-readback-venv/lib/python3.10/site-packages/fuse.py", line 115, in <module>
+    raise EnvironmentError('Unable to find libfuse')
+OSError: Unable to find libfuse
+
+[21:18:47] === Readback test flow finished ===

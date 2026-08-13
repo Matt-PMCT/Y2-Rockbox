@@ -18,17 +18,8 @@ text = text.replace(
 )
 text = text.replace(
     'ROOT="$(cd "$(dirname "$0")/.." && pwd)"\n',
-    'ROOT="$(cd "$(dirname "$0")/.." && pwd)"\n'
-    'SOURCE_ROOT="$(cd "$ROOT/../../../.." && pwd)"\n',
+    'ROOT="$(cd "$(dirname "$0")/.." && pwd)"\n',
     1,
-)
-text = text.replace(
-    'LIBSPARSE_BIN="$ROOT/13_external_tools/',
-    'LIBSPARSE_BIN="$SOURCE_ROOT/13_external_tools/',
-)
-text = text.replace(
-    'LIBSPARSE_LIB="$ROOT/13_external_tools/',
-    'LIBSPARSE_LIB="$SOURCE_ROOT/13_external_tools/',
 )
 open(output, "w", encoding="utf-8", newline="\n").write(text)
 PY

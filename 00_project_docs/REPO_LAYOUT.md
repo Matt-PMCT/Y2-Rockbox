@@ -51,6 +51,22 @@ Y2 RockBox/
   13_patches/
     Future keymap patches, manifest changes, and diffs.
 
+  config/build-profiles/
+    Immutable stock, Rockbox, integration, packaging, and qualification inputs.
+
+  local-inputs/
+    Hash-verified vendor/release inputs and recovery packages. Ignored by git.
+
+  build-intermediates/
+    Canonical receipts and build outputs. Ignored by git.
+
+  dist/
+    Windows ZIP and Mac rom_y2.zip candidates generated from one profile.
+    Ignored by git.
+
+  local-state/upstream-checks/
+    Report-only upstream observations. Ignored by git.
+
   Progress logs/
     Older human-readable progress notes.
 

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "interval_days": 7,
+    "report_only": true,
+    "automatic_downloads": false,
+    "automatic_profile_updates": false
+  },
+  "sources": [
+    {
+      "id": "innioasis_y2_stock",
+      "kind": "innioasis_y2_firmware_label",
+      "url": "https://www.innioasis.com/pages/support-details?type=y-2",
+      "known_observation": "Y2 7.21",
+      "qualified_local_version": "3.1.7-20260601",
+      "manual_review": "The official page exposes a label but currently no firmware download link. Obtain and fingerprint any candidate manually."
+    },
+    {
+      "id": "rockbox_y1_upstream",
+      "kind": "git_head",
+      "url": "https://github.com/multiwirth/rockbox-y1.git",
+      "branch": "y1",
+      "known_observation": "8584feb08dab66532ff26646c1c91420e07ef72d"
+    },
+    {
+      "id": "rockbox_official_stable",
+      "kind": "git_latest_final_tag",
+      "url": "https://github.com/Rockbox/rockbox.git",
+      "known_observation": "v4.0-final",
+      "manual_review": "Official Rockbox releases are not automatically compatible with the Y1/Y2 Android port. Review and port deliberately."
+    },
+    {
+      "id": "rockbox_official_master",
+      "kind": "git_head",
+      "url": "https://github.com/Rockbox/rockbox.git",
+      "branch": "master",
+      "known_observation": "ab863dc40c3091adf5d11486ab59dbdcae82bbe6"
+    },
+    {
+      "id": "innioasis_updater",
+      "kind": "git_head",
+      "url": "https://github.com/y1-community/Innioasis-Updater.git",
+      "branch": "main",
+      "known_observation": "ce4db57a3752465e980a05fa9fe16efd5a7d4bb4"
+    }
+  ]
+}

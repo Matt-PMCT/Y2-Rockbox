@@ -1,0 +1,228 @@
+{
+  "binding": "y2-v96-save-readiness",
+  "status": "offline-pass-explicit-physical-approval-required",
+  "passed": 10,
+  "total": 10,
+  "execution_enabled": false,
+  "device_accessed": false,
+  "package_sha256": "15f818151760486f0fd80d551806334063bef733370b28a74c39e472897cad6b",
+  "source_writer_sha256": "7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486",
+  "binding_sha256": "35cd3b93e016ea57ad8d5668a7b7dccfec84238f237eec90c4fc6f3417494176",
+  "manifest_sha256": "94040ab34ad2ed189901a3c4e76acc6624b95e493d654a0398d5eca19d14713e",
+  "offline_plan": {
+    "accepted_connection_modes": [
+      "BROM",
+      "PRELOADER"
+    ],
+    "auxiliary_resets": 0,
+    "binding": "y2-v96-save-readiness",
+    "device_accessed": false,
+    "exact_emmc_identity_required": {
+      "boot1_size": 4194304,
+      "boot2_size": 4194304,
+      "cid": "4e58324d15010046e0f5444d42063522",
+      "user_size": 7818182656
+    },
+    "execution_enabled": false,
+    "execution_model": "single-process-direct-mtk-core",
+    "extracted_payload_rehash_before_connect": true,
+    "format_skippable_partitions": false,
+    "format_user_before_flash": false,
+    "next_authority_required": "separate explicit physical approval",
+    "package": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/build-intermediates/y2-v96-save-readiness-innioasis-full.zip",
+    "package_manifest": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/config/y2-v96-guarded-writer-package-manifest.json",
+    "package_manifest_sha256": "94040ab34ad2ed189901a3c4e76acc6624b95e493d654a0398d5eca19d14713e",
+    "package_sha256": "15f818151760486f0fd80d551806334063bef733370b28a74c39e472897cad6b",
+    "preloader_target": "EMMC_BOOT_1-last",
+    "protected_range_overlaps": 0,
+    "scatter_sha256": "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e",
+    "signed_app_verified": true,
+    "source_writer": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox-toolchains/run_y2_v88_gate_c_flash.py",
+    "source_writer_sha256": "7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486",
+    "status": "offline-pass-explicit-physical-approval-required",
+    "user_target_ranges": [
+      {
+        "length": 524288,
+        "name": "MBR",
+        "start": 12058624
+      },
+      {
+        "length": 524288,
+        "name": "EBR1",
+        "start": 12582912
+      },
+      {
+        "length": 393216,
+        "name": "UBOOT",
+        "start": 42598400
+      },
+      {
+        "length": 16777216,
+        "name": "BOOTIMG",
+        "start": 42991616
+      },
+      {
+        "length": 16777216,
+        "name": "RECOVERY",
+        "start": 59768832
+      },
+      {
+        "length": 6291456,
+        "name": "SEC_RO",
+        "start": 76546048
+      },
+      {
+        "length": 3145728,
+        "name": "LOGO",
+        "start": 83361792
+      },
+      {
+        "length": 524288,
+        "name": "EBR2",
+        "start": 86507520
+      },
+      {
+        "length": 859832320,
+        "name": "ANDROID",
+        "start": 97517568
+      },
+      {
+        "length": 132120576,
+        "name": "CACHE",
+        "start": 957349888
+      },
+      {
+        "length": 838860800,
+        "name": "USRDATA",
+        "start": 1089470464
+      }
+    ],
+    "whole_user_erase": false,
+    "write_count": 12,
+    "write_order": [
+      "MBR",
+      "EBR1",
+      "UBOOT",
+      "BOOTIMG",
+      "RECOVERY",
+      "SEC_RO",
+      "LOGO",
+      "EBR2",
+      "ANDROID",
+      "CACHE",
+      "USRDATA",
+      "PRELOADER"
+    ]
+  },
+  "checks": {
+    "v96_package_gate": {
+      "passed": true,
+      "detail": "{\n  \"status\": \"pass\",\n  \"passed\": 12,\n  \"total\": 12,\n  \"package_sha256\": \"15F818151760486F0FD80D551806334063BEF733370B28A74C39E472897CAD6B\",\n  \"package_bytes\": 362343223,\n  \"changed_from_v88\": [\n    \"system.img\"\n  ],\n  \"device_action\": \"none\",\n  \"report\": \"/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/Progress logs/v96-package-offline-validation/validation.json\"\n}"
+    },
+    "exact_v96_package_binding": {
+      "passed": true,
+      "detail": {
+        "source_writer_sha256": "7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486",
+        "package_sha256": "15f818151760486f0fd80d551806334063bef733370b28a74c39e472897cad6b",
+        "manifest_sha256": "94040ab34ad2ed189901a3c4e76acc6624b95e493d654a0398d5eca19d14713e",
+        "members": 15
+      }
+    },
+    "execution_is_not_enabled": {
+      "passed": true,
+      "detail": "offline-only CLI; no launcher and no execution branch"
+    },
+    "repeated_signed_offline_preflight": {
+      "passed": true,
+      "detail": {
+        "identical": true,
+        "normalized_sha256": "64cbed91864866f8422856b1f5ae0c23e872be1ff41b65364525f73ecba38b9e",
+        "signed_app_verified": true
+      }
+    },
+    "execute_argument_rejected": {
+      "passed": true,
+      "detail": "run_y2_v96_guarded_writer_offline.py: error: the following arguments are required: --offline"
+    },
+    "single_process_guard_logic_unchanged": {
+      "passed": true,
+      "detail": "exact proven V88 writer source reused by hash"
+    },
+    "positive_strategy_and_reset_simulation": {
+      "passed": true,
+      "detail": {
+        "write_order": [
+          "MBR",
+          "EBR1",
+          "UBOOT",
+          "BOOTIMG",
+          "RECOVERY",
+          "SEC_RO",
+          "LOGO",
+          "EBR2",
+          "ANDROID",
+          "CACHE",
+          "USRDATA",
+          "PRELOADER"
+        ],
+        "write_count": 12,
+        "original_auxiliary_resets": [
+          [
+            "protect_f",
+            21495808,
+            10485760
+          ],
+          [
+            "protect_s",
+            31981568,
+            10485760
+          ],
+          [
+            "seccfg",
+            42467328,
+            131072
+          ],
+          [
+            "expdb",
+            87031808,
+            10485760
+          ]
+        ],
+        "guarded_auxiliary_resets": [],
+        "whole_user_erase": false,
+        "direct_core_called": true,
+        "real_writer_called": false,
+        "logs": [
+          "Gate C guard armed: immutable V88 package and signed writer verified",
+          "Gate C guard: exact Y2 CID/geometry and MT6582 BROM/LEGACY/eMMC Download Only strategy verified",
+          "Gate C guard: verified then suppressed PROTECT_F, PROTECT_S, SECCFG and EXPDB auxiliary resets",
+          "Gate C execution: extracted payload rehashed; direct single-process MTK core (no writer child)"
+        ]
+      }
+    },
+    "fail_closed_negative_simulations": {
+      "passed": true,
+      "detail": {
+        "wrong_package_hash": "locked V88 Mac ROM hash mismatch: 15f818151760486f0fd80d551806334063bef733370b28a74c39e472897cad6b",
+        "wrong_package_path": "Gate C package path changed: /Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/wrong-package.zip",
+        "unarmed_strategy": "Gate C guard was not armed",
+        "wrong_order": "Gate C parsed write order changed: ('USRDATA', 'CACHE', 'ANDROID', 'EBR2', 'LOGO', 'SEC_RO', 'RECOVERY', 'BOOTIMG', 'UBOOT', 'EBR1', 'MBR', 'PRELOADER')",
+        "wrong_cid": "Gate C exact Y2/eMMC identity mismatch: {'hwcode': 25986, 'is_brom': True, 'flashmode': 3, 'storage': 'emmc', 'user_size': 7818182656, 'boot1_size': 4194304, 'boot2_size': 4194304, 'cid': '00000000000000000000000000000000'}",
+        "reset_set_drift": "Gate C original reset set changed: (('protect_f', 21495808, 10485760), ('protect_s', 31981568, 10485760), ('seccfg', 42467328, 131072))",
+        "extracted_payload_tamper": "extracted V88 payload MBR hash mismatch: c34f404aed4f939e530d95f04d067e13d06668fbc69b70217ab962e5a7bf9bd4"
+      }
+    },
+    "device_and_writer_absent": {
+      "passed": true,
+      "detail": {
+        "mediatek_usb_present": false,
+        "writer_invoked": false,
+        "updater_invoked": false
+      }
+    },
+    "binding_tools_parse": {
+      "passed": true,
+      "detail": ""
+    }
+  }
+}

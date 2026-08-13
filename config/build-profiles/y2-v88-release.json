@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "y2-v88-release",
+  "display_name": "SPYCE Y2-RBOX beta v0.1.0 / V88",
+  "status": "released-windows-mac-unqualified",
+  "components": {
+    "stock": {
+      "version": "3.1.7-20260601",
+      "path": "local-inputs/recovery/y2-official-stock-v3.1.7-20260601-full.zip",
+      "sha256": "ad9b935f8c1e3914821e7c3759c6030d093dfb791e7e4c8dbccae15cd79b1306"
+    },
+    "integration_base": {
+      "version": "V88 physically accepted Windows package",
+      "path": "local-inputs/firmware/released-v88/Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip",
+      "sha256": "40636d86943f6f0a1461b6d8c9285a1a50252253447b3dc7d11743533a88e4de"
+    },
+    "rockbox": {
+      "repository": "https://github.com/SPYCEMAGIC/rockbox-y1.git",
+      "revision": "dfd4483bb8e93f8bb77c6131ddd945b8085790c4"
+    },
+    "spyce_integration": {
+      "repository": "https://github.com/SPYCEMAGIC/Y2-Rockbox.git",
+      "revision": "9581561c3501422a882a08ee5eb61b27e00260f2",
+      "physical_acceptance_revision": "cfe44b7"
+    }
+  },
+  "canonical": {
+    "mode": "prebuilt-qualified",
+    "windows_source": "local-inputs/firmware/released-v88/Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip",
+    "expected_sha256": "40636d86943f6f0a1461b6d8c9285a1a50252253447b3dc7d11743533a88e4de"
+  },
+  "packaging": {
+    "windows_filename": "SPYCE-Y2-RBOX-v0.1.0-V88-Windows.zip",
+    "mac_filename": "rom_y2.zip",
+    "mac_source_label": "SPYCEMAGIC Y2 Rockbox beta v0.1.0 V88",
+    "mac_source_physical_status": "firmware accepted on Windows; Mac flash and rollback untested",
+    "updater_dir": "../y2-rbox-dependencies/Innioasis-Updater",
+    "expected_mac_sha256": "c315b43a6212a7e5efb366c4546867ebf225e3b1fe10013c8dae1723f4d74558"
+  },
+  "qualification": {
+    "firmware": "physically accepted",
+    "windows": "physically accepted with stock rollback",
+    "mac": "offline package validation only"
+  }
+}

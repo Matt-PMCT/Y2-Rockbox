@@ -2,6 +2,60 @@
 
 Newest updates go at the top of this file.
 
+> **Historical Windows development record.** The canonical forward roadmap is
+> `mac_support/Y2_CROSS_PLATFORM_DEVELOPMENT_ROADMAP_20260804.md`. V88 remains
+> the released, physically accepted Windows baseline; V93 remains an offline
+> development candidate. Build platform artifacts from locked profiles with
+> `python3 00_tools/y2_pipeline.py all --profile <profile-id>`.
+
+# 2026-08-06 - Compile and Validate the V96 Save-Readiness Candidate
+
+Status: V96 binary/package/writer gates pass; execution wrapper/launcher pass
+10/10 offline checks; physical execution has never started
+
+- Preserve the V95 diagnosis: Android blocked the provider insert for roughly
+  109 seconds, then the existing broker successfully verified, acknowledged,
+  and requested reboot for the saved map.
+- Keep early Boot Settings launch while withholding Save until the system
+  helper publishes the exact current boot ID after a successful provider
+  health probe.
+- Completed the V96 APK and system image from the retained 480x360 V95
+  lineage.
+- Verified exact V96 identity, embedded broker bytes, system libraries,
+  filesystem health, sparse compatibility, and focused readiness behavior.
+- Completed the full V96 package twice with exact SHA-256
+  `15F818151760486F0FD80D551806334063BEF733370B28A74C39E472897CAD6B`.
+- Completed the offline-only guarded-writer binding and all drift/tamper
+  simulations with execution disabled.
+- Completed the execution-capable V96 wrapper/launcher and repeated its
+  disconnected offline preflight, including a real launcher `N` stop.
+- Start the guarded launcher and stop at its waiting prompt only after separate
+  approval; do not connect the Y2 or begin writing under this offline gate.
+- Do not use the ordinary updater. Any later physical candidate remains
+  blocked on the guarded single-process writer and explicit approval.
+
+See: `00_project_docs/Y2_V96_SAVE_READINESS_SOURCE_AND_TEST.md`
+
+# 2026-08-06 - Preserve Live Protected Data; Continue V95 Baseline Gate
+
+Status: Gate 0 and one controlled V95 baseline boot passed; Y2 is off with the
+microSD installed; offline Save & Restart analysis is next
+
+- Do not restore the older `PROTECT_F`, `PROTECT_S`, or `EXPDB` backup over the
+  current device. Readback proves intact ext4 identities, unchanged structural
+  counts, narrow live-data evolution, and exact surrounding sentinels.
+- Retain the private 2026-08-06 diagnostic as the current protected-range
+  baseline and never publish its device-unique binary files.
+- Continue to forbid the ordinary updater path. A fail-closed single-process
+  writer that suppresses the exact four unsafe cleanup targets remains required
+  before any future firmware or stock write.
+- Preserve the passed post-readback V95 marker, then resume Save & Restart
+  investigation entirely offline before proposing a minimal V96 repair.
+- Keep formal Mac recovery repetition and the remaining V95 feature regression
+  open; do not push or publish a release.
+
+See: `00_project_docs/Y2_SESSION_HANDOFF_20260806_PROTECTED_READBACK.md`
+
 # 2026-08-01 - Physically Gate V93 Runtime Fixes
 
 Status: local-only V93 built; 21/21 focused offline checks pass; physical test

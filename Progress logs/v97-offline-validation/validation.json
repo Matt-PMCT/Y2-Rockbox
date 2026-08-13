@@ -1,0 +1,85 @@
+{
+  "candidate": "V97 integrated fixes",
+  "status": "pass",
+  "passed": 14,
+  "total": 14,
+  "apk_sha256": "C3075ABC3DD1706CC507860E4DD8B75B0D47BC75A17108AA5ACB1452DCDC14A5",
+  "system_sha256": "F9E374E029F9C226628152EC8F67AB1C25162D3FA2F328D72C7D32525BBF915E",
+  "logo_sha256": "59F0B0B7C85EF2C1FC40AF58501CCD6195611F579EA1349A4E39316F29018E0E",
+  "device_action": "none",
+  "checks": {
+    "required_artifacts": {
+      "passed": true,
+      "detail": "all present"
+    },
+    "stock_first_usb_activity_without_rockbox_state": {
+      "passed": true,
+      "detail": "Stock requests SystemUI then returns before Rockbox USB state"
+    },
+    "continuous_route_animation_handoff": {
+      "passed": true,
+      "detail": "39-frame 20-fps continuation covers Rockbox, Settings and Stock"
+    },
+    "wps_direct_root_and_deliberate_context": {
+      "passed": true,
+      "detail": "short Back/Menu=root; long Back=browser; long Menu=context"
+    },
+    "optional_volume_longpress_skip": {
+      "passed": true,
+      "detail": "off by default; short release is volume; one held action is skip"
+    },
+    "fm_component_probe_bridge": {
+      "passed": true,
+      "detail": "root menu uses Java component/package probing through JNI"
+    },
+    "retained_runtime_features": {
+      "passed": true,
+      "detail": "time/date, haptics, Bluetooth/A2DP and PictureFlow retained"
+    },
+    "apk_crc_and_compiled_tokens": {
+      "passed": true,
+      "detail": {
+        "crc": null,
+        "absent": [],
+        "settings_label_in_resources": true
+      }
+    },
+    "compiled_manifest_contract": {
+      "passed": true,
+      "detail": "V97 HOME/system-app permissions present"
+    },
+    "apk_identity_and_geometry": {
+      "passed": true,
+      "detail": "package: name='org.rockbox' versionCode='97' versionName='1.0-v97'"
+    },
+    "system_embeds_exact_components": {
+      "passed": true,
+      "detail": {
+        "apk": "C3075ABC3DD1706CC507860E4DD8B75B0D47BC75A17108AA5ACB1452DCDC14A5",
+        "broker": "AB757062D1C79F00A3E5B8ABA33CE09ED954971E508BDD9A24D62C46CA736A17"
+      }
+    },
+    "system_filesystem_and_sparse_image": {
+      "passed": true,
+      "detail": {
+        "sha256": "F9E374E029F9C226628152EC8F67AB1C25162D3FA2F328D72C7D32525BBF915E",
+        "bytes": 522156388
+      }
+    },
+    "pre_animation_static_logo_suppressed": {
+      "passed": true,
+      "detail": {
+        "sha256": "59F0B0B7C85EF2C1FC40AF58501CCD6195611F579EA1349A4E39316F29018E0E",
+        "black_slots": [
+          0,
+          38
+        ],
+        "preserved_slots": "1-37"
+      }
+    },
+    "tools_parse": {
+      "passed": true,
+      "detail": ""
+    }
+  }
+}

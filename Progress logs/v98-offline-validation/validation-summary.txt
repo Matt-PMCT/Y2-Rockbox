@@ -1,0 +1,12 @@
+Y2 V98 boot-presentation offline validation
+Result: 9/9 passed
+
+PASS required_artifacts: all present
+PASS root_menu_owned_handoff: first framebuffer cannot expose the native title; root draw owns release
+PASS native_android_logo_suppressed: show_logo_boot returns before rendering on Android
+PASS animation_preloaded_before_overlay: all 39 frames decode before the system window is added with frame zero
+PASS apk_crc_identity_and_tokens: {'crc': None, 'sha256': 'ADCE6DC18BFF0B288BE76012D6E5823111971A0D8DE8458C7C68D175DEE761C7', 'absent': []}
+PASS system_exact_apk_and_image: {'system_sha256': '27248737C177634C132B02E8ED46045D9A3CABA9459687379C184316F6FF171E'}
+PASS lk_exact_backlight_suppression: {'changed_byte_offsets': ['0x7a2', '0x7a3', '0x7a4', '0x7a5', '0x84e', '0x84f', '0x850', '0x851']}
+PASS early_route_animation_owner: {'boot.img': {'passed': True, 'kernel_sha256': 'B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D', 'route_sha256': 'CBE9FD7B785151BE0D9FB80325D0CBC000E6A0ADB630510972AD53B929D8A2BE'}, 'recovery.img': {'passed': True, 'kernel_sha256': 'B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D', 'route_sha256': 'CBE9FD7B785151BE0D9FB80325D0CBC000E6A0ADB630510972AD53B929D8A2BE'}}
+PASS package_crc_scope_hashes_and_deferrals: {'crc': None, 'sha256': '32500A9CAA3F86FBB02B68388F8CD3A20186EF8CDD5D4A0B6ED4B50D5D1C7237', 'changed_from_v88': ['lk.bin', 'boot.img', 'recovery.img', 'logo.bin', 'system.img'], 'image_hashes_match': True, 'deferred': ['power-button hold/lock and full-wheel unlock', 'Wi-Fi', 'public update-safe installer']}

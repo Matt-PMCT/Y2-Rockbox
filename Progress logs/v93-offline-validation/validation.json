@@ -4,16 +4,16 @@
   "passed": 21,
   "total": 21,
   "apk": {
-    "path": "E:\\Y2 RockBox\\14_test_builds\\DEBUG_FILES\\tmp_from_root_20260730\\y2-v93-runtime-fixes\\build-intermediates\\rockbox-android-y2-v93-runtime-fixes\\rockbox-y2-v93-runtime-fixes.apk",
-    "sha256": "F6DAD7449CB955414F3A8DFE72D3D33D1DDD7871643AF64CB028D3B0D527B879"
+    "path": "/workspace/y2-rbox/build-intermediates/rockbox-android-y2-v93-runtime-fixes/rockbox-y2-v93-runtime-fixes.apk",
+    "sha256": "2E416CF1C79F225F11D5FAB6AEFE91D7AACEC983D63210C1626064D0C9B48AD6"
   },
   "system": {
-    "path": "E:\\Y2 RockBox\\14_test_builds\\DEBUG_FILES\\tmp_from_root_20260730\\y2-v93-runtime-fixes\\build-intermediates\\y2-rockbox-system-prototype-v93-runtime-fixes\\system.img",
-    "sha256": "8358189261495AE7A84A8103DDD018D797B7F28829478BEA17C599C84C022527"
+    "path": "/workspace/y2-rbox/build-intermediates/y2-rockbox-system-prototype-v93-runtime-fixes/system.img",
+    "sha256": "50ABEE6CAFE9036986931AB945018EAB94DC8B0E98F2D54D2610701889D0887C"
   },
   "package": {
-    "path": "E:\\Y2 RockBox\\14_test_builds\\DEBUG_FILES\\tmp_from_root_20260730\\y2-v93-runtime-fixes\\build-intermediates\\y2-v93-runtime-fixes-innioasis-full.zip",
-    "sha256": "8AB054B19B9D2C3B9E4EE0E8A6C291EC7BA6DBF307C2E60B46B34EB2C3F810AF"
+    "path": "/workspace/y2-rbox/build-intermediates/y2-v93-runtime-fixes-innioasis-full.zip",
+    "sha256": "B42AE2B9B8ABF1404F8C9EE8F234A91BA8AE747FEF526D54CF2D17ACB6AD2E41"
   },
   "checks": {
     "source_has_v93_identity_and_version": {
@@ -57,12 +57,12 @@
     },
     "apk_has_v93_native_feature_tokens": {
       "passed": true,
-      "detail": "DCC5E739E45FAE2DDAAA6AD10B108CBD67DB35EA91D1590F93D0D9AD7B0E2F75"
+      "detail": "6FF37BA05C0C0CFAC61D2283766549B4F9B48963D7FA8F581D2FA92FF23680DC"
     },
     "apk_keeps_pictureflow_menu_repair": {
       "passed": true,
       "detail": {
-        "v93": "18668AFCA2B3F6701765E48BBDEED9D8DA74317A19BA42DE0F2A8E5DD41FA7C5",
+        "v93": "E0C9712DEB809F53A2F1466671B72152B922811101F9DA60B90BF1871B821A6D",
         "stable": "67DC0B56D0A96439EA11AF047BFBEB201CF65C77D42099D03B0250D453354987"
       }
     },
@@ -75,28 +75,28 @@
     },
     "system_contains_exact_v93_apk": {
       "passed": true,
-      "detail": "F6DAD7449CB955414F3A8DFE72D3D33D1DDD7871643AF64CB028D3B0D527B879"
+      "detail": "2E416CF1C79F225F11D5FAB6AEFE91D7AACEC983D63210C1626064D0C9B48AD6"
     },
     "system_contains_exact_v93_resource_library": {
       "passed": true,
-      "detail": "EAD04F07901299DF5679B9D63A8236EDEDA02216E03793072EAFCCB611F23180"
+      "detail": "E8B76A6FDFC9E4BF4A9F8B5243E7B84DADB5476909F1458E381D206DA2258B32"
     },
     "system_contains_exact_v93_native_core": {
       "passed": true,
       "detail": {
-        "system": "DCC5E739E45FAE2DDAAA6AD10B108CBD67DB35EA91D1590F93D0D9AD7B0E2F75",
-        "apk": "DCC5E739E45FAE2DDAAA6AD10B108CBD67DB35EA91D1590F93D0D9AD7B0E2F75"
+        "system": "6FF37BA05C0C0CFAC61D2283766549B4F9B48963D7FA8F581D2FA92FF23680DC",
+        "apk": "6FF37BA05C0C0CFAC61D2283766549B4F9B48963D7FA8F581D2FA92FF23680DC"
       }
     },
     "system_filesystem_passes_read_only_check": {
       "passed": true,
-      "detail": "/mnt/e/Y2_RockBox/14_test_builds/DEBUG_FILES/tmp_from_root_20260730/y2-v93-runtime-fixes/build-intermediates/y2-rockbox-system-prototype-v93-runtime-fixes/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134963/209920 blocks"
+      "detail": "/workspace/y2-rbox/build-intermediates/y2-rockbox-system-prototype-v93-runtime-fixes/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134991/209920 blocks"
     },
     "system_sparse_image_has_no_fill_chunks": {
       "passed": true,
       "detail": {
         "0xcac1": 137,
-        "0xcac3": 62
+        "0xcac3": 61
       }
     },
     "package_crc_and_exact_members": {
@@ -114,7 +114,7 @@
     },
     "package_contains_exact_v93_system": {
       "passed": true,
-      "detail": "8358189261495AE7A84A8103DDD018D797B7F28829478BEA17C599C84C022527"
+      "detail": "50ABEE6CAFE9036986931AB945018EAB94DC8B0E98F2D54D2610701889D0887C"
     },
     "shell_build_scripts_parse": {
       "passed": true,

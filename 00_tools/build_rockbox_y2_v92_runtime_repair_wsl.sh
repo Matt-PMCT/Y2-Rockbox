@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TEMPLATE="$ROOT/00_tools/build_rockbox_y2_v84_coherent_boot_settings_wsl.sh"
 GENERATED="$ROOT/build-intermediates/.generated-v92-android-build.sh"
 
-"$ROOT/00_tools/prepare_y2_v92_local_baselines.sh"
+bash "$ROOT/00_tools/prepare_y2_v92_local_baselines.sh"
 
 test -f "$TEMPLATE" || {
     echo "Missing V84 Android build template: $TEMPLATE" >&2
@@ -19,6 +19,18 @@ source, output = sys.argv[1:3]
 text = open(source, encoding="utf-8").read()
 text = text.replace("coherent-boot-settings", "runtime-repair")
 text = text.replace("v84", "v92").replace("V84", "V92")
+
+# The legacy Android rule uses every prerequisite ($^) as compiler input.
+# Once make.dep exists, that includes headers and GCC rejects the command.
+configure_anchor = '''sed -i 's/--system=windows-x86_64/--system=linux-x86_64/g' \\
+    "$SRC_COPY/tools/configure"
+'''
+cpufeatures_fix = '''sed -i 's/-c \\$^ \\$(GCCOPTS)/-c \\$< \\$(GCCOPTS)/' \\
+    "$SRC_COPY/android/android.make"
+'''
+if text.count(configure_anchor) != 1:
+    raise SystemExit("V92 configure portability anchor drifted")
+text = text.replace(configure_anchor, configure_anchor + cpufeatures_fix)
 
 old = '''for token in (
     b"y2_rockbox_v92_coherent_boot_settings_marker.txt",

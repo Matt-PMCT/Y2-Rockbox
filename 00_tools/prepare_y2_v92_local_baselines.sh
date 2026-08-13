@@ -2,15 +2,12 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SOURCE_ROOT="$(cd "$ROOT/../../../.." && pwd)"
-V88_PACKAGE="$SOURCE_ROOT/14_test_builds/FLASHABLE_BUILDS/y2-v88-route-readback-repair-innioasis-full.zip"
-TOOLS_ROOT="$SOURCE_ROOT/13_external_tools"
+V88_PACKAGE="${Y2_V88_PACKAGE:-$ROOT/local-inputs/firmware/released-v88/Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip}"
 BASE="$ROOT/build-intermediates/v92-local-baseline"
 STABLE_APK="$ROOT/12_build_outputs/rockbox-android-y2-v65/rockbox-y2-v65-android-unplug-reassert.apk"
 BASE_FULL="$ROOT/build-intermediates/rockbox-android-y2-v81-continuous-handoff/rockbox-y2-v81-full.zip"
 BASE_RAW="$ROOT/build-intermediates/y2-rockbox-system-prototype-v81-continuous-handoff/system.raw.img"
-SIM2IMG="$TOOLS_ROOT/android-sdk-libsparse-utils/local/bin/simg2img"
-LIBSPARSE_LIB="$TOOLS_ROOT/android-sdk-libsparse-utils/local/lib"
+SIM2IMG="${SIMG2IMG:-$(command -v simg2img || true)}"
 
 for required in "$V88_PACKAGE" "$SIM2IMG"; do
     test -f "$required" || {
@@ -41,8 +38,7 @@ with zipfile.ZipFile(package) as archive:
             target.write(block)
 PY
 
-LD_LIBRARY_PATH="$LIBSPARSE_LIB" "$SIM2IMG" \
-    "$BASE/system.img" "$BASE/system.raw.img"
+"$SIM2IMG" "$BASE/system.img" "$BASE/system.raw.img"
 (
     cd "$BASE"
     debugfs -R "dump /app/Rockbox.apk Rockbox.v88.apk" system.raw.img

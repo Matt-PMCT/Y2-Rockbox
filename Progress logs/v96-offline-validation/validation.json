@@ -1,0 +1,79 @@
+{
+  "build": "y2-v96-save-readiness",
+  "status": "pass",
+  "broker_sha256": "AB757062D1C79F00A3E5B8ABA33CE09ED954971E508BDD9A24D62C46CA736A17",
+  "binary_artifacts": {
+    "apk_sha256": "1864BC54F679E2E85381BF7D027D1BA22DF854690A6A4518ABEC310626DB9FFB",
+    "apk_size": 9929293,
+    "apk_identity": "package: name='org.rockbox' versionCode='96' versionName='1.0-v96'",
+    "native_geometry": "480x360",
+    "system_img_sha256": "64988D9A18713D06E639DF6A68674F0827CBD82E4B242E9455A6BD87C82D5FF4",
+    "system_img_size": 522156388,
+    "embedded_apk": "byte-exact",
+    "embedded_libraries": "byte-exact",
+    "embedded_broker_sha256": "AB757062D1C79F00A3E5B8ABA33CE09ED954971E508BDD9A24D62C46CA736A17",
+    "filesystem": "e2fsck passes 1-5",
+    "sparse_image": "valid, no fill chunks"
+  },
+  "checks": {
+    "app_gate_is_current_boot_bound": {
+      "passed": true,
+      "detail": "property must equal the live Linux boot ID"
+    },
+    "save_disabled_until_ready": {
+      "passed": true,
+      "detail": "truthful disabled state, exact readiness enable, defensive click gate"
+    },
+    "early_settings_launch_preserved": {
+      "passed": true,
+      "detail": "save readiness does not restore the V93 settings-launch deadlock"
+    },
+    "broker_publishes_only_after_real_probe": {
+      "passed": true,
+      "detail": "probe, property write/readback, then ready log"
+    },
+    "v87_save_transaction_unchanged": {
+      "passed": true,
+      "detail": "V96 delta is limited to build identity and ready-property publication"
+    },
+    "broker_shell_syntax": {
+      "passed": true,
+      "detail": ""
+    },
+    "broker_behavior": {
+      "passed": true,
+      "detail": {
+        "ready": "exact current boot ID published",
+        "provider_error": "readiness withheld",
+        "property_readback_error": "readiness rejected",
+        "rockbox": "write/readback/ack/reboot passed",
+        "stock": "write/readback/ack/reboot passed"
+      }
+    },
+    "v96_identity": {
+      "passed": true,
+      "detail": "distinct V96 APK and diagnostic identity"
+    },
+    "build_wiring": {
+      "passed": true,
+      "detail": "V95 geometry lineage plus exact V96 system broker"
+    },
+    "compiled_binary_artifacts": {
+      "passed": true,
+      "detail": {
+        "apk_sha256": "1864BC54F679E2E85381BF7D027D1BA22DF854690A6A4518ABEC310626DB9FFB",
+        "apk_size": 9929293,
+        "apk_identity": "package: name='org.rockbox' versionCode='96' versionName='1.0-v96'",
+        "native_geometry": "480x360",
+        "system_img_sha256": "64988D9A18713D06E639DF6A68674F0827CBD82E4B242E9455A6BD87C82D5FF4",
+        "system_img_size": 522156388,
+        "embedded_apk": "byte-exact",
+        "embedded_libraries": "byte-exact",
+        "embedded_broker_sha256": "AB757062D1C79F00A3E5B8ABA33CE09ED954971E508BDD9A24D62C46CA736A17",
+        "filesystem": "e2fsck passes 1-5",
+        "sparse_image": "valid, no fill chunks"
+      }
+    }
+  },
+  "failed": []
+}

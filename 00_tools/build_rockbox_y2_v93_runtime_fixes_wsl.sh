@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SOURCE="$ROOT/00_tools/build_rockbox_y2_v92_runtime_repair_wsl.sh"
 GENERATED="$ROOT/build-intermediates/.generated-v93-android-build-wrapper.sh"
 
-"$ROOT/00_tools/prepare_y2_v92_local_baselines.sh"
+bash "$ROOT/00_tools/prepare_y2_v92_local_baselines.sh"
 
 python3 - "$SOURCE" "$GENERATED" <<'PY'
 import sys

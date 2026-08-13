@@ -1,0 +1,25 @@
+# V94 Offline Validation
+
+Result: **21/21 checks passed**
+
+- [x] `source_has_v94_identity_and_version`: versionCode 94 plus Java/native runtime identity
+- [x] `source_time_saves_once_through_service`: single post-editor JNI save with permission/result/readback logging
+- [x] `source_seek_has_complete_sequence`: press/repeat/release plus separate short-skip and stop-seek mappings
+- [x] `source_centre_press_no_longer_opens_root_menu`: centre toggles playback; the dedicated menu key owns the WPS menu
+- [x] `source_haptic_setting_is_previewed_bounded_and_distinct`: 0 ms off plus clearly separated bounded previews and diagnostics
+- [x] `source_bluetooth_settings_and_a2dp_route_repair`: settings launcher plus A2DP state detection and media-route refresh
+- [x] `system_builder_installs_and_reads_back_native_core`: V94 replaces the Android 4.4 system-loaded librockbox.so
+- [x] `apk_crc_and_v94_java_tokens`: {'crc': None, 'tokens': 6}
+- [x] `apk_manifest_has_time_and_audio_route_permissions`: binary manifest contains clock, Bluetooth and audio-route permissions
+- [x] `apk_has_v94_native_feature_tokens`: 6FF37BA05C0C0CFAC61D2283766549B4F9B48963D7FA8F581D2FA92FF23680DC
+- [x] `apk_keeps_pictureflow_menu_repair`: {'v94': 'E0C9712DEB809F53A2F1466671B72152B922811101F9DA60B90BF1871B821A6D', 'stable': '67DC0B56D0A96439EA11AF047BFBEB201CF65C77D42099D03B0250D453354987'}
+- [x] `only_core_and_resource_native_payloads_changed`: ['lib/armeabi/libmisc.so', 'lib/armeabi/librockbox.so']
+- [x] `system_contains_exact_v94_apk`: B1D1190AEF2AAD934A5690CB83CAC53B0509FD32B587B1EF87EA4488A32CF517
+- [x] `system_contains_exact_v94_resource_library`: E8B76A6FDFC9E4BF4A9F8B5243E7B84DADB5476909F1458E381D206DA2258B32
+- [x] `system_contains_exact_v94_native_core`: {'system': '6FF37BA05C0C0CFAC61D2283766549B4F9B48963D7FA8F581D2FA92FF23680DC', 'apk': '6FF37BA05C0C0CFAC61D2283766549B4F9B48963D7FA8F581D2FA92FF23680DC'}
+- [x] `system_filesystem_passes_read_only_check`: /workspace/y2-rbox/build-intermediates/y2-rockbox-system-prototype-v94-boot-settings-readiness/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134991/209920 blocks
+- [x] `system_sparse_image_has_no_fill_chunks`: {'0xcac1': 137, '0xcac3': 61}
+- [x] `package_crc_and_exact_members`: {'crc': None, 'members': 15}
+- [x] `only_system_changed_from_accepted_v88`: ['system.img']
+- [x] `package_contains_exact_v94_system`: C7F4EA05F068C46CA5F85A29FE8014FB1595195C935C6F5C4B4B672620C26DDC
+- [x] `shell_build_scripts_parse`: {'prepare_y2_v92_local_baselines.sh': 0, 'build_rockbox_y2_v94_boot_settings_readiness_wsl.sh': 0, 'build_y2_rockbox_v94_system.sh': 0}

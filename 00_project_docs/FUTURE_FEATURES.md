@@ -2,6 +2,175 @@
 
 Newest updates go at the top of this file. Add new ideas using the template at the end.
 
+> **Historical feature record.** Prior version-specific sequencing is preserved
+> as evidence. Current priorities and release gates are governed by
+> `BETA_2_RELEASE_CHECKLIST.md`. Beta 2 must not ship until every checkbox in
+> that document's release-blocking section is complete. This file remains the
+> historical issue record and source context.
+
+## 2026-08-07 - Active Future-Fix Register
+
+V99 implementation update (2026-08-13): a complete physical-test candidate is
+built for all non-deferred defects. Menu/resource alignment, time/date broker,
+wheel-haptic zero, Bluetooth/FM handoff, PictureFlow cache handling, and USB
+first-connect/disconnect repairs pass offline validation. Items already passed
+on V98 are retained and user configuration/theme preservation is explicit.
+Nothing is marked physically resolved until the V99 flash and one-step-at-a-time
+device checklist passes. Items 12, 15, and 17 remain the only deferred work.
+
+This is the consolidated unresolved list after the V96 physical test. Older
+version-specific sections below remain historical evidence and must not hide
+these current items.
+
+Items 1-11, 13-14, 16, and 18-20 are assigned to the next integrated
+physical-test candidate and its associated safety/release work. Power-button
+hold/lock with wheel unlock (item 12), Wi-Fi (item 15), and the public
+update-safe installer (item 17) are explicitly deferred to future development.
+
+1. Continuous normal-brightness boot animation with no initial static logo,
+   ending dim logo, black gap, or upper-menu artifact. Mandatory before the
+   next physical-test build: V98 still has delayed first display, unreliable
+   initial power-on response, a black/glitched interruption, and animation
+   restart. Required sequence: immediate first haptic plus immediate animation;
+   on no-button boot, a second haptic at Rockbox readiness followed directly by
+   Rockbox title and root; on Volume-Up/Volume-Down boot, a second haptic tells
+   the user to release held buttons before a direct animation-to-Stock or
+   animation-to-Boot-Settings handoff. Do not carry the V98 boot path forward
+   unchanged. A cold V98 Volume-Up test confirms roughly ten seconds with no
+   backlight, animation, or haptic before Stock appears, despite correct route
+   selection; Volume Down similarly remains lifeless for roughly sixteen
+   seconds before cleanly reaching Boot Settings. The defect affects all
+   power-on routes.
+2. USB-storage screen launch on the first cable insertion.
+   Passed on the V98 Rockbox route; failed on Stock, which charges but shows no
+   storage screen on its first insertion. The screen appears on the second
+   insertion, isolating a first-connect race/state defect.
+3. Clean USB enable/eject/disable/unplug behavior on both Rockbox and Stock
+   routes.
+   Rockbox first-connect, dual-volume mount/eject, and controlled disable/rebuild
+   pass V98. Rockbox-route cable unplug raises `Unfortunately, Y1 has stopped`;
+   Rockbox survives behind the dialog, but the stock-process crash must be
+   fixed. Direct unplug without first enabling mass storage passes, isolating
+   the crash to the completed enable/unmount/disable/rebuild sequence. The
+   Stock route fails at its first storage-screen launch, but its second-insertion
+   dual-volume export, host eject, device disable, and clean unplug pass.
+   Unexpected Stock selection beeps appeared and persisted during navigation
+   until shutdown; this unwanted feedback regression also requires diagnosis.
+4. Rockbox-route suppression of unwanted Stock database/media-scan overlays
+   without stopping required Android media services.
+   After V98 saved Normal Boot as Stock and restarted, storage-changed popups
+   appeared over the Stock root: foreground `Media Scan` (Menu continues it in
+   the background), followed by `Storage has changed. Would you like to rescan?`
+   with Yes/No. These are expected Stock media-management surfaces; suppress
+   unwanted overlays only on Rockbox without disabling Stock scanning.
+5. Time and date save, live clock advance, and persistence across sleep,
+   complete power-off, Rockbox boot, and Stock boot. V98 save fails with
+   `Time/date not saved, check debug log` and resets to the 2022 default. Its
+   SD marker proves the request reaches Java but Android denies `SET_TIME`.
+6. Wheel haptic intensity with a real `0 ms` off state, clearly different
+   non-zero levels, immediate preview, and persistence after restart. V98
+   accepts `0 ms` in the menu but the next wheel movement still vibrates; the
+   marker logs zero correctly and no subsequent Rockbox haptic call, isolating
+   the buzz to a second/system feedback source that must also be disabled.
+7. Bluetooth Settings entry, pairing, A2DP playback routing, media controls,
+   disconnect/reconnect, and wired-output fallback. V98 glitches and does not
+   leave a usable Bluetooth Settings screen. The correct Android settings
+   activity starts, but Rockbox resumes roughly 3.3 seconds later; repair the
+   foreground ownership handoff.
+8. PictureFlow menu access, rendering, cache actions, navigation, and return
+   to Rockbox without instability. V98 displays a persistent narrow column of
+   random pixels for `AVICII (01)`. Its album PFRAW or the shared missing-art
+   PFRAW is malformed; the loader does not validate header, dimensions, file
+   length, or full reads. Cache invalidation, validation, and a deterministic
+   safe placeholder are required.
+   Valid covers also disappear during scrolling because a nonresident RAM
+   slide is immediately replaced by the placeholder while the low-priority
+   loader reads its disk PFRAW. Pin visible slides, synchronously load the new
+   center, prefetch by direction, and never use missing-art UI for a transient
+   RAM miss.
+9. Current-build theme installation and persistence without losing existing
+   music, configuration, database files, or third-party themes.
+   V98 exposes all seven expected themes, and `MacClassic-Dark` survives both a
+   Rockbox restart and a full shutdown/cold boot; existing music also remains
+   present. Installation and persistence pass V98.
+10. Faster Centre-button screen wake, with no select-through or interrupted
+    playback. Functionally passed on V98 at just under one second; further
+    latency reduction is optional polish.
+11. Direct Back/Menu navigation from Now Playing to the Rockbox root while
+    retaining deliberate access to the previous browsing context. Physically
+    passed on V98: short press reaches root and long press returns to Files.
+12. Power-button Rockbox hold/lock plus a deliberate full-wheel unlock gesture;
+    deferred to future development.
+13. Optional volume-button long-press track skipping without changing
+    short-press volume behavior. V98 short presses pass, but the setting is not
+    visible; move it under Playback Settings in the next build.
+14. Complete volume-only Boot Settings behavior and non-lockout mapping rules,
+    while retaining fixed Volume-Down settings and both-volume fastboot safety.
+    V98's page exposes only the Normal Boot choice (`Rockbox`/`Y2 Stock`) plus
+    `Save & restart`; Volume Up and Volume Down remain fixed and non-editable.
+    Saving `Y2 Stock` physically passed and the following no-button restart
+    reached Stock after an approximately four-second pre-reboot delay.
+15. Wi-Fi Settings entry and full scan/join/reconnect/sleep qualification.
+16. FM radio launch, tuning, antenna, audio-route, volume, and clean-return
+   qualification. V98 incorrectly opens Bluetooth Settings. Its SD marker
+   contains no FM bridge request, so repair visible-menu dispatch first; also
+   remove the unsafe broad `com.innioasis.y1` package fallback.
+17. Update-safe/public installation that preserves user data and generates a
+    validated package from an official user-supplied Y2 firmware package.
+18. Fix the guarded launcher's post-success zsh `status` variable error and
+    retain the single-process no-cleanup writer guarantees.
+19. Complete guarded Stock rollback and recovery qualification.
+20. Complete cross-platform reproducibility, release checklist,
+    public-history, security, and recovery documentation.
+
+### Deferred to future development
+
+- Wi-Fi Settings entry and full scan/join/reconnect/sleep qualification.
+- Public update-safe installer/patcher that preserves user data and builds
+  from an official user-supplied Y2 firmware package.
+- Power-button Rockbox hold/lock plus a deliberate full-wheel unlock gesture.
+
+### Next integrated physical-test scope
+
+- Every non-deferred item in the active register above, including boot/USB
+  polish, time/date, haptics, Bluetooth, PictureFlow, themes,
+  wake/navigation, optional volume long-press, Boot Settings, FM,
+  guarded-launcher cleanup, and the applicable rollback/release-safety checks.
+
+### V97 implementation status
+
+V97 passed guarded installation and reached the Rockbox root, but its first
+physical boot failed item 1's presentation gate. Items 12, 15, and 17 remain
+deferred and are not part of the active physical-test scope. Work has started
+on every non-deferred active item, with these boundaries:
+
+- Candidate fixes are built for the boot presentation, first-connect Stock
+  USB screen, direct Now Playing root navigation, optional volume long-press
+  track skip, FM component probing, and guarded-launcher `status` failure.
+- Existing time/date, wheel-haptic, Bluetooth/A2DP, PictureFlow, theme,
+  Rockbox-route overlay suppression, and volume-only Boot Settings work is
+  retained for physical requalification on V97.
+- USB lifecycle, centre wake, Stock rollback, and release/recovery work have
+  begun as physical qualification or probe tasks.
+- The focused V98 item-1 repair is built and passes its offline package,
+  guarded-writer, and execution-wrapper gates. It is not physically accepted
+  until a guarded flash proves direct normal-brightness animation-to-root
+  handoff.
+
+## 2026-08-07 - Next-Build Continuous Boot Animation Gate
+
+V96 physically retains two unwanted branding transitions: a static SPYCE logo
+before the animation and a dim static logo after it. The next build must remove
+both transitions. From the first visible frame, the screen must show the SPYCE
+animation at normal brightness, run it smoothly and continuously while Android
+and the selected route become ready, then hand directly to either Stock or
+Rockbox without a static-logo pause, black gap, dim frame, or upper-menu
+artifact.
+
+This is a next-build acceptance gate for both no-button Rockbox and Volume-Up
+Stock boots. It must not change the fixed Volume-Down Boot Settings or
+both-volume fastboot safety routes.
+
 ## 2026-07-19 - V66 Regression; V67 Integrated Theme Gate
 
 V66 retained the core V65 functions but regressed clean presentation. Its new
@@ -131,18 +300,22 @@ These items are intentionally separate from the current boot-route and baseline-
 
 | Feature | Priority | Current position | Next milestone |
 | --- | --- | --- | --- |
-| USB access from the Rockbox route and user-installed themes | Release gate | V65 passed dual-volume USB, safe return, normal physical disconnect, and unplug-before-enable with no visible stock root UI. | Retain the V65 result through V66 quiescence and later integrated regression. |
-| Update-safe Rockbox settings and themes | Release gate | The development stock-baseline/full-package sequence left V63 without the prior `config.cfg` or OneBit resources, so MacClassic was regenerated. The scatter does not download FAT directly, but current testing does not represent a safe public update. | Define a public install/update profile that preserves user storage, Android app state, Rockbox configuration, third-party themes, and rollback safety. |
+| Continuous boot animation and clean UI handoff | Release gate, next build | V97 is built offline with black normal MTK logo slots and a 39-frame route-animation continuation; physical presentation is unqualified. | Prove normal-brightness animation into both routes with no static, dim, black-gap, or menu-artifact frame. |
+| USB access from the Rockbox route and user-installed themes | Release gate | V97 is built offline with a Stock first-connect SystemUI request before Rockbox USB state; the complete lifecycle is unqualified. | Prove first insertion on both routes, then repeat export, safe eject, disable, unplug and clean return. |
+| Update-safe Rockbox settings and themes | Future development (deferred) | The development stock-baseline/full-package sequence left V63 without the prior `config.cfg` or OneBit resources, so MacClassic was regenerated. The scatter does not download FAT directly, but current testing does not represent a safe public update. | After the next physical candidate, define a public install/update profile that preserves user storage, Android app state, Rockbox configuration, third-party themes, and rollback safety. |
 | Volume-only editable Boot Settings | Release gate | LK already proves No Button, Volume Down, Volume Up, and both-volume states. The UI exists but saved settings do not yet drive LK. Front-button boot detection is retired. | Persist No Button plus both volume mappings durably, enforce a non-lockout mapping, and make LK consume it by V69. |
 | Rockbox-route stock UI/database quiescence | Pre-release target, high priority | V65 evidence identifies the exact stock `DatabaseRefreshService` dialog after boot completion and USB remount. Whole-package force-stop remains prohibited. V66 is built with bounded service-only quiescence. | Physically require no stock scan dialog while preserving stock boot, power, USB, clean unplug, and platform media services. |
+| Time and date saving | Future fix, high priority | The repaired JNI path is retained in V97; persistence remains physically unqualified and the device clock remains unreliable. | Save once without freezing, prove the clock advances, then prove the same value through sleep, full power-off, Rockbox and Stock. |
+| Wheel haptic vibration intensity | Future fix, high priority | The repaired `0-220 ms` path is retained in V97; off/non-zero behavior and persistence remain physically unqualified. | Prove true off, clearly separated non-zero levels, immediate preview and restart persistence. |
 | Bluetooth | Pre-release target, high priority | Firmware contains the Android/MTK Bluetooth stack and settings entry points. End-to-end pairing and audio are not yet proven. | Open Bluetooth settings from Rockbox, pair an audio device, and validate A2DP plus media controls. |
-| Wi-Fi | Pre-release target | Firmware contains Wi-Fi settings, permissions, firmware, and MTK configuration. Physical Wi-Fi operation is not yet proven. | Open Wi-Fi settings from Rockbox, scan, join a network, obtain an address, reconnect, and test suspend/resume. |
-| FM radio | Pre-release target | Firmware contains the FM app, MT6627 configuration/firmware, libraries, and launcher references. Physical tuning and audio routing are not yet proven. | Launch the stock FM activity, tune/seek, and validate antenna and audio behavior. |
-| Centre press to wake screen | Pre-release target | V64 still has roughly three-second Rockbox centre wake, while normal power sleep/wake remains reliable. | In V67, isolate and remove the delay device-wide, target sub-second visible wake, and prevent the wake press from selecting through. |
-| Now Playing direct root navigation | Pre-release target | Standard Rockbox Back returns to the originating file-browser context. On Y2 this requires repeated Back presses and does not match the requested Back/Menu behavior. | Map the physical Y2 Back/Menu control from Now Playing directly to the Rockbox root while retaining deliberate context access elsewhere. |
-| Power button hold/lock and wheel unlock | Optional polish | Design recorded; real power/wheel input behavior still needs validation. | Probe the event stream and prototype an app-level lock. |
-| Volume long-press track skip | Optional polish | Design recorded; repeat/long-press behavior still needs validation. | Probe repeat events and preserve short-press volume behavior. |
-| Route-specific Rockbox boot logo/GIF | Optional polish | Fastboot already avoids the Android branding because it stays in LK. V44 intentionally leaves `logo.bin` and Android boot animation unchanged while route/power/USB stability is tested. | After V44 passes, map which branding layer can vary by the LK-selected init route, then add a Rockbox image/animation without changing stock or fastboot recovery behavior. |
+| PictureFlow | Future fix | Centre-hold menu worked on V90, but broader rendering/cache/navigation behavior was not requalified on V95/V96. | Test menu, rendering, cache actions, navigation and clean return on the current build; fix any failures found. |
+| Wi-Fi | Future development (deferred) | Firmware contains Wi-Fi settings, permissions, firmware, and MTK configuration. Physical Wi-Fi operation is not yet proven. | Revisit after the next integrated physical candidate: open Wi-Fi settings from Rockbox, scan, join, obtain an address, reconnect, and test suspend/resume. |
+| FM radio | Pre-release target | V97 replaces the hard-coded launcher with component/package probing through Java/JNI; physical tuning and audio routing are not yet proven. | Launch FM from Rockbox, tune/seek, and validate antenna, audio route, volume and return. |
+| Centre press to wake screen | Pre-release target | V96 wakes successfully with uninterrupted playback in roughly one second, but the operator wants a snappier response. | Target sub-second visible wake and prevent the wake press from selecting through. |
+| Now Playing direct root navigation | Pre-release target | V97 maps short Back/Menu to root, long Back to the prior browser and long Menu to context; physical behavior is unqualified. | Prove every short/long mapping during playback with no accidental action. |
+| Power button hold/lock and wheel unlock | Future fix | Design recorded; real power/wheel input behavior still needs validation. | Probe the event stream and implement a safe app-level lock with a deliberate full-wheel unlock gesture. |
+| Volume long-press track skip | Optional polish | V97 adds an off-by-default option with delayed short release and exactly one held skip; physical repeat behavior is unqualified. | Prove short volume with the option off/on and one previous/next action per hold. |
+| Guarded writer and launcher cleanup | Release safety gate | V97 uses `flash_status`; its exact binding passes 9/9 and wrapper/launcher passes 10/10 offline. The ordinary updater remains forbidden. | Reconfirm offline preflight, then use only the separately approved guarded path for the V97 physical write. |
 
 ## Working and Branching Rules
 

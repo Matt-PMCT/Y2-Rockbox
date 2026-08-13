@@ -311,8 +311,7 @@ def main() -> None:
     ):
         path = ROOT / "00_tools" / script
         result = subprocess.run(
-            ["wsl", "bash", "-n", "-"], input=path.read_bytes(),
-            capture_output=True)
+            ["bash", "-n", str(path)], capture_output=True)
         syntax[script] = result.returncode
     check(
         "shell_build_scripts_parse",

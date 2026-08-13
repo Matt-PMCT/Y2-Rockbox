@@ -13,8 +13,8 @@ text = text.replace("time_seek_controls", "runtime_repair")
 text = text.replace("v90", "v92").replace("V90", "V92")
 text = text.replace(
     'BASE = WORK / "y2-v88-route-readback-repair-innioasis-full.zip"',
-    'BASE = ROOT.parents[3] / "14_test_builds" / "FLASHABLE_BUILDS" '
-    '/ "y2-v88-route-readback-repair-innioasis-full.zip"',
+    'BASE = ROOT / "local-inputs" / "firmware" / "released-v88" '
+    '/ "Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip"',
 )
 text = text.replace(
     '"Android SET_TIME plus AlarmManager, strict validation, "\n'

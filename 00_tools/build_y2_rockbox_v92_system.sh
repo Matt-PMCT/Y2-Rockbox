@@ -6,14 +6,12 @@ BASE_RAW="$ROOT/build-intermediates/y2-rockbox-system-prototype-v81-continuous-h
 OUT="$ROOT/build-intermediates/y2-rockbox-system-prototype-v92-runtime-repair"
 V92_APK="$ROOT/build-intermediates/rockbox-android-y2-v92-runtime-repair/rockbox-y2-v92-runtime-repair.apk"
 BROKER="$ROOT/00_tools/y2_v87_boot_save_broker.sh"
-LIBSPARSE_BIN="$ROOT/13_external_tools/android-sdk-libsparse-utils/local/bin"
-LIBSPARSE_LIB="$ROOT/13_external_tools/android-sdk-libsparse-utils/local/lib"
+IMG2SIMG="${IMG2SIMG:-$(command -v img2simg || true)}"
 export E2FSPROGS_FAKE_TIME=1785342600
 
-"$ROOT/00_tools/prepare_y2_v92_local_baselines.sh"
+bash "$ROOT/00_tools/prepare_y2_v92_local_baselines.sh"
 
-for required in "$BASE_RAW" "$V92_APK" "$BROKER" \
-        "$LIBSPARSE_BIN/img2simg" "$LIBSPARSE_LIB"; do
+for required in "$BASE_RAW" "$V92_APK" "$BROKER" "$IMG2SIMG"; do
     test -e "$required" || {
         echo "Missing required V92 system input: $required" >&2
         exit 2
@@ -87,8 +85,7 @@ done
 popd >/dev/null
 
 e2fsck -n -f "$OUT/system.raw.img" > "$OUT/e2fsck.txt"
-LD_LIBRARY_PATH="$LIBSPARSE_LIB" "$LIBSPARSE_BIN/img2simg" \
-    "$OUT/system.raw.img" "$OUT/system.fill.img"
+"$IMG2SIMG" "$OUT/system.raw.img" "$OUT/system.fill.img"
 python3 "$ROOT/00_tools/y2_sparse_compat.py" "$OUT/system.fill.img" \
     --rewrite-no-fill "$OUT/system.img" > "$OUT/sparse_rewrite.txt"
 python3 "$ROOT/00_tools/y2_sparse_compat.py" "$OUT/system.img" \

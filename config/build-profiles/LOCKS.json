@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "y2-stock-3-1-7-recovery.json": "5728d9f75e3cc78cb1c488fafe860db0fdf07caec36dd619cafe996bc98bd98f",
+    "y2-v88-release.json": "b1578ba287bff44ea6dd6d1c752986fb605450817804ab966764eea0c63aa2f7",
+    "y2-v93-development.json": "a5ab55f2304ee0c5fba7b3182b580cbd926bc42bf31bfb0dda7e8e680034fa9a"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "candidate": "V99 guarded execution wrapper and launcher",
+  "status": "offline-pass-explicit-physical-approval-required",
+  "passed": 7,
+  "total": 7,
+  "physical_execution_started": false,
+  "device_accessed": false,
+  "package_sha256": "259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81",
+  "checks": {
+    "binding_gate": {
+      "passed": true,
+      "detail": "{\n  \"status\": \"offline-pass-explicit-physical-approval-required\",\n  \"passed\": 7,\n  \"total\": 7,\n  \"package_sha256\": \"259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81\",\n  \"physical_execution_started\": false,\n  \"device_accessed\": false\n}"
+    },
+    "hash_pins": {
+      "passed": true,
+      "detail": {
+        "wrapper": "59632d814edc4ac73570615be2d991c84b9bdf7a72998d3790992a8d33d46899",
+        "launcher": "288b536080963cd196372ae841a93c2a7a628a4b7985b525911e72aff20c1598"
+      }
+    },
+    "repeatable_offline": {
+      "passed": true,
+      "detail": {
+        "identical": true,
+        "physical_execution_started": false
+      }
+    },
+    "unapproved_paths_rejected": {
+      "passed": true,
+      "detail": [
+        true,
+        true,
+        true
+      ]
+    },
+    "approved_path_mock": {
+      "passed": true,
+      "detail": {
+        "return": 73,
+        "calls": 1,
+        "real_writer_called": false
+      }
+    },
+    "launcher_guards": {
+      "passed": true,
+      "detail": {
+        "syntax": 0,
+        "two_confirmations": true
+      }
+    },
+    "no_execution_or_device": {
+      "passed": true,
+      "detail": {
+        "processes": "",
+        "mediatek_usb": false,
+        "physical_execution_started": false,
+        "device_accessed": false
+      }
+    }
+  }
+}
