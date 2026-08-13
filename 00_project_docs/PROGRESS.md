@@ -2,6 +2,35 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-13 - Beta 2 Boot Feedback v2 Ready for Focused Physical Test
+
+Status: 29/29 independent offline checks pass; no device write performed
+
+- V99 SD evidence proves Android init begins at 4.036 seconds, so its first
+  haptic could never meet the immediate-feedback requirement.
+- Corrected the V98 reverse-engineering error: LK `0x07A2` configures keypad
+  PMIC mode, `0x087C` renders normal logo slot 0, and `0x084E` enables the
+  backlight. V99's black slot 0 caused the lit-black interval.
+- Built focused v2 from the exact physically tested V99 package. It restores
+  the exact decoded first Android SPYCE frame to logo slots 0 and 38, begins a
+  bounded 60 ms MT6323 haptic immediately before LK enables the backlight, and
+  removes V99's obsolete Android-init first haptic.
+- The 70-byte LK replacement is in-place at `0x0836..0x087B`, uses no code
+  cave, keeps LK size fixed, and preserves the accepted route patch at
+  `0x1672..0x16A1` byte-for-byte.
+- Preloader, system image, Android boot animation, boot/recovery kernels,
+  charging/error logo slots, partition layout, and guarded-writer policy are
+  unchanged.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v2-focused-test.zip`
+  (`362362274` bytes), SHA-256
+  `1129D68507E8B3947455FEC03683511632A7DF6DE242E460581F6AB7510D44BF`.
+- Dedicated guarded-writer support passes 9/9 offline safety checks and remains
+  execution-disabled without explicit confirmation. The hash-pinned launcher
+  is `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V2 Guarded Flash.command`.
+- Issue 01 remains open. Physical testing must verify coordinated feedback and
+  measure any static first-frame interval during the LK-to-Android handoff.
+
 # 2026-08-13 - Beta 2 Authoritative Checklist Established
 
 Status: Beta 2 release blocked pending completion of every non-deferred gate

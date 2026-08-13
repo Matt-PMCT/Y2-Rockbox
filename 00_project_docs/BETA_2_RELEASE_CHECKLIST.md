@@ -26,6 +26,8 @@ test builds, not Beta 2 releases.
    - Verify no-button Rockbox, Volume-Up Stock, and Volume-Down Boot Settings.
    - V99 fails: the backlight appears about four seconds before the haptic and
      animation.
+   - v2 focused candidate passes 29/29 offline checks and awaits physical
+     testing; Beta 2 issue 1 remains open until every route passes.
 
 2. [ ] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold

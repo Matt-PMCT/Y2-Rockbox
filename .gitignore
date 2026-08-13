@@ -177,6 +177,12 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 !00_tools/run_y2_v99_guarded_writer_offline.py
 !00_tools/validate_y2_v99_guarded_writer.py
 !00_tools/validate_y2_v99_execution_wrapper.py
+!00_tools/y2_beta2_boot_v2_lk_patch.S
+!00_tools/build_y2_beta2_boot_feedback_v2.py
+!00_tools/validate_y2_beta2_boot_feedback_v2.py
+!00_tools/build_y2_beta2_boot_v2_writer_support.py
+!00_tools/run_y2_beta2_boot_v2_guarded_writer_offline.py
+!00_tools/validate_y2_beta2_boot_v2_writer_support.py
 13_external_tools/
 hwparam.json
 

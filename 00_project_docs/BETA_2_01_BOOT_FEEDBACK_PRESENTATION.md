@@ -71,6 +71,68 @@ The v2 candidate must not be built for physical use until exact binary
 preimages, patch offsets, control-flow targets, and rollback hashes pass an
 offline validator. Any uncertain LK modification remains analysis-only.
 
+## v2 — offline focused-test candidate ready
+
+The SD evidence and exact V88/V99 LK disassembly corrected a critical earlier
+assumption:
+
+- `0x07A2` calls `set_kpd_pmic_mode()`; it is not a backlight call and must not
+  be removed. This explains why V98's NOP experiment was unsafe.
+- `0x087C` renders normal logo slot 0 before the common platform exit path.
+- `0x084E` then calls `mt65xx_backlight_on()`.
+- V99's logo slots 0 and 38 were deliberately black, so LK correctly enabled
+  the panel while displaying a black framebuffer. Android init supplied the
+  first haptic only after 4.036 seconds.
+
+The v2 focused-test candidate makes four constrained changes to the physically
+tested V99 package:
+
+1. Decode the exact first JPEG from V99's installed Android boot animation and
+   place its RGB565 image in MTK logo slots 0 and 38.
+2. Replace exactly `lk.bin` offsets `0x0836..0x087B` with a 70-byte in-place
+   routine. It configures the MT6323 vibrator rail at the Y2 board's verified
+   2.8 V value, begins a 60 ms pulse, enables the backlight, retains the
+   fastboot notice, ends the pulse, and returns through the original platform
+   epilogue.
+3. Remove V99's obsolete Android-init first haptic from both boot ramdisks, so
+   it cannot produce an unwanted second startup buzz four seconds later.
+4. Preserve the destination-ready haptic and the installed Android animation.
+
+Safety and scope:
+
+- LK remains 242,440 bytes; all 68 changed bytes are confined to the fixed
+  `0x0836..0x087B` range.
+- The accepted V88 route patch at `0x1672..0x16A1` remains byte-exact.
+- `set_kpd_pmic_mode()` at `0x07A2` and normal logo rendering at `0x087C`
+  remain byte-exact.
+- Preloader, system image, boot/recovery kernels, partition layout, and MTK
+  logo slots 1 through 37 remain unchanged.
+- This uses no code cave and does not expand LK.
+
+Focused-test artifact:
+
+`build-intermediates/beta2-01-boot-feedback-v2-focused-test.zip`
+
+SHA-256:
+
+`1129D68507E8B3947455FEC03683511632A7DF6DE242E460581F6AB7510D44BF`
+
+Independent offline validation passes 29/29 checks. No device write has been
+performed. This remains an internal focused-test artifact, not a Beta 2 release.
+
+Its dedicated guarded-writer support independently passes 9/9 safety checks.
+The launcher is
+`../y2-rbox-toolchains/Launch Y2 Beta2 Boot V2 Guarded Flash.command`; it is
+hash-pinned to this package, retains the accepted single-process write order,
+performs no whole-user erase, suppresses protected auxiliary resets, and
+requires the exact confirmation `FLASH BOOT V2` before physical execution.
+
+Known test boundary: LK can show the exact first Android animation frame at the
+first backlight/haptic event, but that frame may remain static while control
+passes through the kernel before Android resumes the 20 fps animation. Physical
+v2 evidence must measure that interval and decide whether it satisfies the
+presentation gate; issue 01 remains open until all acceptance criteria pass.
+
 ## Acceptance criteria
 
 - [ ] Backlight, first haptic, and the first visible animation frame begin as
