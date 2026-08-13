@@ -2,6 +2,42 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-13 - Beta 2 Boot Feedback v4 Physical Result and v5 Root Cause
+
+Status: v4 final handoff improved; issue remains open; v5 binary safety gate in progress
+
+- The complete recovery flash of the hash-pinned v4 package finished with
+  `STEP:DONE`, `PROGRESS:100`, and verified partition tables after an interrupted
+  first connection was safely recovered by immediately rewriting the package.
+- Physical no-button boot kept v2's immediate haptic and visible first SPYCE
+  frame. The first frame remained static, native animation then ran for roughly
+  30 seconds, the display dimmed, and Rockbox reached its root menu.
+- The prior reported late black/glitch/restart sequence did not recur, so v4's
+  native-owner/root-ready release materially improved the final handoff.
+- Exact binary/timing analysis proves the static interval spans three owners:
+  LK completes near 1.47 s, kernel init completes near 2.35 s, Android init
+  starts near 4.12 s, and native `bootanimation` opens near 5.84 s.
+- `bootanimation.zip`, a static `logo.bin` replacement, or an Android-init
+  process cannot make motion begin with the first lit frame. A blocking LK loop
+  would only delay the complete boot.
+- The required v5 architecture is a phase-matched 20-fps chain: a non-blocking
+  LK animator begins with backlight/haptic, the earliest display-safe kernel
+  path continues the inherited framebuffer, and native Android animation takes
+  over at the same elapsed phase until v4's Rockbox-ready release.
+- The LK binary retains scheduler/timer, logo decompression, and display-update
+  infrastructure. The stock kernel's kallsyms and exact `mtkfb_probe` path were
+  recovered; the panel is `st7701_hvga_dsi_vdo_boe` at 480x360.
+- Animation changes occupy only a 244x128 central rectangle, supporting a
+  compact early implementation. The display dim is a separate coupled gate and
+  must be prevented without reintroducing v3's application brightness ramp.
+- No exact Y2 vendor kernel configuration was found. v5 remains analysis-only
+  until exact-preimage LK/kernel hooks, deterministic builds, boot geometry,
+  route/charging/fastboot preservation, and recovery safety validate offline.
+- Late dmesg captures have overwritten the early framebuffer-allocation lines.
+  The v5 implementation must derive the inherited framebuffer address from LK
+  state/boot arguments and cross-check the kernel copy path; no address may be
+  guessed.
+
 # 2026-08-13 - Beta 2 Boot Feedback v4 Ready for Focused Physical Test
 
 Status: candidate 11/11 and guarded writer 9/9 offline pass; no device accessed

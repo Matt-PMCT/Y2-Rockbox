@@ -261,7 +261,7 @@ until Rockbox root readiness, followed by a direct surface handoff at fixed
 brightness. The pre-Android static interval remains a separate LK-source
 constraint.
 
-## v4 — offline candidate ready; physical result pending
+## v4 — physical result: partial pass, failed overall
 
 v4 implements the native-owner design on the active
 `beta2/01-boot-feedback-presentation` branch:
@@ -301,7 +301,11 @@ SHA-256:
 
 Two full APK/system/package builds are byte-identical. Independent artifact
 validation passes 11/11 and dedicated guarded-writer validation passes 9/9.
-No device was accessed and no physical execution started.
+The guarded flash ultimately completed with `STEP:DONE`, `PROGRESS:100`, and
+verified partition tables. An initial connection was accidentally interrupted
+after the writer had started; the Y2 was kept powered off and the same complete,
+hash-pinned package was immediately written again. The recovery write completed
+all partitions and the device cold-booted normally.
 
 The guarded launcher is
 `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V4 Guarded Flash.command`. It is
@@ -309,12 +313,76 @@ hash-pinned to this package, retains the accepted 12-partition single-process
 write order, performs no whole-user erase, suppresses protected auxiliary
 resets, and requires the exact confirmation `FLASH BOOT V4`.
 
-The known pre-Android limitation is unchanged: LK can display and haptically
-acknowledge its first frame immediately, but the repository has no Y2 LK/kernel
-display source from which to build a safe animator before Android's native
-animation service starts. v4's physical test therefore targets the later
-native-animation-to-Rockbox handoff while verifying that v2's immediate
-feedback remains intact.
+Observed no-button cold boot:
+
+- the backlight, startup haptic, and static SPYCE frame appeared together;
+- the frame remained static before the Android animation began;
+- the native animation then ran continuously for approximately 30 seconds;
+- the screen dimmed while the animation was still running;
+- Rockbox replaced the animation and reached its root menu; no late
+  black/glitch/restart sequence was reported during this test.
+
+The v4 native-owner change therefore materially improves the final handoff, but
+the complete issue still fails. Motion does not begin with the first lit frame,
+and Android can dim the display before Rockbox is ready.
+
+## v5 implementation finding — three-stage animation ownership required
+
+The static first frame is now explained at the binary level rather than being
+treated as an animation-file or cache defect:
+
+- LK renders exactly one compressed RGB565 image from `logo.bin` and enables
+  the backlight. The accepted v2/v4 path reaches LK completion at approximately
+  1.47 seconds.
+- The shipped Linux 3.4.67 kernel inherits and copies that LK framebuffer. Its
+  boot profile reaches `Kernel_init_done` at approximately 2.35 seconds and
+  Android init at approximately 4.12 seconds.
+- Android's native `bootanimation` cannot open the 117-frame SPYCE archive until
+  approximately 5.84 seconds.
+
+Consequently, no change confined to `bootanimation.zip` can animate the first
+lit frame. A blocking LK loop would begin motion but postpone Linux by the same
+amount, increasing total boot time. A ramdisk/init framebuffer process would
+also begin too late. The correct v5 design is a phase-matched ownership chain:
+
+1. LK starts the 20-fps SPYCE flip in the same operation that enables the
+   backlight and haptic, using a low-priority LK worker rather than delaying the
+   bootstrap thread.
+2. The Linux decompressor periodically advances the inherited physical
+   framebuffer during decompression; the earliest display-safe kernel path then
+   continues it after virtual-memory and display state are available.
+3. The native Android animator begins at the matching elapsed phase, remains
+   the sole Android display owner, and v4's root-ready release hands directly
+   to Rockbox.
+
+Offline evidence supporting a compact implementation:
+
+- the Y2 LK binary retains Little Kernel thread/timer infrastructure, the MTK
+  logo decompressor, and the display update path;
+- the stock kernel's kallsyms table was recovered, including the exact
+  `mtkfb_probe`, inherited-framebuffer copy, and display-update symbols;
+- the running command line identifies the exact panel as
+  `st7701_hvga_dsi_vdo_boe`, with a 480x360 framebuffer;
+- all visible animation changes are confined to a 244x128 central rectangle;
+- the existing animation is 117 frames at 20 fps, and the 16 MiB boot partition
+  has sufficient capacity for a focused kernel image;
+- released MT6582 3.4 source closely matches the Y2 framebuffer probe, but the
+  Y2 kernel contains vendor-specific modifications and no exact saved build
+  configuration was found.
+- existing late dmesg captures no longer contain the early framebuffer address
+  lines. v5 must derive the address from LK's framebuffer state/boot arguments
+  and verify it against the kernel's inherited-framebuffer copy path; it must
+  not use a guessed constant.
+
+For that reason, v5 must remain analysis-only until its LK and kernel hooks are
+assembled against exact binary preimages and independently prove: bounded
+control-flow deltas, preserved route/charging/fastboot paths, valid boot-image
+geometry, deterministic rebuilds, and a complete recovery package. No partial
+LK-only or Android-init-only candidate should be presented for physical flash.
+
+The dimming is a separate but coupled failure. v5 must hold the existing
+normal brightness from native animation ownership through the Rockbox-ready
+release, without reintroducing v3's application-window brightness ramp.
 
 ## Acceptance criteria
 
