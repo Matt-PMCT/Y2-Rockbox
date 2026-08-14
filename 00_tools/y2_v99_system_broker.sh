@@ -7,6 +7,8 @@ REQUEST_URI="content://org.rockbox.y2.bootroutes/request"
 RESPONSE_URI="content://org.rockbox.y2.bootroutes/response"
 CLOCK_REQUEST_URI="content://org.rockbox.y2.bootroutes/clock_request"
 CLOCK_RESPONSE_URI="content://org.rockbox.y2.bootroutes/clock_response"
+USB_CLEANUP_REQUEST_URI="content://org.rockbox.y2.bootroutes/usb_cleanup_request"
+USB_CLEANUP_RESPONSE_URI="content://org.rockbox.y2.bootroutes/usb_cleanup_response"
 ROUTE_MAP_FILE="/data/system/y2_boot_routes.conf"
 READINESS_PROPERTY="y2.boot_save.ready"
 
@@ -186,6 +188,41 @@ process_route_request() {
     return 1
 }
 
+process_usb_cleanup_request() {
+    if ! query_mailbox "$USB_CLEANUP_REQUEST_URI" usb-cleanup; then
+        log_event "usb_cleanup_broker=query-failed reason=$QUERY_ERROR"
+        return 1
+    fi
+    [ "$QUERY_HAS_REQUEST" -eq 1 ] || return 0
+
+    query_value protocol_version; USB_PROTOCOL="$QUERY_VALUE"
+    query_value boot_id; USB_BOOT_ID="$QUERY_VALUE"
+    query_value request_id; USB_REQUEST_ID="$QUERY_VALUE"
+    USB_VALID=1
+    [ "$USB_PROTOCOL" = "$PROTOCOL_VERSION" ] || USB_VALID=0
+    [ "$USB_BOOT_ID" = "$EXPECTED_BOOT_ID" ] || USB_VALID=0
+    case "$USB_REQUEST_ID" in ""|*[!0-9]*) USB_VALID=0 ;; esac
+    if [ "$USB_VALID" -ne 1 ]; then
+        write_response "$USB_CLEANUP_RESPONSE_URI" \
+            "$USB_REQUEST_ID" error-invalid-request
+        log_event "usb_cleanup_broker=rejected request_id=$USB_REQUEST_ID"
+        return 1
+    fi
+
+    log_event "usb_cleanup_broker=received request_id=$USB_REQUEST_ID action=stop-hidden-stock"
+    CLEANUP_OUTPUT=$(am force-stop com.innioasis.y2 2>&1)
+    CLEANUP_EXIT=$?
+    if [ "$CLEANUP_EXIT" -eq 0 ] && write_response \
+            "$USB_CLEANUP_RESPONSE_URI" "$USB_REQUEST_ID" ok; then
+        log_event "usb_cleanup_broker=acknowledged request_id=$USB_REQUEST_ID output=$CLEANUP_OUTPUT"
+        return 0
+    fi
+    write_response "$USB_CLEANUP_RESPONSE_URI" \
+        "$USB_REQUEST_ID" error-force-stop-failed
+    log_event "usb_cleanup_broker=failed request_id=$USB_REQUEST_ID exit=$CLEANUP_EXIT output=$CLEANUP_OUTPUT"
+    return 1
+}
+
 CURRENT_BOOT_ID=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)
 if [ -z "$EXPECTED_BOOT_ID" ] || [ "$EXPECTED_BOOT_ID" = "noid" ] ||
    [ "$CURRENT_BOOT_ID" != "$EXPECTED_BOOT_ID" ]; then
@@ -197,12 +234,14 @@ case "$ACTION" in
     ready)
         query_mailbox "$REQUEST_URI" route || exit 4
         query_mailbox "$CLOCK_REQUEST_URI" clock || exit 4
+        query_mailbox "$USB_CLEANUP_REQUEST_URI" usb-cleanup || exit 4
         setprop "$READINESS_PROPERTY" "$EXPECTED_BOOT_ID"
         [ "$(getprop "$READINESS_PROPERTY" 2>/dev/null)" = "$EXPECTED_BOOT_ID" ] || exit 5
         log_event "system_broker=ready protocol=$PROTOCOL_VERSION boot_id=$EXPECTED_BOOT_ID route=$ROUTE"
         exit 0
         ;;
     poll)
+        process_usb_cleanup_request
         process_clock_request
         process_route_request
         exit 0

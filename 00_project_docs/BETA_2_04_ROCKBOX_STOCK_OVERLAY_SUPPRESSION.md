@@ -305,3 +305,69 @@ Guard identities:
 Only `system.img` changes from accepted v6. Physical acceptance repeats the
 Rockbox USB lifecycle and requires the device to leave the USB screen and
 return to a clean responsive root while the cable remains connected.
+
+## V5 physical partial pass
+
+- Rockbox returned from `Rockbox Restoring storage...` to a responsive root in
+  about three seconds while the USB cable remained connected. The V4 return
+  regression is fixed.
+- Upper-right vendor status artifacts remained after the return.
+- Cable removal produced `Unfortunately, Y1 has stopped`; the popup and the
+  upper-right artifacts then disappeared together.
+- SD evidence showed the route-owned framebuffer and root-ready handoff
+  completed correctly. It also showed `BatteryMonitor` redundantly relaunched
+  an already foreground Rockbox activity on unplug.
+- Historical V78 evidence identifies the vendor `Y1Application` startup of
+  `StateBarService` and its crash path through disabled Stock activities. The
+  existing root USB guard's unplug-time `am force-stop com.innioasis.y2`
+  explains why both visible faults cleared together.
+
+## V6 correction
+
+- Add a narrow USB-cleanup request/response mailbox to the existing
+  `:bootroutes` Binder provider. Requests are accepted only from Rockbox;
+  responses are accepted only from root/system/shell; both are bound to the
+  current kernel boot ID and exact request ID.
+- Have the existing root system broker process the request with
+  `am force-stop com.innioasis.y2` and acknowledge only after the command
+  succeeds. The package is not disabled, so Stock, Bluetooth, and FM remain
+  available.
+- Keep the fullscreen Rockbox return shield present until a real framebuffer,
+  Rockbox root readiness, and the matching root cleanup acknowledgement have
+  all arrived.
+- Skip the Android unplug relaunch when Rockbox is already the foreground
+  activity, avoiding the V5 pause/new-intent/resume disturbance.
+- Build identity: `1.0-beta2-04-overlay-v6`, version code `105`.
+
+Android source commit:
+`d8d95d0de1792e05ebc0f8e09bebfb5f70ca9dae`.
+
+## V6 locked candidate
+
+- Package: `build-intermediates/beta2-04-overlay-v6-test.zip`
+- Size: `362373592` bytes
+- SHA-256:
+  `FEED939F3CAC7E99EF631AAD0F844DC7D9565AF243254FA7CC4C53B0E134F266`
+- APK SHA-256:
+  `32E98AB9D0BA964E909CD347DC885FB0F1F7236B4BD27E24F98016B8F4817D6D`
+- System SHA-256:
+  `7D1D0BF12106694FC216C4FB2D7AD3A59F44D30E832ACE702FEB322CE6C5A55D`
+- Focused validation: `10/10` passed.
+- Guarded-writer/launcher validation: `9/9` passed.
+- Confirmation phrase embedded in the guarded launcher: `FLASH OVERLAY V6`.
+
+Guard identities:
+
+- manifest:
+  `A401ED4D843322701352316DBA89E8FF8A448B6A0671ECAE6E8FCDE53A34005A`
+- binding:
+  `F8CA0CC86756D33090AA4B845DB24D808AD200D9597819D9167F37762D2692B9`
+- execution wrapper:
+  `97C923C3D3C7BA822360AC08BE1661E8843E38A9A698CB235DA3A233FA553D9B`
+- launcher:
+  `5CCBAB3A8923A3C0DBAD2FB9B3CFD5789DD70D3BFA7B649BEA5A46E2BB04EB9D`
+
+Only `system.img` changes from physical V5; every non-system partition is
+byte-identical. Physical acceptance is strict: after device-side USB disable,
+Rockbox must return while the cable stays connected with no upper-right
+artifacts. Cable removal must leave Rockbox foreground with no Y1 crash popup.

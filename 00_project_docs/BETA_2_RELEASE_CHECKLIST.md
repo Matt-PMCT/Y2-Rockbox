@@ -103,10 +103,17 @@ test builds, not Beta 2 releases.
      but failed physically: its launch authorization expired without
      transferring USB-session readiness, so the route process ignored export
      events and Rockbox returned only after unplug. V5 publishes boot-bound
-     USB-session readiness through the single-owner Binder provider. V5 passes
-     focused validation 16/16 and guarded-writer/launcher validation 9/9; only
-     `system.img` changes from accepted v6. Clean connected-cable Rockbox
-     USB-return acceptance remains required.
+     USB-session readiness through the single-owner Binder provider. V5
+     restored Rockbox in about three seconds while the cable remained
+     connected, but upper-right vendor artifacts remained and cable removal
+     produced `Unfortunately, Y1 has stopped`. Evidence tied both symptoms to
+     the hidden `com.innioasis.y2` process and its `StateBarService`; the older
+     root disconnect force-stop cleared both. V6 moves that proven cleanup into
+     a boot-bound root-broker request and keeps the Rockbox shield present until
+     root acknowledges completion. It also suppresses the redundant unplug
+     relaunch when Rockbox is already foreground. Clean physical acceptance is
+     still required; this item remains open until it passes without artifacts
+     or a popup.
 
 5. [ ] **Time and date saving and persistence**
    - Set a new value, confirm live clock advance, then verify it after screen
