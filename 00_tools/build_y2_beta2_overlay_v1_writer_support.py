@@ -13,6 +13,9 @@ GENERATED = ROOT / "build-intermediates" / ".generated-beta2-overlay-v1-writer-s
 
 text = SOURCE.read_text(encoding="utf-8")
 replacements = (
+    ("BETA 2 BOOT-FEEDBACK V3 OFFLINE PREFLIGHT PASSED.",
+     "BETA 2 ITEM 4 OVERLAY V1 OFFLINE PREFLIGHT PASSED."),
+    ("Boot-feedback v3", "Item 4 overlay v1"),
     ("beta2-01-boot-feedback-v3-focused-test.zip",
      "beta2-04-overlay-v1-test.zip"),
     ("y2-beta2-boot-v3-guarded-writer-package-manifest.json",
