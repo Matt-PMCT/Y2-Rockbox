@@ -2,6 +2,22 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-14 - Boot Feedback v6 Functional Pass; Branch Paused
+
+Status: Beta 2 item 1 function accepted; remaining presentation polish deferred
+
+- The hash-pinned v6 guarded flash completed all 12 targets with
+  `STEP:DONE`, `PROGRESS:100`, and verified MBR/EBR partition tables.
+- Physical no-button boot retained the known static first image, followed by a
+  long bright animation and then a dim animation, but Rockbox successfully
+  reached its root UI. The v5 launch regression is resolved.
+- Project-owner disposition: accept this as the Beta 2 functional pass, pause
+  `beta2/01-boot-feedback-presentation`, and defer immediate-motion, duration,
+  and brightness polish to Beta 3.
+- The next active blocker is item 2, first-connection USB Storage UI, on its
+  dedicated `beta2/02-usb-first-connect` branch. Existing evidence says
+  Rockbox passed first insertion while Stock required an unplug/reconnect.
+
 # 2026-08-14 - Boot Feedback v5 Rejected; v6 Functional Recovery Ready
 
 Status: v5 physical fail; v6 candidate 7/7 and guarded writer 9/9 offline pass

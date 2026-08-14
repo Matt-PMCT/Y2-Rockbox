@@ -477,6 +477,20 @@ SHA-256:
 
 `B1872735240584535393BE1ADA8201213186347940EFE4F03A273AC51A3F2D4A`
 
+## v6 physical result and Beta 2 disposition
+
+The guarded v6 flash completed with all 12 targets, verified MBR/EBR tables,
+and `STEP:DONE`. No-button boot still showed the known static first image,
+followed by a long bright animation and then a dim animation. Unlike v5,
+Rockbox launched successfully and reached its root UI.
+
+The functional recovery gate therefore passes. By project-owner decision, the
+remaining startup presentation defects are accepted for Beta 2 and deferred to
+Beta 3: static first frame, excessive animation duration, and dimming before
+handoff. The v6 implementation is commit `820938b`; this branch is paused after
+recording the physical result. Do not continue aesthetic experiments while
+completing the remaining Beta 2 blockers.
+
 ## Acceptance criteria
 
 - [ ] Backlight, first haptic, and the first visible animation frame begin as

@@ -17,7 +17,7 @@ test builds, not Beta 2 releases.
 
 ## Release-blocking work
 
-1. [ ] **Boot feedback and presentation**
+1. [x] **Boot feedback and presentation — Beta 2 functional acceptance**
    - Active work record: `BETA_2_01_BOOT_FEEDBACK_PRESENTATION.md`.
    - Backlight, first haptic, and normal-brightness animation must begin together
      without an apparently dead or backlight-only interval.
@@ -46,6 +46,10 @@ test builds, not Beta 2 releases.
      animation release is independent and must fail open after 75 seconds.
      Functional Rockbox launch recovery is required before aesthetic work
      resumes.
+   - v6 physical pass: the guarded flash completed and no-button boot reached
+     the Rockbox root UI, restoring boot function after v5. The static first
+     frame, long animation, and dimming remain visible but are explicitly
+     deferred to Beta 3 by project-owner decision. This branch is paused.
 
 2. [ ] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold
@@ -134,6 +138,8 @@ move them into Beta 2 or mark them complete without an explicit scope decision.
 1. [ ] **Power-button Rockbox hold/lock and full-wheel unlock gesture**
 2. [ ] **Wi-Fi settings and scan/join/reconnect/sleep qualification**
 3. [ ] **Public update-safe installer/patcher that preserves user data**
+4. [ ] **Beta 3 boot-animation polish: immediate motion, shorter duration, and
+   no dimming before UI handoff**
 
 ## Completed evidence retained for Beta 2
 
