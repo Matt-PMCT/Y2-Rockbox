@@ -21,7 +21,7 @@ test builds, not Beta 2 releases.
 
 ## Release-blocking work
 
-1. [x] **Boot feedback and presentation — Beta 2 functional acceptance**
+1. [ ] **Boot feedback, presentation, and startup duration**
    - Active work record: `BETA_2_01_BOOT_FEEDBACK_PRESENTATION.md`.
    - Backlight, first haptic, and normal-brightness animation must begin together
      without an apparently dead or backlight-only interval.
@@ -50,10 +50,14 @@ test builds, not Beta 2 releases.
      animation release is independent and must fail open after 75 seconds.
      Functional Rockbox launch recovery is required before aesthetic work
      resumes.
-   - v6 physical pass: the guarded flash completed and no-button boot reached
-     the Rockbox root UI, restoring boot function after v5. The static first
-     frame, long animation, and dimming remain visible but are explicitly
-     deferred to Beta 3 by project-owner decision. This branch is paused.
+   - v6 restored function, but the later Overlay V2 no-button test required
+     approximately 64 seconds to reach the Rockbox root UI. The project owner
+     has withdrawn the earlier deferral: startup performance and presentation
+     are again a Beta v1.2.0 release gate.
+   - Target: usable Rockbox root UI in under 10 seconds from Power. Hard
+     acceptance ceiling: 15 seconds. The deep-dive starts immediately after
+     item 4 passes and must profile the complete preloader, LK, init, Android,
+     route, Rockbox-service, native-main, and first-root-frame critical path.
 
 2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold
@@ -84,10 +88,12 @@ test builds, not Beta 2 releases.
      disable: the `Rockbox Restoring storage...` shield remained indefinitely.
      SD evidence proves Android 4.4 left the Rockbox process with a stale
      cross-process `MEDIA_UNMOUNTED` preference even though both volumes were
-     mounted and readable. Overlay V2 is in development to make verified live
-     mount readiness authoritative. V2 now passes focused validation 6/6 and
-     guarded-writer/launcher validation 9/9; only `system.img` changes from the
-     accepted v6 base. Physical USB-return and Stock media-scan acceptance
+     mounted and readable. V2 made live mounted storage authoritative, but
+     also failed physically: the restarted Rockbox process read stale
+     `selected=unset`, denied its own launch, and left the shield waiting
+     indefinitely. Overlay V3 moves relaunch authorization to the existing
+     single-owner Binder provider and isolates process-health bookkeeping from
+     route/USB state. Physical USB-return and Stock media-scan acceptance
      remain required.
 
 5. [ ] **Time and date saving and persistence**

@@ -1,6 +1,6 @@
 # Beta 2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1 PHYSICAL FAIL — V2 OFFLINE READY**
+Status: **V1/V2 PHYSICAL FAIL — V3 IN DEVELOPMENT**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 
@@ -92,3 +92,48 @@ recovery, LK, logo, cache, userdata, preloader, partition layout, USB broker,
 and Stock services remain unchanged. Physical acceptance must repeat the V1
 Rockbox lifecycle through a responsive root return, then prove normal Stock
 media-scan/storage behavior.
+
+## V2 physical failure
+
+- Guarded flash and no-button boot completed, but Rockbox required about
+  64 seconds to reach its root UI. That duration is now a separate Beta v1.2.0
+  release gate with a sub-10-second target and 15-second maximum.
+- USB Storage appeared in about three seconds, enabled normally, and mounted
+  both internal storage and `SD_CARD` on macOS. Both were safely ejected.
+- Disabling storage again remained indefinitely on
+  `Rockbox Restoring storage...`; cable removal did not recover it.
+- Live ADB proved both volumes were mounted read/write and Rockbox's main,
+  route, and boot-route processes were alive. There was no filesystem failure,
+  crash, or ANR.
+- The route process authenticated `rockbox` and requested the relaunch at
+  `312975 ms`. The new main process then read `selected=unset`, `route=unset`,
+  `rockboxLaunchAllowed=false` and denied `RockboxService` at `313621 ms`.
+  The shield waited for a framebuffer that the denied service could never
+  produce.
+- The V2 storage repair was therefore not reached. Android 4.4's
+  `MODE_MULTI_PROCESS` preference cache had overwritten a second class of
+  transient state: relaunch authorization itself.
+
+Preserved evidence:
+`Progress logs/beta2-04-overlay-v2-physical-failure/evidence-summary.md`.
+
+## V3 correction
+
+- Keep V1's black fullscreen/immersive ownership and V2's live-mount check.
+- Arm each explicit Rockbox launch through the existing boot-route
+  `ContentProvider`, whose dedicated `:bootroutes` process serializes the
+  authorization before `RockboxActivity` starts.
+- Bind authorization to the current kernel boot ID, exact Rockbox route, and a
+  15-second freshness window. A missing, stale, wrong-boot, or wrong-route
+  authorization fails closed.
+- Have the new Rockbox process adopt that Binder authorization before its
+  launch guard runs.
+- Move Rockbox process PID/health/relaunch bookkeeping into
+  `y2_rockbox_process_state`, preventing main-process commits from rewriting
+  route/USB preferences.
+- Leave USB-return completion with the route process after the first real
+  Rockbox framebuffer, so the new main process never writes stale route state.
+- Build identity: `1.0-beta2-04-overlay-v3`, version code `102`.
+
+Android source commit:
+`22c886c38d20f7d574201d9011255577ad7d8654`.

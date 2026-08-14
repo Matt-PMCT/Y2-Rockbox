@@ -2,6 +2,35 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-14 - Overlay V2 Physical Failure; V3 Deterministic Handoff Started
+
+Status: v2 rejected; v3 Android source compiled and focused checks pass
+
+- The exact V2 guarded flash completed at 100 percent. No-button boot reached
+  Rockbox, but took approximately 64 seconds. The project owner restored boot
+  duration/presentation to the Beta v1.2.0 release gate: target under ten
+  seconds, hard maximum fifteen seconds.
+- Rockbox USB export passed through both Mac mounts and safe ejection, but
+  device-side disable remained on `Rockbox Restoring storage...`; cable removal
+  did not recover it.
+- Live evidence proved both volumes mounted read/write with no crash, ANR, or
+  filesystem fault. The route process authorized Rockbox, then the new main
+  process read stale/reset `selected=unset`, `route=unset`, and
+  `rockboxLaunchAllowed=false`. `RockboxService` correctly denied that invalid
+  state, leaving the shield without a framebuffer-ready event.
+- The overlay changes did not modify `Y2BootState` or the route shield. V1 and
+  V2 exposed a latent Android 4.4 `MODE_MULTI_PROCESS` overwrite race already
+  present in the accepted USB baseline: V1 lost the mount-return flag; V2 lost
+  the launch authorization.
+- V3 now sends relaunch authorization through the existing single-owner Binder
+  provider, bound to current boot ID, Rockbox route, and a 15-second freshness
+  window. Process-health bookkeeping is isolated in its own preference file,
+  and the route process remains the sole owner of USB-return completion.
+- The legacy Android 19 build compiled and signed version code 102,
+  `1.0-beta2-04-overlay-v3`. Focused source architecture checks pass 8/8 and
+  every required V3 token is present in the built DEX. Packaging and guarded
+  writer validation remain in progress; no V3 device action has occurred.
+
 # 2026-08-14 - Beta v1.3.0 Gate Feature List Established
 
 Status: planned; blocked on completion of Beta v1.2.0
