@@ -2,6 +2,32 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-14 - Beta 2 USB Storage Lifecycle Physical Pass
+
+Status: checklist item 3 complete; branch paused
+
+- Work and evidence were isolated on `beta2/03-usb-storage-lifecycle` in both
+  repositories, based on the accepted first-connect branch.
+- Stock enabled storage and mounted `NO NAME` plus `SD_CARD` on the Mac. Both
+  were safely ejected, storage disabled, and the expected media-scan prompt
+  appeared. Cable removal returned to Stock without a crash, freeze, lost
+  storage, or second-connection requirement.
+- Rockbox enabled storage and mounted both volumes. Both were safely ejected;
+  disabling storage showed `Rockbox restarting storage...` and returned to the
+  Rockbox root. Cable removal left Rockbox stable.
+- The SD card passed a read-only FAT32 verification: 15,393 files, no orphaned
+  clusters, and exit code zero.
+- The complete runtime marker has SHA-256
+  `AA6FA0B6818FFDC2F86C61059D18976878A4FBE85C41593F5A61D3D0053B243`.
+  It contains no fatal exception, app-process death, ANR, or crash dialog in the
+  tested lifecycle. The brief self-clearing message on Rockbox unplug was not a
+  crash.
+- A short-lived top-edge/menu artifact is assigned to checklist item 4. The
+  unwanted feedback beeps that appeared after USB activity are assigned to item
+  6. Neither is silently discarded.
+- No source or firmware change was required to pass item 3. Item 4, suppression
+  of unwanted Stock overlays on Rockbox, is next.
+
 # 2026-08-14 - Beta 2 USB First-Connect Physical Pass
 
 Status: checklist item 2 complete; branch paused

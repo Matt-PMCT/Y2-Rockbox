@@ -59,11 +59,17 @@ test builds, not Beta 2 releases.
      four seconds on the first insertion with `Turn on USB storage` active.
      Direct unplug returned immediately and cleanly to each route's root UI.
 
-3. [ ] **Clean USB storage lifecycle on both routes**
+3. [x] **Clean USB storage lifecycle on both routes**
    - Enable storage, mount both volumes, safely eject them on the Mac, disable
      storage, rebuild Rockbox storage where applicable, and unplug.
    - No crash dialog, frozen background, unwanted foreground UI, lost storage,
      or second-connection requirement.
+   - Physical pass on the accepted v6 baseline: both volumes mounted and were
+     safely ejected on each route; Stock completed its normal media-scan return;
+     Rockbox rebuilt storage and returned to root; unplug left both routes
+     usable. SD and runtime-log checks found no filesystem error, fatal
+     exception, process death, ANR, or crash dialog. Transient top-edge artifacts
+     and feedback beeps are explicitly owned by items 4 and 6.
 
 4. [ ] **Rockbox-only suppression of unwanted Stock overlays**
    - Stock database/media-scan prompts must not cover Rockbox.
