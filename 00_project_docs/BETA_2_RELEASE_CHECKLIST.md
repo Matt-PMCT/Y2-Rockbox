@@ -93,8 +93,9 @@ test builds, not Beta 2 releases.
      `selected=unset`, denied its own launch, and left the shield waiting
      indefinitely. Overlay V3 moves relaunch authorization to the existing
      single-owner Binder provider and isolates process-health bookkeeping from
-     route/USB state. Physical USB-return and Stock media-scan acceptance
-     remain required.
+     route/USB state. V3 passes focused validation 12/12 and guarded-writer/
+     launcher validation 9/9; only `system.img` changes from accepted v6.
+     Physical USB-return and Stock media-scan acceptance remain required.
 
 5. [ ] **Time and date saving and persistence**
    - Set a new value, confirm live clock advance, then verify it after screen

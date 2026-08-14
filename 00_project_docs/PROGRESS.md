@@ -4,7 +4,7 @@ Newest updates go at the top of this file.
 
 # 2026-08-14 - Overlay V2 Physical Failure; V3 Deterministic Handoff Started
 
-Status: v2 rejected; v3 Android source compiled and focused checks pass
+Status: v2 rejected; v3 locked candidate ready for guarded physical test
 
 - The exact V2 guarded flash completed at 100 percent. No-button boot reached
   Rockbox, but took approximately 64 seconds. The project owner restored boot
@@ -27,9 +27,17 @@ Status: v2 rejected; v3 Android source compiled and focused checks pass
   window. Process-health bookkeeping is isolated in its own preference file,
   and the route process remains the sole owner of USB-return completion.
 - The legacy Android 19 build compiled and signed version code 102,
-  `1.0-beta2-04-overlay-v3`. Focused source architecture checks pass 8/8 and
-  every required V3 token is present in the built DEX. Packaging and guarded
-  writer validation remain in progress; no V3 device action has occurred.
+  `1.0-beta2-04-overlay-v3`. The deterministic package reproduced twice at
+  362,367,717 bytes with SHA-256
+  `DE18D37C1CFF44F509E7168FB97D334D51ADAD25393E1D8024B2B4A8A8AFF0F2`.
+  Only `system.img` changes from accepted v6.
+- Focused source/APK/system/package validation passes 12/12. The dedicated
+  Python 3.10 guarded binding, wrapper, and launcher pass 9/9 with exact Y2
+  CID/geometry, 12 ordered writes, PRELOADER last, no whole-USER erase, no
+  protected auxiliary resets, and complete payload rehash before connection.
+- A real launcher invocation was supplied `N` and stopped after offline
+  preflight without device access. The next authority boundary is the exact
+  `FLASH OVERLAY V3` confirmation; no V3 device action has occurred.
 
 # 2026-08-14 - Beta v1.3.0 Gate Feature List Established
 

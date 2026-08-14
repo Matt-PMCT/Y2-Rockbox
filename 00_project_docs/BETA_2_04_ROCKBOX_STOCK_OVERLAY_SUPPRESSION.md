@@ -1,6 +1,6 @@
 # Beta 2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1/V2 PHYSICAL FAIL — V3 IN DEVELOPMENT**
+Status: **V1/V2 PHYSICAL FAIL — V3 OFFLINE READY**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 
@@ -137,3 +137,41 @@ Preserved evidence:
 
 Android source commit:
 `22c886c38d20f7d574201d9011255577ad7d8654`.
+
+## V3 locked candidate
+
+- Package: `build-intermediates/beta2-04-overlay-v3-test.zip`
+- Size: `362367717` bytes
+- SHA-256:
+  `DE18D37C1CFF44F509E7168FB97D334D51ADAD25393E1D8024B2B4A8A8AFF0F2`
+- APK SHA-256:
+  `815B4EF5AF66053034FE72D3CAB707421391C07988368CFDFAFC1F9E301E9702`
+- System SHA-256:
+  `31BD92E71C8C6E1E41CEB0BBFE7B6BC232D359A81218C6F71B03DC33C63AED6F`
+- Focused validation: `12/12` passed.
+- Guarded-writer/launcher validation: `9/9` passed.
+- Confirmation phrase: `FLASH OVERLAY V3`.
+
+Guard identities:
+
+- manifest:
+  `58034393401676D2A6FFB0FD55B4771BD618BEB2182C6DEEC7A7B4228C1D3E5B`
+- binding:
+  `B1EF45D8BF300398FE5845576F97447EFED2DE5E61BA89FFAF7EC549DA29CD1F`
+- execution wrapper:
+  `D6C458AEDB578F54A8FEE9A3DFDD4C6B9BF06624A7C0047B595B098FD0A8EE13`
+- launcher:
+  `D24A08AD319CF1E0504D100B7D04276FC418C6B53842FC9E8B144BA57137AB0F`
+
+The package reproduced identically across two builds. Its legacy Android 19
+source compiled cleanly, both APK readbacks from the ext4 image are exact, the
+filesystem check is clean, and the sparse image contains no FILL chunks. Only
+`system.img` changes from accepted v6. The guarded plan is the exact 12-entry
+Download Only order, PRELOADER last, complete extracted-payload rehash, exact
+Y2 CID/geometry, no whole-USER erase, no protected auxiliary resets, and no
+device access during validation. A real launcher invocation was supplied `N`
+and stopped after offline preflight without device access.
+
+Physical acceptance must repeat the Rockbox enable -> Mac eject -> device
+disable lifecycle and return promptly to a responsive root UI. It must then
+prove Stock still receives and completes its normal media-scan/storage prompts.
