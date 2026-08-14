@@ -1,6 +1,6 @@
 # Beta 2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1 OFFLINE READY — PHYSICAL TEST REQUIRED**
+Status: **V1 PHYSICAL FAIL — V2 IN DEVELOPMENT**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 
@@ -48,3 +48,27 @@ byte-for-byte preserved.
    appears and can complete.
 
 Do not close checklist item 4 until all four gates pass on hardware.
+
+## V1 physical failure
+
+- Rockbox boot, first USB screen, storage enable, and both Mac mounts passed.
+- After both volumes were safely ejected, disabling storage remained forever
+  on `Rockbox Restoring storage...`; input, cable removal, and sleep/wake did
+  not restore the UI.
+- SD evidence proves the route process committed `MEDIA_MOUNTED`, but the new
+  Rockbox process retained a stale cross-process `MEDIA_UNMOUNTED` preference.
+  Both live volumes were mounted and readable, yet the stale preference made
+  all 20 Rockbox storage-gate checks fail.
+- No crash, ANR, filesystem fault, or missing mount caused the failure.
+
+Preserved evidence:
+`Progress logs/beta2-04-overlay-v1-physical-failure/evidence-summary.md`.
+
+## V2 correction
+
+- Preserve V1's Rockbox-only black fullscreen/immersive ownership.
+- Treat verified live mounted/read-write primary storage plus the expected
+  readable SD volume as authoritative after USB return.
+- Use the persisted return candidate when fresh, but never allow Android
+  4.4's stale cross-process preference cache to deadlock a verified mount.
+- Build identity: `1.0-beta2-04-overlay-v2`, version code `101`.

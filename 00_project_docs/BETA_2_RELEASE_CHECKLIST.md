@@ -75,11 +75,14 @@ test builds, not Beta 2 releases.
    - Stock database/media-scan prompts must not cover Rockbox.
    - Required Stock media scanning and storage services must continue to work
      normally on the Stock route.
-   - V1 offline candidate is ready on the dedicated item 4 branch. It adds a
-     black fullscreen Rockbox window and reasserts immersive ownership on
-     create, resume, and focus. Only `system.img` changes from accepted v6;
-     focused validation passes 6/6 and guarded-writer validation passes 9/9.
-     Physical USB-return and Stock media-scan acceptance remain required.
+   - V1 adds a black fullscreen Rockbox window and reasserts immersive
+     ownership on create, resume, and focus, but failed physically after USB
+     disable: the `Rockbox Restoring storage...` shield remained indefinitely.
+     SD evidence proves Android 4.4 left the Rockbox process with a stale
+     cross-process `MEDIA_UNMOUNTED` preference even though both volumes were
+     mounted and readable. Overlay V2 is in development to make verified live
+     mount readiness authoritative. Physical USB-return and Stock media-scan
+     acceptance remain required.
 
 5. [ ] **Time and date saving and persistence**
    - Set a new value, confirm live clock advance, then verify it after screen

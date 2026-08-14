@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-14 - Beta 2 Item 4 Overlay-Suppression v1 Physical Failure
+
+Status: v1 rejected; v2 implementation compiled offline
+
+- V1 booted to Rockbox, opened USB Storage, exported both volumes, and allowed
+  both volumes to be safely ejected from macOS.
+- Disabling USB Storage then remained indefinitely on
+  `Rockbox Restoring storage...`. Menu/Back, cable removal, and sleep/wake did
+  not recover the UI; a full power-off was required.
+- The complete 921,905-byte SD marker is preserved with SHA-256
+  `79A4C694129DBB56D4E4AD2D1C91B981357AF5CD60F93C3D2F6F10B51961F97A`.
+- Evidence proves the route process committed a valid `MEDIA_MOUNTED` return,
+  while Rockbox's main process retained stale `MEDIA_UNMOUNTED` state through
+  Android 4.4 cross-process preferences. Both volumes were mounted/readable;
+  there was no crash, ANR, filesystem error, or missing storage.
+- V2 keeps the V1 fullscreen suppression but makes verified live mount and
+  readability authoritative. The locked legacy build completed successfully
+  with APK identity `1.0-beta2-04-overlay-v2`, version code `101`, and a clean
+  ext4 system image.
+
 # 2026-08-14 - Beta 2 Item 4 Overlay-Suppression v1 Ready
 
 Status: focused candidate and guarded writer pass offline; no device accessed
