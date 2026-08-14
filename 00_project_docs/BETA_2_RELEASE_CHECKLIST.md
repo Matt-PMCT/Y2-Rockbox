@@ -51,9 +51,13 @@ test builds, not Beta 2 releases.
      frame, long animation, and dimming remain visible but are explicitly
      deferred to Beta 3 by project-owner decision. This branch is paused.
 
-2. [ ] **USB Storage screen on the first cable connection**
+2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold
      boot. Charging without the USB Storage screen is a failure.
+   - Physical pass on accepted v6 baseline: Rockbox displayed USB Storage after
+     about three seconds on the first insertion; Stock displayed it after about
+     four seconds on the first insertion with `Turn on USB storage` active.
+     Direct unplug returned immediately and cleanly to each route's root UI.
 
 3. [ ] **Clean USB storage lifecycle on both routes**
    - Enable storage, mount both volumes, safely eject them on the Mac, disable

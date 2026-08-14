@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-14 - Beta 2 USB First-Connect Physical Pass
+
+Status: checklist item 2 complete; branch paused
+
+- Work was isolated on `beta2/02-usb-first-connect` in both the top-level and
+  Android repositories, based on the physically accepted v6 boot baseline.
+- From the Rockbox root UI, the USB Storage screen appeared on the first cable
+  insertion after about three seconds. The initially grey button was selectable
+  and actionable. Unplugging without enabling storage returned Rockbox to the
+  foreground after about 1.5 seconds.
+- After a cold Volume-Up boot, Stock reached its root UI. The boot still showed
+  a long black animation-to-Stock gap, which remains deferred Beta 3 boot
+  presentation work.
+- From the Stock root UI, the USB Storage screen appeared on the first cable
+  insertion after about four seconds. `Turn on USB storage` was blue and ready
+  immediately. Unplugging returned instantly to the Stock root UI without a
+  hiccup.
+- The prior V98 Stock first-insertion race did not recur. Item 2 passes on both
+  routes and this branch is paused; item 3 USB storage lifecycle is next.
+
 # 2026-08-14 - Boot Feedback v6 Functional Pass; Branch Paused
 
 Status: Beta 2 item 1 function accepted; remaining presentation polish deferred
