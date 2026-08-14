@@ -75,6 +75,11 @@ test builds, not Beta 2 releases.
    - Stock database/media-scan prompts must not cover Rockbox.
    - Required Stock media scanning and storage services must continue to work
      normally on the Stock route.
+   - V1 offline candidate is ready on the dedicated item 4 branch. It adds a
+     black fullscreen Rockbox window and reasserts immersive ownership on
+     create, resume, and focus. Only `system.img` changes from accepted v6;
+     focused validation passes 6/6 and guarded-writer validation passes 9/9.
+     Physical USB-return and Stock media-scan acceptance remain required.
 
 5. [ ] **Time and date saving and persistence**
    - Set a new value, confirm live clock advance, then verify it after screen

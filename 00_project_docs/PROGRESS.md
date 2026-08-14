@@ -2,6 +2,36 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-14 - Beta 2 Item 4 Overlay-Suppression v1 Ready
+
+Status: focused candidate and guarded writer pass offline; no device accessed
+
+- Both repositories now use the dedicated
+  `beta2/04-rockbox-stock-overlay-suppression` branch based on the physically
+  accepted item 3 baseline.
+- Item 3 logs proved the brief Rockbox-unplug message was not a crash. The
+  remaining visible fault was a short top-right SystemUI/menu artifact after
+  USB return, while Stock media scanning itself remained functional.
+- V1 gives RockboxActivity Android's black fullscreen no-title theme, keeps a
+  black window behind its recreated Surface, and reapplies immersive fullscreen
+  ownership on create, resume, and window focus.
+- The Android 4.4/SDK 19 build completed in the locked legacy container. APK
+  manifest and bytecode inspection confirmed version
+  `1.0-beta2-04-overlay-v1`, the fullscreen theme, and all ownership hooks.
+- APK SHA-256:
+  `3A29A98ED55D7D0BF36CE5E8A1708E043E826A9BDD09F887B1AB896F87791DD5`.
+  System SHA-256:
+  `C228A3DBEF1BBEFCFA94B4F2568ABA0FDF6E3DBD63FFF8B4C0B7561ECF0E693F`.
+- The deterministic focused package changes only `system.img` from accepted
+  v6. Two package builds reproduced SHA-256
+  `CD7FE55BCDD8DB8280D39E62664EE33ACFC44D02913335CFC19C8C15AB4AFBED`
+  at 362,365,839 bytes.
+- Focused validation passes 6/6. The hash-pinned guarded writer and launcher
+  pass 9/9 with 12 exact writes, PRELOADER last, no whole-user erase, no
+  auxiliary resets, and no device access.
+- Physical acceptance must prove a clean Rockbox USB return without top-edge
+  artifacts and then prove Stock media scanning still works normally.
+
 # 2026-08-14 - Beta 2 USB Storage Lifecycle Physical Pass
 
 Status: checklist item 3 complete; branch paused

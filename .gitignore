@@ -47,6 +47,11 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 !00_tools/check_y2_upstreams.py
 !00_tools/install_y2_upstream_check.sh
 !00_tools/run_y2_v93_container.sh
+!00_tools/build_y2_beta2_overlay_v1.py
+!00_tools/validate_y2_beta2_overlay_v1.py
+!00_tools/build_y2_beta2_overlay_v1_writer_support.py
+!00_tools/validate_y2_beta2_overlay_v1_writer_support.py
+!00_tools/run_y2_beta2_overlay_v1_guarded_writer_offline.py
 !00_tools/docker/
 !00_tools/docker/**
 !00_tools/build_y2_simulator_wsl.sh
