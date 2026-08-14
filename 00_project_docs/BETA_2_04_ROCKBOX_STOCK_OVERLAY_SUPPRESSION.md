@@ -1,6 +1,6 @@
 # Beta 2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1 PHYSICAL FAIL — V2 IN DEVELOPMENT**
+Status: **V1 PHYSICAL FAIL — V2 OFFLINE READY**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 
@@ -72,3 +72,23 @@ Preserved evidence:
 - Use the persisted return candidate when fresh, but never allow Android
   4.4's stale cross-process preference cache to deadlock a verified mount.
 - Build identity: `1.0-beta2-04-overlay-v2`, version code `101`.
+
+## V2 locked candidate
+
+- Package: `build-intermediates/beta2-04-overlay-v2-test.zip`
+- Size: `362365841` bytes
+- SHA-256:
+  `C244131A6FE86E0F51ADD48C59F673ECBC7F7CB79A4B6050A34EAF1B4B630C14`
+- APK SHA-256:
+  `A8AE5CEB569405AC7E44465A3B63D9AE1F8C1A9626D191EDB829BA0C446ADBA6`
+- System SHA-256:
+  `632A4D07FCA538BD2A9C33D96FA5A81414013B11A7E48E2118F01018C47CEE2E`
+- Focused validation: `6/6` passed.
+- Guarded-writer/launcher validation: `9/9` passed.
+- Confirmation phrase: `FLASH OVERLAY V2`.
+
+Only `system.img` changes from the physically accepted v6 package. Boot,
+recovery, LK, logo, cache, userdata, preloader, partition layout, USB broker,
+and Stock services remain unchanged. Physical acceptance must repeat the V1
+Rockbox lifecycle through a responsive root return, then prove normal Stock
+media-scan/storage behavior.

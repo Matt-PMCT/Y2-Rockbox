@@ -1,4 +1,8 @@
-# Y2 Rockbox Beta 2 Release Checklist
+# Y2 Rockbox Beta v1.2.0 (Second Beta) Release Checklist
+
+Version naming: this document's historical shorthand `Beta 2` means the second
+public beta, version `v1.2.0`. The next planned gate is Beta `v1.3.0`, tracked
+separately in `BETA_V1_3_0_GATE_FEATURE_LIST.md`.
 
 Status: **RELEASE BLOCKED**
 
@@ -81,8 +85,10 @@ test builds, not Beta 2 releases.
      SD evidence proves Android 4.4 left the Rockbox process with a stale
      cross-process `MEDIA_UNMOUNTED` preference even though both volumes were
      mounted and readable. Overlay V2 is in development to make verified live
-     mount readiness authoritative. Physical USB-return and Stock media-scan
-     acceptance remain required.
+     mount readiness authoritative. V2 now passes focused validation 6/6 and
+     guarded-writer/launcher validation 9/9; only `system.img` changes from the
+     accepted v6 base. Physical USB-return and Stock media-scan acceptance
+     remain required.
 
 5. [ ] **Time and date saving and persistence**
    - Set a new value, confirm live clock advance, then verify it after screen
@@ -156,8 +162,8 @@ move them into Beta 2 or mark them complete without an explicit scope decision.
 1. [ ] **Power-button Rockbox hold/lock and full-wheel unlock gesture**
 2. [ ] **Wi-Fi settings and scan/join/reconnect/sleep qualification**
 3. [ ] **Public update-safe installer/patcher that preserves user data**
-4. [ ] **Beta 3 boot-animation polish: immediate motion, shorter duration, and
-   no dimming before UI handoff**
+4. [ ] **Beta v1.3.0 boot-animation polish: immediate motion, shorter duration,
+   and no dimming before UI handoff**
 
 ## Completed evidence retained for Beta 2
 

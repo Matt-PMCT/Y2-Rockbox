@@ -2,9 +2,27 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-14 - Beta v1.3.0 Gate Feature List Established
+
+Status: planned; blocked on completion of Beta v1.2.0
+
+- Formalized the version naming: the existing second-beta checklist is public
+  Beta `v1.2.0`; the following public beta is `v1.3.0`.
+- Compared every actionable item from the public-beta Reddit feedback thread
+  against the v1.2.0 gate instead of copying the whole thread into the next
+  release.
+- Bluetooth, baseline PictureFlow stability, data preservation, rollback, and
+  Mac regression remain owned by v1.2.0.
+- Created `BETA_V1_3_0_GATE_FEATURE_LIST.md` for the uncovered EQ, lyrics,
+  360p-theme diagnostics, expanded album-art handling, library navigation,
+  update-safe installer, upstream-plan, and community-theme work, plus the
+  power-lock, Wi-Fi, and boot-polish features already deferred from v1.2.0.
+- V1.3.0 cannot begin by inheriting an incomplete v1.2.0 gate and cannot ship
+  unless the accepted v1.2.0 behavior passes its complete regression suite.
+
 # 2026-08-14 - Beta 2 Item 4 Overlay-Suppression v1 Physical Failure
 
-Status: v1 rejected; v2 implementation compiled offline
+Status: v1 rejected; v2 focused candidate and guarded launcher ready offline
 
 - V1 booted to Rockbox, opened USB Storage, exported both volumes, and allowed
   both volumes to be safely ejected from macOS.
@@ -21,6 +39,12 @@ Status: v1 rejected; v2 implementation compiled offline
   readability authoritative. The locked legacy build completed successfully
   with APK identity `1.0-beta2-04-overlay-v2`, version code `101`, and a clean
   ext4 system image.
+- The deterministic package was reproduced at 362,365,841 bytes with SHA-256
+  `C244131A6FE86E0F51ADD48C59F673ECBC7F7CB79A4B6050A34EAF1B4B630C14`.
+  Only `system.img` changes from the physically accepted v6 base.
+- Focused validation passes 6/6. The dedicated Python 3.10 guarded binding,
+  execution wrapper, and launcher pass 9/9 with 12 exact writes, PRELOADER
+  last, no whole-user erase, no auxiliary resets, and no device access.
 
 # 2026-08-14 - Beta 2 Item 4 Overlay-Suppression v1 Ready
 
