@@ -2,6 +2,292 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-14 - Beta 2 USB First-Connect Physical Pass
+
+Status: checklist item 2 complete; branch paused
+
+- Work was isolated on `beta2/02-usb-first-connect` in both the top-level and
+  Android repositories, based on the physically accepted v6 boot baseline.
+- From the Rockbox root UI, the USB Storage screen appeared on the first cable
+  insertion after about three seconds. The initially grey button was selectable
+  and actionable. Unplugging without enabling storage returned Rockbox to the
+  foreground after about 1.5 seconds.
+- After a cold Volume-Up boot, Stock reached its root UI. The boot still showed
+  a long black animation-to-Stock gap, which remains deferred Beta 3 boot
+  presentation work.
+- From the Stock root UI, the USB Storage screen appeared on the first cable
+  insertion after about four seconds. `Turn on USB storage` was blue and ready
+  immediately. Unplugging returned instantly to the Stock root UI without a
+  hiccup.
+- The prior V98 Stock first-insertion race did not recur. Item 2 passes on both
+  routes and this branch is paused; item 3 USB storage lifecycle is next.
+
+# 2026-08-14 - Boot Feedback v6 Functional Pass; Branch Paused
+
+Status: Beta 2 item 1 function accepted; remaining presentation polish deferred
+
+- The hash-pinned v6 guarded flash completed all 12 targets with
+  `STEP:DONE`, `PROGRESS:100`, and verified MBR/EBR partition tables.
+- Physical no-button boot retained the known static first image, followed by a
+  long bright animation and then a dim animation, but Rockbox successfully
+  reached its root UI. The v5 launch regression is resolved.
+- Project-owner disposition: accept this as the Beta 2 functional pass, pause
+  `beta2/01-boot-feedback-presentation`, and defer immediate-motion, duration,
+  and brightness polish to Beta 3.
+- The next active blocker is item 2, first-connection USB Storage UI, on its
+  dedicated `beta2/02-usb-first-connect` branch. Existing evidence says
+  Rockbox passed first insertion while Stock required an unplug/reconnect.
+
+# 2026-08-14 - Boot Feedback v5 Rejected; v6 Functional Recovery Ready
+
+Status: v5 physical fail; v6 candidate 7/7 and guarded writer 9/9 offline pass
+
+- v5 no-button boot showed a static SPYCE frame for 6–9 seconds, then native
+  animation. The screen dimmed after 20–40 seconds and Rockbox never appeared
+  after more than two minutes.
+- The SD card reported damage because it had previously been removed while the
+  Y2 was powered. macOS found exactly one orphaned 32 KiB FAT cluster, repaired
+  it, and corrected FSInfo. A subsequent filesystem verification passed and a
+  complete read of all 15,045 files (about 76 GB) completed without any I/O
+  error.
+- The clean-card v5 retest failed identically. No new v5 application marker was
+  written, proving the card was not the remaining cause and v5 is rejected.
+- v6 restores v4's complete `system.img`, APK, storage gate, route script, and
+  Rockbox launch implementation byte-for-byte. Only `sbin/y2v40routeguard.sh`
+  changes inside `boot.img` and `recovery.img`; their kernels are unchanged.
+- Presentation release is now an independent one-second watcher. UI readiness
+  may end it early, but a 75-second absolute timeout or physical-route change
+  always releases it. Animation can no longer decide whether Rockbox launches
+  or remain indefinitely.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v6-recovery-test.zip`
+  (`362363932` bytes), SHA-256
+  `B1872735240584535393BE1ADA8201213186347940EFE4F03A273AC51A3F2D4A`.
+- Candidate validation passes 7/7 and guarded-writer validation passes 9/9.
+  The early static frame and dimming remain open; v6 tests functional boot
+  recovery before further aesthetic changes.
+
+# 2026-08-13 - Beta 2 Boot Feedback v5 Ready for Focused Physical Test
+
+Status: candidate 9/9 and guarded writer 9/9 offline pass; no device accessed
+
+- v5 keeps the physically proven v2/v4 LK startup haptic, backlight, and first
+  SPYCE frame byte-for-byte. The exact v4 kernel is also preserved in both
+  boot images with SHA-256
+  `B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D`.
+- The Rockbox coordinator starts at Android service readiness again, while its
+  app-owned 100 ms gate waits for writable storage behind the still-running
+  native animation. This removes the slow shell storage gate measured in v4.
+- The coordinator acquires a bright-screen wake lock for Rockbox, Stock, and
+  Boot Settings without setting a window brightness. Native animation remains
+  the only visible Android boot surface at the existing normal brightness.
+- A dedicated root release watcher polls the authenticated boot-ID-bound
+  Rockbox readiness signal once per second. Unrelated broker/repair work can no
+  longer delay the final animation release beyond the next watcher poll. The
+  no-override wake lock remains held for a 1.2-second handoff grace after root
+  readiness so the final transition cannot trigger Android's dim state.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v5-focused-test.zip`
+  (`362364093` bytes), SHA-256
+  `D357F22B7C2900DE98771D8FA5B85997998A37D287BF611152A5AC4B3D620D93`.
+- Two complete APK/system/package builds are byte-identical. Independent
+  candidate validation passes 9/9 and dedicated guarded-writer validation
+  passes 9/9 without device access or physical execution.
+- The package changes only `boot.img`, `recovery.img`, and `system.img` from
+  v4. Preloader, LK, logo, native bootanimation binary, route-button behavior,
+  partition layout, and user-data policy remain unchanged.
+- Exact kernel recovery found the MediaTek framebuffer/display symbols, but the
+  image embeds no build configuration and no exact matching build tree exists.
+  A compressed-kernel display hook cannot be validated to the same standard as
+  the accepted recovery path. v5 therefore does not claim to remove the early
+  static LK frame; physical testing targets the dim and final handoff defects.
+- The hash-pinned launcher is
+  `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V5 Guarded Flash.command` and
+  requires `FLASH BOOT V5` before any physical write.
+
+# 2026-08-13 - Beta 2 Boot Feedback v4 Physical Result and v5 Root Cause
+
+Status: v4 final handoff improved; issue remains open; v5 binary safety gate in progress
+
+- The complete recovery flash of the hash-pinned v4 package finished with
+  `STEP:DONE`, `PROGRESS:100`, and verified partition tables after an interrupted
+  first connection was safely recovered by immediately rewriting the package.
+- Physical no-button boot kept v2's immediate haptic and visible first SPYCE
+  frame. The first frame remained static, native animation then ran for roughly
+  30 seconds, the display dimmed, and Rockbox reached its root menu.
+- The prior reported late black/glitch/restart sequence did not recur, so v4's
+  native-owner/root-ready release materially improved the final handoff.
+- Exact binary/timing analysis proves the static interval spans three owners:
+  LK completes near 1.47 s, kernel init completes near 2.35 s, Android init
+  starts near 4.12 s, and native `bootanimation` opens near 5.84 s.
+- `bootanimation.zip`, a static `logo.bin` replacement, or an Android-init
+  process cannot make motion begin with the first lit frame. A blocking LK loop
+  would only delay the complete boot.
+- The required v5 architecture is a phase-matched 20-fps chain: a non-blocking
+  LK animator begins with backlight/haptic, the earliest display-safe kernel
+  path continues the inherited framebuffer, and native Android animation takes
+  over at the same elapsed phase until v4's Rockbox-ready release.
+- The LK binary retains scheduler/timer, logo decompression, and display-update
+  infrastructure. The stock kernel's kallsyms and exact `mtkfb_probe` path were
+  recovered; the panel is `st7701_hvga_dsi_vdo_boe` at 480x360.
+- Animation changes occupy only a 244x128 central rectangle, supporting a
+  compact early implementation. The display dim is a separate coupled gate and
+  must be prevented without reintroducing v3's application brightness ramp.
+- No exact Y2 vendor kernel configuration was found. v5 remains analysis-only
+  until exact-preimage LK/kernel hooks, deterministic builds, boot geometry,
+  route/charging/fastboot preservation, and recovery safety validate offline.
+- Late dmesg captures have overwritten the early framebuffer-allocation lines.
+  The v5 implementation must derive the inherited framebuffer address from LK
+  state/boot arguments and cross-check the kernel copy path; no address may be
+  guessed.
+
+# 2026-08-13 - Beta 2 Boot Feedback v4 Ready for Focused Physical Test
+
+Status: candidate 11/11 and guarded writer 9/9 offline pass; no device accessed
+
+- v4 remains on `beta2/01-boot-feedback-presentation` and preserves v2's
+  physically accepted immediate LK haptic and first visible SPYCE frame.
+- The native boot-animation binary now watches `y2.bootanim.rootready` instead
+  of Android's generic exit property. Both names are 21 bytes, and the patched
+  binary retains its exact 38,312-byte size, executable mode, owner, and SELinux
+  label.
+- Rockbox launches behind the native animation as soon as writable primary
+  storage is ready. The generic Android boot-complete gate and v3 Java
+  cold-boot overlay are removed from this handoff.
+- Rockbox root readiness publishes an authenticated current-boot-ID signal and
+  triggers the second haptic. The root guard releases native animation on its
+  next poll; Stock and Boot Settings retain Android's normal release timing.
+- A 120-cycle fail-open prevents an indefinite animation if Rockbox cannot
+  reach its root menu.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v4-focused-test.zip`
+  (`362363668` bytes), SHA-256
+  `E8CE2B5C7E0A4DDA6D5C773CA0318216156BEA58558C564CFA4F588D4B4FB59D`.
+- Two complete APK/system/package builds are byte-identical. Independent
+  candidate validation passes 11/11 and dedicated guarded-writer validation
+  passes 9/9 without device access or physical execution.
+- The v4 package changes only `boot.img`, `recovery.img`, and `system.img` from
+  v3. Preloader, LK, logo, route-button behavior, partition layout, and user
+  data policy remain unchanged.
+- Known boundary: the static pre-Android first frame cannot be safely animated
+  without Y2 LK/kernel display source. The v4 physical gate targets the later
+  native-animation-to-Rockbox surface handoff.
+- The hash-pinned launcher is
+  `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V4 Guarded Flash.command` and
+  requires `FLASH BOOT V4` before any physical write.
+
+# 2026-08-13 - Beta 2 Boot Feedback v3 Physical Result
+
+Status: single Rockbox owner passed; complete boot presentation failed
+
+- The guarded v3 flash completed with `STEP:DONE`, `PROGRESS:100`, verified
+  MBR/EBR1/EBR2, and skipped the already-matching preloader.
+- The no-button cold boot still showed the static first SPYCE frame before
+  animation and a visible glitch during the later handoff.
+- SD boot ID `6c032c9f-6a21-4573-b16f-2f7199e5c838` measures LK completion at
+  1.470 s, Android init at 4.116 s, and native animation archive open at
+  approximately 5.843 s. This retains the known roughly 4.4-second static
+  pre-Android interval.
+- Native `bootanimation` exits and destroys its SurfaceFlinger surface at
+  approximately 16.35 s. Firmware Home is brought forward at 17.885 s,
+  Rockbox starts at 18.152 s, and its activity is displayed at 20.586 s.
+- During this handoff brightness remains at 128, then the application requests
+  255 and Android ramps the hardware brightness upward. The surface gap plus
+  brightness ramp explains the observed dim/glitch.
+- v3's Java shield cannot appear above the native boot-animation surface. Its
+  ownership model is therefore structurally unable to make that transition
+  seamless.
+- The previous timeout relaunch is absent: one Rockbox process launches, emits
+  one root-ready haptic/signal, and releases the shield about 150 ms later.
+- v4 must retain native animation ownership until Rockbox root readiness and
+  make a direct fixed-brightness handoff. Issue 01 remains open.
+
+# 2026-08-13 - Beta 2 Boot Feedback v3 Ready for Focused Physical Test
+
+Status: candidate 9/9 and guarded writer 9/9 offline pass; no device accessed
+
+- v3 remains on `beta2/01-boot-feedback-presentation` and preserves v2's
+  physically accepted immediate LK haptic/visible-frame behavior.
+- The Android route shield now starts at route-service readiness, carries all
+  117 SPYCE frames at the elapsed boot phase, holds normal brightness, and
+  remains visible until Rockbox reports its root menu ready.
+- Rockbox launch remains gated by Android boot completion and quiet writable
+  storage. The prior six-second timeout relaunch/fail-open path is removed, so
+  the late handoff has one Rockbox activity and one visible shield owner.
+- The destination-ready haptic remains tied to Rockbox root readiness; the
+  shield is released 120 ms later, within the requested one-second handoff.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v3-focused-test.zip`
+  (`362361680` bytes), SHA-256
+  `359BCABF54482B49004AF6239769F8E2FD769F3065E191A86BE7D09B5FBD374B`.
+- A second package build is byte-identical. Independent artifact validation
+  passes 9/9, and dedicated guarded-writer validation passes 9/9 without device
+  access or physical execution.
+- v3 changes only `boot.img`, `recovery.img`, and `system.img` from v2. The
+  preloader, LK, logo, route-button safety, partition layout, and user-data
+  policy remain unchanged.
+- Known boundary: the exact pre-Android animation goal cannot yet be met safely.
+  SD evidence shows Android's animator cannot submit its first frame until
+  approximately 5.967 s, and this repository lacks Y2 LK/kernel display source
+  for an early animator. v3 retains the immediate haptic and visible frame, but
+  that frame may remain static until Android begins animation.
+- The hash-pinned launcher is
+  `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V3 Guarded Flash.command` and
+  requires `FLASH BOOT V3` before any physical write.
+
+# 2026-08-13 - Beta 2 Boot Feedback v2 Physical Result
+
+Status: immediate feedback passed; continuous boot presentation failed
+
+- The guarded flash completed with `STEP:DONE`, `PROGRESS:100`, verified MBR,
+  EBR1, and EBR2, and skipped the already-matching preloader.
+- On the no-button cold boot, the first haptic and visible SPYCE frame appeared
+  together. This removes V99's approximately four-second backlight-only period.
+- The visible frame remained static for approximately four seconds before the
+  Android animation started.
+- After approximately 20 seconds the animation dimmed, glitched, and restarted;
+  a later haptic coincided with another dim transition. Animation then ran for
+  another approximately 5–10 seconds before reaching the Rockbox root UI.
+- v2 therefore fails issue 01 overall. v3 must preserve immediate LK feedback
+  while fixing continuous animation and the late Android-to-Rockbox handoff.
+- SD boot ID `4ec32d9a-22ea-485d-914c-9d62d5d5a9a6` measures LK completion at
+  1.524 s, Android init at 4.029 s, and Android's first animated frame at
+  approximately 5.967 s. The early static interval cannot be observed or fixed
+  by Android logging because LK still owns the display then.
+- The same capture measures writable-storage readiness at 57.42 s, route
+  dispatch at 60.07 s, the Rockbox shield at 63.25 s, and its frame-timeout
+  relaunch at 68.31 s while the stock boot-animation surface is still active.
+  This overlapping ownership explains the observed dim/glitch/restart.
+
+# 2026-08-13 - Beta 2 Boot Feedback v2 Ready for Focused Physical Test
+
+Status: 29/29 independent offline checks pass; no device write performed
+
+- V99 SD evidence proves Android init begins at 4.036 seconds, so its first
+  haptic could never meet the immediate-feedback requirement.
+- Corrected the V98 reverse-engineering error: LK `0x07A2` configures keypad
+  PMIC mode, `0x087C` renders normal logo slot 0, and `0x084E` enables the
+  backlight. V99's black slot 0 caused the lit-black interval.
+- Built focused v2 from the exact physically tested V99 package. It restores
+  the exact decoded first Android SPYCE frame to logo slots 0 and 38, begins a
+  bounded 60 ms MT6323 haptic immediately before LK enables the backlight, and
+  removes V99's obsolete Android-init first haptic.
+- The 70-byte LK replacement is in-place at `0x0836..0x087B`, uses no code
+  cave, keeps LK size fixed, and preserves the accepted route patch at
+  `0x1672..0x16A1` byte-for-byte.
+- Preloader, system image, Android boot animation, boot/recovery kernels,
+  charging/error logo slots, partition layout, and guarded-writer policy are
+  unchanged.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v2-focused-test.zip`
+  (`362362274` bytes), SHA-256
+  `1129D68507E8B3947455FEC03683511632A7DF6DE242E460581F6AB7510D44BF`.
+- Dedicated guarded-writer support passes 9/9 offline safety checks and remains
+  execution-disabled without explicit confirmation. The hash-pinned launcher
+  is `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V2 Guarded Flash.command`.
+- Issue 01 remains open. Physical testing must verify coordinated feedback and
+  measure any static first-frame interval during the LK-to-Android handoff.
+
 # 2026-08-13 - Beta 2 Authoritative Checklist Established
 
 Status: Beta 2 release blocked pending completion of every non-deferred gate
