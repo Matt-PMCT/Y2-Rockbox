@@ -17,7 +17,7 @@ test builds, not Beta 2 releases.
 
 ## Release-blocking work
 
-1. [ ] **Boot feedback and presentation**
+1. [x] **Boot feedback and presentation — Beta 2 functional acceptance**
    - Active work record: `BETA_2_01_BOOT_FEEDBACK_PRESENTATION.md`.
    - Backlight, first haptic, and normal-brightness animation must begin together
      without an apparently dead or backlight-only interval.
@@ -26,6 +26,30 @@ test builds, not Beta 2 releases.
    - Verify no-button Rockbox, Volume-Up Stock, and Volume-Down Boot Settings.
    - V99 fails: the backlight appears about four seconds before the haptic and
      animation.
+   - v2 passed immediate coordinated haptic/visible-frame feedback, but failed
+     overall: the frame remained static for about four seconds, and the later
+     animation dimmed, glitched, restarted, and ran another 5–10 seconds before
+     Rockbox. Beta 2 issue 1 remains open.
+   - v3 failed physically: the pre-Android frame remained static and the native
+     boot-animation-to-application-window transition still glitched. SD logs
+     prove the old Rockbox timeout/relaunch was removed, but also prove an
+     application overlay cannot own the display above native `bootanimation`.
+   - v4 failed overall but improved the final handoff: native animation stayed
+     continuous into the Rockbox root UI without the previously reported
+     black/glitch/restart sequence. The first visible frame still remained
+     static, and the screen dimmed while animation was running.
+   - v5 failed physically: Rockbox did not launch, animation continued beyond
+     two minutes, and the screen still dimmed. A repaired and fully verified SD
+     card produced the same result, so the build—not the card—was responsible.
+   - v6 recovery candidate restores v4's complete Android system/launch path
+     byte-for-byte and changes only the boot/recovery presentation guard. Its
+     animation release is independent and must fail open after 75 seconds.
+     Functional Rockbox launch recovery is required before aesthetic work
+     resumes.
+   - v6 physical pass: the guarded flash completed and no-button boot reached
+     the Rockbox root UI, restoring boot function after v5. The static first
+     frame, long animation, and dimming remain visible but are explicitly
+     deferred to Beta 3 by project-owner decision. This branch is paused.
 
 2. [ ] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold
@@ -114,6 +138,8 @@ move them into Beta 2 or mark them complete without an explicit scope decision.
 1. [ ] **Power-button Rockbox hold/lock and full-wheel unlock gesture**
 2. [ ] **Wi-Fi settings and scan/join/reconnect/sleep qualification**
 3. [ ] **Public update-safe installer/patcher that preserves user data**
+4. [ ] **Beta 3 boot-animation polish: immediate motion, shorter duration, and
+   no dimming before UI handoff**
 
 ## Completed evidence retained for Beta 2
 
@@ -127,6 +153,9 @@ move them into Beta 2 or mark them complete without an explicit scope decision.
 - [x] V99 normal boot reached the Rockbox root UI with MacClassic-Dark retained.
 - [x] V99 deterministic offline candidate gates passed: runtime/package `9/9`,
   guarded writer `7/7`, and execution wrapper/launcher `7/7`.
+- [x] Boot-feedback v2 guarded flash completed with `STEP:DONE`,
+  `PROGRESS:100`, and verified partition tables; immediate haptic and visible
+  SPYCE feedback began together on the no-button cold boot.
 
 ## Beta 2 approval
 
