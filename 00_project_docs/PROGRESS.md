@@ -2,6 +2,36 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-14 - Overlay V4 Physical Failure; V5 Binder Session Candidate Ready
+
+Status: V4 rejected; V5 offline gates pass
+
+- The exact V4 guarded flash completed at 100 percent. No-button Rockbox boot,
+  USB-screen timing, activation, both Mac mounts, and both safe ejections
+  passed.
+- Device-side disable changed the button to `Turn on USB storage`, but no
+  restoring shield appeared. After ten seconds the USB screen and upper-right
+  artifacts remained. Unplug caused a brief black screen, then returned a
+  responsive artifact-free Rockbox root; V3's popup did not recur.
+- The root marker proves V4's fullscreen lifecycle worked: every requested
+  `5895` pass was observed. The failure was an earlier authority gap. Native
+  Rockbox treated its expiring process-local launch authorization as USB-ready
+  proof but never transferred that proof to the route process.
+- At USB export the route process therefore saw
+  `rockboxUsbSessionReady=false`, ignored `MEDIA_EJECT` and `MEDIA_UNMOUNTED`,
+  and never armed the return shield. Unplug made Android recreate Rockbox
+  outside the guarded return path.
+- V5 stores native-main USB readiness in the existing single-owner Binder
+  provider, bound to current boot ID and Rockbox route. The route process can
+  query it later without launch-token age or cross-process preference races.
+- Legacy Android 19 compilation succeeded with version code 104 and identity
+  `1.0-beta2-04-overlay-v5`. The package is 362,369,496 bytes with SHA-256
+  `F9426CCBEB69CAA776228D341EC7F4D529ACDF38EF9CD1A03BF2BA4CC1BB25F8`.
+  Only `system.img` changes from accepted v6.
+- Focused validation passes 16/16 and guarded-writer/launcher validation passes
+  9/9 without device access. Physical V5 acceptance must return Rockbox cleanly
+  while the cable remains connected.
+
 # 2026-08-14 - Overlay V3 Partial Pass; V4 Deterministic Candidate Ready
 
 Status: V3 deadlock fixed but visual return failed; V4 offline gates pass

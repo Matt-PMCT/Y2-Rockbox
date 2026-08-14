@@ -99,9 +99,14 @@ test builds, not Beta 2 releases.
      preference state before the real framebuffer, while Android reset decor
      visibility to zero. V4 retains route ownership through that stale state,
      applies fullscreen flags to the shield window, and performs bounded
-     lifecycle reassertions. V4 passes focused validation 14/14 and guarded-
-     writer/launcher validation 9/9; only `system.img` changes from accepted
-     v6. Clean Rockbox USB-return acceptance remains required.
+     lifecycle reassertions. V4 proved fullscreen ownership remained at `5895`
+     but failed physically: its launch authorization expired without
+     transferring USB-session readiness, so the route process ignored export
+     events and Rockbox returned only after unplug. V5 publishes boot-bound
+     USB-session readiness through the single-owner Binder provider. V5 passes
+     focused validation 16/16 and guarded-writer/launcher validation 9/9; only
+     `system.img` changes from accepted v6. Clean connected-cable Rockbox
+     USB-return acceptance remains required.
 
 5. [ ] **Time and date saving and persistence**
    - Set a new value, confirm live clock advance, then verify it after screen

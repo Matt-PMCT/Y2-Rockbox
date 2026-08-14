@@ -1,6 +1,6 @@
 # Beta 2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1/V2 PHYSICAL FAIL — V3 PHYSICAL PARTIAL — V4 OFFLINE READY**
+Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5 OFFLINE READY**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 
@@ -240,3 +240,68 @@ Guard identities:
 Only `system.img` changes from accepted v6. Physical acceptance requires a
 clean Rockbox USB return with no upper-right artifact or popup before or after
 cable removal. Item 4 remains open until that exact lifecycle passes.
+
+## V4 physical failure
+
+- The exact guarded flash completed successfully and no-button boot reached the
+  Rockbox root UI.
+- USB Storage appeared in about three seconds, activated normally, and exported
+  both volumes. Both were safely ejected on macOS.
+- Device-side disable changed the button back to `Turn on USB storage`, but no
+  restoring shield appeared. The USB screen and upper-right artifacts remained
+  after ten seconds while the cable stayed connected.
+- Cable removal caused a brief black screen, then returned a responsive Rockbox
+  root UI and cleared the artifacts. V3's brief popup did not recur.
+- V4's fullscreen repair worked: every recorded lifecycle pass observed the
+  requested flags `5895`. The failure occurred earlier because Binder launch
+  authorization expired without transferring USB-session readiness to the
+  route process. The route process therefore ignored `MEDIA_EJECT` and
+  `MEDIA_UNMOUNTED`, never armed return, and only Android's physical-unplug
+  relaunch restored Rockbox.
+
+Preserved evidence:
+`Progress logs/beta2-04-overlay-v4-physical-failure/evidence-summary.md`.
+
+## V5 correction
+
+- Publish native Rockbox USB-session readiness to a dedicated store in the
+  existing single-owner `:bootroutes` Binder provider.
+- Bind that readiness to the current kernel boot ID and exact Rockbox route.
+- Let the long-lived route receiver query the authority at any later USB
+  export, independent of the intentionally short-lived launch authorization.
+- Keep legacy SharedPreferences readiness only as a provider-failure fallback.
+- Preserve all V1-V4 fullscreen, mounted-storage, launch-authorization, and
+  shield-ownership repairs.
+- Build identity: `1.0-beta2-04-overlay-v5`, version code `104`.
+
+Android source commit:
+`aef3961f341244ee44cc269cec91675aa792989c`.
+
+## V5 locked candidate
+
+- Package: `build-intermediates/beta2-04-overlay-v5-test.zip`
+- Size: `362369496` bytes
+- SHA-256:
+  `F9426CCBEB69CAA776228D341EC7F4D529ACDF38EF9CD1A03BF2BA4CC1BB25F8`
+- APK SHA-256:
+  `A0E209EA40FE04C68F542609B50ABEE6DA0FC5CE5956935B72AA2EE7F2EF037D`
+- System SHA-256:
+  `7FF96B2A7E1E969FC687B56C75E7DE9AE4A855FA70A394C5981197392FFCFC21`
+- Focused validation: `16/16` passed.
+- Guarded-writer/launcher validation: `9/9` passed.
+- Confirmation phrase: `FLASH OVERLAY V5`.
+
+Guard identities:
+
+- manifest:
+  `F7758DCF409E3C90F5F1D6501EB4EE7E206D097ACE53E49D360F5CA868A02BB4`
+- binding:
+  `3EF630CC5B42A9F45D879E3307EEECB58CB85024B37ED24F0C63944181660BCA`
+- execution wrapper:
+  `9D8CAA23C0A809B6F5276B94FB1B3680342B4EDAE954632BABD5E5B77C5E09F4`
+- launcher:
+  `F53166A6B9A090CA903DC0BC39B9B982CB611D7A0CA896E40325D4958E1F5920`
+
+Only `system.img` changes from accepted v6. Physical acceptance repeats the
+Rockbox USB lifecycle and requires the device to leave the USB screen and
+return to a clean responsive root while the cable remains connected.
