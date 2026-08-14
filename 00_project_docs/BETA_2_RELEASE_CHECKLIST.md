@@ -38,11 +38,14 @@ test builds, not Beta 2 releases.
      continuous into the Rockbox root UI without the previously reported
      black/glitch/restart sequence. The first visible frame still remained
      static, and the screen dimmed while animation was running.
-   - v5 is ready for a focused physical test of the v4 dim and delayed final
-     handoff defects. It preserves the exact kernel and accepted LK path, adds a
-     no-brightness-override wake lock, and bounds root-ready release to a
-     dedicated one-second watcher. The first LK frame may still remain static;
-     keep this item open even if v5's focused gates pass.
+   - v5 failed physically: Rockbox did not launch, animation continued beyond
+     two minutes, and the screen still dimmed. A repaired and fully verified SD
+     card produced the same result, so the build—not the card—was responsible.
+   - v6 recovery candidate restores v4's complete Android system/launch path
+     byte-for-byte and changes only the boot/recovery presentation guard. Its
+     animation release is independent and must fail open after 75 seconds.
+     Functional Rockbox launch recovery is required before aesthetic work
+     resumes.
 
 2. [ ] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold

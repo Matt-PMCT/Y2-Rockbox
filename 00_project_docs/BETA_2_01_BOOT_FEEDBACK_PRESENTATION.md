@@ -444,6 +444,39 @@ longer dims and that the second haptic is followed by Rockbox root within one
 second, while confirming the three routes and both-volume safety. The early
 static-frame criterion remains open even if those v5 checks pass.
 
+## v5 physical failure and v6 recovery boundary
+
+v5 failed physical testing. The first frame remained static for 6–9 seconds,
+the animation dimmed after 20–40 seconds, and Rockbox never appeared after more
+than two minutes. Repair and full-file readback of the SD card ruled out its
+single orphan FAT cluster as the continuing cause: the clean-card retest failed
+identically. No new v5 app marker reached the card.
+
+This failure establishes a stricter architectural rule: presentation may cover
+boot, but it must never own or change the Rockbox launch gate and must never wait
+indefinitely for application readiness. v6 is therefore a recovery candidate,
+not another brightness experiment:
+
+- restore v4's exact Android system image, APK, writable-storage gate, and
+  Rockbox launch code byte-for-byte;
+- restore v4's exact route script in both boot images;
+- change only `sbin/y2v40routeguard.sh` in `boot.img` and `recovery.img`;
+- move animation release to an independent one-second watcher;
+- release immediately on authenticated UI readiness, but unconditionally fail
+  open after 75 seconds or if the physical route changes.
+
+The static-frame and dimming defects remain open. Functional boot recovery is
+the only v6 physical gate: Rockbox must launch again, and animation must never
+remain indefinitely even if Rockbox does not.
+
+Recovery-test artifact:
+
+`build-intermediates/beta2-01-boot-feedback-v6-recovery-test.zip`
+
+SHA-256:
+
+`B1872735240584535393BE1ADA8201213186347940EFE4F03A273AC51A3F2D4A`
+
 ## Acceptance criteria
 
 - [ ] Backlight, first haptic, and the first visible animation frame begin as

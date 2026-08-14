@@ -2,6 +2,35 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-14 - Boot Feedback v5 Rejected; v6 Functional Recovery Ready
+
+Status: v5 physical fail; v6 candidate 7/7 and guarded writer 9/9 offline pass
+
+- v5 no-button boot showed a static SPYCE frame for 6–9 seconds, then native
+  animation. The screen dimmed after 20–40 seconds and Rockbox never appeared
+  after more than two minutes.
+- The SD card reported damage because it had previously been removed while the
+  Y2 was powered. macOS found exactly one orphaned 32 KiB FAT cluster, repaired
+  it, and corrected FSInfo. A subsequent filesystem verification passed and a
+  complete read of all 15,045 files (about 76 GB) completed without any I/O
+  error.
+- The clean-card v5 retest failed identically. No new v5 application marker was
+  written, proving the card was not the remaining cause and v5 is rejected.
+- v6 restores v4's complete `system.img`, APK, storage gate, route script, and
+  Rockbox launch implementation byte-for-byte. Only `sbin/y2v40routeguard.sh`
+  changes inside `boot.img` and `recovery.img`; their kernels are unchanged.
+- Presentation release is now an independent one-second watcher. UI readiness
+  may end it early, but a 75-second absolute timeout or physical-route change
+  always releases it. Animation can no longer decide whether Rockbox launches
+  or remain indefinitely.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v6-recovery-test.zip`
+  (`362363932` bytes), SHA-256
+  `B1872735240584535393BE1ADA8201213186347940EFE4F03A273AC51A3F2D4A`.
+- Candidate validation passes 7/7 and guarded-writer validation passes 9/9.
+  The early static frame and dimming remain open; v6 tests functional boot
+  recovery before further aesthetic changes.
+
 # 2026-08-13 - Beta 2 Boot Feedback v5 Ready for Focused Physical Test
 
 Status: candidate 9/9 and guarded writer 9/9 offline pass; no device accessed
