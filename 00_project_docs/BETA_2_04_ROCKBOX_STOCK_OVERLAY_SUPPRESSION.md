@@ -1,6 +1,6 @@
 # Beta 2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1/V2 PHYSICAL FAIL — V3 OFFLINE READY**
+Status: **V1/V2 PHYSICAL FAIL — V3 PHYSICAL PARTIAL — V4 OFFLINE READY**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 
@@ -175,3 +175,68 @@ and stopped after offline preflight without device access.
 Physical acceptance must repeat the Rockbox enable -> Mac eject -> device
 disable lifecycle and return promptly to a responsive root UI. It must then
 prove Stock still receives and completes its normal media-scan/storage prompts.
+
+## V3 physical partial pass
+
+- The exact guarded flash completed successfully. No-button boot reached the
+  Rockbox root UI.
+- USB Storage enabled normally and both Mac volumes mounted and were safely
+  ejected. Disabling storage showed `Rockbox Restoring storage...` for about
+  three seconds, then returned to a responsive Rockbox root UI. This resolves
+  the permanent V1/V2 restore deadlock.
+- Volume-Up Stock completed the full USB enable, eject, disable, media-scan, and
+  unplug lifecycle normally.
+- Item 4 remains open because Rockbox briefly retained upper-right SystemUI
+  artifacts after device-side storage disable. Cable removal produced a brief
+  popup and cleared the artifacts.
+- SD evidence found no crash, ANR, fatal exception, process death, or filesystem
+  fault. It instead proved two ownership races: Android reset Rockbox's decor
+  visibility to zero, and a stale cross-process preference snapshot hid the
+  route shield before the real framebuffer was ready.
+
+Preserved evidence:
+`Progress logs/beta2-04-overlay-v3-physical-partial/evidence-summary.md`.
+
+## V4 correction
+
+- Retain route-process USB-return ownership when a stale main-process
+  preference snapshot arrives, keeping the shield alive until a real Rockbox
+  framebuffer is ready.
+- Apply fullscreen/immersive flags to the route-shield window itself.
+- Reapply Rockbox fullscreen ownership after `setVisible`, post-resume, focus,
+  new-intent, and framebuffer lifecycle changes, with bounded settle passes.
+- Record requested, observed, and window flags in the marker for exact physical
+  diagnosis.
+- Build identity: `1.0-beta2-04-overlay-v4`, version code `103`.
+
+Android source commit:
+`da7622311dc52591b6ad430e54d9c7f816810452`.
+
+## V4 locked candidate
+
+- Package: `build-intermediates/beta2-04-overlay-v4-test.zip`
+- Size: `362368426` bytes
+- SHA-256:
+  `78E543B16209AB7D253C50DE6C259279CC7E6E0FEE53871294E86DB4E0030912`
+- APK SHA-256:
+  `D366AC2C5C5D63C6E86F9B5249F0733DB1F323319BE712B73826A0534F881A95`
+- System SHA-256:
+  `F8FAE0DF5CB5CB661B8D821B57E9E19204A211536C9DCA5B65D1E1313B3C0001`
+- Focused validation: `14/14` passed.
+- Guarded-writer/launcher validation: `9/9` passed.
+- Confirmation phrase: `FLASH OVERLAY V4`.
+
+Guard identities:
+
+- manifest:
+  `B2874E27E054ACEE5CA753693648013F9456CA7122801438732ED624E8F195AA`
+- binding:
+  `D37A98635BC77F1F3954A87D7A42EA8A04C5136B3A5E269B78CAFE19B5545D5C`
+- execution wrapper:
+  `9A7F76E617195F94903920F2BBB22E1BF499B51E8A8A61398B627BC8E7361C68`
+- launcher:
+  `4FED54F811209BC371853C15859936DB78D07D617D836D4ABA85E25736D5DABE`
+
+Only `system.img` changes from accepted v6. Physical acceptance requires a
+clean Rockbox USB return with no upper-right artifact or popup before or after
+cable removal. Item 4 remains open until that exact lifecycle passes.

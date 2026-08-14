@@ -93,9 +93,15 @@ test builds, not Beta 2 releases.
      `selected=unset`, denied its own launch, and left the shield waiting
      indefinitely. Overlay V3 moves relaunch authorization to the existing
      single-owner Binder provider and isolates process-health bookkeeping from
-     route/USB state. V3 passes focused validation 12/12 and guarded-writer/
-     launcher validation 9/9; only `system.img` changes from accepted v6.
-     Physical USB-return and Stock media-scan acceptance remain required.
+     route/USB state. V3 fixed the permanent restore deadlock and passed the
+     Stock regression, but a brief upper-right artifact and unplug popup
+     remained. SD evidence showed the route shield was hidden by stale
+     preference state before the real framebuffer, while Android reset decor
+     visibility to zero. V4 retains route ownership through that stale state,
+     applies fullscreen flags to the shield window, and performs bounded
+     lifecycle reassertions. V4 passes focused validation 14/14 and guarded-
+     writer/launcher validation 9/9; only `system.img` changes from accepted
+     v6. Clean Rockbox USB-return acceptance remains required.
 
 5. [ ] **Time and date saving and persistence**
    - Set a new value, confirm live clock advance, then verify it after screen

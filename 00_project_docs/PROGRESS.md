@@ -2,6 +2,35 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-14 - Overlay V3 Partial Pass; V4 Deterministic Candidate Ready
+
+Status: V3 deadlock fixed but visual return failed; V4 offline gates pass
+
+- The exact V3 guarded flash completed successfully. Rockbox enabled USB
+  storage, both Mac volumes mounted and were safely ejected, and device-side
+  disable returned from `Rockbox Restoring storage...` to a responsive root UI
+  after about three seconds. This resolves the permanent V1/V2 deadlock.
+- The complete Volume-Up Stock USB lifecycle also passed. Item 4 remains open
+  because Rockbox briefly showed upper-right SystemUI artifacts after storage
+  disable; unplug produced a brief popup and cleared them.
+- SD evidence found no crash, ANR, fatal exception, process death, or filesystem
+  fault. Android reset Rockbox's decor visibility to zero, while the route
+  process hid its shield after observing a stale main-process USB-return
+  preference before the real framebuffer was ready.
+- V4 retains already-owned USB return through stale preference snapshots,
+  applies fullscreen state to the shield window, and reasserts Rockbox's
+  fullscreen lifecycle after vendor visibility/focus resets.
+- Legacy Android 19 compilation succeeded with version code 103 and identity
+  `1.0-beta2-04-overlay-v4`. APK SHA-256 is
+  `D366AC2C5C5D63C6E86F9B5249F0733DB1F323319BE712B73826A0534F881A95`.
+- The focused package is 362,368,426 bytes with SHA-256
+  `78E543B16209AB7D253C50DE6C259279CC7E6E0FEE53871294E86DB4E0030912`.
+  Only `system.img` changes from accepted v6; boot, recovery, storage layout,
+  userdata, cache, preloader, LK, and logo are preserved byte-for-byte.
+- Focused source/APK/system/package validation passes 14/14. The guarded writer
+  and launcher pass 9/9 without device access. Physical V4 acceptance must show
+  a clean Rockbox USB return with no artifact or popup.
+
 # 2026-08-14 - Overlay V2 Physical Failure; V3 Deterministic Handoff Started
 
 Status: v2 rejected; v3 locked candidate ready for guarded physical test
