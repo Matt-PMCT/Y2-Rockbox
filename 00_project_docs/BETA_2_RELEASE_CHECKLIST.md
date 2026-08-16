@@ -54,6 +54,10 @@ test builds, not Beta 2 releases.
      approximately 64 seconds to reach the Rockbox root UI. The project owner
      has withdrawn the earlier deferral: startup performance and presentation
      are again a Beta v1.2.0 release gate.
+   - Overlay V6 timing evidence measured about 68 seconds on its first boot,
+     including Android reconciliation of 81 changed system packages and 79
+     pre-dex operations. A second cold boot without reflashing still required
+     about 38 seconds, confirming that ordinary startup also fails this gate.
    - Target: usable Rockbox root UI in under 10 seconds from Power. Hard
      acceptance ceiling: 15 seconds. The deep-dive starts immediately after
      item 4 passes and must profile the complete preloader, LK, init, Android,
@@ -111,9 +115,13 @@ test builds, not Beta 2 releases.
      root disconnect force-stop cleared both. V6 moves that proven cleanup into
      a boot-bound root-broker request and keeps the Rockbox shield present until
      root acknowledges completion. It also suppresses the redundant unplug
-     relaunch when Rockbox is already foreground. Clean physical acceptance is
-     still required; this item remains open until it passes without artifacts
-     or a popup.
+     relaunch when Rockbox is already foreground. V6 physically removed both
+     the artifact and popup, but the USB screen resurfaced on the same cable
+     because the root broker treated storage shutdown's transient USB
+     reconfiguration as a new insertion. V7 adds a Rockbox-only physical-cable
+     session latch and rearms only after five stable disconnected polls; Stock
+     behavior and all V6 system/app content are preserved. Clean V7 physical
+     acceptance is still required.
 
 5. [ ] **Time and date saving and persistence**
    - Set a new value, confirm live clock advance, then verify it after screen

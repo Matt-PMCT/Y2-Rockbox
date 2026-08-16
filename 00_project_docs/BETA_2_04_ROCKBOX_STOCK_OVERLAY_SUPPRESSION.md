@@ -1,6 +1,6 @@
 # Beta 2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5 OFFLINE READY**
+Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 OFFLINE READY**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 
@@ -371,3 +371,62 @@ Only `system.img` changes from physical V5; every non-system partition is
 byte-identical. Physical acceptance is strict: after device-side USB disable,
 Rockbox must return while the cable stays connected with no upper-right
 artifacts. Cable removal must leave Rockbox foreground with no Y1 crash popup.
+
+## V6 physical partial pass
+
+- USB Storage appeared after about three seconds, enabled normally, and
+  returned through the restoring shield to a responsive Rockbox root UI.
+- Root acknowledged hidden-Stock cleanup request `201432` before the shield
+  released. No upper-right artifact or `Unfortunately, Y1 has stopped` popup
+  appeared, so V6's visual and crash-dialog suppression passed.
+- The USB Storage screen then resurfaced while the same cable remained
+  attached. Physical unplug returned Rockbox to the foreground.
+- Root-broker evidence proved that disabling mass storage briefly cycled USB
+  from `CONFIGURED` to `DISCONNECTED` and back to `CONFIGURED`. The broker
+  cleared its prompt latch on the transient disconnect and mistook the
+  reconfiguration for a new cable insertion.
+
+Preserved evidence:
+`Progress logs/beta2-04-overlay-v6-physical-failure/evidence-summary.md`.
+
+## V7 correction
+
+- Keep a Rockbox-only latch for the complete physical cable session.
+- Do not reopen USB Storage when a short disconnect/reconfigure cycle occurs
+  after storage is disabled; retain the completed prompt state and log the
+  suppression.
+- Rearm only after five consecutive disconnected polls, allowing the next real
+  cable insertion to open USB Storage once.
+- Preserve Stock's existing immediate prompt-reset behavior and V6's hidden
+  Stock cleanup gate exactly.
+- Change only `sbin/y2v39usbguard.sh` in `boot.img` and `recovery.img`. V6's
+  system image, Rockbox APK, kernel, settings, music/data images, and all other
+  partitions are byte-identical.
+
+## V7 locked candidate
+
+- Package: `build-intermediates/beta2-04-overlay-v7-test.zip`
+- Size: `362376089` bytes
+- SHA-256:
+  `2ECCD463BECF733B2D222A23B6250DBF37403F0B8EF0B2FFF903845975CEE2EF`
+- System SHA-256 (unchanged from V6):
+  `7D1D0BF12106694FC216C4FB2D7AD3A59F44D30E832ACE702FEB322CE6C5A55D`
+- Focused validation: `12/12` passed twice around a deterministic rebuild.
+- Guarded-writer/launcher validation: `9/9` passed.
+- Confirmation phrase embedded in the guarded launcher: `FLASH OVERLAY V7`.
+
+Guard identities:
+
+- manifest:
+  `CD806FDDB2DA659FF08A1BB540942944E96ACC30F2A7049105104767FD2740D4`
+- binding:
+  `44FA31FD6E5582C1B287BD82C8C3DAE10B844A3AA372F4429A9344F87016D688`
+- execution wrapper:
+  `AF73A2910D28C913CD1C9DB5A55CC6BB2AB7B62F8C205832E28DAEFBE94952ED`
+- launcher:
+  `4A6F839A6F7DA356D5CFDF25838E94C430A4C9F4AE7A085485DC29FCDE766992`
+
+Physical acceptance must complete one Rockbox USB enable/disable cycle, then
+remain cable-connected for at least ten seconds without USB Storage returning.
+There must be no upper-right artifact or crash popup. After a real unplug and
+five-second wait, reconnecting must open USB Storage exactly once.
