@@ -1,4 +1,8 @@
-# Y2 Rockbox Beta 2 Release Checklist
+# Y2 Rockbox Beta v1.2.0 (Second Beta) Release Checklist
+
+Version naming: this document's historical shorthand `Beta 2` means the second
+public beta, version `v1.2.0`. The next planned gate is Beta `v1.3.0`, tracked
+separately in `BETA_V1_3_0_GATE_FEATURE_LIST.md`.
 
 Status: **RELEASE BLOCKED**
 
@@ -17,7 +21,7 @@ test builds, not Beta 2 releases.
 
 ## Release-blocking work
 
-1. [x] **Boot feedback and presentation — Beta 2 functional acceptance**
+1. [ ] **Boot feedback, presentation, and startup duration**
    - Active work record: `BETA_2_01_BOOT_FEEDBACK_PRESENTATION.md`.
    - Backlight, first haptic, and normal-brightness animation must begin together
      without an apparently dead or backlight-only interval.
@@ -46,10 +50,18 @@ test builds, not Beta 2 releases.
      animation release is independent and must fail open after 75 seconds.
      Functional Rockbox launch recovery is required before aesthetic work
      resumes.
-   - v6 physical pass: the guarded flash completed and no-button boot reached
-     the Rockbox root UI, restoring boot function after v5. The static first
-     frame, long animation, and dimming remain visible but are explicitly
-     deferred to Beta 3 by project-owner decision. This branch is paused.
+   - v6 restored function, but the later Overlay V2 no-button test required
+     approximately 64 seconds to reach the Rockbox root UI. The project owner
+     has withdrawn the earlier deferral: startup performance and presentation
+     are again a Beta v1.2.0 release gate.
+   - Overlay V6 timing evidence measured about 68 seconds on its first boot,
+     including Android reconciliation of 81 changed system packages and 79
+     pre-dex operations. A second cold boot without reflashing still required
+     about 38 seconds, confirming that ordinary startup also fails this gate.
+   - Target: usable Rockbox root UI in under 10 seconds from Power. Hard
+     acceptance ceiling: 15 seconds. The deep-dive starts immediately after
+     item 4 passes and must profile the complete preloader, LK, init, Android,
+     route, Rockbox-service, native-main, and first-root-frame critical path.
 
 2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold
@@ -71,10 +83,49 @@ test builds, not Beta 2 releases.
      exception, process death, ANR, or crash dialog. Transient top-edge artifacts
      and feedback beeps are explicitly owned by items 4 and 6.
 
-4. [ ] **Rockbox-only suppression of unwanted Stock overlays**
+4. [x] **Rockbox-only suppression of unwanted Stock overlays**
    - Stock database/media-scan prompts must not cover Rockbox.
    - Required Stock media scanning and storage services must continue to work
      normally on the Stock route.
+   - V1 adds a black fullscreen Rockbox window and reasserts immersive
+     ownership on create, resume, and focus, but failed physically after USB
+     disable: the `Rockbox Restoring storage...` shield remained indefinitely.
+     SD evidence proves Android 4.4 left the Rockbox process with a stale
+     cross-process `MEDIA_UNMOUNTED` preference even though both volumes were
+     mounted and readable. V2 made live mounted storage authoritative, but
+     also failed physically: the restarted Rockbox process read stale
+     `selected=unset`, denied its own launch, and left the shield waiting
+     indefinitely. Overlay V3 moves relaunch authorization to the existing
+     single-owner Binder provider and isolates process-health bookkeeping from
+     route/USB state. V3 fixed the permanent restore deadlock and passed the
+     Stock regression, but a brief upper-right artifact and unplug popup
+     remained. SD evidence showed the route shield was hidden by stale
+     preference state before the real framebuffer, while Android reset decor
+     visibility to zero. V4 retains route ownership through that stale state,
+     applies fullscreen flags to the shield window, and performs bounded
+     lifecycle reassertions. V4 proved fullscreen ownership remained at `5895`
+     but failed physically: its launch authorization expired without
+     transferring USB-session readiness, so the route process ignored export
+     events and Rockbox returned only after unplug. V5 publishes boot-bound
+     USB-session readiness through the single-owner Binder provider. V5
+     restored Rockbox in about three seconds while the cable remained
+     connected, but upper-right vendor artifacts remained and cable removal
+     produced `Unfortunately, Y1 has stopped`. Evidence tied both symptoms to
+     the hidden `com.innioasis.y2` process and its `StateBarService`; the older
+     root disconnect force-stop cleared both. V6 moves that proven cleanup into
+     a boot-bound root-broker request and keeps the Rockbox shield present until
+     root acknowledges completion. It also suppresses the redundant unplug
+     relaunch when Rockbox is already foreground. V6 physically removed both
+     the artifact and popup, but the USB screen resurfaced on the same cable
+     because the root broker treated storage shutdown's transient USB
+     reconfiguration as a new insertion. V7 adds a Rockbox-only physical-cable
+     session latch and rearms only after five stable disconnected polls; Stock
+     behavior and all V6 system/app content are preserved. V7 passed the full
+     physical cable lifecycle: clean restore, no same-cable screen regression,
+     no artifact or popup, clean unplug, and one prompt after stable
+     unplug/reconnect. SD evidence confirms two successful launches for two
+     physical cable sessions, one five-poll rearm, and no extra first-session
+     launch. Item 4 is complete.
 
 5. [ ] **Time and date saving and persistence**
    - Set a new value, confirm live clock advance, then verify it after screen
@@ -148,8 +199,8 @@ move them into Beta 2 or mark them complete without an explicit scope decision.
 1. [ ] **Power-button Rockbox hold/lock and full-wheel unlock gesture**
 2. [ ] **Wi-Fi settings and scan/join/reconnect/sleep qualification**
 3. [ ] **Public update-safe installer/patcher that preserves user data**
-4. [ ] **Beta 3 boot-animation polish: immediate motion, shorter duration, and
-   no dimming before UI handoff**
+4. [ ] **Beta v1.3.0 boot-animation polish: immediate motion, shorter duration,
+   and no dimming before UI handoff**
 
 ## Completed evidence retained for Beta 2
 

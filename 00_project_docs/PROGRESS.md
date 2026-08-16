@@ -2,6 +2,176 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-14 - Overlay V4 Physical Failure; V5 Binder Session Candidate Ready
+
+Status: V4 rejected; V5 offline gates pass
+
+- The exact V4 guarded flash completed at 100 percent. No-button Rockbox boot,
+  USB-screen timing, activation, both Mac mounts, and both safe ejections
+  passed.
+- Device-side disable changed the button to `Turn on USB storage`, but no
+  restoring shield appeared. After ten seconds the USB screen and upper-right
+  artifacts remained. Unplug caused a brief black screen, then returned a
+  responsive artifact-free Rockbox root; V3's popup did not recur.
+- The root marker proves V4's fullscreen lifecycle worked: every requested
+  `5895` pass was observed. The failure was an earlier authority gap. Native
+  Rockbox treated its expiring process-local launch authorization as USB-ready
+  proof but never transferred that proof to the route process.
+- At USB export the route process therefore saw
+  `rockboxUsbSessionReady=false`, ignored `MEDIA_EJECT` and `MEDIA_UNMOUNTED`,
+  and never armed the return shield. Unplug made Android recreate Rockbox
+  outside the guarded return path.
+- V5 stores native-main USB readiness in the existing single-owner Binder
+  provider, bound to current boot ID and Rockbox route. The route process can
+  query it later without launch-token age or cross-process preference races.
+- Legacy Android 19 compilation succeeded with version code 104 and identity
+  `1.0-beta2-04-overlay-v5`. The package is 362,369,496 bytes with SHA-256
+  `F9426CCBEB69CAA776228D341EC7F4D529ACDF38EF9CD1A03BF2BA4CC1BB25F8`.
+  Only `system.img` changes from accepted v6.
+- Focused validation passes 16/16 and guarded-writer/launcher validation passes
+  9/9 without device access. Physical V5 acceptance must return Rockbox cleanly
+  while the cable remains connected.
+
+# 2026-08-14 - Overlay V3 Partial Pass; V4 Deterministic Candidate Ready
+
+Status: V3 deadlock fixed but visual return failed; V4 offline gates pass
+
+- The exact V3 guarded flash completed successfully. Rockbox enabled USB
+  storage, both Mac volumes mounted and were safely ejected, and device-side
+  disable returned from `Rockbox Restoring storage...` to a responsive root UI
+  after about three seconds. This resolves the permanent V1/V2 deadlock.
+- The complete Volume-Up Stock USB lifecycle also passed. Item 4 remains open
+  because Rockbox briefly showed upper-right SystemUI artifacts after storage
+  disable; unplug produced a brief popup and cleared them.
+- SD evidence found no crash, ANR, fatal exception, process death, or filesystem
+  fault. Android reset Rockbox's decor visibility to zero, while the route
+  process hid its shield after observing a stale main-process USB-return
+  preference before the real framebuffer was ready.
+- V4 retains already-owned USB return through stale preference snapshots,
+  applies fullscreen state to the shield window, and reasserts Rockbox's
+  fullscreen lifecycle after vendor visibility/focus resets.
+- Legacy Android 19 compilation succeeded with version code 103 and identity
+  `1.0-beta2-04-overlay-v4`. APK SHA-256 is
+  `D366AC2C5C5D63C6E86F9B5249F0733DB1F323319BE712B73826A0534F881A95`.
+- The focused package is 362,368,426 bytes with SHA-256
+  `78E543B16209AB7D253C50DE6C259279CC7E6E0FEE53871294E86DB4E0030912`.
+  Only `system.img` changes from accepted v6; boot, recovery, storage layout,
+  userdata, cache, preloader, LK, and logo are preserved byte-for-byte.
+- Focused source/APK/system/package validation passes 14/14. The guarded writer
+  and launcher pass 9/9 without device access. Physical V4 acceptance must show
+  a clean Rockbox USB return with no artifact or popup.
+
+# 2026-08-14 - Overlay V2 Physical Failure; V3 Deterministic Handoff Started
+
+Status: v2 rejected; v3 locked candidate ready for guarded physical test
+
+- The exact V2 guarded flash completed at 100 percent. No-button boot reached
+  Rockbox, but took approximately 64 seconds. The project owner restored boot
+  duration/presentation to the Beta v1.2.0 release gate: target under ten
+  seconds, hard maximum fifteen seconds.
+- Rockbox USB export passed through both Mac mounts and safe ejection, but
+  device-side disable remained on `Rockbox Restoring storage...`; cable removal
+  did not recover it.
+- Live evidence proved both volumes mounted read/write with no crash, ANR, or
+  filesystem fault. The route process authorized Rockbox, then the new main
+  process read stale/reset `selected=unset`, `route=unset`, and
+  `rockboxLaunchAllowed=false`. `RockboxService` correctly denied that invalid
+  state, leaving the shield without a framebuffer-ready event.
+- The overlay changes did not modify `Y2BootState` or the route shield. V1 and
+  V2 exposed a latent Android 4.4 `MODE_MULTI_PROCESS` overwrite race already
+  present in the accepted USB baseline: V1 lost the mount-return flag; V2 lost
+  the launch authorization.
+- V3 now sends relaunch authorization through the existing single-owner Binder
+  provider, bound to current boot ID, Rockbox route, and a 15-second freshness
+  window. Process-health bookkeeping is isolated in its own preference file,
+  and the route process remains the sole owner of USB-return completion.
+- The legacy Android 19 build compiled and signed version code 102,
+  `1.0-beta2-04-overlay-v3`. The deterministic package reproduced twice at
+  362,367,717 bytes with SHA-256
+  `DE18D37C1CFF44F509E7168FB97D334D51ADAD25393E1D8024B2B4A8A8AFF0F2`.
+  Only `system.img` changes from accepted v6.
+- Focused source/APK/system/package validation passes 12/12. The dedicated
+  Python 3.10 guarded binding, wrapper, and launcher pass 9/9 with exact Y2
+  CID/geometry, 12 ordered writes, PRELOADER last, no whole-USER erase, no
+  protected auxiliary resets, and complete payload rehash before connection.
+- A real launcher invocation was supplied `N` and stopped after offline
+  preflight without device access. The next authority boundary is the exact
+  `FLASH OVERLAY V3` confirmation; no V3 device action has occurred.
+
+# 2026-08-14 - Beta v1.3.0 Gate Feature List Established
+
+Status: planned; blocked on completion of Beta v1.2.0
+
+- Formalized the version naming: the existing second-beta checklist is public
+  Beta `v1.2.0`; the following public beta is `v1.3.0`.
+- Compared every actionable item from the public-beta Reddit feedback thread
+  against the v1.2.0 gate instead of copying the whole thread into the next
+  release.
+- Bluetooth, baseline PictureFlow stability, data preservation, rollback, and
+  Mac regression remain owned by v1.2.0.
+- Created `BETA_V1_3_0_GATE_FEATURE_LIST.md` for the uncovered EQ, lyrics,
+  360p-theme diagnostics, expanded album-art handling, library navigation,
+  update-safe installer, upstream-plan, and community-theme work, plus the
+  power-lock, Wi-Fi, and boot-polish features already deferred from v1.2.0.
+- V1.3.0 cannot begin by inheriting an incomplete v1.2.0 gate and cannot ship
+  unless the accepted v1.2.0 behavior passes its complete regression suite.
+
+# 2026-08-14 - Beta 2 Item 4 Overlay-Suppression v1 Physical Failure
+
+Status: v1 rejected; v2 focused candidate and guarded launcher ready offline
+
+- V1 booted to Rockbox, opened USB Storage, exported both volumes, and allowed
+  both volumes to be safely ejected from macOS.
+- Disabling USB Storage then remained indefinitely on
+  `Rockbox Restoring storage...`. Menu/Back, cable removal, and sleep/wake did
+  not recover the UI; a full power-off was required.
+- The complete 921,905-byte SD marker is preserved with SHA-256
+  `79A4C694129DBB56D4E4AD2D1C91B981357AF5CD60F93C3D2F6F10B51961F97A`.
+- Evidence proves the route process committed a valid `MEDIA_MOUNTED` return,
+  while Rockbox's main process retained stale `MEDIA_UNMOUNTED` state through
+  Android 4.4 cross-process preferences. Both volumes were mounted/readable;
+  there was no crash, ANR, filesystem error, or missing storage.
+- V2 keeps the V1 fullscreen suppression but makes verified live mount and
+  readability authoritative. The locked legacy build completed successfully
+  with APK identity `1.0-beta2-04-overlay-v2`, version code `101`, and a clean
+  ext4 system image.
+- The deterministic package was reproduced at 362,365,841 bytes with SHA-256
+  `C244131A6FE86E0F51ADD48C59F673ECBC7F7CB79A4B6050A34EAF1B4B630C14`.
+  Only `system.img` changes from the physically accepted v6 base.
+- Focused validation passes 6/6. The dedicated Python 3.10 guarded binding,
+  execution wrapper, and launcher pass 9/9 with 12 exact writes, PRELOADER
+  last, no whole-user erase, no auxiliary resets, and no device access.
+
+# 2026-08-14 - Beta 2 Item 4 Overlay-Suppression v1 Ready
+
+Status: focused candidate and guarded writer pass offline; no device accessed
+
+- Both repositories now use the dedicated
+  `beta2/04-rockbox-stock-overlay-suppression` branch based on the physically
+  accepted item 3 baseline.
+- Item 3 logs proved the brief Rockbox-unplug message was not a crash. The
+  remaining visible fault was a short top-right SystemUI/menu artifact after
+  USB return, while Stock media scanning itself remained functional.
+- V1 gives RockboxActivity Android's black fullscreen no-title theme, keeps a
+  black window behind its recreated Surface, and reapplies immersive fullscreen
+  ownership on create, resume, and window focus.
+- The Android 4.4/SDK 19 build completed in the locked legacy container. APK
+  manifest and bytecode inspection confirmed version
+  `1.0-beta2-04-overlay-v1`, the fullscreen theme, and all ownership hooks.
+- APK SHA-256:
+  `3A29A98ED55D7D0BF36CE5E8A1708E043E826A9BDD09F887B1AB896F87791DD5`.
+  System SHA-256:
+  `C228A3DBEF1BBEFCFA94B4F2568ABA0FDF6E3DBD63FFF8B4C0B7561ECF0E693F`.
+- The deterministic focused package changes only `system.img` from accepted
+  v6. Two package builds reproduced SHA-256
+  `CD7FE55BCDD8DB8280D39E62664EE33ACFC44D02913335CFC19C8C15AB4AFBED`
+  at 362,365,839 bytes.
+- Focused validation passes 6/6. The hash-pinned guarded writer and launcher
+  pass 9/9 with 12 exact writes, PRELOADER last, no whole-user erase, no
+  auxiliary resets, and no device access.
+- Physical acceptance must prove a clean Rockbox USB return without top-edge
+  artifacts and then prove Stock media scanning still works normally.
+
 # 2026-08-14 - Beta 2 USB Storage Lifecycle Physical Pass
 
 Status: checklist item 3 complete; branch paused
