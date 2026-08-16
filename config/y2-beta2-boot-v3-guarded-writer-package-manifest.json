@@ -1,0 +1,83 @@
+{
+  "output": {
+    "sha256": "359bcabf54482b49004af6239769f8e2fd769f3065e191a86be7d09b5fbd374b",
+    "member_count": 15
+  },
+  "members": [
+    {
+      "name": "BETA2-01-BOOT-V3-READ-ME-FIRST.txt",
+      "size": 219,
+      "sha256": "379c7d2428eb8de705f14cc3d1f37cd8af66fddb69cd90a955404163ab8246e8"
+    },
+    {
+      "name": "EBR1",
+      "size": 512,
+      "sha256": "0eca0f26847ffd17426ffd7c9e976a7e28017cf6bc454d6478c68d3b2c52a64e"
+    },
+    {
+      "name": "EBR2",
+      "size": 512,
+      "sha256": "699e1e33054e944e7b1776a539cd41551f4a066abc51535ccfc3d50b44c4ffc7"
+    },
+    {
+      "name": "MBR",
+      "size": 512,
+      "sha256": "4be9c92be18ba4169d4b050e18811c6650eab27a487f1c67f4a49efa01cd32a1"
+    },
+    {
+      "name": "MT6582_Android_scatter.txt",
+      "size": 7666,
+      "sha256": "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e"
+    },
+    {
+      "name": "beta2-01-boot-feedback-v3-focused-test.json",
+      "size": 3125,
+      "sha256": "dc2e865a15f62da75d8f1813dfcf6219d850c34e156a542a869723c3daf4168c"
+    },
+    {
+      "name": "boot.img",
+      "size": 5808128,
+      "sha256": "0ac2965d44610195d646137b4d89850667e52b727f74a88c9c6e60c563d3ffa0"
+    },
+    {
+      "name": "cache.img",
+      "size": 6316180,
+      "sha256": "4aaf54d75eb29fd157c8d796bb8434fef94f8117b9d5c2736bc81ab4a1a6a76a"
+    },
+    {
+      "name": "lk.bin",
+      "size": 242440,
+      "sha256": "66b609ade69a71c8de4f49b8d4ceb986825655e11e531616498ef062c247cfba"
+    },
+    {
+      "name": "logo.bin",
+      "size": 114955,
+      "sha256": "b1d37ff6c4b4868fe62fb97e662fba768699d0c27219e2199ee816bf643a1a2d"
+    },
+    {
+      "name": "preloader_eastaeon82_wet_kk.bin",
+      "size": 120384,
+      "sha256": "4621b206b4211bf6f4bc14b7a52564a54ec87b0386fed0e3f6679f3f34caa1e7"
+    },
+    {
+      "name": "recovery.img",
+      "size": 5797888,
+      "sha256": "27be9bcfe10a5f4fee431312f8db4ee1d8b3192ae42996228e27d49bedc4f876"
+    },
+    {
+      "name": "secro.img",
+      "size": 135168,
+      "sha256": "acaf48de55477d23437a81e27241ec4cfb59186369919fdd942eae41bc262fb6"
+    },
+    {
+      "name": "system.img",
+      "size": 522156388,
+      "sha256": "f2a37d01b8975507dd447d9b76ab19b8243107a9515075b8c660c07496a99de9"
+    },
+    {
+      "name": "userdata.img",
+      "size": 15290768,
+      "sha256": "552e325ecf2faffeb9351022147bbfda3b7cebe25df491b2d732e85c5c68f27c"
+    }
+  ]
+}

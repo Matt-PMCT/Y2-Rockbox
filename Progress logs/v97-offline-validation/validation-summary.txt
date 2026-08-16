@@ -1,0 +1,19 @@
+# V97 Integrated-Fixes Offline Validation
+
+Result: **14/14 checks passed**
+Device action: `none`
+
+- [x] `required_artifacts`: all present
+- [x] `stock_first_usb_activity_without_rockbox_state`: Stock requests SystemUI then returns before Rockbox USB state
+- [x] `continuous_route_animation_handoff`: 39-frame 20-fps continuation covers Rockbox, Settings and Stock
+- [x] `wps_direct_root_and_deliberate_context`: short Back/Menu=root; long Back=browser; long Menu=context
+- [x] `optional_volume_longpress_skip`: off by default; short release is volume; one held action is skip
+- [x] `fm_component_probe_bridge`: root menu uses Java component/package probing through JNI
+- [x] `retained_runtime_features`: time/date, haptics, Bluetooth/A2DP and PictureFlow retained
+- [x] `apk_crc_and_compiled_tokens`: {'crc': None, 'absent': [], 'settings_label_in_resources': True}
+- [x] `compiled_manifest_contract`: V97 HOME/system-app permissions present
+- [x] `apk_identity_and_geometry`: package: name='org.rockbox' versionCode='97' versionName='1.0-v97'
+- [x] `system_embeds_exact_components`: {'apk': 'C3075ABC3DD1706CC507860E4DD8B75B0D47BC75A17108AA5ACB1452DCDC14A5', 'broker': 'AB757062D1C79F00A3E5B8ABA33CE09ED954971E508BDD9A24D62C46CA736A17'}
+- [x] `system_filesystem_and_sparse_image`: {'sha256': 'F9E374E029F9C226628152EC8F67AB1C25162D3FA2F328D72C7D32525BBF915E', 'bytes': 522156388}
+- [x] `pre_animation_static_logo_suppressed`: {'sha256': '59F0B0B7C85EF2C1FC40AF58501CCD6195611F579EA1349A4E39316F29018E0E', 'black_slots': [0, 38], 'preserved_slots': '1-37'}
+- [x] `tools_parse`: 

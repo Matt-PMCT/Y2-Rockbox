@@ -1,0 +1,17 @@
+# V97 Guarded-Writer Offline Validation
+
+Result: **9/9 checks passed**
+Status: `offline-pass-explicit-physical-approval-required`
+Physical execution started: `false`
+Device accessed: `false`
+
+- [x] `v97_package_gate`: {'status': 'pass', 'passed': 13, 'package_sha256': '76519EF0042369589481B8A031AD45A843A54F6C0CBF7BAEC0A54755EDD6E50B'}
+- [x] `exact_binding_constants`: {'binding_sha256': 'e6dec2aa9bcf8182c1af2dcd88fd44c58c65effba20a1d596eff1ede5dd75351', 'source_writer_sha256': '7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486'}
+- [x] `exact_package_and_member_manifest`: {'package_sha256': '76519ef0042369589481b8a031ad45a843a54f6c0cbf7baec0a54755edd6e50b', 'manifest_sha256': 'cf10791c3d1b4384c990b31df894948eaafae4cff60c329e4c84053486815816', 'member_count': 15}
+- [x] `repeatable_offline_preflight`: {'identical': True, 'normalized_sha256': '33d0132bcb4a32996642211e740edf888000dfefcc6d5da84499455b75b83500'}
+- [x] `guarded_write_contract`: {'write_order': ['MBR', 'EBR1', 'UBOOT', 'BOOTIMG', 'RECOVERY', 'SEC_RO', 'LOGO', 'EBR2', 'ANDROID', 'CACHE', 'USRDATA', 'PRELOADER'], 'write_count': 12, 'auxiliary_resets': 0, 'whole_user_erase': False, 'protected_range_overlaps': 0, 'preloader_target': 'EMMC_BOOT_1-last'}
+- [x] `offline_only_state`: {'execution_enabled': False, 'device_accessed': False, 'next_authority_required': 'separate explicit physical approval'}
+- [x] `proven_writer_guard_surface_retained`: identity, order, reset, range and rehash guards present
+- [x] `binding_rejects_non_offline_cli`: usage: run_y2_v97_guarded_writer_offline.py [-h] --offline
+run_y2_v97_guarded_writer_offline.py: error: the following arguments are required: --offline
+- [x] `tools_parse`: 

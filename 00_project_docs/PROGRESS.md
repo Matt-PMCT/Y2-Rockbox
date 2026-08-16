@@ -2,78 +2,1137 @@
 
 Newest updates go at the top of this file.
 
-# 2026-07-29 - V88 Selected for Beta v0.1.0; SNAZZ3 Inset Resolved
+# 2026-08-14 - Beta 2 USB First-Connect Physical Pass
 
-Status: physically tested V88 selected for Beta v0.1.0; release assets and
-illustrated user guide prepared
+Status: checklist item 2 complete; branch paused
 
-- Side-by-side physical photographs showed MacClassic filling the LCD while
-  SNAZZ3 drew its UI with deliberate margins.
-- The packaged SNAZZ3 480x360 port defines
-  `%Vi(menuViewport,30,103,420,195,4)` and positions its header, lines and
-  footer 30 pixels from the screen edges. MacClassic uses
-  `ui viewport: 6,3,468,354,...`.
-- SNAZZ3's black background makes the intended 30-pixel margins appear like a
-  smaller framebuffer. The photographs therefore resolve the persistent
-  post-USB scaling report as theme layout, not Android display scaling.
-- V88's USB enable, file transfer, safe eject, disable, unplug and automatic
-  Rockbox return count as a physical pass.
-- V88 also passed saved boot routes, saving the already-selected choice,
-  repeated Rockbox/Stock boots, 15-minute playback, controls, sleep/wake,
-  theme persistence, internal and microSD playback, normal power off and
-  official-stock rollback.
-- Bluetooth remains untested. The both-volume fastboot chord did not open
-  fastboot. Date/time persistence remains unresolved and may be inherited from
-  stock firmware. These are disclosed Beta v0.1.0 limitations.
-- Beta v0.1.0 uses an outer-file rename of the byte-identical V88 firmware:
-  `Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip`, SHA-256
-  `40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE`.
-- V89 remains an offline-validated, physically untested surface-lifecycle
-  hardening experiment and is not included in Beta v0.1.0.
-- The local release assembly includes the beta firmware, InnioasisUpdater
-  1.1.2, illustrated PDF guide, quick-start README, checksums, licenses and the
-  complete corresponding source archive.
+- Work was isolated on `beta2/02-usb-first-connect` in both the top-level and
+  Android repositories, based on the physically accepted v6 boot baseline.
+- From the Rockbox root UI, the USB Storage screen appeared on the first cable
+  insertion after about three seconds. The initially grey button was selectable
+  and actionable. Unplugging without enabling storage returned Rockbox to the
+  foreground after about 1.5 seconds.
+- After a cold Volume-Up boot, Stock reached its root UI. The boot still showed
+  a long black animation-to-Stock gap, which remains deferred Beta 3 boot
+  presentation work.
+- From the Stock root UI, the USB Storage screen appeared on the first cable
+  insertion after about four seconds. `Turn on USB storage` was blue and ready
+  immediately. Unplugging returned instantly to the Stock root UI without a
+  hiccup.
+- The prior V98 Stock first-insertion race did not recur. Item 2 passes on both
+  routes and this branch is paused; item 3 USB storage lifecycle is next.
 
-Release record:
-`00_project_docs/Y2_ROCKBOX_BETA_V0.1.0_RELEASE.md`
+# 2026-08-14 - Boot Feedback v6 Functional Pass; Branch Paused
 
-# 2026-07-29 - V88 USB Display Failure Diagnosed; V89 Built
+Status: Beta 2 item 1 function accepted; remaining presentation polish deferred
 
-Status: V89 built, reproduced, and passed 21/21 offline checks; focused USB
-display-return physical gate required
+- The hash-pinned v6 guarded flash completed all 12 targets with
+  `STEP:DONE`, `PROGRESS:100`, and verified MBR/EBR partition tables.
+- Physical no-button boot retained the known static first image, followed by a
+  long bright animation and then a dim animation, but Rockbox successfully
+  reached its root UI. The v5 launch regression is resolved.
+- Project-owner disposition: accept this as the Beta 2 functional pass, pause
+  `beta2/01-boot-feedback-presentation`, and defer immediate-motion, duration,
+  and brightness polish to Beta 3.
+- The next active blocker is item 2, first-connection USB Storage UI, on its
+  dedicated `beta2/02-usb-first-connect` branch. Existing evidence says
+  Rockbox passed first insertion while Stock required an unplug/reconnect.
 
-- Preserved twenty diagnostic sessions and ten current card-root files from
-  the first V88 USB-affected boot onward: 1,531 raw files, 169,230,606 bytes,
-  zero missing sources, and zero SHA-256 copy mismatches.
-- V88 USB storage transfer and automatic Rockbox return worked, but the
-  returned display appeared incorrectly scaled/inset and remained visibly
-  suspect on later boots.
-- Android, WindowManager, and Rockbox all continued to report a full 480x360
-  display, surface, bitmap, window, and destination rectangle.
-- The first affected return recorded a complete framebuffer update 58 ms
-  before `surfaceChanged`; V88 then replaced the populated bitmap, cleared the
-  recreated surface, and captured no later update.
-- V89 retains the last complete 480x360 bitmap, synchronizes cache access
-  across threads, and redraws it after `surfaceChanged`. Only a genuinely new
-  surface without a cached Rockbox frame clears to black.
-- The packaged OneBitMono SBS remains the full-width 2,230-byte resource using
-  `%Vi(menu,0,48,480,268,-)`; the older inset viewport is absent.
-- Built
-  `build-intermediates/y2-v89-usb-display-restore-innioasis-full.zip`,
-  366,781,990 bytes,
+# 2026-08-14 - Boot Feedback v5 Rejected; v6 Functional Recovery Ready
+
+Status: v5 physical fail; v6 candidate 7/7 and guarded writer 9/9 offline pass
+
+- v5 no-button boot showed a static SPYCE frame for 6–9 seconds, then native
+  animation. The screen dimmed after 20–40 seconds and Rockbox never appeared
+  after more than two minutes.
+- The SD card reported damage because it had previously been removed while the
+  Y2 was powered. macOS found exactly one orphaned 32 KiB FAT cluster, repaired
+  it, and corrected FSInfo. A subsequent filesystem verification passed and a
+  complete read of all 15,045 files (about 76 GB) completed without any I/O
+  error.
+- The clean-card v5 retest failed identically. No new v5 application marker was
+  written, proving the card was not the remaining cause and v5 is rejected.
+- v6 restores v4's complete `system.img`, APK, storage gate, route script, and
+  Rockbox launch implementation byte-for-byte. Only `sbin/y2v40routeguard.sh`
+  changes inside `boot.img` and `recovery.img`; their kernels are unchanged.
+- Presentation release is now an independent one-second watcher. UI readiness
+  may end it early, but a 75-second absolute timeout or physical-route change
+  always releases it. Animation can no longer decide whether Rockbox launches
+  or remain indefinitely.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v6-recovery-test.zip`
+  (`362363932` bytes), SHA-256
+  `B1872735240584535393BE1ADA8201213186347940EFE4F03A273AC51A3F2D4A`.
+- Candidate validation passes 7/7 and guarded-writer validation passes 9/9.
+  The early static frame and dimming remain open; v6 tests functional boot
+  recovery before further aesthetic changes.
+
+# 2026-08-13 - Beta 2 Boot Feedback v5 Ready for Focused Physical Test
+
+Status: candidate 9/9 and guarded writer 9/9 offline pass; no device accessed
+
+- v5 keeps the physically proven v2/v4 LK startup haptic, backlight, and first
+  SPYCE frame byte-for-byte. The exact v4 kernel is also preserved in both
+  boot images with SHA-256
+  `B026B2859E9BF977ECA0B5F8506F67024143FBADB18E9C28C23F5E7B6A51118D`.
+- The Rockbox coordinator starts at Android service readiness again, while its
+  app-owned 100 ms gate waits for writable storage behind the still-running
+  native animation. This removes the slow shell storage gate measured in v4.
+- The coordinator acquires a bright-screen wake lock for Rockbox, Stock, and
+  Boot Settings without setting a window brightness. Native animation remains
+  the only visible Android boot surface at the existing normal brightness.
+- A dedicated root release watcher polls the authenticated boot-ID-bound
+  Rockbox readiness signal once per second. Unrelated broker/repair work can no
+  longer delay the final animation release beyond the next watcher poll. The
+  no-override wake lock remains held for a 1.2-second handoff grace after root
+  readiness so the final transition cannot trigger Android's dim state.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v5-focused-test.zip`
+  (`362364093` bytes), SHA-256
+  `D357F22B7C2900DE98771D8FA5B85997998A37D287BF611152A5AC4B3D620D93`.
+- Two complete APK/system/package builds are byte-identical. Independent
+  candidate validation passes 9/9 and dedicated guarded-writer validation
+  passes 9/9 without device access or physical execution.
+- The package changes only `boot.img`, `recovery.img`, and `system.img` from
+  v4. Preloader, LK, logo, native bootanimation binary, route-button behavior,
+  partition layout, and user-data policy remain unchanged.
+- Exact kernel recovery found the MediaTek framebuffer/display symbols, but the
+  image embeds no build configuration and no exact matching build tree exists.
+  A compressed-kernel display hook cannot be validated to the same standard as
+  the accepted recovery path. v5 therefore does not claim to remove the early
+  static LK frame; physical testing targets the dim and final handoff defects.
+- The hash-pinned launcher is
+  `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V5 Guarded Flash.command` and
+  requires `FLASH BOOT V5` before any physical write.
+
+# 2026-08-13 - Beta 2 Boot Feedback v4 Physical Result and v5 Root Cause
+
+Status: v4 final handoff improved; issue remains open; v5 binary safety gate in progress
+
+- The complete recovery flash of the hash-pinned v4 package finished with
+  `STEP:DONE`, `PROGRESS:100`, and verified partition tables after an interrupted
+  first connection was safely recovered by immediately rewriting the package.
+- Physical no-button boot kept v2's immediate haptic and visible first SPYCE
+  frame. The first frame remained static, native animation then ran for roughly
+  30 seconds, the display dimmed, and Rockbox reached its root menu.
+- The prior reported late black/glitch/restart sequence did not recur, so v4's
+  native-owner/root-ready release materially improved the final handoff.
+- Exact binary/timing analysis proves the static interval spans three owners:
+  LK completes near 1.47 s, kernel init completes near 2.35 s, Android init
+  starts near 4.12 s, and native `bootanimation` opens near 5.84 s.
+- `bootanimation.zip`, a static `logo.bin` replacement, or an Android-init
+  process cannot make motion begin with the first lit frame. A blocking LK loop
+  would only delay the complete boot.
+- The required v5 architecture is a phase-matched 20-fps chain: a non-blocking
+  LK animator begins with backlight/haptic, the earliest display-safe kernel
+  path continues the inherited framebuffer, and native Android animation takes
+  over at the same elapsed phase until v4's Rockbox-ready release.
+- The LK binary retains scheduler/timer, logo decompression, and display-update
+  infrastructure. The stock kernel's kallsyms and exact `mtkfb_probe` path were
+  recovered; the panel is `st7701_hvga_dsi_vdo_boe` at 480x360.
+- Animation changes occupy only a 244x128 central rectangle, supporting a
+  compact early implementation. The display dim is a separate coupled gate and
+  must be prevented without reintroducing v3's application brightness ramp.
+- No exact Y2 vendor kernel configuration was found. v5 remains analysis-only
+  until exact-preimage LK/kernel hooks, deterministic builds, boot geometry,
+  route/charging/fastboot preservation, and recovery safety validate offline.
+- Late dmesg captures have overwritten the early framebuffer-allocation lines.
+  The v5 implementation must derive the inherited framebuffer address from LK
+  state/boot arguments and cross-check the kernel copy path; no address may be
+  guessed.
+
+# 2026-08-13 - Beta 2 Boot Feedback v4 Ready for Focused Physical Test
+
+Status: candidate 11/11 and guarded writer 9/9 offline pass; no device accessed
+
+- v4 remains on `beta2/01-boot-feedback-presentation` and preserves v2's
+  physically accepted immediate LK haptic and first visible SPYCE frame.
+- The native boot-animation binary now watches `y2.bootanim.rootready` instead
+  of Android's generic exit property. Both names are 21 bytes, and the patched
+  binary retains its exact 38,312-byte size, executable mode, owner, and SELinux
+  label.
+- Rockbox launches behind the native animation as soon as writable primary
+  storage is ready. The generic Android boot-complete gate and v3 Java
+  cold-boot overlay are removed from this handoff.
+- Rockbox root readiness publishes an authenticated current-boot-ID signal and
+  triggers the second haptic. The root guard releases native animation on its
+  next poll; Stock and Boot Settings retain Android's normal release timing.
+- A 120-cycle fail-open prevents an indefinite animation if Rockbox cannot
+  reach its root menu.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v4-focused-test.zip`
+  (`362363668` bytes), SHA-256
+  `E8CE2B5C7E0A4DDA6D5C773CA0318216156BEA58558C564CFA4F588D4B4FB59D`.
+- Two complete APK/system/package builds are byte-identical. Independent
+  candidate validation passes 11/11 and dedicated guarded-writer validation
+  passes 9/9 without device access or physical execution.
+- The v4 package changes only `boot.img`, `recovery.img`, and `system.img` from
+  v3. Preloader, LK, logo, route-button behavior, partition layout, and user
+  data policy remain unchanged.
+- Known boundary: the static pre-Android first frame cannot be safely animated
+  without Y2 LK/kernel display source. The v4 physical gate targets the later
+  native-animation-to-Rockbox surface handoff.
+- The hash-pinned launcher is
+  `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V4 Guarded Flash.command` and
+  requires `FLASH BOOT V4` before any physical write.
+
+# 2026-08-13 - Beta 2 Boot Feedback v3 Physical Result
+
+Status: single Rockbox owner passed; complete boot presentation failed
+
+- The guarded v3 flash completed with `STEP:DONE`, `PROGRESS:100`, verified
+  MBR/EBR1/EBR2, and skipped the already-matching preloader.
+- The no-button cold boot still showed the static first SPYCE frame before
+  animation and a visible glitch during the later handoff.
+- SD boot ID `6c032c9f-6a21-4573-b16f-2f7199e5c838` measures LK completion at
+  1.470 s, Android init at 4.116 s, and native animation archive open at
+  approximately 5.843 s. This retains the known roughly 4.4-second static
+  pre-Android interval.
+- Native `bootanimation` exits and destroys its SurfaceFlinger surface at
+  approximately 16.35 s. Firmware Home is brought forward at 17.885 s,
+  Rockbox starts at 18.152 s, and its activity is displayed at 20.586 s.
+- During this handoff brightness remains at 128, then the application requests
+  255 and Android ramps the hardware brightness upward. The surface gap plus
+  brightness ramp explains the observed dim/glitch.
+- v3's Java shield cannot appear above the native boot-animation surface. Its
+  ownership model is therefore structurally unable to make that transition
+  seamless.
+- The previous timeout relaunch is absent: one Rockbox process launches, emits
+  one root-ready haptic/signal, and releases the shield about 150 ms later.
+- v4 must retain native animation ownership until Rockbox root readiness and
+  make a direct fixed-brightness handoff. Issue 01 remains open.
+
+# 2026-08-13 - Beta 2 Boot Feedback v3 Ready for Focused Physical Test
+
+Status: candidate 9/9 and guarded writer 9/9 offline pass; no device accessed
+
+- v3 remains on `beta2/01-boot-feedback-presentation` and preserves v2's
+  physically accepted immediate LK haptic/visible-frame behavior.
+- The Android route shield now starts at route-service readiness, carries all
+  117 SPYCE frames at the elapsed boot phase, holds normal brightness, and
+  remains visible until Rockbox reports its root menu ready.
+- Rockbox launch remains gated by Android boot completion and quiet writable
+  storage. The prior six-second timeout relaunch/fail-open path is removed, so
+  the late handoff has one Rockbox activity and one visible shield owner.
+- The destination-ready haptic remains tied to Rockbox root readiness; the
+  shield is released 120 ms later, within the requested one-second handoff.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v3-focused-test.zip`
+  (`362361680` bytes), SHA-256
+  `359BCABF54482B49004AF6239769F8E2FD769F3065E191A86BE7D09B5FBD374B`.
+- A second package build is byte-identical. Independent artifact validation
+  passes 9/9, and dedicated guarded-writer validation passes 9/9 without device
+  access or physical execution.
+- v3 changes only `boot.img`, `recovery.img`, and `system.img` from v2. The
+  preloader, LK, logo, route-button safety, partition layout, and user-data
+  policy remain unchanged.
+- Known boundary: the exact pre-Android animation goal cannot yet be met safely.
+  SD evidence shows Android's animator cannot submit its first frame until
+  approximately 5.967 s, and this repository lacks Y2 LK/kernel display source
+  for an early animator. v3 retains the immediate haptic and visible frame, but
+  that frame may remain static until Android begins animation.
+- The hash-pinned launcher is
+  `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V3 Guarded Flash.command` and
+  requires `FLASH BOOT V3` before any physical write.
+
+# 2026-08-13 - Beta 2 Boot Feedback v2 Physical Result
+
+Status: immediate feedback passed; continuous boot presentation failed
+
+- The guarded flash completed with `STEP:DONE`, `PROGRESS:100`, verified MBR,
+  EBR1, and EBR2, and skipped the already-matching preloader.
+- On the no-button cold boot, the first haptic and visible SPYCE frame appeared
+  together. This removes V99's approximately four-second backlight-only period.
+- The visible frame remained static for approximately four seconds before the
+  Android animation started.
+- After approximately 20 seconds the animation dimmed, glitched, and restarted;
+  a later haptic coincided with another dim transition. Animation then ran for
+  another approximately 5–10 seconds before reaching the Rockbox root UI.
+- v2 therefore fails issue 01 overall. v3 must preserve immediate LK feedback
+  while fixing continuous animation and the late Android-to-Rockbox handoff.
+- SD boot ID `4ec32d9a-22ea-485d-914c-9d62d5d5a9a6` measures LK completion at
+  1.524 s, Android init at 4.029 s, and Android's first animated frame at
+  approximately 5.967 s. The early static interval cannot be observed or fixed
+  by Android logging because LK still owns the display then.
+- The same capture measures writable-storage readiness at 57.42 s, route
+  dispatch at 60.07 s, the Rockbox shield at 63.25 s, and its frame-timeout
+  relaunch at 68.31 s while the stock boot-animation surface is still active.
+  This overlapping ownership explains the observed dim/glitch/restart.
+
+# 2026-08-13 - Beta 2 Boot Feedback v2 Ready for Focused Physical Test
+
+Status: 29/29 independent offline checks pass; no device write performed
+
+- V99 SD evidence proves Android init begins at 4.036 seconds, so its first
+  haptic could never meet the immediate-feedback requirement.
+- Corrected the V98 reverse-engineering error: LK `0x07A2` configures keypad
+  PMIC mode, `0x087C` renders normal logo slot 0, and `0x084E` enables the
+  backlight. V99's black slot 0 caused the lit-black interval.
+- Built focused v2 from the exact physically tested V99 package. It restores
+  the exact decoded first Android SPYCE frame to logo slots 0 and 38, begins a
+  bounded 60 ms MT6323 haptic immediately before LK enables the backlight, and
+  removes V99's obsolete Android-init first haptic.
+- The 70-byte LK replacement is in-place at `0x0836..0x087B`, uses no code
+  cave, keeps LK size fixed, and preserves the accepted route patch at
+  `0x1672..0x16A1` byte-for-byte.
+- Preloader, system image, Android boot animation, boot/recovery kernels,
+  charging/error logo slots, partition layout, and guarded-writer policy are
+  unchanged.
+- Candidate:
+  `build-intermediates/beta2-01-boot-feedback-v2-focused-test.zip`
+  (`362362274` bytes), SHA-256
+  `1129D68507E8B3947455FEC03683511632A7DF6DE242E460581F6AB7510D44BF`.
+- Dedicated guarded-writer support passes 9/9 offline safety checks and remains
+  execution-disabled without explicit confirmation. The hash-pinned launcher
+  is `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V2 Guarded Flash.command`.
+- Issue 01 remains open. Physical testing must verify coordinated feedback and
+  measure any static first-frame interval during the LK-to-Android handoff.
+
+# 2026-08-13 - Beta 2 Authoritative Checklist Established
+
+Status: Beta 2 release blocked pending completion of every non-deferred gate
+
+- `BETA_2_RELEASE_CHECKLIST.md` is now the authoritative work and release gate.
+- Unresolved work is separated from the three explicitly deferred features.
+- Beta 2 must not be shipped, published, tagged, or called complete while any
+  release-blocking checkbox remains open.
+- Development proceeds one checklist issue at a time using focused diagnosis,
+  implementation, offline validation, and physical acceptance evidence.
+
+# 2026-08-13 - V99 Built and Guarded; Awaiting Physical Flash
+
+Status: complete offline candidate; Y2 not accessed; next action requires the
+operator for the powered-off guarded flash
+
+- Built V99 from the final source twice through the canonical legacy container.
+  The rebuild is deterministic at the APK, system image, and full-package level.
+- Corrected the V98 native/language mismatch, moved Volume Long-Press Track Skip
+  into Playback Settings, and restored the main Android menu's real Bluetooth,
+  FM Radio, and System Settings actions without the duplicate/mislabelled entry.
+- Added the root clock broker, true zero-haptic cancellation, delayed explicit
+  Bluetooth/FM launches, PictureFlow cache validation/atomic writes/visible-art
+  preload, and targeted first-connect/disconnect USB recovery.
+- Preserved V98 user configuration and theme selection while forcing only the
+  corrected current-build resources to refresh.
+- Rejected V98's LK backlight NOP experiment and restored accepted V88 LK bytes.
+  V99 adds bounded route haptics at the earliest safe init/Android points, but
+  truly immediate pre-kernel feedback and a perfect boot sequence still require
+  physical evidence and may remain constrained by the bootloader.
+- Full candidate: `build-intermediates/y2-v99-runtime-completion-innioasis-full.zip`
+  (`362342141` bytes), SHA-256
+  `259CFE66B178B90C405BF2408C4CEC92A90BDE8C6014E66E39139E27BE59EB81`.
+- Exact changed scope from accepted V88: `boot.img`, `recovery.img`, `logo.bin`,
+  and `system.img`; `lk.bin` is byte-identical to accepted V88.
+- Offline gates pass: runtime/package `9/9`, guarded-writer binding `7/7`, and
+  execution wrapper/launcher `7/7`. No physical execution started and no device
+  was accessed.
+- The exact guarded launcher is
+  `../y2-rbox-toolchains/Launch Y2 V99 Guarded Flash.command`. It requires two
+  confirmations, exact package/wrapper hashes, the known Y2 CID and geometry,
+  extracted-payload rehash, PRELOADER-last order, no whole-user erase, and no
+  protected auxiliary reset.
+- Deferred scope remains exactly: Wi-Fi, public update-safe installer, and
+  power-button hold/lock plus full-wheel unlock.
+
+# 2026-08-13 - V98 Installed; Now Playing Navigation Passes
+
+Status: V98 guarded flash passed; Rockbox route stable; boot presentation
+remains rejected and is parked while higher-priority physical testing continues
+
+- The guarded V98 flash completed with `STEP:DONE`, `PROGRESS:100`, and
+  `Flash complete!`. Partition-table verification passed, protected auxiliary
+  resets remained suppressed, and PRELOADER was skipped because boot1 already
+  matched.
+- No-button boot reached the stable Rockbox root UI. The initial black delay
+  and a black/glitched animation restart remain, so active-register item 1 is
+  not accepted and is parked for a later presentation repair.
+- Playback started successfully from Files. From Now Playing, one short press
+  of the Y2's single physical Back/Menu button returned directly to the
+  Rockbox root UI; a long press returned deliberately to the prior Files album
+  list. This physically passes item 11. There is no separate physical Back and
+  Menu key on the Y2, so a second long-Menu context-menu path is not a distinct
+  hardware acceptance requirement.
+- One short power-button press put the display fully to sleep while music
+  continued without interruption. This passes item 10's sleep/playback half;
+  a short Centre press then woke directly back to Now Playing in just under
+  one second without visible navigation or select-through. Item 10 passes
+  functionally; faster wake remains optional polish for a later build.
+- Short Volume Up and Volume Down both changed volume normally without
+  skipping the track. This passes item 13's option-off/baseline behavior; the
+  optional enabled long-press previous/next gesture remains to be tested.
+- The `Volume Long-Press Track Skip` setting was not visible in the installed
+  Settings menu, blocking item 13's enabled-path test. Move it into Playback
+  Settings in the next build.
+- FM Radio incorrectly opened Android Bluetooth Settings. The V98 SD marker
+  contains no `FMRadio:` or `ExternalAppsManager:` record for this attempt,
+  proving that the visible selection did not reach the dedicated FM JNI/Java
+  bridge. The bridge also contains an unsafe broad-package fallback to
+  `com.innioasis.y1`. Repair the menu dispatch/index path, remove that fallback,
+  and fail explicitly unless a verified FM activity resolves. Item 16 fails
+  V98.
+- Bluetooth Settings produced a screen glitch and no usable settings screen.
+  The SD marker proves Android resolved and started
+  `com.android.settings.Settings$BluetoothSettingsActivity`; Rockbox paused,
+  stopped, and then resumed about 3.3 seconds later. Item 7 therefore fails at
+  external-activity ownership/handoff, not intent resolution, and needs a
+  corrected handoff before pairing/A2DP can be tested.
+- Wheel vibration intensity failed its true-off gate: the `0 ms` choice was
+  accepted and returned to Settings, but scrolling the wheel immediately
+  afterward still vibrated. The marker records the preview as index `0`, base
+  `0 ms`, total `0 ms`, and contains no later Rockbox haptic request. The
+  remaining buzz is therefore from a second/system input-feedback source, not
+  Rockbox's instrumented vibrator call. Item 6 must suppress that source when
+  off, cancel pending vibration, and persist the value before non-zero
+  separation is retested.
+- Remove the duplicate visible `Restart Rockbox` menu entry in the next build,
+  retaining restart only in the intended root System page.
+- The Time & Date page opened normally and allowed editing, but its baseline
+  value was stale at `10:45:42` on `3 January 2022`. Item 5 remains under test:
+  save, live advance, sleep, full-power-off, and both-route persistence are not
+  yet qualified.
+- Attempting to save `13 August 2026` at approximately `11:57` failed with
+  `Time/date not saved, check debug log`. Rockbox returned to the editor and
+  restored the stale default rather than retaining the input. The SD marker
+  proves the native bridge and Java service received the exact request
+  `20260813.115736`, then Android reported `SET_TIME` permission denied. Item 5
+  fails at Android privilege/clock-write ownership; later persistence tests are
+  blocked until this is repaired.
+- During the database-initialization restart, the operator again described the
+  V98 boot sequence as broken. Before building the next physical-test image,
+  item 1 must explicitly address the delayed first visible frame, unreliable
+  initial power-on response, black/glitched interruption, animation restart,
+  and direct smooth handoff to the selected UI. Do not carry V98's boot path
+  unchanged into the next test build.
+- Final boot acceptance specified during V98 testing: the first power-on state
+  must immediately produce one haptic confirmation and show the normal-brightness
+  animation, eliminating the long apparently-dead delay. On a no-button boot,
+  the animation may continue while Android/Rockbox starts; a second haptic must
+  announce Rockbox readiness, followed directly by the Rockbox title page and
+  root UI. On a held-volume boot, the same first haptic and immediate animation
+  apply; the second haptic tells the operator to release Power and the held
+  volume button, then the animation must hand directly to Stock (Volume Up) or
+  Boot Settings (Volume Down). No static or dim logo, black interval, animation
+  restart, or intermediate artifact is acceptable on any route.
+- A later cold Volume-Up test confirms the failure is present on the Stock
+  route as well: approximately ten seconds of an entirely lifeless black screen
+  with no backlight, animation, or haptic while Power and Volume Up are held.
+  Volume Up ultimately routes correctly to Stock's language-selection screen,
+  and selecting a language reaches a stable Stock root UI, but the user cannot
+  tell that power-on or button capture has occurred. The immediate first haptic
+  and animation are functional requirements, not presentation polish.
+- Cold Volume-Down testing confirmed the same defect across the final route,
+  with approximately sixteen seconds of no visible or tactile sign of life
+  while Power and Volume Down were held. Boot Settings ultimately appeared
+  cleanly, so fixed Volume-Down routing passes. The operator confirms the
+  apparently-dead startup interval occurs across all power-ups; route-dependent
+  timing must not obscure the universal immediate-feedback requirement.
+- The V98 Boot Settings UI appeared cleanly and contains only the title `Boot
+  Settings`, subheading `Normal Boot`, two choices (`Rockbox` selected and `Y2
+  Stock` unselected), and `Save & restart`. It does not expose Volume Up or
+  Volume Down as editable mappings; those remain fixed route/safety behavior.
+- Selecting `Y2 Stock` moved the selection indicator cleanly. One press of
+  `Save & restart` then paused for approximately four seconds before the screen
+  went black and reboot began. With no button held, the Y2 reached the Stock
+  root UI, physically proving that the saved Normal Boot choice was written and
+  consumed. Storage-changed popups appeared over Stock after the restart; item
+  4 remains open. The foreground popup is `Media Scan`, with an instruction to
+  press Menu so scanning can continue in the background. Behind it is `Storage
+  has changed. Would you like to rescan?` with `Yes` and `No`. These are Stock
+  media-management UI; suppression must remain Rockbox-route-specific and must
+  not disable required Stock scanning.
+- Theme qualification progressed on V98. All expected theme files were visible:
+  `iClassic`, `iClassic-MOD`, `MacClassic`, `MacClassic-Dark`, `OneBitMono`,
+  `PodOne`, and `SNAZZ3`. `MacClassic-Dark` applied without leaving the browser,
+  remained active after Back navigation, survived a clean Rockbox restart, and
+  survived a complete shutdown/cold no-button boot to the Rockbox root UI.
+  After that cold boot, Files still contained the existing music folders and
+  tracks. Item 9 therefore passes for theme installation, restart/cold-boot
+  persistence, and preservation of existing music and configuration.
+- V98 USB testing passed the first-connect and controlled-disable path on the
+  Rockbox route. Connecting the powered-on Y2 opened the USB Storage screen on
+  the first insertion. Enabling storage exposed both internal `NO NAME`
+  (5.9 GB, File-CD Gadget) and external `SD_CARD` (127.9 GB) to macOS. After
+  both volumes were safely unmounted while the cable remained connected,
+  selecting `Turn off USB storage` showed the intentional black Rockbox
+  `rebuilding storage...` screen for a few seconds, then returned cleanly to
+  the Rockbox root UI.
+- V98 fails the final Rockbox-route cable-unplug gate. After controlled USB
+  disable had already returned to the Rockbox root, unplugging the cable raised
+  the Android dialog `Unfortunately, Y1 has stopped`. Rockbox remained drawn
+  and usable behind the dialog; pressing `OK` dismissed it and left the device
+  at the Rockbox root. Item 3 therefore remains failed: diagnose and prevent
+  the stock Y1 process crash during USB disconnect without destabilizing
+  Rockbox or required media/storage services.
+- The failure is sequence-specific. Reconnecting from the stable Rockbox root
+  again opened USB Storage on the first insertion. Unplugging directly from
+  that screen without enabling mass storage returned to the Rockbox root after
+  about one second with no dialog. Diagnose the Y1 crash specifically after a
+  prior enable, macOS unmount, Rockbox disable/rebuild, and cable disconnect.
+- Stock-route USB fails its first-insertion gate on V98. With the stable Stock
+  root visible after a cold Volume-Up boot, connecting USB caused charging but
+  did not open the USB Storage screen or otherwise change the UI. Item 2 is
+  therefore only passed for Rockbox, and item 3 remains open on Stock from the
+  initial cable-detection/activity-launch stage. After unplugging, waiting five
+  seconds, and reconnecting, the USB Storage screen appeared immediately on the
+  second insertion. This is a Stock first-connect race/state-initialization
+  defect, not missing USB mass-storage capability.
+- On that second Stock insertion, enabling USB storage successfully exported
+  both internal `NO NAME` (5.9 GB) and external `SD_CARD` (127.9 GB) to macOS.
+  After both were safely unmounted, one press of `Turn off USB storage` disabled
+  export and changed the button back to `Turn on USB storage`, while correctly
+  remaining on Stock's USB Storage page. During this Stock session, audible
+  selection beeps unexpectedly began occurring while scrolling and pressing
+  buttons, and persisted throughout later Stock navigation until shutdown.
+  Preserve this unwanted feedback regression for diagnosis alongside the
+  haptic/input settings work.
+- Unplugging after that Stock enable/unmount/disable sequence returned cleanly
+  to the Stock root UI with no crash popup. The Stock USB lifecycle therefore
+  passes after its second insertion; only first-insertion launch remains failed.
+- PictureFlow video evidence (`IMG_3057.MOV`, 19.43 seconds) and photo evidence
+  (`IMG_3056.JPG`) show one persistent corrupt carousel object for album
+  `AVICII (01)`: a narrow column of random colored pixels with a rendered floor
+  reflection. It moves left/center/right as a real slide and remains visible
+  throughout the recording; it is not a temporary decode flash and does not
+  transform into the following album's valid cover.
+- The corrupt data is either `AVICII (01)`'s album-specific PFRAW or the shared
+  missing/unreadable-art `emptyslide.pfraw`; a device cache readback is required
+  to distinguish them. The bundled placeholder BMP is a healthy square grey
+  `?`, and V98 packages it. PictureFlow still uses cache version `4`, while
+  `read_pfraw()` trusts width, height, file length, and pixel reads without
+  validation; `create_empty_slide()` also ignores the placeholder decoder
+  result before saving. Either cache path can therefore admit malformed data.
+- Before the next physical build, bump/invalidate the PictureFlow cache for
+  the Y2 geometry, validate PFRAW header dimensions and exact file/payload
+  length, reject short reads, check placeholder BMP decode success, regenerate
+  invalid placeholders atomically, and render a clean in-memory fallback
+  rather than uninitialized pixels. Existing music/artwork must remain intact.
+- The video also confirms a separate runtime-cache defect: valid art can
+  disappear during fast carousel movement, the placeholder is rendered, and
+  the art returns after revisiting/settling on the album. PFRAW files are only
+  the persistent disk cache; PictureFlow keeps a smaller buflib RAM cache.
+  `surface()` explicitly returns `empty_slide_hid` for every nonresident slide
+  while the `PRIORITY_BUFFERING` thread reloads it. At Y2's 480x360 geometry,
+  scrolling can outrun this loader or evict visible-neighbor slides.
+- Next-build PictureFlow work must pin the center and complete visible window,
+  load the new center synchronously before committing the carousel step,
+  prefetch in scroll direction, coalesce stale wake requests, and retain the
+  last valid cover until its replacement is ready. The clean `?` placeholder
+  should be reserved for confirmed missing/bad art, never an ordinary RAM miss.
+- Item 18's launcher bookkeeping fix also passed physically: the guarded
+  launcher exited cleanly after the successful flash.
+- Items 12, 15, and 17 remain explicitly deferred.
+
+Record: `00_project_docs/Y2_SESSION_HANDOFF_20260806_PROTECTED_READBACK.md`
+
+# 2026-08-10 - V98 Focused Boot-Presentation Repair Passes Offline Gates
+
+Status: focused V98 candidate, guarded writer, and execution wrapper are ready;
+no V98 device access; Y2 remains fully off and disconnected
+
+- Diagnosed the V97 visual failure to four owners: LK enabled the backlight
+  while the normal logo slots were black; the Android route overlay appeared
+  only after decoding began; it hid on Rockbox's first framebuffer update;
+  and native Rockbox rendered an intermediate boot title.
+- V98 suppresses both early LK backlight-enable calls, begins the Rockbox
+  route before Android boot completion, decodes all 39 animation frames before
+  showing the overlay, keeps that overlay through native startup, and removes
+  it only after the root menu has actually drawn. Android Rockbox boot-title
+  rendering is suppressed.
+- The APK SHA-256 is
+  `ADCE6DC18BFF0B288BE76012D6E5823111971A0D8DE8458C7C68D175DEE761C7`;
+  the system image SHA-256 is
+  `27248737C177634C132B02E8ED46045D9A3CABA9459687379C184316F6FF171E`.
+- The deterministic full package is `362,338,595` bytes with SHA-256
+  `32500A9CAA3F86FBB02B68388F8CD3A20186EF8CDD5D4A0B6ED4B50D5D1C7237`.
+  Relative to accepted V88, only `lk.bin`, `boot.img`, `recovery.img`,
+  `logo.bin`, and `system.img` differ. Both boot/recovery kernels remain exact.
+- Focused source/package validation passed `9/9`; guarded-writer binding
+  validation passed `9/9`; execution-wrapper validation passed `10/10`.
+- The guarded plan remains the exact 12-entry, PRELOADER-last,
+  exact-CID/geometry path with no whole-user erase and no protected auxiliary
+  reset. The ordinary InnioasisUpdater remains forbidden.
+- No real writer, updater, or physical device access occurred. The Y2 is fully
+  off and disconnected. Physical execution requires the exact guarded V98
+  launcher and explicit confirmation at each prompt.
+
+Record: `00_project_docs/Y2_V98_BOOT_PRESENTATION_BUILD_AND_TEST.md`
+
+# 2026-08-10 - V97 Guarded Flash Passed; No-Button Boot Visual Gate Failed
+
+Status: V97 installed successfully; Rockbox root UI reached; boot presentation
+rejected and physical sequence paused
+
+- The exact V97 guarded writer completed with `STEP:DONE`, `PROGRESS:100`, and
+  `Flash complete!`. All 12 planned entries completed in order; MBR/EBR
+  readback passed and PRELOADER was skipped because boot1 already matched.
+- No whole-USER erase or `PROTECT_F`, `PROTECT_S`, `SECCFG`, or `EXPDB`
+  auxiliary reset occurred.
+- The first no-button cold boot reached the Rockbox root UI and stopped there
+  stably.
+- The observed visual sequence was: lit black screen for several seconds;
+  SPYCE spinning animation; animation dimmed; brief black screen; static SPYCE
+  logo; Rockbox title screen; Rockbox root UI.
+- This fails the required direct normal-brightness animation-to-UI handoff.
+  V97 did not remove the initial lit-black interval, dimming, black transition,
+  static-logo reappearance, or intermediate Rockbox title.
+- Do not advance to the remaining V97 physical checklist as though this gate
+  passed. Diagnose and build a focused presentation repair first, or obtain an
+  explicit decision to continue gathering unrelated V97 evidence despite the
+  known failure.
+
+Record: `00_project_docs/Y2_V97_INTEGRATED_FIXES_BUILD_AND_TEST.md`
+
+# 2026-08-07 - V97 Integrated Candidate and Guarded Path Pass Offline Gates
+
+Status: items 12 (power lock/wheel unlock), 15 (Wi-Fi), and 17 (public
+update-safe installer) deferred; V97 built for the remaining active work; no
+V97 device action
+
+- Built Android/Rockbox identity `97` / `1.0-v97` with candidate repairs for
+  continuous route animation, first-connect Stock USB UI, direct Now Playing
+  root navigation, optional volume long-press track skip, and FM component
+  probing. Retained time/date, haptics, Bluetooth/A2DP, PictureFlow, themes,
+  route suppression, and Boot Settings work for current-build qualification.
+- Replaced the two normal MTK static-logo slots with black frames while
+  preserving charging/error slots, and added a 39-frame 20-fps Android
+  continuation overlay until Rockbox, Boot Settings, or Stock is visible.
+  This is visually blank before animation, not yet proof that LCD backlight is
+  physically disabled during that interval.
+- Closed the animation-loader lifecycle race so a completed Stock handoff
+  cannot accept or retain frames after the overlay service is destroyed.
+- Binary validation passed `14/14`. APK SHA-256:
+  `C3075ABC3DD1706CC507860E4DD8B75B0D47BC75A17108AA5ACB1452DCDC14A5`.
+  System image SHA-256:
+  `F9E374E029F9C226628152EC8F67AB1C25162D3FA2F328D72C7D32525BBF915E`.
+- Deterministic package validation passed `13/13`. The package is
+  `362,336,606` bytes with SHA-256
+  `76519EF0042369589481B8A031AD45A843A54F6C0CBF7BAEC0A54755EDD6E50B`.
+  Relative to accepted V88, only `logo.bin` and `system.img` differ.
+- Bound V97 to the exact proven V88 single-process guarded writer. The binding
+  passed `9/9`; the execution wrapper and launcher passed `10/10`. The
+  launcher now uses `flash_status`, avoiding zsh's read-only `status` name.
+- The writer remains 12-partition, PRELOADER-last, exact-device-identity
+  guarded, with complete extracted-payload rehash, no whole-USER erase, and
+  no `PROTECT_F`, `PROTECT_S`, `SECCFG`, or `EXPDB` auxiliary resets.
+- Power lock/full-wheel unlock is deferred to future development; the known
+  Android app event path does not deliver the power key.
+- No updater or launcher was opened, no physical writer ran, and no Y2 was
+  accessed during V97 work. Separate physical approval is still required.
+
+Record: `00_project_docs/Y2_V97_INTEGRATED_FIXES_BUILD_AND_TEST.md`
+
+# 2026-08-07 - V96 Physical Flash and Save-Readiness Gate Pass
+
+Status: V96 installed by the guarded 12-partition writer; targeted save and
+route tests pass; one first-connect USB anomaly and boot-visual defects remain
+
+- Guarded flashing reached `STEP:DONE`, `PROGRESS:100`, and `Flash complete!`.
+  The exact package was written in the required order with PRELOADER last; the
+  preloader write was safely skipped because boot1 already matched.
+- A no-button cold boot reached the root Rockbox UI. Volume Down reached Boot
+  Settings. The V96 readiness gate exposed `Save & Restart` at approximately
+  27.3 seconds uptime.
+- Pressing Save submitted request `264656`, received the exact confirmed
+  Rockbox acknowledgement about 1.7 seconds later, rebooted automatically, and
+  returned to the saved no-button Rockbox route.
+- Volume Up reached Stock. Its first post-flash setup required language
+  selection, then reached the rooted Stock UI. A later no-button cold boot
+  again reached Rockbox.
+- The first powered-on Stock USB insertion configured `mass_storage,adb` and
+  root ADB but did not open the USB-storage screen. After unplug/reconnect, the
+  screen appeared; enabling storage mounted both the 5.9 GB internal FAT32
+  volume and 127.9 GB SD card read/write on macOS. Both were safely ejected,
+  storage-off remounted media, and unplug returned cleanly to Stock.
+- Boot presentation is not accepted: remove the static logo before animation,
+  the dim logo after animation, and the transient black/upper-menu artifact.
+  The next build must animate at normal brightness directly into either UI.
+
+Record: `00_project_docs/Y2_SESSION_HANDOFF_20260806_PROTECTED_READBACK.md`
+
+# 2026-08-06 - V96 Execution Wrapper and Launcher Pass Offline Gate
+
+Status: execution-capable tooling passes 10/10 offline checks; physical
+execution never started; Y2 remains off and disconnected
+
+- Added the V96 guarded execution wrapper with SHA-256
+  `F79DF24647894627D17FB20432ACDE4EB7A4BB124CA1691F1734F0A48BD9D09F`.
+- Added the launcher with SHA-256
+  `06FDF62C5118443DA2FBBAC304B00DE2FC22BD19B3AE076388CE747468842677`.
+- The wrapper pins the passed offline binding, V96 package, and exact member
+  manifest. It requires the exact approval token, revalidates the full safe
+  plan, then delegates only to the proven single-process writer.
+- Missing/wrong tokens and a drifted plan rejected before delegation. The
+  accepted-path test used a counter-only mock; the real writer was not called.
+- The launcher pins wrapper/package hashes, checks for competing processes and
+  pre-attached MediaTek USB, runs offline preflight first, warns about all 12
+  overwritten partitions, and requires two confirmations.
+- Ran the launcher through offline preflight with an automatic `N`; it stopped
+  before execution and reported no device access.
+
+Report: `build-intermediates/y2-v96-execution-wrapper/offline-preflight.json`
+
+# 2026-08-06 - V96 Guarded Writer Binding Passes Offline Gate
+
+Status: exact offline binding passes 10/10; execution disabled; no launcher,
+updater, writer process, MediaTek USB device, or device action
+
+- Reused the proven V88 Gate C single-process writer source by exact SHA-256
+  `7AB27A426F8755090CE5AC2A024ECB2CD0198F855A52B54F95646C2550CB2486`.
+- Bound it to V96 package SHA-256
+  `15F818151760486F0FD80D551806334063BEF733370B28A74C39E472897CAD6B`
+  and an exact 15-member manifest.
+- Repeated signed-app offline preflight twice with identical output.
+- Simulated the exact Y2 BROM/LEGACY/eMMC strategy, 12 writes with PRELOADER
+  last, full extracted-image rehash, no whole-USER erase, and direct
+  single-process MTK core.
+- Verified the installed worker's original reset list remains exactly
+  `PROTECT_F`, `PROTECT_S`, `SECCFG`, and `EXPDB`, then suppresses all four.
+- Passed fail-closed tests for wrong package hash/path, unarmed strategy,
+  changed order, wrong CID, reset-set drift, and extracted-payload tampering.
+- The binding SHA-256 is
+  `35CD3B93E016EA57AD8D5668A7B7DCCFEC84238F237EEC90C4FC6F3417494176`.
+  It accepts only `--offline`; execution is disabled and no launcher exists.
+
+Report: `build-intermediates/y2-v96-guarded-writer/offline-preflight.json`
+
+# 2026-08-06 - V96 Full Package Reproduces and Passes Offline Gate
+
+Status: complete offline package built twice identically; 12/12 package checks
+pass; no updater, writer, connection, or device action
+
+- Built `build-intermediates/y2-v96-save-readiness-innioasis-full.zip` twice
+  in the locked legacy container with identical output.
+- Package size: `362,343,223` bytes. SHA-256:
+  `15F818151760486F0FD80D551806334063BEF733370B28A74C39E472897CAD6B`.
+- Verified 15 unique CRC-valid members and the exact complete 12-partition
+  stock selection.
+- Verified only `system.img` differs from the physically accepted V88 base;
+  every non-system firmware image and the scatter remain exact.
+- Verified the packaged system image equals the already-passed V96 image and
+  the manifest pins the V96 APK, broker, system, and every firmware-image hash.
+- Package metadata explicitly marks it offline-only, forbids the ordinary
+  InnioasisUpdater, and requires the guarded single-process writer plus
+  separate approval.
+- The Y2 remains off and unplugged with V95 installed and the microSD inside.
+
+Record: `00_project_docs/Y2_V96_SAVE_READINESS_SOURCE_AND_TEST.md`
+
+# 2026-08-06 - V96 APK and System Image Pass Binary Gate
+
+Status: locked offline build completed; 10/10 focused source/binary checks
+pass; no full firmware package and no device action
+
+- Built the V96 APK at exact Android identity `org.rockbox`, version code
+  `96`, version name `1.0-v96`, retaining native `480x360` geometry.
+- APK SHA-256:
+  `1864BC54F679E2E85381BF7D027D1BA22DF854690A6A4518ABEC310626DB9FFB`
+  (`9,929,293` bytes).
+- Built the V96 sparse system image with SHA-256
+  `64988D9A18713D06E639DF6A68674F0827CBD82E4B242E9455A6BD87C82D5FF4`
+  (`522,156,388` bytes).
+- Verified the system-extracted APK, `libmisc.so`, `librockbox.so`, and V96
+  broker byte-for-byte against their build inputs.
+- Verified the compiled readiness strings, exact manifest identity, file
+  modes, SELinux labels, all five `e2fsck` passes, valid Android sparse form,
+  and absence of incompatible FILL chunks.
+- Re-ran the gate inside the locked legacy container and on macOS; both pass
+  10/10. The broker remains exactly
+  `AB757062D1C79F00A3E5B8ABA33CE09ED954971E508BDD9A24D62C46CA736A17`.
+- The Y2 remains off and unplugged with V95 installed and the microSD inside.
+  No full firmware package, updater, device connection, or physical write was
+  made.
+
+Record: `00_project_docs/Y2_V96_SAVE_READINESS_SOURCE_AND_TEST.md`
+
+# 2026-08-06 - V96 Save-Readiness Source Repair Passes Focused Gate
+
+Status: V95 delay diagnosed; minimal V96 source implemented; 9/9 focused
+offline checks pass; no binary built and no device action occurred
+
+- Proved the V95 app entered its provider insertion at roughly `134.5 s`
+  uptime and returned only at `243.8 s`, leaving `Saving...` disabled for
+  approximately 109 seconds before response polling could start.
+- Proved request `134508` then reached root receive, exact map verification,
+  matching acknowledgement, and the root `reboot` command. The writer and
+  reboot contract are not the failed component.
+- Added a V96 current-boot readiness property published only after the real
+  provider query succeeds and exact property readback matches.
+- Boot Settings now displays disabled `Finishing startup...` until the
+  readiness boot ID matches, without restoring the old `sys.boot_completed`
+  launch gate.
+- Normalizing the readiness-only broker delta produces the accepted V87
+  broker exactly; Rockbox and Stock write/readback/ack/reboot behavior passes.
+- Focused validation passes 9/9. Broker SHA-256:
+  `AB757062D1C79F00A3E5B8ABA33CE09ED954971E508BDD9A24D62C46CA736A17`.
+- The Y2 remains off and unplugged with the microSD installed. V95 remains on
+  the device. No APK, system image, firmware ZIP, or physical write was made.
+
+Record: `00_project_docs/Y2_V96_SAVE_READINESS_SOURCE_AND_TEST.md`
+
+# 2026-08-06 - V95 Protected-Range Readback Closed Gate 0 Without Writing
+
+Status: complete read-only evidence proves live protected data is intact; the
+older recovery write is canceled; controlled V95 boot passed; Y2 is off with
+microSD installed
+
+- The original Gate B recovery failed closed on the stock-era Android-head
+  sentinel, before any protected-range read or write.
+- Added and fully negative-tested a V95-aware Android sentinel: 16 immutable
+  ext4 identity fields must match V95 and the exact live 64-KiB head must remain
+  unchanged. The three-range allowlist and single write call stayed unchanged.
+- The second recovery attempt passed device identity and all sentinels, then
+  failed closed because live `PROTECT_F` was neither the backup nor zero. It
+  performed no write.
+- Built a separate read-only diagnostic with zero write, erase, format, or
+  reset calls and preserved all three live ranges privately under
+  `local-inputs/device-recovery/20260806-145410-protected-range-diagnostic/`.
+- Proved `PROTECT_F` and `PROTECT_S` retain exact filesystem identities and the
+  same file/block counts and pre-existing check profile as the pinned backup.
+  Their deltas are only 4,679 and 352 bytes respectively.
+- Proved `EXPDB` differs from the backup in only two adjacent 4-KiB blocks.
+- Confirmed MBR, EBR1, EBR2, SECCFG, the pre-protected boundary, and V95
+  Android identity all pass.
+- Closed Gate 0 without a restore: overwriting the current coherent live data
+  with the older backup would be destructive. Gate 1 remains open because the
+  unguarded updater still scheduled unsafe cleanup and must never be reused.
+- Performed one controlled no-button V95 boot after Gate 0. Rockbox reached a
+  clean, stable root UI; build 95, the healthy 20-second milestone, and exact
+  480x360 geometry were confirmed in the returned marker.
+- Copied the root marker and snapshot byte-for-byte into
+  `local-inputs/device-recovery/20260806-v95-post-protected-readback-baseline-boot/`,
+  verified hashes `7F4AFD...DDB8` and `7C4E7B...8395`, safely ejected the card,
+  and reinstalled it in the powered-off Y2.
+
+Handoff:
+`00_project_docs/Y2_SESSION_HANDOFF_20260806_PROTECTED_READBACK.md`
+
+# 2026-08-05 - Mac Gate B Passed; Gate C Safe Preflight Started
+
+Status: exact protected ranges restored and fully read back; complete stock
+regression passed; no Gate C device write started
+
+- Restored only `PROTECT_F`, `PROTECT_S`, and `EXPDB` from their private
+  pre-flash backups, 30 MiB total, with exact full-range readback hashes.
+- Confirmed MBR, EBR1, EBR2, SECCFG, the Android head, and boundary sentinels
+  were unchanged by recovery.
+- Cold-booted official stock and physically passed the language/root UI,
+  controls, microSD, playback, USB read, sleep/wake, power-off, and reboot
+  checks.
+- Re-verified the immutable V88 profile and packages offline: canonical
+  Windows ZIP `40636D...E4DE`; Mac ROM `C315B4...558E`.
+- Retired the old guarded UI launcher from all future physical use because its
+  fresh writer child did not inherit the guard. Gate C preparation is limited
+  to a direct, fail-closed, single-process path before any further device
+  write.
+- Added and repeatedly verified that direct Gate C path. It pins the immutable
+  V88 ROM, signed writer code and device profile, rehashes extracted images
+  before connection, permits exactly 12 partition targets, keeps PRELOADER
+  last, and validates then suppresses the exact four auxiliary resets.
+- Gate C offline report:
+  `build-intermediates/y2-v88-gate-c/offline-preflight.json`.
+- Initial both-volume connections failed to handshake; Volume Up alone reached
+  the exact Y2 through normal Preloader, and the original BROM-only guard
+  stopped before any erase or write. Its private log is preserved.
+- Strengthened the guard to accept BROM or normal Preloader only with exact
+  hardware code, LEGACY loader, eMMC type, USER/BOOT geometry, and CID.
+  Repeated offline output, both-mode simulations, and wrong-CID rejection pass.
+
+Gate record: `00_project_docs/Y2_MAC_STOCK_RECOVERY_GATE_20260804.md`
+
+# 2026-08-05 - Gate B Stock Write Completed; Child Guard Bypassed
+
+Status: first boot blocked; stock images completed, but the spawned child ran
+the four runtime resets and three backed-up ranges require restoration
+
+- The locked official-stock run completed all 12 images, sample verification,
+  MBR/EBR verification, and final PRELOADER write.
+- The physical run exposed that the qualified launcher's monkey patches applied
+  only in the UI process; the spawned hardware child ran the original
+  `PROTECT_F`, `PROTECT_S`, `SECCFG`, and `EXPDB` cleanup.
+- Kept the Y2 from booting and captured a complete calibrated post-flash
+  readback before first boot.
+- Proved `PROTECT_F`, `PROTECT_S`, and `EXPDB` are now all zero; `SECCFG` is
+  byte-identical to the pre-flash capture.
+- Preserved the complete stock-flash log and post-flash readback privately.
+- Created a standalone recovery with an exact three-range allowlist, one direct
+  write call, no format/erase or updater worker, resumable zero/exact-state
+  checks, BROM/MT6582/LEGACY/eMMC/CID pinning, sentinels, and full readback
+  verification.
+- Reproduced its offline result twice: three writes, 30 MiB total, zero
+  formats, zero erases, zero other partitions, and no device access.
+- Removed disposable Python caches created inside the app resources, restored
+  strict signed-bundle verification, and added `-B` to Read Test.
+
+Handoff:
+`00_project_docs/Y2_MAC_GATE_B_GUARD_BYPASS_RECOVERY_HANDOFF_20260805_1035.md`
+
+# 2026-08-05 - Mac Gate B Offline Preflight Passed
+
+Status: qualified stock launcher produces exactly 12 approved writes and zero
+auxiliary resets; physical restore remains unstarted and requires explicit
+approval
+
+- Added a separate fail-closed launcher around the installed, signed
+  InnioasisUpdater 1.1.7 without modifying the application.
+- Pinned the exact stock package and scatter, all completed Gate A evidence,
+  the `0xB80000` calibration, MT6582 LEGACY/BROM/eMMC profile, every calibrated
+  USER start, exact 12-entry order, and PRELOADER last in EMMC_BOOT_1.
+- Suppressed only the exact four known protected/runtime reset operations and
+  required their original set to match before returning an empty reset list.
+- Passed negative tests for wrong package, unarmed worker, old address mapping,
+  changed order, and changed MTK profile.
+- Repeated the complete offline preflight twice; normalized reports were
+  byte-identical, and neither run accessed a device.
+- Physical Gate B has not started. Its official-stock restore remains a
+  separate destructive action requiring explicit informed approval.
+
+Report: `build-intermediates/y2-stock-recovery/gate-b-preflight/preflight.md`
+
+Handoff: `00_project_docs/Y2_MAC_GATE_B_PREFLIGHT_PASS_HANDOFF_20260805_0942.md`
+
+# 2026-08-05 - Mac Gate B Offline Preflight Blocked Protected Resets
+
+Status: physical stock restore blocked before device connection; installed
+updater adds four unapproved runtime resets outside its correct visible plan
+
+- Reverified the locked official stock source, Windows output, Mac ROM,
+  independent member hashes, CRCs, partition fit, and provenance.
+- Loaded the installed InnioasisUpdater 1.1.7 worker and derived its final
+  macOS LEGACY plan without a device.
+- The visible plan is exactly the expected 12 entries, retains every payload,
+  disables whole-user formatting, and places PRELOADER last in EMMC_BOOT_1.
+- Found a hidden pre-write runtime-cleanup path caused by `safe_full_flash`.
+  It schedules `PROTECT_F`, `PROTECT_S`, `SECCFG`, and `EXPDB` for formatting
+  or fallback zero-fill before the 12 package writes.
+- The calibrated readback proves both protected partitions contain nonzero
+  device-unique data: 15,963 bytes in `PROTECT_F` and 11,305 bytes in
+  `PROTECT_S`.
+- Repeated the offline preflight unchanged and reproduced the exact blocker.
+- Both attempts accessed no device and exited with
+  `blocked-protected-runtime-reset`.
+
+Report: `build-intermediates/y2-stock-recovery/gate-b-preflight/preflight.md`
+
+Handoff: `00_project_docs/Y2_MAC_GATE_B_BLOCKER_HANDOFF_20260805_0931.md`
+
+# 2026-08-05 - Mac Physical Readback Gate A Passed
+
+Status: calibrated Mac readback and repeated BROM detection passed; first
+official-stock Mac restore remains unstarted and requires explicit approval
+
+- Completed the corrected InnioasisUpdater 1.1.7 read-only flow on the Y2.
+- Derived physical EMMC_USER bias `0xB80000` live from unique `MBR`, `EBR1`,
+  `SEC_RO`, and `EBR2` anchors.
+- Confirmed the updater's existing `linear_start_addr - 0x880000` mapping is
+  exactly equivalent and required zero partition adjustment.
+- Completed all nine configured dumps and 15 calibrated covered-partition
+  records with no write, flash, erase, format, or unlock operation.
+- Independently verified every manifest hash, both known boot hashes, and eight
+  exact V88 payload anchors.
+- Preserved the private completed session under
+  `local-inputs/device-recovery/20260805-085000-mac-calibrated-readback/`.
+- Marked Physical Gate A passed. Gates B and C remain pending.
+
+Handoff: `00_project_docs/Y2_MAC_GATE_A_HANDOFF_20260805_0857.md`
+
+# 2026-08-04 - Mac Stock Recovery Made Gate 0
+
+Status: locked official-stock Mac recovery package passes offline verification;
+physical readback and repeated stock rollback still required
+
+- Added immutable `y2-stock-3-1-7-recovery` profile from the untouched official
+  `3.1.7-20260601` stock package.
+- Reconfirmed every required stock member against its hash manifest and two
+  independent extracts.
+- Generated the unchanged Windows recovery ZIP and deterministic Mac
+  `rom_y2.zip` from the same official source.
+- Reconciled the installed updater plan as nine firmware payloads plus `MBR`,
+  `EBR1`, and `EBR2`, for 12 downloads with preloader last.
+- Added an offline verifier and a physical readback/rollback checklist.
+- Blocked V93 and later physical testing until stock restore is proved twice on
+  this Mac, with a V88 reinstall between restores.
+
+See: `00_project_docs/Y2_MAC_STOCK_RECOVERY_GATE_20260804.md`
+
+# 2026-08-04 - Mac-Hosted Cross-Platform Pipeline Established
+
+Status: V88 and V93 immutable profiles verify on the Mac; packaging is unified;
+no device write or release publication performed
+
+- Consolidated the exact V93 parent and Rockbox revisions into the Mac-local
+  `development/mac-cross-platform` branch.
+- Preserved stock recovery, V88/V90-V93 inputs, Git bundles, test evidence, and
+  a restorable pinned legacy Android build container locally.
+- Completed a Mac-hosted V93 source build and its 21/21 offline validation.
+- Added immutable profiles that separately identify untouched stock firmware,
+  the qualified V88 integration base, Rockbox source, and SPYCE integration.
+- Added one Mac shell entry point that copies the canonical firmware ZIP
+  unchanged for Windows and derives `rom_y2.zip` from that same ZIP for Mac.
+- Installed a weekly report-only upstream check. It cannot download firmware,
+  change profiles, build, or flash.
+- Kept V88 as the only physically accepted release firmware and V93 as an
+  offline-only candidate pending hardware testing.
+
+See: `00_project_docs/mac_support/Y2_CROSS_PLATFORM_DEVELOPMENT_ROADMAP_20260804.md`
+
+# 2026-08-01 - V93 Runtime Fixes Built Locally
+
+Status: local-only V93 physical-test candidate built; 21/21 focused offline
+checks pass; no device write, push, or release upload performed
+
+- Preserved V92R1 physical evidence showing working seeking and Bluetooth
+  pairing, but failed time saving, Bluetooth audio routing, and haptic setting
+  propagation.
+- Repaired the time setter's JNI lifetime/thread handling and added stage logs
+  from native entry through Android permission, request, and readback.
+- Added Android A2DP state detection, media-route restoration, active
+  `AudioTrack` refresh, and before/after route diagnostics.
+- Repaired haptic preview JNI usage, explicitly propagated the selected index,
+  and separated setting-preview markers from normal wheel markers.
+- Retained V92's seek, Centre/Menu, PictureFlow, boot, USB, theme, and Stock
+  behavior.
+- Built the complete 12-partition Innioasis package from the accepted V88
+  base. Only `system.img` differs.
+- Final package SHA-256:
+  `8AB054B19B9D2C3B9E4EE0E8A6C291EC7BA6DBF307C2E60B46B34EB2C3F810AF`.
+
+Next: flash and run the focused V93 physical gate, then return the microSD
+marker before any push or beta release.
+
+See: `00_project_docs/Y2_V93_RUNTIME_FIXES_BUILD_AND_TEST.md`
+
+# 2026-07-31 - V92 BROM Timeout Isolated; V92R1 Retry Prepared
+
+Status: first V92 attempt wrote nothing because USB/BROM detection timed out;
+rebuilt package and fresh-extraction V92R1 retry prepared locally
+
+- Confirmed SP Flash Tool loaded the scatter and all 12 ROM entries before
+  failing at `SearchUSBPortPool` with `S_TIMEOUT(1042)`.
+- Confirmed no format or download operation began.
+- Verified all 15 extracted members against the V92 ZIP byte-for-byte with
+  zero mismatches.
+- Confirmed V91 and V92 use identical transport-critical files and differ only
+  in the intended V92 `system.img`.
+- Rebuilt V92 from source and reran the focused validator: 21/21 checks passed.
+- The rebuilt ZIP reproduced at 417,691,031 bytes and SHA-256
+  `D9012A58A2E687F33C62DE36110CDEDC116F1A350AB98E6B3A64A4A97653A1C8`.
+- Prepared the byte-identical local test package
+  `y2-v92r1-runtime-repair-innioasis-full.zip`; its new filename forces a
+  fresh extraction directory and removes stale extraction as a retry variable.
+- V92R1 remains local and untested. No device write, push, or release upload
+  was performed.
+
+Handoff:
+`00_project_docs/Y2_V92_RUNTIME_REPAIR_BUILD_AND_TEST.md`
+
+# 2026-07-31 - V91 Native Packaging Failure Found; V92 Built
+
+Status: V91 physically rejected for all requested runtime controls; local-only
+V92 built and byte-for-byte reproduced; 21/21 offline checks passed; physical
+gate required
+
+- Found that V91 placed its repaired `librockbox.so` in the APK but left the
+  old V88 `/system/lib/librockbox.so` in the firmware image.
+- Confirmed Android 4.4 loads the separate system copy and that the V91/V92
+  APK native core did not match the native core in the preliminary system
+  image.
+- Rebuilt the V92 system-image path to install and read back the exact APK
+  `librockbox.so`, with mode 0644 and the system-file SELinux label.
+- Retained the one-shot Android time/date save, complete held-seek event
+  sequence, resolved Bluetooth launcher, and immediate haptic preview.
+- Mapped centre press in Now Playing to play/pause instead of the Rockbox root
+  menu; the dedicated Menu key now owns the WPS menu action.
+- Added Wireless Settings and main Settings as final Bluetooth fallbacks.
+- Expanded haptic test durations so off and non-zero choices are physically
+  distinguishable and logged.
+- Rebuilt and reproduced the V92 APK; SHA-256
+  `D9E43F64244F6A945B340939C02B6B397114F7585C394BC9B6EC2BDBC5DEA8F4`.
+- Rebuilt and reproduced the no-FILL V92 `system.img`; SHA-256
+  `EDFE4DF645FB814596DC23B8C975BB39A7747BCC8275026EF4C02DE33EFACC45`.
+- Built and reproduced the complete 12-partition updater package, 417,691,031
+  bytes; SHA-256
+  `D9012A58A2E687F33C62DE36110CDEDC116F1A350AB98E6B3A64A4A97653A1C8`.
+- Focused validation passed 21/21 checks, including exact APK/system native
+  core equality, filesystem checks, no sparse FILL chunks, exact package
+  membership, and a system-only delta from V88.
+- V92 is local only. No repository push, release upload, or device write was
+  performed.
+
+Handoff:
+`00_project_docs/Y2_V92_RUNTIME_REPAIR_BUILD_AND_TEST.md`
+
+# 2026-07-30 - V90 Evidence Preserved; V91 Runtime Repairs Built
+
+Status: V90 rejected for four runtime features; SD evidence preserved and
+ejected; local-only V91 built and reproduced; physical gate required
+
+- Copied eight V90 marker/snapshot files (564,894 bytes) into
+  `evidence/v90-physical-four-feature-failures-20260730`; all copied-file
+  SHA-256 hashes matched.
+- Ejected the SD media and confirmed it was offline before starting V91 work.
+- Found held key markers for Previous/Next but no time, Bluetooth, or haptic
+  handler markers.
+- Reworked Previous/Next into a complete press/repeat/release sequence so
+  Rockbox can distinguish short skip from held seek.
+- Reworked time/date to save exactly once after leaving the complete editor,
+  through the existing service instance, rather than when leaving each field.
+- Retained the resolved Bluetooth launcher and added a V91 native-core marker
+  to prove the new native bridge is the code actually running.
+- Corrected the haptic default choice, made durations deterministic, added
+  immediate setting preview, and added exact duration diagnostics.
+- Bumped APK version code to 91 to force native-library refresh.
+- Built and byte-for-byte reproduced the V91 APK:
   SHA-256
-  `58C7D205DFFD211F265515B840EC71A4283D126960D7E86D2632AA0A5361075B`.
-- Dedicated validation passed 21/21, the generic validator reports a valid Y2
-  package shape, and the APK, system image, and full ZIP reproduced
-  byte-for-byte.
-- Relative to V88, only `system.img` changes. V88 boot and recovery remain
-  exact.
+  `7A57607D2D7A8AF21EE31A2A3F2D7F17270593334A806523879CC5582EF18712`.
+- Built the no-FILL V91 `system.img`; SHA-256
+  `A3E40B19C45E656DB82D07E2EF5E8B753DF710513C06B18B89AE7FA44EF014DF`.
+- Built and byte-for-byte reproduced the complete 12-partition Innioasis
+  updater package, 417,690,659 bytes; SHA-256
+  `9638B76FC8F6796E9856C76CD295D1FEF4B25424B1CBAE647C9E175ED591511B`.
+- Focused offline validation passed 17/17 checks. The package differs from the
+  physically accepted V88 base only at `system.img`.
+- V91 is local only and requires the complete physical gate before any push or
+  beta release.
 
-Build/test handoff:
-`00_project_docs/Y2_V89_USB_DISPLAY_RESTORE_BUILD_AND_TEST.md`
+Handoff:
+`00_project_docs/Y2_V91_RUNTIME_FIXES_BUILD_AND_TEST.md`
 
-Evidence:
-`Progress logs/v88-persistent-display-scaling-20260729/evidence-summary.md`
+# 2026-07-30 - V90 Local Feature Candidate Built and Reproduced
+
+Status: local-only V90 full package built; 20/20 offline checks passed;
+physical flash and feature gate required
+
+- Kept the physically accepted V88 package as the exact firmware base and
+  changed only `system.img`.
+- Added Android `SET_TIME`/`AlarmManager` time and date saving with truthful
+  UI status and microSD diagnostics.
+- Added held Previous/Next seeking and stop-on-release while retaining normal
+  short track changes.
+- Added the Y2-specific PictureFlow centre-hold route to
+  `PictureFlow Main Menu` without changing short centre selection.
+- Replaced the silent Bluetooth Settings shell command with a JNI/Java
+  resolved-intent launcher, vendor component fallbacks, failure UI, and
+  detailed SD-card markers.
+- Expanded the physical gate to cover complete `.rockbox` theme installation
+  over USB Storage, theme loading, and restart persistence.
+- The first expanded validation run caught that the inherited packaging
+  wrapper had compiled but not packaged the new PictureFlow plugin. The wrapper
+  now injects only the freshly built plugin into the APK's nested resource ZIP.
+- The corrected APK, `system.img`, and complete updater ZIP reproduced
+  byte-for-byte across two full build cycles.
+- Final complete package:
+  `build-intermediates/y2-v90-time-seek-controls-innioasis-full.zip`,
+  366,777,802 bytes, SHA-256
+  `E83FAA7A18FDBB94E35141F7C8EF46E05E43B63832773001C16CAE6E1A78BA28`.
+- APK SHA-256:
+  `18AE2F0A4806F27A2D02F5BF4B50D5C5BFAAE253D44E5681A8CBF02368F83AA6`.
+- `system.img` SHA-256:
+  `72D311321E04F8E06F623FBC7405D926749C6BB431A5204838924AC3250931E1`.
+- V90 remains local and must not be pushed or released until the complete
+  physical checklist passes.
+
+Handoff:
+`00_project_docs/Y2_V90_TIME_DATE_AND_SEEK_CONTROLS_TEST.md`
 
 # 2026-07-29 - V88 Saved-Route Readback Physically Passed
 

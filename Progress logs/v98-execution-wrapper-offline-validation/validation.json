@@ -1,0 +1,203 @@
+{
+  "candidate": "V98 guarded execution wrapper and launcher",
+  "status": "offline-pass-explicit-physical-approval-required",
+  "passed": 10,
+  "total": 10,
+  "execution_capable": true,
+  "physical_execution_started": false,
+  "device_accessed": false,
+  "package_sha256": "32500a9caa3f86fbb02b68388f8cd3a20186ef8cdd5d4a0b6ed4b50d5d1c7237",
+  "binding_sha256": "e60725c3cbbac1a6a2b50a095cb570343afbe62cf20ec7fa2a12432b9e3f20aa",
+  "wrapper_sha256": "f2422bfcf8bc1d2d1515d565daf890d6f442c89e17c3d70e6ef961f6f25f3444",
+  "launcher_sha256": "9df9a7e4a2bf74906c04ddc4741c33eb367a751d86d5643ad1587529be5f34a7",
+  "offline_plan": {
+    "accepted_connection_modes": [
+      "BROM",
+      "PRELOADER"
+    ],
+    "auxiliary_resets": 0,
+    "binding": "y2-v98-boot-presentation",
+    "device_accessed": false,
+    "exact_emmc_identity_required": {
+      "boot1_size": 4194304,
+      "boot2_size": 4194304,
+      "cid": "4e58324d15010046e0f5444d42063522",
+      "user_size": 7818182656
+    },
+    "execution_enabled": false,
+    "execution_model": "single-process-direct-mtk-core",
+    "execution_wrapper": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox-toolchains/run_y2_v98_guarded_flash.py",
+    "execution_wrapper_mode": "offline-preflight-only",
+    "extracted_payload_rehash_before_connect": true,
+    "format_skippable_partitions": false,
+    "format_user_before_flash": false,
+    "next_authority_required": "separate explicit physical approval",
+    "package": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/build-intermediates/y2-v98-boot-presentation-innioasis-full.zip",
+    "package_manifest": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/config/y2-v98-guarded-writer-package-manifest.json",
+    "package_manifest_sha256": "01bc0b48c9db4a2b6b1e288214de00cff31ba19b08fc1ccea261efcee7b222a7",
+    "package_sha256": "32500a9caa3f86fbb02b68388f8cd3a20186ef8cdd5d4a0b6ed4b50d5d1c7237",
+    "physical_execution_started": false,
+    "preloader_target": "EMMC_BOOT_1-last",
+    "protected_range_overlaps": 0,
+    "scatter_sha256": "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e",
+    "signed_app_verified": true,
+    "source_writer": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox-toolchains/run_y2_v88_gate_c_flash.py",
+    "source_writer_sha256": "7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486",
+    "status": "offline-pass-explicit-physical-approval-required",
+    "user_target_ranges": [
+      {
+        "length": 524288,
+        "name": "MBR",
+        "start": 12058624
+      },
+      {
+        "length": 524288,
+        "name": "EBR1",
+        "start": 12582912
+      },
+      {
+        "length": 393216,
+        "name": "UBOOT",
+        "start": 42598400
+      },
+      {
+        "length": 16777216,
+        "name": "BOOTIMG",
+        "start": 42991616
+      },
+      {
+        "length": 16777216,
+        "name": "RECOVERY",
+        "start": 59768832
+      },
+      {
+        "length": 6291456,
+        "name": "SEC_RO",
+        "start": 76546048
+      },
+      {
+        "length": 3145728,
+        "name": "LOGO",
+        "start": 83361792
+      },
+      {
+        "length": 524288,
+        "name": "EBR2",
+        "start": 86507520
+      },
+      {
+        "length": 859832320,
+        "name": "ANDROID",
+        "start": 97517568
+      },
+      {
+        "length": 132120576,
+        "name": "CACHE",
+        "start": 957349888
+      },
+      {
+        "length": 838860800,
+        "name": "USRDATA",
+        "start": 1089470464
+      }
+    ],
+    "whole_user_erase": false,
+    "write_count": 12,
+    "write_order": [
+      "MBR",
+      "EBR1",
+      "UBOOT",
+      "BOOTIMG",
+      "RECOVERY",
+      "SEC_RO",
+      "LOGO",
+      "EBR2",
+      "ANDROID",
+      "CACHE",
+      "USRDATA",
+      "PRELOADER"
+    ]
+  },
+  "checks": {
+    "offline_binding_gate": {
+      "passed": true,
+      "detail": "{\n  \"status\": \"offline-pass-explicit-physical-approval-required\",\n  \"passed\": 9,\n  \"total\": 9,\n  \"package_sha256\": \"32500a9caa3f86fbb02b68388f8cd3a20186ef8cdd5d4a0b6ed4b50d5d1c7237\",\n  \"execution_enabled\": false,\n  \"device_accessed\": false\n}"
+    },
+    "execution_artifacts_hash_pinned": {
+      "passed": true,
+      "detail": {
+        "wrapper_sha256": "f2422bfcf8bc1d2d1515d565daf890d6f442c89e17c3d70e6ef961f6f25f3444",
+        "launcher_sha256": "9df9a7e4a2bf74906c04ddc4741c33eb367a751d86d5643ad1587529be5f34a7",
+        "binding_sha256": "e60725c3cbbac1a6a2b50a095cb570343afbe62cf20ec7fa2a12432b9e3f20aa"
+      }
+    },
+    "wrapper_orders_approval_plan_then_writer": {
+      "passed": true,
+      "detail": "approval token -> validated plan -> exact in-process writer"
+    },
+    "repeated_execution_wrapper_offline_preflight": {
+      "passed": true,
+      "detail": {
+        "identical": true,
+        "physical_execution_started": false
+      }
+    },
+    "execution_cli_rejects_unapproved_paths": {
+      "passed": true,
+      "detail": {
+        "missing_token": {
+          "returncode": 1,
+          "output": "V98 guarded execution failure: Exact V98 physical approval token required",
+          "passed": true
+        },
+        "wrong_token": {
+          "returncode": 1,
+          "output": "V98 guarded execution failure: Exact V98 physical approval token required",
+          "passed": true
+        },
+        "offline_token": {
+          "returncode": 1,
+          "output": "V98 guarded execution failure: Approval token is invalid in offline mode",
+          "passed": true
+        }
+      }
+    },
+    "approved_path_mock_delegates_once": {
+      "passed": true,
+      "detail": {
+        "mock_return": 73,
+        "mock_calls": 1,
+        "real_writer_called": false
+      }
+    },
+    "approved_path_rejects_plan_drift": {
+      "passed": true,
+      "detail": {
+        "guard": "V98 guarded plan drifted: {'auxiliary_resets': {'expected': 0, 'actual': 1}}",
+        "mock_calls": 1
+      }
+    },
+    "launcher_is_pinned_and_fail_closed": {
+      "passed": true,
+      "detail": {
+        "syntax": 0,
+        "two_confirmations_before_execute": true,
+        "zsh_readonly_status_avoided": true
+      }
+    },
+    "no_real_execution_or_device_access": {
+      "passed": true,
+      "detail": {
+        "matching_processes": "",
+        "mediatek_usb_present": false,
+        "real_writer_called": false,
+        "updater_called": false,
+        "device_accessed": false
+      }
+    },
+    "execution_tools_parse": {
+      "passed": true,
+      "detail": ""
+    }
+  }
+}

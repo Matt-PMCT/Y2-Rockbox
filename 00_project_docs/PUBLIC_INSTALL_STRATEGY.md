@@ -2,38 +2,42 @@
 
 Date: 2026-07-14
 
+> **Historical strategy snapshot.** V81-V83 findings remain evidence, not the
+> current release gate. Use
+> `mac_support/Y2_CROSS_PLATFORM_DEVELOPMENT_ROADMAP_20260804.md` for the V88/V93
+> cross-platform release path.
+
 ## 2026-07-29 Beta v0.1.0 Addendum
 
-The project is preparing an explicitly labelled Beta v0.1.0 from the
-physically tested V88 full package. Since the original strategy was written,
-V88 passed saved boot-route readback, playback, controls, sleep/wake, theme
-persistence, internal and microSD playback, USB storage/return, power off and
-official-stock rollback.
+The project prepared an explicitly labelled Beta v0.1.0 from the physically
+tested V88 full package. V88 passed saved boot-route readback, playback,
+controls, sleep/wake, theme persistence, internal and microSD playback, USB
+storage/return, power off, and official-stock rollback.
 
 The apparent USB scaling report was resolved as SNAZZ3's intentional
-30-pixel-margin layout. V89 remains physically untested and is not the beta
+30-pixel-margin layout. V89 remained physically untested and was not the beta
 firmware.
 
-The local beta asset folder contains:
+The local beta asset folder contained:
 
 - the byte-identical V88 firmware under a Beta v0.1.0 release filename;
 - InnioasisUpdater 1.1.2, as directed by the project owner;
-- an illustrated flashing, operation, USB and theme-install guide;
+- an illustrated flashing, operation, USB, and theme-install guide;
 - a plain-text quick start;
 - SHA-256 checksums;
 - GPL/notice files; and
 - a complete corresponding source archive containing the exact V88 Rockbox
   commit.
 
-The beta prominently discloses destructive format-download flashing,
-Bluetooth as untested, the unavailable both-volume fastboot chord, unresolved
-date/time persistence and the unsigned updater executable. Generated vendor
-and firmware assets remain out of Git history.
+The beta disclosed destructive format-download flashing, Bluetooth as
+untested, the unavailable both-volume fastboot chord, unresolved date/time
+persistence, and the unsigned updater executable. Generated vendor and
+firmware assets remained out of Git history.
 
 The public availability of the vendor updater and stock firmware is useful
-provenance, but it does not by itself amend the third-party rights statement in
-`NOTICE.md`. The project owner is responsible for confirming the terms of the
-selected release host before uploading third-party binaries.
+provenance, but it does not amend the third-party rights statement in
+`NOTICE.md`. The project owner remains responsible for confirming the terms of
+the selected release host before uploading third-party binaries.
 
 ## Current Position
 

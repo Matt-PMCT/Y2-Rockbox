@@ -1,0 +1,25 @@
+# V95 Offline Validation
+
+Result: **21/21 checks passed**
+
+- [x] `source_has_v95_identity_and_version`: versionCode 95 plus Java/native runtime identity
+- [x] `source_time_saves_once_through_service`: single post-editor JNI save with permission/result/readback logging
+- [x] `source_seek_has_complete_sequence`: press/repeat/release plus separate short-skip and stop-seek mappings
+- [x] `source_centre_press_no_longer_opens_root_menu`: centre toggles playback; the dedicated menu key owns the WPS menu
+- [x] `source_haptic_setting_is_previewed_bounded_and_distinct`: 0 ms off plus clearly separated bounded previews and diagnostics
+- [x] `source_bluetooth_settings_and_a2dp_route_repair`: settings launcher plus A2DP state detection and media-route refresh
+- [x] `system_builder_installs_and_reads_back_native_core`: V95 replaces the Android 4.4 system-loaded librockbox.so
+- [x] `apk_crc_and_v95_java_tokens`: {'crc': None, 'tokens': 6}
+- [x] `apk_manifest_has_time_and_audio_route_permissions`: binary manifest contains clock, Bluetooth and audio-route permissions
+- [x] `apk_has_v95_native_feature_tokens`: DCC5E739E45FAE2DDAAA6AD10B108CBD67DB35EA91D1590F93D0D9AD7B0E2F75
+- [x] `apk_keeps_pictureflow_menu_repair`: {'v95': '18668AFCA2B3F6701765E48BBDEED9D8DA74317A19BA42DE0F2A8E5DD41FA7C5', 'stable': '67DC0B56D0A96439EA11AF047BFBEB201CF65C77D42099D03B0250D453354987'}
+- [x] `only_core_and_resource_native_payloads_changed`: ['lib/armeabi/libmisc.so', 'lib/armeabi/librockbox.so']
+- [x] `system_contains_exact_v95_apk`: 0A20FF3AE01DEF7F2894D2889733F523793BA579119433B76AA52713D10C112A
+- [x] `system_contains_exact_v95_resource_library`: EAD04F07901299DF5679B9D63A8236EDEDA02216E03793072EAFCCB611F23180
+- [x] `system_contains_exact_v95_native_core`: {'system': 'DCC5E739E45FAE2DDAAA6AD10B108CBD67DB35EA91D1590F93D0D9AD7B0E2F75', 'apk': 'DCC5E739E45FAE2DDAAA6AD10B108CBD67DB35EA91D1590F93D0D9AD7B0E2F75'}
+- [x] `system_filesystem_passes_read_only_check`: /workspace/y2-rbox/build-intermediates/y2-rockbox-system-prototype-v95-native-geometry-repair/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134963/209920 blocks
+- [x] `system_sparse_image_has_no_fill_chunks`: {'0xcac1': 137, '0xcac3': 61}
+- [x] `package_crc_and_exact_members`: {'crc': None, 'members': 15}
+- [x] `only_system_changed_from_accepted_v88`: ['system.img']
+- [x] `package_contains_exact_v95_system`: DBAEB326F32F01364FF8B5BE78A7211AFB5130497FE66A1117E5622927BC12E9
+- [x] `shell_build_scripts_parse`: {'prepare_y2_v92_local_baselines.sh': 0, 'build_rockbox_y2_v95_native_geometry_repair_wsl.sh': 0, 'build_y2_rockbox_v95_system.sh': 0}

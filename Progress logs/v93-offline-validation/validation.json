@@ -1,0 +1,128 @@
+{
+  "candidate": "V93 local runtime repair",
+  "status": "pass",
+  "passed": 21,
+  "total": 21,
+  "apk": {
+    "path": "/workspace/y2-rbox/build-intermediates/rockbox-android-y2-v93-runtime-fixes/rockbox-y2-v93-runtime-fixes.apk",
+    "sha256": "2E416CF1C79F225F11D5FAB6AEFE91D7AACEC983D63210C1626064D0C9B48AD6"
+  },
+  "system": {
+    "path": "/workspace/y2-rbox/build-intermediates/y2-rockbox-system-prototype-v93-runtime-fixes/system.img",
+    "sha256": "50ABEE6CAFE9036986931AB945018EAB94DC8B0E98F2D54D2610701889D0887C"
+  },
+  "package": {
+    "path": "/workspace/y2-rbox/build-intermediates/y2-v93-runtime-fixes-innioasis-full.zip",
+    "sha256": "B42AE2B9B8ABF1404F8C9EE8F234A91BA8AE747FEF526D54CF2D17ACB6AD2E41"
+  },
+  "checks": {
+    "source_has_v93_identity_and_version": {
+      "passed": true,
+      "detail": "versionCode 93 plus Java/native runtime identity"
+    },
+    "source_time_saves_once_through_service": {
+      "passed": true,
+      "detail": "single post-editor JNI save with permission/result/readback logging"
+    },
+    "source_seek_has_complete_sequence": {
+      "passed": true,
+      "detail": "press/repeat/release plus separate short-skip and stop-seek mappings"
+    },
+    "source_centre_press_no_longer_opens_root_menu": {
+      "passed": true,
+      "detail": "centre toggles playback; the dedicated menu key owns the WPS menu"
+    },
+    "source_haptic_setting_is_previewed_bounded_and_distinct": {
+      "passed": true,
+      "detail": "0 ms off plus clearly separated bounded previews and diagnostics"
+    },
+    "source_bluetooth_settings_and_a2dp_route_repair": {
+      "passed": true,
+      "detail": "settings launcher plus A2DP state detection and media-route refresh"
+    },
+    "system_builder_installs_and_reads_back_native_core": {
+      "passed": true,
+      "detail": "V93 replaces the Android 4.4 system-loaded librockbox.so"
+    },
+    "apk_crc_and_v93_java_tokens": {
+      "passed": true,
+      "detail": {
+        "crc": null,
+        "tokens": 6
+      }
+    },
+    "apk_manifest_has_time_and_audio_route_permissions": {
+      "passed": true,
+      "detail": "binary manifest contains clock, Bluetooth and audio-route permissions"
+    },
+    "apk_has_v93_native_feature_tokens": {
+      "passed": true,
+      "detail": "6FF37BA05C0C0CFAC61D2283766549B4F9B48963D7FA8F581D2FA92FF23680DC"
+    },
+    "apk_keeps_pictureflow_menu_repair": {
+      "passed": true,
+      "detail": {
+        "v93": "E0C9712DEB809F53A2F1466671B72152B922811101F9DA60B90BF1871B821A6D",
+        "stable": "67DC0B56D0A96439EA11AF047BFBEB201CF65C77D42099D03B0250D453354987"
+      }
+    },
+    "only_core_and_resource_native_payloads_changed": {
+      "passed": true,
+      "detail": [
+        "lib/armeabi/libmisc.so",
+        "lib/armeabi/librockbox.so"
+      ]
+    },
+    "system_contains_exact_v93_apk": {
+      "passed": true,
+      "detail": "2E416CF1C79F225F11D5FAB6AEFE91D7AACEC983D63210C1626064D0C9B48AD6"
+    },
+    "system_contains_exact_v93_resource_library": {
+      "passed": true,
+      "detail": "E8B76A6FDFC9E4BF4A9F8B5243E7B84DADB5476909F1458E381D206DA2258B32"
+    },
+    "system_contains_exact_v93_native_core": {
+      "passed": true,
+      "detail": {
+        "system": "6FF37BA05C0C0CFAC61D2283766549B4F9B48963D7FA8F581D2FA92FF23680DC",
+        "apk": "6FF37BA05C0C0CFAC61D2283766549B4F9B48963D7FA8F581D2FA92FF23680DC"
+      }
+    },
+    "system_filesystem_passes_read_only_check": {
+      "passed": true,
+      "detail": "/workspace/y2-rbox/build-intermediates/y2-rockbox-system-prototype-v93-runtime-fixes/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134991/209920 blocks"
+    },
+    "system_sparse_image_has_no_fill_chunks": {
+      "passed": true,
+      "detail": {
+        "0xcac1": 137,
+        "0xcac3": 61
+      }
+    },
+    "package_crc_and_exact_members": {
+      "passed": true,
+      "detail": {
+        "crc": null,
+        "members": 15
+      }
+    },
+    "only_system_changed_from_accepted_v88": {
+      "passed": true,
+      "detail": [
+        "system.img"
+      ]
+    },
+    "package_contains_exact_v93_system": {
+      "passed": true,
+      "detail": "50ABEE6CAFE9036986931AB945018EAB94DC8B0E98F2D54D2610701889D0887C"
+    },
+    "shell_build_scripts_parse": {
+      "passed": true,
+      "detail": {
+        "prepare_y2_v92_local_baselines.sh": 0,
+        "build_rockbox_y2_v93_runtime_fixes_wsl.sh": 0,
+        "build_y2_rockbox_v93_system.sh": 0
+      }
+    }
+  }
+}

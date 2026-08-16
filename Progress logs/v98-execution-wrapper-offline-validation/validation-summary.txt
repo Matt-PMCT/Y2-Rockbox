@@ -1,0 +1,26 @@
+# V98 Execution-Wrapper Offline Validation
+
+Result: **10/10 checks passed**
+Status: `offline-pass-explicit-physical-approval-required`
+Wrapper SHA-256: `F2422BFCF8BC1D2D1515D565DAF890D6F442C89E17C3D70E6EF961F6F25F3444`
+Launcher SHA-256: `9DF9A7E4A2BF74906C04DDC4741C33EB367A751D86D5643AD1587529BE5F34A7`
+Physical execution started: `false`
+Device accessed: `false`
+
+- [x] `offline_binding_gate`: {
+  "status": "offline-pass-explicit-physical-approval-required",
+  "passed": 9,
+  "total": 9,
+  "package_sha256": "32500a9caa3f86fbb02b68388f8cd3a20186ef8cdd5d4a0b6ed4b50d5d1c7237",
+  "execution_enabled": false,
+  "device_accessed": false
+}
+- [x] `execution_artifacts_hash_pinned`: {'wrapper_sha256': 'f2422bfcf8bc1d2d1515d565daf890d6f442c89e17c3d70e6ef961f6f25f3444', 'launcher_sha256': '9df9a7e4a2bf74906c04ddc4741c33eb367a751d86d5643ad1587529be5f34a7', 'binding_sha256': 'e60725c3cbbac1a6a2b50a095cb570343afbe62cf20ec7fa2a12432b9e3f20aa'}
+- [x] `wrapper_orders_approval_plan_then_writer`: approval token -> validated plan -> exact in-process writer
+- [x] `repeated_execution_wrapper_offline_preflight`: {'identical': True, 'physical_execution_started': False}
+- [x] `execution_cli_rejects_unapproved_paths`: {'missing_token': {'returncode': 1, 'output': 'V98 guarded execution failure: Exact V98 physical approval token required', 'passed': True}, 'wrong_token': {'returncode': 1, 'output': 'V98 guarded execution failure: Exact V98 physical approval token required', 'passed': True}, 'offline_token': {'returncode': 1, 'output': 'V98 guarded execution failure: Approval token is invalid in offline mode', 'passed': True}}
+- [x] `approved_path_mock_delegates_once`: {'mock_return': 73, 'mock_calls': 1, 'real_writer_called': False}
+- [x] `approved_path_rejects_plan_drift`: {'guard': "V98 guarded plan drifted: {'auxiliary_resets': {'expected': 0, 'actual': 1}}", 'mock_calls': 1}
+- [x] `launcher_is_pinned_and_fail_closed`: {'syntax': 0, 'two_confirmations_before_execute': True, 'zsh_readonly_status_avoided': True}
+- [x] `no_real_execution_or_device_access`: {'matching_processes': '', 'mediatek_usb_present': False, 'real_writer_called': False, 'updater_called': False, 'device_accessed': False}
+- [x] `execution_tools_parse`: 

@@ -1,0 +1,27 @@
+# V96 Execution-Wrapper Offline Validation
+
+Result: **10/10 checks passed**
+Status: `offline-pass-explicit-physical-approval-required`
+Wrapper SHA-256: `F79DF24647894627D17FB20432ACDE4EB7A4BB124CA1691F1734F0A48BD9D09F`
+Launcher SHA-256: `06FDF62C5118443DA2FBBAC304B00DE2FC22BD19B3AE076388CE747468842677`
+Physical execution started: `false`
+Device accessed: `false`
+
+- [x] `offline_binding_gate`: {
+  "status": "offline-pass-explicit-physical-approval-required",
+  "passed": 10,
+  "total": 10,
+  "execution_enabled": false,
+  "device_accessed": false,
+  "binding_sha256": "35cd3b93e016ea57ad8d5668a7b7dccfec84238f237eec90c4fc6f3417494176",
+  "report": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/build-intermediates/y2-v96-guarded-writer/offline-preflight.json"
+}
+- [x] `execution_artifacts_hash_pinned`: {'wrapper_sha256': 'f79df24647894627d17fb20432acde4eb7a4bb124ca1691f1734f0a48bd9d09f', 'launcher_sha256': '06fdf62c5118443da2fbbac304b00de2fc22bd19b3ae076388ce747468842677', 'binding_sha256': '35cd3b93e016ea57ad8d5668a7b7dccfec84238f237eec90c4fc6f3417494176', 'package_sha256': '15f818151760486f0fd80d551806334063bef733370b28a74c39e472897cad6b'}
+- [x] `wrapper_orders_approval_plan_then_writer`: approval token -> complete validated plan -> exact in-process writer
+- [x] `repeated_execution_wrapper_offline_preflight`: {'identical': True, 'normalized_sha256': '09487146c9d75df31c8593969d38a352b112afd0f36923bbd508a007d8cbbbb1', 'physical_execution_started': False}
+- [x] `execution_cli_rejects_unapproved_paths`: {'missing_token': {'returncode': 1, 'output': 'V96 guarded execution failure: Exact V96 physical approval token required', 'passed': True}, 'wrong_token': {'returncode': 1, 'output': 'V96 guarded execution failure: Exact V96 physical approval token required', 'passed': True}, 'offline_token': {'returncode': 1, 'output': 'V96 guarded execution failure: Approval token is invalid in offline mode', 'passed': True}}
+- [x] `approved_path_mock_delegates_once`: {'mock_return': 73, 'mock_calls': 1, 'real_writer_called': False}
+- [x] `approved_path_still_rejects_plan_drift`: {'guard': "V96 guarded plan drifted: {'auxiliary_resets': {'expected': 0, 'actual': 1}}", 'mock_calls_before': 1, 'mock_calls_after': 1}
+- [x] `launcher_is_pinned_and_fail_closed`: {'syntax': 0, 'offline_before_prompt': True, 'two_confirmations_before_execute': True}
+- [x] `no_real_execution_or_device_access`: {'matching_processes': '', 'mediatek_usb_present': False, 'real_writer_called': False, 'updater_called': False, 'device_accessed': False}
+- [x] `execution_tools_parse`: 

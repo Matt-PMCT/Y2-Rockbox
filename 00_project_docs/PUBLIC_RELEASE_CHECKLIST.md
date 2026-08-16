@@ -2,6 +2,10 @@
 
 Date: 2026-07-26 (Australia/Sydney)
 
+> **Historical V82 checklist. Do not use it to approve a current release.** A
+> new checklist must be generated from the selected immutable profile and the
+> current cross-platform roadmap, with separate Windows and Mac physical gates.
+
 This checklist separates work that can be completed offline from actions that
 require the physical Y2 owner or an explicit public-account decision.
 

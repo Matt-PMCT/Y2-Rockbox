@@ -1,0 +1,173 @@
+# Y2 Rockbox Beta 2 Release Checklist
+
+Status: **RELEASE BLOCKED**
+
+This is the authoritative checklist for the next Y2 Rockbox beta release.
+Reference this document when selecting, developing, testing, or closing work.
+
+**Do not ship, publish, tag, or describe Beta 2 as complete while any checkbox
+in Release-blocking work remains open.** An item may be checked only after its
+complete acceptance criteria have passed on physical hardware and the result is
+recorded here. Offline implementation alone is not a pass.
+
+Work through the release-blocking items one at a time. Diagnose the selected
+item, make a focused change, run its targeted offline checks, and physically
+test it when required before closing it. Intermediate development images are
+test builds, not Beta 2 releases.
+
+## Release-blocking work
+
+1. [x] **Boot feedback and presentation — Beta 2 functional acceptance**
+   - Active work record: `BETA_2_01_BOOT_FEEDBACK_PRESENTATION.md`.
+   - Backlight, first haptic, and normal-brightness animation must begin together
+     without an apparently dead or backlight-only interval.
+   - Animation must run continuously into the selected UI without a static or
+     dim logo, black gap, restart, title glitch, or menu artifact.
+   - Verify no-button Rockbox, Volume-Up Stock, and Volume-Down Boot Settings.
+   - V99 fails: the backlight appears about four seconds before the haptic and
+     animation.
+   - v2 passed immediate coordinated haptic/visible-frame feedback, but failed
+     overall: the frame remained static for about four seconds, and the later
+     animation dimmed, glitched, restarted, and ran another 5–10 seconds before
+     Rockbox. Beta 2 issue 1 remains open.
+   - v3 failed physically: the pre-Android frame remained static and the native
+     boot-animation-to-application-window transition still glitched. SD logs
+     prove the old Rockbox timeout/relaunch was removed, but also prove an
+     application overlay cannot own the display above native `bootanimation`.
+   - v4 failed overall but improved the final handoff: native animation stayed
+     continuous into the Rockbox root UI without the previously reported
+     black/glitch/restart sequence. The first visible frame still remained
+     static, and the screen dimmed while animation was running.
+   - v5 failed physically: Rockbox did not launch, animation continued beyond
+     two minutes, and the screen still dimmed. A repaired and fully verified SD
+     card produced the same result, so the build—not the card—was responsible.
+   - v6 recovery candidate restores v4's complete Android system/launch path
+     byte-for-byte and changes only the boot/recovery presentation guard. Its
+     animation release is independent and must fail open after 75 seconds.
+     Functional Rockbox launch recovery is required before aesthetic work
+     resumes.
+   - v6 physical pass: the guarded flash completed and no-button boot reached
+     the Rockbox root UI, restoring boot function after v5. The static first
+     frame, long animation, and dimming remain visible but are explicitly
+     deferred to Beta 3 by project-owner decision. This branch is paused.
+
+2. [x] **USB Storage screen on the first cable connection**
+   - Verify first insertion from both Rockbox and Stock, including after a cold
+     boot. Charging without the USB Storage screen is a failure.
+   - Physical pass on accepted v6 baseline: Rockbox displayed USB Storage after
+     about three seconds on the first insertion; Stock displayed it after about
+     four seconds on the first insertion with `Turn on USB storage` active.
+     Direct unplug returned immediately and cleanly to each route's root UI.
+
+3. [ ] **Clean USB storage lifecycle on both routes**
+   - Enable storage, mount both volumes, safely eject them on the Mac, disable
+     storage, rebuild Rockbox storage where applicable, and unplug.
+   - No crash dialog, frozen background, unwanted foreground UI, lost storage,
+     or second-connection requirement.
+
+4. [ ] **Rockbox-only suppression of unwanted Stock overlays**
+   - Stock database/media-scan prompts must not cover Rockbox.
+   - Required Stock media scanning and storage services must continue to work
+     normally on the Stock route.
+
+5. [ ] **Time and date saving and persistence**
+   - Set a new value, confirm live clock advance, then verify it after screen
+     sleep, Rockbox restart, complete power-off, Rockbox boot, and Stock boot.
+   - No save error, reversion to the January 2022 default, or route mismatch.
+
+6. [ ] **Wheel vibration intensity**
+   - `0 ms` must produce no vibration from wheel movement or selection.
+   - Non-zero levels must be clearly distinguishable, preview immediately, and
+     persist across restart and cold boot.
+   - V99 fails: wheel movement still vibrates after selecting `0 ms`.
+
+7. [ ] **Bluetooth**
+   - Open a stable Bluetooth Settings screen, pair a device, route playback over
+     A2DP, verify media controls, disconnect/reconnect, and confirm wired-output
+     fallback.
+
+8. [ ] **PictureFlow artwork and cache stability**
+   - Open and navigate PictureFlow without corrupt/glitched placeholder art.
+   - Covers must remain visible while scrolling and after revisiting albums.
+   - Verify cache generation/rebuild, corrupt-cache recovery, return to Rockbox,
+     and stability after restart.
+
+9. [ ] **User data and configuration preservation**
+   - Preserve existing music, database files, Rockbox settings, selected theme,
+     and installed/third-party themes across focused development updates and the
+     final Beta 2 installation.
+   - V99 has already preserved MacClassic-Dark; the complete data gate remains
+     open until all listed data is checked.
+
+10. [ ] **Centre-button screen wake**
+    - Wake must be responsive, return to the previous screen, cause no
+      select-through, and never interrupt playing audio.
+
+11. [ ] **Back/Menu navigation from Now Playing**
+    - Short press returns directly to the Rockbox root.
+    - Long press deliberately returns to the previous browsing context.
+
+12. [ ] **Volume-button long-press track skipping**
+    - The option must remain under Playback Settings.
+    - With it disabled, short and long presses must only change volume.
+    - With it enabled, short presses change volume and long presses perform
+      previous/next track without accidental repeats or stuck input.
+    - V99 passes setting placement; functional testing remains open.
+
+13. [ ] **Boot Settings and route persistence**
+    - Fixed Volume-Down Boot Settings, Volume-Up Stock, and both-volume fastboot
+      safety must remain reliable and non-editable.
+    - Save each Normal Boot choice and prove it survives restart and cold boot
+      without lockout.
+
+14. [ ] **FM radio**
+    - Open the actual FM application, tune and seek stations, verify antenna and
+      audio routing, control volume, and return cleanly to Rockbox.
+
+15. [ ] **Stock rollback and recovery**
+    - Complete and document a guarded Stock rollback and recovery test without
+      damaging protected ranges or losing the known recovery path.
+
+16. [ ] **Final reproducibility, safety, and release evidence**
+    - Rebuild the exact final candidate deterministically.
+    - Pass all offline validators, guarded-writer checks, full physical
+      regression, safety/recovery checks, and final documentation review.
+    - Record immutable hashes and physical results before approving Beta 2.
+
+## Deferred until after Beta 2
+
+These items are intentionally outside the Beta 2 release gate. Do not silently
+move them into Beta 2 or mark them complete without an explicit scope decision.
+
+1. [ ] **Power-button Rockbox hold/lock and full-wheel unlock gesture**
+2. [ ] **Wi-Fi settings and scan/join/reconnect/sleep qualification**
+3. [ ] **Public update-safe installer/patcher that preserves user data**
+4. [ ] **Beta 3 boot-animation polish: immediate motion, shorter duration, and
+   no dimming before UI handoff**
+
+## Completed evidence retained for Beta 2
+
+- [x] V99 guarded physical flash completed with `STEP:DONE`, `PROGRESS:100`,
+  partition-table verification, protected auxiliary resets suppressed, and no
+  unnecessary PRELOADER rewrite.
+- [x] V99 corrected the top-level Settings labels and actions: Bluetooth, FM
+  Radio, and Android System Settings are visible; duplicate Restart Rockbox is
+  absent.
+- [x] Volume Long-Press Track Skip is visible under Playback Settings.
+- [x] V99 normal boot reached the Rockbox root UI with MacClassic-Dark retained.
+- [x] V99 deterministic offline candidate gates passed: runtime/package `9/9`,
+  guarded writer `7/7`, and execution wrapper/launcher `7/7`.
+- [x] Boot-feedback v2 guarded flash completed with `STEP:DONE`,
+  `PROGRESS:100`, and verified partition tables; immediate haptic and visible
+  SPYCE feedback began together on the no-button cold boot.
+
+## Beta 2 approval
+
+- [ ] Every release-blocking checkbox above is complete with recorded physical
+  evidence.
+- [ ] No unresolved regression or release-safety exception remains.
+- [ ] Final candidate hashes match the physically accepted build.
+- [ ] Project owner explicitly approves Beta 2 shipment.
+
+Until all four approval boxes are checked, the release status remains
+**RELEASE BLOCKED**.

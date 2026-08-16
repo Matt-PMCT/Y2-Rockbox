@@ -1,0 +1,95 @@
+{
+  "recorded_at": "2026-08-04T11:45:26+10:00",
+  "last_verified_at": "2026-08-04T12:14:14+10:00",
+  "canonical_source": {
+    "parent_commit": "934100da301c854979cd524f3f99d813ce4eaf44",
+    "rockbox_commit": "c10ef527d64a1c60081d4c70471174607650505d",
+    "development_branch": "development/mac-cross-platform"
+  },
+  "firmware": {
+    "physically_accepted_base_v88": {
+      "path": "local-inputs/firmware/released-v88/Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip",
+      "bytes": 366781486,
+      "sha256": "40636d86943f6f0a1461b6d8c9285a1a50252253447b3dc7d11743533a88e4de"
+    },
+    "latest_offline_candidate_v93": {
+      "path": "local-inputs/firmware/windows-test-history/y2-v93-runtime-fixes-innioasis-full.zip",
+      "bytes": 419542311,
+      "sha256": "8ab054b19b9d2c3b9e4ee0e8a6c291ec7ba6dbf307c2e60b46b34eb2c3f810af",
+      "physical_status": "untested"
+    },
+    "official_stock_recovery": {
+      "path": "local-inputs/recovery/y2-official-stock-v3.1.7-20260601-full.zip",
+      "bytes": 346807171,
+      "sha256": "ad9b935f8c1e3914821e7c3759c6030d093dfb791e7e4c8dbccae15cd79b1306"
+    },
+    "original_stock_archive": {
+      "path": "local-inputs/recovery/y2_v3.1.7-20260601.rar",
+      "bytes": 326156573,
+      "sha256": "55bdfde4dc034c945699dff47fb6c0e7ba132687c4ffdfd58f0dcc12499cd46d"
+    }
+  },
+  "release_v0_1_0": {
+    "source_zip_sha256": "16a940cd4a414fe4ecd4e34de1d18d56de5e7dfb8dc6189fcf246a645a42d64e",
+    "windows_updater_sha256": "7fa6ff6677b74e7a1d4068fa309dbe5128ab37764c46de930215471d7418c46f"
+  },
+  "mac_updater": {
+    "installed_app": "/Applications/InnioasisUpdater.app",
+    "version": "1.1.7",
+    "developer_id_team": "B3CB9YD44P",
+    "gatekeeper": "accepted, Notarized Developer ID",
+    "download_sha256": "3726489c0e7986a3f615774da474fef6b8a38c3e5c3a31f241969b7db7fb32ca",
+    "download_agent_sha256": "4729b77976508708a541039a807f3203f68a37e91ebbc832ac7db70b4ea6d832"
+  },
+  "mac_package_v93": {
+    "path": "artifacts/mac-v93-offline/rom_y2.zip",
+    "bytes": 423545472,
+    "sha256": "53ad1be4621a2043a87c0582f7a0f79e1126f2d9c0279ad5d1c0cdfb35956f3f",
+    "source_sha256": "8ab054b19b9d2c3b9e4ee0e8a6c291ec7ba6dbf307c2e60b46b34eb2c3f810af",
+    "deterministic_rebuild": "byte-identical",
+    "physical_status": "offline validation only; no physical device acceptance"
+  },
+  "mac_source_rebuild_v93": {
+    "offline_validation": "21/21 pass",
+    "apk_sha256": "2e416cf1c79f225f11d5fab6aefe91d7aacec983d63210c1626064d0c9b48ad6",
+    "system_sha256": "50abee6cafe9036986931ab945018eab94dc8b0e98f2d54d2610701889d0887c",
+    "windows_package_sha256": "b42ae2b9b8abf1404f8c9ee8f234a91ba8ae747fef526d54cf2d17acb6ad2e41",
+    "historical_byte_match": false,
+    "first_known_differences": [
+      "lib/armeabi/librockbox.so",
+      "lib/armeabi/libmisc.so",
+      "APK signing metadata"
+    ]
+  },
+  "android_signing": {
+    "preserved_key_path": "local-inputs/toolchains/y2-android-debug.keystore",
+    "preserved_key_sha256": "94da319b65c2514e84daaa6315eef0fac8eaec33ed8ee4d4d330d0ff09f4d232",
+    "provenance": "Windows project y2-key-storage-probe evidence",
+    "historical_v93_signer_certificate_sha256": "4c52617bc61aa829ffbf1cfa6f72767968753e3a9f704293d538234f65e1f23f",
+    "exact_historical_private_key_status": "not found in the supplied Windows project"
+  },
+  "legacy_toolchain_archives": {
+    "android_ndk_r10e_linux_x86_64": {
+      "path": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox-toolchains/downloads/android-ndk-r10e-linux-x86_64.zip",
+      "sha256": "ee5f405f3b57c4f5c3b3b8b5d495ae12b660e03d2112e4ed5c728d349f1e520c"
+    },
+    "android_command_line_tools_11076708": {
+      "path": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox-toolchains/downloads/commandlinetools-linux-11076708_latest.zip",
+      "sha256": "2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258"
+    }
+  },
+  "legacy_container": {
+    "image": "y2-legacy-android:20260804",
+    "image_id": "sha256:dfe9af045e53960c39d5db6d8ba2b873a095c3a4365f6a16a85882703f37d2c7",
+    "architecture": "amd64",
+    "offline_archive": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox-preservation/y2-legacy-android-20260804.tar.gz",
+    "offline_archive_bytes": 2977535187,
+    "offline_archive_sha256": "844d14ca69cd1599c31781732e42ae5297146e376f6ffe8dae6b20894c9530a8"
+  },
+  "preservation_bundles": {
+    "parent_all_sha256": "ecc64822f4df26b2de85c7c5773d1477a8061a9623715cf5e051a0f8242106d2",
+    "rockbox_all_sha256": "c34a7555a82fb55e3971b1e826f76e0e39a67efa46e9585be277c59e59553c8c",
+    "updater_58c79b3_sha256": "fac2406f944ed1d80fe2e370f6e014c841eb19d15bf90e57c51ca7ea889d9783",
+    "updater_current_ce4db57_sha256": "014b840f2f12fc723be77294e9e8c8ee59a0d95d2495a8c52c4322fa272a60c2"
+  }
+}

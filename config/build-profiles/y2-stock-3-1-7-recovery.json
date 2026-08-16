@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "y2-stock-3-1-7-recovery",
+  "display_name": "Official Innioasis Y2 stock 3.1.7-20260601 recovery",
+  "status": "official-stock-windows-proven-mac-unqualified",
+  "components": {
+    "stock": {
+      "version": "3.1.7-20260601",
+      "path": "local-inputs/recovery/y2-official-stock-v3.1.7-20260601-full.zip",
+      "sha256": "ad9b935f8c1e3914821e7c3759c6030d093dfb791e7e4c8dbccae15cd79b1306"
+    },
+    "rockbox": {
+      "repository": "not-applicable-official-stock-recovery",
+      "revision": "none"
+    },
+    "spyce_integration": {
+      "repository": "not-applicable-official-stock-recovery",
+      "revision": "none"
+    }
+  },
+  "canonical": {
+    "mode": "prebuilt-qualified",
+    "windows_source": "local-inputs/recovery/y2-official-stock-v3.1.7-20260601-full.zip",
+    "expected_sha256": "ad9b935f8c1e3914821e7c3759c6030d093dfb791e7e4c8dbccae15cd79b1306"
+  },
+  "packaging": {
+    "windows_filename": "Innioasis-Y2-Stock-3.1.7-20260601-Windows-Recovery.zip",
+    "mac_filename": "rom_y2.zip",
+    "mac_source_label": "Official Innioasis Y2 stock 3.1.7-20260601 recovery",
+    "mac_source_physical_status": "official stock rollback proven on Windows; Mac rollback not yet physically tested",
+    "updater_dir": "../y2-rbox-dependencies/Innioasis-Updater",
+    "expected_mac_sha256": "dd4fe73d2417c26ae55069aaabc9c71de2e4ae5af85eb4fdca34627f34630f3b"
+  },
+  "qualification": {
+    "firmware": "official stock files; two independent extracts matched",
+    "windows": "official stock rollback physically proven",
+    "mac": "offline recovery packaging only"
+  }
+}

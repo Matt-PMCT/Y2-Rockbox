@@ -1,0 +1,30 @@
+# V96 Guarded-Writer Offline Validation
+
+Result: **10/10 checks passed**
+Status: `offline-pass-explicit-physical-approval-required`
+Package SHA-256: `15F818151760486F0FD80D551806334063BEF733370B28A74C39E472897CAD6B`
+Binding SHA-256: `35CD3B93E016EA57AD8D5668A7B7DCCFEC84238F237EEC90C4FC6F3417494176`
+Execution enabled: `false`
+Device accessed: `false`
+
+- [x] `v96_package_gate`: {
+  "status": "pass",
+  "passed": 12,
+  "total": 12,
+  "package_sha256": "15F818151760486F0FD80D551806334063BEF733370B28A74C39E472897CAD6B",
+  "package_bytes": 362343223,
+  "changed_from_v88": [
+    "system.img"
+  ],
+  "device_action": "none",
+  "report": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/Progress logs/v96-package-offline-validation/validation.json"
+}
+- [x] `exact_v96_package_binding`: {'source_writer_sha256': '7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486', 'package_sha256': '15f818151760486f0fd80d551806334063bef733370b28a74c39e472897cad6b', 'manifest_sha256': '94040ab34ad2ed189901a3c4e76acc6624b95e493d654a0398d5eca19d14713e', 'members': 15}
+- [x] `execution_is_not_enabled`: offline-only CLI; no launcher and no execution branch
+- [x] `repeated_signed_offline_preflight`: {'identical': True, 'normalized_sha256': '64cbed91864866f8422856b1f5ae0c23e872be1ff41b65364525f73ecba38b9e', 'signed_app_verified': True}
+- [x] `execute_argument_rejected`: run_y2_v96_guarded_writer_offline.py: error: the following arguments are required: --offline
+- [x] `single_process_guard_logic_unchanged`: exact proven V88 writer source reused by hash
+- [x] `positive_strategy_and_reset_simulation`: {'write_order': ['MBR', 'EBR1', 'UBOOT', 'BOOTIMG', 'RECOVERY', 'SEC_RO', 'LOGO', 'EBR2', 'ANDROID', 'CACHE', 'USRDATA', 'PRELOADER'], 'write_count': 12, 'original_auxiliary_resets': [['protect_f', 21495808, 10485760], ['protect_s', 31981568, 10485760], ['seccfg', 42467328, 131072], ['expdb', 87031808, 10485760]], 'guarded_auxiliary_resets': [], 'whole_user_erase': False, 'direct_core_called': True, 'real_writer_called': False, 'logs': ['Gate C guard armed: immutable V88 package and signed writer verified', 'Gate C guard: exact Y2 CID/geometry and MT6582 BROM/LEGACY/eMMC Download Only strategy verified', 'Gate C guard: verified then suppressed PROTECT_F, PROTECT_S, SECCFG and EXPDB auxiliary resets', 'Gate C execution: extracted payload rehashed; direct single-process MTK core (no writer child)']}
+- [x] `fail_closed_negative_simulations`: {'wrong_package_hash': 'locked V88 Mac ROM hash mismatch: 15f818151760486f0fd80d551806334063bef733370b28a74c39e472897cad6b', 'wrong_package_path': 'Gate C package path changed: /Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/wrong-package.zip', 'unarmed_strategy': 'Gate C guard was not armed', 'wrong_order': "Gate C parsed write order changed: ('USRDATA', 'CACHE', 'ANDROID', 'EBR2', 'LOGO', 'SEC_RO', 'RECOVERY', 'BOOTIMG', 'UBOOT', 'EBR1', 'MBR', 'PRELOADER')", 'wrong_cid': "Gate C exact Y2/eMMC identity mismatch: {'hwcode': 25986, 'is_brom': True, 'flashmode': 3, 'storage': 'emmc', 'user_size': 7818182656, 'boot1_size': 4194304, 'boot2_size': 4194304, 'cid': '00000000000000000000000000000000'}", 'reset_set_drift': "Gate C original reset set changed: (('protect_f', 21495808, 10485760), ('protect_s', 31981568, 10485760), ('seccfg', 42467328, 131072))", 'extracted_payload_tamper': 'extracted V88 payload MBR hash mismatch: c34f404aed4f939e530d95f04d067e13d06668fbc69b70217ab962e5a7bf9bd4'}
+- [x] `device_and_writer_absent`: {'mediatek_usb_present': False, 'writer_invoked': False, 'updater_invoked': False}
+- [x] `binding_tools_parse`: 

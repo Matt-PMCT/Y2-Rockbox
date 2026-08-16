@@ -2,31 +2,186 @@
 
 Newest updates go at the top of this file.
 
-## 2026-07-29 - Assemble Beta v0.1.0 from Physically Tested V88
+> **Historical Windows development record.** The canonical forward roadmap is
+> `mac_support/Y2_CROSS_PLATFORM_DEVELOPMENT_ROADMAP_20260804.md`. V88 remains
+> the released, physically accepted Windows baseline; V93 remains an offline
+> development candidate. Build platform artifacts from locked profiles with
+> `python3 00_tools/y2_pipeline.py all --profile <profile-id>`.
 
-Status: V88 regression and rollback gates passed; local beta asset assembly in
-progress
+# 2026-08-06 - Compile and Validate the V96 Save-Readiness Candidate
 
-- Release the byte-identical V88 package under the public filename
-  `Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip`.
-- Count USB storage and automatic Rockbox return as passed. Comparison
-  photographs prove that SNAZZ3's apparent inset is its intentional
-  30-pixel-margin layout, not display scaling.
-- Keep V89 as a physically untested surface-lifecycle hardening experiment;
-  do not substitute it into the beta.
-- Disclose the open beta limitations: Bluetooth untested, both-volume fastboot
-  chord unavailable, date/time persistence unresolved, and destructive
-  format-download flashing.
-- Ship the firmware, InnioasisUpdater 1.1.2, illustrated PDF guide,
-  quick-start README, SHA-256 manifest, project notices and complete
-  corresponding source archive as separate release assets.
-- Do not add generated firmware, the vendor flasher or private debug evidence
-  to Git history.
-- After the beta, test Bluetooth and decide whether V89's cached-frame
-  hardening should receive a separate physical gate.
+Status: V96 binary/package/writer gates pass; execution wrapper/launcher pass
+10/10 offline checks; physical execution has never started
 
-Release record:
-`00_project_docs/Y2_ROCKBOX_BETA_V0.1.0_RELEASE.md`
+- Preserve the V95 diagnosis: Android blocked the provider insert for roughly
+  109 seconds, then the existing broker successfully verified, acknowledged,
+  and requested reboot for the saved map.
+- Keep early Boot Settings launch while withholding Save until the system
+  helper publishes the exact current boot ID after a successful provider
+  health probe.
+- Completed the V96 APK and system image from the retained 480x360 V95
+  lineage.
+- Verified exact V96 identity, embedded broker bytes, system libraries,
+  filesystem health, sparse compatibility, and focused readiness behavior.
+- Completed the full V96 package twice with exact SHA-256
+  `15F818151760486F0FD80D551806334063BEF733370B28A74C39E472897CAD6B`.
+- Completed the offline-only guarded-writer binding and all drift/tamper
+  simulations with execution disabled.
+- Completed the execution-capable V96 wrapper/launcher and repeated its
+  disconnected offline preflight, including a real launcher `N` stop.
+- Start the guarded launcher and stop at its waiting prompt only after separate
+  approval; do not connect the Y2 or begin writing under this offline gate.
+- Do not use the ordinary updater. Any later physical candidate remains
+  blocked on the guarded single-process writer and explicit approval.
+
+See: `00_project_docs/Y2_V96_SAVE_READINESS_SOURCE_AND_TEST.md`
+
+# 2026-08-06 - Preserve Live Protected Data; Continue V95 Baseline Gate
+
+Status: Gate 0 and one controlled V95 baseline boot passed; Y2 is off with the
+microSD installed; offline Save & Restart analysis is next
+
+- Do not restore the older `PROTECT_F`, `PROTECT_S`, or `EXPDB` backup over the
+  current device. Readback proves intact ext4 identities, unchanged structural
+  counts, narrow live-data evolution, and exact surrounding sentinels.
+- Retain the private 2026-08-06 diagnostic as the current protected-range
+  baseline and never publish its device-unique binary files.
+- Continue to forbid the ordinary updater path. A fail-closed single-process
+  writer that suppresses the exact four unsafe cleanup targets remains required
+  before any future firmware or stock write.
+- Preserve the passed post-readback V95 marker, then resume Save & Restart
+  investigation entirely offline before proposing a minimal V96 repair.
+- Keep formal Mac recovery repetition and the remaining V95 feature regression
+  open; do not push or publish a release.
+
+See: `00_project_docs/Y2_SESSION_HANDOFF_20260806_PROTECTED_READBACK.md`
+
+# 2026-08-01 - Physically Gate V93 Runtime Fixes
+
+Status: local-only V93 built; 21/21 focused offline checks pass; physical test
+is next
+
+- Flash `y2-v93-runtime-fixes-innioasis-full.zip` only after verifying SHA-256
+  `8AB054B19B9D2C3B9E4EE0E8A6C291EC7BA6DBF307C2E60B46B34EB2C3F810AF`.
+- Prove the repaired JNI time bridge reaches Java, saves the requested clock,
+  and persists after full power-off.
+- Prove paired A2DP headphones receive Rockbox playback after returning from
+  Android Settings, including disconnect/reconnect.
+- Prove `0 ms` and a non-zero wheel haptic setting differ and persist.
+- Recheck Centre/Menu, short skip, held seek/release, normal and Stock boot,
+  playback, sleep/wake, USB Storage return, themes, and power-off.
+- Recover and inspect the complete V93 SD marker before accepting, pushing, or
+  publishing the build.
+
+See: `00_project_docs/Y2_V93_RUNTIME_FIXES_BUILD_AND_TEST.md`
+
+## 2026-07-31 - Retry V92 as V92R1 After Pre-Write BROM Timeout
+
+Status: V92 payload integrity confirmed; first attempt never detected BROM and
+wrote nothing; V92R1 fresh-extraction retry is next
+
+- Flash only
+  `y2-v92r1-runtime-repair-innioasis-full.zip` after verifying SHA-256
+  `D9012A58A2E687F33C62DE36110CDEDC116F1A350AB98E6B3A64A4A97653A1C8`.
+- Require the wrapper to create the new
+  `.y2-v92r1-runtime-repair-innioasis-full_extracted` directory instead of
+  reusing the original V92 extraction.
+- Fully power off and disconnect the Y2 before starting. Connect it when SP
+  Flash Tool begins scanning for USB.
+- If detection fails, retry the proven cable-connected pinhole-reset sequence.
+  Do not rebuild or change firmware for another `S_TIMEOUT(1042)`.
+- After a successful flash, continue with the complete V92 physical gate below.
+
+Handoff:
+`00_project_docs/Y2_V92_RUNTIME_REPAIR_BUILD_AND_TEST.md`
+
+## 2026-07-31 - Physically Gate V92 with the Correct Native Core
+
+Status: local-only V92 reproduced; 21/21 offline checks passed; physical gate
+next; do not push or release
+
+- Flash only
+  `y2-v92-runtime-repair-innioasis-full.zip` after verifying SHA-256
+  `D9012A58A2E687F33C62DE36110CDEDC116F1A350AB98E6B3A64A4A97653A1C8`.
+- Require `NativeCore:ready build=92 versionCode=92` in returned microSD
+  diagnostics before accepting any runtime result.
+- Prove centre press pauses/resumes Now Playing without opening the root menu,
+  and prove the dedicated Menu key still opens the WPS menu.
+- Prove short Previous/Next changes one track and held Previous/Next seeks in
+  both directions, stopping cleanly on release.
+- Prove time/date leaves the editor, reports success or failure without
+  freezing, advances, and persists through a full power cycle.
+- Prove Android Bluetooth Settings opens, then test pairing, A2DP playback,
+  reconnect, media controls, and wired fallback.
+- Prove 0 ms and 90 ms wheel haptic settings are observably different and
+  persist after restarting Rockbox.
+- Re-run normal boot, Volume-Up Stock, playback, controls, sleep/wake, USB
+  return, theme persistence, PictureFlow menu, and power-off regressions.
+- Preserve and inspect the complete V92 SD diagnostics before deciding whether
+  to push a new beta.
+
+Handoff:
+`00_project_docs/Y2_V92_RUNTIME_REPAIR_BUILD_AND_TEST.md`
+
+## 2026-07-30 - Build and Physically Gate V91 Runtime Fixes
+
+Status: local-only V91 built and reproduced; 17/17 offline checks passed;
+physical gate next; do not push or release
+
+- Preserve V90 as rejected evidence for time/date save, seeking, Bluetooth
+  launch, and haptic-setting application.
+- Require `NativeCore:ready build=91 versionCode=91` in the next returned SD
+  log before judging the native repairs.
+- Prove short Previous/Next changes one track and held Previous/Next seeks in
+  both directions, stopping cleanly on release.
+- Prove time/date exits the editor, writes once, advances, and persists after
+  power-off/reboot without a forced shutdown.
+- Prove Bluetooth Settings opens Android settings or preserve the complete
+  resolved-route failure markers.
+- Prove 0 ms and 50 ms haptic settings are observably different and persist
+  after restart.
+- Re-run the accepted boot, Stock fallback, playback, controls, sleep/wake,
+  USB return, theme, PictureFlow menu, and power-off regressions.
+- Keep V91 local until every physical gate passes. Only then consider another
+  beta release.
+- Flash only
+  `y2-v91-runtime-fixes-innioasis-full.zip` after verifying SHA-256
+  `9638B76FC8F6796E9856C76CD295D1FEF4B25424B1CBAE647C9E175ED591511B`.
+
+Handoff:
+`00_project_docs/Y2_V91_RUNTIME_FIXES_BUILD_AND_TEST.md`
+
+## 2026-07-30 - Physically Gate the Local V90 Feature Candidate
+
+Status: V90 reproduced and passed 20/20 offline checks; physical gate next;
+keep local until accepted
+
+- Flash only
+  `y2-v90-time-seek-controls-innioasis-full.zip` after verifying SHA-256
+  `E83FAA7A18FDBB94E35141F7C8EF46E05E43B63832773001C16CAE6E1A78BA28`.
+- Prove time and date save successfully, advance normally, and persist through
+  sleep/wake, full power-off, and a Stock boot.
+- Prove short Previous/Next still changes tracks once and held
+  Previous/Next seeks cleanly in both directions and stops on release.
+- Prove PictureFlow centre short press still selects and a one-second centre
+  hold opens `PictureFlow Main Menu`.
+- Install one complete compatible `.rockbox` theme tree over USB Storage,
+  load it, restart, and prove persistence without losing existing files.
+- Open Android Bluetooth Settings from Rockbox, preserve the resolved-route
+  markers, and test pairing, A2DP playback, reconnect, AVRCP, and wired
+  fallback.
+- Repeat playback, controls, sleep/wake, power, USB return, full-size display,
+  theme, stock boot, and normal-boot regressions.
+- Preserve the complete V90 microSD marker and snapshot files before another
+  flash.
+- If every gate passes, V90 may become the next beta candidate. Until then,
+  do not push the branch or publish the package.
+- Continue macOS updater/flasher compatibility as a separate workstream; it
+  must prove device detection, flash success, and stock recovery before
+  replacing the Windows test path.
+
+Handoff:
+`00_project_docs/Y2_V90_TIME_DATE_AND_SEEK_CONTROLS_TEST.md`
 
 ## 2026-07-29 - V88 Saved-Route Readback Passed; Finish Release Gates
 

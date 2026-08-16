@@ -1,0 +1,25 @@
+# V92 Offline Validation
+
+Result: **21/21 checks passed**
+
+- [x] `source_has_v92_identity_and_version`: versionCode 92 plus Java/native runtime identity
+- [x] `source_time_saves_once_through_service`: single post-editor JNI save with permission/result/readback logging
+- [x] `source_seek_has_complete_sequence`: press/repeat/release plus separate short-skip and stop-seek mappings
+- [x] `source_centre_press_no_longer_opens_root_menu`: centre toggles playback; the dedicated menu key owns the WPS menu
+- [x] `source_haptic_setting_is_previewed_bounded_and_distinct`: 0 ms off plus clearly separated bounded previews and diagnostics
+- [x] `source_bluetooth_has_direct_and_fallback_routes`: JNI launch with Bluetooth, vendor component, wireless and settings routes
+- [x] `system_builder_installs_and_reads_back_native_core`: V92 replaces the Android 4.4 system-loaded librockbox.so
+- [x] `apk_crc_and_v92_java_tokens`: {'crc': None, 'tokens': 6}
+- [x] `apk_manifest_has_set_time`: binary manifest contains restricted system-clock permission
+- [x] `apk_has_v92_native_feature_tokens`: F332CACD3CAD5B4D9C1D4F49E871F6965625EAE0AF4B4C21F97D83F03521783F
+- [x] `apk_keeps_pictureflow_menu_repair`: {'v92': '18668AFCA2B3F6701765E48BBDEED9D8DA74317A19BA42DE0F2A8E5DD41FA7C5', 'stable': '67DC0B56D0A96439EA11AF047BFBEB201CF65C77D42099D03B0250D453354987'}
+- [x] `only_core_and_resource_native_payloads_changed`: ['lib/armeabi/libmisc.so', 'lib/armeabi/librockbox.so']
+- [x] `system_contains_exact_v92_apk`: D9E43F64244F6A945B340939C02B6B397114F7585C394BC9B6EC2BDBC5DEA8F4
+- [x] `system_contains_exact_v92_resource_library`: EAD04F07901299DF5679B9D63A8236EDEDA02216E03793072EAFCCB611F23180
+- [x] `system_contains_exact_v92_native_core`: {'system': 'F332CACD3CAD5B4D9C1D4F49E871F6965625EAE0AF4B4C21F97D83F03521783F', 'apk': 'F332CACD3CAD5B4D9C1D4F49E871F6965625EAE0AF4B4C21F97D83F03521783F'}
+- [x] `system_filesystem_passes_read_only_check`: /mnt/e/Y2_RockBox/14_test_builds/DEBUG_FILES/tmp_from_root_20260730/y2-v92-runtime-repair/build-intermediates/y2-rockbox-system-prototype-v92-runtime-repair/system.raw.img: 1792/52528 files (0.2% non-contiguous), 134962/209920 blocks
+- [x] `system_sparse_image_has_no_fill_chunks`: {'0xcac1': 137, '0xcac3': 62}
+- [x] `package_crc_and_exact_members`: {'crc': None, 'members': 15}
+- [x] `only_system_changed_from_accepted_v88`: ['system.img']
+- [x] `package_contains_exact_v92_system`: EDFE4DF645FB814596DC23B8C975BB39A7747BCC8275026EF4C02DE33EFACC45
+- [x] `shell_build_scripts_parse`: {'prepare_y2_v92_local_baselines.sh': 0, 'build_rockbox_y2_v92_runtime_repair_wsl.sh': 0, 'build_y2_rockbox_v92_system.sh': 0}

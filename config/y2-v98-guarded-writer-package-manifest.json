@@ -1,0 +1,83 @@
+{
+  "output": {
+    "sha256": "32500a9caa3f86fbb02b68388f8cd3a20186ef8cdd5d4a0b6ed4b50d5d1c7237",
+    "member_count": 15
+  },
+  "members": [
+    {
+      "name": "EBR1",
+      "size": 512,
+      "sha256": "0eca0f26847ffd17426ffd7c9e976a7e28017cf6bc454d6478c68d3b2c52a64e"
+    },
+    {
+      "name": "EBR2",
+      "size": 512,
+      "sha256": "699e1e33054e944e7b1776a539cd41551f4a066abc51535ccfc3d50b44c4ffc7"
+    },
+    {
+      "name": "MBR",
+      "size": 512,
+      "sha256": "4be9c92be18ba4169d4b050e18811c6650eab27a487f1c67f4a49efa01cd32a1"
+    },
+    {
+      "name": "MT6582_Android_scatter.txt",
+      "size": 7666,
+      "sha256": "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e"
+    },
+    {
+      "name": "V98-READ-ME-FIRST.txt",
+      "size": 502,
+      "sha256": "071a6e1ddebfef759c788ccd72096c934ed35a3d3a42e473521dedfcd322e4e9"
+    },
+    {
+      "name": "boot.img",
+      "size": 5808128,
+      "sha256": "95efee243dac999d2c223a82f497f039d26368728ecbf4636d53f0d5ae40f566"
+    },
+    {
+      "name": "cache.img",
+      "size": 6316180,
+      "sha256": "4aaf54d75eb29fd157c8d796bb8434fef94f8117b9d5c2736bc81ab4a1a6a76a"
+    },
+    {
+      "name": "lk.bin",
+      "size": 242440,
+      "sha256": "eebbc71aba977756f76a1954732054179c260c19e3b1ec7ab850fa05474dbd00"
+    },
+    {
+      "name": "logo.bin",
+      "size": 94385,
+      "sha256": "59f0b0b7c85ef2c1fc40af58501ccd6195611f579ea1349a4e39316f29018e0e"
+    },
+    {
+      "name": "preloader_eastaeon82_wet_kk.bin",
+      "size": 120384,
+      "sha256": "4621b206b4211bf6f4bc14b7a52564a54ec87b0386fed0e3f6679f3f34caa1e7"
+    },
+    {
+      "name": "recovery.img",
+      "size": 5797888,
+      "sha256": "93e33fc21c1c5bc3f306df8a1247b0c7baaa9c417f07c74aa99c79102550eb39"
+    },
+    {
+      "name": "secro.img",
+      "size": 135168,
+      "sha256": "acaf48de55477d23437a81e27241ec4cfb59186369919fdd942eae41bc262fb6"
+    },
+    {
+      "name": "system.img",
+      "size": 522156388,
+      "sha256": "27248737c177634c132b02e8ed46045d9a3caba9459687379c184316f6ff171e"
+    },
+    {
+      "name": "userdata.img",
+      "size": 15290768,
+      "sha256": "552e325ecf2faffeb9351022147bbfda3b7cebe25df491b2d732e85c5c68f27c"
+    },
+    {
+      "name": "y2-v98-boot-presentation-innioasis-full.json",
+      "size": 3876,
+      "sha256": "09cb3ae8a57fd1c2796e09a76b871be7ac659ee64a7798c81c9b495f5c4c8e87"
+    }
+  ]
+}

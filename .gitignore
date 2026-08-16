@@ -10,8 +10,6 @@ desktop.ini
 .codex/sessions/
 .codex/tmp/
 .codex/visualizations/
-tmp/
-output/
 
 # Firmware images and dumps
 08_vendor_firmware_raw/
@@ -41,6 +39,16 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 00_tools/
 !00_tools/
 00_tools/*
+!00_tools/bootstrap_y2_mac_dev.sh
+!00_tools/build_y2_mac_rom.py
+!00_tools/check_y2_mac_dev_environment.py
+!00_tools/verify_y2_stock_recovery.py
+!00_tools/y2_pipeline.py
+!00_tools/check_y2_upstreams.py
+!00_tools/install_y2_upstream_check.sh
+!00_tools/run_y2_v93_container.sh
+!00_tools/docker/
+!00_tools/docker/**
 !00_tools/build_y2_simulator_wsl.sh
 !00_tools/run_y2_simulator_wsl.sh
 !00_tools/build_rockbox_y2_v75_route_handoff_wsl.sh
@@ -132,6 +140,55 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 !00_tools/build_y2_rockbox_v89_system.sh
 !00_tools/build_y2_v89_innioasis_updater_full.py
 !00_tools/validate_y2_v89_usb_display_restore.py
+!00_tools/prepare_y2_v91_local_baselines.sh
+!00_tools/build_rockbox_y2_v91_runtime_fixes_wsl.sh
+!00_tools/build_y2_rockbox_v91_system.sh
+!00_tools/build_y2_v91_innioasis_updater_full.py
+!00_tools/validate_y2_v91_runtime_fixes.py
+!00_tools/prepare_y2_v92_local_baselines.sh
+!00_tools/build_rockbox_y2_v92_runtime_repair_wsl.sh
+!00_tools/build_y2_rockbox_v92_system.sh
+!00_tools/build_y2_v92_innioasis_updater_full.py
+!00_tools/validate_y2_v92_runtime_repair.py
+!00_tools/build_rockbox_y2_v96_save_readiness_wsl.sh
+!00_tools/build_y2_rockbox_v96_system.sh
+!00_tools/y2_v96_boot_save_broker.sh
+!00_tools/validate_y2_v96_save_readiness.py
+!00_tools/build_y2_v96_innioasis_updater_full.py
+!00_tools/validate_y2_v96_full_package.py
+!00_tools/run_y2_v96_guarded_writer_offline.py
+!00_tools/validate_y2_v96_guarded_writer.py
+!00_tools/validate_y2_v96_execution_wrapper.py
+!00_tools/build_rockbox_y2_v97_integrated_fixes_wsl.sh
+!00_tools/build_y2_rockbox_v97_system.sh
+!00_tools/build_y2_v97_branding.py
+!00_tools/build_y2_v97_innioasis_updater_full.py
+!00_tools/validate_y2_v97_integrated_fixes.py
+!00_tools/validate_y2_v97_full_package.py
+!00_tools/run_y2_v97_guarded_writer_offline.py
+!00_tools/validate_y2_v97_guarded_writer.py
+!00_tools/validate_y2_v97_execution_wrapper.py
+!00_tools/build_rockbox_y2_v98_boot_presentation_wsl.sh
+!00_tools/build_y2_rockbox_v98_system.sh
+!00_tools/build_y2_v98_boot_presentation_full.py
+!00_tools/validate_y2_v98_boot_presentation.py
+!00_tools/run_y2_v98_guarded_writer_offline.py
+!00_tools/validate_y2_v98_guarded_writer.py
+!00_tools/validate_y2_v98_execution_wrapper.py
+!00_tools/build_rockbox_y2_v99_runtime_completion_wsl.sh
+!00_tools/build_y2_rockbox_v99_system.sh
+!00_tools/build_y2_v99_runtime_completion_full.py
+!00_tools/y2_v99_system_broker.sh
+!00_tools/validate_y2_v99_runtime_completion.py
+!00_tools/run_y2_v99_guarded_writer_offline.py
+!00_tools/validate_y2_v99_guarded_writer.py
+!00_tools/validate_y2_v99_execution_wrapper.py
+!00_tools/y2_beta2_boot_v2_lk_patch.S
+!00_tools/build_y2_beta2_boot_feedback_v2.py
+!00_tools/validate_y2_beta2_boot_feedback_v2.py
+!00_tools/build_y2_beta2_boot_v2_writer_support.py
+!00_tools/run_y2_beta2_boot_v2_guarded_writer_offline.py
+!00_tools/validate_y2_beta2_boot_v2_writer_support.py
 13_external_tools/
 hwparam.json
 
@@ -152,9 +209,13 @@ local-review/
 build/
 out/
 dist/
+local-state/
 .gradle/
 .idea/
 local.properties
+local-inputs/
+.toolchains/
+artifacts/
 
 # Keep source and docs trackable
 !README.md
@@ -183,9 +244,6 @@ Progress logs/**
 Progress logs/*-physical-/**
 !Progress logs/*-physical-*/README.md
 !Progress logs/*-physical-*/evidence-summary.md
-!Progress logs/v88-persistent-display-scaling-20260729/
-Progress logs/v88-persistent-display-scaling-20260729/**
-!Progress logs/v88-persistent-display-scaling-20260729/evidence-summary.md
 
 # Transient removable-media status pages.
 00_project_docs/SD_CARD_EJECTED*.html

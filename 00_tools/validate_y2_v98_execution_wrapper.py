@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Offline validation for the execution-capable V98 wrapper and launcher."""
+
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import subprocess
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TOOLCHAINS = ROOT.parent / "y2-rbox-toolchains"
+WRAPPER = TOOLCHAINS / "run_y2_v98_guarded_flash.py"
+WRAPPER_SHA256 = "f2422bfcf8bc1d2d1515d565daf890d6f442c89e17c3d70e6ef961f6f25f3444"
+LAUNCHER = TOOLCHAINS / "Launch Y2 V98 Guarded Flash.command"
+LAUNCHER_SHA256 = "9df9a7e4a2bf74906c04ddc4741c33eb367a751d86d5643ad1587529be5f34a7"
+BINDING_VALIDATOR = ROOT / "00_tools" / "validate_y2_v98_guarded_writer.py"
+REPORT_DIR = ROOT / "build-intermediates" / "y2-v98-execution-wrapper"
+LOG_DIR = ROOT / "Progress logs" / "v98-execution-wrapper-offline-validation"
+PYTHON = TOOLCHAINS / "innioasis-readback-venv" / "bin" / "python"
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(8 * 1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def load(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+execution = load("y2_v98_execution_validation", WRAPPER)
+
+
+def expect_guard(callable_object, contains: str) -> str:
+    try:
+        callable_object()
+    except execution.V98ExecutionGuardError as exc:
+        message = str(exc)
+        if contains not in message:
+            raise AssertionError(f"guard did not contain {contains!r}: {message}")
+        return message
+    raise AssertionError(f"expected guard containing {contains!r}")
+
+
+def main() -> None:
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    checks: dict[str, dict[str, object]] = {}
+
+    def check(name: str, passed: bool, detail: object) -> None:
+        checks[name] = {"passed": bool(passed), "detail": detail}
+
+    binding_gate = subprocess.run(
+        ["python3", str(BINDING_VALIDATOR)],
+        capture_output=True, text=True, timeout=120,
+    )
+    check(
+        "offline_binding_gate",
+        binding_gate.returncode == 0 and '"passed": 9' in binding_gate.stdout
+        and '"execution_enabled": false' in binding_gate.stdout,
+        binding_gate.stdout.strip(),
+    )
+    check(
+        "execution_artifacts_hash_pinned",
+        sha256(WRAPPER) == WRAPPER_SHA256
+        and sha256(LAUNCHER) == LAUNCHER_SHA256
+        and execution.OFFLINE_BINDING_SHA256
+            == execution.binding.sha256_file(execution.OFFLINE_BINDING)
+        and execution.LOCKED_PACKAGE_SHA256
+            == execution.binding.V98_PACKAGE_SHA256
+        and execution.LOCKED_MANIFEST_SHA256
+            == execution.binding.V98_MANIFEST_SHA256,
+        {"wrapper_sha256": sha256(WRAPPER),
+         "launcher_sha256": sha256(LAUNCHER),
+         "binding_sha256": execution.OFFLINE_BINDING_SHA256},
+    )
+
+    source = WRAPPER.read_text(encoding="utf-8")
+    approval = source.index("if approval_token != APPROVAL_TOKEN:")
+    plan_call = source.index("validated_plan()", approval)
+    execute_call = source.index("return binding.writer.run_execute()", plan_call)
+    check(
+        "wrapper_orders_approval_plan_then_writer",
+        approval < plan_call < execute_call
+        and source.count("binding.writer.run_execute()") == 1
+        and "FlashWorker(" not in source and "subprocess" not in source,
+        "approval token -> validated plan -> exact in-process writer",
+    )
+
+    offline_runs = [subprocess.run(
+        [str(PYTHON), "-B", str(WRAPPER), "--offline"],
+        capture_output=True, text=True, timeout=120,
+    ) for _ in range(2)]
+    plan = json.loads(offline_runs[0].stdout) if offline_runs[0].returncode == 0 else {}
+    check(
+        "repeated_execution_wrapper_offline_preflight",
+        all(run.returncode == 0 for run in offline_runs)
+        and offline_runs[0].stdout == offline_runs[1].stdout
+        and plan.get("package_sha256") == execution.LOCKED_PACKAGE_SHA256
+        and plan.get("write_count") == 12
+        and plan.get("auxiliary_resets") == 0
+        and plan.get("whole_user_erase") is False
+        and plan.get("protected_range_overlaps") == 0
+        and plan.get("physical_execution_started") is False,
+        {"identical": offline_runs[0].stdout == offline_runs[1].stdout,
+         "physical_execution_started": plan.get("physical_execution_started")},
+    )
+
+    rejected = {}
+    for name, arguments, expected in (
+        ("missing_token", ["--execute"], "approval token required"),
+        ("wrong_token", ["--execute", "--approval-token", "wrong"],
+         "approval token required"),
+        ("offline_token", ["--offline", "--approval-token", execution.APPROVAL_TOKEN],
+         "invalid in offline mode"),
+    ):
+        result = subprocess.run(
+            [str(PYTHON), "-B", str(WRAPPER), *arguments],
+            capture_output=True, text=True, timeout=30,
+        )
+        output = (result.stdout + result.stderr).strip()
+        rejected[name] = {"returncode": result.returncode, "output": output,
+                          "passed": result.returncode != 0
+                          and expected in output.lower()}
+    check("execution_cli_rejects_unapproved_paths",
+          all(item["passed"] for item in rejected.values()), rejected)
+
+    real_run_execute = execution.binding.writer.run_execute
+    real_offline_plan = execution.binding.offline_plan
+    delegation = {"calls": 0}
+
+    def fake_run_execute() -> int:
+        delegation["calls"] += 1
+        return 73
+
+    try:
+        execution.binding.writer.run_execute = fake_run_execute
+        execution.binding.offline_plan = lambda: dict(plan)
+        result = execution.execute(execution.APPROVAL_TOKEN)
+        check("approved_path_mock_delegates_once",
+              result == 73 and delegation["calls"] == 1,
+              {"mock_return": result, "mock_calls": delegation["calls"],
+               "real_writer_called": False})
+
+        drifted = dict(plan)
+        drifted["auxiliary_resets"] = 1
+        execution.binding.offline_plan = lambda: drifted
+        before = delegation["calls"]
+        message = expect_guard(
+            lambda: execution.execute(execution.APPROVAL_TOKEN),
+            "guarded plan drifted")
+        check("approved_path_rejects_plan_drift",
+              delegation["calls"] == before,
+              {"guard": message, "mock_calls": delegation["calls"]})
+    finally:
+        execution.binding.writer.run_execute = real_run_execute
+        execution.binding.offline_plan = real_offline_plan
+
+    launcher = LAUNCHER.read_text(encoding="utf-8")
+    offline = launcher.index('"$PYTHON" -B "$SCRIPT" --offline')
+    prompt = launcher.index("Arm the guarded V98 writer?")
+    phrase = launcher.index("Type FLASH V98")
+    execute = launcher.index('"$PYTHON" -B "$SCRIPT" --execute --approval-token')
+    syntax = subprocess.run(["/bin/zsh", "-n", str(LAUNCHER)],
+                            capture_output=True, text=True)
+    check(
+        "launcher_is_pinned_and_fail_closed",
+        syntax.returncode == 0 and WRAPPER_SHA256 in launcher
+        and execution.LOCKED_PACKAGE_SHA256 in launcher
+        and execution.APPROVAL_TOKEN in launcher
+        and offline < prompt < phrase < execute
+        and "Another updater or writer process is already running" in launcher
+        and "A MediaTek USB device is already attached" in launcher
+        and "flash_status=$?" in launcher
+        and "status=$?" not in launcher.replace("flash_status=$?", "")
+        and "open -a" not in launcher and "format-download" not in launcher,
+        {"syntax": syntax.returncode,
+         "two_confirmations_before_execute": prompt < phrase < execute,
+         "zsh_readonly_status_avoided": True},
+    )
+
+    processes = subprocess.run(
+        ["pgrep", "-fl", "InnioasisUpdater|SP.?Flash|flash_tool|run_y2_v(88|96|97|98).*flash"],
+        capture_output=True, text=True,
+    )
+    usb_present = execution.binding.writer.mtk_usb_present()
+    check(
+        "no_real_execution_or_device_access",
+        processes.returncode != 0 and not usb_present,
+        {"matching_processes": processes.stdout.strip(),
+         "mediatek_usb_present": usb_present, "real_writer_called": False,
+         "updater_called": False, "device_accessed": False},
+    )
+    parse = subprocess.run(
+        [str(PYTHON), "-m", "py_compile", str(WRAPPER), str(Path(__file__))],
+        capture_output=True, text=True,
+    )
+    check("execution_tools_parse", parse.returncode == 0, parse.stderr)
+
+    passed = sum(item["passed"] for item in checks.values())
+    report = {
+        "candidate": "V98 guarded execution wrapper and launcher",
+        "status": "offline-pass-explicit-physical-approval-required"
+        if passed == len(checks) else "fail",
+        "passed": passed, "total": len(checks), "execution_capable": True,
+        "physical_execution_started": False, "device_accessed": False,
+        "package_sha256": execution.LOCKED_PACKAGE_SHA256,
+        "binding_sha256": execution.OFFLINE_BINDING_SHA256,
+        "wrapper_sha256": WRAPPER_SHA256, "launcher_sha256": LAUNCHER_SHA256,
+        "offline_plan": plan, "checks": checks,
+    }
+    text = json.dumps(report, indent=2) + "\n"
+    (REPORT_DIR / "offline-preflight.json").write_text(text, encoding="utf-8")
+    (LOG_DIR / "validation.json").write_text(text, encoding="utf-8")
+    lines = [
+        "# V98 Execution-Wrapper Offline Validation", "",
+        f"Result: **{passed}/{len(checks)} checks passed**",
+        f"Status: `{report['status']}`",
+        f"Wrapper SHA-256: `{WRAPPER_SHA256.upper()}`",
+        f"Launcher SHA-256: `{LAUNCHER_SHA256.upper()}`",
+        "Physical execution started: `false`", "Device accessed: `false`", "",
+    ]
+    for name, item in checks.items():
+        lines.append(f"- [{'x' if item['passed'] else ' '}] `{name}`: {item['detail']}")
+    (LOG_DIR / "validation-summary.txt").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "status": report["status"], "passed": passed, "total": len(checks),
+        "wrapper_sha256": WRAPPER_SHA256, "launcher_sha256": LAUNCHER_SHA256,
+        "physical_execution_started": False, "device_accessed": False,
+    }, indent=2))
+    if passed != len(checks):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

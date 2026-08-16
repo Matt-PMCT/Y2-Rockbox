@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "y2-v93-development",
+  "display_name": "SPYCE Y2-RBOX V93 runtime fixes",
+  "status": "offline-only",
+  "components": {
+    "stock": {
+      "version": "3.1.7-20260601",
+      "path": "local-inputs/recovery/y2-official-stock-v3.1.7-20260601-full.zip",
+      "sha256": "ad9b935f8c1e3914821e7c3759c6030d093dfb791e7e4c8dbccae15cd79b1306"
+    },
+    "integration_base": {
+      "version": "V88 physically accepted Windows package",
+      "path": "local-inputs/firmware/released-v88/Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip",
+      "sha256": "40636d86943f6f0a1461b6d8c9285a1a50252253447b3dc7d11743533a88e4de"
+    },
+    "rockbox": {
+      "repository": "https://github.com/SPYCEMAGIC/rockbox-y1.git",
+      "revision": "c10ef527d64a1c60081d4c70471174607650505d"
+    },
+    "spyce_integration": {
+      "repository": "https://github.com/SPYCEMAGIC/Y2-Rockbox.git",
+      "revision": "934100da301c854979cd524f3f99d813ce4eaf44"
+    }
+  },
+  "canonical": {
+    "mode": "source-build",
+    "build_command": [
+      "00_tools/run_y2_v93_container.sh",
+      "build-v93"
+    ],
+    "windows_source": "build-intermediates/y2-v93-runtime-fixes-innioasis-full.zip",
+    "expected_sha256": "b42ae2b9b8abf1404f8c9ee8f234a91ba8ae747fef526d54cf2d17acb6ad2e41",
+    "validation_report": "Progress logs/v93-offline-validation/validation.json",
+    "required_validation_status": "pass"
+  },
+  "packaging": {
+    "windows_filename": "SPYCE-Y2-RBOX-V93-Stock-3.1.7-Windows.zip",
+    "mac_filename": "rom_y2.zip",
+    "mac_source_label": "SPYCEMAGIC Y2 Rockbox V93 development candidate",
+    "mac_source_physical_status": "offline validation only; no physical device acceptance",
+    "updater_dir": "../y2-rbox-dependencies/Innioasis-Updater"
+  },
+  "qualification": {
+    "firmware": "offline 21/21 only",
+    "windows": "not physically tested",
+    "mac": "not physically tested"
+  }
+}
