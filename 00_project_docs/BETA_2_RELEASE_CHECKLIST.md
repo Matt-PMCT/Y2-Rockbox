@@ -83,7 +83,7 @@ test builds, not Beta 2 releases.
      exception, process death, ANR, or crash dialog. Transient top-edge artifacts
      and feedback beeps are explicitly owned by items 4 and 6.
 
-4. [ ] **Rockbox-only suppression of unwanted Stock overlays**
+4. [x] **Rockbox-only suppression of unwanted Stock overlays**
    - Stock database/media-scan prompts must not cover Rockbox.
    - Required Stock media scanning and storage services must continue to work
      normally on the Stock route.
@@ -120,8 +120,12 @@ test builds, not Beta 2 releases.
      because the root broker treated storage shutdown's transient USB
      reconfiguration as a new insertion. V7 adds a Rockbox-only physical-cable
      session latch and rearms only after five stable disconnected polls; Stock
-     behavior and all V6 system/app content are preserved. Clean V7 physical
-     acceptance is still required.
+     behavior and all V6 system/app content are preserved. V7 passed the full
+     physical cable lifecycle: clean restore, no same-cable screen regression,
+     no artifact or popup, clean unplug, and one prompt after stable
+     unplug/reconnect. SD evidence confirms two successful launches for two
+     physical cable sessions, one five-poll rearm, and no extra first-session
+     launch. Item 4 is complete.
 
 5. [ ] **Time and date saving and persistence**
    - Set a new value, confirm live clock advance, then verify it after screen

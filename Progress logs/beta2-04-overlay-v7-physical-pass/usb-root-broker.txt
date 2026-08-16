@@ -1,0 +1,31 @@
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:00:01 GMT 2022 uptime=60.46 110.91 broker=start route=rockbox route_wait=0 parser=shell-builtins authority=root-init-shell activity=com.android.systemui/.usb.UsbStorageActivity policy=rockbox-session-latched-stable-disconnect-rearm rearm_cycles=5
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:00:01 GMT 2022 uptime=60.50 110.91 usb_state_change previous=unknown current=DISCONNECTED config=mass_storage,adb framework_state=mass_storage,adb session_latched=0 disconnect_cycles=0 prompted=0
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:00:56 GMT 2022 uptime=116.10 190.62 usb_state_change previous=DISCONNECTED current=CONFIGURED config=mass_storage,adb framework_state=mass_storage,adb session_latched=0 disconnect_cycles=0 prompted=0
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:00:56 GMT 2022 uptime=116.11 190.63 usb=CONFIGURED action=session-latched reason=new-stable-connection
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:00:58 GMT 2022 uptime=117.34 192.06 usb=CONFIGURED action=root-start result=0 has_error=0
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { cmp=com.android.systemui/.usb.UsbStorageActivity }
+Status: ok
+Activity: com.android.systemui/.usb.UsbStorageActivity
+ThisTime: 241
+TotalTime: 241
+Complete
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:03:24 GMT 2022 uptime=263.92 606.40 usb_state_change previous=CONFIGURED current=DISCONNECTED config=mass_storage,adb framework_state=mass_storage,adb session_latched=1 disconnect_cycles=0 prompted=1
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:03:24 GMT 2022 uptime=263.95 606.41 usb=DISCONNECTED action=connection-ended-candidate
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:03:25 GMT 2022 uptime=264.73 607.99 usb=DISCONNECTED action=stop-hidden-stock-after-rockbox-return
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:03:29 GMT 2022 uptime=268.79 615.15 usb=DISCONNECTED action=session-rearmed reason=stable-disconnect stable_cycles=5
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:11:51 GMT 2022 uptime=770.74 847.59 usb_state_change previous=DISCONNECTED current=CONFIGURED config=mass_storage,adb framework_state=mass_storage,adb session_latched=0 disconnect_cycles=0 prompted=0
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:11:51 GMT 2022 uptime=770.76 847.59 usb=CONFIGURED action=session-latched reason=new-stable-connection
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:11:52 GMT 2022 uptime=771.64 849.04 usb=CONFIGURED action=root-start result=0 has_error=0
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { cmp=com.android.systemui/.usb.UsbStorageActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: com.android.systemui/.usb.UsbStorageActivity
+ThisTime: 0
+TotalTime: 0
+Complete

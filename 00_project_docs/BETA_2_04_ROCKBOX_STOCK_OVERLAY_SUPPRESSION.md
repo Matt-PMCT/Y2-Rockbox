@@ -1,6 +1,6 @@
 # Beta 2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 OFFLINE READY**
+Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 
@@ -430,3 +430,33 @@ Physical acceptance must complete one Rockbox USB enable/disable cycle, then
 remain cable-connected for at least ten seconds without USB Storage returning.
 There must be no upper-right artifact or crash popup. After a real unplug and
 five-second wait, reconnecting must open USB Storage exactly once.
+
+## V7 physical pass
+
+- The guarded flash completed with `STEP:DONE`, `PROGRESS:100`, verified
+  partition tables, and no PRELOADER rewrite because the existing image was an
+  exact match.
+- No-button boot reached the Rockbox root UI.
+- The first cable connection opened USB Storage in about three seconds.
+- Both Mac volumes mounted and were safely ejected. Turning storage off showed
+  `Rockbox restoring storage...` for about six seconds, then returned to a
+  responsive Rockbox root UI.
+- With the cable still connected, Rockbox remained foreground for more than ten
+  seconds without USB Storage returning, upper-right artifacts, or a crash
+  popup.
+- Physical unplug left Rockbox foreground and functional with no visible
+  disturbance.
+- After a stable unplug interval, reconnecting opened USB Storage once in about
+  three seconds.
+- SD evidence confirms the V7 broker identity, two successful `root-start`
+  operations for two physical cable sessions, and exactly one rearm after five
+  stable disconnected polls. There was no third launch within the first cable
+  session.
+- V6's cleanup request `199503` completed before the route shield was removed.
+  No Rockbox/Y1 crash, actual ANR, or filesystem failure was recorded.
+
+Preserved evidence:
+`Progress logs/beta2-04-overlay-v7-physical-pass/evidence-summary.md`.
+
+Beta v1.2.0 checklist item 4 is accepted. Further boot-duration work belongs
+to checklist item 1, not this completed branch.
