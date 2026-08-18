@@ -128,9 +128,14 @@ test builds, not Beta 2 releases.
      launch. Item 4 is complete.
 
 5. [ ] **Time and date saving and persistence**
+   - Active work record: `BETA_2_05_TIME_DATE_PERSISTENCE.md`.
    - Set a new value, confirm live clock advance, then verify it after screen
      sleep, Rockbox restart, complete power-off, Rockbox boot, and Stock boot.
    - No save error, reversion to the January 2022 default, or route mismatch.
+   - V1 is ready for physical testing. It replaces V99's unverified Toolbox
+     clock command with an RTC-aware root writer and requires a successful live
+     readback before Rockbox receives `ok`. Item 5 remains open until the full
+     persistence sequence passes on hardware.
 
 6. [ ] **Wheel vibration intensity**
    - `0 ms` must produce no vibration from wheel movement or selection.

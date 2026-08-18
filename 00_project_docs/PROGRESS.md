@@ -2,6 +2,32 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-18 — Beta v1.2.0 item 05 time/date V1 ready for physical test
+
+- Started `beta2/05-time-date-persistence` from accepted `main` commit
+  `3c9d53a`, with the boot-feedback branch kept parked and out of scope.
+- Reconciled V90–V99 evidence. V98 proved the selected calendar value reached
+  the Android service but app-level `SET_TIME` was denied. V99's root fallback
+  could falsely acknowledge success because KitKat Toolbox `date -s` discards
+  the RTC ioctl result, the Y2 image has no `hwclock`, and the broker performed
+  no live readback.
+- Added a root-only ARM clock writer that validates the complete calendar,
+  uses `ANDROID_ALARM_SET_RTC` with a strict `/dev/rtc0` fallback, and returns
+  success only after live-clock verification within four seconds.
+- Reworked only the clock portion of the existing V99 system broker. The
+  current-boot protocol, Rockbox/JNI/Java path, route persistence, USB cleanup,
+  and all other broker behavior are preserved.
+- Built `build-intermediates/beta2-05-time-date-v1-test.zip` from physically
+  accepted Overlay V7. Only `system.img` changes; boot/recovery, the APK,
+  native libraries, and every non-system partition remain byte-identical.
+- Locked package SHA-256:
+  `AE3C8E343B511EDA6B695C0CB003E075B9AD2BC031DF626287D455C0DEAAC22B`.
+- Focused validation passed `14/14`, a repeat build was byte-identical, and the
+  guarded writer/launcher safety gate passed `9/9`. No device was accessed.
+- Physical acceptance must still prove save, live advance, sleep/wake,
+  Rockbox restart, full power-off persistence, Stock UI agreement, and no
+  January 2022 reversion. Item 5 remains pending.
+
 # 2026-08-14 - Overlay V4 Physical Failure; V5 Binder Session Candidate Ready
 
 Status: V4 rejected; V5 offline gates pass
