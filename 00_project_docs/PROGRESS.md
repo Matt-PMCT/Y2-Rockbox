@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-19 — Beta v1.2.0 item 05 time/date physically accepted
+
+- The exact Time/Date V2 guarded flash completed with `STEP:DONE`,
+  `PROGRESS:100`, exact Y2 CID/geometry verification, MBR/EBR readback, no
+  protected auxiliary resets, and no unnecessary PRELOADER rewrite.
+- Rockbox saved the selected value twice. Each `Time and date saved` message
+  cleared automatically after about one second, returned to the Time & Date
+  page, and left Back/Menu and the rest of the UI responsive.
+- The corrected time showed advancing seconds before and after screen
+  sleep/Centre wake.
+- A complete power-off and Rockbox cold boot retained the corrected date/time.
+  Volume-Up Stock boot then showed the same accurate time and the correct
+  Wednesday label for 19 August 2026. January 2022 did not return.
+- `System → Restart Rockbox` did not respond to Centre. The stronger full cold
+  reboot still proved persistence across complete process recreation; the
+  separate menu action repair is deferred to Beta v1.3.0.
+- Beta v1.2.0 checklist item 5 is complete. The branch is ready to merge into
+  the integration baseline; the next unresolved release gate is item 6, wheel
+  vibration intensity.
+
 # 2026-08-18 — Beta v1.2.0 item 05 time/date V2 ready for physical test
 
 - V1 physically displayed `Time and date saved`, proving that the complete

@@ -2,8 +2,8 @@
 
 Branch: `beta2/05-time-date-persistence`
 
-Release state: pending physical acceptance. This branch must not be merged or
-shipped until every item 5 persistence check passes.
+Release state: physically accepted on Time/Date V2. The branch is ready to
+merge into the Beta v1.2.0 integration baseline.
 
 ## Persistent failure traced before V1
 
@@ -138,4 +138,30 @@ before the call.
 9. Confirm there is no reversion to January 2022 at any point.
 
 If any step fails, preserve the SD marker and root-broker evidence before
-starting V3. Item 5 remains pending until the complete sequence passes.
+starting V3. At candidate lock, item 5 remained pending until the complete
+sequence passed.
+
+## V2 physical acceptance — 2026-08-19
+
+The exact locked V2 package flashed with `STEP:DONE`, `PROGRESS:100`, exact Y2
+CID/geometry verification, complete MBR/EBR readback, protected auxiliary
+resets suppressed, and PRELOADER skipped because it already matched.
+
+- Rockbox reached its responsive root UI after the flash.
+- The first save displayed `Time and date saved`, cleared automatically after
+  about one second, and returned to the Time & Date page.
+- Back/Menu returned normally to the main Settings page.
+- A second corrected save also completed and returned normally.
+- Reopening the editor showed the corrected value with advancing seconds.
+- Screen sleep and Centre-button wake retained the page and advancing clock.
+- A full power-off and Rockbox cold boot retained the corrected date/time.
+- Volume-Up Stock boot showed the same accurate time and the correct Wednesday
+  day label for 19 August 2026.
+- The clock never reverted to January 2022 and no save-error message appeared.
+
+`System → Restart Rockbox` did not respond to Centre. That is a separate menu
+action fault, not a clock-persistence failure: the full cold reboot recreated
+the complete Rockbox/Android process stack and retained the value. The project
+owner deferred repair of that action to Beta v1.3.0.
+
+Beta v1.2.0 checklist item 5 is complete.
