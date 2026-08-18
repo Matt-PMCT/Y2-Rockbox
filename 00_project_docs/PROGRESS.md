@@ -2,6 +2,32 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-18 — Beta v1.2.0 item 05 time/date V2 ready for physical test
+
+- V1 physically displayed `Time and date saved`, proving that the complete
+  editor/JNI/broker/RTC path returned success, but Rockbox remained frozen on
+  the success splash. Android input haptics and display sleep/wake remained
+  responsive.
+- SD evidence records request `20260818.002136`, the wall-clock jump from
+  `1640995693926` to `1787012496762` ms, and broker `status=ok`. The writer did
+  not falsely acknowledge the request.
+- Root cause is the Rockbox hosted scheduler: its tick and callback POSIX
+  timers used `CLOCK_REALTIME`, so the multi-year civil-time correction stopped
+  tick-dependent UI continuation on the Y2 Android 4.4/Linux stack.
+- V2 changes those two elapsed-runtime timers to `CLOCK_MONOTONIC`. The V1
+  verified RTC writer and broker are preserved exactly; no boot-presentation
+  work is included.
+- The repeat ARM build is byte-identical. Disassembly confirms both
+  `timer_create` sites pass clock ID 1. Inside the APK, only
+  `lib/armeabi/librockbox.so` changes from V1, excluding signing metadata.
+- Built `build-intermediates/beta2-05-time-date-v2-test.zip` at `362380925`
+  bytes with SHA-256
+  `70F66416D5614DBAA23E78E31E388F901DC0C40B7A03AB38242BC82F379833EF`.
+  Only `system.img` changes from V1; all other partitions are byte-identical.
+- Focused validation passes `18/18`, the repeat package is byte-identical, and
+  guarded writer/launcher validation passes `9/9` with no device access. Item
+  5 remains pending physical save, UI continuation, and persistence testing.
+
 # 2026-08-18 — Beta v1.2.0 item 05 time/date V1 ready for physical test
 
 - Started `beta2/05-time-date-persistence` from accepted `main` commit

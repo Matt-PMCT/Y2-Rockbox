@@ -132,10 +132,14 @@ test builds, not Beta 2 releases.
    - Set a new value, confirm live clock advance, then verify it after screen
      sleep, Rockbox restart, complete power-off, Rockbox boot, and Stock boot.
    - No save error, reversion to the January 2022 default, or route mismatch.
-   - V1 is ready for physical testing. It replaces V99's unverified Toolbox
-     clock command with an RTC-aware root writer and requires a successful live
-     readback before Rockbox receives `ok`. Item 5 remains open until the full
-     persistence sequence passes on hardware.
+   - V1 proved the RTC-aware writer and live readback: SD evidence records the
+     requested August 2026 value, the multi-year wall-clock jump, and broker
+     `status=ok`. It then froze on the success splash because Rockbox hosted
+     runtime ticks used `CLOCK_REALTIME`.
+   - V2 moves the hosted tick and callback timers to `CLOCK_MONOTONIC` while
+     preserving the verified V1 writer. Its focused checks pass `18/18`, both
+     APK and package repeat builds are byte-identical, and guarded-writer checks
+     pass `9/9`. Item 5 remains open pending the complete physical sequence.
 
 6. [ ] **Wheel vibration intensity**
    - `0 ms` must produce no vibration from wheel movement or selection.

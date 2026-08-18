@@ -64,15 +64,78 @@ byte-identical to main.
 - Guarded writer/launcher validation: `9/9` passed
 - Physical device action during build and validation: none
 
-## V1 physical pass gate
+## V1 physical result and SD evidence
+
+V1 proved the privileged clock transaction but failed the UI-continuation
+gate. The Y2 displayed `Time and date saved`, then remained frozen on that
+message. Back/Menu, Centre, and Play/Pause still produced Android haptic input,
+and Power could sleep and wake the screen, but Rockbox did not advance or
+redraw.
+
+The SD runtime marker records the complete transaction:
+
+- selected value: `20260818.002136`
+- before wall clock: `1640995693926` ms
+- broker response wall clock: `1787012496762` ms
+- broker response: `status=ok`
+- elapsed-time progression remained sane: `552717` ms before submission and
+  `557136` ms at acknowledgement
+
+This proves the live clock jumped to the requested August 2026 value and the
+verified writer returned success. It also isolates the freeze to Rockbox after
+the wall-clock jump rather than the editor, JNI bridge, broker, RTC writer, or
+Android input/display layer.
+
+## V2 root cause and implementation
+
+Rockbox draws the success message and then calls `splash(HZ, ...)`, which waits
+for the Rockbox tick scheduler. On this hosted target, both the fundamental tick
+timer and hardware-style callback timer were created with `CLOCK_REALTIME`.
+The multi-year wall-clock correction disrupted that runtime timer source on the
+Y2's Android 4.4/Linux stack, so Rockbox's tick-dependent UI continuation never
+completed while Android remained responsive.
+
+V2 changes only the two hosted runtime timers in
+`firmware/target/hosted/kernel-unix.c` to `CLOCK_MONOTONIC`. Wall-clock display
+and RTC saving remain realtime-based; only elapsed-runtime scheduling becomes
+immune to civil-time changes. The V1 broker and verified RTC writer are
+preserved byte-for-byte. Boot presentation remains parked and untouched.
+
+The compiled ARM object was disassembled after the repeat build. Both
+`timer_create` call sites load clock ID `1` (`CLOCK_MONOTONIC`) immediately
+before the call.
+
+## V2 locked physical-test candidate
+
+- Package: `build-intermediates/beta2-05-time-date-v2-test.zip`
+- Size: `362380925` bytes
+- SHA-256:
+  `70F66416D5614DBAA23E78E31E388F901DC0C40B7A03AB38242BC82F379833EF`
+- Changed partition from Time/Date V1: `system.img` only
+- Changed APK payload from V1: `lib/armeabi/librockbox.so` only, excluding
+  regenerated signing metadata
+- V2 APK SHA-256:
+  `924F79FA13A5874B06EEAC3991DB8093016D61F83AF31FDE9ED522134E218AD5`
+- V2 `librockbox.so` SHA-256:
+  `4D1D5DFAF0962CF95F124EED9E53F96ECD551487A31789B0B0D277A52F40D284`
+- Focused image validation: `18/18` passed
+- Repeat APK build: byte-identical
+- Repeat package build: byte-identical
+- Guarded writer/launcher validation: `9/9` passed
+- Physical device action during V2 build and validation: none
+
+## V2 physical pass gate
 
 1. Boot Rockbox and set a deliberately changed, easily recognized date/time.
-2. Confirm there is no save-error popup and the displayed seconds advance.
-3. Sleep and wake the screen; confirm the value continues correctly.
-4. Restart Rockbox; confirm the value remains correct.
-5. Fully power off, boot Rockbox again, and confirm the value remains correct.
-6. Boot Stock UI and confirm it sees the same date/time.
-7. Confirm there is no reversion to January 2022 at any point.
+2. Confirm `Time and date saved` clears automatically after about one second
+   and returns to the Time & Date screen.
+3. Confirm Back/Menu exits normally and the Rockbox UI remains responsive.
+4. Reopen Time & Date and confirm the displayed seconds advance.
+5. Sleep and wake the screen; confirm the value continues correctly.
+6. Restart Rockbox; confirm the value remains correct.
+7. Fully power off, boot Rockbox again, and confirm the value remains correct.
+8. Boot Stock UI and confirm it sees the same date/time.
+9. Confirm there is no reversion to January 2022 at any point.
 
 If any step fails, preserve the SD marker and root-broker evidence before
-starting V2. Item 5 remains pending until the complete sequence passes.
+starting V3. Item 5 remains pending until the complete sequence passes.
