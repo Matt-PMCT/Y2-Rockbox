@@ -1,8 +1,9 @@
 #!/system/bin/sh
 
-BUILD="y2-v99-system-broker"
+BUILD="y2-beta2-time-date-v1-verified-clock-broker"
 PROTOCOL_VERSION="3"
 CONTENT="/system/bin/content"
+CLOCK_SETTER="/system/bin/y2_clock_set"
 REQUEST_URI="content://org.rockbox.y2.bootroutes/request"
 RESPONSE_URI="content://org.rockbox.y2.bootroutes/response"
 CLOCK_REQUEST_URI="content://org.rockbox.y2.bootroutes/clock_request"
@@ -108,22 +109,24 @@ process_clock_request() {
         return 1
     fi
 
-    log_event "clock_broker=received request_id=$CLOCK_REQUEST_ID value=$CLOCK_VALUE"
-    DATE_OUTPUT=$(date -s "$CLOCK_VALUE" 2>&1)
-    DATE_EXIT=$?
-    if [ "$DATE_EXIT" -eq 0 ]; then
-        RTC_OUTPUT=""
-        if [ -x /system/bin/hwclock ]; then
-            RTC_OUTPUT=$(/system/bin/hwclock -w 2>&1)
-        fi
+    log_event "clock_broker=received request_id=$CLOCK_REQUEST_ID value=$CLOCK_VALUE writer=$CLOCK_SETTER"
+    if [ ! -x "$CLOCK_SETTER" ]; then
+        write_response "$CLOCK_RESPONSE_URI" "$CLOCK_REQUEST_ID" error-set-failed
+        log_event "clock_broker=failed request_id=$CLOCK_REQUEST_ID value=$CLOCK_VALUE reason=verified-writer-missing"
+        return 1
+    fi
+
+    CLOCK_OUTPUT=$("$CLOCK_SETTER" "$CLOCK_VALUE" 2>&1)
+    CLOCK_EXIT=$?
+    if [ "$CLOCK_EXIT" -eq 0 ]; then
         sync
         if write_response "$CLOCK_RESPONSE_URI" "$CLOCK_REQUEST_ID" ok; then
-            log_event "clock_broker=acknowledged request_id=$CLOCK_REQUEST_ID value=$CLOCK_VALUE actual=$(date +%Y%m%d.%H%M%S 2>/dev/null) date_output=$DATE_OUTPUT rtc_output=$RTC_OUTPUT"
+            log_event "clock_broker=acknowledged request_id=$CLOCK_REQUEST_ID value=$CLOCK_VALUE actual=$(date +%Y%m%d.%H%M%S 2>/dev/null) writer_output=$CLOCK_OUTPUT"
             return 0
         fi
     fi
     write_response "$CLOCK_RESPONSE_URI" "$CLOCK_REQUEST_ID" error-set-failed
-    log_event "clock_broker=failed request_id=$CLOCK_REQUEST_ID value=$CLOCK_VALUE exit=$DATE_EXIT output=$DATE_OUTPUT"
+    log_event "clock_broker=failed request_id=$CLOCK_REQUEST_ID value=$CLOCK_VALUE exit=$CLOCK_EXIT writer_output=$CLOCK_OUTPUT"
     return 1
 }
 

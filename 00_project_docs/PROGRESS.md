@@ -2,6 +2,78 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-19 — Beta v1.2.0 item 05 time/date physically accepted
+
+- The exact Time/Date V2 guarded flash completed with `STEP:DONE`,
+  `PROGRESS:100`, exact Y2 CID/geometry verification, MBR/EBR readback, no
+  protected auxiliary resets, and no unnecessary PRELOADER rewrite.
+- Rockbox saved the selected value twice. Each `Time and date saved` message
+  cleared automatically after about one second, returned to the Time & Date
+  page, and left Back/Menu and the rest of the UI responsive.
+- The corrected time showed advancing seconds before and after screen
+  sleep/Centre wake.
+- A complete power-off and Rockbox cold boot retained the corrected date/time.
+  Volume-Up Stock boot then showed the same accurate time and the correct
+  Wednesday label for 19 August 2026. January 2022 did not return.
+- `System → Restart Rockbox` did not respond to Centre. The stronger full cold
+  reboot still proved persistence across complete process recreation; the
+  separate menu action repair is deferred to Beta v1.3.0.
+- Beta v1.2.0 checklist item 5 is complete. The branch is ready to merge into
+  the integration baseline; the next unresolved release gate is item 6, wheel
+  vibration intensity.
+
+# 2026-08-18 — Beta v1.2.0 item 05 time/date V2 ready for physical test
+
+- V1 physically displayed `Time and date saved`, proving that the complete
+  editor/JNI/broker/RTC path returned success, but Rockbox remained frozen on
+  the success splash. Android input haptics and display sleep/wake remained
+  responsive.
+- SD evidence records request `20260818.002136`, the wall-clock jump from
+  `1640995693926` to `1787012496762` ms, and broker `status=ok`. The writer did
+  not falsely acknowledge the request.
+- Root cause is the Rockbox hosted scheduler: its tick and callback POSIX
+  timers used `CLOCK_REALTIME`, so the multi-year civil-time correction stopped
+  tick-dependent UI continuation on the Y2 Android 4.4/Linux stack.
+- V2 changes those two elapsed-runtime timers to `CLOCK_MONOTONIC`. The V1
+  verified RTC writer and broker are preserved exactly; no boot-presentation
+  work is included.
+- The repeat ARM build is byte-identical. Disassembly confirms both
+  `timer_create` sites pass clock ID 1. Inside the APK, only
+  `lib/armeabi/librockbox.so` changes from V1, excluding signing metadata.
+- Built `build-intermediates/beta2-05-time-date-v2-test.zip` at `362380925`
+  bytes with SHA-256
+  `70F66416D5614DBAA23E78E31E388F901DC0C40B7A03AB38242BC82F379833EF`.
+  Only `system.img` changes from V1; all other partitions are byte-identical.
+- Focused validation passes `18/18`, the repeat package is byte-identical, and
+  guarded writer/launcher validation passes `9/9` with no device access. Item
+  5 remains pending physical save, UI continuation, and persistence testing.
+
+# 2026-08-18 — Beta v1.2.0 item 05 time/date V1 ready for physical test
+
+- Started `beta2/05-time-date-persistence` from accepted `main` commit
+  `3c9d53a`, with the boot-feedback branch kept parked and out of scope.
+- Reconciled V90–V99 evidence. V98 proved the selected calendar value reached
+  the Android service but app-level `SET_TIME` was denied. V99's root fallback
+  could falsely acknowledge success because KitKat Toolbox `date -s` discards
+  the RTC ioctl result, the Y2 image has no `hwclock`, and the broker performed
+  no live readback.
+- Added a root-only ARM clock writer that validates the complete calendar,
+  uses `ANDROID_ALARM_SET_RTC` with a strict `/dev/rtc0` fallback, and returns
+  success only after live-clock verification within four seconds.
+- Reworked only the clock portion of the existing V99 system broker. The
+  current-boot protocol, Rockbox/JNI/Java path, route persistence, USB cleanup,
+  and all other broker behavior are preserved.
+- Built `build-intermediates/beta2-05-time-date-v1-test.zip` from physically
+  accepted Overlay V7. Only `system.img` changes; boot/recovery, the APK,
+  native libraries, and every non-system partition remain byte-identical.
+- Locked package SHA-256:
+  `AE3C8E343B511EDA6B695C0CB003E075B9AD2BC031DF626287D455C0DEAAC22B`.
+- Focused validation passed `14/14`, a repeat build was byte-identical, and the
+  guarded writer/launcher safety gate passed `9/9`. No device was accessed.
+- Physical acceptance must still prove save, live advance, sleep/wake,
+  Rockbox restart, full power-off persistence, Stock UI agreement, and no
+  January 2022 reversion. Item 5 remains pending.
+
 # 2026-08-14 - Overlay V4 Physical Failure; V5 Binder Session Candidate Ready
 
 Status: V4 rejected; V5 offline gates pass

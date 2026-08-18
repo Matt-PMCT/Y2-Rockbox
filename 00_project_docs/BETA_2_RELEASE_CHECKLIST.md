@@ -127,10 +127,24 @@ test builds, not Beta 2 releases.
      physical cable sessions, one five-poll rearm, and no extra first-session
      launch. Item 4 is complete.
 
-5. [ ] **Time and date saving and persistence**
+5. [x] **Time and date saving and persistence**
+   - Active work record: `BETA_2_05_TIME_DATE_PERSISTENCE.md`.
    - Set a new value, confirm live clock advance, then verify it after screen
      sleep, Rockbox restart, complete power-off, Rockbox boot, and Stock boot.
    - No save error, reversion to the January 2022 default, or route mismatch.
+   - V1 proved the RTC-aware writer and live readback: SD evidence records the
+     requested August 2026 value, the multi-year wall-clock jump, and broker
+     `status=ok`. It then froze on the success splash because Rockbox hosted
+     runtime ticks used `CLOCK_REALTIME`.
+   - V2 moves the hosted tick and callback timers to `CLOCK_MONOTONIC` while
+     preserving the verified V1 writer. Its focused checks pass `18/18`, both
+     APK and package repeat builds are byte-identical, and guarded-writer checks
+     pass `9/9`.
+   - Physical pass on the exact V2 package: two saves cleared automatically,
+     navigation remained responsive, seconds advanced across sleep/wake, the
+     corrected value survived a full Rockbox cold reboot, Stock showed the same
+     time and correct day, and January 2022 never returned. The separate
+     non-working `System → Restart Rockbox` action is deferred to v1.3.0.
 
 6. [ ] **Wheel vibration intensity**
    - `0 ms` must produce no vibration from wheel movement or selection.
