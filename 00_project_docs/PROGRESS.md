@@ -2,6 +2,32 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-19 — Wheel-vibration V1 rejected; V2 candidate ready
+
+- V1 booted responsively, saved and redisplayed `0 ms`, and produced no beep,
+  but still vibrated on every wheel step. It is rejected.
+- SD evidence proves V1 worked as implemented: each wheel event recorded
+  `implicitHaptic=false`, `implicitSound=false`, setting index `0`, and an
+  explicit `0 ms` vibrator cancellation.
+- The actual remaining source is the MediaTek vendor InputReader. Kernel logs
+  show its thread starting a fixed value-60 vibration before Rockbox receives
+  the DPAD event; framework logs show it reading
+  `haptic_feedback_enabled=1` on each key.
+- V2 temporarily suppresses that vendor setting only while Rockbox is
+  foreground and restores the exact prior value during activity pause/destroy.
+  Stock and USB foreground ownership therefore retain their original policy.
+- The exact Y2 framework declares `WRITE_SETTINGS` as a normal permission, and
+  the V2 APK requests it. Rockbox's explicit bounded `0–220 ms` path remains
+  the sole foreground wheel-feedback owner.
+- Built `beta2-06-wheel-vibration-v2-test.zip`, size `362383561`, SHA-256
+  `1FB76BB4147EEE86F143B6FE689C9FBFEFDFEC2CE09AB26AB265B998EF407CC0`.
+  Only `system.img` changes from accepted Time/Date V2; all native libraries
+  and resources remain exact.
+- Focused validation passes `18/18`, clean repeat APK and package builds are
+  byte-identical, and guarded-writer/launcher validation passes `9/9` with
+  both offline preflights proving no device access. Physical testing remains
+  required; this is not a Beta release.
+
 # 2026-08-19 — Beta v1.2.0 item 06 wheel-vibration V1 candidate
 
 - Started isolated branch `beta2/06-wheel-vibration-intensity` from the merged,

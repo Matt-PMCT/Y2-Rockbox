@@ -4,7 +4,7 @@ Date: 2026-08-19
 
 Branch: `beta2/06-wheel-vibration-intensity`
 
-Status: **V1 offline gates passed; awaiting focused physical test**
+Status: **V1 rejected on hardware; V2 offline gates passed and is ready for focused physical test**
 
 ## Acceptance gate
 
@@ -41,6 +41,40 @@ Rockbox duration setting did not own.
 - Record wheel key-down events plus the live implicit-feedback flags in the SD
   marker so the physical result is diagnosable.
 
+## V1 physical result and corrected root cause
+
+V1 failed the required `0 ms` test. The selected value persisted and the UI
+remained responsive, but each wheel step still vibrated. There was no beep.
+
+The returned SD evidence removes the remaining ambiguity:
+
+- Every wheel key reached Rockbox with `implicitHaptic=false` and
+  `implicitSound=false`.
+- Every explicit Rockbox request used setting index `0`, total duration
+  `0 ms`, and called the vibrator cancellation path.
+- The MediaTek kernel log shows the separate `InputReader` thread starting the
+  vibrator with value `60` before Rockbox's `system_server` cancellation.
+- Live framework logs show vendor InputReader consulting
+  `haptic_feedback_enabled=1` for each DPAD wheel event.
+
+The vibration is therefore not framebuffer feedback. It is a MediaTek
+physical-key policy upstream of the app, with a fixed 60 ms duration.
+
+## V2 implementation
+
+- While `RockboxActivity` is foreground, save the live vendor haptic setting
+  and set `Settings.System.HAPTIC_FEEDBACK_ENABLED` to `0` before input.
+- Restore the exact previous value synchronously in `onPause`, and again from
+  `onDestroy` as a lifecycle safeguard. This covers USB/Stock/activity
+  handoffs without permanently changing the system preference.
+- Request `WRITE_SETTINGS`; the exact Y2 framework declares it protection
+  level `normal`, so the installed system APK receives it.
+- Keep V1's framebuffer-local haptic/sound suppression.
+- Keep Rockbox's explicit bounded `0–220 ms` vibrator path and true-off
+  cancellation unchanged.
+- Add SD markers recording requested, observed, and restored vendor-policy
+  values.
+
 The accepted Time/Date V2 native libraries, resources, boot images, userdata,
 and every non-system partition remain byte-identical. Within the APK, only
 `classes.dex` changes.
@@ -58,12 +92,27 @@ D96F80CEBBA34A4FA72271999C937348612CE2684F9A00568D3727974B16A4A1
 
 This is an internal focused test image, not a Beta release.
 
+Physical result: **rejected** because `0 ms` still vibrated.
+
+## V2 candidate
+
+```text
+build-intermediates/beta2-06-wheel-vibration-v2-test.zip
+size: 362383561 bytes
+SHA-256: 1FB76BB4147EEE86F143B6FE689C9FBFEFDFEC2CE09AB26AB265B998EF407CC0
+
+Rockbox APK SHA-256:
+C497E311C3718506624D71A6B8D77A30ADDC35E5BB486EB20D23B90E4CC7766F
+```
+
+This is an internal focused test image, not a Beta release.
+
 ## Offline evidence
 
-- Focused candidate validation: `16/16` passed.
+- V2 focused candidate validation: `18/18` passed.
 - Candidate partition delta: `system.img` only.
-- APK delta from accepted Time/Date V2: `classes.dex` only, excluding signature
-  metadata.
+- APK delta from accepted Time/Date V2: `AndroidManifest.xml` and `classes.dex`
+  only, excluding signature metadata.
 - All native libraries and Rockbox resources are byte-identical to the accepted
   Time/Date V2 candidate.
 - Packaged sparse system converts to the exact validated raw system.

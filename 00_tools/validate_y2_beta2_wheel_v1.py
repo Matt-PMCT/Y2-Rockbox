@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Focused offline validation for wheel-vibration V1."""
+"""Focused offline validation for a wheel-vibration candidate."""
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -14,16 +15,28 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
+ITERATION = os.environ.get("Y2_WHEEL_ITERATION", "v1")
+if ITERATION not in ("v1", "v2"):
+    raise RuntimeError(f"unsupported wheel iteration: {ITERATION}")
+STEM = f"beta2-06-wheel-vibration-{ITERATION}"
 BASE = WORK / "beta2-05-time-date-v2-test.zip"
-PACKAGE = WORK / "beta2-06-wheel-vibration-v1-test.zip"
-SYSTEM_DIR = WORK / "beta2-06-wheel-vibration-v1-system"
-ANDROID_DIR = WORK / "rockbox-android-y2-beta2-wheel-v1"
+PACKAGE = WORK / f"{STEM}-test.zip"
+SYSTEM_DIR = WORK / f"{STEM}-system"
+ANDROID_DIR = WORK / f"rockbox-android-y2-beta2-wheel-{ITERATION}"
 SOURCE = (ROOT / "11_rockbox_android/rockbox-y1/android/src/org/rockbox"
           / "RockboxFramebuffer.java")
-REPORT = WORK / "beta2-06-wheel-vibration-v1-focused-validation.json"
+ACTIVITY = (ROOT / "11_rockbox_android/rockbox-y1/android/src/org/rockbox"
+            / "RockboxActivity.java")
+ANDROID_MANIFEST = (ROOT / "11_rockbox_android/rockbox-y1/android"
+                    / "AndroidManifest.xml")
+REPORT = WORK / f"{STEM}-focused-validation.json"
 EXPECTED_BASE_SHA256 = "70F66416D5614DBAA23E78E31E388F901DC0C40B7A03AB38242BC82F379833EF"
-EXPECTED_PACKAGE_SHA256 = "5BCB95AF6701077DE49EB5C25DB9C0BA881B2974CBECD9830FE09D98E24EA353"
-EXPECTED_APK_SHA256 = "D96F80CEBBA34A4FA72271999C937348612CE2684F9A00568D3727974B16A4A1"
+EXPECTED_PACKAGE_SHA256 = os.environ.get(
+    "Y2_WHEEL_EXPECTED_PACKAGE_SHA256",
+    "5BCB95AF6701077DE49EB5C25DB9C0BA881B2974CBECD9830FE09D98E24EA353")
+EXPECTED_APK_SHA256 = os.environ.get(
+    "Y2_WHEEL_EXPECTED_APK_SHA256",
+    "D96F80CEBBA34A4FA72271999C937348612CE2684F9A00568D3727974B16A4A1")
 FIRMWARE_FILES = (
     "EBR1", "EBR2", "MBR", "MT6582_Android_scatter.txt", "boot.img",
     "cache.img", "lk.bin", "logo.bin", "preloader_eastaeon82_wet_kk.bin",
@@ -89,13 +102,13 @@ def main() -> None:
           all(base[name] == candidate[name] for name in unchanged),
           {name: digest(candidate[name]) for name in unchanged})
 
-    manifest = json.loads(candidate["beta2-06-wheel-vibration-v1-test.json"])
+    manifest = json.loads(candidate[f"{STEM}-test.json"])
     hashes_match = all(
         manifest["image_sha256"].get(name) == digest(candidate[name])
         for name in FIRMWARE_FILES)
     check("manifest_scope_and_hashes",
           manifest.get("branch") == "beta2/06-wheel-vibration-intensity"
-          and manifest.get("iteration") == "v1"
+          and manifest.get("iteration") == ITERATION
           and manifest.get("changed_from_time_date_v2") == ["system.img"]
           and hashes_match,
           {"branch": manifest.get("branch"), "hashes_match": hashes_match})
@@ -117,6 +130,22 @@ def main() -> None:
           and "vibrator.cancel()" in source
           and "Math.min(baseDuration, duration_mapping.length - 1)" in source,
           "bounded explicit vibration plus true-off cancel")
+    if ITERATION == "v2":
+        activity = ACTIVITY.read_text(encoding="utf-8")
+        android_manifest = ANDROID_MANIFEST.read_text(encoding="utf-8")
+        policy_tokens = (
+            "Settings.System.HAPTIC_FEEDBACK_ENABLED",
+            'suppressVendorWheelHaptic("onResume")',
+            'restoreVendorWheelHaptic("onPause")',
+            "RockboxWheel:vendor-haptic suppress",
+            "RockboxWheel:vendor-haptic restore",
+        )
+        check("vendor_inputreader_policy_source",
+              all(token in activity for token in policy_tokens),
+              {token: token in activity for token in policy_tokens})
+        check("write_settings_permission_source",
+              "android.permission.WRITE_SETTINGS" in android_manifest,
+              "system-app permission requested")
 
     debugfs_path = tool("debugfs", "/opt/homebrew/opt/e2fsprogs/sbin/debugfs")
     simg2img_path = tool("simg2img", "/opt/homebrew/bin/simg2img")
@@ -142,8 +171,8 @@ def main() -> None:
         debugfs(debugfs_path, base_raw,
                 "dump /app/Rockbox.apk Rockbox.base.apk", temp)
 
-        built_apk = ANDROID_DIR / "rockbox-y2-beta2-wheel-v1.apk"
-        built_full = ANDROID_DIR / "rockbox-y2-beta2-wheel-v1-full.zip"
+        built_apk = ANDROID_DIR / f"rockbox-y2-beta2-wheel-{ITERATION}.apk"
+        built_full = ANDROID_DIR / f"rockbox-y2-beta2-wheel-{ITERATION}-full.zip"
         check("embedded_apk_exact",
               apk.read_bytes() == built_apk.read_bytes()
               and file_digest(apk) == EXPECTED_APK_SHA256,
@@ -160,10 +189,18 @@ def main() -> None:
             new_native = {name: new.read(name) for name in new.namelist()
                           if name.startswith("lib/armeabi/")}
             apk_crc = new.testzip()
-        check("apk_delta_classes_only", apk_delta == ["classes.dex"], apk_delta)
+        expected_apk_delta = (["AndroidManifest.xml", "classes.dex"]
+                              if ITERATION == "v2" else ["classes.dex"])
+        check("apk_delta_expected", apk_delta == expected_apk_delta, apk_delta)
+        compiled_tokens = list(tokens[2:])
+        if ITERATION == "v2":
+            compiled_tokens.extend((
+                "RockboxWheel:vendor-haptic suppress",
+                "RockboxWheel:vendor-haptic restore",
+            ))
         check("compiled_diagnostics_present",
               apk_crc is None
-              and all(token.encode() in dex for token in tokens[2:]),
+              and all(token.encode() in dex for token in compiled_tokens),
               {"apk_crc": apk_crc, "dex_sha256": digest(dex)})
         check("accepted_native_payloads_preserved",
               old_native == new_native
@@ -189,7 +226,7 @@ def main() -> None:
 
     passed = sum(1 for result in results if result["passed"])
     report = {
-        "candidate": "beta2-06-wheel-vibration-v1-test",
+        "candidate": f"{STEM}-test",
         "passed": passed, "total": len(results),
         "all_passed": passed == len(results),
         "package_sha256": file_digest(PACKAGE),
