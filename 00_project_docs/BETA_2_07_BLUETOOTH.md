@@ -4,7 +4,7 @@ Date: 2026-08-19
 
 Branch: `beta2/07-bluetooth`
 
-Status: **V1 superseded before flash; V2 physically accepted**
+Status: **Rockbox V2 accepted; Stock compatibility reopened for focused V1**
 
 ## Acceptance gate
 
@@ -20,6 +20,8 @@ Status: **V1 superseded before flash; V2 physically accepted**
   from the Y2 speaker. A manual Play resumes through wired headphones when
   connected, otherwise through normal local output.
 - Back returns cleanly from Android Bluetooth Settings to the Rockbox root UI.
+- Stock UI must open a functional Bluetooth manager, connect the same saved
+  audio device, route Stock playback over A2DP, and return cleanly to Stock.
 
 ## Evidence and root cause
 
@@ -160,5 +162,69 @@ Physical result: **passed on the exact V2 candidate**.
   fallback, reconnection refresh, 23 play/pause and 11 next key-down events, and
   no Rockbox crash or ANR.
 
-The Bluetooth gate is complete. The candidate remains an internal focused test
-image until the remaining Beta 2 checklist items pass.
+The Rockbox half of the Bluetooth gate is complete. The candidate remains an
+internal focused test image until the reopened Stock compatibility half and the
+remaining Beta 2 checklist items pass.
+
+## Stock compatibility discovery
+
+The original V2 physical gate did not exercise Bluetooth from the Stock UI.
+That omission was found before PictureFlow V1 was flashed.
+
+Physical evidence on the exact accepted Bluetooth V2 image:
+
+- Stock displayed the saved JBL Flip 6 bond shared with Android Settings.
+- Stock did not auto-connect after the speaker was powered on.
+- Selecting the saved JBL left Stock at `Connecting` indefinitely. Bluetooth
+  off/on repeated the same indefinite state, and Stock playback stayed on the
+  Y2 speaker.
+- The same saved JBL connected immediately when selected through Android's
+  standard Bluetooth Settings screen, and Rockbox A2DP playback still worked.
+
+The accepted system image contains the signed Stock launcher unchanged. Its
+SHA-256 is `AD39091E24CB0542FFEBF0D2E922860B3A51EA13B5A2F95233FED159F62CB1BD`.
+Decompilation of that exact APK confirms that Stock uses its own private
+`com.innioasis.y1.bluetooth.BluetoothActivity` and a reflection-based hidden
+`BluetoothA2dp.connect()` flow. It does not use the Android Settings activity
+that passed. This is therefore a pre-existing manufacturer frontend defect
+newly exposed by expanded testing, not a regression caused by Bluetooth V2 or
+PictureFlow.
+
+## Stock V1 design
+
+Branch: `beta2/07-bluetooth-stock-ui`
+
+- Keep the signed Stock launcher, accepted Bluetooth V2 `system.img`, and all
+  userdata byte-for-byte unchanged.
+- On the Stock route only, detect the exact broken Stock Bluetooth activity.
+- Clear that activity back to Stock Main before opening the proven
+  `android.settings.BLUETOOTH_SETTINGS` action. This makes Back return to the
+  Stock root instead of reopening the broken screen.
+- Launch once per Stock Bluetooth entry and rearm only after Stock Main is
+  foreground again.
+- Record redirect start, both activity results, and rearm in the existing SD
+  route diagnostics.
+
+Stock V1 passes only when Android Bluetooth Settings opens from the Stock menu,
+the JBL connects, Stock playback routes to it, controls work, disconnect and
+reconnect are clean, Back returns to Stock root, and Rockbox's already accepted
+Bluetooth behavior remains unchanged.
+
+## Stock V1 physical-test candidate
+
+Artifact: `build-intermediates/beta2-07-bluetooth-stock-v1-test.zip`
+
+SHA-256: `E0BD19D122209271F62952286F139AA4BB7A98F35D8C365B40B2F267F1FE9233`
+
+Offline result:
+
+- Focused firmware validation passed 13/13 checks.
+- Guarded-writer validation passed 9/9 checks without accessing a device.
+- A repeat build was byte-identical to the first build.
+- Only `boot.img` and `recovery.img` differ from accepted Bluetooth V2; within
+  both images, only `sbin/y2v40routeguard.sh` differs and both kernels remain
+  exact.
+- `system.img`, the signed Stock launcher, Rockbox APK, userdata, preloader,
+  LK, logo, cache, partition tables, and scatter remain exact.
+
+Status: ready for the first focused physical flash; not yet physically passed.

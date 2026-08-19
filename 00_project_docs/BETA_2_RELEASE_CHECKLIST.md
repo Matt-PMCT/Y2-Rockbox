@@ -181,7 +181,7 @@ test builds, not Beta 2 releases.
      both Stock states (`0` and `1`), with no failed write, incomplete restore,
      or armed journal left behind. Item 6 is complete.
 
-7. [x] **Bluetooth**
+7. [ ] **Bluetooth**
    - Active work record: `BETA_2_07_BLUETOOTH.md`.
    - Open a stable Bluetooth Settings screen, pair a device, route playback over
      A2DP, verify media controls, disconnect/reconnect, and confirm wired-output
@@ -203,7 +203,23 @@ test builds, not Beta 2 releases.
    - SD evidence identifies the exact V2 build and records two Settings
      launches, two A2DP connections, one disconnect with local-route fallback,
      successful reconnect refresh, remote media events, and no Rockbox crash or
-     ANR. Item 7 is complete.
+     ANR. The Rockbox half passes.
+   - Stock compatibility was not included in the original gate and is now
+     reopened. On accepted V2, Stock sees the shared JBL bond but remains at
+     `Connecting`; toggling Bluetooth does not recover it and Stock playback
+     remains local. The same bond connects through Android Settings, proving
+     the adapter, bond, and A2DP stack are functional.
+   - Stock's signed launcher is byte-identical to the accepted baseline and
+     contains a separate private Bluetooth activity with a hidden reflective
+     A2DP connection flow. Stock V1 will redirect only that activity to the
+     proven Android Bluetooth Settings screen while preserving the launcher,
+     system image, userdata, and accepted Rockbox behavior. Item 7 remains open
+     until both Stock and Rockbox paths pass on the focused candidate.
+   - Stock V1 is ready for physical test at SHA-256
+     `E0BD19D122209271F62952286F139AA4BB7A98F35D8C365B40B2F267F1FE9233`.
+     Focused firmware validation passes 13/13 and guarded-writer validation
+     passes 9/9. Only the route guard inside boot and recovery differs from
+     accepted Bluetooth V2.
 
 8. [ ] **PictureFlow artwork and cache stability**
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.

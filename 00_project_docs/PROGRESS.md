@@ -7357,3 +7357,25 @@ Important flashing constraint:
 
 - Flash V33 as `BOOTIMG` only using `Download Only`.
 - Do not use `Format All`, and do not select preloader, LK, system, userdata, or any other partition.
+# 2026-08-19 — Bluetooth item 7 reopened for Stock UI
+
+- Expanded physical testing found that accepted Bluetooth V2 passes through
+  Rockbox/Android Settings but fails through Stock's private Bluetooth screen.
+- Stock sees the saved JBL Flip 6 and remains at `Connecting`; Stock playback
+  stays local. The identical bond connects immediately through Android
+  Settings, isolating the failure to the Stock frontend rather than the radio,
+  bond database, or A2DP service.
+- The signed Stock launcher is unchanged from the accepted baseline. Its exact
+  private `com.innioasis.y1.bluetooth.BluetoothActivity` uses a separate hidden
+  reflective A2DP connection flow.
+- Opened isolated branch `beta2/07-bluetooth-stock-ui` from accepted `main`.
+  PictureFlow remains committed and untouched on its own branch.
+- Stock V1 will preserve the Stock APK and accepted Bluetooth V2 system image,
+  then redirect only the broken Stock Bluetooth activity to Android's proven
+  Bluetooth Settings with a clean Stock-root Back stack and SD diagnostics.
+- Built the deterministic Stock V1 physical-test package at SHA-256
+  `E0BD19D122209271F62952286F139AA4BB7A98F35D8C365B40B2F267F1FE9233`.
+  Focused validation passes 13/13 and guarded-writer validation passes 9/9.
+  Only the route guard in boot and recovery changes from accepted Bluetooth V2;
+  the system image, both UI APKs, userdata, kernels, and remaining firmware are
+  exact. No device was accessed during build or validation.
