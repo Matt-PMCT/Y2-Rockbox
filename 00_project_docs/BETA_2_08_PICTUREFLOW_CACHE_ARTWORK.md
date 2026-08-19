@@ -1,0 +1,127 @@
+# Beta 2 Item 08 — PictureFlow Artwork and Cache Stability
+
+Date: 2026-08-19
+
+Branch: `beta2/08-pictureflow-cache-artwork`
+
+Status: **V1 built and validated; physical test required**
+
+## Acceptance gate
+
+- PictureFlow opens and remains responsive with the existing database and music.
+- The first launch completes its cache-version rebuild without corrupt art.
+- Every visible album keeps its real cover while scrolling, after scrolling away
+  and back, and after revisiting it repeatedly.
+- Fast scrolling does not expose narrow glitched pixels, stale textures, or an
+  ordinary cache-miss placeholder.
+- A genuinely missing or unreadable cover may use the clean `?` artwork, but a
+  temporary RAM/disk miss may not be stored as missing art.
+- Rebuild Cache and corrupt-cache recovery complete safely.
+- PictureFlow exits cleanly to Rockbox and remains stable after restart.
+
+## Evidence and root cause
+
+The V98 video and image showed two related failures:
+
+- one album surface rendered as narrow random pixels, including its reflection;
+- valid covers disappeared during carousel movement and returned only after the
+  album was revisited or the loader caught up.
+
+The prior implementation had three concrete failure paths:
+
+1. A PFRAW file contained only width and height metadata. Plausible dimensions
+   could therefore pass even when the pixel payload was corrupt.
+2. A missing or corrupt per-album PFRAW returned the shared empty-slide handle.
+   The loader then recorded that placeholder as a successful cache entry for the
+   album, even when the real artwork was available.
+3. The background loader could evict and move buflib handles while the
+   foreground traversed and rendered the same cache without holding its mutex.
+   That allowed a renderer to retain a surface pointer whose handle had just
+   been freed or reused.
+
+V99 added short-read checks, atomic writes, and a fixed number of preload
+attempts, but it did not verify payload content, distinguish transient misses
+from confirmed missing art, prove that every visible index was resident, or
+serialize a full rendered frame against background eviction.
+
+## V1 implementation
+
+- Bump the derived cache to version 6 and give every PFRAW a format magic,
+  dimensions, exact payload byte count, and CRC32.
+- Keep atomic `.tmp` writes; reject and remove any derived file whose header,
+  length, payload read, or CRC is wrong.
+- On a missing/corrupt derived file, resolve and decode that album's real cover
+  immediately. Use its RAM copy for the current frame even if rewriting the
+  derived file fails.
+- Use the clean shared placeholder only after the database lookup or decoder
+  confirms there is no usable cover.
+- Check the exact visible index range around the centre album and keep loading
+  until every in-range index is resident or the bounded loader reports failure.
+- Preserve the complete visible window when the background disk-cache scan
+  completes instead of evicting every adjacent cover.
+- Coalesce stale loader wakeups.
+- Hold the buflib mutex for the complete rendered frame, preventing concurrent
+  handle eviction/reuse.
+- Write bounded exit diagnostics to
+  `.rockbox/rocks/demos/pictureflow/pictureflow-cache-v1.log`, including corrupt
+  files, on-demand covers, preload failures, and render misses.
+- Recover a bad shared empty-slide cache automatically.
+
+## V1 candidate
+
+```text
+build-intermediates/beta2-08-pictureflow-v1-test.zip
+size: 362391777 bytes
+SHA-256: 3A5D25B63C579E2414F07A976BC74066C5CF2B07C8015B7E738B97A06EF911EB
+
+Rockbox APK SHA-256:
+84D9D5014A826F92F8AD85373AF963C13106D98441DBC7D883B6A097E9D6556E
+
+PictureFlow plugin SHA-256:
+31C86FD1223EE565FBB0287812F5D0723678E98B451F65AD998E7B85A041D41B
+```
+
+This is an internal focused test image, not a Beta release.
+
+## Offline evidence
+
+- Legacy Android 19 compilation succeeds at the Y2's native 480×360 geometry.
+- Focused validation passes `19/19`.
+- Candidate partition delta from physically accepted Bluetooth V2 is
+  `system.img` only.
+- Inside the APK, only the Android build identity and `libmisc.so` resource
+  archive change, excluding signatures. The only Rockbox resource delta is
+  `.rockbox/rocks/demos/pictureflow.rock`.
+- Accepted Rockbox core, codecs, boot, recovery, partition tables, user data,
+  themes, and all other resources remain byte-identical.
+- The packaged sparse system converts to the exact validated raw filesystem;
+  filesystem validation passes stages 1–5.
+- Guarded writer and launcher validation passes `9/9`. Both offline preflights
+  bind the exact package, use the 12-entry single-process writer with PRELOADER
+  last, perform no whole-USER erase or auxiliary reset, and access no device.
+
+## Focused physical test order
+
+1. Boot normally to a responsive Rockbox root UI.
+2. Launch PictureFlow from Shortcuts. Allow the first cache-version-6 rebuild to
+   finish; do not interrupt it or remove power.
+3. Find albums with known covers, including the album that previously showed
+   narrow glitched pixels.
+4. Scroll slowly across at least ten albums. Confirm all visible side covers
+   remain artwork rather than placeholders or blank slots.
+5. Scroll away from a known cover, continue several albums, then scroll back.
+   Repeat in both directions. The same cover must already be present immediately.
+6. Scroll quickly forward and backward through a longer range. Stop on several
+   albums and require stable, correct artwork with no glitched pixels.
+7. Hold centre for one second, open `PictureFlow Main Menu`, run `Rebuild Cache`,
+   and repeat the scroll-away/scroll-back check after it completes.
+8. Exit PictureFlow normally, reopen it, and repeat the revisit check.
+9. Restart the Y2, reopen PictureFlow, and confirm the same artwork remains
+   stable without an unexpected rebuild or corruption.
+10. Power off and return the SD card for diagnostic and cache-file verification
+    before the branch can pass.
+
+Stop the focused test if cache rebuilding freezes, artwork becomes narrow random
+pixels, a known cover becomes a placeholder/blank slot, a cover appears only
+after revisiting or waiting, PictureFlow becomes unresponsive, or an accepted
+baseline feature regresses.

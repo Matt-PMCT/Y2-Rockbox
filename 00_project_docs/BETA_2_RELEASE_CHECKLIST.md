@@ -206,10 +206,16 @@ test builds, not Beta 2 releases.
      ANR. Item 7 is complete.
 
 8. [ ] **PictureFlow artwork and cache stability**
+   - Active work record: `BETA_2_08_PICTUREFLOW_CACHE_ARTWORK.md`.
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.
    - Covers must remain visible while scrolling and after revisiting albums.
    - Verify cache generation/rebuild, corrupt-cache recovery, return to Rockbox,
      and stability after restart.
+   - V1 adds versioned CRC-protected PFRAW files, real-cover on-demand recovery,
+     exact visible-window residency, visible-cover retention, serialized
+     foreground rendering, and focused cache diagnostics. Its candidate changes
+     only `system.img` from accepted Bluetooth V2; focused checks pass `19/19`
+     and guarded-writer checks pass `9/9`. Physical qualification remains open.
 
 9. [ ] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,
