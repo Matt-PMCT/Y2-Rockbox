@@ -4,7 +4,8 @@ Date: 2026-08-19
 
 Branch: `beta2/06-wheel-vibration-intensity`
 
-Status: **V1 rejected; V2 accepted on physical hardware**
+Status: **V1 rejected; V2 core behavior accepted; Stock separation reopened;
+V3 ready for physical test**
 
 ## Acceptance gate
 
@@ -13,7 +14,12 @@ Status: **V1 rejected; V2 accepted on physical hardware**
   from one another.
 - The accepted choice remains after leaving Settings, a Rockbox restart, and a
   complete power-off/cold boot.
-- Stock UI feedback behavior is not changed by the Rockbox setting.
+- Stock's Key vibration ON/OFF choice persists independently from Rockbox's
+  intensity choice in both directions.
+- Rockbox `0 ms` must not disable Stock haptics when Stock is ON, and enabling
+  Stock haptics must not change Rockbox's saved intensity.
+- Stock OFF must remain off after entering/leaving Rockbox, including a forced
+  power-off while Rockbox is suppressing the vendor input path.
 - No regression occurs in wheel navigation, sleep/wake, playback, or the
   already accepted Time/Date V2 behavior.
 
@@ -79,6 +85,30 @@ The accepted Time/Date V2 native libraries, resources, boot images, userdata,
 and every non-system partition remain byte-identical. Within the APK, only
 `classes.dex` changes.
 
+## Why V2 was reopened
+
+V2 passed Rockbox's intensity behavior, but the Stock observation only covered
+a pre-existing Stock value of `0`. Its previous Stock value lived only in
+`RockboxActivity` memory. A forced power-off can skip `onPause`/`onDestroy` and
+leave the shared vendor setting at `0` on the next Stock boot. That does not
+meet the stronger requirement that users can independently enable or disable
+Stock haptics without changing Rockbox.
+
+## V3 implementation
+
+- Keep Stock's ON/OFF setting and Rockbox's `0–220 ms` intensity as separate
+  route-owned preferences.
+- Persist the saved Stock value and an active-suppression journal in Android's
+  SettingsProvider rather than Activity memory.
+- Enter Rockbox in a crash-safe order: save Stock, arm the journal, then
+  suppress the MediaTek vendor feedback path.
+- Leave Rockbox in the reverse safe order: restore and verify Stock, then
+  disarm the journal.
+- Recover any armed journal before an authenticated Stock or Boot Settings
+  route becomes active, covering forced shutdown and process loss.
+- Preserve all accepted Rockbox native code, resources, intensity mapping,
+  sleep/wake behavior, and non-system partitions exactly.
+
 ## V1 candidate
 
 ```text
@@ -103,6 +133,19 @@ SHA-256: 1FB76BB4147EEE86F143B6FE689C9FBFEFDFEC2CE09AB26AB265B998EF407CC0
 
 Rockbox APK SHA-256:
 C497E311C3718506624D71A6B8D77A30ADDC35E5BB486EB20D23B90E4CC7766F
+```
+
+This is an internal focused test image, not a Beta release.
+
+## V3 candidate
+
+```text
+build-intermediates/beta2-06-wheel-vibration-v3-test.zip
+size: 362386809 bytes
+SHA-256: 760DD3CE198B78516468F96ED0BB9E76715D1CE747B205ED50C0D403D59417F1
+
+Rockbox APK SHA-256:
+EEABD6E3952FE6B8440D27B3CBE9D6D598DD8ECAB2E48A5C4BC340B321B1BEA2
 ```
 
 This is an internal focused test image, not a Beta release.
@@ -144,29 +187,39 @@ This is an internal focused test image, not a Beta release.
   `220 ms`, including `0`, `25`, `40`, `90`, and `220 ms`, matching the
   physical comparisons and proving the immediate preview path executed.
 
-Beta v1.2.0 checklist item 6 is complete. The unexpected intermediate Stock
-screen occurred around an uncertain shutdown/button sequence and is not treated
-as wheel-intensity evidence; route persistence remains independently owned by
-checklist item 13.
+The core Rockbox intensity result remains accepted, but checklist item 6 is
+reopened until V3 proves independent Stock ON/OFF persistence in both
+directions. The unexpected intermediate Stock screen remains independently
+owned by checklist item 13.
 
-## Focused physical test order
+## V3 offline evidence
 
-1. Boot normally to the Rockbox root UI and confirm wheel navigation remains
-   responsive.
-2. Open `Settings → Wheel vibration intensity`, select `0 ms`, and scroll at
-   least ten items. Require no vibration or selection beep.
-3. Select `90 ms`; require one immediate preview and clearly present feedback
-   while scrolling.
-4. Compare `25 ms` and `220 ms`; require an obvious duration difference and no
-   duplicate buzz per wheel step.
-5. Return to `0 ms`, leave Settings, and confirm it remains silent.
-6. Restart/cold boot and confirm the displayed selection remains `0 ms` and
-   scrolling remains silent.
-7. Boot Stock with Volume Up and confirm Stock navigation behavior is unchanged.
-8. Return the SD card for marker verification before accepting the branch.
+- Clean repeat APK and firmware builds reproduce the exact pinned hashes.
+- Focused validation passes `21/21`, including a 14-case interrupted-write and
+  power-loss state model.
+- Only `system.img` changes from accepted Wheel V2; all other partitions are
+  byte-identical.
+- Within the APK only `AndroidManifest.xml` and `classes.dex` change; accepted
+  native libraries and Rockbox resources remain byte-identical.
+- Guarded-writer and launcher validation passes `9/9`, and the dedicated
+  offline preflight binds the exact package without accessing the device.
+
+## V3 focused physical test order
+
+1. Boot Stock, turn Key vibration ON, and confirm Stock wheel feedback is on.
+2. Boot Rockbox, select `0 ms`, and confirm Rockbox is silent with no beep.
+3. Force a full power-off from Rockbox, boot Stock, and confirm Stock is still
+   ON.
+4. Turn Stock Key vibration OFF and confirm Stock is silent.
+5. Boot Rockbox and confirm its saved `0 ms` is unchanged and silent.
+6. Select `90 ms`, confirm one clear buzz per wheel step, then boot Stock and
+   confirm Stock remains OFF.
+7. Turn Stock ON, return to Rockbox, and confirm Rockbox remains at `90 ms`.
+8. Exercise normal and forced power-off transitions once more, then return the
+   SD card for journal/restore marker verification before acceptance.
 
 Stop the focused test if wheel navigation fails, a wheel step causes duplicate
 feedback, `0 ms` is not silent, non-zero levels do not differ, the value does
 not persist, or an accepted baseline feature regresses.
 
-Physical result: **passed on V2**.
+Physical result: **V3 pending; V2 Rockbox intensity behavior remains accepted**.

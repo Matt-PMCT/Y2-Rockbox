@@ -146,7 +146,7 @@ test builds, not Beta 2 releases.
      time and correct day, and January 2022 never returned. The separate
      non-working `System → Restart Rockbox` action is deferred to v1.3.0.
 
-6. [x] **Wheel vibration intensity**
+6. [ ] **Wheel vibration intensity**
    - Active work record: `BETA_2_06_WHEEL_VIBRATION_INTENSITY.md`.
    - `0 ms` must produce no vibration from wheel movement or selection.
    - Non-zero levels must be clearly distinguishable, preview immediately, and
@@ -166,9 +166,15 @@ test builds, not Beta 2 releases.
      produced a duplicate buzz; returning to `0 ms` was silent; sleep/wake was
      normal; and `0 ms` persisted through full power-off and restart.
    - SD evidence confirms all 13 foreground suppression cycles were paired
-     with successful exact-value restorations. Stock's live prior policy was
-     already `0`, explaining its silent navigation without evidence of a
-     leaked Rockbox setting. Item 6 is complete.
+     with successful exact-value restorations, but Stock's live prior policy
+     was already `0`. That did not test Stock enable/disable independently, and
+     V2 stored the prior value only in Activity memory, so forced shutdown could
+     skip restoration. Item 6 is reopened.
+   - V3 persistently journals Stock's independent ON/OFF choice, restores it
+     before Stock or Boot Settings routes, and keeps Rockbox's `0–220 ms`
+     intensity separate. Focused validation passes `21/21`, repeat builds are
+     exact, and guarded-writer validation passes `9/9`. Physical two-direction
+     Stock/Rockbox isolation testing remains required.
 
 7. [ ] **Bluetooth**
    - Open a stable Bluetooth Settings screen, pair a device, route playback over

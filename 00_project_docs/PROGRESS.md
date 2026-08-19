@@ -2,6 +2,27 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-19 — Wheel V2 separation reopened; crash-safe V3 ready
+
+- Reopened checklist item 6 because V2 only observed Stock's pre-existing OFF
+  value and held it in Activity memory. A forced shutdown could bypass the
+  lifecycle restore and leak Rockbox's vendor-path suppression into Stock.
+- V3 keeps Stock's Key vibration ON/OFF choice separate from Rockbox's bounded
+  `0–220 ms` intensity. It journals the Stock value and suppression-active flag
+  in SettingsProvider, uses ordered save/arm/suppress and
+  restore/verify/disarm writes, and recovers stale suppression on Stock and
+  Boot Settings routes.
+- Built `beta2-06-wheel-vibration-v3-test.zip`, size `362386809`, SHA-256
+  `760DD3CE198B78516468F96ED0BB9E76715D1CE747B205ED50C0D403D59417F1`.
+  Only `system.img` changes from accepted Wheel V2; accepted native libraries,
+  Rockbox resources, boot/userdata, and all other partitions remain exact.
+- A clean repeat build reproduced the APK and package hashes. Focused checks
+  pass `21/21`, including 14 interrupted-write/power-loss states; guarded
+  writer checks pass `9/9`, and offline preflight accessed no device.
+- Physical acceptance now requires both Stock directions: Stock ON must survive
+  Rockbox `0 ms` and forced shutdown; Stock OFF must survive Rockbox non-zero;
+  each Rockbox intensity must also remain unchanged by Stock's setting.
+
 # 2026-08-19 — Beta v1.2.0 item 06 wheel vibration physically accepted
 
 - The V2 guarded flash completed with `STEP:DONE`, `PROGRESS:100`, exact Y2
