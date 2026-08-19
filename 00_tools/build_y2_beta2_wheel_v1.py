@@ -15,13 +15,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
 ITERATION = os.environ.get("Y2_WHEEL_ITERATION", "v1")
-if ITERATION not in ("v1", "v2"):
+if ITERATION not in ("v1", "v2", "v3"):
     raise RuntimeError(f"unsupported wheel iteration: {ITERATION}")
 STEM = f"beta2-06-wheel-vibration-{ITERATION}"
-BASE = WORK / "beta2-05-time-date-v2-test.zip"
-BASE_SHA256 = "70F66416D5614DBAA23E78E31E388F901DC0C40B7A03AB38242BC82F379833EF"
-BASE_RAW = WORK / "beta2-05-time-date-v2-system/system.raw.img"
-BASE_RAW_SHA256 = "D35A048F859C6916F56CE2C70A94F6811DF578B9E669F630873A69F3ED0CAB30"
+if ITERATION == "v3":
+    BASE = WORK / "beta2-06-wheel-vibration-v2-test.zip"
+    BASE_SHA256 = "1FB76BB4147EEE86F143B6FE689C9FBFEFDFEC2CE09AB26AB265B998EF407CC0"
+    BASE_RAW = WORK / "beta2-06-wheel-vibration-v2-system/system.raw.img"
+    BASE_RAW_SHA256 = "17AC58131FB77400F71D76C3090ED667A27B7828645B02509D18944790E678E2"
+    BASE_LABEL = "accepted Wheel V2"
+else:
+    BASE = WORK / "beta2-05-time-date-v2-test.zip"
+    BASE_SHA256 = "70F66416D5614DBAA23E78E31E388F901DC0C40B7A03AB38242BC82F379833EF"
+    BASE_RAW = WORK / "beta2-05-time-date-v2-system/system.raw.img"
+    BASE_RAW_SHA256 = "D35A048F859C6916F56CE2C70A94F6811DF578B9E669F630873A69F3ED0CAB30"
+    BASE_LABEL = "accepted Time/Date V2"
 ANDROID_DIR = WORK / f"rockbox-android-y2-beta2-wheel-{ITERATION}"
 APK = ANDROID_DIR / f"rockbox-y2-beta2-wheel-{ITERATION}.apk"
 OUT_DIR = WORK / f"{STEM}-system"
@@ -149,13 +157,13 @@ def build_system() -> dict[str, object]:
 
 
 def main() -> None:
-    for path, label in ((BASE, "accepted Time/Date V2 package"),
-                        (BASE_RAW, "accepted Time/Date V2 raw system"),
+    for path, label in ((BASE, f"{BASE_LABEL} package"),
+                        (BASE_RAW, f"{BASE_LABEL} raw system"),
                         (APK, "wheel V1 APK")):
         if not path.is_file():
             raise RuntimeError(f"missing {label}: {path}")
     if sha256(BASE) != BASE_SHA256 or sha256(BASE_RAW) != BASE_RAW_SHA256:
-        raise RuntimeError("accepted Time/Date V2 baseline drifted")
+        raise RuntimeError(f"{BASE_LABEL} baseline drifted")
 
     with zipfile.ZipFile(BASE) as archive:
         if archive.testzip() is not None:
@@ -177,12 +185,19 @@ def main() -> None:
         "iteration": ITERATION,
         "status": "focused physical-test candidate; not a Beta release",
         "base": {"package": BASE.name, "sha256": BASE_SHA256,
-                 "physical_result": "Time/Date V2 accepted on hardware"},
+                 "physical_result": (
+                     "Wheel V2 core intensity behavior accepted but Stock "
+                     "separation reopened" if ITERATION == "v3" else
+                     "Time/Date V2 accepted on hardware")},
         "v99_evidence": (
             "0 ms explicit request and cancel succeeded, but wheel scrolling "
             "still produced feedback without a later Rockbox vibrator request"
         ),
         "root_cause": (
+            "V2 held Stock's platform haptic choice only in Activity memory; "
+            "a forced power-off can skip lifecycle restoration and leave the "
+            "global vendor setting suppressed on the next Stock boot"
+            if ITERATION == "v3" else
             "V1 hardware evidence proves the MediaTek InputReader starts a "
             "fixed 60 ms vibration before Rockbox receives each wheel key"
             if ITERATION == "v2" else
@@ -190,6 +205,13 @@ def main() -> None:
             "and sound feedback in parallel with Rockbox's explicit vibrator"
         ),
         "changes": ([
+            "persist Stock's independent haptic on/off value in SettingsProvider",
+            "journal Rockbox suppression before changing the vendor global setting",
+            "restore and verify Stock state before disarming the journal",
+            "recover stale suppression on Stock and Boot Settings routes",
+            "preserve Rockbox's independent bounded 0-220 ms intensity setting",
+            "record capture, suppression, recovery, restore, and route diagnostics",
+        ] if ITERATION == "v3" else [
             "disable the vendor InputReader haptic setting while Rockbox is foreground",
             "restore the previous vendor haptic value before Rockbox leaves foreground",
             "retain framebuffer suppression and the explicit bounded 0-220 ms path",
@@ -201,7 +223,8 @@ def main() -> None:
             "retain Rockbox's explicit bounded 0-220 ms vibrator path",
             "record wheel key and implicit-feedback state in SD diagnostics",
         ]),
-        "changed_from_time_date_v2": changed,
+        ("changed_from_wheel_v2" if ITERATION == "v3"
+         else "changed_from_time_date_v2"): changed,
         "system": system_report,
         "image_sha256": {name: sha256_bytes(members[name])
                          for name in FIRMWARE_FILES},
@@ -209,11 +232,17 @@ def main() -> None:
     }
     system_report["system_img"] = str(system_report["system_img"])
     readme_name = f"BETA2-06-WHEEL-VIBRATION-{ITERATION.upper()}-READ-ME-FIRST.txt"
+    readme_scope = (
+        "Rockbox owns its foreground feedback path while Stock retains an "
+        "independent, crash-safe on/off setting.\n"
+        if ITERATION == "v3" else
+        "Rockbox now owns its foreground feedback path so 0 ms can be a "
+        "true off state.\n"
+    )
     members[readme_name] = (
         f"BETA v1.2.0 ITEM 06 - WHEEL VIBRATION INTENSITY {ITERATION.upper()}\n\n"
         "INTERNAL PHYSICAL-TEST ARTIFACT. THIS IS NOT A BETA RELEASE.\n"
-        "Only system.img changes from accepted Time/Date V2. Rockbox now "
-        "owns its foreground feedback path so 0 ms can be a true off state.\n"
+        f"Only system.img changes from {BASE_LABEL}. " + readme_scope
     ).encode("utf-8")
     members[f"{STEM}-test.json"] = (
         json.dumps(manifest, indent=2) + "\n").encode("utf-8")
