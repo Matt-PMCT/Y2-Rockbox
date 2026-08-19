@@ -4,8 +4,8 @@ Date: 2026-08-19
 
 Branch: `beta2/06-wheel-vibration-intensity`
 
-Status: **V1 rejected; V2 core behavior accepted; Stock separation reopened;
-V3 ready for physical test**
+Status: **V1 rejected; V2 core behavior accepted; V3 accepted on physical
+hardware**
 
 ## Acceptance gate
 
@@ -222,4 +222,26 @@ Stop the focused test if wheel navigation fails, a wheel step causes duplicate
 feedback, `0 ms` is not silent, non-zero levels do not differ, the value does
 not persist, or an accepted baseline feature regresses.
 
-Physical result: **V3 pending; V2 Rockbox intensity behavior remains accepted**.
+## V3 physical result
+
+- With Stock Key vibration ON, Stock navigation vibrated. Rockbox retained
+  `0 ms` and remained fully silent, including after navigation and a forced
+  Rockbox shutdown. The following Stock boot was still ON.
+- With Stock Key vibration OFF, Stock navigation was silent. Rockbox then
+  retained `0 ms`; changing Rockbox to `90 ms` restored one buzz per wheel
+  step. The following Stock boot remained OFF.
+- Re-enabling Stock did not alter Rockbox: Rockbox still displayed and produced
+  `90 ms` after the next cold boot.
+- Rockbox screen sleep/Centre wake remained responsive and retained `90 ms`
+  with one buzz per wheel step.
+- A persistent upper-right artifact appeared on the first Rockbox boot, but did
+  not recur on either of the next two Rockbox cold boots. It is recorded as a
+  presentation/overlay observation, not haptic-state interference.
+- SD evidence records 18 Rockbox entries and 18 matching successful restores.
+  Both Stock states were captured (`current=0` and `current=1`); every suppress
+  observed `0`, every restore observed the requested Stock value, every journal
+  disarm observed `0`, and no operation failed or completed false.
+- SD requests confirm Rockbox `setting_index=0`, `total_ms=0` and later
+  `setting_index=5`, `total_ms=90`, matching the physical test.
+
+Physical result: **passed on V3**.

@@ -2,6 +2,24 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-19 — Wheel V3 independently preserves Stock and Rockbox haptics
+
+- The exact Wheel V3 guarded image completed with `STEP:DONE`, `PROGRESS:100`,
+  exact CID/geometry checks, partition-table verification, no protected
+  auxiliary reset, and no unnecessary PRELOADER rewrite.
+- Stock Key vibration ON survived Rockbox `0 ms` and a forced Rockbox shutdown.
+  Stock OFF then survived Rockbox `90 ms`. Re-enabling Stock left Rockbox's
+  saved `90 ms` unchanged, proving separation in both directions.
+- Rockbox `0 ms` was silent; `90 ms` produced one clear buzz per wheel step.
+  Screen sleep/Centre wake remained responsive and retained the Rockbox value.
+- SD evidence records 18 Rockbox entries paired with 18 complete restores. Both
+  Stock values were captured, every write read back exactly, every journal was
+  disarmed, and no isolation operation failed.
+- A first-boot upper-right artifact remained for ten seconds but did not recur
+  on either later Rockbox cold boot. It is retained as presentation/overlay
+  evidence and did not affect haptic acceptance.
+- Beta v1.2.0 checklist item 6 is complete on V3.
+
 # 2026-08-19 — Wheel V2 separation reopened; crash-safe V3 ready
 
 - Reopened checklist item 6 because V2 only observed Stock's pre-existing OFF

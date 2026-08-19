@@ -146,7 +146,7 @@ test builds, not Beta 2 releases.
      time and correct day, and January 2022 never returned. The separate
      non-working `System → Restart Rockbox` action is deferred to v1.3.0.
 
-6. [ ] **Wheel vibration intensity**
+6. [x] **Wheel vibration intensity**
    - Active work record: `BETA_2_06_WHEEL_VIBRATION_INTENSITY.md`.
    - `0 ms` must produce no vibration from wheel movement or selection.
    - Non-zero levels must be clearly distinguishable, preview immediately, and
@@ -173,8 +173,13 @@ test builds, not Beta 2 releases.
    - V3 persistently journals Stock's independent ON/OFF choice, restores it
      before Stock or Boot Settings routes, and keeps Rockbox's `0–220 ms`
      intensity separate. Focused validation passes `21/21`, repeat builds are
-     exact, and guarded-writer validation passes `9/9`. Physical two-direction
-     Stock/Rockbox isolation testing remains required.
+     exact, and guarded-writer validation passes `9/9`.
+   - V3 passed both physical directions: Stock ON survived Rockbox `0 ms` and
+     forced shutdown; Stock OFF survived Rockbox `90 ms`; re-enabling Stock did
+     not alter Rockbox's saved `90 ms`. Sleep/wake remained normal.
+   - SD evidence pairs all 18 Rockbox entries with 18 verified restores across
+     both Stock states (`0` and `1`), with no failed write, incomplete restore,
+     or armed journal left behind. Item 6 is complete.
 
 7. [ ] **Bluetooth**
    - Open a stable Bluetooth Settings screen, pair a device, route playback over
