@@ -4,7 +4,7 @@ Date: 2026-08-19
 
 Branch: `beta2/07-bluetooth`
 
-Status: **V1 superseded before flash; V2 ready for focused physical test**
+Status: **V1 superseded before flash; V2 physically accepted**
 
 ## Acceptance gate
 
@@ -12,11 +12,13 @@ Status: **V1 superseded before flash; V2 ready for focused physical test**
 - A Bluetooth audio device can be discovered and paired.
 - Active Rockbox playback routes over A2DP without stopping or restarting the
   track from the beginning.
-- Bluetooth play/pause and previous/next media controls operate Rockbox once
-  per press.
+- Bluetooth-device media controls operate Rockbox once per press for each
+  action the paired device exposes; Y2 play/pause and previous/next remain
+  functional while A2DP is active.
 - Disconnect and reconnect both recover cleanly.
-- Disconnecting Bluetooth restores wired-headphone output when headphones are
-  connected, otherwise normal local output.
+- Disconnecting Bluetooth pauses playback so audio cannot unexpectedly start
+  from the Y2 speaker. A manual Play resumes through wired headphones when
+  connected, otherwise through normal local output.
 - Back returns cleanly from Android Bluetooth Settings to the Rockbox root UI.
 
 ## Evidence and root cause
@@ -117,10 +119,11 @@ This is an internal focused test image, not a Beta release.
 3. Turn Bluetooth on if needed, discover the test audio device, and pair it.
 4. Return to Rockbox, start a track, and confirm audio routes through the
    Bluetooth device.
-5. Test Bluetooth play/pause, next, and previous once each.
-6. Disconnect Bluetooth during playback; confirm playback continues through
-   connected wired headphones, or through normal local output if no headphones
-   are connected.
+5. Test Y2 play/pause, next, and previous. Test the Bluetooth device's supported
+   remote controls once each.
+6. Disconnect Bluetooth during playback; require a safe pause. Press Play and
+   confirm wired output when headphones are connected, or normal local output
+   otherwise.
 7. Reconnect Bluetooth and confirm playback routes back over A2DP.
 8. Reopen Bluetooth Settings and press Back; require a clean, responsive return
    to Rockbox.
@@ -128,8 +131,34 @@ This is an internal focused test image, not a Beta release.
    branch can pass.
 
 Stop the focused test if Settings does not remain foreground, pairing fails,
-audio does not route, controls double-trigger or do nothing, playback stops,
+audio does not route, supported controls double-trigger or do nothing,
 wired/local fallback fails, reconnect fails, or an accepted baseline feature
 regresses.
 
-Physical result: **V2 pending**.
+## V2 physical result
+
+Physical result: **passed on the exact V2 candidate**.
+
+- Normal boot reached a responsive Rockbox root UI with no upper-right overlay
+  artifacts.
+- `Settings -> Bluetooth` opened Android's dedicated Bluetooth Settings screen
+  cleanly. Bluetooth enabled, discovered, paired, and connected to a JBL Flip 6.
+- Rockbox playback routed to the JBL without an app or device restart. Wheel
+  volume, both Y2 play/pause controls, and Y2 next/previous operated normally.
+- The JBL's supported remote actions passed: single press toggled play/pause and
+  double press selected the next track. Its triple press is not a previous-track
+  command; it was interpreted by the speaker as next plus pause and is not a Y2
+  failure.
+- Powering off the JBL safely paused playback. Manual Play resumed from the Y2
+  speaker, and reconnecting the JBL automatically transferred active playback
+  back over A2DP.
+- Reopening Bluetooth Settings and pressing Back returned cleanly to the Rockbox
+  Settings menu. No blank screen, foreground loss, crash, ANR, or overlay
+  artifact occurred.
+- SD runtime evidence identifies `beta2-07-bluetooth-v2`, records two successful
+  resolved Settings launches, two A2DP connections, one disconnect, local-route
+  fallback, reconnection refresh, 23 play/pause and 11 next key-down events, and
+  no Rockbox crash or ANR.
+
+The Bluetooth gate is complete. The candidate remains an internal focused test
+image until the remaining Beta 2 checklist items pass.

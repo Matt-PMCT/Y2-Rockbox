@@ -2,6 +2,27 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-19 — Beta v1.2.0 Bluetooth V2 physically accepted
+
+- The exact guarded V2 image completed with `STEP:DONE`, `PROGRESS:100`,
+  verified partition tables, no protected auxiliary reset, and no unnecessary
+  PRELOADER rewrite.
+- Normal boot reached the Rockbox root UI without upper-right artifacts.
+  Bluetooth Settings opened cleanly, Bluetooth enabled, and a JBL Flip 6 paired
+  and carried active Rockbox playback over A2DP.
+- Wheel volume, Y2 play/pause, Y2 next/previous, JBL play/pause, and JBL next all
+  worked. The JBL does not expose triple-press previous; its triple press was
+  interpreted as next plus pause, so that hardware behavior is not a Y2 fault.
+- Bluetooth loss safely paused playback. Manual Play resumed locally, and JBL
+  reconnection transferred playback back over A2DP. Reopening Settings and Back
+  returned cleanly to Rockbox.
+- SD evidence identifies `beta2-07-bluetooth-v2` and records two successful
+  resolved Settings launches, two A2DP connections, one disconnect and local
+  fallback, reconnect refresh, 23 play/pause and 11 next key-down events, and no
+  Rockbox crash or ANR.
+- Beta v1.2.0 checklist item 7 is complete. Parked boot-presentation work remains
+  isolated.
+
 # 2026-08-19 — Bluetooth V2 rebased onto accepted Wheel V3
 
 - Merged accepted Wheel V3 into the isolated `beta2/07-bluetooth` branch and
