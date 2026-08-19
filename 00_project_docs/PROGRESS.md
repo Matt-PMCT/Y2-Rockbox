@@ -7379,3 +7379,8 @@ Important flashing constraint:
   Only the route guard in boot and recovery changes from accepted Bluetooth V2;
   the system image, both UI APKs, userdata, kernels, and remaining firmware are
   exact. No device was accessed during build or validation.
+- The guarded Stock V1 flash then completed with partition-table and sample
+  readback verification. A normal power-on reached the Rockbox root UI.
+  Physical testing is parked overnight with the Y2 powered off. Resume at the
+  Stock Bluetooth connection and audio-routing gate; do not merge this branch
+  until Stock and Rockbox both pass.

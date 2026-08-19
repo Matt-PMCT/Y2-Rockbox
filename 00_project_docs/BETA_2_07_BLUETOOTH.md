@@ -4,7 +4,7 @@ Date: 2026-08-19
 
 Branch: `beta2/07-bluetooth`
 
-Status: **Rockbox V2 accepted; Stock compatibility reopened for focused V1**
+Status: **Stock V1 flashed; physical Stock Bluetooth test parked overnight**
 
 ## Acceptance gate
 
@@ -227,4 +227,13 @@ Offline result:
 - `system.img`, the signed Stock launcher, Rockbox APK, userdata, preloader,
   LK, logo, cache, partition tables, and scatter remain exact.
 
-Status: ready for the first focused physical flash; not yet physically passed.
+Physical progress:
+
+- The guarded 12-partition flash completed successfully with partition-table
+  and sample readback verification.
+- The Y2 booted normally into the Rockbox root UI after the flash.
+- Testing is parked with the Y2 powered off. Stock Bluetooth connection, Stock
+  audio routing/controls, clean Back behavior, and the Rockbox regression check
+  remain pending.
+
+Status: flashed successfully; not yet physically passed or merged.

@@ -220,6 +220,9 @@ test builds, not Beta 2 releases.
      Focused firmware validation passes 13/13 and guarded-writer validation
      passes 9/9. Only the route guard inside boot and recovery differs from
      accepted Bluetooth V2.
+   - The guarded flash and first normal Rockbox boot passed. Testing is parked
+     with the device powered off; Stock connection/audio/control testing and
+     the Rockbox regression pass remain outstanding.
 
 8. [ ] **PictureFlow artwork and cache stability**
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.
