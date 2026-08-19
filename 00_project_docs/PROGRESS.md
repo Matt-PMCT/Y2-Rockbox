@@ -2,6 +2,27 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-19 — Beta v1.2.0 item 06 wheel vibration physically accepted
+
+- The V2 guarded flash completed with `STEP:DONE`, `PROGRESS:100`, exact Y2
+  CID/geometry and partition-table verification, protected auxiliary resets
+  suppressed, and no unnecessary PRELOADER rewrite.
+- The persisted `0 ms` value produced no vibration or selection beep in
+  Settings or at the Rockbox root. `90 ms` restored feedback; `25 ms` and
+  `40 ms` were softer/shorter, while `220 ms` was clearly stronger/longer.
+  Feedback remained one buzz per wheel step with no duplicate vendor buzz.
+- Returning to `0 ms` silenced Rockbox again. Sleep and Centre wake remained
+  responsive, and `0 ms` survived a full power cycle and Boot Settings restart.
+- The Stock isolation observation was also resolved from SD evidence. Stock's
+  prior global haptic policy was already `0`; Rockbox observed that exact value
+  at each foreground entry and all 13 matching pause/handoff restorations wrote
+  and observed `0`. There were no suppression/restoration failures, so Stock's
+  silent navigation was not a leaked Rockbox preference.
+- The SD marker recorded explicit wheel requests across the complete bounded
+  `0–220 ms` map, including every physically compared value. Beta v1.2.0
+  checklist item 6 is complete. The unrelated uncertain shutdown/route event
+  remains owned by item 13 rather than this branch.
+
 # 2026-08-19 — Wheel-vibration V1 rejected; V2 candidate ready
 
 - V1 booted responsively, saved and redisplayed `0 ms`, and produced no beep,

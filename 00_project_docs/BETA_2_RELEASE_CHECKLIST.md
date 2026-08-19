@@ -146,7 +146,7 @@ test builds, not Beta 2 releases.
      time and correct day, and January 2022 never returned. The separate
      non-working `System → Restart Rockbox` action is deferred to v1.3.0.
 
-6. [ ] **Wheel vibration intensity**
+6. [x] **Wheel vibration intensity**
    - Active work record: `BETA_2_06_WHEEL_VIBRATION_INTENSITY.md`.
    - `0 ms` must produce no vibration from wheel movement or selection.
    - Non-zero levels must be clearly distinguishable, preview immediately, and
@@ -154,10 +154,21 @@ test builds, not Beta 2 releases.
    - V99 fails: wheel movement still vibrates after selecting `0 ms`.
    - V99 diagnostics prove its explicit `0 ms` request cancelled the vibrator
      and no later Rockbox vibrator request occurred during the failed scroll.
-     V1 disables the parallel Android View haptic and selection-sound paths on
-     the Rockbox framebuffer only, preserves the explicit 0–220 ms mapping,
-     and adds physical-test diagnostics. Focused offline checks pass `16/16`;
-     hardware acceptance remains open.
+     V1 disabled the parallel Android View haptic and selection-sound paths,
+     but failed physically because MediaTek InputReader started its own fixed
+     60 ms vibration before the event reached Rockbox.
+   - V2 suppresses that vendor policy only while Rockbox owns the foreground
+     and restores the exact previous system value at every pause/handoff. The
+     guarded image passed its `18/18` focused checks, deterministic rebuild,
+     and `9/9` guarded-writer/launcher checks.
+   - Physical pass on the exact V2 package: `0 ms` was silent with no beep;
+     `25`, `40`, `90`, and `220 ms` were observably distinct; no wheel step
+     produced a duplicate buzz; returning to `0 ms` was silent; sleep/wake was
+     normal; and `0 ms` persisted through full power-off and restart.
+   - SD evidence confirms all 13 foreground suppression cycles were paired
+     with successful exact-value restorations. Stock's live prior policy was
+     already `0`, explaining its silent navigation without evidence of a
+     leaked Rockbox setting. Item 6 is complete.
 
 7. [ ] **Bluetooth**
    - Open a stable Bluetooth Settings screen, pair a device, route playback over

@@ -4,7 +4,7 @@ Date: 2026-08-19
 
 Branch: `beta2/06-wheel-vibration-intensity`
 
-Status: **V1 rejected on hardware; V2 offline gates passed and is ready for focused physical test**
+Status: **V1 rejected; V2 accepted on physical hardware**
 
 ## Acceptance gate
 
@@ -121,6 +121,34 @@ This is an internal focused test image, not a Beta release.
 - Guarded-writer and launcher safety validation passes `9/9`; both offline
   preflights bind the exact package without device access.
 
+## V2 physical result
+
+- The guarded flash completed with `STEP:DONE`, `PROGRESS:100`, exact Y2
+  identity/geometry checks, verified partition tables, protected auxiliary
+  resets suppressed, and PRELOADER skipped because it already matched.
+- The persisted `0 ms` choice produced no vibration or selection beep in
+  Settings or at the Rockbox root. Navigation remained responsive.
+- `90 ms` restored wheel feedback. `25 ms` and `40 ms` were physically softer
+  and shorter than `90 ms`; `220 ms` was clearly stronger and longer. Each
+  wheel step produced one buzz rather than duplicate vendor and Rockbox buzzes.
+- Returning to `0 ms` made the root UI silent again. Screen sleep and Centre
+  wake remained normal and returned to the same responsive UI.
+- After a complete power cycle and a Boot Settings restart, `0 ms` remained
+  selected and Rockbox wheel movement remained silent.
+- Stock had no navigation haptic during the isolation check. The SD markers
+  prove this was Stock's existing system policy, not leaked Rockbox state:
+  every Rockbox foreground entry observed `previous=0`, every suppression
+  wrote and observed `0`, and all 13 matching pause/handoff restorations wrote
+  and observed the exact prior value `0`. No suppression or restoration failed.
+- SD request evidence contains the complete bounded mapping from `0` through
+  `220 ms`, including `0`, `25`, `40`, `90`, and `220 ms`, matching the
+  physical comparisons and proving the immediate preview path executed.
+
+Beta v1.2.0 checklist item 6 is complete. The unexpected intermediate Stock
+screen occurred around an uncertain shutdown/button sequence and is not treated
+as wheel-intensity evidence; route persistence remains independently owned by
+checklist item 13.
+
 ## Focused physical test order
 
 1. Boot normally to the Rockbox root UI and confirm wheel navigation remains
@@ -140,3 +168,5 @@ This is an internal focused test image, not a Beta release.
 Stop the focused test if wheel navigation fails, a wheel step causes duplicate
 feedback, `0 ms` is not silent, non-zero levels do not differ, the value does
 not persist, or an accepted baseline feature regresses.
+
+Physical result: **passed on V2**.
