@@ -2,6 +2,67 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-19 — Beta v1.2.0 Bluetooth V2 physically accepted
+
+- The exact guarded V2 image completed with `STEP:DONE`, `PROGRESS:100`,
+  verified partition tables, no protected auxiliary reset, and no unnecessary
+  PRELOADER rewrite.
+- Normal boot reached the Rockbox root UI without upper-right artifacts.
+  Bluetooth Settings opened cleanly, Bluetooth enabled, and a JBL Flip 6 paired
+  and carried active Rockbox playback over A2DP.
+- Wheel volume, Y2 play/pause, Y2 next/previous, JBL play/pause, and JBL next all
+  worked. The JBL does not expose triple-press previous; its triple press was
+  interpreted as next plus pause, so that hardware behavior is not a Y2 fault.
+- Bluetooth loss safely paused playback. Manual Play resumed locally, and JBL
+  reconnection transferred playback back over A2DP. Reopening Settings and Back
+  returned cleanly to Rockbox.
+- SD evidence identifies `beta2-07-bluetooth-v2` and records two successful
+  resolved Settings launches, two A2DP connections, one disconnect and local
+  fallback, reconnect refresh, 23 play/pause and 11 next key-down events, and no
+  Rockbox crash or ANR.
+- Beta v1.2.0 checklist item 7 is complete. Parked boot-presentation work remains
+  isolated.
+
+# 2026-08-19 — Bluetooth V2 rebased onto accepted Wheel V3
+
+- Merged accepted Wheel V3 into the isolated `beta2/07-bluetooth` branch and
+  retained the Bluetooth V1 implementation unchanged. Both the top repository
+  and Android submodule are on their Bluetooth branches; parked boot work is
+  excluded.
+- V1 was superseded without a physical flash because its Wheel V2 baseline no
+  longer met the strengthened Stock/Rockbox haptic-separation gate.
+- Built `beta2-07-bluetooth-v2-test.zip`, size `362388778`, SHA-256
+  `0893FCB424C400DB1D8E1AFA2317A3B5B6A32592D47B6F71A20F47646CA167AA`.
+  Only `system.img` changes from accepted Wheel V3; native code, resources,
+  boot, recovery, userdata, and every other partition remain exact.
+- A clean repeat build reproduced APK SHA-256
+  `2A941913B350B8C38502197CED34BEE1A7410DC6C8905745A03514B56C1F9DB6`
+  and the package hash. Focused checks pass `19/19`; guarded-writer checks pass
+  `9/9`; offline preflight accessed no device.
+
+# 2026-08-19 — Beta v1.2.0 item 07 Bluetooth V1 candidate
+
+- Started isolated branch `beta2/07-bluetooth` from the merged, physically
+  accepted Wheel V2 baseline. Parked boot-presentation work remains excluded.
+- Reconciled the regression boundary: V92's immediate foreground Settings
+  launch physically opened Bluetooth and paired, while V99 changed that path
+  to a delayed service-context runnable and physically showed only a brief
+  glitch.
+- V1 resolves and starts Bluetooth Settings synchronously from the live
+  Rockbox Activity, with a safe service fallback only when no Activity exists.
+  A launch is reported successful only after Android accepts the actual start.
+- Added standard and legacy MediaTek A2DP broadcast coverage, active-track
+  route refresh, explicit disconnect-to-wired/local recovery, null-safe media
+  button handling, and SD route/control diagnostics.
+- Built `beta2-07-bluetooth-v1-test.zip`, size `362385727`, SHA-256
+  `E96F8D29BC80DC0876794293A9384EF7530CF62FFB3FB38AFA7354F5A0413C76`.
+  Only `system.img` changes from accepted Wheel V2. Native Rockbox, codecs,
+  resources, boot, recovery, userdata, and every other partition remain exact.
+- Legacy Android 19 compilation succeeds, focused validation passes `19/19`,
+  both APK and full-package repeat builds are byte-identical, and guarded-
+  writer/launcher validation passes `9/9` with offline preflights proving no
+  device access. Physical testing remains required; this is not a Beta release.
+
 # 2026-08-19 — Wheel V3 independently preserves Stock and Rockbox haptics
 
 - The exact Wheel V3 guarded image completed with `STEP:DONE`, `PROGRESS:100`,
@@ -40,7 +101,6 @@ Newest updates go at the top of this file.
 - Physical acceptance now requires both Stock directions: Stock ON must survive
   Rockbox `0 ms` and forced shutdown; Stock OFF must survive Rockbox non-zero;
   each Rockbox intensity must also remain unchanged by Stock's setting.
-
 # 2026-08-19 — Beta v1.2.0 item 06 wheel vibration physically accepted
 
 - The V2 guarded flash completed with `STEP:DONE`, `PROGRESS:100`, exact Y2

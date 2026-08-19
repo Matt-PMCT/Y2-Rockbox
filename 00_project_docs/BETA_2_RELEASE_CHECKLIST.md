@@ -181,10 +181,29 @@ test builds, not Beta 2 releases.
      both Stock states (`0` and `1`), with no failed write, incomplete restore,
      or armed journal left behind. Item 6 is complete.
 
-7. [ ] **Bluetooth**
+7. [x] **Bluetooth**
+   - Active work record: `BETA_2_07_BLUETOOTH.md`.
    - Open a stable Bluetooth Settings screen, pair a device, route playback over
      A2DP, verify media controls, disconnect/reconnect, and confirm wired-output
      fallback.
+   - V92 proved immediate foreground Settings launch and pairing. V99 replaced
+     that route with a delayed service-context launch and physically produced a
+     brief glitch without opening Settings.
+   - V1 restores a resolved synchronous foreground-Activity launch, adds legacy
+     MediaTek A2DP state coverage, explicit disconnect-to-wired/local recovery,
+     and focused SD diagnostics. It was superseded before flash when Wheel V2
+     was reopened.
+   - V2 retains the Bluetooth implementation unchanged and integrates it over
+     accepted Wheel V3. Its repeat builds are exact, focused validation passes
+     `19/19`, and guarded-writer validation passes `9/9`.
+   - V2 physically passed with a JBL Flip 6: Bluetooth Settings opened cleanly,
+     pairing and A2DP playback worked, Y2 controls and supported JBL remote
+     controls worked, disconnect safely paused, manual Play resumed locally,
+     reconnect transferred playback back to A2DP, and Back returned cleanly.
+   - SD evidence identifies the exact V2 build and records two Settings
+     launches, two A2DP connections, one disconnect with local-route fallback,
+     successful reconnect refresh, remote media events, and no Rockbox crash or
+     ANR. Item 7 is complete.
 
 8. [ ] **PictureFlow artwork and cache stability**
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.

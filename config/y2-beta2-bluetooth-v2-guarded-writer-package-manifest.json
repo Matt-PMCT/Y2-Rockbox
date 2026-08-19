@@ -1,0 +1,163 @@
+{
+  "output": {
+    "sha256": "0893fcb424c400db1d8e1afa2317a3b5b6a32592d47b6f71a20f47646ca167aa",
+    "member_count": 31
+  },
+  "members": [
+    {
+      "name": "BETA2-01-BOOT-V6-READ-ME-FIRST.txt",
+      "size": 245,
+      "sha256": "441863a1552c03028b7ca8d06272161516f7557d68fea9029f1a2741cf61f205"
+    },
+    {
+      "name": "BETA2-04-OVERLAY-V5-READ-ME-FIRST.txt",
+      "size": 186,
+      "sha256": "4579d588690c6960e52f66e6bd18b723f5869c0f77717814ff3c8d93743fabcb"
+    },
+    {
+      "name": "BETA2-04-OVERLAY-V6-READ-ME-FIRST.txt",
+      "size": 180,
+      "sha256": "743d99f4f1b8eee00a68ec8b48d8d42625bd55508f58941846dd7bf056e95a55"
+    },
+    {
+      "name": "BETA2-04-OVERLAY-V7-READ-ME-FIRST.txt",
+      "size": 231,
+      "sha256": "e316a8246d0e69a25675e02ff8cc57ab1ea4c55ad496c99441a6354e819872aa"
+    },
+    {
+      "name": "BETA2-05-TIME-DATE-V1-READ-ME-FIRST.txt",
+      "size": 260,
+      "sha256": "f9fda6e79c35dc4f5046d94e4cf11579affc0380fea3e1bbf39dcafc4bc4c93e"
+    },
+    {
+      "name": "BETA2-05-TIME-DATE-V2-READ-ME-FIRST.txt",
+      "size": 265,
+      "sha256": "de41417d856633547203f7854b2fa53fc7af2dfac265b8c4b1c1c28aea9c1496"
+    },
+    {
+      "name": "BETA2-06-WHEEL-VIBRATION-V2-READ-ME-FIRST.txt",
+      "size": 244,
+      "sha256": "f116a5a13ccec61229ce985e255e03fd09d4862866cb9b29b5c8b819f701fd72"
+    },
+    {
+      "name": "BETA2-06-WHEEL-VIBRATION-V3-READ-ME-FIRST.txt",
+      "size": 266,
+      "sha256": "f98f9334eda182e62793a14a2cc7db2f485070c7bd383c38c1c36428fdb32ea7"
+    },
+    {
+      "name": "BETA2-07-BLUETOOTH-V2-READ-ME-FIRST.txt",
+      "size": 238,
+      "sha256": "558f1842a1a7eb0f21f83885d5d853f8694436f94faee7c8793e957774721a92"
+    },
+    {
+      "name": "EBR1",
+      "size": 512,
+      "sha256": "0eca0f26847ffd17426ffd7c9e976a7e28017cf6bc454d6478c68d3b2c52a64e"
+    },
+    {
+      "name": "EBR2",
+      "size": 512,
+      "sha256": "699e1e33054e944e7b1776a539cd41551f4a066abc51535ccfc3d50b44c4ffc7"
+    },
+    {
+      "name": "MBR",
+      "size": 512,
+      "sha256": "4be9c92be18ba4169d4b050e18811c6650eab27a487f1c67f4a49efa01cd32a1"
+    },
+    {
+      "name": "MT6582_Android_scatter.txt",
+      "size": 7666,
+      "sha256": "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e"
+    },
+    {
+      "name": "beta2-01-boot-feedback-v6-recovery-test.json",
+      "size": 3040,
+      "sha256": "e9b9c24cf9ed06d066eba6a40f7d96ce7de226d95707033de49a775b0f61f79b"
+    },
+    {
+      "name": "beta2-04-overlay-v5-test.json",
+      "size": 2680,
+      "sha256": "58ae9a87c37a5d283037bddff4867e8b7e4f164ad41b00feb072202d41e577ae"
+    },
+    {
+      "name": "beta2-04-overlay-v6-test.json",
+      "size": 2890,
+      "sha256": "0f48008fe03e0980e5f9efdff736830b24ea2317f5031be8c75352fbf75519c6"
+    },
+    {
+      "name": "beta2-04-overlay-v7-test.json",
+      "size": 3236,
+      "sha256": "10a1ef65600abd8f58aa6e15c9104f7949fa17e5d72e4f05f813eae3b613d7b6"
+    },
+    {
+      "name": "beta2-05-time-date-v1-test.json",
+      "size": 3325,
+      "sha256": "b8c3f5157918f972f69632c8b6fd69d07b640884e6984c37f2e292eb04244af0"
+    },
+    {
+      "name": "beta2-05-time-date-v2-test.json",
+      "size": 2904,
+      "sha256": "9bbbe5e2bfa5b3e67b9705a2f9871f0008563c3107106529ea80f15f25a8acc8"
+    },
+    {
+      "name": "beta2-06-wheel-vibration-v2-test.json",
+      "size": 2826,
+      "sha256": "d22cbef37d08d98d7af8b47d2b8ca624e3bd9d3a0bbfbf1ce0a1d1f20667c080"
+    },
+    {
+      "name": "beta2-06-wheel-vibration-v3-test.json",
+      "size": 2976,
+      "sha256": "a8ff52501c1f35039079f0058b46f75843c4696b0e12a0a6d6b51a74c3bc31be"
+    },
+    {
+      "name": "beta2-07-bluetooth-v2-test.json",
+      "size": 2700,
+      "sha256": "fb2c7dbdc85d9e31bfe08eb0853fb9f576c28651dc356fdf6961817d84026445"
+    },
+    {
+      "name": "boot.img",
+      "size": 5808128,
+      "sha256": "c76ddf9978b33dbae8ca705dd3d2b07b2eb8befb517c4f14aff3f4cef4ab42ab"
+    },
+    {
+      "name": "cache.img",
+      "size": 6316180,
+      "sha256": "4aaf54d75eb29fd157c8d796bb8434fef94f8117b9d5c2736bc81ab4a1a6a76a"
+    },
+    {
+      "name": "lk.bin",
+      "size": 242440,
+      "sha256": "66b609ade69a71c8de4f49b8d4ceb986825655e11e531616498ef062c247cfba"
+    },
+    {
+      "name": "logo.bin",
+      "size": 114955,
+      "sha256": "b1d37ff6c4b4868fe62fb97e662fba768699d0c27219e2199ee816bf643a1a2d"
+    },
+    {
+      "name": "preloader_eastaeon82_wet_kk.bin",
+      "size": 120384,
+      "sha256": "4621b206b4211bf6f4bc14b7a52564a54ec87b0386fed0e3f6679f3f34caa1e7"
+    },
+    {
+      "name": "recovery.img",
+      "size": 5799936,
+      "sha256": "f7b2ec430e7d24335f31d650874c4533d544fe89a5a1286d1448ef10ae774e6b"
+    },
+    {
+      "name": "secro.img",
+      "size": 135168,
+      "sha256": "acaf48de55477d23437a81e27241ec4cfb59186369919fdd942eae41bc262fb6"
+    },
+    {
+      "name": "system.img",
+      "size": 522160484,
+      "sha256": "545effe279bc90cedb43ddb4c29321a39c1d8b2609cff921aed3afbca8c28aba"
+    },
+    {
+      "name": "userdata.img",
+      "size": 15290768,
+      "sha256": "552e325ecf2faffeb9351022147bbfda3b7cebe25df491b2d732e85c5c68f27c"
+    }
+  ]
+}
