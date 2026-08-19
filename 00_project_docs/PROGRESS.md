@@ -2,6 +2,76 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-19 — Beta v1.2.0 item 06 wheel vibration physically accepted
+
+- The V2 guarded flash completed with `STEP:DONE`, `PROGRESS:100`, exact Y2
+  CID/geometry and partition-table verification, protected auxiliary resets
+  suppressed, and no unnecessary PRELOADER rewrite.
+- The persisted `0 ms` value produced no vibration or selection beep in
+  Settings or at the Rockbox root. `90 ms` restored feedback; `25 ms` and
+  `40 ms` were softer/shorter, while `220 ms` was clearly stronger/longer.
+  Feedback remained one buzz per wheel step with no duplicate vendor buzz.
+- Returning to `0 ms` silenced Rockbox again. Sleep and Centre wake remained
+  responsive, and `0 ms` survived a full power cycle and Boot Settings restart.
+- The Stock isolation observation was also resolved from SD evidence. Stock's
+  prior global haptic policy was already `0`; Rockbox observed that exact value
+  at each foreground entry and all 13 matching pause/handoff restorations wrote
+  and observed `0`. There were no suppression/restoration failures, so Stock's
+  silent navigation was not a leaked Rockbox preference.
+- The SD marker recorded explicit wheel requests across the complete bounded
+  `0–220 ms` map, including every physically compared value. Beta v1.2.0
+  checklist item 6 is complete. The unrelated uncertain shutdown/route event
+  remains owned by item 13 rather than this branch.
+
+# 2026-08-19 — Wheel-vibration V1 rejected; V2 candidate ready
+
+- V1 booted responsively, saved and redisplayed `0 ms`, and produced no beep,
+  but still vibrated on every wheel step. It is rejected.
+- SD evidence proves V1 worked as implemented: each wheel event recorded
+  `implicitHaptic=false`, `implicitSound=false`, setting index `0`, and an
+  explicit `0 ms` vibrator cancellation.
+- The actual remaining source is the MediaTek vendor InputReader. Kernel logs
+  show its thread starting a fixed value-60 vibration before Rockbox receives
+  the DPAD event; framework logs show it reading
+  `haptic_feedback_enabled=1` on each key.
+- V2 temporarily suppresses that vendor setting only while Rockbox is
+  foreground and restores the exact prior value during activity pause/destroy.
+  Stock and USB foreground ownership therefore retain their original policy.
+- The exact Y2 framework declares `WRITE_SETTINGS` as a normal permission, and
+  the V2 APK requests it. Rockbox's explicit bounded `0–220 ms` path remains
+  the sole foreground wheel-feedback owner.
+- Built `beta2-06-wheel-vibration-v2-test.zip`, size `362383561`, SHA-256
+  `1FB76BB4147EEE86F143B6FE689C9FBFEFDFEC2CE09AB26AB265B998EF407CC0`.
+  Only `system.img` changes from accepted Time/Date V2; all native libraries
+  and resources remain exact.
+- Focused validation passes `18/18`, clean repeat APK and package builds are
+  byte-identical, and guarded-writer/launcher validation passes `9/9` with
+  both offline preflights proving no device access. Physical testing remains
+  required; this is not a Beta release.
+
+# 2026-08-19 — Beta v1.2.0 item 06 wheel-vibration V1 candidate
+
+- Started isolated branch `beta2/06-wheel-vibration-intensity` from the merged,
+  physically accepted Time/Date V2 baseline.
+- Reconciled V99 physical evidence: selecting `0 ms` produced a logged
+  Rockbox request with `total_ms=0` and cancelled the explicit vibrator, while
+  the later failed wheel scroll generated no Rockbox vibrator request. The
+  remaining feedback therefore belongs to the parallel Android View/input
+  feedback path.
+- V1 disables haptic and selection-sound feedback on the focused Rockbox
+  framebuffer only. It does not change Android's global settings or Stock UI.
+  Rockbox's explicit bounded `0–220 ms` path and `0 ms` cancel remain intact.
+- Added SD markers for each DPAD wheel key-down, including the live implicit
+  haptic and sound state.
+- Built `beta2-06-wheel-vibration-v1-test.zip`, size `362382925`, SHA-256
+  `5BCB95AF6701077DE49EB5C25DB9C0BA881B2974CBECD9830FE09D98E24EA353`.
+  Only `system.img` differs from accepted Time/Date V2; within the APK only
+  `classes.dex` differs, and all native libraries/resources are identical.
+- Focused offline validation passes `16/16`; repeat APK and full-package builds
+  are byte-identical; guarded-writer/launcher validation passes `9/9`, with
+  both preflights proving no device access. Physical testing remains required;
+  this is not a Beta release.
+
 # 2026-08-19 — Beta v1.2.0 item 05 time/date physically accepted
 
 - The exact Time/Date V2 guarded flash completed with `STEP:DONE`,
