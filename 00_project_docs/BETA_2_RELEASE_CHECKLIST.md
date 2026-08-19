@@ -147,10 +147,17 @@ test builds, not Beta 2 releases.
      non-working `System → Restart Rockbox` action is deferred to v1.3.0.
 
 6. [ ] **Wheel vibration intensity**
+   - Active work record: `BETA_2_06_WHEEL_VIBRATION_INTENSITY.md`.
    - `0 ms` must produce no vibration from wheel movement or selection.
    - Non-zero levels must be clearly distinguishable, preview immediately, and
      persist across restart and cold boot.
    - V99 fails: wheel movement still vibrates after selecting `0 ms`.
+   - V99 diagnostics prove its explicit `0 ms` request cancelled the vibrator
+     and no later Rockbox vibrator request occurred during the failed scroll.
+     V1 disables the parallel Android View haptic and selection-sound paths on
+     the Rockbox framebuffer only, preserves the explicit 0–220 ms mapping,
+     and adds physical-test diagnostics. Focused offline checks pass `16/16`;
+     hardware acceptance remains open.
 
 7. [ ] **Bluetooth**
    - Open a stable Bluetooth Settings screen, pair a device, route playback over

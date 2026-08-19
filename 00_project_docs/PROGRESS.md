@@ -2,6 +2,29 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-19 — Beta v1.2.0 item 06 wheel-vibration V1 candidate
+
+- Started isolated branch `beta2/06-wheel-vibration-intensity` from the merged,
+  physically accepted Time/Date V2 baseline.
+- Reconciled V99 physical evidence: selecting `0 ms` produced a logged
+  Rockbox request with `total_ms=0` and cancelled the explicit vibrator, while
+  the later failed wheel scroll generated no Rockbox vibrator request. The
+  remaining feedback therefore belongs to the parallel Android View/input
+  feedback path.
+- V1 disables haptic and selection-sound feedback on the focused Rockbox
+  framebuffer only. It does not change Android's global settings or Stock UI.
+  Rockbox's explicit bounded `0–220 ms` path and `0 ms` cancel remain intact.
+- Added SD markers for each DPAD wheel key-down, including the live implicit
+  haptic and sound state.
+- Built `beta2-06-wheel-vibration-v1-test.zip`, size `362382925`, SHA-256
+  `5BCB95AF6701077DE49EB5C25DB9C0BA881B2974CBECD9830FE09D98E24EA353`.
+  Only `system.img` differs from accepted Time/Date V2; within the APK only
+  `classes.dex` differs, and all native libraries/resources are identical.
+- Focused offline validation passes `16/16`; repeat APK and full-package builds
+  are byte-identical; guarded-writer/launcher validation passes `9/9`, with
+  both preflights proving no device access. Physical testing remains required;
+  this is not a Beta release.
+
 # 2026-08-19 — Beta v1.2.0 item 05 time/date physically accepted
 
 - The exact Time/Date V2 guarded flash completed with `STEP:DONE`,
