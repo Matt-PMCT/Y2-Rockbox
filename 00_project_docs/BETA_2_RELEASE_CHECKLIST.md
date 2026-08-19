@@ -171,9 +171,18 @@ test builds, not Beta 2 releases.
      leaked Rockbox setting. Item 6 is complete.
 
 7. [ ] **Bluetooth**
+   - Active work record: `BETA_2_07_BLUETOOTH.md`.
    - Open a stable Bluetooth Settings screen, pair a device, route playback over
      A2DP, verify media controls, disconnect/reconnect, and confirm wired-output
      fallback.
+   - V92 proved immediate foreground Settings launch and pairing. V99 replaced
+     that route with a delayed service-context launch and physically produced a
+     brief glitch without opening Settings.
+   - V1 restores a resolved synchronous foreground-Activity launch, adds legacy
+     MediaTek A2DP state coverage, explicit disconnect-to-wired/local recovery,
+     and focused SD diagnostics. Its exact Wheel V2-based candidate passes
+     `19/19` focused checks and `9/9` guarded-writer checks. Physical pairing,
+     A2DP, controls, reconnect, and fallback remain required.
 
 8. [ ] **PictureFlow artwork and cache stability**
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.

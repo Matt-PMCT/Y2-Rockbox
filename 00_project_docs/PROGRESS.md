@@ -2,6 +2,29 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-19 — Beta v1.2.0 item 07 Bluetooth V1 candidate
+
+- Started isolated branch `beta2/07-bluetooth` from the merged, physically
+  accepted Wheel V2 baseline. Parked boot-presentation work remains excluded.
+- Reconciled the regression boundary: V92's immediate foreground Settings
+  launch physically opened Bluetooth and paired, while V99 changed that path
+  to a delayed service-context runnable and physically showed only a brief
+  glitch.
+- V1 resolves and starts Bluetooth Settings synchronously from the live
+  Rockbox Activity, with a safe service fallback only when no Activity exists.
+  A launch is reported successful only after Android accepts the actual start.
+- Added standard and legacy MediaTek A2DP broadcast coverage, active-track
+  route refresh, explicit disconnect-to-wired/local recovery, null-safe media
+  button handling, and SD route/control diagnostics.
+- Built `beta2-07-bluetooth-v1-test.zip`, size `362385727`, SHA-256
+  `E96F8D29BC80DC0876794293A9384EF7530CF62FFB3FB38AFA7354F5A0413C76`.
+  Only `system.img` changes from accepted Wheel V2. Native Rockbox, codecs,
+  resources, boot, recovery, userdata, and every other partition remain exact.
+- Legacy Android 19 compilation succeeds, focused validation passes `19/19`,
+  both APK and full-package repeat builds are byte-identical, and guarded-
+  writer/launcher validation passes `9/9` with offline preflights proving no
+  device access. Physical testing remains required; this is not a Beta release.
+
 # 2026-08-19 — Beta v1.2.0 item 06 wheel vibration physically accepted
 
 - The V2 guarded flash completed with `STEP:DONE`, `PROGRESS:100`, exact Y2

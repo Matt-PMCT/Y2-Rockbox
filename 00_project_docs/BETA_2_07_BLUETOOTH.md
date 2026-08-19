@@ -1,0 +1,110 @@
+# Beta 2 Item 07 — Bluetooth
+
+Date: 2026-08-19
+
+Branch: `beta2/07-bluetooth`
+
+Status: **V1 ready for focused physical test**
+
+## Acceptance gate
+
+- Bluetooth Settings opens as a stable foreground screen from Rockbox.
+- A Bluetooth audio device can be discovered and paired.
+- Active Rockbox playback routes over A2DP without stopping or restarting the
+  track from the beginning.
+- Bluetooth play/pause and previous/next media controls operate Rockbox once
+  per press.
+- Disconnect and reconnect both recover cleanly.
+- Disconnecting Bluetooth restores wired-headphone output when headphones are
+  connected, otherwise normal local output.
+- Back returns cleanly from Android Bluetooth Settings to the Rockbox root UI.
+
+## Evidence and root cause
+
+V92 physically opened Android Bluetooth Settings and completed pairing. That
+implementation started the resolved Settings activity immediately from the
+foreground path.
+
+V99 changed external-app launch behavior to a delayed runnable owned by a
+service-context manager. The menu reported that the request was scheduled, not
+that Android had actually started Settings. Physical V99 behavior was a brief
+screen glitch followed by no Bluetooth screen. The code transition and the
+hardware regression align at that delayed service-context launch.
+
+The system image still contains the Android Bluetooth application, Settings,
+A2DP policy, and MediaTek Bluetooth audio libraries. The failure is therefore
+not caused by a missing Bluetooth stack.
+
+## V1 implementation
+
+- Prefer the live Rockbox Activity as the launch context.
+- Resolve each Bluetooth Settings route before launch and reject unresolved
+  fallbacks.
+- Start the resolved activity synchronously. A successful return now means
+  Android accepted the actual start rather than only a queued runnable.
+- Retain a `NEW_TASK` service fallback only when no Activity exists.
+- Recognize the standard A2DP connection broadcast plus the legacy MediaTek
+  A2DP and sink-state broadcasts present on Android 4.4 vendor builds.
+- Refresh an active AudioTrack on A2DP connection and explicitly release stale
+  A2DP state on disconnect so wired or normal local output can be selected.
+- Record Settings resolution/start, Bluetooth route state, wired fallback, and
+  Bluetooth media-key delivery in the SD diagnostics.
+
+The physically accepted Wheel V2 build remains the exact baseline. Boot,
+recovery, userdata, cache, storage layout, native Rockbox libraries, codecs,
+themes, and Rockbox resources are byte-identical. Only `system.img` changes;
+inside the APK, only `AndroidManifest.xml` and `classes.dex` change, excluding
+signature metadata.
+
+## V1 candidate
+
+```text
+build-intermediates/beta2-07-bluetooth-v1-test.zip
+size: 362385727 bytes
+SHA-256: E96F8D29BC80DC0876794293A9384EF7530CF62FFB3FB38AFA7354F5A0413C76
+
+Rockbox APK SHA-256:
+ABFE9C2DFF7AF069C47430792EC314D63B5F6AF82432EF45EC7F35F5C5F25808
+```
+
+This is an internal focused test image, not a Beta release.
+
+## Offline evidence
+
+- Legacy Android 19/Android 4.4 compilation succeeds.
+- Focused candidate validation passes `19/19`.
+- Candidate partition delta is `system.img` only.
+- APK delta from the accepted Wheel V2 candidate is
+  `AndroidManifest.xml` and `classes.dex` only, excluding signature metadata.
+- All native libraries, codecs, and Rockbox resources are byte-identical to
+  accepted Wheel V2.
+- Packaged sparse system converts to the exact validated raw system.
+- Filesystem passes e2fsck stages 1–5.
+- Independent APK and full-package repeat builds are byte-identical.
+- Guarded-writer and launcher safety validation passes `9/9`; offline
+  preflights bind the exact candidate and do not access a device.
+
+## Focused physical test order
+
+1. Boot normally to the Rockbox root UI.
+2. Open `Settings → Bluetooth`; require a stable Android Bluetooth Settings
+   screen rather than a glitch or silent return.
+3. Turn Bluetooth on if needed, discover the test audio device, and pair it.
+4. Return to Rockbox, start a track, and confirm audio routes through the
+   Bluetooth device.
+5. Test Bluetooth play/pause, next, and previous once each.
+6. Disconnect Bluetooth during playback; confirm playback continues through
+   connected wired headphones, or through normal local output if no headphones
+   are connected.
+7. Reconnect Bluetooth and confirm playback routes back over A2DP.
+8. Reopen Bluetooth Settings and press Back; require a clean, responsive return
+   to Rockbox.
+9. Power off and return the SD card for diagnostic verification before the
+   branch can pass.
+
+Stop the focused test if Settings does not remain foreground, pairing fails,
+audio does not route, controls double-trigger or do nothing, playback stops,
+wired/local fallback fails, reconnect fails, or an accepted baseline feature
+regresses.
+
+Physical result: **pending**.
