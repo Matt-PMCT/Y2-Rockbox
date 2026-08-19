@@ -4,7 +4,7 @@ Date: 2026-08-19
 
 Branch: `beta2/07-bluetooth`
 
-Status: **V1 ready for focused physical test**
+Status: **V1 superseded before flash; V2 ready for focused physical test**
 
 ## Acceptance gate
 
@@ -50,11 +50,21 @@ not caused by a missing Bluetooth stack.
 - Record Settings resolution/start, Bluetooth route state, wired fallback, and
   Bluetooth media-key delivery in the SD diagnostics.
 
-The physically accepted Wheel V2 build remains the exact baseline. Boot,
-recovery, userdata, cache, storage layout, native Rockbox libraries, codecs,
-themes, and Rockbox resources are byte-identical. Only `system.img` changes;
-inside the APK, only `AndroidManifest.xml` and `classes.dex` change, excluding
-signature metadata.
+V1 was deliberately not flashed after Wheel V2's Stock-isolation requirement
+was reopened. Its Bluetooth implementation is retained unchanged in V2.
+
+## V2 integration
+
+- Merge the physically accepted Wheel V3 haptic-isolation implementation into
+  the Bluetooth branch, without bringing in parked boot-presentation work.
+- Retain V1's synchronous Settings launch, A2DP route recovery, media-control,
+  and diagnostic changes exactly.
+- Give the combined APK a distinct Bluetooth V2 identity.
+- Use the exact physically accepted Wheel V3 package as the baseline. Boot,
+  recovery, userdata, cache, storage layout, native Rockbox libraries, codecs,
+  themes, and resources remain byte-identical. Only `system.img` changes;
+  inside the APK, only `AndroidManifest.xml` and `classes.dex` change, excluding
+  signature metadata.
 
 ## V1 candidate
 
@@ -69,18 +79,33 @@ ABFE9C2DFF7AF069C47430792EC314D63B5F6AF82432EF45EC7F35F5C5F25808
 
 This is an internal focused test image, not a Beta release.
 
+V1 was superseded before physical flashing.
+
+## V2 candidate
+
+```text
+build-intermediates/beta2-07-bluetooth-v2-test.zip
+size: 362388778 bytes
+SHA-256: 0893FCB424C400DB1D8E1AFA2317A3B5B6A32592D47B6F71A20F47646CA167AA
+
+Rockbox APK SHA-256:
+2A941913B350B8C38502197CED34BEE1A7410DC6C8905745A03514B56C1F9DB6
+```
+
+This is an internal focused test image, not a Beta release.
+
 ## Offline evidence
 
 - Legacy Android 19/Android 4.4 compilation succeeds.
 - Focused candidate validation passes `19/19`.
 - Candidate partition delta is `system.img` only.
-- APK delta from the accepted Wheel V2 candidate is
+- V2 APK delta from the accepted Wheel V3 candidate is
   `AndroidManifest.xml` and `classes.dex` only, excluding signature metadata.
 - All native libraries, codecs, and Rockbox resources are byte-identical to
-  accepted Wheel V2.
+  accepted Wheel V3.
 - Packaged sparse system converts to the exact validated raw system.
 - Filesystem passes e2fsck stages 1–5.
-- Independent APK and full-package repeat builds are byte-identical.
+- Independent V2 APK and full-package repeat builds are byte-identical.
 - Guarded-writer and launcher safety validation passes `9/9`; offline
   preflights bind the exact candidate and do not access a device.
 
@@ -107,4 +132,4 @@ audio does not route, controls double-trigger or do nothing, playback stops,
 wired/local fallback fails, reconnect fails, or an accepted baseline feature
 regresses.
 
-Physical result: **pending**.
+Physical result: **V2 pending**.

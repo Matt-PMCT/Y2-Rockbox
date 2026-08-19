@@ -191,8 +191,11 @@ test builds, not Beta 2 releases.
      brief glitch without opening Settings.
    - V1 restores a resolved synchronous foreground-Activity launch, adds legacy
      MediaTek A2DP state coverage, explicit disconnect-to-wired/local recovery,
-     and focused SD diagnostics. Its exact Wheel V2-based candidate passes
-     `19/19` focused checks and `9/9` guarded-writer checks. Physical pairing,
+     and focused SD diagnostics. It was superseded before flash when Wheel V2
+     was reopened.
+   - V2 retains the Bluetooth implementation unchanged and integrates it over
+     accepted Wheel V3. Its repeat builds are exact, focused validation passes
+     `19/19`, and guarded-writer validation passes `9/9`. Physical pairing,
      A2DP, controls, reconnect, and fallback remain required.
 
 8. [ ] **PictureFlow artwork and cache stability**
