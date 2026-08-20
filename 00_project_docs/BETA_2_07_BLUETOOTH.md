@@ -1,10 +1,10 @@
 # Beta 2 Item 07 — Bluetooth
 
-Date: 2026-08-19
+Date: 2026-08-20
 
-Branch: `beta2/07-bluetooth`
+Branch: `beta2/07-bluetooth-stock-ui`
 
-Status: **Stock V1 flashed; physical Stock Bluetooth test parked overnight**
+Status: **Stock V2 ready for focused physical test**
 
 ## Acceptance gate
 
@@ -186,9 +186,9 @@ SHA-256 is `AD39091E24CB0542FFEBF0D2E922860B3A51EA13B5A2F95233FED159F62CB1BD`.
 Decompilation of that exact APK confirms that Stock uses its own private
 `com.innioasis.y1.bluetooth.BluetoothActivity` and a reflection-based hidden
 `BluetoothA2dp.connect()` flow. It does not use the Android Settings activity
-that passed. This is therefore a pre-existing manufacturer frontend defect
-newly exposed by expanded testing, not a regression caused by Bluetooth V2 or
-PictureFlow.
+that passed. The later untouched-Stock isolation pass disproved the initial
+manufacturer-defect hypothesis: this native page and its A2DP connection path
+work correctly when the integrated runtime interference is absent.
 
 ## Stock V1 design
 
@@ -258,8 +258,61 @@ Locked source:
   resets, performs no whole-USER erase, and writes PRELOADER to EMMC_BOOT_1
   last.
 
-The Stock baseline is a diagnostic restore, not a branch candidate. If native
-Stock pairs and plays successfully, Stock V1 is rejected and the branch delta
-must be audited. If untouched Stock reproduces the failure, document the
-manufacturer limitation before deciding whether the Android Settings redirect
-is acceptable.
+The Stock baseline is a diagnostic restore, not a branch candidate.
+
+Physical result: **untouched Stock passed**.
+
+- The native Stock Bluetooth page discovered, paired, and connected the JBL
+  Flip 6.
+- Stock playback routed through the JBL. Play/pause and next worked.
+- Powering off the JBL paused playback. Powering it back on reconnected, and
+  playback resumed through the JBL.
+
+This rejects Stock V1's Android-Settings redirect and proves the accepted
+integrated image contains a regression despite retaining the signed Bluetooth
+binaries.
+
+## Stock V2 root cause and design
+
+The failed integrated Stock trace records the native Stock activity finding
+the saved JBL, entering A2DP `CONNECTING`, and invoking the hidden connection
+API successfully. The native stack then returned `DISCONNECTED` about nine
+seconds later while the device was under sustained load averages around
+8.5–10.3.
+
+Filesystem comparison against official Stock proves the framework Bluetooth
+code, Stock launcher, Bluetooth APKs, native libraries, kernel, and firmware
+are byte-identical. The material runtime delta was the integrated boot
+diagnostics: two live logcat collectors, repeated system snapshots and storage
+copies, and thousands of short-lived helper processes continued long after the
+selected UI was foreground. This also explains the independently observed
+rapid battery drain.
+
+Stock V2 starts from the exact accepted Bluetooth V2 image and:
+
+- retains the native signed Stock Bluetooth screen; no redirect remains;
+- stops route diagnostics as soon as the selected UI reaches foreground;
+- replaces the second long-running early collector with one small marker;
+- preserves routing, Stock-component, USB, and Rockbox behavior;
+- changes only `sbin/y2v36route.sh` and `sbin/y2v54earlydiag.sh` inside both
+  `boot.img` and `recovery.img`; both kernels and every other partition remain
+  exact.
+
+## Stock V2 physical-test candidate
+
+Artifact: `build-intermediates/beta2-07-bluetooth-stock-v2-test.zip`
+
+SHA-256: `83C9AFF38D545A84948A549BE5E1040CDBD07726E96E60CD570648F833C174F1`
+
+Offline result:
+
+- Focused firmware validation passes 12/12 checks.
+- Guarded-writer validation passes 9/9 checks without device access.
+- Clean repeat firmware and writer-support builds are byte-identical.
+- The candidate retains the accepted Bluetooth V2 system image and its exact
+  signed Stock/Rockbox Bluetooth implementations.
+
+Physical acceptance requires the native Stock page to pair/connect the JBL,
+route Stock playback and controls, pause/reconnect cleanly, and retain normal
+Back behavior. Rockbox Bluetooth must then repeat its already accepted
+connection, playback, controls, disconnect/reconnect, and Back checks.

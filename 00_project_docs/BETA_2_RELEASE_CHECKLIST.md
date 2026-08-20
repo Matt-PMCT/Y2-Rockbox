@@ -205,24 +205,25 @@ test builds, not Beta 2 releases.
      successful reconnect refresh, remote media events, and no Rockbox crash or
      ANR. The Rockbox half passes.
    - Stock compatibility was not included in the original gate and is now
-     reopened. On accepted V2, Stock sees the shared JBL bond but remains at
-     `Connecting`; toggling Bluetooth does not recover it and Stock playback
-     remains local. The same bond connects through Android Settings, proving
-     the adapter, bond, and A2DP stack are functional.
-   - Stock's signed launcher is byte-identical to the accepted baseline and
-     contains a separate private Bluetooth activity with a hidden reflective
-     A2DP connection flow. Stock V1 will redirect only that activity to the
-     proven Android Bluetooth Settings screen while preserving the launcher,
-     system image, userdata, and accepted Rockbox behavior. Item 7 remains open
-     until both Stock and Rockbox paths pass on the focused candidate.
-   - Stock V1 is ready for physical test at SHA-256
-     `E0BD19D122209271F62952286F139AA4BB7A98F35D8C365B40B2F267F1FE9233`.
-     Focused firmware validation passes 13/13 and guarded-writer validation
-     passes 9/9. Only the route guard inside boot and recovery differs from
-     accepted Bluetooth V2.
-   - The guarded flash and first normal Rockbox boot passed. Testing is parked
-     with the device powered off; Stock connection/audio/control testing and
-     the Rockbox regression pass remain outstanding.
+     reopened. Accepted integrated V2 left native Stock at `Connecting`, but a
+     complete official Stock restore then discovered, paired, connected, and
+     played through the same JBL. Stock controls, disconnect pause, automatic
+     reconnect, and resumed JBL playback all passed. This proves an integrated
+     build regression rather than a manufacturer limitation.
+   - SD evidence from the integrated failure records the native Stock connect
+     request being accepted, then failing while duplicate live collectors and
+     repeated diagnostic snapshots held sustained load around 9–10. Bluetooth
+     framework/APK/native files and the kernel are byte-identical to official
+     Stock; the runtime diagnostic storm is the isolated material difference.
+   - Stock V2 retains the native Stock Bluetooth screen and exact accepted V2
+     system image, but quiesces route diagnostics at foreground readiness and
+     reduces early diagnostics to one marker. Only two scripts inside boot and
+     recovery change; both kernels and every other partition remain exact.
+   - Stock V2 is ready for physical test at SHA-256
+     `83C9AFF38D545A84948A549BE5E1040CDBD07726E96E60CD570648F833C174F1`.
+     Focused firmware validation passes 12/12 and guarded-writer validation
+     passes 9/9; repeat builds are byte-identical. Item 7 remains open until
+     native Stock and Rockbox both pass on this focused candidate.
 
 8. [ ] **PictureFlow artwork and cache stability**
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.

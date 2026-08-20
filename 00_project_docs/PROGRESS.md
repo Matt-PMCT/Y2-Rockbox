@@ -2,6 +2,29 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-20 — Stock Bluetooth V2 regression fix ready
+
+- Untouched official Stock 3.1.7 physically passed native JBL Flip 6 discovery,
+  pairing, A2DP playback, Stock play/pause and next, disconnect pause, automatic
+  reconnect, and resumed playback. The earlier manufacturer-defect conclusion
+  is rejected; the accepted integrated build has a runtime regression.
+- Failed integrated evidence shows Stock's hidden A2DP connect call was
+  accepted, then fell back to disconnected after about nine seconds while load
+  averages remained around 8.5–10.3. Two live log collectors, repeated system
+  snapshots/storage copies, and thousands of short-lived diagnostic helpers
+  continued after foreground readiness.
+- A binary audit proves the Bluetooth framework, APKs, signed Stock launcher,
+  native libraries, kernel, and firmware are exact official-Stock files.
+- Stock V2 retains the native Stock Bluetooth page and accepted Bluetooth V2
+  system image. It stops route diagnostics at foreground readiness and replaces
+  the duplicate early collector with a single marker. Only two scripts inside
+  boot and recovery change; both kernels and every other partition remain
+  exact.
+- Built `beta2-07-bluetooth-stock-v2-test.zip`, SHA-256
+  `83C9AFF38D545A84948A549BE5E1040CDBD07726E96E60CD570648F833C174F1`.
+  Repeat builds are byte-identical; firmware checks pass `12/12` and guarded-
+  writer checks pass `9/9` without device access. Physical testing remains.
+
 # 2026-08-19 — Beta v1.2.0 Bluetooth V2 physically accepted
 
 - The exact guarded V2 image completed with `STEP:DONE`, `PROGRESS:100`,
