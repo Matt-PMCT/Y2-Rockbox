@@ -7384,3 +7384,11 @@ Important flashing constraint:
   Physical testing is parked overnight with the Y2 powered off. Resume at the
   Stock Bluetooth connection and audio-routing gate; do not merge this branch
   until Stock and Rockbox both pass.
+- On resume, Stock V1 redirected to Android Settings as designed, but the fresh
+  Y2 state did not discover the JBL Flip 6 while a phone did. The Y2 did discover
+  an unrelated Tuya device. At the user's request, prepared a complete untouched
+  Stock 3.1.7 isolation restore before changing branch code.
+- Official Stock source SHA-256 is
+  `AD9B935F8C1E3914821E7C3759C6030D093DFB791E7E4C8DBCCAE15CD79B1306`.
+  Provenance/CRC/13-file verification passes and the protected-range-safe direct
+  writer passes 9/9 offline checks with exactly 12 writes and no device access.

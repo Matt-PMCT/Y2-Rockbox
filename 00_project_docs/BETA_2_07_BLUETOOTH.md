@@ -237,3 +237,29 @@ Physical progress:
   remain pending.
 
 Status: flashed successfully; not yet physically passed or merged.
+
+## Untouched Stock isolation test
+
+Stock V1 redirected correctly, but a fresh pairing test did not discover the
+JBL Flip 6 even though the speaker was visibly discoverable from a phone. The
+Y2 did discover an unrelated Tuya device, proving that inquiry was active. The
+user requested a complete untouched Stock restore before any further branch
+change so the manufacturer baseline can decide whether this is a pre-existing
+Stock limitation or a build regression.
+
+Locked source:
+
+- Official Innioasis Y2 Stock 3.1.7-20260601 ZIP SHA-256:
+  `AD9B935F8C1E3914821E7C3759C6030D093DFB791E7E4C8DBCCAE15CD79B1306`.
+- All 13 firmware files match the embedded manifest and two independent
+  extracts; CRC, partition fit, and Windows-to-Mac provenance pass.
+- The dedicated direct writer passes 9/9 offline checks. Its plan contains
+  exactly the 12 official Download Only writes, suppresses protected auxiliary
+  resets, performs no whole-USER erase, and writes PRELOADER to EMMC_BOOT_1
+  last.
+
+The Stock baseline is a diagnostic restore, not a branch candidate. If native
+Stock pairs and plays successfully, Stock V1 is rejected and the branch delta
+must be audited. If untouched Stock reproduces the failure, document the
+manufacturer limitation before deciding whether the Android Settings redirect
+is acceptable.
