@@ -23,6 +23,8 @@ replacements = (
     ("Boot-feedback v3", "Bluetooth Official Stock Baseline"),
     ("ROOT / \"build-intermediates/beta2-01-boot-feedback-v3-focused-test.zip\"",
      "ROOT / \"local-inputs/recovery/y2-official-stock-v3.1.7-20260601-full.zip\""),
+    ("PACKAGE=\"$PROJECT_ROOT/build-intermediates/beta2-01-boot-feedback-v3-focused-test.zip\"",
+     "PACKAGE=\"$PROJECT_ROOT/local-inputs/recovery/y2-official-stock-v3.1.7-20260601-full.zip\""),
     ("y2-beta2-boot-v3-guarded-writer-package-manifest.json",
      "y2-beta2-bluetooth-official-stock-baseline-guarded-writer-package-manifest.json"),
     ("run_y2_beta2_boot_v3_guarded_writer_offline.py",
