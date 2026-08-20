@@ -219,11 +219,19 @@ test builds, not Beta 2 releases.
      system image, but quiesces route diagnostics at foreground readiness and
      reduces early diagnostics to one marker. Only two scripts inside boot and
      recovery change; both kernels and every other partition remain exact.
-   - Stock V2 is ready for physical test at SHA-256
-     `83C9AFF38D545A84948A549BE5E1040CDBD07726E96E60CD570648F833C174F1`.
-     Focused firmware validation passes 12/12 and guarded-writer validation
+   - Stock V2 physically failed: an actively discoverable JBL did not appear
+     during the initial native scan, Bluetooth off/on retry, or page reopen.
+     Removing the diagnostic storm was therefore insufficient.
+   - Exact comparison also rules out userdata. Stock V3 isolates the remaining
+     runtime delta: once Stock Main is foreground it disables Rockbox's route,
+     storage, and media receivers, force-stops Rockbox, and exits its persistent
+     route guard. It restores those components at every boot and retains the
+     accepted root USB broker.
+   - Stock V3 is ready for physical test at SHA-256
+     `D073603CD4730291BAB33B2F25A921F827DB7EF81BC546409A56D4F6CF989D18`.
+     Focused firmware validation passes 11/11 and guarded-writer validation
      passes 9/9; repeat builds are byte-identical. Item 7 remains open until
-     native Stock and Rockbox both pass on this focused candidate.
+     native Stock and Rockbox both pass.
 
 8. [ ] **PictureFlow artwork and cache stability**
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.

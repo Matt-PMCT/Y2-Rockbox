@@ -4,7 +4,7 @@ Date: 2026-08-20
 
 Branch: `beta2/07-bluetooth-stock-ui`
 
-Status: **Stock V2 ready for focused physical test**
+Status: **Stock V3 ready for focused physical test**
 
 ## Acceptance gate
 
@@ -316,3 +316,58 @@ Physical acceptance requires the native Stock page to pair/connect the JBL,
 route Stock playback and controls, pause/reconnect cleanly, and retain normal
 Back behavior. Rockbox Bluetooth must then repeat its already accepted
 connection, playback, controls, disconnect/reconnect, and Back checks.
+
+## Stock V2 physical result
+
+Physical result: **failed**.
+
+- Native Stock booted and its Bluetooth page enabled normally.
+- The actively discoverable JBL Flip 6 did not appear during the initial scan,
+  a Bluetooth off/on retry, or after leaving and reopening the page.
+- The earlier continuous diagnostic storm was absent, so V2 proved that load
+  reduction alone was insufficient.
+- V2 produced no fresh external-SD trace because its bounded diagnostics finish
+  before removable storage mounts. Historical failed-integrated evidence
+  remains valid but cannot be attributed to this V2 run.
+
+Further exact-image comparison rules out `userdata.img` as well as the Stock
+launcher, Bluetooth framework/APKs/native libraries, kernel, and firmware. The
+remaining Stock-route runtime difference is that Rockbox's route, storage, and
+media receivers plus its persistent route guard remain active after Stock is
+foreground. Untouched Stock has no competing Rockbox package runtime.
+
+## Stock V3 design and candidate
+
+Stock V3 starts from the exact physically failed Stock V2 candidate and keeps
+its bounded diagnostics. It adds a Stock-only handoff boundary:
+
+- restore all Rockbox receivers at the beginning of every boot so Rockbox,
+  Boot Settings, and later route changes remain available;
+- after native Stock Main is confirmed foreground, disable the Rockbox route,
+  storage, and media receivers and force-stop the Rockbox package;
+- write a per-boot Stock-isolation marker and terminate the persistent route
+  guard after that marker exists;
+- retain the root USB broker, accepted first-connect USB behavior, and every
+  non-Stock route behavior.
+
+Artifact: `build-intermediates/beta2-07-bluetooth-stock-v3-test.zip`
+
+SHA-256: `D073603CD4730291BAB33B2F25A921F827DB7EF81BC546409A56D4F6CF989D18`
+
+Offline result:
+
+- Focused firmware validation passes 11/11 checks.
+- Guarded-writer validation passes 9/9 checks; both offline preflights bind the
+  exact candidate and report no device access.
+- A repeat build is byte-identical.
+- Only `boot.img` and `recovery.img` change from Stock V2. Within both
+  ramdisks, only `sbin/y2v36route.sh` and `sbin/y2v40routeguard.sh` change;
+  both kernels remain exact.
+- `system.img`, both Bluetooth implementations, the signed Stock launcher,
+  `userdata.img`, preloader, LK, logo, cache, partition tables, and scatter are
+  byte-identical to Stock V2.
+
+Physical acceptance first requires the native Stock Bluetooth page to discover,
+pair, and play through the JBL. Stock controls, disconnect/reconnect, and Back
+must remain clean. A later Rockbox regression pass remains required before item
+7 can close.

@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-20 — Stock Bluetooth V3 runtime-isolation candidate ready
+
+- Stock V2 physically failed native discovery: the actively discoverable JBL
+  Flip 6 did not appear during the first scan, Bluetooth off/on retry, or page
+  reopen. Its diagnostic storm was gone, so load reduction alone was not the
+  complete fix.
+- Exact image comparison also rules out userdata. The remaining meaningful
+  Stock-route difference is Rockbox's active route/storage/media receivers and
+  persistent route guard after Stock reaches foreground.
+- Stock V3 restores those Rockbox components at each boot, then on the Stock
+  route disables the three receivers, force-stops Rockbox, records an isolation
+  marker, and exits the route guard. The accepted root USB broker and all
+  non-Stock behavior remain intact.
+- Built `beta2-07-bluetooth-stock-v3-test.zip`, SHA-256
+  `D073603CD4730291BAB33B2F25A921F827DB7EF81BC546409A56D4F6CF989D18`.
+  Only two scripts inside boot and recovery differ from Stock V2; kernels and
+  every other partition are exact. Repeat build is byte-identical; firmware
+  checks pass `11/11`, writer checks pass `9/9`, and both preflights report no
+  device access. Physical testing remains.
+
 # 2026-08-20 — Stock Bluetooth V2 regression fix ready
 
 - Untouched official Stock 3.1.7 physically passed native JBL Flip 6 discovery,
