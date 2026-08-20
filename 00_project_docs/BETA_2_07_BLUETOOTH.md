@@ -4,7 +4,7 @@ Date: 2026-08-20
 
 Branch: `beta2/07-bluetooth-stock-ui`
 
-Status: **Stock V3 ready for focused physical test**
+Status: **Stock V4 ready for focused physical test**
 
 ## Acceptance gate
 
@@ -371,3 +371,65 @@ Physical acceptance first requires the native Stock Bluetooth page to discover,
 pair, and play through the JBL. Stock controls, disconnect/reconnect, and Back
 must remain clean. A later Rockbox regression pass remains required before item
 7 can close.
+
+## Stock V3 physical result and isolated root cause
+
+Physical result: **failed only when Stock was entered through Volume Up**.
+
+- Stock V3 correctly stopped Rockbox, disabled its three receivers, stopped the
+  route guard, and retained the native signed Stock Bluetooth page.
+- In that Volume-Up boot, Android inquiry ran and Stock displayed a nearby TV,
+  but the actively discoverable JBL Flip 6 was not found.
+- The same exact installed image was then booted into Stock through the normal
+  no-button route by temporarily swapping only the saved route map. Stock
+  immediately discovered both the JBL and the TV, paired the JBL, routed audio,
+  passed play/pause and next, paused on disconnect, reconnected, and resumed
+  through the JBL.
+- Direct device inspection also confirmed the cached JBL is a valid unbonded
+  Audio/Video device (`majorClass 1024`, `deviceClass 1044`), matching the
+  native Stock activity's discovery filter.
+
+This controlled A/B test isolates the regression to the boot environment, not
+the Stock APK, Android Bluetooth stack, radio, JBL, userdata, or Rockbox route
+isolation. MediaTek LK entered `FACTORY_BOOT` for Volume Up. That boot mode
+selects the factory/meta initialization path and changes the Android runtime
+environment before Stock is launched.
+
+## Stock V4 design and candidate
+
+Stock V4 starts from the exact Stock V3 candidate. It changes Volume Up in LK
+from MediaTek `FACTORY_BOOT` (`4`) to `ALARM_BOOT` (`7`). On this platform,
+`ALARM_BOOT` loads the normal `boot.img` and avoids the factory/meta boot tag,
+so Stock receives the same working Android environment as a no-button boot.
+The route script recognizes `ALARM BOOT` as the physical Volume-Up input and
+then applies the existing saved/default `volume_up` route. Therefore Boot
+Settings route swaps remain functional.
+
+The exact bounded LK patch preserves:
+
+- no button as normal boot;
+- Volume Up as the saved/default Stock route;
+- Volume Down as Boot Settings/recovery;
+- both volume keys as fastboot;
+- all other LK code and all partition layout.
+
+Artifact: `build-intermediates/beta2-07-bluetooth-stock-v4-test.zip`
+
+SHA-256: `014CA7E2F6B462EF25BD8BA42C0BE6D6C60A9331A8843428E405C8649F530A00`
+
+Offline result:
+
+- Focused firmware validation passes 12/12 checks.
+- Guarded-writer validation passes 9/9; the complete offline writer preflight
+  binds the exact candidate, plans 12 intended writes, finds zero protected
+  overlaps, performs no whole-user erase, and reports no device access.
+- Two clean package builds are byte-identical.
+- Only `lk.bin`, `boot.img`, and `recovery.img` differ from Stock V3. Within
+  boot and recovery only `sbin/y2v36route.sh` changes; both kernels are exact.
+- `system.img`, both Bluetooth implementations, signed Stock launcher,
+  userdata, cache, preloader, logo, partition tables, and scatter remain exact.
+
+Physical acceptance requires Volume Up to boot Stock, the native page to
+discover/pair the JBL, Stock A2DP playback and controls to pass, and
+disconnect/reconnect to remain clean. A normal no-button Rockbox boot and its
+already accepted Bluetooth behavior must then pass before item 7 can close.

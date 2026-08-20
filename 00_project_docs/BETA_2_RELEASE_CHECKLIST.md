@@ -227,11 +227,22 @@ test builds, not Beta 2 releases.
      storage, and media receivers, force-stops Rockbox, and exits its persistent
      route guard. It restores those components at every boot and retains the
      accepted root USB broker.
-   - Stock V3 is ready for physical test at SHA-256
-     `D073603CD4730291BAB33B2F25A921F827DB7EF81BC546409A56D4F6CF989D18`.
-     Focused firmware validation passes 11/11 and guarded-writer validation
-     passes 9/9; repeat builds are byte-identical. Item 7 remains open until
-     native Stock and Rockbox both pass.
+   - Stock V3's isolation worked, but native discovery still failed when Stock
+     was entered by Volume Up. A controlled route-map swap then booted the exact
+     same image into Stock through normal no-button boot; JBL discovery,
+     pairing, A2DP, controls, disconnect, and reconnect all passed. The sole
+     remaining variable is Volume Up's MediaTek `FACTORY_BOOT` environment.
+   - Stock V4 replaces that LK input with `ALARM_BOOT`, which loads normal boot
+     without the factory/meta tag. The route script reconstructs Volume Up from
+     `/proc/boot_mode`, preserving saved/default route semantics. Only LK and
+     one script in boot/recovery change from V3; system, Stock, Bluetooth,
+     userdata, and both kernels remain exact.
+   - Stock V4 is ready for physical test at SHA-256
+     `014CA7E2F6B462EF25BD8BA42C0BE6D6C60A9331A8843428E405C8649F530A00`.
+     Focused validation passes 12/12, writer validation passes 9/9, repeat
+     builds are byte-identical, and the full offline writer preflight reports
+     12 intended writes, zero protected overlaps, and no device access. Item 7
+     remains open until native Stock and Rockbox both pass.
 
 8. [ ] **PictureFlow artwork and cache stability**
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.

@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — Stock Bluetooth V4 removes the factory-boot variable
+
+- Stock V3 physically proved its Rockbox-runtime isolation, but JBL discovery
+  still failed when Stock was entered through Volume Up. A controlled route-map
+  swap then entered Stock through normal no-button boot on the exact same
+  installed image. The native page immediately found the JBL and TV; JBL
+  pairing, A2DP audio, Stock controls, disconnect pause, reconnect, and resumed
+  JBL playback all passed.
+- The controlled test isolates Volume Up's MediaTek `FACTORY_BOOT` environment
+  as the remaining cause. Stock V4 changes that LK input to `ALARM_BOOT`, which
+  loads normal boot without the factory/meta tag, while the route script maps
+  the resulting `/proc/boot_mode` indication back to physical Volume Up.
+- Built `beta2-07-bluetooth-stock-v4-test.zip`, SHA-256
+  `014CA7E2F6B462EF25BD8BA42C0BE6D6C60A9331A8843428E405C8649F530A00`.
+  Only LK and the route script inside boot/recovery differ from V3; the kernels,
+  system, Stock and Rockbox Bluetooth implementations, userdata, and all other
+  partitions remain exact. Repeat builds are byte-identical; firmware checks
+  pass 12/12, writer checks pass 9/9, and the complete offline writer preflight
+  plans 12 writes with zero protected overlaps and no device access.
+
 # 2026-08-20 — Stock Bluetooth V3 runtime-isolation candidate ready
 
 - Stock V2 physically failed native discovery: the actively discoverable JBL
