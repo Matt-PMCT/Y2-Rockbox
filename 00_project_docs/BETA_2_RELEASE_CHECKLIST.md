@@ -237,8 +237,16 @@ test builds, not Beta 2 releases.
      `/proc/boot_mode`, preserving saved/default route semantics. Only LK and
      one script in boot/recovery change from V3; system, Stock, Bluetooth,
      userdata, and both kernels remain exact.
-   - Stock V4 is ready for physical test at SHA-256
-     `014CA7E2F6B462EF25BD8BA42C0BE6D6C60A9331A8843428E405C8649F530A00`.
+   - Stock V4 physically failed because Android correctly treated its
+     `ALARM_BOOT` marker as a power-off alarm and opened the alarm screen. A
+     pinhole reset recovered cleanly; V4 is rejected.
+   - Stock V5 instead uses MediaTek `SW_REBOOT=3`, which loads ordinary
+     `boot.img` without factory/meta or alarm behavior. The unchanged kernel's
+     `/proc/boot_mode` default text (`UNKNOWN BOOT`) marks this otherwise
+     unnamed mode, allowing the route script to reconstruct Volume Up and then
+     apply its saved/default mapping.
+   - Stock V5 is ready for physical test at SHA-256
+     `20FC528CAA59F809B09410B16C054E59D0CB59B71D4C2289F3B683A6B79994BA`.
      Focused validation passes 12/12, writer validation passes 9/9, repeat
      builds are byte-identical, and the full offline writer preflight reports
      12 intended writes, zero protected overlaps, and no device access. Item 7

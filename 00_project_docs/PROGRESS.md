@@ -2,6 +2,25 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — Stock Bluetooth V5 replaces rejected alarm marker
+
+- Stock V4 physically reached Android's power-off alarm screen because its
+  Volume-Up marker was MediaTek `ALARM_BOOT`. The normal power menu was
+  unavailable; one pinhole reset recovered the powered-off device cleanly. V4
+  is rejected and no Bluetooth test was attempted.
+- Stock V5 returns to the exact Stock V3 base and encodes Volume Up as
+  `SW_REBOOT=3`. MediaTek LK loads ordinary `boot.img` for that mode and emits
+  no factory/meta tag. The exact unchanged kernel reports this otherwise
+  unnamed mode through `/proc/boot_mode` as `UNKNOWN BOOT`, which the root route
+  script maps back to physical Volume Up before applying the saved route map.
+- Built `beta2-07-bluetooth-stock-v5-test.zip`, SHA-256
+  `20FC528CAA59F809B09410B16C054E59D0CB59B71D4C2289F3B683A6B79994BA`.
+  Only LK and one script in boot/recovery differ from V3; both kernels and all
+  Bluetooth, Stock, system, userdata, and remaining partition payloads are
+  exact. Repeat builds match; firmware checks pass 12/12, writer checks pass
+  9/9, and the complete offline writer preflight reports 12 intended writes,
+  zero protected overlaps, and no device access.
+
 # 2026-08-21 — Stock Bluetooth V4 removes the factory-boot variable
 
 - Stock V3 physically proved its Rockbox-runtime isolation, but JBL discovery

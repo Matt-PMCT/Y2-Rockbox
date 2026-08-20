@@ -4,7 +4,7 @@ Date: 2026-08-20
 
 Branch: `beta2/07-bluetooth-stock-ui`
 
-Status: **Stock V4 ready for focused physical test**
+Status: **Stock V5 ready for focused physical test**
 
 ## Acceptance gate
 
@@ -433,3 +433,46 @@ Physical acceptance requires Volume Up to boot Stock, the native page to
 discover/pair the JBL, Stock A2DP playback and controls to pass, and
 disconnect/reconnect to remain clean. A normal no-button Rockbox boot and its
 already accepted Bluetooth behavior must then pass before item 7 can close.
+
+## Stock V4 physical result
+
+Physical result: **failed safely**.
+
+- Volume Up reached MediaTek `ALARM_BOOT`, but Android correctly interpreted
+  that as a power-off alarm wake and displayed the `00:00` alarm screen.
+- The normal power menu was unavailable in that mode. A single pinhole reset
+  turned the screen fully off and recovered the device cleanly.
+- No Bluetooth test was attempted. V4 is rejected and will not be merged.
+
+## Stock V5 design and candidate
+
+Stock V5 returns to the exact Stock V3 base and replaces the rejected alarm
+marker with MediaTek `SW_REBOOT` (`3`). MediaTek LK groups `SW_REBOOT` with
+normal boot and loads the ordinary `boot.img`; unlike factory/meta modes it
+emits no META/FACTORY tag, and unlike alarm mode it has no alarm startup path.
+
+The exact unchanged kernel's `/proc/boot_mode` interface explicitly names
+normal, meta, advanced meta, ATE factory, and alarm modes. Its default output is
+`UNKNOWN BOOT`, so mode `3` provides a deterministic marker without changing
+the kernel. The route script recognizes that marker only from the normal boot
+image's Stock init route, reconstructs physical Volume Up, and applies the
+existing saved/default `volume_up` mapping.
+
+Artifact: `build-intermediates/beta2-07-bluetooth-stock-v5-test.zip`
+
+SHA-256: `20FC528CAA59F809B09410B16C054E59D0CB59B71D4C2289F3B683A6B79994BA`
+
+Offline result:
+
+- Focused firmware validation passes 12/12 checks.
+- Guarded-writer validation passes 9/9; complete offline preflight binds the
+  exact candidate, plans 12 intended writes, finds zero protected overlaps,
+  performs no whole-user erase, and reports no device access.
+- Two clean package builds are byte-identical.
+- Only `lk.bin`, `boot.img`, and `recovery.img` differ from Stock V3. Within
+  boot and recovery only `sbin/y2v36route.sh` changes; both kernels are exact.
+- System, both Bluetooth implementations, signed Stock launcher, userdata,
+  cache, preloader, logo, partition tables, and scatter remain exact.
+
+Physical acceptance remains Volume-Up Stock discovery/pairing/A2DP/controls
+and disconnect/reconnect, followed by the no-button Rockbox regression pass.
