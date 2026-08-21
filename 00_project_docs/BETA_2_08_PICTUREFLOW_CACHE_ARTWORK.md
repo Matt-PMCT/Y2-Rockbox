@@ -1,10 +1,28 @@
 # Beta 2 Item 08 — PictureFlow Artwork and Cache Stability
 
-Date: 2026-08-19
+Date: 2026-08-21
 
 Branch: `beta2/08-pictureflow-cache-artwork`
 
-Status: **V1 built and validated; physical test required**
+Status: **In progress — V1 source retained; latest-main rebuild and physical
+test required**
+
+## Current integration setup
+
+P10 remains on its dedicated branch and primary worktree:
+
+- branch: `beta2/08-pictureflow-cache-artwork`;
+- worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox`;
+- accepted integration baseline: `main` at
+  `3c1c0ba2454f09303642b81b4d39c8db2ef2522f`;
+- committed V1 implementation: `dac003273860d51d46b45c42f6f6b1e7c4df4c42`;
+  and
+- preserved pre-existing worktree updates: `ec689efabd5dd2f5761988778453afadb7bc20ac`.
+
+The old V1 package was built before the accepted P09 integration and is
+superseded. Its implementation and evidence remain useful, but it must not be
+flashed. The next candidate will be rebuilt in this worktree only after the
+latest `main` ancestry check and all affected offline validators pass.
 
 ## Acceptance gate
 

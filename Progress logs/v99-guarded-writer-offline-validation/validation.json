@@ -5,7 +5,7 @@
   "total": 7,
   "physical_execution_started": false,
   "device_accessed": false,
-  "package_sha256": "259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81",
+  "package_sha256": "c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e",
   "offline_plan": {
     "accepted_connection_modes": [
       "BROM",
@@ -26,10 +26,10 @@
     "format_skippable_partitions": false,
     "format_user_before_flash": false,
     "next_authority_required": "separate explicit physical approval",
-    "package": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/build-intermediates/y2-v99-runtime-completion-innioasis-full.zip",
-    "package_manifest": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/config/y2-v99-guarded-writer-package-manifest.json",
-    "package_manifest_sha256": "b4c149f71bc64755eaa5ada1a14bd3f48fcb0fb79e3781a4d974cb480b34b05a",
-    "package_sha256": "259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81",
+    "package": "/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P09-user-data-config-preservation/build-intermediates/y2-v99-runtime-completion-innioasis-full.zip",
+    "package_manifest": "/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P09-user-data-config-preservation/config/y2-v99-guarded-writer-package-manifest.json",
+    "package_manifest_sha256": "8d423653f8f55ce8363fd5c5f7a2d1c21cecf103eb70b2d19428228f593dd212",
+    "package_sha256": "c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e",
     "preloader_target": "EMMC_BOOT_1-last",
     "protected_range_overlaps": 0,
     "scatter_sha256": "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e",
@@ -116,21 +116,21 @@
       "passed": true,
       "detail": {
         "passed": 9,
-        "sha256": "259CFE66B178B90C405BF2408C4CEC92A90BDE8C6014E66E39139E27BE59EB81"
+        "sha256": "C292903FE4DA480E956062927BF5DC45AE7F84EF617ED8A1A55F909742B97E0E"
       }
     },
     "binding_constants": {
       "passed": true,
       "detail": {
-        "binding_sha256": "e08e6d427ee1e6f01e3b97437be1e6495fddae8c9d86e6ba48d34763c85263d6",
+        "binding_sha256": "d7fc94737e1fd516d10c10b9c48d36bfd83e4323beb78e50bc4b44d8ceeb21b7",
         "writer_sha256": "7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486"
       }
     },
     "package_manifest": {
       "passed": true,
       "detail": {
-        "package_sha256": "259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81",
-        "manifest_sha256": "b4c149f71bc64755eaa5ada1a14bd3f48fcb0fb79e3781a4d974cb480b34b05a",
+        "package_sha256": "c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e",
+        "manifest_sha256": "8d423653f8f55ce8363fd5c5f7a2d1c21cecf103eb70b2d19428228f593dd212",
         "members": 15
       }
     },

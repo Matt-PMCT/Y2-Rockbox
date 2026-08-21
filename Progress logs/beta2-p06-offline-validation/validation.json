@@ -1,0 +1,70 @@
+{
+  "priority": "P06",
+  "original_gate": 13,
+  "branch": "main",
+  "base_commit": "6a9d7816758db5a59839d36d63e699e66ce9de37",
+  "rockbox_commit": "f2096581880b7968e15f3a1971d1224c425528ef",
+  "status": "passed",
+  "acceptance": "focused-branch-pass-retained-physical-evidence",
+  "passed": 11,
+  "total": 11,
+  "all_passed": true,
+  "checks": {
+    "minimal_noneditable_ui": {
+      "passed": true,
+      "detail": "only the normal Rockbox/Stock default is editable"
+    },
+    "fixed_and_derived_route_contract": {
+      "passed": true,
+      "detail": "Volume Up is the alternate player; Volume Down is Boot Settings"
+    },
+    "unchanged_choice_submits": {
+      "passed": true,
+      "detail": "Save always submits; dirty state only controls Back behavior"
+    },
+    "current_boot_caller_and_response_guards": {
+      "passed": true,
+      "detail": "protocol-3 request and acknowledgement are caller/current-boot/request bound"
+    },
+    "readiness_fails_closed": {
+      "passed": true,
+      "detail": "Save stays disabled until provider health is published for this boot"
+    },
+    "atomic_root_map_and_ack_before_reboot": {
+      "passed": true,
+      "detail": "root-owned atomic write, exact reread, matching ack, then reboot"
+    },
+    "broker_behavior_matrix": {
+      "passed": true,
+      "detail": {
+        "ready": "current boot ID published; mismatched readback rejected",
+        "rockbox": "0600 exact map, acknowledgement and reboot",
+        "unchanged_rockbox": "same map rewritten, acknowledged and rebooted",
+        "stock": "opposite Volume Up and fixed Volume Down map",
+        "invalid": "target/reboot rejected without changing the valid map",
+        "stale_boot": "rejected before provider access"
+      }
+    },
+    "vendor_shell_readback_repair_retained": {
+      "passed": true,
+      "detail": "V99 inherits V88's echo-only early saved-map readers"
+    },
+    "fixed_fastboot_lk_lineage": {
+      "passed": true,
+      "detail": "V99 preserves accepted V88 LK; both-volume fastboot remains outside editable state"
+    },
+    "retained_physical_acceptance_evidence": {
+      "passed": true,
+      "detail": "V88/V96/V98 prove both saved defaults, restart/cold-boot persistence, opposite Volume Up and fixed Volume Down; LK lineage retains the fixed fastboot path, with its conflicting later V88 attempt reserved for the final integrated regression"
+    },
+    "broker_shell_syntax": {
+      "passed": true,
+      "detail": "bash -n passed"
+    }
+  },
+  "artifact_built": false,
+  "device_accessed": false,
+  "physical_tested": true,
+  "physical_tested_in_branch": false,
+  "retained_physical_evidence_accepted": true
+}

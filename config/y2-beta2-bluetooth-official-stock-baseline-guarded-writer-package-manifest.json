@@ -1,1 +1,83 @@
-/tmp/y2-rbox-bluetooth-stock-ui/config/y2-beta2-bluetooth-official-stock-baseline-guarded-writer-package-manifest.json
+{
+  "output": {
+    "sha256": "ad9b935f8c1e3914821e7c3759c6030d093dfb791e7e4c8dbccae15cd79b1306",
+    "member_count": 15
+  },
+  "members": [
+    {
+      "name": "EBR1",
+      "size": 512,
+      "sha256": "0eca0f26847ffd17426ffd7c9e976a7e28017cf6bc454d6478c68d3b2c52a64e"
+    },
+    {
+      "name": "EBR2",
+      "size": 512,
+      "sha256": "699e1e33054e944e7b1776a539cd41551f4a066abc51535ccfc3d50b44c4ffc7"
+    },
+    {
+      "name": "MBR",
+      "size": 512,
+      "sha256": "4be9c92be18ba4169d4b050e18811c6650eab27a487f1c67f4a49efa01cd32a1"
+    },
+    {
+      "name": "MT6582_Android_scatter.txt",
+      "size": 7666,
+      "sha256": "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e"
+    },
+    {
+      "name": "boot.img",
+      "size": 5654528,
+      "sha256": "8131020fafddb864d252b13f6bc7e83584487bd182d371d7e51f6244e2412f02"
+    },
+    {
+      "name": "cache.img",
+      "size": 6316180,
+      "sha256": "4aaf54d75eb29fd157c8d796bb8434fef94f8117b9d5c2736bc81ab4a1a6a76a"
+    },
+    {
+      "name": "lk.bin",
+      "size": 242440,
+      "sha256": "bb1a93b4c1f02eab09ebad1314a8fdc25d94d3ca99771fc14e21cb18a289964a"
+    },
+    {
+      "name": "logo.bin",
+      "size": 102593,
+      "sha256": "028d12afefef0a9b3b24879bbc95a6dfb179e55955625474d9528fd5263b105d"
+    },
+    {
+      "name": "preloader_eastaeon82_wet_kk.bin",
+      "size": 120384,
+      "sha256": "4621b206b4211bf6f4bc14b7a52564a54ec87b0386fed0e3f6679f3f34caa1e7"
+    },
+    {
+      "name": "recovery.img",
+      "size": 6039552,
+      "sha256": "1c14b5316bfc0542b4b3b3c6c75208ff6da99e7302ef7c397aaa77e33cc6292c"
+    },
+    {
+      "name": "secro.img",
+      "size": 135168,
+      "sha256": "acaf48de55477d23437a81e27241ec4cfb59186369919fdd942eae41bc262fb6"
+    },
+    {
+      "name": "system.img",
+      "size": 517713688,
+      "sha256": "ca05f82cbb5374dc8c41163aa8c7276de2f8af4c56d7ada7b6f2c581330a8455"
+    },
+    {
+      "name": "userdata.img",
+      "size": 15290768,
+      "sha256": "552e325ecf2faffeb9351022147bbfda3b7cebe25df491b2d732e85c5c68f27c"
+    },
+    {
+      "name": "y2-official-stock-v3.1.7-20260601-full.json",
+      "size": 2996,
+      "sha256": "7fa0444656e0b8805035a7df36b4135b0cda4f9ccc973f0f9512aa827eb64f3b"
+    },
+    {
+      "name": "y2-official-stock-v3.1.7-20260601-full.md",
+      "size": 267,
+      "sha256": "d6c9050639f0ee85123948bb21406b331619c1a1a7e68618aed02d8c068f9a7d"
+    }
+  ]
+}

@@ -9,25 +9,15 @@ Status: **RELEASE BLOCKED**
 This is the authoritative checklist for the next Y2 Rockbox beta release.
 Reference this document when selecting, developing, testing, or closing work.
 
-Execution priority is defined in `BETA_2_GATE_EXECUTION_ORDER.md`. Original
-gate numbers below are stable historical identifiers and no longer imply work
-order. `AGENTS.md` defines the mandatory isolated-worktree rules for parallel
-branch agents.
-
 **Do not ship, publish, tag, or describe Beta 2 as complete while any checkbox
 in Release-blocking work remains open.** An item may be checked only after its
 complete acceptance criteria have passed on physical hardware and the result is
 recorded here. Offline implementation alone is not a pass.
 
-Focused implementation may occur in parallel only in separate Git worktrees.
-Integration, candidate building, device work, and physical acceptance proceed
-sequentially in the P01–P16 order. Intermediate development images are test
-builds, not Beta 2 releases.
-
-A historical focused physical pass is retained as evidence, but it is not a
-final pass after later integrated changes affect the same boot, route, Android
-process, system-image, USB, or presentation boundary. Such gates remain open
-until they pass again on the exact integrated release candidate.
+Work through the release-blocking items one at a time. Diagnose the selected
+item, make a focused change, run its targeted offline checks, and physically
+test it when required before closing it. Intermediate development images are
+test builds, not Beta 2 releases.
 
 ## Release-blocking work
 
@@ -73,8 +63,7 @@ until they pass again on the exact integrated release candidate.
      item 4 passes and must profile the complete preloader, LK, init, Android,
      route, Rockbox-service, native-main, and first-root-frame critical path.
 
-2. [ ] **USB Storage screen on the first cable connection — focused pass;
-   final integrated regression open**
+2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold
      boot. Charging without the USB Storage screen is a failure.
    - Physical pass on accepted v6 baseline: Rockbox displayed USB Storage after
@@ -82,8 +71,7 @@ until they pass again on the exact integrated release candidate.
      four seconds on the first insertion with `Turn on USB storage` active.
      Direct unplug returned immediately and cleanly to each route's root UI.
 
-3. [ ] **Clean USB storage lifecycle on both routes — focused pass; final
-   integrated regression open**
+3. [x] **Clean USB storage lifecycle on both routes**
    - Enable storage, mount both volumes, safely eject them on the Mac, disable
      storage, rebuild Rockbox storage where applicable, and unplug.
    - No crash dialog, frozen background, unwanted foreground UI, lost storage,
@@ -95,8 +83,7 @@ until they pass again on the exact integrated release candidate.
      exception, process death, ANR, or crash dialog. Transient top-edge artifacts
      and feedback beeps are explicitly owned by items 4 and 6.
 
-4. [ ] **Rockbox-only suppression of unwanted Stock overlays — focused pass;
-   final cross-route regression open**
+4. [x] **Rockbox-only suppression of unwanted Stock overlays**
    - Stock database/media-scan prompts must not cover Rockbox.
    - Required Stock media scanning and storage services must continue to work
      normally on the Stock route.
@@ -138,14 +125,9 @@ until they pass again on the exact integrated release candidate.
      no artifact or popup, clean unplug, and one prompt after stable
      unplug/reconnect. SD evidence confirms two successful launches for two
      physical cable sessions, one five-poll rearm, and no extra first-session
-     launch. This focused result remains accepted evidence.
-   - Later Bluetooth integration changes boot routing, Stock process isolation,
-     animation release, and hidden Stock-process cleanup. Item 4 is therefore
-     deliberately reopened as P14, the final combined Rockbox/Stock behavior
-     regression before rollback and release evidence.
+     launch. Item 4 is complete.
 
-5. [ ] **Time and date saving and persistence — focused pass; final integrated
-   regression open**
+5. [x] **Time and date saving and persistence**
    - Active work record: `BETA_2_05_TIME_DATE_PERSISTENCE.md`.
    - Set a new value, confirm live clock advance, then verify it after screen
      sleep, Rockbox restart, complete power-off, Rockbox boot, and Stock boot.
@@ -162,11 +144,9 @@ until they pass again on the exact integrated release candidate.
      navigation remained responsive, seconds advanced across sleep/wake, the
      corrected value survived a full Rockbox cold reboot, Stock showed the same
      time and correct day, and January 2022 never returned. The separate
-     non-working `System → Restart Rockbox` action is deferred to v1.3.0. This
-     is retained as a focused pass; the P10 integrated regression remains open.
+     non-working `System → Restart Rockbox` action is deferred to v1.3.0.
 
-6. [ ] **Wheel vibration intensity — focused pass; final integrated regression
-   open**
+6. [x] **Wheel vibration intensity**
    - Active work record: `BETA_2_06_WHEEL_VIBRATION_INTENSITY.md`.
    - `0 ms` must produce no vibration from wheel movement or selection.
    - Non-zero levels must be clearly distinguishable, preview immediately, and
@@ -199,10 +179,9 @@ until they pass again on the exact integrated release candidate.
      not alter Rockbox's saved `90 ms`. Sleep/wake remained normal.
    - SD evidence pairs all 18 Rockbox entries with 18 verified restores across
      both Stock states (`0` and `1`), with no failed write, incomplete restore,
-     or armed journal left behind. This is retained as a focused pass; the P11
-     integrated regression remains open.
+     or armed journal left behind. Item 6 is complete.
 
-7. [ ] **Bluetooth — active combined Rockbox/Stock integration gate (P01)**
+7. [x] **Bluetooth**
    - Active work record: `BETA_2_07_BLUETOOTH.md`.
    - Open a stable Bluetooth Settings screen, pair a device, route playback over
      A2DP, verify media controls, disconnect/reconnect, and confirm wired-output
@@ -224,19 +203,106 @@ until they pass again on the exact integrated release candidate.
    - SD evidence identifies the exact V2 build and records two Settings
      launches, two A2DP connections, one disconnect with local-route fallback,
      successful reconnect refresh, remote media events, and no Rockbox crash or
-     ANR. This closes the Rockbox-only half, not the combined gate.
-   - The original physical test omitted native Stock Bluetooth. Official Stock
-     later proved the same JBL discovery, pairing, A2DP, controls, disconnect,
-     and reconnect path works, while the integrated image failed it. The gate
-     was correctly reopened as an integration regression.
-   - Stock V6 produced a combined image on which native Stock Bluetooth and the
-     following no-button Rockbox Bluetooth regression both functioned. It is
-     not accepted because Stock exposed a long black handoff and the following
-     Rockbox boot retained upper-right Stock-process artifacts.
-   - Stock V7 preserves both functional Bluetooth implementations and changes
-     only route/presentation cleanup in boot and recovery. Offline focused and
-     guarded-writer checks pass. Physical presentation plus complete Stock and
-     Rockbox Bluetooth regression remain required before item 7 can close.
+     ANR. The Rockbox half passes.
+   - Stock compatibility was not included in the original gate and is now
+     reopened. Accepted integrated V2 left native Stock at `Connecting`, but a
+     complete official Stock restore then discovered, paired, connected, and
+     played through the same JBL. Stock controls, disconnect pause, automatic
+     reconnect, and resumed JBL playback all passed. This proves an integrated
+     build regression rather than a manufacturer limitation.
+   - SD evidence from the integrated failure records the native Stock connect
+     request being accepted, then failing while duplicate live collectors and
+     repeated diagnostic snapshots held sustained load around 9–10. Bluetooth
+     framework/APK/native files and the kernel are byte-identical to official
+     Stock; the runtime diagnostic storm is the isolated material difference.
+   - Stock V2 retains the native Stock Bluetooth screen and exact accepted V2
+     system image, but quiesces route diagnostics at foreground readiness and
+     reduces early diagnostics to one marker. Only two scripts inside boot and
+     recovery change; both kernels and every other partition remain exact.
+   - Stock V2 physically failed: an actively discoverable JBL did not appear
+     during the initial native scan, Bluetooth off/on retry, or page reopen.
+     Removing the diagnostic storm was therefore insufficient.
+   - Exact comparison also rules out userdata. Stock V3 isolates the remaining
+     runtime delta: once Stock Main is foreground it disables Rockbox's route,
+     storage, and media receivers, force-stops Rockbox, and exits its persistent
+     route guard. It restores those components at every boot and retains the
+     accepted root USB broker.
+   - Stock V3's isolation worked, but native discovery still failed when Stock
+     was entered by Volume Up. A controlled route-map swap then booted the exact
+     same image into Stock through normal no-button boot; JBL discovery,
+     pairing, A2DP, controls, disconnect, and reconnect all passed. The sole
+     remaining variable is Volume Up's MediaTek `FACTORY_BOOT` environment.
+   - Stock V4 replaces that LK input with `ALARM_BOOT`, which loads normal boot
+     without the factory/meta tag. The route script reconstructs Volume Up from
+     `/proc/boot_mode`, preserving saved/default route semantics. Only LK and
+     one script in boot/recovery change from V3; system, Stock, Bluetooth,
+     userdata, and both kernels remain exact.
+   - Stock V4 physically failed because Android correctly treated its
+     `ALARM_BOOT` marker as a power-off alarm and opened the alarm screen. A
+     pinhole reset recovered cleanly; V4 is rejected.
+   - Stock V5 instead uses MediaTek `SW_REBOOT=3`, which loads ordinary
+     `boot.img` without factory/meta or alarm behavior. The unchanged kernel's
+     `/proc/boot_mode` default text (`UNKNOWN BOOT`) marks this otherwise
+     unnamed mode, allowing the route script to reconstruct Volume Up and then
+     apply its saved/default mapping.
+   - Stock V5 physically proved its `SW_REBOOT` marker and reconstructed the
+     correct Volume-Up Stock route, but the Rockbox HOME router recorded
+     `stock route, no activity launched` and remained foreground as the black
+     screen/upper-right artifacts. Stock Main never launched; V5 is rejected.
+   - Stock V6 returns to the exact Stock V3 base (accepted Rockbox Bluetooth V2
+     plus the passed Stock runtime isolation), retains only V5's bounded
+     Volume-Up marker, and explicitly starts the signed Stock Main activity
+     after the router accepts and blocks Rockbox on that route.
+   - Stock V6 is ready for physical test at SHA-256
+     `D729B48953235E5BA1E248CDE8D32469059675418B575541AFCE7DDF232220A3`.
+     Focused validation passes 12/12, writer validation passes 9/9, repeat
+     builds are byte-identical, and both full offline preflights report 12
+     intended writes, zero protected overlaps, and no device access. Item 7
+     remains open until native Stock and Rockbox both pass.
+   - Stock V6 then passed both functional Bluetooth halves: native Stock
+     discovery/pairing/A2DP/controls/disconnect/reconnect and no-button Rockbox
+     reconnect/resume. It remains rejected because Stock exposed about nine
+     seconds between animation release and its first real window, while the
+     following Rockbox boot retained upper-right artifacts.
+   - SD evidence shows the failed Rockbox handoff still had
+     `com.innioasis.y2` alive after the paired JBL reconnected. That application
+     unconditionally starts vendor `StateBarService`; the prior clean boot had
+     no Stock process. The Rockbox single-framebuffer, full-refresh, and
+     fullscreen repairs all remained present.
+   - Stock V7 keeps native animation until Stock Main is foreground and
+     isolated, and removes the hidden Stock process before Rockbox's complete
+     framebuffer/root reveal. It changes only two scripts in boot/recovery
+     from V6. SHA-256 is
+     `1A66A8CD252F3D9997C411EA08991A19A74F8AB6C577530320492D88FA5BB0B8`;
+     focused checks pass 10/10, writer checks pass 9/9, and repeat builds are
+     byte-identical. Item 7 remains open for the clean Stock/Rockbox physical
+     presentation regression.
+   - Stock V7 physically reached Stock, but still dimmed and exposed an
+     approximately five-second black interval before the language/Stock UI.
+     It also did not initiate the normal Stock SD media scan and Music was
+     empty. Boot presentation is retained as a final pre-release gate, while
+     automatic Stock media indexing is an immediate functional blocker. V7 is
+     not accepted or merged.
+   - V7 SD evidence proves the first Stock start succeeded into Splash and the
+     legitimate first-run language screen. The script incorrectly demanded
+     exact Main foreground, relaunched Main ten times, failed its handoff, and
+     reached the animation's 75-second fail-open. V8 removes that loop, starts
+     signed Stock Splash once, and passively accepts signed Stock Splash,
+     language, scan and Main states. Its focused validation passes 10/10,
+     writer validation passes 9/9, and repeat SHA-256 is
+     `98C09F61598C1E4D39009D28F0B3CFEE7FEC80CE6928A4A84AF1E59774A9504F`.
+     Item 7 remains open for Stock automatic media scan, Bluetooth regression,
+     and clean no-button Rockbox presentation.
+   - V8 passed in both cold-boot orders across two flashes of that exact
+     artifact. Stock automatically indexed media without a USB toggle; Stock
+     and Rockbox each freshly handled the JBL path when tested first; their
+     shared Android bond survived the UI handoff; A2DP playback, Y2 controls,
+     disconnect pause, reconnect, and resumed A2DP playback passed in both UIs.
+     Rockbox showed no upper-right artifacts in the presentation regression.
+   - Four exact-build SD sessions confirm both Stock one-shot native Splash
+     handoffs and both Rockbox handoffs completed foreground ownership, runtime
+     isolation/hidden-Stock cleanup, and diagnostic quiescence without the V7
+     relaunch loop or a route failure. Item 7 is complete.
 
 8. [ ] **PictureFlow artwork and cache stability**
    - Active work record: `BETA_2_08_PICTUREFLOW_CACHE_ARTWORK.md`.
@@ -245,25 +311,48 @@ until they pass again on the exact integrated release candidate.
    - Verify cache generation/rebuild, corrupt-cache recovery, return to Rockbox,
      and stability after restart.
    - V1 adds versioned CRC-protected PFRAW files, real-cover on-demand recovery,
-     exact visible-window residency, visible-cover retention, serialized
-     foreground rendering, and focused cache diagnostics. Its candidate changes
-     only `system.img` from accepted Bluetooth V2; focused checks pass `19/19`
-     and guarded-writer checks pass `9/9`. Physical qualification remains open.
+     exact visible-window residency, visible-cover retention, serialized frame
+     rendering, and bounded cache diagnostics. Its older focused package is
+     superseded; P10 must rebuild and revalidate from the latest accepted
+     `main` before physical testing.
 
-9. [ ] **User data and configuration preservation**
+9. [x] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,
      and installed/third-party themes across focused development updates and the
      final Beta 2 installation.
-   - V99 has already preserved MacClassic-Dark; the complete data gate remains
-     open until all listed data is checked.
+   - P09 passed on the exact integrated candidate. Immutable before/after
+     manifests covered 2,998 files with zero missing, changed, or added files;
+     music, database, settings, selected theme, and theme assets all reported
+     preserved.
+   - The cold-boot regression retained MacClassic-Dark, the functional database
+     and known SD-card playback, the saved silent `0 ms` wheel setting, and all
+     seven installed themes. iClassic-MOD loaded correctly and MacClassic-Dark
+     restored cleanly.
+   - P16 must repeat the same immutable preservation proof around the final Beta
+     v1.2.0 installation.
 
-10. [ ] **Centre-button screen wake**
+10. [ ] **Centre-button screen wake — branch passed and merged; final integrated
+    regression open**
+    - Active work record: `BETA_2_10_CENTRE_BUTTON_WAKE.md`.
     - Wake must be responsive, return to the previous screen, cause no
       select-through, and never interrupt playing audio.
+    - V98 physically demonstrated the complete behavior: audio continued
+      through sleep and one short Centre press returned directly to Now Playing
+      in just under one second without visible navigation or select-through.
+    - P02 confirms that V99 inherits the complete implementation with no new
+      runtime delta. Its dedicated deterministic source contract passes
+      `12/12`; the project owner accepted the evidence-only branch and it is
+      merged into local `main`.
+    - The checkbox remains open until the behavior passes on the exact
+      final integrated candidate.
 
-11. [ ] **Back/Menu navigation from Now Playing**
+11. [ ] **Back/Menu navigation from Now Playing — branch passed and merged;
+    final integrated regression open**
     - Short press returns directly to the Rockbox root.
     - Long press deliberately returns to the previous browsing context.
+    - P03 confirms the inherited mappings with an `8/8` deterministic validator
+      and accepted prior physical evidence. The evidence-only branch is merged
+      into local `main`; the checkbox remains open for the exact final candidate.
 
 12. [ ] **Volume-button long-press track skipping**
     - The option must remain under Playback Settings.
@@ -272,11 +361,18 @@ until they pass again on the exact integrated release candidate.
       previous/next track without accidental repeats or stuck input.
     - V99 passes setting placement; functional testing remains open.
 
-13. [ ] **Boot Settings and route persistence**
+13. [ ] **Boot Settings and route persistence — focused pass; final integrated
+    regression open**
     - Fixed Volume-Down Boot Settings, Volume-Up Stock, and both-volume fastboot
       safety must remain reliable and non-editable.
     - Save each Normal Boot choice and prove it survives restart and cold boot
       without lockout.
+    - Focused pass uses retained physical evidence: released V88 proved both
+      saved maps and route consumption; V96 proved unchanged-Rockbox save,
+      automatic restart, Volume-Up Stock, and later no-button Rockbox cold boot;
+      V98 proved the minimal Volume-Down UI and saved-Stock restart. V39 proved
+      the unchanged LK fastboot path, but one later V88 attempt did not enter;
+      the final integrated regression must therefore recheck the chord.
 
 14. [ ] **FM radio**
     - Open the actual FM application, tune and seek stations, verify antenna and

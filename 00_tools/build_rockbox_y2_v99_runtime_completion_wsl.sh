@@ -5,6 +5,10 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SOURCE="$ROOT/00_tools/build_rockbox_y2_v92_runtime_repair_wsl.sh"
 GENERATED="$ROOT/build-intermediates/.generated-v99-android-wrapper.sh"
 
+# A fresh isolated worktree has no ignored build-intermediates directory yet.
+# Create only this worktree-local output parent before generating the wrapper.
+mkdir -p "$(dirname "$GENERATED")"
+
 python3 - "$SOURCE" "$GENERATED" <<'PY'
 import sys
 

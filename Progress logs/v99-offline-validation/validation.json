@@ -4,9 +4,9 @@
   "passed": 9,
   "total": 9,
   "all_passed": true,
-  "apk_sha256": "C41C8ADAC17BB75AA0718EE0F4EC5A96F120FBEECF30A5E7FC2D97A66CF7A36B",
-  "system_sha256": "F3D8200ABF4F4254AF05AD06F5D26FB593F795FEB76296FB9BB631953571CA2D",
-  "package_sha256": "259CFE66B178B90C405BF2408C4CEC92A90BDE8C6014E66E39139E27BE59EB81",
+  "apk_sha256": "2A941913B350B8C38502197CED34BEE1A7410DC6C8905745A03514B56C1F9DB6",
+  "system_sha256": "0D2C46320D36CEE5D26E93FC525313554B1DA02C492607A4A5AF62821BAF7406",
+  "package_sha256": "C292903FE4DA480E956062927BF5DC45AE7F84EF617ED8A1A55F909742B97E0E",
   "checks": {
     "required_artifacts": {
       "passed": true,
@@ -22,7 +22,7 @@
     },
     "clock_broker_contract": {
       "passed": true,
-      "detail": "current-boot request/response mailbox, validated root date set and acknowledgement"
+      "detail": "current-boot request/response mailbox, verified native clock setter and acknowledgement"
     },
     "pictureflow_and_usb_contract": {
       "passed": true,
@@ -32,7 +32,7 @@
       "passed": true,
       "detail": {
         "crc": null,
-        "apk_sha256": "C41C8ADAC17BB75AA0718EE0F4EC5A96F120FBEECF30A5E7FC2D97A66CF7A36B",
+        "apk_sha256": "2A941913B350B8C38502197CED34BEE1A7410DC6C8905745A03514B56C1F9DB6",
         "full_sha256": "4DFA7DE08EA8EF86147FEE0DF096E6E6C2C929EE0EDE2AA4FABEDA8E889A9F50",
         "missing_dex_tokens": [],
         "english_sha256": "9B448C88458D1D60863B12E6265009F88BC1FA428C5DDE9E12CC6A468532BFDD",
@@ -42,7 +42,7 @@
     "system_exact_readback_and_filesystem": {
       "passed": true,
       "detail": {
-        "system_sha256": "F3D8200ABF4F4254AF05AD06F5D26FB593F795FEB76296FB9BB631953571CA2D",
+        "system_sha256": "0D2C46320D36CEE5D26E93FC525313554B1DA02C492607A4A5AF62821BAF7406",
         "exact_readbacks": [
           true,
           true,
@@ -51,14 +51,14 @@
           true
         ],
         "e2fsck_returncode": 0,
-        "sparse": "{\n  \"chunk_counts\": {\n    \"0xcac1\": 137,\n    \"0xcac3\": 61\n  },\n  \"fill_patterns_block_totals\": {},\n  \"first_chunks\": [\n    {\n      \"blocks\": 56,\n      \"file_offset\": 28,\n      \"index\": 0,\n      \"total_size\": 229388,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 1,\n      \"file_offset\": 229416,\n      \"index\": 1,\n      \"total_size\": 12,\n      \"type\": \"0xcac3\"\n    },\n    {\n      \"blocks\": 1,\n      \"file_offset\": 229428,\n      \"index\": 2,\n      \"total_size\": 4108,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 113,\n      \"file_offset\": 233536,\n      \"index\": 3,\n      \"total_size\": 462860,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 357,\n      \"file_offset\": 696396,\n      \"index\": 4,\n      \"total_size\": 12,\n      \"type\": \"0xcac3\"\n    },\n    {\n      \"blocks\": 1,\n      \"file_offset\": 696408,\n      \"index\": 5,\n      \"total_size\": 4108,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 3279,\n      \"file_offset\": 700516,\n      \"index\": 6,\n      \"total_size\": 12,\n      \"type\": \"0xcac3\"\n    },\n    {\n      \"blocks\": 1608,\n      \"file_offset\": 700528,\n      \"index\": 7,\n      \"total_size\": 6586380,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 1,\n      \"file_offset\": 7286908,\n      \"index\": 8,\n      \"total_size\": 4108,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 2299,\n      \"file_offset\": 7291016,\n      \"index\": 9,\n      \"total_size\": 9416716,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 1,\n      \"file_offset\": 16707732,\n      \"index\": 10,\n      \"total_size\": 4108,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 398,\n      \"file_offset\": 16711840,\n      \"index\": 11,\n      \"total_size\": 1630220,\n      \"type\": \"0xcac1\"\n    }\n  ],\n  \"has_fill_chunks\": false,\n  \"header\": {\n    \"blk_sz\": 4096,\n    \"checksum\": 0,\n    \"chunk_hdr_sz\": 12,\n    \"file_hdr_sz\": 28,\n    \"magic\": 3978755898,\n    \"major\": 1,\n    \"minor\": 0,\n    \"total_blks\": 209920,\n    \"total_chunks\": 198\n  },\n  \"path\": \"/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/build-intermediates/y2-rockbox-system-prototype-v99-runtime-completion/system.img\",\n  \"raw_output_bytes\": 859832320,\n  \"raw_payload_bytes\": 522153984,\n  \"raw_size\": 859832320,\n  \"sha256\": \"f3d8200abf4f4254af05ad06f5d26fb593f795feb76296fb9bb631953571ca2d\",\n  \"size\": 522156388\n}"
+        "sparse": "{\n  \"chunk_counts\": {\n    \"0xcac1\": 137,\n    \"0xcac3\": 61\n  },\n  \"fill_patterns_block_totals\": {},\n  \"first_chunks\": [\n    {\n      \"blocks\": 56,\n      \"file_offset\": 28,\n      \"index\": 0,\n      \"total_size\": 229388,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 1,\n      \"file_offset\": 229416,\n      \"index\": 1,\n      \"total_size\": 12,\n      \"type\": \"0xcac3\"\n    },\n    {\n      \"blocks\": 1,\n      \"file_offset\": 229428,\n      \"index\": 2,\n      \"total_size\": 4108,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 113,\n      \"file_offset\": 233536,\n      \"index\": 3,\n      \"total_size\": 462860,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 357,\n      \"file_offset\": 696396,\n      \"index\": 4,\n      \"total_size\": 12,\n      \"type\": \"0xcac3\"\n    },\n    {\n      \"blocks\": 1,\n      \"file_offset\": 696408,\n      \"index\": 5,\n      \"total_size\": 4108,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 3279,\n      \"file_offset\": 700516,\n      \"index\": 6,\n      \"total_size\": 12,\n      \"type\": \"0xcac3\"\n    },\n    {\n      \"blocks\": 1608,\n      \"file_offset\": 700528,\n      \"index\": 7,\n      \"total_size\": 6586380,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 1,\n      \"file_offset\": 7286908,\n      \"index\": 8,\n      \"total_size\": 4108,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 2299,\n      \"file_offset\": 7291016,\n      \"index\": 9,\n      \"total_size\": 9416716,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 1,\n      \"file_offset\": 16707732,\n      \"index\": 10,\n      \"total_size\": 4108,\n      \"type\": \"0xcac1\"\n    },\n    {\n      \"blocks\": 398,\n      \"file_offset\": 16711840,\n      \"index\": 11,\n      \"total_size\": 1630220,\n      \"type\": \"0xcac1\"\n    }\n  ],\n  \"has_fill_chunks\": false,\n  \"header\": {\n    \"blk_sz\": 4096,\n    \"checksum\": 0,\n    \"chunk_hdr_sz\": 12,\n    \"file_hdr_sz\": 28,\n    \"magic\": 3978755898,\n    \"major\": 1,\n    \"minor\": 0,\n    \"total_blks\": 209920,\n    \"total_chunks\": 198\n  },\n  \"path\": \"/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P09-user-data-config-preservation/build-intermediates/y2-rockbox-system-prototype-v99-runtime-completion/system.img\",\n  \"raw_output_bytes\": 859832320,\n  \"raw_payload_bytes\": 522158080,\n  \"raw_size\": 859832320,\n  \"sha256\": \"0d2c46320d36cee5d26e93fc525313554b1da02c492607a4a5af62821baf7406\",\n  \"size\": 522160484\n}"
       }
     },
     "package_identity_scope_and_deferrals": {
       "passed": true,
       "detail": {
         "crc": null,
-        "package_sha256": "259CFE66B178B90C405BF2408C4CEC92A90BDE8C6014E66E39139E27BE59EB81",
+        "package_sha256": "C292903FE4DA480E956062927BF5DC45AE7F84EF617ED8A1A55F909742B97E0E",
         "changed_from_v88": [
           "boot.img",
           "recovery.img",

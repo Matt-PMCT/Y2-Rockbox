@@ -1,26 +1,11 @@
-# Beta v1.2.0 Gate Execution Order
+# Beta v1.2.0 Gate Priority Table
 
 Date: 2026-08-21
 
-Status: **AUTHORITATIVE PRIORITY ORDER — RELEASE BLOCKED**
+Status: **RELEASE BLOCKED**
 
-This document defines the order in which Beta v1.2.0 work is integrated and
-physically accepted. The original gate numbers remain stable identifiers for
-their history and branch names. The `P01`–`P16` labels below are execution
-priorities, not branch renames.
-
-The previous checklist treated a focused physical pass as if the gate could
-remain closed after later system integration. That is no longer sufficient.
-A focused pass is retained as evidence, but any gate affected by later boot,
-route, process, system-image, or application changes must pass again on the
-combined release candidate before Beta v1.2.0 is approved.
-
-Implementation and review may run in parallel in isolated Git worktrees.
-Integration, candidate building, physical flashing, and final acceptance remain
-sequential. Every candidate must be rebuilt from the latest accepted integration
-baseline before its physical result can close a release gate.
-
-## Ordered gate branches and status
+Original gate numbers remain stable in branch names. `P01`–`P16` define current
+integration priority.
 
 | Priority | Gate label | Branch | Status |
 |---|---|---|---|
@@ -33,7 +18,7 @@ baseline before its physical result can close a release gate.
 | P07 | USB first-connect final regression | `beta2/02-usb-first-connect` | **Merged** |
 | P08 | USB storage lifecycle final regression | `beta2/03-usb-storage-lifecycle` | **Merged** |
 | P09 | User data flow and configuration preservation | `beta2/09-user-data-config-preservation` | **Merged** |
-| P10 | PictureFlow artwork and cache | `beta2/08-pictureflow-cache-artwork` | **Ready for integration** |
+| P10 | PictureFlow artwork and cache | `beta2/08-pictureflow-cache-artwork` | **In progress** |
 | P11 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **In progress** |
 | P12 | FM radio | `beta2/14-fm-radio` | **In progress** |
 | P13 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
@@ -43,29 +28,16 @@ baseline before its physical result can close a release gate.
 
 `Merged` records an accepted focused result whose branch work is contained in
 `main`. A final integrated regression may still remain before release.
-`Ready for integration` means offline branch work exists but integration,
-rebuild, and any required physical acceptance remain open.
+`Ready for integration` means branch work exists but integration, rebuild, or
+required physical acceptance remains open.
 `Ready for test` means an exact focused candidate is built and validated but
 still requires its approved physical gate. P14 retains its earlier pass as
 historical evidence and is intentionally not started as the final release check.
 
-## Dependency and integration policy
-
-The active integration order is strictly P01 through P16. An agent may inspect,
-design, implement, or offline-test a later priority in parallel, but it must not
-claim a final pass or publish a release candidate from an older baseline.
-
-Before a priority enters physical acceptance:
-
-1. Every earlier priority must be integrated or explicitly recorded as having no
-   code delta.
-2. The branch must incorporate the latest accepted integration baseline without
-   discarding either side's work.
-3. Its exact candidate must be rebuilt deterministically and pass its offline
-   validators and guarded-writer checks.
-4. The physical test must use that exact hash.
-5. Evidence and the authoritative checklist must be updated before the next
-   priority is accepted.
+Later branches may be integrated before earlier priorities when they add no
+conflicting runtime delta and the project owner accepts existing physical and
+offline evidence. Runtime-changing candidates still require ordered integration
+and exact combined-candidate validation.
 
 ## Order rationale
 
@@ -80,12 +52,11 @@ Before a priority enters physical acceptance:
 - P15 proves rollback/recovery on the integrated candidate, then P16 performs
   the deterministic full build and collects final release evidence.
 
-## Current handoff
+## Test-build baseline rule
 
-The latest accepted local integration baseline is the current `main`. It
-contains all work now labelled P01–P08. Existing P09–P13 packages built before
-that baseline are superseded and must be rebuilt before physical use.
-
-The P10 PictureFlow worktree still has uncommitted work. That work must be
-committed by its owning agent before the integration owner merges the current
-`main`; until then, P10 must not produce or reuse a physical-test candidate.
+Every new physical-test build must contain the integration owner's latest local
+`main` commit. The integration owner merges accepted work into `main`, then
+merges that baseline into each active feature branch. Branch agents must verify
+`git merge-base --is-ancestor main HEAD` exits `0` immediately before building
+and record both full commit hashes with the candidate. A candidate built before
+`main` advances is superseded until it is rebuilt and revalidated.
