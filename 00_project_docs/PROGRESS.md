@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 - Beta 2 P03 Centre-Wake Contract Audited
+
+Status: P03 remains open; inherited implementation passes a dedicated offline
+source contract; focused hardware qualification is provisional behind P01/P02
+
+- Confirmed the isolated assignment on `beta2/10-centre-button-wake` at parent
+  base `0f9e71264acdceb9115327ec54da5974f1afd2c4` with Rockbox source
+  `b5ceaa250ce987808b0026d96bcfbd8919d04f37`.
+- Audited the inherited three-layer implementation: both Y2 Centre keylayouts
+  use `ENTER WAKE_DROPPED`, Rockbox consumes the orphan post-wake release, and a
+  Rockbox-only post-boot `SCREEN_ON` receiver restores the existing
+  `singleTask` activity without touching audio.
+- Added `00_tools/validate_y2_beta2_10_centre_button_wake.py`; its deterministic
+  source-contract result is `12/12` checks passed.
+- Added the active work record and exact focused physical procedure in
+  `00_project_docs/BETA_2_10_CENTRE_BUTTON_WAKE.md`.
+- Historical V98 behavior remains supporting evidence only. P03 is not a
+  focused or final pass, and no device access, package build, or physical step
+  occurred.
+
 # 2026-08-13 - Beta 2 Authoritative Checklist Established
 
 Status: Beta 2 release blocked pending completion of every non-deferred gate
