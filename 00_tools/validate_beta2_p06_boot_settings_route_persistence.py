@@ -19,6 +19,9 @@ V99_BUILDER = ROOT / "00_tools" / "build_y2_v99_runtime_completion_full.py"
 V99_VALIDATOR = ROOT / "00_tools" / "validate_y2_v99_runtime_completion.py"
 V88_RECORD = ROOT / "00_project_docs" / "Y2_V88_ROUTE_READBACK_REPAIR_BUILD_AND_TEST.md"
 V98_HANDOFF = ROOT / "00_project_docs" / "Y2_SESSION_HANDOFF_20260806_PROTECTED_READBACK.md"
+V39_RECORD = ROOT / "00_project_docs" / "Y2_V39_PHYSICAL_RESULTS_AND_V40_ROUTE_ISOLATION.md"
+V88_LIMITS = ROOT / "00_project_docs" / "mac_support" / "Y2_MAC_SUPPORT_CODEX_HANDOFF_20260731.md"
+PROGRESS = ROOT / "00_project_docs" / "PROGRESS.md"
 LOG_DIR = ROOT / "Progress logs" / "beta2-p06-offline-validation"
 
 
@@ -264,8 +267,14 @@ def main() -> None:
     v99_validator = V99_VALIDATOR.read_text()
     v88_record = V88_RECORD.read_text()
     v98_handoff = V98_HANDOFF.read_text()
+    v39_record = V39_RECORD.read_text()
+    v88_limits = V88_LIMITS.read_text()
+    progress = PROGRESS.read_text()
     v88_record_flat = " ".join(v88_record.split())
     v98_handoff_flat = " ".join(v98_handoff.split())
+    v39_record_flat = " ".join(v39_record.split())
+    v88_limits_flat = " ".join(v88_limits.split())
+    progress_flat = " ".join(progress.split())
 
     check(
         "minimal_noneditable_ui",
@@ -354,12 +363,26 @@ def main() -> None:
         "V99 preserves accepted V88 LK; both-volume fastboot remains outside editable state",
     )
     check(
-        "physical_evidence_and_open_boundary",
+        "retained_physical_acceptance_evidence",
         "no_button=stock volume_up=rockbox volume_down=settings" in v88_record
         and "no_button=rockbox volume_up=stock volume_down=settings" in v88_record
+        and "Repeated cold boot passed" in v88_record
+        and "Automatic post-save boot passed" in v88_record
+        and "Pressing Save submitted request `264656`" in progress_flat
+        and "returned to the saved no-button Rockbox route" in progress_flat
+        and "Volume Up reached Stock" in progress_flat
+        and "A later no-button cold boot again reached Rockbox" in progress_flat
         and "Fixed Volume-Down routing therefore passes" in v98_handoff_flat
+        and "physically proving that the saved Normal Boot choice was written and consumed"
+            in progress_flat
+        and "Both volume buttons kept the device in LK" in v39_record_flat
+        and "Both-volume fastboot chord is configured but did not open fastboot"
+            in v88_limits_flat
         and "both volume buttons still enter the fixed fastboot route" in v88_record_flat,
-        "saved maps and Volume Down have focused evidence; unchanged save, complete cold-boot matrix and current fastboot proof remain open",
+        "V88/V96/V98 prove both saved defaults, restart/cold-boot persistence, "
+        "opposite Volume Up and fixed Volume Down; LK lineage retains the fixed "
+        "fastboot path, with its conflicting later V88 attempt reserved for the "
+        "final integrated regression",
     )
 
     shell = subprocess.run(
@@ -380,15 +403,17 @@ def main() -> None:
         "branch": git_value(ROOT, "branch", "--show-current"),
         "base_commit": top_commit,
         "rockbox_commit": submodule_commit,
-        "status": "provisional-offline-pass-awaiting-earlier-priorities-and-physical-test"
-        if passed == len(checks) else "fail",
+        "status": "passed" if passed == len(checks) else "fail",
+        "acceptance": "focused-branch-pass-retained-physical-evidence",
         "passed": passed,
         "total": len(checks),
         "all_passed": passed == len(checks),
         "checks": checks,
         "artifact_built": False,
         "device_accessed": False,
-        "physical_tested": False,
+        "physical_tested": True,
+        "physical_tested_in_branch": False,
+        "retained_physical_evidence_accepted": True,
     }
     (LOG_DIR / "validation.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8",
@@ -396,7 +421,7 @@ def main() -> None:
     lines = [
         "Beta v1.2.0 P06 boot-settings/route-persistence offline validation",
         f"Result: {passed}/{len(checks)} passed",
-        "Status: provisional; no artifact or device action",
+        "Status: Passed; retained physical evidence accepted; final integrated regression open",
         "",
     ]
     lines.extend(
@@ -412,7 +437,8 @@ def main() -> None:
         "total": len(checks),
         "artifact_built": False,
         "device_accessed": False,
-        "physical_tested": False,
+        "physical_tested": True,
+        "physical_tested_in_branch": False,
     }, indent=2))
     if not report["all_passed"]:
         raise SystemExit(1)

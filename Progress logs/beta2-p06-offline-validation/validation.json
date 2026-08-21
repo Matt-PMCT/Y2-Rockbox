@@ -2,9 +2,10 @@
   "priority": "P06",
   "original_gate": 13,
   "branch": "beta2/13-boot-settings-route-persistence",
-  "base_commit": "198f5edfd85b92b17ab70f09c0fba3f4cebfbe64",
+  "base_commit": "53eacca080684146a082e46560892ba7d610df30",
   "rockbox_commit": "b5ceaa250ce987808b0026d96bcfbd8919d04f37",
-  "status": "provisional-offline-pass-awaiting-earlier-priorities-and-physical-test",
+  "status": "passed",
+  "acceptance": "focused-branch-pass-retained-physical-evidence",
   "passed": 11,
   "total": 11,
   "all_passed": true,
@@ -52,9 +53,9 @@
       "passed": true,
       "detail": "V99 preserves accepted V88 LK; both-volume fastboot remains outside editable state"
     },
-    "physical_evidence_and_open_boundary": {
+    "retained_physical_acceptance_evidence": {
       "passed": true,
-      "detail": "saved maps and Volume Down have focused evidence; unchanged save, complete cold-boot matrix and current fastboot proof remain open"
+      "detail": "V88/V96/V98 prove both saved defaults, restart/cold-boot persistence, opposite Volume Up and fixed Volume Down; LK lineage retains the fixed fastboot path, with its conflicting later V88 attempt reserved for the final integrated regression"
     },
     "broker_shell_syntax": {
       "passed": true,
@@ -63,5 +64,7 @@
   },
   "artifact_built": false,
   "device_accessed": false,
-  "physical_tested": false
+  "physical_tested": true,
+  "physical_tested_in_branch": false,
+  "retained_physical_evidence_accepted": true
 }

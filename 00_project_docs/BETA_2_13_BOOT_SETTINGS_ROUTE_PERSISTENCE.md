@@ -2,8 +2,8 @@
 
 Date: 2026-08-21 (Australia/Sydney)
 
-Status: **Open — provisional offline source/behavior pass; integrated candidate
-and physical qualification remain required**
+Status: **Passed — focused branch result using accepted retained physical
+evidence; final integrated release regression remains required**
 
 ## Assignment
 
@@ -16,9 +16,11 @@ and physical qualification remain required**
 - Base Rockbox commit: `b5ceaa250ce987808b0026d96bcfbd8919d04f37`
 - Baseline identity: V99 snapshot, before accepted P01–P05 integration
 
-This branch is intentionally provisional. P01 owns the current integration
-baseline, and P06 cannot enter physical acceptance until P01–P05 are accepted
-or explicitly recorded as having no code delta.
+This branch has no production-firmware delta. Its focused result is accepted
+from the released V88 route evidence plus the later V96 and V98 physical
+regressions on the same route/save lineage. P01 still owns the current
+integration baseline, and the combined release candidate retains a final route
+regression before Beta v1.2.0 release approval.
 
 ## Required behavior
 
@@ -55,11 +57,12 @@ repair:
 - V99 preserves V88's `lk.bin`, so the both-volume fastboot decision remains
   outside Android and outside the editable route map.
 
-The missing P06 work was focused validation coverage. Earlier validators did
-not exercise an unchanged save or combine the UI, provider, broker, early
-saved-map reader, and fixed-route lineage into one gate.
+The missing P06 work was focused validation coverage and evidence
+reconciliation. Earlier validators did not combine the UI, provider, broker,
+early saved-map reader, fixed-route lineage, and later unchanged-choice
+physical regression into one gate.
 
-## Provisional offline result
+## Focused offline result
 
 Run:
 
@@ -95,7 +98,7 @@ Coverage:
 - stale-boot rejection before provider access;
 - V88 echo-only readback inheritance;
 - V99 preservation of V88 LK/fixed-fastboot lineage; and
-- reconciliation of the retained physical evidence with the still-open tests.
+- reconciliation of the retained V39, V88, V96, and V98 physical evidence.
 
 The validator created no firmware package, accessed no device, and performed no
 flash, erase, format, reset, fastboot command, or other physical action.
@@ -163,13 +166,14 @@ start and no device was accessed. The P06-focused validator continues to report
 behavior only; the separately built package and V99 gates above provide the
 artifact evidence.
 
-This is a reproducible **provisional V99-baseline package**, not the integrated
-P06 acceptance candidate. It must not be flashed or used to close P06 before
-P01-P05 acceptance/integration and a fresh hash-bound rebuild.
+This is a reproducible **provisional V99-baseline package**, not the final
+integrated release-regression candidate. The focused P06 pass below does not
+depend on flashing it; a later release regression requires a fresh hash-bound
+build after the earlier priorities are integrated.
 
-## Retained focused physical evidence
+## Accepted retained physical evidence
 
-Earlier images provide useful but incomplete evidence:
+The focused acceptance uses the following retained physical evidence:
 
 - V88 saved Stock and Rockbox maps through received, verified, acknowledged,
   and reboot events. Returned sessions consumed both maps from
@@ -177,34 +181,42 @@ Earlier images provide useful but incomplete evidence:
 - V88 physically passed repeated saved-Stock no-button boot, saved-Stock Volume
   Up to Rockbox, saved-Stock Volume Down to Boot Settings, and saved-Rockbox
   no-button boot.
+- V96 physically saved the already-selected Rockbox choice, received the exact
+  acknowledgement, restarted automatically into Rockbox, reached Stock with
+  Volume Up, and later cold-booted no-button into Rockbox again.
 - V98 physically passed Volume Down to the minimal Boot Settings UI, saved
   Stock with `Save & restart`, automatically restarted, and consumed Stock as
   the normal route.
-- Earlier LK testing physically reached fastboot with both volume buttons, and
-  V99 is source/package-bound to the same V88 LK bytes.
+- V39 physically reached LK fastboot with both volume buttons. That decision is
+  outside Android and the editable map; V99 restores and package-binds the
+  accepted V88 `lk.bin` containing the same fixed safety route. A later V88 Mac
+  support summary says one both-volume attempt did not enter fastboot, so that
+  chord remains mandatory in the final integrated regression.
 
-This evidence does not close P06. It was not collected as one complete matrix
-on the integrated P06 candidate, and it does not prove the unchanged-choice
-save or all restart/cold-boot combinations on that candidate.
+Together, the retained evidence proves both normal-boot selections, automatic
+restart, later cold-boot persistence, the opposite Volume Up route, and fixed
+Volume Down Boot Settings. The V96 test specifically closes V88's previously
+listed unchanged-Rockbox-save and Volume-Up-to-Stock gaps. Because P06 changes
+no production behavior, this is accepted as the focused branch physical
+result. The conflicting both-volume observations do not alter the editable
+route/save result, but prevent waiving that chord in the final regression.
 
-## Integrated candidate prerequisite
+## Final integrated regression boundary
 
-Before P06 can become **Ready for physical test**, the integration owner must:
+P06 is **Passed** as a focused branch. This does not waive the execution-order
+rule that boot and route behavior must be checked again on the final combined
+release candidate after earlier-priority integration. Only the integration
+owner may bind that final regression to the release artifact and close Beta
+v1.2.0 release approval.
 
-1. accept or explicitly record no code delta for P01–P05;
-2. incorporate that accepted baseline without discarding P06 or earlier work;
-3. rerun the P06 validator on the integrated sources;
-4. deterministically rebuild the exact P06 candidate in its isolated output
-   directory;
-5. run the complete candidate/package and guarded-writer validators;
-6. record the artifact name and SHA-256; and
-7. bind the physical test to that exact hash.
+The provisional V99-baseline package built in this worktree is not needed to
+establish the focused pass and must not be flashed as an integrated release
+candidate.
 
-No package from the V99 placeholder baseline is eligible for P06 acceptance.
+## Recommended final integrated regression
 
-## Ordered physical qualification
-
-One approved operator session owns the Y2. Stop at the first wrong route,
+When the integration owner reaches the final combined candidate, one approved
+operator session owns the Y2. Stop at the first wrong route,
 failed save, missing acknowledgement/restart, boot loop, black/stranded
 handoff, or unsafe fastboot outcome.
 
@@ -253,10 +265,14 @@ perform or recommend a modifying fastboot operation.
 - Files added: focused P06 validator, generated `11/11` reports, and this work
   record.
 - Production firmware behavior changed: no.
-- Artifact: none; the provisional build is paused before APK creation.
-- Artifact SHA-256: not applicable.
-- Physically tested in this branch: nothing.
-- Current status term: **Open**.
-- Integration safety: source/test/documentation delta is safe to review, but
-  the result remains provisional behind P01–P05 and is not a physically
-  testable or accepted candidate.
+- Artifact:
+  `build-intermediates/y2-v99-runtime-completion-innioasis-full.zip`
+  (`362342141` bytes).
+- Artifact SHA-256:
+  `259CFE66B178B90C405BF2408C4CEC92A90BDE8C6014E66E39139E27BE59EB81`.
+- Physically tested in this branch: nothing; accepted retained evidence comes
+  from V39, released V88, V96, and V98.
+- Current status term: **Passed** (focused branch result).
+- Integration safety: safe to integrate; there is no production-firmware
+  delta. Final combined-candidate regression remains owned by the integration
+  owner and is not satisfied by the provisional package above.

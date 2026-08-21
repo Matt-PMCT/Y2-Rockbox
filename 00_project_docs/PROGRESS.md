@@ -2,6 +2,24 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — P06 focused branch marked Passed from retained beta evidence
+
+- Rechecked released V88 physical evidence: both Rockbox and Stock save
+  transactions were received, verified, acknowledged and rebooted; both saved
+  maps were consumed; saved Stock passed a repeated no-button cold boot,
+  opposite Volume Up, and fixed Volume Down.
+- V96 closes V88's listed gaps by physically saving the already-selected
+  Rockbox choice, automatically restarting to Rockbox, reaching Stock with
+  Volume Up, and later cold-booting no-button to Rockbox again. V98 separately
+  proves the minimal Volume-Down UI and switching/saving to Stock.
+- The fixed both-volume fastboot route was physically proven in V39 and remains
+  outside the editable Android map; V99 restores the exact accepted V88 LK
+  bytes. A later V88 support summary records one attempt that did not enter
+  fastboot, so the final integrated regression must recheck that chord.
+- P06 changes no production firmware. Its focused status is now **Passed**;
+  final integrated-candidate route regression remains open under the
+  execution-order policy and belongs to the integration owner.
+
 # 2026-08-21 — P06 provisional V99-baseline package reproduced offline
 
 - Staged the accepted V88 package and Android debug signing key only inside the
