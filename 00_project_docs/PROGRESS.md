@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — P09 Integrated Preservation Candidate Ready for Test
+
+Status: Ready for physical test; immutable before snapshot required before flash
+
+- Rebuilt P09 from branch head `24a96d2`, which contains the latest accepted
+  local `main` baseline `3118070` and therefore P01–P08. The ancestry check
+  passed immediately before the build.
+- Two complete isolated builds were byte-identical. The exact package is
+  `362350575` bytes with SHA-256
+  `c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e`.
+  The earlier pre-integration package `259cfe66...9eb81` is superseded.
+- Updated the runtime validator for the accepted verified native clock setter
+  and locked the new APK, system-image, package, manifest, writer, and launcher
+  identities. Runtime/package passes `9/9`; guarded writer and execution
+  wrapper each pass `7/7`; preservation evidence passes `13/13`.
+- No device was accessed and no physical write started. P09 cannot pass until
+  the immutable before snapshot is collected, this exact candidate is
+  installed, the after comparison passes all five categories, and the retained
+  state is physically confirmed after a cold boot.
+
 # 2026-08-21 — P09 User-Data Preservation Evidence Prepared
 
 Status: Ready for integration; deterministic provisional build and offline

@@ -27,10 +27,10 @@ BASE = (ROOT / "local-inputs" / "firmware" / "released-v88"
         / "Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip")
 BROKER = ROOT / "00_tools" / "y2_v99_system_broker.sh"
 LOG_DIR = ROOT / "Progress logs" / "v99-offline-validation"
-EXPECTED_APK = "C41C8ADAC17BB75AA0718EE0F4EC5A96F120FBEECF30A5E7FC2D97A66CF7A36B"
+EXPECTED_APK = "2A941913B350B8C38502197CED34BEE1A7410DC6C8905745A03514B56C1F9DB6"
 EXPECTED_FULL = "4DFA7DE08EA8EF86147FEE0DF096E6E6C2C929EE0EDE2AA4FABEDA8E889A9F50"
-EXPECTED_SYSTEM = "F3D8200ABF4F4254AF05AD06F5D26FB593F795FEB76296FB9BB631953571CA2D"
-EXPECTED_PACKAGE = "259CFE66B178B90C405BF2408C4CEC92A90BDE8C6014E66E39139E27BE59EB81"
+EXPECTED_SYSTEM = "0D2C46320D36CEE5D26E93FC525313554B1DA02C492607A4A5AF62821BAF7406"
+EXPECTED_PACKAGE = "C292903FE4DA480E956062927BF5DC45AE7F84EF617ED8A1A55F909742B97E0E"
 
 
 def load(name: str, path: Path):
@@ -110,9 +110,11 @@ def main() -> None:
         "clock_broker_contract",
         "CLOCK_REQUEST_URI" in provider and "CLOCK_RESPONSE_URI" in provider
         and "using root clock broker" in service
-        and 'date -s "$CLOCK_VALUE"' in broker
+        and 'CLOCK_SETTER="/system/bin/y2_clock_set"' in broker
+        and 'CLOCK_OUTPUT=$("$CLOCK_SETTER" "$CLOCK_VALUE" 2>&1)' in broker
+        and "verified-writer-missing" in broker
         and "EXPECTED_BOOT_ID" in broker and "request_id" in broker,
-        "current-boot request/response mailbox, validated root date set and acknowledgement",
+        "current-boot request/response mailbox, verified native clock setter and acknowledgement",
     )
     check(
         "pictureflow_and_usb_contract",

@@ -2,15 +2,18 @@
 
 Date: 2026-08-21
 
-Status: **Ready for integration — deterministic provisional candidate and
-offline evidence pass; physical acceptance remains blocked behind P01–P08**
+Status: **Ready for physical test — deterministic integrated candidate and
+offline evidence pass; before/update/after preservation proof remains open**
 
 Branch: `beta2/09-user-data-config-preservation`
 
 Worktree:
 `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P09-user-data-config-preservation`
 
-Base commit: `0f9e71264acdceb9115327ec54da5974f1afd2c4`
+Latest integrated `main` baseline:
+`31180707b2f0f10a7fcf5825e052e3ce8289fb92`
+
+Build-time P09 head: `24a96d233aba6482e437e1171cf3e5fe0d66d170`
 
 ## Required exit
 
@@ -109,9 +112,11 @@ Covered checks:
 
 No device was connected or accessed, and no physical execution started.
 
-## Provisional deterministic build
+## Integrated deterministic build
 
-The P09 build was completed in this isolated worktree on 2026-08-21. Its
+The P09 build was rebuilt in this isolated worktree on 2026-08-21 after P01–P08
+were accepted into local `main`. `git merge-base --is-ancestor main HEAD`
+returned `0` immediately before the build. Its
 immutable firmware input was the accepted V88 release package from the shared
 non-worktree release archive, SHA-256
 `40636d86943f6f0a1461b6d8c9285a1a50252253447b3dc7d11743533a88e4de`.
@@ -142,11 +147,11 @@ system image, and full package were byte-identical across both runs:
 
 | Artifact | Bytes | SHA-256 |
 |---|---:|---|
-| `rockbox-y2-v99-runtime-completion.apk` | 9,935,661 | `c41c8adac17bb75aa0718ee0f4ec5a96f120fbeecf30a5e7fc2d97a66cf7a36b` |
+| `rockbox-y2-v99-runtime-completion.apk` | 9,945,297 | `2a941913b350b8c38502197ced34bee1a7410dc6c8905745a03514b56c1f9db6` |
 | `rockbox-y2-v99-full.zip` | 7,614,036 | `4dfa7de08ea8ef86147fee0df096e6e6c2c929ee0ede2aa4fabeda8e889a9f50` |
-| `system.img` | 522,156,388 | `f3d8200abf4f4254af05ad06f5d26fb593f795feb76296fb9bb631953571ca2d` |
+| `system.img` | 522,160,484 | `0d2c46320d36cee5d26e93fc525313554b1da02c492607a4a5af62821baf7406` |
 | `logo.bin` | 94,385 | `59f0b0b7c85ef2c1fc40af58501ccd6195611f579ea1349a4e39316f29018e0e` |
-| `y2-v99-runtime-completion-innioasis-full.zip` | 362,342,141 | `259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81` |
+| `y2-v99-runtime-completion-innioasis-full.zip` | 362,350,575 | `c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e` |
 
 The package changes only `boot.img`, `recovery.img`, `logo.bin`, and
 `system.img` relative to accepted V88; accepted V88 `lk.bin` remains exact.
@@ -155,11 +160,10 @@ execution wrapper/launcher `7/7`, and P09 preservation `13/13`. The guarded
 checks reject execution without the separate exact approval path. No physical
 execution started and no device was connected or accessed.
 
-This exact package is a **provisional branch build**, not the next physically
-testable integrated package. P01–P08 are not all accepted, this branch is based
-on `0f9e712`, and only the integration owner may advance the accepted baseline
-and create that package. P09 must be rebuilt from the accepted P08 integration
-baseline before its hash can enter physical acceptance.
+This exact package is the **P09 physical-test candidate**. Its runtime source
+contains the latest accepted P01–P08 `main` baseline. The old pre-integration
+package hash `259cfe66...9eb81` is superseded and must not be installed for P09.
+The immutable before snapshot must be created before any device write.
 
 ## Physical acceptance procedure
 
@@ -244,7 +248,7 @@ extraction, storage routing, package scatter, or guarded writer.
 
 - Priority/original gate: P09 / Gate 09.
 - Branch/worktree: recorded above.
-- Base commit: recorded above; final commit is recorded in the branch handoff.
+- Integrated baseline and build-time branch head: recorded above.
 - Files changed: the read-only snapshot/comparator, its focused offline
   validator, this work record, and the top progress entry.
 - Offline result: preservation `13/13`, runtime/package `9/9`, guarded-writer
@@ -252,13 +256,12 @@ extraction, storage routing, package scatter, or guarded writer.
   passed.
 - Build result: two complete isolated legacy-container builds produced
   byte-identical APK, system image, and full-package hashes.
-- Artifact: provisional
+- Artifact: exact P09 physical-test candidate
   `build-intermediates/y2-v99-runtime-completion-innioasis-full.zip`, SHA-256
-  `259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81`.
+  `c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e`.
 - Physical result: not tested; no device access occurred.
-- Remaining work: the integration owner must first accept/integrate P01–P08,
-  incorporate that exact baseline, rebuild and lock P09's candidate, obtain
-  explicit approval for the exact device step, and complete the
-  before/update/after physical procedure.
-- Integration status: **Ready for integration**, but provisional behind earlier
-  priorities and not eligible for physical acceptance or a final pass.
+- Remaining work: prepare the required on-device state, create and hash the
+  immutable before snapshot, install only the hash-locked candidate, compare
+  immediately afterward, and complete the cold-boot functional checks.
+- Integration status: **Ready for physical test**; P09 remains open until the
+  before/update/after evidence and functional observations pass.

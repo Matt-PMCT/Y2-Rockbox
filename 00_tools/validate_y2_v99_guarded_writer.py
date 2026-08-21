@@ -31,8 +31,8 @@ WRITER = TOOLS / "run_y2_v88_gate_c_flash.py"
 PYTHON = TOOLS / "innioasis-readback-venv/bin/python"
 LOG_DIR = ROOT / "Progress logs/v99-guarded-writer-offline-validation"
 REPORT_DIR = ROOT / "build-intermediates/y2-v99-guarded-writer"
-PACKAGE_SHA = "259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81"
-MANIFEST_SHA = "b4c149f71bc64755eaa5ada1a14bd3f48fcb0fb79e3781a4d974cb480b34b05a"
+PACKAGE_SHA = "c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e"
+MANIFEST_SHA = "8d423653f8f55ce8363fd5c5f7a2d1c21cecf103eb70b2d19428228f593dd212"
 WRITER_SHA = "7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486"
 ORDER = ["MBR", "EBR1", "UBOOT", "BOOTIMG", "RECOVERY", "SEC_RO",
          "LOGO", "EBR2", "ANDROID", "CACHE", "USRDATA", "PRELOADER"]

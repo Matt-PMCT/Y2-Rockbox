@@ -26,9 +26,9 @@ TOOLCHAINS = find_toolchains()
 V88_WRITER = TOOLCHAINS / "run_y2_v88_gate_c_flash.py"
 V88_WRITER_SHA256 = "7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486"
 V99_PACKAGE = ROOT / "build-intermediates" / "y2-v99-runtime-completion-innioasis-full.zip"
-V99_PACKAGE_SHA256 = "259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81"
+V99_PACKAGE_SHA256 = "c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e"
 V99_MANIFEST = ROOT / "config" / "y2-v99-guarded-writer-package-manifest.json"
-V99_MANIFEST_SHA256 = "b4c149f71bc64755eaa5ada1a14bd3f48fcb0fb79e3781a4d974cb480b34b05a"
+V99_MANIFEST_SHA256 = "8d423653f8f55ce8363fd5c5f7a2d1c21cecf103eb70b2d19428228f593dd212"
 V99_SCATTER_SHA256 = "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e"
 
 
