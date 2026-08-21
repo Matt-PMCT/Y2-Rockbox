@@ -39,10 +39,13 @@ required physical acceptance remains open.
 still requires its approved physical gate. P14 retains its earlier pass as
 historical evidence and is intentionally not started as the final release check.
 
-P10 is temporarily paused behind the light Integrity V3 focused physical gate.
-Integrity V2 passed most combined checks but exposed a saved-route launch
-artifact/black-screen regression and post-USB Stock key tones. V3 repairs only
-those boundaries and must pass its narrow test before P10 work begins.
+Integrity V3 passed its focused physical gate and is the accepted development
+baseline for P10 onward. Its exact package SHA-256 is
+`0e800fdbc28231dbf3dea3b64580cd3799b03ce290396eb7b8098d21f3e9f35c`;
+implementation commit is `66175e47de63d2ed047629e3ddc92976bb17a1eb`;
+and Rockbox submodule commit is
+`fc7e0796b52a850b0672b15185dfed9980375c85`. P10 is unblocked for integration
+and rebuild. The old P10 V2 package is superseded and must not be flashed.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and
@@ -70,3 +73,10 @@ merges that baseline into each active feature branch. Branch agents must verify
 `git merge-base --is-ancestor main HEAD` exits `0` immediately before building
 and record both full commit hashes with the candidate. A candidate built before
 `main` advances is superseded until it is rebuilt and revalidated.
+
+The ancestry check is necessary but not sufficient. The current artifact lock
+is `config/y2-beta2-current-accepted-baseline.json`. Until another baseline is
+physically accepted and that lock is intentionally advanced, every candidate
+must use the exact Integrity V3 package as its firmware input and retain its
+submodule fixes. Rebuilding from V99/V88, the P09 package, Integrity V2, or the
+old P10 package is prohibited even if Git ancestry appears correct.

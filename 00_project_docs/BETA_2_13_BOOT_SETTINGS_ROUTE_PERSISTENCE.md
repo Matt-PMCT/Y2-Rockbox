@@ -22,6 +22,23 @@ regressions on the same route/save lineage. Current `main` owns the integration
 baseline, and the combined release candidate retains a final route
 regression before Beta v1.2.0 release approval.
 
+## Integrity V3 combined regression
+
+Integrity V2 exposed a cross-branch failure not present in the focused route
+evidence: after saving Stock as normal, physical Volume Up derived Rockbox
+correctly in root but the Android wrapper authenticated against a stale Stock
+property. Integrity V3 authenticates the root-published effective route against
+the exact current Linux boot ID and records success only after the real target
+is foreground.
+
+The exact V3 package saved
+`normalBoot=stock volumeUp=rockbox volumeDown=settings`. No-button restart
+reached Stock, and the following Volume-Up boot logged current-boot mapped-route
+authentication plus `successful_phase=actual-target-foreground` for
+`org.rockbox/.RockboxActivity`. The project owner observed no upper-right
+artifact, black stranding or timeout. V3 is now the mandatory P10-onward
+baseline; the final release-candidate regression remains open.
+
 Historical entries below retain the former `P06` label and worktree directory;
 the execution-order table is authoritative for the current `P04` label.
 
@@ -40,7 +57,9 @@ outside Beta v1.2 scope and are not part of this gate.
 
 ## Implementation finding
 
-No production-code repair was required on the V99 baseline.
+No production-code repair was required for the original focused branch on the
+V99 baseline. The later Integrity V2 combined regression did require the V3
+cross-branch authentication repair described above.
 
 The current implementation retains the V85–V88 design and later V96 readiness
 repair:

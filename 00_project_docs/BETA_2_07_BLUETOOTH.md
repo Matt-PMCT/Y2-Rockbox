@@ -4,7 +4,16 @@ Date: 2026-08-20
 
 Branch: `beta2/07-bluetooth-stock-ui`
 
-Status: **passed on Stock V8; ready for integration**
+Status: **passed on Stock V8; merged and retained in accepted Integrity V3**
+
+## Integrity V3 lineage
+
+The narrow V3 physical test did not repeat Bluetooth, because the combined
+Bluetooth V2/Stock V8 behavior had already passed in both boot orders. V3 was
+built from that exact accepted firmware lineage, not the incomplete P09/V99
+assembly, and its `20/20` validator confirms the Bluetooth route and fallback
+contracts remain in the APK. Any later candidate must retain this V3 lineage
+and still stop if Bluetooth visibly regresses.
 
 ## Acceptance gate
 

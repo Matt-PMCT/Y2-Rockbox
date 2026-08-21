@@ -7,6 +7,16 @@ Branch: `beta2/06-wheel-vibration-intensity`
 Status: **V1 rejected; V2 core behavior accepted; V3 accepted on physical
 hardware**
 
+## Integrity Baseline V3 regression
+
+Integrity V3 extends the accepted Stock/Rockbox haptic journal to suppress and
+restore Android sound effects as well. After a complete Rockbox USB cycle, the
+project owner heard no Stock key tones. Logs recorded observed haptic and sound
+suppression at `0`, `activeAfter=true`, and framebuffer input with
+`implicitHaptic=false implicitSound=false`. This combined result is locked into
+the V3 package SHA-256
+`0e800fdbc28231dbf3dea3b64580cd3799b03ce290396eb7b8098d21f3e9f35c`.
+
 ## Acceptance gate
 
 - `0 ms` produces no wheel vibration or selection feedback.

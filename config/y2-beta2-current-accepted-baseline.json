@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "baseline_id": "y2-beta2-integrity-v3",
+  "status": "physically-accepted-development-baseline",
+  "accepted_date": "2026-08-21",
+  "implementation_commit": "66175e47de63d2ed047629e3ddc92976bb17a1eb",
+  "rockbox_android_submodule_commit": "fc7e0796b52a850b0672b15185dfed9980375c85",
+  "package": {
+    "name": "beta2-integrity-v3-test.zip",
+    "bytes": 362404707,
+    "sha256": "0e800fdbc28231dbf3dea3b64580cd3799b03ce290396eb7b8098d21f3e9f35c"
+  },
+  "rockbox_apk": {
+    "sha256": "7d566e1a13f33f0586f6f621b0ae6df15ff35fdff6561e184cef7333bb684237"
+  },
+  "offline_validation": {
+    "passed": 20,
+    "total": 20,
+    "repeat_build_byte_exact": true
+  },
+  "physical_validation": {
+    "result": "passed",
+    "flash_log_sha256": "cde795162afa3a54008eda798cd66652c76f9093b4ae52f6126441f43bc5a07a",
+    "runtime_marker_sha256": "6cfbd4f9e5853ea6f4786a12da22d48c94fc3caa0fc0a212e111c87d432e72dc",
+    "session_manifest_sha256": {
+      "20260821-203853-rockbox-route-18d7148a-7f2a-4bec-9f0d-d14002e7190e-116": "a4d99601689b1b99060fa53ff669905ce9897e425cc096a995456df6bae56bf6",
+      "20260821-204256-rockbox-route-42bca802-062a-43e3-9a16-95324866e8b8-116": "96af5fa656509821f2dcb9224f28e53288f862675c66ad6f0261669cac02d7b5",
+      "20260821-204424-settings-route-b7ee1e17-5dbd-49d4-a062-2aaaafb7aaa6-108": "5c2989646929e3f2c75c1e78f965fca3334b127c712a284e51877a66cd846456",
+      "20260821-204503-stock-route-99a2b86f-6345-4fad-9a5a-7c514bfe10ff-116": "e8f3d85634a06b4a287201e23606e49fc81d823a60ee9e0d7bb23d10757ce0be",
+      "20260821-204608-rockbox-route-46e82c52-4eb0-444f-b958-594cb210d0d9-116": "cbb9b3f725001c7437d48432bab3c0ab60b799fb79745566c0a2b31bbd6d739c"
+    }
+  },
+  "required_next_candidate_rules": [
+    "latest local main must be an ancestor of the candidate branch",
+    "this exact package SHA-256 must be the firmware input baseline",
+    "submodule integration must retain fc7e079 current-boot route and feedback fixes",
+    "candidate must pass the Integrity V3 20/20 regression validator",
+    "candidate must be rebuilt twice byte-for-byte before physical testing"
+  ],
+  "superseded_package_sha256": [
+    "c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e",
+    "98c09f61598c1e4d39009d28f0b3cfee7fec80ce6928a4a84af1e59774a9504f",
+    "55b99d276a81ad2eb8fc51a2e40e2f5b7a65f78fa29220d738094a8d673e159"
+  ]
+}

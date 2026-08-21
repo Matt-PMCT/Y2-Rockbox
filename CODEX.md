@@ -52,23 +52,15 @@ Android: 4.4.2 / SDK 19
 SoC: MT6582 family
 Board: eastaeon82_wet_kk
 Strategy: Y2-specific firmware package that installs an Android-hosted app; ADB/APK install is secondary
-Current installed candidate: V98 boot-presentation test; saved normal route was
-last physically set to Stock
-V95 artifact SHA-256: 625761FEC6EF59D783F2197C9356E10F5296A46341B11643C56EDDEF483540E8
-V95 offline result: 21/21 focused checks passed; only system.img differs from accepted V88.
-Latest physical result: V95 passed Boot Settings entry, saved Rockbox route, 480x360 framebuffer, playback, controls, seeking, sleep/wake, power-off and cold Rockbox boot. Save & Restart UX/reboot is not accepted; Stock, USB, time, A2DP, haptics and PictureFlow still require regression.
+Current installed candidate: Integrity Baseline V3; latest saved normal route was Stock
+Accepted development baseline package SHA-256: 0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C
+Accepted parent implementation commit: 66175E47DE63D2ED047629E3DDC92976BB17A1EB
+Accepted Rockbox Android submodule commit: FC7E0796B52A850B0672B15185DFED9980375C85
+Integrity V3 result: deterministic build and 20/20 offline validation passed; guarded physical flash and the focused clock, saved-route, USB-return, feedback, playback and power regression passed. It is the mandatory P10-onward development baseline.
 Protected-range status: complete 2026-08-06 readback proved PROTECT_F/PROTECT_S/EXPDB contain intact coherently evolved live data; no restore write was performed and the older backup must not overwrite them.
-V96 package status: the V95 delay is diagnosed as a roughly 109-second provider-readiness block; the V96 APK/system current-boot readiness gate passes 10/10 and the complete package passes 12/12. APK SHA-256 is 1864BC54F679E2E85381BF7D027D1BA22DF854690A6A4518ABEC310626DB9FFB; system.img SHA-256 is 64988D9A18713D06E639DF6A68674F0827CBD82E4B242E9455A6BD87C82D5FF4; full-package SHA-256 is 15F818151760486F0FD80D551806334063BEF733370B28A74C39E472897CAD6B.
-V96 writer status: offline-only binding passes 10/10 against the exact package; binding SHA-256 is 35CD3B93E016EA57AD8D5668A7B7DCCFEC84238F237EEC90C4FC6F3417494176. It has no execution branch or launcher, and no device was accessed.
-V96 execution status: wrapper SHA-256 F79DF24647894627D17FB20432ACDE4EB7A4BB124CA1691F1734F0A48BD9D09F and launcher SHA-256 06FDF62C5118443DA2FBBAC304B00DE2FC22BD19B3AE076388CE747468842677 pass 10/10 offline checks. A real launcher run stopped on `N`; physical execution never started.
-V99 status: deterministic full candidate passes runtime/package 9/9,
-guarded-writer 7/7, and execution-wrapper 7/7 offline gates. Full-package SHA-256
-is 259CFE66B178B90C405BF2408C4CEC92A90BDE8C6014E66E39139E27BE59EB81.
-No V99 device access or write has occurred.
-Next scope: with explicit approval and the Y2 fully off/disconnected, start the
-exact V99 guarded launcher and stop at its first arm prompt. Continue one
-operator step at a time.
-Release state: V95 is not release-ready. Unsafe updater cleanup, remaining physical regression, formal Mac recovery repetition, reproducible canonical builds, clean public history and a user-side patcher remain open.
+Baseline lock: config/y2-beta2-current-accepted-baseline.json
+Next scope: merge current main into P10, integrate PictureFlow onto the retained V3 submodule, and rebuild/revalidate a newly hashed P10 candidate from the exact V3 package. The old P10 candidate and all earlier integrity packages are superseded.
+Release state: Integrity V3 is a development baseline, not a Beta v1.2.0 release. P10-P16 and final release approval remain open.
 ```
 
 Keycodes to target:

@@ -2,7 +2,7 @@
 
 Date: 2026-08-21 (Australia/Sydney)
 
-Status: **Offline passed; guarded flash and focused physical test next**
+Status: **Physically passed; accepted development baseline on `main`**
 
 ## Purpose
 
@@ -81,10 +81,15 @@ Progress logs/integrity-v3-offline-validation/validation.json
 
 ## Focused physical gate
 
+Status: **Passed on the exact package above.** The original execution order is
+retained below as the test record.
+
 After the guarded flash:
 
-1. Cold boot without a volume button. Require Rockbox root; confirm time/date
-   and the saved wheel setting remain correct.
+1. Cold boot without a volume button. Require Rockbox root. Because this
+   development flash writes `USRDATA`, an immediate settings reset is expected;
+   set the clock and wheel value in V3, then prove they persist on its later
+   cold boot.
 2. Cold boot with Volume Down, select `Y2 Stock`, then `Save & restart`.
    Require Stock with no upper-right artifact.
 3. Power off. Hold Volume Up, press Power, and keep Volume Up held through the
@@ -101,4 +106,26 @@ After the guarded flash:
 Stop at the first failure and preserve the complete debug directory. Do not
 test simultaneous-volume input or fastboot.
 
-P10 remains paused until this exact candidate passes the focused physical gate.
+## Physical acceptance
+
+The guarded flash completed all 12 intended targets against the exact package
+SHA-256 above. The matching PRELOADER was skipped, MBR/EBR1/EBR2 verification
+passed, protected auxiliary resets remained suppressed, and the flash log
+SHA-256 is
+`cde795162afa3a54008eda798cd66652c76f9093b4ae52f6126441f43bc5a07a`.
+
+The focused route, clock, USB, feedback, playback and power sequence passed.
+The project owner observed no saved-route upper-right artifact, black stranding
+or post-USB Stock key tone. SD evidence proves the saved-Stock Volume-Up route
+authenticated against the exact current boot and did not pass until the real
+`org.rockbox/.RockboxActivity` was foreground. The newly set date/time survived
+the next cold boot, both USB volumes completed their lifecycle, and no V3 rapid
+Rockbox failure, blocked relaunch or feedback-isolation failure was found.
+
+The full physical analysis, immutable session digests, superseded-artifact list
+and mandatory P10 integration contract are in
+`INTEGRITY_BASELINE_V3_PHYSICAL_PASS_AND_P10_HANDOFF.md`.
+
+Integrity V3 is now the mandatory baseline for P10 and every later Beta v1.2.0
+candidate. P10 is unblocked, but its old package is superseded and must be
+rebuilt from the exact V3 package and submodule lineage.

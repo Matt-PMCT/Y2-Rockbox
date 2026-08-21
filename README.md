@@ -31,6 +31,13 @@ from a different MediaTek device.
 
 ## Current release status
 
+Development note: Beta v1.2.0 work now uses physically accepted Integrity
+Baseline V3 for P10 onward. Its exact internal package SHA-256 is
+`0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C`.
+This does not replace or publish the Beta v0.1.0 release below. The baseline
+lock and P10 integration handoff are documented in
+[INTEGRITY_BASELINE_V3_PHYSICAL_PASS_AND_P10_HANDOFF.md](00_project_docs/INTEGRITY_BASELINE_V3_PHYSICAL_PASS_AND_P10_HANDOFF.md).
+
 Beta v0.1.0 uses V88, the latest physically tested firmware. Saved-route
 readback, playback, controls, sleep/wake, theme persistence, internal and
 microSD playback, USB storage/return, the Stock route, power off and official

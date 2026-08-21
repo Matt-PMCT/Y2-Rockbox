@@ -2,8 +2,17 @@
 
 Branch: `beta2/05-time-date-persistence`
 
-Release state: physically accepted on Time/Date V2. The branch is ready to
-merge into the Beta v1.2.0 integration baseline.
+Release state: physically accepted on Time/Date V2, merged, and passed the
+Integrity Baseline V3 combined regression.
+
+## Integrity V3 regression
+
+The full V3 development flash rewrote `USRDATA`, so the immediate reset clock
+was expected and is not a persistence failure. A new value saved inside V3
+returned root-broker `status=ok`; the next cold boot recorded
+`Fri Aug 21 20:42:56 GMT 2026`. The accepted clock writer, broker and monotonic
+native runtime are locked into the V3 package SHA-256
+`0e800fdbc28231dbf3dea3b64580cd3799b03ce290396eb7b8098d21f3e9f35c`.
 
 ## Persistent failure traced before V1
 

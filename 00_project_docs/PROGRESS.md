@@ -2,6 +2,45 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — Integrity Baseline V3 Physically Passed and Locked on Main
+
+Status: accepted development baseline; P10 unblocked for integration and a
+fresh V3-based rebuild
+
+- The project owner completed the exact V3 focused test and reported every
+  step passed. No-button Rockbox, saved-Stock normal boot, mapped Volume-Up
+  Rockbox, both USB volumes, clean Rockbox return, post-USB sound isolation,
+  playback and final power/route smoke checks passed without the V2 artifact,
+  black stranding or Stock key tones.
+- The initial date/time reset was expected because the complete development
+  flash rewrote `USRDATA`. A value saved within V3 returned broker `status=ok`
+  and survived the next cold boot; the later session records
+  `Fri Aug 21 20:42:56 GMT 2026`.
+- The mapped session records exact current-boot authentication for boot ID
+  `46e82c52-4eb0-444f-b958-594cb210d0d9`, then
+  `successful_phase=actual-target-foreground` and the real
+  `org.rockbox/.RockboxActivity`. Feedback logs record
+  `implicitHaptic=false`, `implicitSound=false`, successful Stock haptic/sound
+  suppression, zero rapid failures and no blocked relaunch.
+- The exact accepted package remains
+  `0e800fdbc28231dbf3dea3b64580cd3799b03ce290396eb7b8098d21f3e9f35c`.
+  Its implementation is parent commit `66175e47...` plus Rockbox submodule
+  commit `fc7e079...`; both are contained in `main`.
+- The flash log hash is
+  `cde795162afa3a54008eda798cd66652c76f9093b4ae52f6126441f43bc5a07a`.
+  Five SD session identities and portable manifest hashes are preserved in
+  `Progress logs/integrity-v3-physical-pass/evidence-summary.md`.
+- Added `config/y2-beta2-current-accepted-baseline.json` as the machine-readable
+  artifact/source lock. Git ancestry alone is no longer accepted as proof of a
+  correct firmware base.
+- The old P10 package `55b99d...e159`, Integrity V2 `98c09f...504f`, and the
+  reused P09/V99 assembly `c29290...7e0e` are superseded and must not be
+  flashed or used as build inputs.
+- P10 must merge the latest `main`, integrate its PictureFlow submodule changes
+  onto `fc7e079...`, use the exact V3 package as input, rebuild twice, pass the
+  V3 `20/20` validator plus P10 checks, and receive a new hash before testing.
+  Full handoff: `INTEGRITY_BASELINE_V3_PHYSICAL_PASS_AND_P10_HANDOFF.md`.
+
 # 2026-08-21 — Light Integrity Baseline V3 Reproduced and Offline-Passed
 
 Status: exact package ready for guarded bundle binding; focused physical pass
@@ -26,9 +65,8 @@ required before P10
 - Fastboot and simultaneous-volume input are removed from Beta v1.2 scope and
   from the active documentation/test plan. They can be reconsidered only after
   the supported boot and recovery paths are substantially more stable.
-- P10 remains paused until the exact V3 package passes the narrow saved-route,
-  post-USB feedback, playback, and ordinary-boot physical gate documented in
-  `00_project_docs/INTEGRITY_BASELINE_V3_BUILD_AND_TEST.md`.
+- At this offline-build point P10 remained paused pending the narrow physical
+  gate. The newer entry above records that gate's pass and unblocks P10.
 
 # 2026-08-21 — Integrity Baseline V2 Guarded Flash Passed
 
