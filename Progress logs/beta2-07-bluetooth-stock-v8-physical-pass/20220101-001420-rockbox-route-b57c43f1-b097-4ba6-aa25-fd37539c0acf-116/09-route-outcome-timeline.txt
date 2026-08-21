@@ -1,0 +1,12 @@
+elapsed=0 date=Sat Jan  1 00:14:40 GMT 2022 uptime=24.21 33.65 boot_completed=1
+    mResumedActivity: ActivityRecord{421f6738 u0 org.rockbox/.RockboxActivity t4}
+  mFocusedActivity: ActivityRecord{421f6738 u0 org.rockbox/.RockboxActivity t4}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{421f6a10 token=Token{421f6898 ActivityRecord{421f6738 u0 org.rockbox/.RockboxActivity t4}}}
+event=target-first-foreground elapsed=0 date=Sat Jan  1 00:14:40 GMT 2022 uptime=24.24 33.65
+target_package=org.rockbox target_class=RockboxActivity target_component=org.rockbox/.RockboxActivity
+event=rockbox-cold-handoff-stock-cleanup-begin
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+event=rockbox-cold-handoff-stock-cleanup-complete
+event=runtime-diagnostics-quiesced route=rockbox target=org.rockbox/.RockboxActivity

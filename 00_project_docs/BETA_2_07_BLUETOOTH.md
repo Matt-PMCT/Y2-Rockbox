@@ -4,7 +4,7 @@ Date: 2026-08-20
 
 Branch: `beta2/07-bluetooth-stock-ui`
 
-Status: **Stock V5 ready for focused physical test**
+Status: **passed on Stock V8; ready for integration**
 
 ## Acceptance gate
 
@@ -669,3 +669,37 @@ Offline result:
   byte-identical to V7.
 
 V8 remains a focused physical-test candidate, not an accepted Beta release.
+
+## Stock V8 physical result
+
+Physical result: **passed on the exact V8 candidate**.
+
+- The guarded writer flashed the exact candidate twice, each time reaching
+  `STEP:DONE` and `PROGRESS:100`. Before the reverse-order flash, the package
+  was rehashed as
+  `98C09F61598C1E4D39009D28F0B3CFEE7FEC80CE6928A4A84AF1E59774A9504F`.
+- Stock-first testing reached the native language/Stock flow and automatically
+  started its media scan without a USB-storage toggle. Stock Music populated
+  and played normally.
+- Stock freshly discovered, paired, and connected a JBL Flip 6. A2DP playback,
+  Y2 play/pause and Next, disconnect pause, automatic reconnect, and resumed
+  A2DP playback all passed.
+- The following Rockbox boot reconnected the JBL, passed the same playback and
+  control path, and showed no upper-right artifacts.
+- After the identical candidate was reflashed to clear Y2 pairing data,
+  Rockbox-first testing freshly discovered and paired the JBL and passed A2DP,
+  controls, disconnect pause, reconnect, and resumed playback.
+- The following Stock boot automatically scanned media, retained the shared
+  Android bond created from Rockbox, automatically reconnected the JBL, and
+  passed playback and controls in Stock.
+- All four copied V8 sessions identify the exact V8 build. Both Stock sessions
+  record a single successful native Splash handoff, Stock foreground ownership,
+  completed isolation, and quiescence. Both Rockbox sessions record successful
+  foreground ownership, hidden-Stock cleanup, and quiescence. No rejected V7
+  relaunch loop or route failure appears.
+
+Bluetooth item 7 is complete. Final boot timing/presentation stays in its
+separate release gate. The fresh-Rockbox-first wheel `0 ms` regression observed
+during the reverse-order run remains a wheel-intensity issue and will be fixed
+from the integrated mainline rather than changing this accepted Bluetooth
+branch.

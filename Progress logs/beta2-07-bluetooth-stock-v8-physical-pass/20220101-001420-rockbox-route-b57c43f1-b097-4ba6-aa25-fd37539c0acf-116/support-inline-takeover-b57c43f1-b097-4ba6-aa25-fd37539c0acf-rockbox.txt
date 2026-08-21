@@ -1,0 +1,22 @@
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup
+route=rockbox
+session=20220101-001420-rockbox-route-b57c43f1-b097-4ba6-aa25-fd37539c0acf-116
+boot_id=b57c43f1-b097-4ba6-aa25-fd37539c0acf
+dispatch_signal=/data/local/tmp/Y2_V81_DEBUG/route-dispatched-b57c43f1-b097-4ba6-aa25-fd37539c0acf-rockbox.txt
+target_package=org.rockbox
+target_class=RockboxActivity
+target_component=org.rockbox/.RockboxActivity
+stock_package=com.innioasis.y2
+policy=validated-current-boot-dispatch-plus-same-snapshot-target-proof
+started_date=Sat Jan  1 00:14:40 GMT 2022
+started_uptime=24.15 33.64
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:14:40 GMT 2022 uptime=24.25 33.65 inline=target-foreground-proved elapsed=0 action=preserve-stock-processes-for-home-idle-before-heavy-capture
+--- foreground proof ---
+    mResumedActivity: ActivityRecord{421f6738 u0 org.rockbox/.RockboxActivity t4}
+  mFocusedActivity: ActivityRecord{421f6738 u0 org.rockbox/.RockboxActivity t4}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{421f6a10 token=Token{421f6898 ActivityRecord{421f6738 u0 org.rockbox/.RockboxActivity t4}}}
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:14:40 GMT 2022 uptime=24.31 33.66 inline=stock-processes-preserved-for-home-idle
+system 2198 185 536384 32972 ffffffff 40123498 R com.innioasis.y2 
+inline=stock-process-preservation target_foreground=proved action=observe-only-no-kill
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:14:41 GMT 2022 uptime=25.19 34.00 inline=target-foreground-proved action=single-owner-route-cleanup-complete

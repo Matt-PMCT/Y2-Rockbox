@@ -181,7 +181,7 @@ test builds, not Beta 2 releases.
      both Stock states (`0` and `1`), with no failed write, incomplete restore,
      or armed journal left behind. Item 6 is complete.
 
-7. [ ] **Bluetooth**
+7. [x] **Bluetooth**
    - Active work record: `BETA_2_07_BLUETOOTH.md`.
    - Open a stable Bluetooth Settings screen, pair a device, route playback over
      A2DP, verify media controls, disconnect/reconnect, and confirm wired-output
@@ -293,6 +293,16 @@ test builds, not Beta 2 releases.
      `98C09F61598C1E4D39009D28F0B3CFEE7FEC80CE6928A4A84AF1E59774A9504F`.
      Item 7 remains open for Stock automatic media scan, Bluetooth regression,
      and clean no-button Rockbox presentation.
+   - V8 passed in both cold-boot orders across two flashes of that exact
+     artifact. Stock automatically indexed media without a USB toggle; Stock
+     and Rockbox each freshly handled the JBL path when tested first; their
+     shared Android bond survived the UI handoff; A2DP playback, Y2 controls,
+     disconnect pause, reconnect, and resumed A2DP playback passed in both UIs.
+     Rockbox showed no upper-right artifacts in the presentation regression.
+   - Four exact-build SD sessions confirm both Stock one-shot native Splash
+     handoffs and both Rockbox handoffs completed foreground ownership, runtime
+     isolation/hidden-Stock cleanup, and diagnostic quiescence without the V7
+     relaunch loop or a route failure. Item 7 is complete.
 
 8. [ ] **PictureFlow artwork and cache stability**
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.

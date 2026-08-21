@@ -1,0 +1,8 @@
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup
+route=rockbox
+session=20220101-002831-rockbox-route-cd6353a9-1985-47bb-8d7b-7505b5be050c-117
+completion=foreground-ready
+reason=runtime-diagnostics-quiesced
+diagnostic_policy=foreground-ready-quiescence
+completed_date=Sat Jan  1 00:00:04 GMT 2022
+completed_uptime=62.33 114.47

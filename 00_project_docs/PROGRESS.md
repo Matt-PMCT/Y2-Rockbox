@@ -2,6 +2,28 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — Bluetooth Stock V8 accepted in both boot orders
+
+- The exact V8 artifact was flashed and tested Stock-first, then rehashed,
+  flashed again, and tested Rockbox-first. Both writes completed at
+  `STEP:DONE`/`PROGRESS:100`; package SHA-256 remained
+  `98C09F61598C1E4D39009D28F0B3CFEE7FEC80CE6928A4A84AF1E59774A9504F`.
+- Stock's automatic media scan returned without a USB-storage cycle, and its
+  Music library populated. Stock freshly paired the JBL in the first order;
+  Rockbox freshly paired it after the second clean flash. The following UI in
+  each order inherited the shared Android bond and reconnected successfully.
+- Both UIs passed A2DP playback, Y2 play/pause and Next, disconnect pause,
+  reconnect, and resumed JBL playback. The Rockbox presentation regression
+  showed no persistent upper-right artifacts.
+- Four copied V8 SD sessions identify the exact build. Both Stock sessions used
+  one successful native Splash start and completed foreground isolation; both
+  Rockbox sessions completed hidden-Stock cleanup. All four quiesced without a
+  V7 relaunch loop or route failure. Beta v1.2.0 Bluetooth item 7 is complete.
+- A fresh-Rockbox-first `0 ms` wheel-vibration regression was independently
+  exposed during the reverse-order run. It remains owned by the wheel gate and
+  will be repaired from the integrated mainline; no wheel change is folded into
+  this accepted Bluetooth branch.
+
 # 2026-08-21 — Stock Bluetooth V7 SD root cause fixed in V8 candidate
 
 - V7 SD evidence proves its first Stock start succeeded into signed Splash and

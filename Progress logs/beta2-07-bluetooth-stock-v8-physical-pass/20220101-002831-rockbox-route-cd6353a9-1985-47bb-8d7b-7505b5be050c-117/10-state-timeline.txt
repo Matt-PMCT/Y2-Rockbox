@@ -1,0 +1,71 @@
+===== elapsed=0 date=Sat Jan  1 00:00:01 GMT 2022 uptime=59.91 114.35 =====
+route=stock
+boot_completed=1
+bootanim_exit=1
+usb_config=mass_storage,adb
+usb_state=mass_storage,adb
+lcd_brightness=128
+--- focus ---
+  mCurrentFocus=Window{41dd06a0 u0 org.rockbox/org.rockbox.Y2FirmwareHomeActivity}
+  mFocusedApp=AppWindowToken{425911e0 token=Token{424892f8 ActivityRecord{42488f18 u0 org.rockbox/.Y2FirmwareHomeActivity t1}}}
+    mResumedActivity: ActivityRecord{42488f18 u0 org.rockbox/.Y2FirmwareHomeActivity t1}
+  mFocusedActivity: ActivityRecord{42488f18 u0 org.rockbox/.Y2FirmwareHomeActivity t1}
+--- power gate ---
+  mWakefulness=Awake
+  mBootCompleted=false
+  mSystemReady=true
+  mWakeLockSummary=0x1
+  mDisplayReady=true
+  mScreenOn=true
+--- relevant processes ---
+system    886   180   590800 46196 ffffffff 4011799c S system_server
+u0_a43    2591  180   520232 23180 ffffffff 4011799c S org.rockbox
+u0_a43    2668  180   516724 19344 ffffffff 4011799c S org.rockbox:bootroutes
+u0_a43    2844  180   515540 19600 ffffffff 4196c4dc R org.rockbox:route
+--- storage ---
+tmpfs /mnt/secure tmpfs rw,seclabel,relatime,mode=700 0 0
+tmpfs /mnt/asec tmpfs rw,seclabel,relatime,mode=755,gid=1000 0 0
+tmpfs /mnt/obb tmpfs rw,seclabel,relatime,mode=755,gid=1000 0 0
+/dev/block/loop0 /mnt/cd-rom iso9660 ro,relatime 0 0
+/dev/block/vold/179:8 /mnt/media_rw/sdcard0 vfat rw,dirsync,nosuid,nodev,noexec,relatime,uid=1023,gid=1023,fmask=0007,dmask=0007,allow_utime=0020,codepage=cp437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro 0 0
+/dev/block/vold/179:8 /mnt/secure/asec vfat rw,dirsync,nosuid,nodev,noexec,relatime,uid=1023,gid=1023,fmask=0007,dmask=0007,allow_utime=0020,codepage=cp437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro 0 0
+/dev/fuse /storage/sdcard0 fuse rw,nosuid,nodev,relatime,user_id=1023,group_id=1023,default_permissions,allow_other 0 0
+--- memory ---
+MemTotal:         994204 kB
+MemFree:          528832 kB
+Buffers:           31088 kB
+Cached:           226072 kB
+SwapCached:            0 kB
+Active:           248376 kB
+Inactive:         156888 kB
+Active(anon):     148156 kB
+Inactive(anon):      196 kB
+Active(file):     100220 kB
+Inactive(file):   156692 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+HighTotal:        493568 kB
+HighFree:         324084 kB
+LowTotal:         500636 kB
+LowFree:          204748 kB
+SwapTotal:        524284 kB
+SwapFree:         524284 kB
+Dirty:              4548 kB
+Writeback:             4 kB
+AnonPages:        148156 kB
+Mapped:            56760 kB
+Shmem:               236 kB
+Slab:              19832 kB
+SReclaimable:       9408 kB
+SUnreclaim:        10424 kB
+KernelStack:        4112 kB
+PageTables:         5204 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1021384 kB
+Committed_AS:    8026236 kB
+VmallocTotal:     499712 kB
+VmallocUsed:      125512 kB
+VmallocChunk:     112644 kB
+
