@@ -2,9 +2,10 @@
 
 Newest updates go at the top of this file.
 
-# 2026-08-21 - P04 Now Playing Navigation Ready For Physical Test
+# 2026-08-21 - P04 Now Playing Navigation Provisional Pass
 
-Status: ready for physical test; provisional behind P01-P03; no device access
+Status: focused pass; provisional and ready for integration after P01-P03; no
+device access during this P04 session
 
 - Audited the P04 parent baseline `0f9e712` and Rockbox submodule baseline
   `b5ceaa2`. The required short Back/Menu to root and long Back to previous
@@ -15,9 +16,12 @@ Status: ready for physical test; provisional behind P01-P03; no device access
   play/pause retention.
 - The focused offline gate passes `8/8`. No firmware image, package, or flash
   artifact was created, and the Y2 was not accessed.
-- V98's prior physical pass remains useful focused evidence, but P04 is not a
-  final pass. After P01-P03 are accepted, the integration owner must rebuild
-  the exact combined candidate and rerun the Files/Database physical sequence.
+- The project owner confirmed V98 was the latest focused test of this branch.
+  Its physical pass plus the unchanged mappings and current `8/8` offline
+  result establish a provisional **Focused pass**, ready for integration after
+  P01-P03.
+- P04 is not a final pass. The integration owner must rebuild the exact combined
+  candidate and rerun the Files/Database physical sequence.
 - Work record: `BETA_2_11_NOW_PLAYING_NAVIGATION.md`.
 
 # 2026-08-13 - Beta 2 Authoritative Checklist Established

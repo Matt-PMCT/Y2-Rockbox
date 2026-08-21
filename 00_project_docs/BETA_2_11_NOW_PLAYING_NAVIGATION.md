@@ -10,7 +10,7 @@ Branch: `beta2/11-now-playing-navigation`
 
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P04-now-playing-navigation`
 
-Status: **READY FOR PHYSICAL TEST — PROVISIONAL BEHIND P01–P03**
+Status: **FOCUSED PASS — PROVISIONAL, READY FOR INTEGRATION AFTER P01–P03**
 
 ## Acceptance contract
 
@@ -70,7 +70,7 @@ The validator is read-only and checks:
 Result on 2026-08-21: **8/8 passed**. No device was accessed and no firmware,
 package, or flash artifact was created.
 
-## Retained physical evidence and current limit
+## Provisional pass evidence and current limit
 
 V98 previously passed the focused physical behavior: a short press from Now
 Playing reached the Rockbox root, while a long press returned to the prior
@@ -78,11 +78,15 @@ Files album list. That evidence is recorded near the top of
 `00_project_docs/PROGRESS.md` under `V98 Installed; Now Playing Navigation
 Passes`.
 
-The authoritative P04 status nevertheless remains open until this branch is
-integrated after P01–P03 and the exact rebuilt candidate passes again. Earlier
-V98 evidence is not a final pass for a later combined release candidate.
+The project owner has confirmed that this is the latest focused test of this
+branch. The current source retains the physically passed mappings and the P04
+offline validator passes `8/8`, so P04 is recorded as a provisional **Focused
+pass** and is ready for integration after P01–P03.
 
-## Required physical test after integration
+This is not a final pass. Earlier V98 evidence cannot close the gate for a later
+combined release candidate.
+
+## Required final regression after integration
 
 Only the integration owner may prepare and authorize the physical candidate.
 On its exact recorded hash:
@@ -98,9 +102,8 @@ On its exact recorded hash:
 5. Confirm Centre still toggles play/pause and that previous/next, volume, and
    ordinary non-WPS Back behavior remain unchanged.
 
-A successful focused run advances P04 to **Focused pass**. It becomes **Final
-pass** only after the same behavior passes on the final integrated release
-candidate with recorded evidence.
+P04 becomes **Final pass** only after the same behavior passes on the final
+integrated release candidate with recorded evidence.
 
 ## Handoff
 
@@ -109,7 +112,8 @@ candidate with recorded evidence.
 - Runtime code changed: none; the required mapping is inherited from the exact
   Rockbox submodule baseline above.
 - Artifacts and hashes: none.
-- Physical testing in this branch: none.
+- Physical testing during this P04 session: none; the latest V98 focused test
+  is retained as the provisional pass evidence.
 - Known failures: none found offline; hardware acceptance remains open.
-- Integration state: safe to review, but provisional behind P01–P03 and not
-  eligible for physical acceptance until the accepted baseline reaches P04.
+- Integration state: ready for the integration owner after P01–P03; provisional
+  until then and not eligible for final physical acceptance yet.
