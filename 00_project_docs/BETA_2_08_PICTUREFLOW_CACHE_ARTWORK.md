@@ -1,15 +1,17 @@
-# Beta 2 Item 08 — PictureFlow Artwork and Cache Stability
+# Beta V2 Item 08 — PictureFlow Artwork Interoperability and Cache Stability
 
 Date: 2026-08-21
 
 Branch: `beta2/08-pictureflow-cache-artwork`
 
 Status: **Ready for physical test — V3 candidate rebuilt deterministically
-from the physically accepted Integrity V3 baseline**
+from the physically accepted Integrity V3 baseline; broadened artwork
+interoperability is now part of physical acceptance**
 
 ## Current integration setup
 
-P10 remains on its dedicated branch and primary worktree:
+Current priority P11 remains on its dedicated branch and primary worktree. The
+legacy validator and historical entries retain the older P10 label:
 
 - branch: `beta2/08-pictureflow-cache-artwork`;
 - worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox`;
@@ -38,6 +40,14 @@ as its firmware input.
   temporary RAM/disk miss may not be stored as missing art.
 - Rebuild Cache and corrupt-cache recovery complete safely.
 - PictureFlow exits cleanly to Rockbox and remains stable after restart.
+- Representative artwork already visible in Stock is also exercised in
+  PictureFlow, including common embedded art supported by the Rockbox decoder,
+  oversized art requiring bounded scaling, and an external `cover.jpg` case.
+- Missing, malformed, oversized, or unsupported artwork never crashes
+  playback, poisons the cache, or becomes a persisted false-missing
+  placeholder.
+- The accepted embedded/external artwork rules and recovery path are clear
+  enough to document for Beta V2 users.
 
 ## Evidence and root cause
 
@@ -227,7 +237,8 @@ is not part of the firmware or Git history.
 
 ## Current handoff
 
-- Priority/original gate: P10 / Gate 08.
+- Priority/original gate: P11 / Gate 08. Historical P10 labels remain only in
+  older artifacts and the validator name.
 - Branch/worktree: `beta2/08-pictureflow-cache-artwork` at
   `/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox`.
 - Accepted firmware input: Integrity V3 SHA-256 `0e800f...f35c`.
@@ -245,18 +256,22 @@ is not part of the firmware or Git history.
    finish; do not interrupt it or remove power.
 3. Find albums with known covers, including the album that previously showed
    narrow glitched pixels.
-4. Scroll slowly across at least ten albums. Confirm all visible side covers
+4. Include representative artwork already visible in Stock: at least one
+   supported embedded cover, one oversized cover that requires bounded
+   handling, one external `cover.jpg`, and one deliberately missing, malformed,
+   or unsupported cover. Record which case each album exercises.
+5. Scroll slowly across at least ten albums. Confirm all visible side covers
    remain artwork rather than placeholders or blank slots.
-5. Scroll away from a known cover, continue several albums, then scroll back.
+6. Scroll away from a known cover, continue several albums, then scroll back.
    Repeat in both directions. The same cover must already be present immediately.
-6. Scroll quickly forward and backward through a longer range. Stop on several
+7. Scroll quickly forward and backward through a longer range. Stop on several
    albums and require stable, correct artwork with no glitched pixels.
-7. Hold centre for one second, open `PictureFlow Main Menu`, run `Rebuild Cache`,
+8. Hold centre for one second, open `PictureFlow Main Menu`, run `Rebuild Cache`,
    and repeat the scroll-away/scroll-back check after it completes.
-8. Exit PictureFlow normally, reopen it, and repeat the revisit check.
-9. Restart the Y2, reopen PictureFlow, and confirm the same artwork remains
+9. Exit PictureFlow normally, reopen it, and repeat the revisit check.
+10. Restart the Y2, reopen PictureFlow, and confirm the same artwork remains
    stable without an unexpected rebuild or corruption.
-10. Power off and return the SD card for diagnostic and cache-file verification
+11. Power off and return the SD card for diagnostic and cache-file verification
     before the branch can pass.
 
 Stop the focused test if cache rebuilding freezes, artwork becomes narrow random
