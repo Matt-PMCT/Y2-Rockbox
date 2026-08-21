@@ -320,6 +320,12 @@ test builds, not Beta 2 releases.
      mirrored resource archive, whose only resource change is PictureFlow.
      Focused validation passes `16/16`; guarded-writer and execution checks each
      pass `7/7`. Physical qualification remains open.
+   - V3 supersedes V2 and is ready for focused physical test at SHA-256
+     `6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA`.
+     It uses exact Integrity V3 as input, reproduced byte-for-byte across two
+     clean builds, and passes Integrity `20/20`, P10 `17/17`, guarded writer
+     `7/7`, and execution wrapper `7/7`. This checkbox remains open until the
+     complete carousel/cache/rebuild/restart physical sequence passes.
 
 9. [x] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,

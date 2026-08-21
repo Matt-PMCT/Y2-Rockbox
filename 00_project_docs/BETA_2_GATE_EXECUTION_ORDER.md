@@ -44,8 +44,12 @@ baseline for P10 onward. Its exact package SHA-256 is
 `0e800fdbc28231dbf3dea3b64580cd3799b03ce290396eb7b8098d21f3e9f35c`;
 implementation commit is `66175e47de63d2ed047629e3ddc92976bb17a1eb`;
 and Rockbox submodule commit is
-`fc7e0796b52a850b0672b15185dfed9980375c85`. P10 is unblocked for integration
-and rebuild. The old P10 V2 package is superseded and must not be flashed.
+`fc7e0796b52a850b0672b15185dfed9980375c85`. P10 integration and rebuild are
+complete: V3 SHA-256 is
+`6bdea5a57e7ad5a598abfffc562fe56eb6b5f30fc85ce406b64e5ed80940e9aa`.
+It passed Integrity V3 `20/20`, focused P10 `17/17`, guarded writer `7/7`, and
+execution wrapper `7/7` offline gates. The old P10 V2 package is superseded and
+must not be flashed. Focused physical PictureFlow acceptance remains open.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and

@@ -4,8 +4,8 @@ Date: 2026-08-21
 
 Branch: `beta2/08-pictureflow-cache-artwork`
 
-Status: **Ready for physical test — integrated V2 candidate rebuilt
-deterministically from accepted P01–P09 main**
+Status: **Ready for physical test — V3 candidate rebuilt deterministically
+from the physically accepted Integrity V3 baseline**
 
 ## Current integration setup
 
@@ -14,15 +14,17 @@ P10 remains on its dedicated branch and primary worktree:
 - branch: `beta2/08-pictureflow-cache-artwork`;
 - worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox`;
 - accepted integration baseline: `main` at
-  `3c1c0ba2454f09303642b81b4d39c8db2ef2522f`;
+  `fed352f5a92ae01df98d900242ae5aa2bde1666c`;
 - committed V1 implementation: `dac003273860d51d46b45c42f6f6b1e7c4df4c42`;
   and
-- preserved pre-existing worktree updates: `ec689efabd5dd2f5761988778453afadb7bc20ac`.
+- V3 build source: `1dad22b2ebfa27d96e0cfd943931d7b2a2fa5ef8`;
+  and
+- integrated Rockbox submodule: `13c331081adfa3b7034335d884cf64abc4f2b38a`.
 
-The old V1 package was built before the accepted P09 integration and is
-superseded. Its implementation and evidence remain useful, but it must not be
-flashed. The next candidate will be rebuilt in this worktree only after the
-latest `main` ancestry check and all affected offline validators pass.
+The V1 and V2 packages predate the accepted Integrity V3 baseline and are
+superseded. Their implementation and evidence remain useful, but neither may
+be flashed. The current V3 candidate uses the exact locked Integrity V3 package
+as its firmware input.
 
 ## Acceptance gate
 
@@ -168,13 +170,69 @@ passed immediately before the repeat build.
 - The approval-gated execution wrapper passes `7/7` offline checks, rejects all
   unapproved paths, and did not access or write the Y2.
 
+## V3 Integrity candidate
+
+P10 V3 intentionally integrates the PictureFlow source onto accepted Rockbox
+submodule commit `fc7e079...` instead of selecting either divergent submodule
+pointer. The resulting submodule commit is `13c3310...`; relative to Integrity
+V3 it changes only the Android build identity and PictureFlow plugin source.
+
+The exact repeat-built candidate is:
+
+```text
+build-intermediates/beta2-p10-pictureflow-v3-integrity-test.zip
+size: 362408161 bytes
+SHA-256: 6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA
+
+Accepted Integrity V3 input SHA-256:
+0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C
+
+System image SHA-256:
+B84B91D51485814BCC1E8647A8E7D204A522EDBEF41513579D5338AAA98F694C
+
+Rockbox APK SHA-256:
+96AA3AFD2F109B07BC2A46260B3624114A035528AB6BFC5B9B2A7E549517FA77
+
+Rockbox resource archive SHA-256:
+DFFF7F87076FC025C528AF8F0F56946A1003EE80942A4A42C8CE18B83E8670E2
+
+PictureFlow plugin SHA-256:
+24B76792DAFE1A512F2C6DE5333AFC00E957CEE4B8EA4D49F6894ADA6BC5705B
+```
+
+Build source was parent commit `1dad22b2ebfa27d96e0cfd943931d7b2a2fa5ef8`;
+latest accepted `main` was
+`fed352f5a92ae01df98d900242ae5aa2bde1666c`; the required ancestry check
+passed immediately before both builds. The local untracked
+`00_project_docs/IMG_1980.jpg` remains an untouched PictureFlow reference and
+is not part of the firmware or Git history.
+
+## V3 offline evidence
+
+- Two clean legacy-container builds reproduced the APK, resource archive,
+  system image, and complete firmware ZIP byte-for-byte.
+- The accepted Integrity V3 input re-passed its complete `20/20` validator.
+- P10 focused validation passes `17/17` and proves all non-system partitions,
+  including V3 boot and recovery, are byte-identical to Integrity V3.
+- Complete filesystem comparison found only `/system/app/Rockbox.apk` and the
+  mirrored `/system/lib/libmisc.so` resource archive changed.
+- Inside the APK, every accepted native core/codec remains exact and all V3
+  route, clock, Bluetooth, USB, feedback and wheel contracts remain compiled.
+  The only Rockbox resource delta is PictureFlow.
+- The no-FILL sparse system filesystem passes `e2fsck` stages 1–5.
+- The guarded writer passes `7/7`: 12 ordered targets, PRELOADER last, no
+  whole-user erase, no auxiliary reset, and no protected-range overlap.
+- The approval-gated execution wrapper passes `7/7`, rejects unapproved paths,
+  and confirms no updater, writer, MediaTek USB device, or device access.
+
 ## Current handoff
 
 - Priority/original gate: P10 / Gate 08.
 - Branch/worktree: `beta2/08-pictureflow-cache-artwork` at
   `/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox`.
-- Runtime implementation: Rockbox submodule commit `7148c7c`.
-- Exact physical candidate and hashes: recorded above.
+- Accepted firmware input: Integrity V3 SHA-256 `0e800f...f35c`.
+- Runtime implementation: Rockbox submodule commit `13c3310`.
+- Exact physical candidate: P10 V3 SHA-256 `6bdea5...e9aa`.
 - Physical result: not yet tested.
 - Integration status: **Ready for test**. Do not merge or mark passed until the
   complete focused physical order below succeeds and SD/cache evidence is

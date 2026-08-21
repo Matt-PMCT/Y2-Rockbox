@@ -2,6 +2,34 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — P10 PictureFlow V3 Rebuilt from Accepted Integrity V3
+
+Status: Ready for focused physical test; not a Beta release
+
+- Merged latest accepted `main` `fed352f5...` into the isolated P10 branch and
+  intentionally integrated PictureFlow onto accepted Rockbox submodule
+  `fc7e079...`. The resulting submodule `13c3310...` retains all Integrity V3
+  route/feedback changes and adds only P10 identity plus PictureFlow source.
+- Used exact accepted Integrity V3 package SHA-256 `0e800f...f35c` as the
+  firmware input. The old P10 V2 `55b99d...e159` remains superseded.
+- Two clean builds reproduced APK `96aa3a...fa77`, resource archive
+  `dfff7f...70e2`, system image `b84b91...694c`, and complete candidate
+  `6bdea5...e9aa` byte-for-byte.
+- Integrity V3 re-passed `20/20`. P10 validation passes `17/17`: every
+  non-system partition is exact, only the APK/resource mirror changes inside
+  system, only PictureFlow changes inside Rockbox resources, and the filesystem
+  is clean and no-FILL.
+- Guarded writer and execution wrapper each pass `7/7`: 12 ordered writes,
+  PRELOADER last, no whole-user erase, no auxiliary reset or protected overlap,
+  all unapproved paths rejected, and no device access.
+- Exact candidate:
+  `build-intermediates/beta2-p10-pictureflow-v3-integrity-test.zip`, 362408161
+  bytes, SHA-256
+  `6bdea5a57e7ad5a598abfffc562fe56eb6b5f30fc85ce406b64e5ed80940e9aa`.
+- Physical acceptance is still open. The next authorized step is the guarded
+  flash followed by the focused PictureFlow cache, scroll, rebuild, reopen and
+  restart sequence. The untracked `IMG_1980.jpg` reference remains untouched.
+
 # 2026-08-21 — P10 Integrated PictureFlow V2 Ready for Physical Test
 
 Status: Ready for test; exact hash-locked candidate, not a Beta release
