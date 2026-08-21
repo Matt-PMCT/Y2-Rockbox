@@ -1,6 +1,6 @@
 # Beta V2 Gate 11: Now Playing Navigation
 
-Date: 2026-08-21
+Date: 2026-08-22
 
 Current priority: `P03`
 
@@ -10,11 +10,16 @@ Branch: `beta2/11-now-playing-navigation`
 
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P04-now-playing-navigation`
 
-Status: **PASSED AND MERGED INTO LOCAL MAIN — FINAL INTEGRATED REGRESSION OPEN**
+Status: **ORIGINAL GATE MERGED; CENTRE-CONTEXT EXTENSION OFFLINE-PASSED — PHYSICAL REGRESSION OPEN**
 
 The evidence-only branch was merged into local `main` at merge commit `575b76f`.
 It adds no runtime delta. The inherited behavior must still be preserved and
 rechecked on the final integrated candidate.
+
+On 2026-08-22, a follow-up runtime extension added long-Centre access to the
+Now Playing context menu while retaining short-Centre play/pause. Its complete
+mapping and test contract are recorded in
+`BETA_2_NOW_PLAYING_CONTEXT_AND_BUTTON_MAPPING.md`.
 
 Historical entries below retain the former `P04` label and worktree directory;
 the execution-order table is authoritative for the current `P03` label.
@@ -27,6 +32,9 @@ the execution-order table is authoritative for the current `P03` label.
   Playing.
 - Each gesture performs exactly one navigation action. A long press must not
   also trigger the short action when the key is released.
+- A short Centre press toggles play/pause and a one-second Centre hold opens
+  the Now Playing context menu exactly once.
+- Releasing Centre after the long press must not also toggle play/pause.
 - Playback continues and unrelated Now Playing controls do not regress.
 
 ## Source finding
@@ -51,9 +59,12 @@ The Y2 has one physical Back/Menu control. Android keycode `4` is translated to
 Menu mappings remain as compatibility behavior, but a distinct long-Menu
 hardware test is not required.
 
-No runtime source change is necessary on P04. Adding another implementation
-over the inherited mapping would duplicate already physically exercised code
-and increase integration risk.
+That evidence-only finding remains true for the original P03 Back/Menu gate.
+The 2026-08-22 follow-up intentionally adds a separate runtime delta in
+`apps/keymaps/keymap-android.c`: long Centre now maps to `ACTION_WPS_CONTEXT`,
+and short Centre uses an exact prerequisite so it cannot fire on release after
+the hold. Android emits the Centre repeat after one second. The WPS context
+dispatch reaches Rockbox's standard Onplay menu, including Bookmarks.
 
 ## Offline validation
 
@@ -72,9 +83,13 @@ The validator is read-only and checks:
 5. the WPS root and previous-browser destinations;
 6. Android Back-key translation;
 7. Rockbox's prerequisite-matching contract; and
-8. retention of Centre-button play/pause.
+8. the exact short-Centre play/pause and long-Centre context mappings;
+9. modeled Centre sequences and release-through suppression;
+10. Android Centre translation and one-second repeat dispatch;
+11. WPS context dispatch; and
+12. bookmark-menu availability from that context.
 
-Result on 2026-08-21: **8/8 passed**. No device was accessed and no firmware,
+Result on 2026-08-22: **12/12 passed**. No device was accessed and no firmware,
 package, or flash artifact was created.
 
 ## Provisional pass evidence and current limit
@@ -85,10 +100,9 @@ Files album list. That evidence is recorded near the top of
 `00_project_docs/PROGRESS.md` under `V98 Installed; Now Playing Navigation
 Passes`.
 
-The project owner has confirmed that this is the latest focused test of this
-branch. The current source retains the physically passed mappings and the P04
-offline validator passes `8/8`, so P04 is recorded as a provisional **Focused
-pass** and is ready for integration after P01–P03.
+The project owner confirmed that V98 is the latest focused Back/Menu test. The
+current source retains those physically passed mappings, while the new Centre
+context route has passed its expanded `12/12` offline contract only.
 
 This is not a final pass. Earlier V98 evidence cannot close the gate for a later
 combined release candidate.
@@ -106,21 +120,26 @@ On its exact recorded hash:
    release.
 4. Repeat from a Database browsing context and require the corresponding prior
    Database context on long press.
-5. Confirm Centre still toggles play/pause and that previous/next, volume, and
-   ordinary non-WPS Back behavior remain unchanged.
+5. Confirm short Centre toggles play/pause exactly once.
+6. Long-press Centre for one second. Require the Now Playing context menu once,
+   no play/pause action on release, and working Bookmarks create/list access.
+7. Confirm previous/next, seeking, volume, the dedicated Play/Pause control,
+   Centre screen wake, and ordinary non-WPS Back behavior remain unchanged.
 
 P04 becomes **Final pass** only after the same behavior passes on the final
 integrated release candidate with recorded evidence.
 
 ## Handoff
 
-- Files changed: this gate record, the read-only P04 validator, and the latest
-  progress entry.
-- Runtime code changed: none; the required mapping is inherited from the exact
-  Rockbox submodule baseline above.
+- Files changed by the follow-up: this gate record, the dedicated mapping
+  record, the read-only validator, and the Rockbox Android WPS keymap.
+- Runtime code changed by the follow-up: the Centre mappings in
+  `apps/keymaps/keymap-android.c`; the original Back/Menu mappings are
+  unchanged.
 - Artifacts and hashes: none.
 - Physical testing during this P04 session: none; the latest V98 focused test
   is retained as the provisional pass evidence.
 - Known failures: none found offline; hardware acceptance remains open.
-- Integration state: ready for the integration owner after P01–P03; provisional
-  until then and not eligible for final physical acceptance yet.
+- Integration state: original P03 evidence is merged; the Centre-context
+  extension requires integration into local `main` and a new P11-based test
+  build before physical acceptance.
