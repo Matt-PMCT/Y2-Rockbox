@@ -305,18 +305,27 @@ test builds, not Beta V2 releases.
      isolation/hidden-Stock cleanup, and diagnostic quiescence without the V7
      relaunch loop or a route failure. Item 7 is complete.
 
-8. [ ] **PictureFlow artwork and cache stability**
+8. [ ] **PictureFlow artwork interoperability and cache stability**
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.
    - Covers must remain visible while scrolling and after revisiting albums.
    - Verify cache generation/rebuild, corrupt-cache recovery, return to Rockbox,
      and stability after restart.
+   - Test representative artwork already visible in Stock, common embedded
+     artwork supported by the Rockbox decoder, oversized artwork requiring
+     bounded scaling, and an external `cover.jpg` case.
+   - Document the accepted embedded/external artwork rules and provide useful
+     missing/invalid-art diagnostics. Missing, malformed, oversized, or
+     unsupported artwork must never crash playback, poison the cache, or become
+     a persisted false-missing placeholder.
    - V3 supersedes V2 and is ready for focused physical test at SHA-256
      `6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA`.
      It uses the exact accepted Integrity V3 input, reproduced byte-for-byte
      across two clean builds, and passes Integrity `20/20`, the legacy-named
      P10 PictureFlow validator `17/17`, guarded writer `7/7`, and execution
      wrapper `7/7`. This checkbox remains open until the complete physical
-     carousel/cache/rebuild/restart sequence passes.
+     carousel/cache/rebuild/restart and broadened artwork-interoperability
+     sequence passes. If the current candidate exposes an unsupported case,
+     implementation resumes and a new deterministic candidate is required.
 
 9. [x] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,
@@ -396,16 +405,15 @@ test builds, not Beta V2 releases.
       regression, safety/recovery checks, and final documentation review.
     - Record immutable hashes and physical results before approving Beta V2.
 
-## Deferred until after Beta V2
+## Outside the Beta V2 and Beta V3 release gates
 
-These items are intentionally outside the Beta V2 release gate. Do not silently
-move them into Beta V2 or mark them complete without an explicit scope decision.
-
-1. [ ] **Power-button Rockbox hold/lock and full-wheel unlock gesture**
-2. [ ] **Wi-Fi settings and scan/join/reconnect/sleep qualification**
-3. [ ] **Public update-safe installer/patcher that preserves user data**
-4. [ ] **Beta V3 boot-animation polish: immediate motion, shorter duration,
-   and no dimming before UI handoff**
+- Power-button Rockbox hold/lock and full-wheel unlock work is cancelled.
+- Wi-Fi research is retained but implementation is parked indefinitely until
+  community demand justifies it.
+- Updater CE packaging is tracked independently in GitHub issue #6 and is not
+  tied to the Beta V3 gate.
+- Boot presentation and startup duration remain owned by Beta V2 P14; do not
+  duplicate that work in Beta V3.
 
 ## Completed evidence retained for Beta V2
 

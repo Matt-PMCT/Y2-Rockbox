@@ -24,7 +24,7 @@ integration priority.
 | P08 | USB storage lifecycle final regression | `beta2/03-usb-storage-lifecycle` | **Merged** |
 | P09 | User data flow and configuration preservation | `beta2/09-user-data-config-preservation` | **Merged** |
 | P10 | Track seeking: hold Previous/Next | `main` (V90–V93 lineage) | **Merged** |
-| P11 | PictureFlow artwork and cache | `beta2/08-pictureflow-cache-artwork` | **Ready for test** |
+| P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **Ready for test** |
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **In progress** |
 | P13 | FM radio | `beta2/14-fm-radio` | **In progress** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
@@ -50,7 +50,11 @@ twice from that exact baseline and is ready for focused physical testing at
 SHA-256 `6bdea5a57e7ad5a598abfffc562fe56eb6b5f30fc85ce406b64e5ed80940e9aa`.
 It passed Integrity V3 `20/20`, the legacy-named P10 PictureFlow validator
 `17/17`, guarded writer `7/7`, and execution wrapper `7/7`. The old PictureFlow
-V2 package is superseded and must not be flashed.
+V2 package is superseded and must not be flashed. P11's physical gate now also
+requires representative Stock-visible, embedded, oversized, external and
+missing/malformed artwork coverage. The existing V3 candidate remains the
+first test candidate; any uncovered decoder/interoperability failure reopens
+implementation and requires a rebuilt package.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and
