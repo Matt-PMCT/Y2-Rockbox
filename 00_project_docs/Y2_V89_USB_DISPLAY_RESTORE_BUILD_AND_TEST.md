@@ -10,7 +10,7 @@ Dedicated offline validation: 21/21 passed
 Generic Y2 package shape: valid
 Reproducibility: APK, system image, and full ZIP rebuilt byte-for-byte
 Physical status: USB display-return test required
-Release status: not included in Beta v0.1.0
+Release status: not included in Beta V1
 ```
 
 V89 is a complete 12-partition InnioasisUpdater package. The installed updater
@@ -20,7 +20,7 @@ complete `.rockbox` tree before flashing.
 V89 was built before comparison photographs established that the apparently
 persistent inset presentation was the selected SNAZZ3 theme. V89 has never
 been flashed to the physical Y2. The physically tested V88 package was
-therefore selected for Beta v0.1.0 and V89 remains a separate hardening
+therefore selected for Beta V1 and V89 remains a separate hardening
 experiment.
 
 ## V88 physical finding

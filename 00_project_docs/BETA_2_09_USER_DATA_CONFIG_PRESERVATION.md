@@ -1,4 +1,4 @@
-# Beta v1.2.0 P09 / Original Gate 09 — User Data and Configuration Preservation
+# Beta V2 P09 / Original Gate 09 — User Data and Configuration Preservation
 
 Date: 2026-08-21
 
@@ -25,7 +25,7 @@ On the eligible integrated candidate, preserve all pre-existing:
 - the selected theme and its configured assets; and
 - every installed/third-party theme file.
 
-The same evidence procedure must be retained for the final Beta v1.2.0
+The same evidence procedure must be retained for the final Beta V2
 installation. Added files are allowed. A missing or byte-changed pre-existing
 file is a failure unless the owner explicitly establishes that it is not user
 data and records the exception before the update.
@@ -240,7 +240,7 @@ the third-party theme still appears and loads.
 
 Keep the before/after JSON files, both JSON SHA-256 values, exact candidate
 hash, physical observations, and any SD diagnostics together. Repeat the same
-snapshot/compare boundary around the final Beta v1.2.0 installation if later
+snapshot/compare boundary around the final Beta V2 installation if later
 integrated work can touch the system image, Rockbox application, resource
 extraction, storage routing, package scatter, or guarded writer.
 
@@ -299,6 +299,6 @@ result and remains owned by the boot-sequence gate.
   `c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e`.
 - Physical result: **Passed**; the immutable comparison and cold-boot checks are
   recorded above.
-- Remaining work: integrate the passed branch into `main`. P16 must repeat the
-  same preservation boundary around the final Beta v1.2.0 installation.
+- Remaining work: integrate the passed branch into `main`. P17 must repeat the
+  same preservation boundary around the final Beta V2 installation.
 - Integration status: **Ready for integration**.

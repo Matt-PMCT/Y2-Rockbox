@@ -1,47 +1,47 @@
-# Y2 Rockbox Beta v1.3.0 Gate Feature List
+# Y2 Rockbox Beta V3 Gate Feature List
 
-Status: **PLANNED — BLOCKED ON BETA v1.2.0 COMPLETION**
+Status: **PLANNED — BLOCKED ON BETA V2 COMPLETION**
 
-This is the authoritative feature gate for the third public beta, version
-`v1.3.0`. The second public beta is version `v1.2.0` and remains governed by
-`BETA_2_RELEASE_CHECKLIST.md`.
+This is the authoritative feature gate for **Beta V3**. **Beta V2** remains
+governed by `BETA_2_RELEASE_CHECKLIST.md`. The legacy filename is retained as a
+stable technical identifier; it is not the release label.
 
-Do not begin by moving incomplete v1.2.0 work into this list. Beta v1.2.0 must
-first complete its existing release gates. Beta v1.3.0 must then retain that
+Do not begin by moving incomplete Beta V2 work into this list. Beta V2 must
+first complete its existing release gates. Beta V3 must then retain that
 accepted baseline and complete every checkbox below before it is published,
 tagged, or described as complete.
 
-## Community-feedback triage against Beta v1.2.0
+## Community-feedback triage against Beta V2
 
-Source: [Rockbox for the Innioasis Y2 - Public Beta v0.1.0 Reddit thread](https://www.reddit.com/r/innioasis/comments/1v9rs6u/rockbox_for_the_innioasis_y2_public_beta_v010/),
+Source: [Rockbox for the Innioasis Y2 - Public Beta V1 Reddit thread](https://www.reddit.com/r/innioasis/comments/1v9rs6u/rockbox_for_the_innioasis_y2_public_beta_v010/),
 including comments reviewed on 2026-08-14.
 
-| Community feedback | Beta v1.2.0 coverage | Beta v1.3.0 disposition |
+| Community feedback | Beta V2 coverage | Beta V3 disposition |
 | --- | --- | --- |
-| Bluetooth does not work | Fully covered by v1.2.0 item 7: settings, pairing, A2DP, controls, reconnect, and wired fallback. | Do not duplicate. Retain as a v1.3.0 regression requirement only. |
-| Missing/corrupt PictureFlow covers | Core stability is covered by v1.2.0 item 8. | Keep core stability in v1.2.0; add broader artwork formats, scaling, and diagnostics to v1.3.0 item 5. |
-| Existing music, themes, and configuration must survive | Covered by v1.2.0 item 9, with rollback and release evidence in items 15-16. | Do not duplicate baseline preservation; v1.3.0 item 9 adds the previously deferred update-safe public workflow. |
-| Mac installation concern | Later thread feedback confirmed Mac installation works; v1.2.0 final cross-platform evidence remains required. | Regression coverage only; not a new v1.3.0 feature. |
-| Manual theme did not appear | The reporter withdrew this after finding their own installation error. | Treat as diagnostics/documentation evidence under v1.3.0 item 4, not as a confirmed loader bug. |
-| Equalizer changes trigger a persistent crash/reboot loop | Not covered by v1.2.0. | v1.3.0 item 3. |
-| Lyrics cannot be found while playing music | Not covered by v1.2.0. | v1.3.0 item 4. |
-| Themes render at the wrong scale; users cannot tell 240p from 360p | Native theme persistence is covered, but compatibility labelling and diagnosis are not. | v1.3.0 item 4. |
-| Stock-visible artwork is missing in Rockbox and PictureFlow | Only the core PictureFlow stability portion is covered by v1.2.0. | v1.3.0 item 5 for normalization, interoperability, and diagnostics. |
-| Predictable library ordering and faster large-library navigation | Not covered by v1.2.0. | v1.3.0 item 6. |
-| Backup instructions do not clearly identify what a flash erases | Basic preservation, rollback, and final documentation are covered by v1.2.0. | The update-safe installer and generated backup receipt remain v1.3.0 item 9. |
-| Upstream the work | Not covered by v1.2.0. | v1.3.0 item 10; external maintainer acceptance is not required for release. |
-| Interest in PodOne and other 480x360 iPod-style themes | Not covered by v1.2.0. | v1.3.0 item 11. |
+| Bluetooth does not work | Fully covered by Beta V2 item 7: settings, pairing, A2DP, controls, reconnect, and wired fallback. | Do not duplicate. Retain as a Beta V3 regression requirement only. |
+| Missing/corrupt PictureFlow covers | Core stability is covered by Beta V2 item 8. | Keep core stability in Beta V2; add broader artwork formats, scaling, and diagnostics to Beta V3 item 5. |
+| Existing music, themes, and configuration must survive | Covered by Beta V2 item 9, with rollback and release evidence in items 15-16. | Do not duplicate baseline preservation; Beta V3 item 9 adds the previously deferred update-safe public workflow. |
+| Mac installation concern | Later thread feedback confirmed Mac installation works; Beta V2 final cross-platform evidence remains required. | Regression coverage only; not a new Beta V3 feature. |
+| Manual theme did not appear | The reporter withdrew this after finding their own installation error. | Treat as diagnostics/documentation evidence under Beta V3 item 4, not as a confirmed loader bug. |
+| Equalizer changes trigger a persistent crash/reboot loop | Not covered by Beta V2. | Beta V3 item 3. |
+| Lyrics cannot be found while playing music | Not covered by Beta V2. | Beta V3 item 4. |
+| Themes render at the wrong scale; users cannot tell 240p from 360p | Native theme persistence is covered, but compatibility labelling and diagnosis are not. | Beta V3 item 4. |
+| Stock-visible artwork is missing in Rockbox and PictureFlow | Only the core PictureFlow stability portion is covered by Beta V2. | Beta V3 item 5 for normalization, interoperability, and diagnostics. |
+| Predictable library ordering and faster large-library navigation | Not covered by Beta V2. | Beta V3 item 6. |
+| Backup instructions do not clearly identify what a flash erases | Basic preservation, rollback, and final documentation are covered by Beta V2. | The update-safe installer and generated backup receipt remain Beta V3 item 9. |
+| Upstream the work | Not covered by Beta V2. | Beta V3 item 10; external maintainer acceptance is not required for release. |
+| Interest in PodOne and other 480x360 iPod-style themes | Not covered by Beta V2. | Beta V3 item 11. |
 
 ## Release-blocking feature gates
 
-1. [ ] **Accepted Beta v1.2.0 baseline and non-regression**
-   - Every v1.2.0 release-blocking and approval checkbox is complete.
-   - Start v1.3.0 from the exact accepted v1.2.0 source and artifact hashes.
+1. [ ] **Accepted Beta V2 baseline and non-regression**
+   - Every Beta V2 release-blocking and approval checkbox is complete.
+   - Start Beta V3 from the exact accepted Beta V2 source and artifact hashes.
    - Retain boot routes, USB lifecycle, Stock-overlay isolation, time/date,
      haptics, Bluetooth, PictureFlow stability, user data, controls, FM,
      rollback, guarded writing, and cross-platform reproducibility.
 
-2. [ ] **Boot-animation presentation polish deferred from v1.2.0**
+2. [ ] **Boot-animation presentation polish deferred from Beta V2**
    - Begin visible motion immediately with power-on feedback.
    - Remove the static first frame, excessive duration, dim phase, black gap,
      restart, title glitch, and upper-menu artifact.
@@ -65,7 +65,7 @@ including comments reviewed on 2026-08-14.
    - Missing or malformed lyrics/themes must not affect playback or boot.
 
 5. [ ] **Album-art normalization and PictureFlow interoperability**
-   - Preserve the v1.2.0 PictureFlow corruption/cache stability pass.
+   - Preserve the Beta V2 PictureFlow corruption/cache stability pass.
    - Accept common embedded artwork used successfully by Stock where memory
      and format support permit, with safe bounded scaling for oversized art.
    - Document when external `cover.jpg` is required and provide deterministic
@@ -82,7 +82,7 @@ including comments reviewed on 2026-08-14.
      breaking normal click-wheel precision.
 
 7. [ ] **Power-button hold/lock and deliberate wheel unlock**
-   - Implement the feature deferred from v1.2.0 at the app layer without
+   - Implement the feature deferred from Beta V2 at the app layer without
      changing the physical power-off safety path.
    - Lock must prevent accidental actions while playback continues.
    - Unlock must require a deliberate, documented full-wheel gesture and must
@@ -129,21 +129,21 @@ including comments reviewed on 2026-08-14.
     - Prove the action repeatedly, after sleep/wake, and after USB storage use.
     - Keep the already accepted full power-off path unchanged.
 
-13. [ ] **Final Beta v1.3.0 release evidence**
+13. [ ] **Final Beta V3 release evidence**
     - Rebuild the final candidate deterministically from pinned inputs.
-    - Pass every focused gate above and the complete retained v1.2.0 regression
+    - Pass every focused gate above and the complete retained Beta V2 regression
       suite on physical hardware.
     - Complete macOS and Windows installation/update/rollback evidence.
     - Record immutable artifact hashes, source revisions, known limitations,
       recovery instructions, and project-owner approval.
 
-## Beta v1.3.0 approval
+## Beta V3 approval
 
-- [ ] Beta v1.2.0 was released from its fully accepted baseline.
-- [ ] Every v1.3.0 gate above has physical evidence or an explicitly applicable
+- [ ] Beta V2 was released from its fully accepted baseline.
+- [ ] Every Beta V3 gate above has physical evidence or an explicitly applicable
   documentation/reproducibility result.
-- [ ] No v1.2.0 release behavior regressed.
+- [ ] No Beta V2 release behavior regressed.
 - [ ] Final hashes match the physically accepted artifacts.
-- [ ] Project owner explicitly approves Beta v1.3.0 shipment.
+- [ ] Project owner explicitly approves Beta V3 shipment.
 
-Until all approval boxes are checked, Beta v1.3.0 remains **RELEASE BLOCKED**.
+Until all approval boxes are checked, Beta V3 remains **RELEASE BLOCKED**.

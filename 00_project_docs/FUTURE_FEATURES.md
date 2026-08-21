@@ -4,7 +4,7 @@ Newest updates go at the top of this file. Add new ideas using the template at t
 
 > **Historical feature record.** Prior version-specific sequencing is preserved
 > as evidence. Current priorities and release gates are governed by
-> `BETA_2_RELEASE_CHECKLIST.md`. Beta 2 must not ship until every checkbox in
+> `BETA_2_RELEASE_CHECKLIST.md`. Beta V2 must not ship until every checkbox in
 > that document's release-blocking section is complete. This file remains the
 > historical issue record and source context.
 

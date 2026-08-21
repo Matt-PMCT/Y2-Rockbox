@@ -1,4 +1,4 @@
-# Beta v1.2.0 P04 — Boot Settings and Route Persistence
+# Beta V2 P04 — Boot Settings and Route Persistence
 
 Date: 2026-08-21 (Australia/Sydney)
 
@@ -20,7 +20,7 @@ This branch has no production-firmware delta. Its focused result is accepted
 from the released V88 route evidence plus the later V96 and V98 physical
 regressions on the same route/save lineage. Current `main` owns the integration
 baseline, and the combined release candidate retains a final route
-regression before Beta v1.2.0 release approval.
+regression before Beta V2 release approval.
 
 ## Integrity V3 combined regression
 
@@ -36,7 +36,7 @@ The exact V3 package saved
 reached Stock, and the following Volume-Up boot logged current-boot mapped-route
 authentication plus `successful_phase=actual-target-foreground` for
 `org.rockbox/.RockboxActivity`. The project owner observed no upper-right
-artifact, black stranding or timeout. V3 is now the mandatory P10-onward
+artifact, black stranding or timeout. V3 is now the mandatory P11-onward
 baseline; the final release-candidate regression remains open.
 
 Historical entries below retain the former `P06` label and worktree directory;
@@ -53,7 +53,7 @@ Volume Down always opens Boot Settings. Saving either choice, including an
 unchanged choice, must atomically persist it, acknowledge it, restart, and
 survive later restart and cold-boot cycles without locking the user out of
 either player or Boot Settings. The simultaneous-volume chord and fastboot are
-outside Beta v1.2 scope and are not part of this gate.
+outside Beta V2 scope and are not part of this gate.
 
 ## Implementation finding
 
@@ -77,7 +77,7 @@ repair:
 - V88's vendor-shell-compatible `echo` readers remain in the route, route-guard,
   and USB-guard lineage; and
 - LK remains byte-preserved by this evidence-only branch. No fastboot behavior
-  is claimed, exposed, or tested for Beta v1.2.
+  is claimed, exposed, or tested for Beta V2.
 
 The missing P06 work was focused validation coverage and evidence
 reconciliation. Earlier validators did not combine the UI, provider, broker,
@@ -212,7 +212,7 @@ The focused acceptance uses the following retained physical evidence:
   the normal route.
 - Historical V39 evidence recorded one LK fastboot entry, while a later V88
   attempt recorded no response. This conflicting historical behavior is not a
-  Beta v1.2 feature contract. The simultaneous-volume chord is now explicitly
+  Beta V2 feature contract. The simultaneous-volume chord is now explicitly
   unsupported and omitted from integrated regression testing.
 
 Together, the retained evidence proves both normal-boot selections, automatic
@@ -229,7 +229,7 @@ P06 is **Passed** as a focused branch. This does not waive the execution-order
 rule that boot and route behavior must be checked again on the final combined
 release candidate after earlier-priority integration. Only the integration
 owner may bind that final regression to the release artifact and close Beta
-v1.2.0 release approval.
+Beta V2 release approval.
 
 The provisional V99-baseline package built in this worktree is not needed to
 establish the focused pass and must not be flashed as an integrated release

@@ -2,15 +2,19 @@
 
 Date: 2026-08-21 (Australia/Sydney)
 
-Status: **Physically passed; accepted development baseline on `main`; P10
-unblocked**
+Status: **Physically passed; accepted development baseline on `main`;
+PictureFlow unblocked**
+
+Priority note: this historical handoff keeps its original P10 filename and P10
+references. PictureFlow is now **P11** after the already-merged Track Seeking
+feature was inserted at current P10.
 
 ## Decision
 
-Integrity Baseline V3 is the mandatory starting point for P10 and every later
-Beta v1.2.0 candidate. It supersedes the earlier integrity assemblies as the
+Integrity Baseline V3 is the mandatory starting point for PictureFlow and every later
+Beta V2 candidate. It supersedes the earlier integrity assemblies as the
 current accepted development baseline. This is not approval to release Beta
-v1.2.0; the remaining P10-P16 release gates stay open.
+V2; the current P11-P17 release gates stay open.
 
 The exact accepted implementation and artifact identities are:
 
@@ -38,7 +42,7 @@ hash inventory remains in
 ## What V3 contains
 
 V3 is the accepted combined P01-P09 firmware lineage, including the baseline
-Beta v1 implementation and every accepted Beta v1.2 branch through P09. It
+Beta V1 implementation and every accepted Beta V2 branch through P09. It
 retains the physically accepted Bluetooth/Stock V8 payload lineage rather than
 rebuilding from the incomplete V99/V88 assembly.
 

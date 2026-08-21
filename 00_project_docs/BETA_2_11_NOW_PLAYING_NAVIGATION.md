@@ -1,4 +1,4 @@
-# Beta 2 Gate 11: Now Playing Navigation
+# Beta V2 Gate 11: Now Playing Navigation
 
 Date: 2026-08-21
 

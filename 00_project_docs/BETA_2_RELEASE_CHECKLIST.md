@@ -1,15 +1,16 @@
-# Y2 Rockbox Beta v1.2.0 (Second Beta) Release Checklist
+# Y2 Rockbox Beta V2 Release Checklist
 
-Version naming: this document's historical shorthand `Beta 2` means the second
-public beta, version `v1.2.0`. The next planned gate is Beta `v1.3.0`, tracked
-separately in `BETA_V1_3_0_GATE_FEATURE_LIST.md`.
+Canonical public release labels are **Beta V1** (released), **Beta V2**
+(current), and **Beta V3** (next planned). Legacy semantic-looking names remain
+only inside technical identifiers such as filenames, branches, artifact names,
+and old links; they are not the public release labels.
 
 Status: **RELEASE BLOCKED**
 
 This is the authoritative checklist for the next Y2 Rockbox beta release.
 Reference this document when selecting, developing, testing, or closing work.
 
-**Do not ship, publish, tag, or describe Beta 2 as complete while any checkbox
+**Do not ship, publish, tag, or describe Beta V2 as complete while any checkbox
 in Release-blocking work remains open.** An item may be checked only after its
 complete acceptance criteria have passed on physical hardware and the result is
 recorded here. Offline implementation alone is not a pass.
@@ -17,7 +18,7 @@ recorded here. Offline implementation alone is not a pass.
 Work through the release-blocking items one at a time. Diagnose the selected
 item, make a focused change, run its targeted offline checks, and physically
 test it when required before closing it. Intermediate development images are
-test builds, not Beta 2 releases.
+test builds, not Beta V2 releases.
 
 ## Release-blocking work
 
@@ -33,7 +34,7 @@ test builds, not Beta 2 releases.
    - v2 passed immediate coordinated haptic/visible-frame feedback, but failed
      overall: the frame remained static for about four seconds, and the later
      animation dimmed, glitched, restarted, and ran another 5–10 seconds before
-     Rockbox. Beta 2 issue 1 remains open.
+     Rockbox. Beta V2 issue 1 remains open.
    - v3 failed physically: the pre-Android frame remained static and the native
      boot-animation-to-application-window transition still glitched. SD logs
      prove the old Rockbox timeout/relaunch was removed, but also prove an
@@ -53,7 +54,7 @@ test builds, not Beta 2 releases.
    - v6 restored function, but the later Overlay V2 no-button test required
      approximately 64 seconds to reach the Rockbox root UI. The project owner
      has withdrawn the earlier deferral: startup performance and presentation
-     are again a Beta v1.2.0 release gate.
+     are again a Beta V2 release gate.
    - Overlay V6 timing evidence measured about 68 seconds on its first boot,
      including Android reconciliation of 81 changed system packages and 79
      pre-dex operations. A second cold boot without reflashing still required
@@ -144,7 +145,7 @@ test builds, not Beta 2 releases.
      navigation remained responsive, seconds advanced across sleep/wake, the
      corrected value survived a full Rockbox cold reboot, Stock showed the same
      time and correct day, and January 2022 never returned. The separate
-     non-working `System → Restart Rockbox` action is deferred to v1.3.0.
+     non-working `System → Restart Rockbox` action is deferred to Beta V3.
 
 6. [x] **Wheel vibration intensity**
    - Active work record: `BETA_2_06_WHEEL_VIBRATION_INTENSITY.md`.
@@ -309,11 +310,18 @@ test builds, not Beta 2 releases.
    - Covers must remain visible while scrolling and after revisiting albums.
    - Verify cache generation/rebuild, corrupt-cache recovery, return to Rockbox,
      and stability after restart.
+   - V3 supersedes V2 and is ready for focused physical test at SHA-256
+     `6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA`.
+     It uses the exact accepted Integrity V3 input, reproduced byte-for-byte
+     across two clean builds, and passes Integrity `20/20`, the legacy-named
+     P10 PictureFlow validator `17/17`, guarded writer `7/7`, and execution
+     wrapper `7/7`. This checkbox remains open until the complete physical
+     carousel/cache/rebuild/restart sequence passes.
 
 9. [x] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,
      and installed/third-party themes across focused development updates and the
-     final Beta 2 installation.
+     final Beta V2 installation.
    - P09 passed on the exact integrated candidate. Immutable before/after
      manifests covered 2,998 files with zero missing, changed, or added files;
      music, database, settings, selected theme, and theme assets all reported
@@ -322,8 +330,8 @@ test builds, not Beta 2 releases.
      and known SD-card playback, the saved silent `0 ms` wheel setting, and all
      seven installed themes. iClassic-MOD loaded correctly and MacClassic-Dark
      restored cleanly.
-   - P16 must repeat the same immutable preservation proof around the final Beta
-     v1.2.0 installation.
+   - P17 must repeat the same immutable preservation proof around the final
+     Beta V2 installation.
 
 10. [ ] **Centre-button screen wake — branch passed and merged; final integrated
     regression open**
@@ -371,7 +379,7 @@ test builds, not Beta 2 releases.
       upper-right artifact, black stranding, or timeout. V3 is the accepted
       development baseline; this item remains open only for the final integrated
       release candidate.
-    - Fastboot and the simultaneous-volume chord are outside Beta v1.2 scope;
+    - Fastboot and the simultaneous-volume chord are outside Beta V2 scope;
       they are neither a release feature nor a required physical check.
 
 14. [ ] **FM radio**
@@ -386,22 +394,27 @@ test builds, not Beta 2 releases.
     - Rebuild the exact final candidate deterministically.
     - Pass all offline validators, guarded-writer checks, full physical
       regression, safety/recovery checks, and final documentation review.
-    - Record immutable hashes and physical results before approving Beta 2.
+    - Record immutable hashes and physical results before approving Beta V2.
 
-## Deferred until after Beta 2
+## Deferred until after Beta V2
 
-These items are intentionally outside the Beta 2 release gate. Do not silently
-move them into Beta 2 or mark them complete without an explicit scope decision.
+These items are intentionally outside the Beta V2 release gate. Do not silently
+move them into Beta V2 or mark them complete without an explicit scope decision.
 
 1. [ ] **Power-button Rockbox hold/lock and full-wheel unlock gesture**
 2. [ ] **Wi-Fi settings and scan/join/reconnect/sleep qualification**
 3. [ ] **Public update-safe installer/patcher that preserves user data**
-4. [ ] **Beta v1.3.0 boot-animation polish: immediate motion, shorter duration,
+4. [ ] **Beta V3 boot-animation polish: immediate motion, shorter duration,
    and no dimming before UI handoff**
 
-## Completed evidence retained for Beta 2
+## Completed evidence retained for Beta V2
 
-- [x] Integrity V3 is the physically accepted development baseline for P10
+- [x] Track Seeking is built, physically passed, and merged. Holding Previous
+  seeks backward, holding Next seeks forward, and release stops seeking. The
+  project owner reconfirmed both directions on 2026-08-21 while playing a
+  database-selected track on the current integrated Y2. Detailed record:
+  `BETA_2_TRACK_SEEKING.md`.
+- [x] Integrity V3 is the physically accepted development baseline for P11
   onward. Exact package SHA-256 is
   `0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C`;
   deterministic validation passed `20/20`; guarded flashing and the focused
@@ -420,13 +433,13 @@ move them into Beta 2 or mark them complete without an explicit scope decision.
   `PROGRESS:100`, and verified partition tables; immediate haptic and visible
   SPYCE feedback began together on the no-button cold boot.
 
-## Beta 2 approval
+## Beta V2 approval
 
 - [ ] Every release-blocking checkbox above is complete with recorded physical
   evidence.
 - [ ] No unresolved regression or release-safety exception remains.
 - [ ] Final candidate hashes match the physically accepted build.
-- [ ] Project owner explicitly approves Beta 2 shipment.
+- [ ] Project owner explicitly approves Beta V2 shipment.
 
 Until all four approval boxes are checked, the release status remains
 **RELEASE BLOCKED**.

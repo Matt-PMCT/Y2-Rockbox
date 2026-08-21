@@ -1,4 +1,4 @@
-# Beta v1.2.0 Item 05 — Time/Date Persistence
+# Beta V2 Item 05 — Time/Date Persistence
 
 Branch: `beta2/05-time-date-persistence`
 
@@ -171,6 +171,6 @@ resets suppressed, and PRELOADER skipped because it already matched.
 `System → Restart Rockbox` did not respond to Centre. That is a separate menu
 action fault, not a clock-persistence failure: the full cold reboot recreated
 the complete Rockbox/Android process stack and retained the value. The project
-owner deferred repair of that action to Beta v1.3.0.
+owner deferred repair of that action to Beta V3.
 
-Beta v1.2.0 checklist item 5 is complete.
+Beta V2 checklist item 5 is complete.

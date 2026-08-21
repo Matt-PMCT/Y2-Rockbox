@@ -1,11 +1,11 @@
-# Beta v1.2.0 Branch-Agent Rules
+# Beta V2 Branch-Agent Rules
 
 These instructions apply to every agent working anywhere in this repository.
 They supplement `CODEX.md`; safety rules in either file remain mandatory.
 
 ## Required reading before work
 
-Before inspecting, editing, building, or testing a Beta v1.2.0 branch, read:
+Before inspecting, editing, building, or testing a Beta V2 branch, read:
 
 1. `CODEX.md`
 2. `00_project_docs/BETA_2_GATE_EXECUTION_ORDER.md`
@@ -77,7 +77,7 @@ offline validation, and documentation in parallel. They must label resulting
 packages as provisional when an earlier priority is not yet accepted.
 
 Only the integration owner may advance the accepted baseline. Physical
-acceptance remains sequential in P01–P16 order. Before physical acceptance, a
+acceptance remains sequential in P01–P17 order. Before physical acceptance, a
 later branch must incorporate the latest accepted baseline, rebuild its exact
 candidate, and rerun all affected validators.
 

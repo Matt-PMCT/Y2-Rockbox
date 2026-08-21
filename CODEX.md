@@ -56,11 +56,11 @@ Current installed candidate: Integrity Baseline V3; latest saved normal route wa
 Accepted development baseline package SHA-256: 0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C
 Accepted parent implementation commit: 66175E47DE63D2ED047629E3DDC92976BB17A1EB
 Accepted Rockbox Android submodule commit: FC7E0796B52A850B0672B15185DFED9980375C85
-Integrity V3 result: deterministic build and 20/20 offline validation passed; guarded physical flash and the focused clock, saved-route, USB-return, feedback, playback and power regression passed. It is the mandatory P10-onward development baseline.
+Integrity V3 result: deterministic build and 20/20 offline validation passed; guarded physical flash and the focused clock, saved-route, USB-return, feedback, playback and power regression passed. It is the mandatory P11-onward development baseline.
 Protected-range status: complete 2026-08-06 readback proved PROTECT_F/PROTECT_S/EXPDB contain intact coherently evolved live data; no restore write was performed and the older backup must not overwrite them.
 Baseline lock: config/y2-beta2-current-accepted-baseline.json
-Next scope: merge current main into P10, integrate PictureFlow onto the retained V3 submodule, and rebuild/revalidate a newly hashed P10 candidate from the exact V3 package. The old P10 candidate and all earlier integrity packages are superseded.
-Release state: Integrity V3 is a development baseline, not a Beta v1.2.0 release. P10-P16 and final release approval remain open.
+Next scope: physically qualify P11 PictureFlow candidate SHA-256 6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA through its focused carousel/cache/rebuild/restart sequence when explicitly approved. The old PictureFlow candidate and all earlier integrity packages are superseded.
+Release state: Integrity V3 is a development baseline, not a Beta V2 release. P11-P17 and final release approval remain open; P10 Track Seeking is merged.
 ```
 
 Keycodes to target:

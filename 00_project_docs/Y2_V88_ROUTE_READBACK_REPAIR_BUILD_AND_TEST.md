@@ -8,7 +8,7 @@ Size: 366,781,486 bytes
 SHA-256: 40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE
 Offline validation: 24/24 passed
 Reproducibility: identical SHA-256 across two package builds
-Physical status: selected as the Beta v0.1.0 firmware base
+Physical status: selected as the Beta V1 firmware base
 ```
 
 Additional payload hashes:
@@ -175,9 +175,9 @@ qualification.
 Stop on any flash error, save error, wrong route, missing marker, or unexpected
 formatting behavior. Do not retry by changing SP Flash Tool modes.
 
-## Beta v0.1.0 decision
+## Beta V1 decision
 
-V88 is the physically tested base for Beta v0.1.0. The public asset is an
+V88 is the physically tested base for Beta V1. The public asset is an
 outer-file rename of the byte-identical ZIP:
 
 ```text

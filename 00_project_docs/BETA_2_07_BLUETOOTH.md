@@ -1,4 +1,4 @@
-# Beta 2 Item 07 — Bluetooth
+# Beta V2 Item 07 — Bluetooth
 
 Date: 2026-08-20
 
@@ -173,7 +173,7 @@ Physical result: **passed on the exact V2 candidate**.
 
 The Rockbox half of the Bluetooth gate is complete. The candidate remains an
 internal focused test image until the reopened Stock compatibility half and the
-remaining Beta 2 checklist items pass.
+remaining Beta V2 checklist items pass.
 
 ## Stock compatibility discovery
 
@@ -421,7 +421,7 @@ The exact bounded LK patch preserves:
 - Volume Down as Boot Settings/recovery;
 - all other LK code and all partition layout.
 
-Fastboot is not a Beta v1.2 feature and no simultaneous-volume behavior is
+Fastboot is not a Beta V2 feature and no simultaneous-volume behavior is
 claimed or required by this Bluetooth candidate.
 
 Artifact: `build-intermediates/beta2-07-bluetooth-stock-v4-test.zip`
