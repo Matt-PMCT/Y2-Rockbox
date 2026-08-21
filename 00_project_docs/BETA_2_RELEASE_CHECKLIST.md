@@ -245,11 +245,19 @@ test builds, not Beta 2 releases.
      `/proc/boot_mode` default text (`UNKNOWN BOOT`) marks this otherwise
      unnamed mode, allowing the route script to reconstruct Volume Up and then
      apply its saved/default mapping.
-   - Stock V5 is ready for physical test at SHA-256
-     `20FC528CAA59F809B09410B16C054E59D0CB59B71D4C2289F3B683A6B79994BA`.
+   - Stock V5 physically proved its `SW_REBOOT` marker and reconstructed the
+     correct Volume-Up Stock route, but the Rockbox HOME router recorded
+     `stock route, no activity launched` and remained foreground as the black
+     screen/upper-right artifacts. Stock Main never launched; V5 is rejected.
+   - Stock V6 returns to the exact Stock V3 base (accepted Rockbox Bluetooth V2
+     plus the passed Stock runtime isolation), retains only V5's bounded
+     Volume-Up marker, and explicitly starts the signed Stock Main activity
+     after the router accepts and blocks Rockbox on that route.
+   - Stock V6 is ready for physical test at SHA-256
+     `D729B48953235E5BA1E248CDE8D32469059675418B575541AFCE7DDF232220A3`.
      Focused validation passes 12/12, writer validation passes 9/9, repeat
-     builds are byte-identical, and the full offline writer preflight reports
-     12 intended writes, zero protected overlaps, and no device access. Item 7
+     builds are byte-identical, and both full offline preflights report 12
+     intended writes, zero protected overlaps, and no device access. Item 7
      remains open until native Stock and Rockbox both pass.
 
 8. [ ] **PictureFlow artwork and cache stability**

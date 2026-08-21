@@ -476,3 +476,62 @@ Offline result:
 
 Physical acceptance remains Volume-Up Stock discovery/pairing/A2DP/controls
 and disconnect/reconnect, followed by the no-button Rockbox regression pass.
+
+## Stock V5 physical result
+
+Physical result: **failed at the Stock foreground handoff**.
+
+- The SD evidence proves the LK marker worked: `/proc/boot_mode` reported
+  `UNKNOWN BOOT`, the route script reconstructed physical Volume Up, and the
+  default `volume_up=stock` mapping selected Stock.
+- At uptime 58.7 seconds the root dispatcher successfully brought
+  `org.rockbox/.Y2FirmwareHomeActivity` forward with the authenticated Stock
+  route. The app then recorded `FirmwareRoute:stock route, no activity
+  launched`.
+- Every following focus sample remained on that blank Rockbox HOME activity.
+  This exactly accounts for the black screen and upper-right artifacts; native
+  Stock `MainActivity` was never launched.
+- The failure is therefore a one-activity handoff omission, not a regression in
+  either Bluetooth implementation, the signed Stock launcher, or userdata.
+
+## Stock V6 design and candidate
+
+Stock V6 again starts from the exact Stock V3 base. That base combines the
+physically accepted Rockbox Bluetooth V2 payload with the Stock runtime
+isolation that passed native Stock Bluetooth when entered through normal boot.
+It retains V5's bounded `SW_REBOOT=3` Volume-Up marker and adds one conditional
+handoff:
+
+- first dispatch the authenticated Stock route through
+  `Y2FirmwareHomeActivity`, which records the route and blocks Rockbox launch;
+- only on the reconstructed Volume-Up Stock path, explicitly start the signed
+  `com.innioasis.y2/com.innioasis.y1.activity.MainActivity`;
+- prove that Stock Main owns the foreground before completing the existing V3
+  Rockbox receiver/process isolation;
+- fail closed with copied diagnostics if Stock cannot take foreground after ten
+  bounded attempts.
+
+Normal no-button Rockbox, saved route mapping, Volume Down Boot Settings,
+Bluetooth framework/APKs, Stock and Rockbox application payloads, userdata,
+kernels, and all unrelated partitions remain unchanged.
+
+Artifact: `build-intermediates/beta2-07-bluetooth-stock-v6-test.zip`
+
+SHA-256: `D729B48953235E5BA1E248CDE8D32469059675418B575541AFCE7DDF232220A3`
+
+Offline result:
+
+- Focused firmware validation passes 12/12 checks.
+- Guarded-writer validation passes 9/9; both complete offline preflights bind
+  the exact candidate, plan 12 intended writes, find zero protected overlaps,
+  perform no whole-user erase, and report no device access.
+- A clean repeat build is byte-identical.
+- Only `lk.bin`, `boot.img`, and `recovery.img` differ from Stock V3. Within
+  boot and recovery only `sbin/y2v36route.sh` changes; both kernels remain
+  exact. System, both Bluetooth implementations, signed Stock launcher,
+  userdata, cache, preloader, logo, partition tables, and scatter remain exact.
+
+The next physical gate is intentionally narrow: Volume Up must reach a usable
+Stock root UI without the blank Rockbox HOME shield or persistent artifacts.
+Only after that passes will native Stock Bluetooth and the no-button Rockbox
+regression be retested.

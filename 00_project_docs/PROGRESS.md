@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — Stock Bluetooth V6 repairs the proven foreground omission
+
+- V5 physical evidence proves the LK and route reconstruction worked:
+  `UNKNOWN BOOT` became physical Volume Up and selected the Stock route.
+  However, root brought `Y2FirmwareHomeActivity` forward and the app logged
+  `FirmwareRoute:stock route, no activity launched`. All later window samples
+  remained on that blank Rockbox HOME activity, exactly matching the black
+  screen and upper-right artifacts. Stock Main was never launched.
+- V6 starts again from exact Stock V3, which contains the physically accepted
+  Rockbox Bluetooth V2 payload and the Stock isolation that passed native
+  Bluetooth under normal boot. It retains V5's bounded `SW_REBOOT=3` marker
+  and adds only a conditional root handoff: after the router accepts the
+  reconstructed Volume-Up Stock route and blocks Rockbox, explicitly start the
+  signed Stock Main activity and prove it owns foreground.
+- Built `beta2-07-bluetooth-stock-v6-test.zip`, SHA-256
+  `D729B48953235E5BA1E248CDE8D32469059675418B575541AFCE7DDF232220A3`.
+  Repeat builds match; firmware checks pass 12/12, writer checks pass 9/9, and
+  both full offline preflights bind the exact artifact, plan 12 intended
+  writes, find zero protected overlaps, and report no device access.
+
 # 2026-08-21 — Stock Bluetooth V5 replaces rejected alarm marker
 
 - Stock V4 physically reached Android's power-off alarm screen because its
