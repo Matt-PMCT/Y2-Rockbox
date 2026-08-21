@@ -311,7 +311,7 @@ def main() -> None:
             })
         except preservation.PreservationError:
             output_guarded = True
-        overwrite_run = subprocess.run(
+        compare_overwrite_run = subprocess.run(
             [
                 sys.executable,
                 str(TOOL),
@@ -329,15 +329,41 @@ def main() -> None:
             text=True,
             timeout=30,
         )
+        snapshot_overwrite_run = subprocess.run(
+            [
+                sys.executable,
+                str(TOOL),
+                "snapshot",
+                "--internal-root",
+                str(internal),
+                "--external-root",
+                str(external),
+                "--rockbox-root",
+                "internal",
+                "--expected-selected-theme",
+                "P09-Selected",
+                "--require-theme",
+                "P09-ThirdParty",
+                "--output",
+                str(before_path),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
         before_still_valid = (
             json.loads(before_path.read_text()).get("tool") == preservation.TOOL_NAME
         )
         check(
             "evidence_output_cannot_modify_measured_volumes",
-            output_guarded and overwrite_run.returncode == 2 and before_still_valid,
+            output_guarded
+            and compare_overwrite_run.returncode == 2
+            and snapshot_overwrite_run.returncode == 2
+            and before_still_valid,
             {
                 "mounted_volume_output_rejected": output_guarded,
-                "before_snapshot_overwrite_returncode": overwrite_run.returncode,
+                "compare_overwrite_returncode": compare_overwrite_run.returncode,
+                "snapshot_overwrite_returncode": snapshot_overwrite_run.returncode,
                 "before_snapshot_intact": before_still_valid,
             },
         )

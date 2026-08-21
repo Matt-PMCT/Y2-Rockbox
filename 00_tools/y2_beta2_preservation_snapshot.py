@@ -409,11 +409,13 @@ def compare_snapshot(
 
 
 def write_json(path: Path, document: dict[str, object]) -> None:
-    temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(
-        json.dumps(document, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
-    os.replace(temporary, path)
+    try:
+        with path.open("x", encoding="utf-8") as stream:
+            stream.write(json.dumps(document, indent=2, sort_keys=True) + "\n")
+    except FileExistsError as exc:
+        raise PreservationError(
+            f"evidence output already exists and will not be replaced: {path}"
+        ) from exc
 
 
 def build_parser() -> argparse.ArgumentParser:
