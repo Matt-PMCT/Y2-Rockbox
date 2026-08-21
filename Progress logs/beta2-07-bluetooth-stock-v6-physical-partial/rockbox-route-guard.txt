@@ -1,0 +1,40 @@
+build=y2-beta2-bluetooth-stock-v3-stock-runtime-isolated date=Sat Jan  1 00:16:34 GMT 2022 uptime=4.51 13.73 guard=start policy=launch-independent-bounded-presentation-plus-system-broker physical_route=stock inherited_BOOTCLASSPATH= inherited_BOOTCLASSPATH_EX= effective_BOOTCLASSPATH=/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar effective_BOOTCLASSPATH_EX=/system/framework/mediatek-op.jar missing_boot_jars=
+build=y2-beta2-bluetooth-stock-v3-stock-runtime-isolated date=Sat Jan  1 00:16:34 GMT 2022 uptime=4.53 13.74 guard=route-resolved route=rockbox source=authenticated-property-with-file-fallback
+build=y2-beta2-bluetooth-stock-v3-stock-runtime-isolated date=Sat Jan  1 00:16:34 GMT 2022 uptime=4.66 13.74 bootanimation=release-armed route=rockbox property=y2.bootanim.rootready watcher_pid=182 poll_seconds=1 hard_fail_open_seconds=75 launch_owner=unchanged-v4
+build=y2-beta2-bluetooth-stock-v3-stock-runtime-isolated date=Sat Jan  1 00:16:37 GMT 2022 uptime=7.28 15.25 system_broker=unavailable helper-ready-failed exit=4 output=
+===== cycle=0 repairs=0 date=Sat Jan  1 00:16:37 GMT 2022 uptime=7.30 15.28 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=1 repairs=0 date=Sat Jan  1 00:16:39 GMT 2022 uptime=9.17 18.93 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=2 repairs=0 date=Sat Jan  1 00:16:41 GMT 2022 uptime=11.13 22.51 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=3 repairs=0 date=Sat Jan  1 00:16:43 GMT 2022 uptime=13.00 26.35 =====
+physical_route=stock route=rockbox boot_completed=
+
+build=y2-beta2-time-date-v1-verified-clock-broker date=Sat Jan  1 00:16:47 GMT 2022 uptime=17.37 28.83 system_broker=ready protocol=3 boot_id=4e79d7af-4ced-4b85-8f4b-c8ac21414154 route=rockbox
+build=y2-beta2-bluetooth-stock-v3-stock-runtime-isolated date=Sat Jan  1 00:16:47 GMT 2022 uptime=17.39 28.84 system_broker=launcher-ready helper=/system/etc/y2_boot_route_broker.sh boot_id=4e79d7af-4ced-4b85-8f4b-c8ac21414154
+===== cycle=4 repairs=0 date=Sat Jan  1 00:16:50 GMT 2022 uptime=20.19 29.87 =====
+physical_route=stock route=rockbox boot_completed=1
+
+build=y2-beta2-time-date-v1-verified-clock-broker date=Sat Jan  1 00:16:53 GMT 2022 uptime=22.95 31.96 clock_broker=query-failed reason=clock-unexpected-content-output output=WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Error while accessing provider:org.rockbox.y2.bootroutes
+android.os.DeadObjectException
+	at android.os.BinderProxy.transact(Native Method)
+	at android.content.ContentProviderProxy.query(ContentProviderNative.java:411)
+	at com.android.commands.content.Content$QueryCommand.onExecute(Content.java:474)
+	at com.android.commands.content.Content$Command.execute(Content.java:381)
+	at com.android.commands.content.Content.main(Content.java:544)
+	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:243)
+	at dalvik.system.NativeStart.main(Native Method)
+===== cycle=5 repairs=0 date=Sat Jan  1 00:16:54 GMT 2022 uptime=23.81 32.60 =====
+physical_route=stock route=rockbox boot_completed=1
+
+===== cycle=6 repairs=0 date=Sat Jan  1 00:16:57 GMT 2022 uptime=27.50 35.23 =====
+physical_route=stock route=rockbox boot_completed=1
+    mResumedActivity: ActivityRecord{42170e18 u0 org.rockbox/.RockboxActivity t4}
+  mFocusedActivity: ActivityRecord{42170e18 u0 org.rockbox/.RockboxActivity t4}

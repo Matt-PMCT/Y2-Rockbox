@@ -259,6 +259,24 @@ test builds, not Beta 2 releases.
      builds are byte-identical, and both full offline preflights report 12
      intended writes, zero protected overlaps, and no device access. Item 7
      remains open until native Stock and Rockbox both pass.
+   - Stock V6 then passed both functional Bluetooth halves: native Stock
+     discovery/pairing/A2DP/controls/disconnect/reconnect and no-button Rockbox
+     reconnect/resume. It remains rejected because Stock exposed about nine
+     seconds between animation release and its first real window, while the
+     following Rockbox boot retained upper-right artifacts.
+   - SD evidence shows the failed Rockbox handoff still had
+     `com.innioasis.y2` alive after the paired JBL reconnected. That application
+     unconditionally starts vendor `StateBarService`; the prior clean boot had
+     no Stock process. The Rockbox single-framebuffer, full-refresh, and
+     fullscreen repairs all remained present.
+   - Stock V7 keeps native animation until Stock Main is foreground and
+     isolated, and removes the hidden Stock process before Rockbox's complete
+     framebuffer/root reveal. It changes only two scripts in boot/recovery
+     from V6. SHA-256 is
+     `1A66A8CD252F3D9997C411EA08991A19A74F8AB6C577530320492D88FA5BB0B8`;
+     focused checks pass 10/10, writer checks pass 9/9, and repeat builds are
+     byte-identical. Item 7 remains open for the clean Stock/Rockbox physical
+     presentation regression.
 
 8. [ ] **PictureFlow artwork and cache stability**
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.

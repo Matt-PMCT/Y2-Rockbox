@@ -535,3 +535,62 @@ The next physical gate is intentionally narrow: Volume Up must reach a usable
 Stock root UI without the blank Rockbox HOME shield or persistent artifacts.
 Only after that passes will native Stock Bluetooth and the no-button Rockbox
 regression be retested.
+
+## Stock V6 physical result
+
+Physical result: **Bluetooth behavior passed; presentation gate failed**.
+
+- Volume Up reached Stock and the native Stock Bluetooth page discovered,
+  paired, and connected the JBL Flip 6. Stock playback routed over A2DP;
+  play/pause, Next, disconnect pause, reconnect, and resumed JBL playback all
+  passed.
+- A following no-button boot reached Rockbox and resumed playback through the
+  reconnected JBL, so the accepted Rockbox Bluetooth path remained intact.
+- Stock released native animation at uptime 58.40 seconds, but explicit Stock
+  Main did not own foreground until 67.79 seconds. That uncovered interval is
+  the observed large black transition.
+- On the Rockbox boot, `com.innioasis.y2` was still alive after Rockbox first
+  owned foreground. The prior clean Rockbox boot had no such process. A paired
+  A2DP reconnect can restart `Y1Application`, which unconditionally starts the
+  vendor `StateBarService`; this matches the persistent upper-right artifacts.
+- Rockbox still posted one complete 480x360 framebuffer, retained the V79
+  single-framebuffer guard, promoted the top-row dirty update to a complete
+  refresh, and held fullscreen flags at 5895. The old framebuffer and clipped
+  update defects did not recur.
+
+## Stock V7 design and candidate
+
+V7 starts from the exact V6 candidate and changes only the route and route-guard
+scripts inside boot and recovery:
+
+- after Rockbox owns foreground, force-stop the hidden Stock process while
+  native bootanimation still covers the display;
+- fail closed if the process remains alive, then allow Rockbox to post its
+  first complete framebuffer and root-ready release;
+- on Volume-Up Stock, do not release animation at generic Android boot
+  completion; wait until Stock Main is foreground and Stock runtime isolation
+  has completed;
+- defer the Volume-Up ready haptic to that same foreground/quiescence boundary
+  so the cue no longer precedes the visible UI.
+
+The signed Stock launcher, complete Android Bluetooth stack, accepted Rockbox
+Bluetooth APK/system payload, LK Volume-Up marker, userdata, cache, kernels,
+preloader, logo, and partition layout are byte-identical to V6.
+
+Artifact: `build-intermediates/beta2-07-bluetooth-stock-v7-test.zip`
+
+SHA-256: `1A66A8CD252F3D9997C411EA08991A19A74F8AB6C577530320492D88FA5BB0B8`
+
+Offline result:
+
+- Focused firmware validation passes 10/10 checks.
+- Guarded-writer validation passes 9/9 with no device access.
+- Two complete builds are byte-identical.
+- Only `sbin/y2v36route.sh` and `sbin/y2v40routeguard.sh` change inside boot
+  and recovery; both kernels and every other partition are exact.
+
+Physical acceptance is now presentation-focused: Volume-Up Stock and no-button
+Rockbox must transition directly from the animation to a usable foreground UI,
+with no large black interval and no persistent upper-right artifacts. Bluetooth
+functions already passed on the exact preserved system payload but remain part
+of the final regression check before item 7 closes.

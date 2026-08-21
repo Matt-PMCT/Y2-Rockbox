@@ -2,6 +2,29 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — Stock Bluetooth V7 closes the measured presentation gaps
+
+- V6 physically passed native Stock discovery, pairing, A2DP playback,
+  controls, disconnect pause, reconnect and resumed JBL playback. Its following
+  no-button Rockbox boot also reconnected the JBL and resumed A2DP playback.
+  The Bluetooth implementation itself is therefore preserved and functional.
+- Presentation still failed. Stock's native animation was released at uptime
+  58.40 seconds but Stock Main did not own foreground until 67.79 seconds. On
+  the Rockbox boot, a paired-device reconnect restarted `com.innioasis.y2`;
+  evidence found it alive after Rockbox foreground ownership. Its
+  `Y1Application` unconditionally starts vendor `StateBarService`, matching the
+  persistent upper-right residue. The prior clean boot had no Stock process.
+- V7 starts from exact V6 and changes only the route and guard scripts in boot
+  and recovery. It holds native animation until Stock Main is foreground and
+  isolated, and force-stops hidden Stock after Rockbox foreground ownership but
+  before Rockbox's first complete frame/root reveal. A failed cleanup stops the
+  handoff rather than exposing another dirty surface. The Volume-Up ready
+  haptic is moved to the same foreground/quiescence boundary.
+- Built `beta2-07-bluetooth-stock-v7-test.zip`, SHA-256
+  `1A66A8CD252F3D9997C411EA08991A19A74F8AB6C577530320492D88FA5BB0B8`.
+  Focused validation passes 10/10, writer validation passes 9/9, repeat builds
+  are byte-identical, and no device was accessed.
+
 # 2026-08-21 — Stock Bluetooth V6 repairs the proven foreground omission
 
 - V5 physical evidence proves the LK and route reconstruction worked:
