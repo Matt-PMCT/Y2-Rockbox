@@ -14,7 +14,7 @@ integration priority.
 | P03 | Centre-button screen wake | `beta2/10-centre-button-wake` | **Passed** |
 | P04 | Now Playing navigation | `beta2/11-now-playing-navigation` | **Passed** |
 | P05 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Ready for integration** |
-| P06 | Boot Settings and route persistence | `beta2/13-boot-settings-route-persistence` | **In progress** |
+| P06 | Boot Settings and route persistence | `beta2/13-boot-settings-route-persistence` | **Ready for integration** |
 | P07 | FM radio | `beta2/14-fm-radio` | **In progress** |
 | P08 | Boot feedback and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
 | P09 | User data and configuration preservation | `beta2/09-user-data-config-preservation` | **In progress** |
