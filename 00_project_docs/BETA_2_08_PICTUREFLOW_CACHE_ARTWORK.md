@@ -4,8 +4,8 @@ Date: 2026-08-21
 
 Branch: `beta2/08-pictureflow-cache-artwork`
 
-Status: **In progress — V1 source retained; latest-main rebuild and physical
-test required**
+Status: **Ready for physical test — integrated V2 candidate rebuilt
+deterministically from accepted P01–P09 main**
 
 ## Current integration setup
 
@@ -101,6 +101,8 @@ PictureFlow plugin SHA-256:
 
 This is an internal focused test image, not a Beta release.
 
+The V1 package is superseded by V2 and must not be flashed.
+
 ## Offline evidence
 
 - Legacy Android 19 compilation succeeds at the Y2's native 480×360 geometry.
@@ -117,6 +119,66 @@ This is an internal focused test image, not a Beta release.
 - Guarded writer and launcher validation passes `9/9`. Both offline preflights
   bind the exact package, use the 12-entry single-process writer with PRELOADER
   last, perform no whole-USER erase or auxiliary reset, and access no device.
+
+## V2 integrated candidate
+
+V2 retains the V1 PictureFlow implementation and rebuilds it over the accepted
+P01–P09 integration baseline. The exact repeat-built candidate is:
+
+```text
+build-intermediates/beta2-p10-pictureflow-v2-integrated-test.zip
+size: 362350842 bytes
+SHA-256: 55B99D276A81AD2EB8FCB51A2E40E2F5B7A65F78FA29220D738094A8D673E159
+
+Fresh integrated source package SHA-256:
+98A1677F25D8DEC55F2F68D82E3D86E00D896B06EB0DCEE277FD1AED4A29E883
+
+System image SHA-256:
+517E357F4D028BBDF458BC7DD858811F407F05F53838DD2A6E716901BD1274D8
+
+Rockbox APK SHA-256:
+84D9D5014A826F92F8AD85373AF963C13106D98441DBC7D883B6A097E9D6556E
+
+PictureFlow plugin SHA-256:
+31C86FD1223EE565FBB0287812F5D0723678E98B451F65AD998E7B85A041D41B
+```
+
+Build-time branch head was
+`47231162032149be0802253549a9a14ca46728c6`; accepted `main` was
+`3c1c0ba2454f09303642b81b4d39c8db2ef2522f`, and the required ancestry check
+passed immediately before the repeat build.
+
+## V2 integrated offline evidence
+
+- Two complete legacy-container builds reproduced the APK, system image,
+  integrated source package, and final P10 package byte-for-byte.
+- The exact candidate differs from the physically accepted P09 package
+  `C292903F...B97E0E` only at `system.img`.
+- A complete extracted-filesystem comparison found only
+  `/system/app/Rockbox.apk` and its mirrored `/system/lib/libmisc.so` resource
+  archive changed. All other 1,615 filesystem entries remained exact.
+- Inside the APK, accepted core/codec native libraries remain exact. The only
+  resource change is `.rockbox/rocks/demos/pictureflow.rock`; the other APK
+  changes are the expected Android manifest/build identity and `classes.dex`.
+- The system filesystem passes `e2fsck` stages 1–5.
+- Focused integrated validation passes `16/16`.
+- The P10 package manifest and guarded single-process writer binding pass
+  `7/7`: 12 ordered writes, PRELOADER last, no whole-user erase, no auxiliary
+  reset, and no protected-range overlap.
+- The approval-gated execution wrapper passes `7/7` offline checks, rejects all
+  unapproved paths, and did not access or write the Y2.
+
+## Current handoff
+
+- Priority/original gate: P10 / Gate 08.
+- Branch/worktree: `beta2/08-pictureflow-cache-artwork` at
+  `/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox`.
+- Runtime implementation: Rockbox submodule commit `7148c7c`.
+- Exact physical candidate and hashes: recorded above.
+- Physical result: not yet tested.
+- Integration status: **Ready for test**. Do not merge or mark passed until the
+  complete focused physical order below succeeds and SD/cache evidence is
+  reviewed.
 
 ## Focused physical test order
 

@@ -2,6 +2,29 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — P10 Integrated PictureFlow V2 Ready for Physical Test
+
+Status: Ready for test; exact hash-locked candidate, not a Beta release
+
+- Rebuilt the retained V1 PictureFlow implementation on accepted P01–P09
+  `main` commit `3c1c0ba`; build-time P10 head was `4723116` and the ancestry
+  check passed.
+- Two full container builds reproduced APK `84D9D501...D6556E`, system image
+  `517E357F...274D8`, source package `98A1677F...9E883`, and final candidate
+  `55B99D27...3E159` exactly.
+- The 362,350,842-byte candidate is
+  `beta2-p10-pictureflow-v2-integrated-test.zip`. It differs from physically
+  accepted P09 only at `system.img`.
+- Full filesystem comparison limits the delta to Rockbox.apk and its mirrored
+  libmisc resource archive. Core/codec native libraries are exact and the only
+  resource delta is the CRC/cache-hardened PictureFlow plugin.
+- Integrated validation passes `16/16`; the guarded writer binding and
+  approval-gated execution wrapper each pass `7/7`. No physical execution
+  started and no device write occurred.
+- Physical acceptance must now complete cache-v6 rebuild, slow and fast
+  scrolling, repeated revisit, manual rebuild, corrupt-cache recovery, reopen,
+  restart, and final SD diagnostic review.
+
 # 2026-08-21 — P10 PictureFlow Reopened on Latest Accepted Baseline
 
 Status: In progress; integrated rebuild required before physical testing

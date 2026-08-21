@@ -313,8 +313,13 @@ test builds, not Beta 2 releases.
    - V1 adds versioned CRC-protected PFRAW files, real-cover on-demand recovery,
      exact visible-window residency, visible-cover retention, serialized frame
      rendering, and bounded cache diagnostics. Its older focused package is
-     superseded; P10 must rebuild and revalidate from the latest accepted
-     `main` before physical testing.
+     superseded.
+   - Integrated V2 was rebuilt twice from accepted P01–P09 `main` and reproduced
+     exactly. It differs from accepted P09 only at `system.img`; a full extracted
+     filesystem comparison limits the payload delta to Rockbox.apk and its
+     mirrored resource archive, whose only resource change is PictureFlow.
+     Focused validation passes `16/16`; guarded-writer and execution checks each
+     pass `7/7`. Physical qualification remains open.
 
 9. [x] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,

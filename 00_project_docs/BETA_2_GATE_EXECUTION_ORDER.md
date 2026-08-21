@@ -18,7 +18,7 @@ integration priority.
 | P07 | USB first-connect final regression | `beta2/02-usb-first-connect` | **Merged** |
 | P08 | USB storage lifecycle final regression | `beta2/03-usb-storage-lifecycle` | **Merged** |
 | P09 | User data flow and configuration preservation | `beta2/09-user-data-config-preservation` | **Merged** |
-| P10 | PictureFlow artwork and cache | `beta2/08-pictureflow-cache-artwork` | **In progress** |
+| P10 | PictureFlow artwork and cache | `beta2/08-pictureflow-cache-artwork` | **Ready for test** |
 | P11 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **In progress** |
 | P12 | FM radio | `beta2/14-fm-radio` | **In progress** |
 | P13 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
