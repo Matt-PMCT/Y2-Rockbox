@@ -12,7 +12,8 @@ Status: Track Seeking merged; remaining priorities relabeled P11–P17
   unchanged so existing workflows and hashes stay valid.
 - Added Track Seeking as Beta V2 P10 with status Merged. The implementation is
   already contained in `main`, and retained V95 evidence records backward and
-  forward seeking plus correct stop-on-release behavior.
+  forward seeking plus correct stop-on-release behavior. This closes the
+  feature request raised in the public Beta V1 Reddit discussion.
 - The project owner reconfirmed the integrated behavior on 2026-08-21 by
   booting the Y2 into Rockbox, playing a database-selected track, and seeking
   successfully in both directions.

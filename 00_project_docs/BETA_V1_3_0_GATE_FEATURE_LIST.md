@@ -18,6 +18,7 @@ including comments reviewed on 2026-08-14.
 
 | Community feedback | Beta V2 coverage | Beta V3 disposition |
 | --- | --- | --- |
+| Add track seeking | Included, physically passed, and merged as Beta V2 P10. | Do not duplicate. Retain as a Beta V3 regression requirement only. |
 | Bluetooth does not work | Fully covered by Beta V2 item 7: settings, pairing, A2DP, controls, reconnect, and wired fallback. | Do not duplicate. Retain as a Beta V3 regression requirement only. |
 | Missing/corrupt PictureFlow covers | Core stability is covered by Beta V2 item 8. | Keep core stability in Beta V2; add broader artwork formats, scaling, and diagnostics to Beta V3 item 5. |
 | Existing music, themes, and configuration must survive | Covered by Beta V2 item 9, with rollback and release evidence in items 15-16. | Do not duplicate baseline preservation; Beta V3 item 9 adds the previously deferred update-safe public workflow. |

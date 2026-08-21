@@ -412,7 +412,8 @@ move them into Beta V2 or mark them complete without an explicit scope decision.
 - [x] Track Seeking is built, physically passed, and merged. Holding Previous
   seeks backward, holding Next seeks forward, and release stops seeking. The
   project owner reconfirmed both directions on 2026-08-21 while playing a
-  database-selected track on the current integrated Y2. Detailed record:
+  database-selected track on the current integrated Y2. This addresses the
+  request from the public Beta V1 Reddit discussion. Detailed record:
   `BETA_2_TRACK_SEEKING.md`.
 - [x] Integrity V3 is the physically accepted development baseline for P11
   onward. Exact package SHA-256 is

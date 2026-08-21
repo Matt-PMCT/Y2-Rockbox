@@ -6,6 +6,9 @@ Priority: **P10**
 
 Status: **Merged**
 
+Community origin: requested in the public Beta V1 Reddit discussion and now
+confirmed as an included Beta V2 feature.
+
 ## Included behavior
 
 On Now Playing, hold Previous to seek backward or hold Next to seek forward.
