@@ -140,6 +140,7 @@ integrated release candidate with recorded evidence.
 - Physical testing during this P04 session: none; the latest V98 focused test
   is retained as the provisional pass evidence.
 - Known failures: none found offline; hardware acceptance remains open.
-- Integration state: original P03 evidence is merged; the Centre-context
-  extension requires integration into local `main` and a new P11-based test
-  build before physical acceptance.
+- Integration state: the Centre-context extension is merged into local `main`
+  at `369006dcd6d000d69dd09f3f7d46538486b551dd`, with Rockbox submodule
+  `1dc8d4b0ac4e926d7e4536de723b435739b2bbbd`. A new P11-based test build is
+  required before physical acceptance.

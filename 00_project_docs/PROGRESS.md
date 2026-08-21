@@ -4,8 +4,7 @@ Newest updates go at the top of this file.
 
 # 2026-08-22 — Now Playing Centre Hold Opens Context Menu
 
-Status: runtime mapping offline-passed; local-main integration and physical
-regression pending
+Status: runtime mapping merged into local `main`; physical regression pending
 
 - Retained short-Centre play/pause and mapped a one-second Centre hold to the
   standard Rockbox Now Playing context menu.
@@ -19,6 +18,9 @@ regression pending
   pass. No device was accessed and no firmware or flash artifact was created.
 - Added `BETA_2_NOW_PLAYING_CONTEXT_AND_BUTTON_MAPPING.md` with the exact
   mapping and focused physical checklist.
+- Merged parent commit `369006dcd6d000d69dd09f3f7d46538486b551dd`
+  with Rockbox submodule commit
+  `1dc8d4b0ac4e926d7e4536de723b435739b2bbbd` into local `main`.
 - Because this advances Rockbox runtime source, the former P11 candidate
   `6bdea5a...e9aa` is superseded. P11 must incorporate the new local `main`,
   rebuild, revalidate and record a new package hash before its next test.

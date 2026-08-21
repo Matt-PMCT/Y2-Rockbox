@@ -2,7 +2,11 @@
 
 Date: 2026-08-22
 
-Status: **IMPLEMENTED AND OFFLINE-VALIDATED — PHYSICAL REGRESSION OPEN**
+Status: **MERGED INTO LOCAL MAIN — PHYSICAL REGRESSION OPEN**
+
+Integration commit: `369006dcd6d000d69dd09f3f7d46538486b551dd`
+
+Rockbox submodule commit: `1dc8d4b0ac4e926d7e4536de723b435739b2bbbd`
 
 ## Purpose
 
