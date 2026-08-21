@@ -33,6 +33,9 @@ promotes it into the authoritative Beta V3 gate list or another roadmap.
 | T11 | In-session Rockbox route-switch actions | Rockbox-facing `Switch to Stock`, `Boot Settings`, and the former in-session escape hatch were removed in favour of deliberate power-cycle routing. | **Discarded** |
 | T12 | Rockbox-side video playback | Video remains available through Stock and was intentionally excluded from the Rockbox release plan. | **Discarded** |
 | T13 | New bundled themes and cosmetic-only polish | Cross-platform planning deferred new themes and non-essential cosmetic work behind reproducibility and installation safety. No separate implementation has started. | **Deferred** |
+| T14 | Wi-Fi update checking and verified downloads | After T02 proves stable networking, the Y2 could fetch a signed release manifest, show update notes, download into a temporary location, and verify target identity, signature, size, and SHA-256. Safe `.rockbox` content could be installed separately; firmware would only be staged for an approved installer. | **Future concept — depends on T02** |
+| T15 | Bluetooth update-package transfer | A paired phone could potentially send a package through the Stock Bluetooth file-transfer stack. This would be a slower optional transport, not automatic update discovery, and every received file would require the same target, signature, and hash verification as a Wi-Fi download. | **Fallback concept — unqualified** |
+| T16 | Safe on-device firmware installation and rollback | A complete OTA experience would require power-loss-safe installation, exact baseline checks, protected-range preservation, deterministic rollback, and a recovery path that remains usable after a failed update. No proven atomic or A/B installation path currently exists on the Y2. | **Blocked on installer and recovery design** |
 
 ## Reviewed feedback already addressed or intentionally excluded
 
