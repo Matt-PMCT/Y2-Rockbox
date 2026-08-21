@@ -2,6 +2,68 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — P06 focused branch marked Passed from retained beta evidence
+
+- Rechecked released V88 physical evidence: both Rockbox and Stock save
+  transactions were received, verified, acknowledged and rebooted; both saved
+  maps were consumed; saved Stock passed a repeated no-button cold boot,
+  opposite Volume Up, and fixed Volume Down.
+- V96 closes V88's listed gaps by physically saving the already-selected
+  Rockbox choice, automatically restarting to Rockbox, reaching Stock with
+  Volume Up, and later cold-booting no-button to Rockbox again. V98 separately
+  proves the minimal Volume-Down UI and switching/saving to Stock.
+- The fixed both-volume fastboot route was physically proven in V39 and remains
+  outside the editable Android map; V99 restores the exact accepted V88 LK
+  bytes. A later V88 support summary records one attempt that did not enter
+  fastboot, so the final integrated regression must recheck that chord.
+- P06 changes no production firmware. Its focused status is now **Passed**;
+  final integrated-candidate route regression remains open under the
+  execution-order policy and belongs to the integration owner.
+
+# 2026-08-21 — P06 provisional V99-baseline package reproduced offline
+
+- Staged the accepted V88 package and Android debug signing key only inside the
+  isolated P06 worktree. Their SHA-256 values match the canonical locked values
+  `40636D...88E4DE` and `94DA31...F4D232`.
+- Canonical V88 baseline preparation completed under P06
+  `build-intermediates/`, including APK/resource extraction and raw system-image
+  conversion.
+- Rebuilt the V97/V99 branding input from that V88 package. `logo.bin` SHA-256
+  is `59F0B0B7C85EF2C1FC40AF58501CCD6195611F579EA1349A4E39316F29018E0E`;
+  only normal slots 0 and 38 changed, while charging/error slots 1–37 remained
+  exact.
+- Retried in the pinned legacy container and completed two clean builds. Both
+  reproduced APK `C41C8AD...CF7A36B`, system image `F3D8200A...571CA2D`, and
+  the `362342141`-byte full package `259CFE66...9EB81` exactly.
+- The second package passes runtime/package `9/9`, guarded-writer binding `7/7`,
+  execution wrapper/launcher `7/7`, and the focused P06 source/behavior gate
+  `11/11`. Physical execution did not start and no device was accessed.
+- This package remains a provisional V99-baseline build. It is not eligible for
+  P06 physical acceptance until P01–P05 are accepted/integrated and the exact
+  integrated candidate is rebuilt and hash-bound.
+
+# 2026-08-21 — Beta v1.2.0 P06 provisional offline gate passes
+
+- Started the isolated `beta2/13-boot-settings-route-persistence` branch from
+  V99 snapshot `0f9e712`; P01–P05 are not integrated, so all P06 results remain
+  provisional.
+- Source review found no production-code defect. The current UI keeps only the
+  Rockbox/Stock normal default editable, derives Volume Up as the alternate
+  player, fixes Volume Down to Boot Settings, and preserves V88 LK for the
+  both-volume fastboot safety route.
+- Added a focused source/behavior validator. It passes `11/11`, including both
+  saved maps, a repeated unchanged Rockbox save, boot-bound readiness, atomic
+  mode-`0600` persistence, acknowledgement-before-reboot, invalid/stale request
+  rejection, V88 echo-only early readback, and fixed-route lineage.
+- Reports are in `Progress logs/beta2-p06-offline-validation/`. No firmware
+  artifact was built, no device was accessed, and no flash/write/fastboot
+  operation occurred.
+- P06 remains **Open**. After P01–P05 acceptance, the integration owner must
+  rebuild an exact integrated candidate, rerun offline and guarded-writer
+  checks, record its hash, and complete the ordered restart/cold-boot route
+  matrix plus a non-modifying both-volume fastboot safety check.
+- Work record: `00_project_docs/BETA_2_13_BOOT_SETTINGS_ROUTE_PERSISTENCE.md`.
+
 # 2026-08-21 - P04 Now Playing Navigation Integrated
 
 Status: focused branch evidence accepted and merged; final integrated regression

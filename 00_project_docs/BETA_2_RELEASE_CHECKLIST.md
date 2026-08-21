@@ -248,11 +248,18 @@ test builds, not Beta 2 releases.
       previous/next track without accidental repeats or stuck input.
     - V99 passes setting placement; functional testing remains open.
 
-13. [ ] **Boot Settings and route persistence**
+13. [ ] **Boot Settings and route persistence — focused pass; final integrated
+    regression open**
     - Fixed Volume-Down Boot Settings, Volume-Up Stock, and both-volume fastboot
       safety must remain reliable and non-editable.
     - Save each Normal Boot choice and prove it survives restart and cold boot
       without lockout.
+    - Focused pass uses retained physical evidence: released V88 proved both
+      saved maps and route consumption; V96 proved unchanged-Rockbox save,
+      automatic restart, Volume-Up Stock, and later no-button Rockbox cold boot;
+      V98 proved the minimal Volume-Down UI and saved-Stock restart. V39 proved
+      the unchanged LK fastboot path, but one later V88 attempt did not enter;
+      the final integrated regression must therefore recheck the chord.
 
 14. [ ] **FM radio**
     - Open the actual FM application, tune and seek stations, verify antenna and

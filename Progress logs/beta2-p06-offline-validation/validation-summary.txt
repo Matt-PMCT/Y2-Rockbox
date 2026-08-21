@@ -1,0 +1,15 @@
+Beta v1.2.0 P06 boot-settings/route-persistence offline validation
+Result: 11/11 passed
+Status: Passed; retained physical evidence accepted; final integrated regression open
+
+PASS minimal_noneditable_ui: only the normal Rockbox/Stock default is editable
+PASS fixed_and_derived_route_contract: Volume Up is the alternate player; Volume Down is Boot Settings
+PASS unchanged_choice_submits: Save always submits; dirty state only controls Back behavior
+PASS current_boot_caller_and_response_guards: protocol-3 request and acknowledgement are caller/current-boot/request bound
+PASS readiness_fails_closed: Save stays disabled until provider health is published for this boot
+PASS atomic_root_map_and_ack_before_reboot: root-owned atomic write, exact reread, matching ack, then reboot
+PASS broker_behavior_matrix: {'ready': 'current boot ID published; mismatched readback rejected', 'rockbox': '0600 exact map, acknowledgement and reboot', 'unchanged_rockbox': 'same map rewritten, acknowledged and rebooted', 'stock': 'opposite Volume Up and fixed Volume Down map', 'invalid': 'target/reboot rejected without changing the valid map', 'stale_boot': 'rejected before provider access'}
+PASS vendor_shell_readback_repair_retained: V99 inherits V88's echo-only early saved-map readers
+PASS fixed_fastboot_lk_lineage: V99 preserves accepted V88 LK; both-volume fastboot remains outside editable state
+PASS retained_physical_acceptance_evidence: V88/V96/V98 prove both saved defaults, restart/cold-boot persistence, opposite Volume Up and fixed Volume Down; LK lineage retains the fixed fastboot path, with its conflicting later V88 attempt reserved for the final integrated regression
+PASS broker_shell_syntax: bash -n passed
