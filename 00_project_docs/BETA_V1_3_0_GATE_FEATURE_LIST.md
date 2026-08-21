@@ -16,9 +16,13 @@ complete.
   user flow is `Settings -> General Settings -> Database -> Initialize Now` or
   `Update Now`, followed by a Rockbox restart. Reopen this only if the failure
   reproduces on a current build after that complete flow.
+- The equalizer crash/reflash report came from one Reddit comment and has not
+  been independently reproduced. Retain it as background feedback only. Do not
+  schedule it as a Beta V3 gate unless repeated reports or a current-build
+  reproduction establish a pattern.
 - Track numbers and durations in Database results are controlled by
   `.rockbox/tagnavi.config` formatting, not by the active theme. Playlist Viewer
-  separately exposes `Show Indices` and `Track Display`. Beta V3 item 7 will
+  separately exposes `Show Indices` and `Track Display`. Beta V3 item 6 will
   investigate both surfaces and provide a supported user-facing presentation
   choice without treating the behavior as a theme defect.
 - Broader artwork handling and Stock/PictureFlow interoperability now belong to
@@ -44,15 +48,7 @@ complete.
    - Start Beta V3 from the exact accepted Beta V2 source and artifact hashes.
    - Retain the complete accepted Beta V2 behavior and safety contracts.
 
-2. [ ] **Equalizer crash recovery and settings safety**
-   - Reproduce and repair the reported crash for every EQ band, preset,
-     enable/disable path, reset, Rockbox restart, cold boot, and MP3 playback.
-   - Reject or repair invalid persisted DSP state.
-   - Reset EQ must recover normal playback without reflashing.
-   - If saved EQ state cannot load safely, playback must start with EQ bypassed
-     and show a recoverable diagnostic rather than entering a reboot loop.
-
-3. [ ] **Lyrics plus 480x360 theme compatibility and diagnostics**
+2. [ ] **Lyrics plus 480x360 theme compatibility and diagnostics**
    - Support and document selected synchronized/plain-text lyric formats,
      filenames, storage paths, and the Now Playing access route.
    - Clearly identify the Y2 build as native `480x360`/360p.
@@ -61,7 +57,7 @@ complete.
    - Missing or malformed lyrics/themes must not affect playback or boot.
    - Reuse the existing Y1 theme channel rather than creating a separate one.
 
-4. [ ] **High-resolution FLAC stability**
+3. [ ] **High-resolution FLAC stability**
    - Reproduce the reported failure on long-running high-resolution FLAC,
      including the reported 192 kHz case.
    - Record codec, container, bit depth, sample rate, channel count, file hash,
@@ -71,7 +67,7 @@ complete.
    - Unsupported combinations must fail truthfully and safely rather than
      crashing after playback begins.
 
-5. [ ] **DAC and wired-audio path qualification**
+4. [ ] **DAC and wired-audio path qualification**
    - Identify the actual Android/MediaTek audio path used by Rockbox and Stock.
    - Determine whether direct access to the Y2 DAC is technically available
      without weakening route, volume, power, or recovery safety.
@@ -80,7 +76,7 @@ complete.
    - If direct DAC access is not safely achievable, document the verified audio
      path and limitation rather than claiming unsupported hardware control.
 
-6. [ ] **Settings action audit and Restart Rockbox repair**
+5. [ ] **Settings action audit and Restart Rockbox repair**
    - Inventory every Y2-visible Rockbox Settings action and record whether it
      is functional, intentionally unsupported, or misleading on this target.
    - Remove or clearly label entries that cannot safely work on the Y2.
@@ -89,7 +85,7 @@ complete.
      process, or loss of playback/settings state.
    - Prove the restart repeatedly, after sleep/wake and after USB storage use.
 
-7. [ ] **Database and Playlist track-line presentation controls**
+6. [ ] **Database and Playlist track-line presentation controls**
    - Identify the exact Database and Playlist Viewer surfaces that prepend
      track numbers and append duration.
    - Separate Database `tagnavi.config` formatting from Playlist Viewer
@@ -103,7 +99,7 @@ complete.
    - Verify long titles remain readable at 480x360 and document any format that
      still requires `tagnavi_user.config` rather than a normal Settings toggle.
 
-8. [ ] **Final Beta V3 release evidence**
+7. [ ] **Final Beta V3 release evidence**
    - Rebuild the final candidate deterministically from pinned inputs.
    - Pass every focused gate above and the complete retained Beta V2 regression
      suite on physical hardware.
