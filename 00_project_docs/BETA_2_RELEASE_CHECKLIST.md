@@ -325,18 +325,18 @@ test builds, not Beta 2 releases.
     - V98 physically demonstrated the complete behavior: audio continued
       through sleep and one short Centre press returned directly to Now Playing
       in just under one second without visible navigation or select-through.
-    - P03 confirms that V99 inherits the complete implementation with no new
+    - P02 confirms that V99 inherits the complete implementation with no new
       runtime delta. Its dedicated deterministic source contract passes
       `12/12`; the project owner accepted the evidence-only branch and it is
       merged into local `main`.
     - The checkbox remains open until the behavior passes on the exact
-      integrated candidate after P01 and P02.
+      final integrated candidate.
 
 11. [ ] **Back/Menu navigation from Now Playing — branch passed and merged;
     final integrated regression open**
     - Short press returns directly to the Rockbox root.
     - Long press deliberately returns to the previous browsing context.
-    - P04 confirms the inherited mappings with an `8/8` deterministic validator
+    - P03 confirms the inherited mappings with an `8/8` deterministic validator
       and accepted prior physical evidence. The evidence-only branch is merged
       into local `main`; the checkbox remains open for the exact final candidate.
 

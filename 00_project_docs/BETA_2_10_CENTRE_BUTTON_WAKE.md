@@ -1,4 +1,4 @@
-# Beta v1.2.0 P03 / Original Gate 10: Centre-Button Screen Wake
+# Beta v1.2.0 P02 / Original Gate 10: Centre-Button Screen Wake
 
 Date: 2026-08-21
 
@@ -7,7 +7,7 @@ open**
 
 ## Assignment
 
-- Priority: `P03`
+- Current priority: `P02`
 - Original gate: `10`
 - Branch: `beta2/10-centre-button-wake`
 - Worktree:
@@ -19,6 +19,9 @@ open**
 The evidence-only branch was merged into local `main` at merge commit `d9595da`.
 It adds no runtime delta. The inherited behavior must still be preserved and
 rechecked on the final integrated candidate.
+
+Historical entries below retain the former `P03` label and worktree directory;
+the execution-order table is authoritative for the current `P02` label.
 
 ## Acceptance contract
 
@@ -39,8 +42,8 @@ On 2026-08-21, the project owner approved P03 as ready for integration. This
 approval rests on the absence of a new runtime delta, the dedicated `12/12`
 offline source-contract result, and the complete V98 physical behavior.
 
-This is not a `Final pass`. The integration owner must preserve the P03
-implementation when incorporating P01 and P02, rebuild the exact candidate, and
+This is not a `Final pass`. The integration owner must preserve the wake
+implementation in the final integrated candidate, rebuild that exact candidate, and
 run the short physical regression below before closing the checkbox.
 
 ## Source audit
@@ -89,7 +92,7 @@ audio-control operations, and physical-evidence marker strings.
 
 ## Required final integrated physical regression
 
-After P01 and P02 are accepted and integrated:
+On the final integrated candidate:
 
 1. Rebuild P03 from that exact accepted baseline and rerun this validator plus
    all affected package and guarded-writer validators.
