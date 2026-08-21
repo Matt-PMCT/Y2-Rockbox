@@ -10,7 +10,7 @@ Branch: `beta2/11-now-playing-navigation`
 
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P04-now-playing-navigation`
 
-Status: **FOCUSED PASS — PROVISIONAL, READY FOR INTEGRATION AFTER P01–P03**
+Status: **READY FOR INTEGRATION — PROVISIONAL FOCUSED PASS AFTER P01–P03**
 
 ## Acceptance contract
 

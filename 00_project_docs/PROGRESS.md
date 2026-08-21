@@ -2,10 +2,10 @@
 
 Newest updates go at the top of this file.
 
-# 2026-08-21 - P04 Now Playing Navigation Provisional Pass
+# 2026-08-21 - P04 Now Playing Navigation Ready For Integration
 
-Status: focused pass; provisional and ready for integration after P01-P03; no
-device access during this P04 session
+Status: ready for integration after P01-P03; provisional focused pass; no device
+access during this P04 session
 
 - Audited the P04 parent baseline `0f9e712` and Rockbox submodule baseline
   `b5ceaa2`. The required short Back/Menu to root and long Back to previous
