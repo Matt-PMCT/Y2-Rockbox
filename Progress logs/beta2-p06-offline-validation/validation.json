@@ -2,7 +2,7 @@
   "priority": "P06",
   "original_gate": 13,
   "branch": "beta2/13-boot-settings-route-persistence",
-  "base_commit": "0f9e71264acdceb9115327ec54da5974f1afd2c4",
+  "base_commit": "198f5edfd85b92b17ab70f09c0fba3f4cebfbe64",
   "rockbox_commit": "b5ceaa250ce987808b0026d96bcfbd8919d04f37",
   "status": "provisional-offline-pass-awaiting-earlier-priorities-and-physical-test",
   "passed": 11,

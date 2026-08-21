@@ -2,7 +2,7 @@
 
 Newest updates go at the top of this file.
 
-# 2026-08-21 — P06 provisional build started; container compile paused
+# 2026-08-21 — P06 provisional V99-baseline package reproduced offline
 
 - Staged the accepted V88 package and Android debug signing key only inside the
   isolated P06 worktree. Their SHA-256 values match the canonical locked values
@@ -14,14 +14,15 @@ Newest updates go at the top of this file.
   is `59F0B0B7C85EF2C1FC40AF58501CCD6195611F579EA1349A4E39316F29018E0E`;
   only normal slots 0 and 38 changed, while charging/error slots 1–37 remained
   exact.
-- Android compilation is paused before APK creation because the managed sandbox
-  cannot access Docker Desktop's Unix socket. The pinned legacy container is
-  required; no substitute compiler and no other worktree's generated V99
-  artifact were used.
-- Resume in this P06 worktree with
-  `bash 00_tools/run_y2_v93_container.sh build-v99-binaries`, then build and
-  validate the full package. There is currently no P06 test package or artifact
-  SHA-256, and no device action occurred.
+- Retried in the pinned legacy container and completed two clean builds. Both
+  reproduced APK `C41C8AD...CF7A36B`, system image `F3D8200A...571CA2D`, and
+  the `362342141`-byte full package `259CFE66...9EB81` exactly.
+- The second package passes runtime/package `9/9`, guarded-writer binding `7/7`,
+  execution wrapper/launcher `7/7`, and the focused P06 source/behavior gate
+  `11/11`. Physical execution did not start and no device was accessed.
+- This package remains a provisional V99-baseline build. It is not eligible for
+  P06 physical acceptance until P01–P05 are accepted/integrated and the exact
+  integrated candidate is rebuilt and hash-bound.
 
 # 2026-08-21 — Beta v1.2.0 P06 provisional offline gate passes
 

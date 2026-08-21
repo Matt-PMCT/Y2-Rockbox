@@ -100,7 +100,7 @@ Coverage:
 The validator created no firmware package, accessed no device, and performed no
 flash, erase, format, reset, fastboot command, or other physical action.
 
-## Provisional build start
+## Provisional build result
 
 The isolated P06 build was started on 2026-08-21. Build inputs were staged only
 inside this worktree and verified before use:
@@ -125,30 +125,47 @@ changed slots: 0,38
 preserved slots: 1–37
 ```
 
-The Android compilation stage is paused before APK creation because the managed
-execution sandbox cannot connect to Docker Desktop's Unix socket. The pinned
-`y2-legacy-android:20260804` container is mandatory for Java 8, Android API 19,
-build-tools 19.1.0, NDK r10e, and the Linux x86-64 toolchain. No substitute
-compiler or another worktree's V99 output was used.
+The retry completed in the pinned `y2-legacy-android:20260804` container with
+Java 8, Android API 19, build-tools 19.1.0, NDK r10e, and the Linux x86-64
+toolchain. No substitute compiler or another worktree's generated output was
+used. Two clean builds reproduced the same APK, system image, and full package:
 
-Resume from this exact worktree in a host terminal with Docker access:
+```text
+Rockbox APK:
+build-intermediates/rockbox-android-y2-v99-runtime-completion/rockbox-y2-v99-runtime-completion.apk
+SHA-256: C41C8ADAC17BB75AA0718EE0F4EC5A96F120FBEECF30A5E7FC2D97A66CF7A36B
 
-```sh
-bash 00_tools/run_y2_v93_container.sh build-v99-binaries
+system image:
+build-intermediates/y2-rockbox-system-prototype-v99-runtime-completion/system.img
+SHA-256: F3D8200ABF4F4254AF05AD06F5D26FB593F795FEB76296FB9BB631953571CA2D
+
+full provisional firmware package:
+build-intermediates/y2-v99-runtime-completion-innioasis-full.zip
+bytes: 362342141
+SHA-256: 259CFE66B178B90C405BF2408C4CEC92A90BDE8C6014E66E39139E27BE59EB81
 ```
 
-After that succeeds, build and validate the package before considering any
-physical step:
+The full package changes only `boot.img`, `recovery.img`, `logo.bin`, and
+`system.img` from accepted V88. `lk.bin` remains byte-identical to V88.
 
-```sh
-python3 00_tools/build_y2_v99_runtime_completion_full.py
-python3 00_tools/validate_y2_v99_runtime_completion.py
-python3 00_tools/validate_beta2_p06_boot_settings_route_persistence.py
+Offline validation passed on the second build:
+
+```text
+V99 runtime/package:        9/9
+V99 guarded-writer binding: 7/7
+V99 execution wrapper:      7/7
+P06 focused source/behavior: 11/11
 ```
 
-Current build boundary: baseline and branding inputs ready; APK, P06 system
-image, full firmware package, guarded-writer binding, and physical package hash
-do not yet exist.
+All writer and launcher checks ran in offline mode. Physical execution did not
+start and no device was accessed. The P06-focused validator continues to report
+`artifact_built: false` by design because it validates source and simulated
+behavior only; the separately built package and V99 gates above provide the
+artifact evidence.
+
+This is a reproducible **provisional V99-baseline package**, not the integrated
+P06 acceptance candidate. It must not be flashed or used to close P06 before
+P01-P05 acceptance/integration and a fresh hash-bound rebuild.
 
 ## Retained focused physical evidence
 
