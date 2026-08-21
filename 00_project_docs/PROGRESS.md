@@ -2,6 +2,24 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — P09 User-Data Preservation Physical Gate Passed
+
+Status: Passed; ready for integration
+
+- Installed the exact `c292903f...e0e` integrated candidate through the guarded
+  writer; all 12 write targets and their readbacks passed.
+- Immutable evidence hashes are `3d2f3d2e...d761a` before and
+  `fa348f69...c0ce6` after. The comparison passed all five categories across
+  2,998 files with no missing, changed, or added file.
+- After safe eject and a complete cold boot, MacClassic-Dark remained selected,
+  the database played a known SD-card track without rebuild, the saved `0 ms`
+  wheel setting remained silent, all seven installed themes remained, and
+  iClassic-MOD loaded before MacClassic-Dark was restored cleanly.
+- The observed delayed haptic/animation, interrupted animation, and long black
+  boot gap are recorded for P13 and do not change the P09 result.
+- P09 is ready to merge. P16 retains the requirement to repeat the immutable
+  preservation boundary around the final release installation.
+
 # 2026-08-21 — P09 Integrated Preservation Candidate Ready for Test
 
 Status: Ready for physical test; immutable before snapshot required before flash

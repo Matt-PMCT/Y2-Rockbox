@@ -2,8 +2,8 @@
 
 Date: 2026-08-21
 
-Status: **Ready for physical test — deterministic integrated candidate and
-offline evidence pass; before/update/after preservation proof remains open**
+Status: **Passed — deterministic before/update/after proof and cold-boot
+physical acceptance complete; ready for integration**
 
 Branch: `beta2/09-user-data-config-preservation`
 
@@ -244,6 +244,44 @@ snapshot/compare boundary around the final Beta v1.2.0 installation if later
 integrated work can touch the system image, Rockbox application, resource
 extraction, storage routing, package scatter, or guarded writer.
 
+## Physical result
+
+P09 passed on 2026-08-21 using the exact candidate package
+`y2-v99-runtime-completion-innioasis-full.zip`, SHA-256
+`c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e`.
+The guarded writer verified all 12 targets and completed without a partition,
+protected-range, readback, or boot failure.
+
+The immutable evidence was retained locally under
+`Progress logs/p09-user-data-preservation/`:
+
+- `before.json`: SHA-256
+  `3d2f3d2e3a264a62bde37a1cb3996618f0998850b4928b95f94d69f39a3d761a`;
+- `after.json`: SHA-256
+  `fa348f69ebd17400f43a8f6d3cdf024ad0044c8bfe1f9ae0b93604e7dd5c0ce6`;
+- before/after file count: `2998` / `2998`;
+- missing, changed, and added files: `0`, `0`, and `0`; and
+- `music`, `database`, `settings`, `selected-theme`, and `theme-assets` all
+  reported `preserved: true`.
+
+After both volumes were safely ejected, Rockbox restored cleanly with the cable
+connected and remained responsive after unplug. A complete cold boot retained
+`MacClassic-Dark`; the existing database played a known SD-card track without
+rebuild or reinitialisation; the saved non-default `0 ms` wheel setting remained
+selected and produced no vibration; and all seven installed themes remained:
+`iClassic`, `iClassic-MOD`, `MacClassic`, `MacClassic-Dark`, `OneBitMono`,
+`PodOne`, and `SNAZZ3`. `iClassic-MOD` loaded without missing assets or errors,
+and restoring `MacClassic-Dark` completed cleanly.
+
+The only populated music volume was the SD card; the immutable comparison
+proved all music files on both declared volumes, including the empty internal
+music set.
+
+Non-P09 observation for P13: this cold boot lit the display, waited about three
+seconds before haptic/animation feedback, stopped the animation, and showed a
+long black interval before Rockbox root. This does not affect P09's preservation
+result and remains owned by the boot-sequence gate.
+
 ## Current handoff
 
 - Priority/original gate: P09 / Gate 09.
@@ -259,9 +297,8 @@ extraction, storage routing, package scatter, or guarded writer.
 - Artifact: exact P09 physical-test candidate
   `build-intermediates/y2-v99-runtime-completion-innioasis-full.zip`, SHA-256
   `c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e`.
-- Physical result: not tested; no device access occurred.
-- Remaining work: prepare the required on-device state, create and hash the
-  immutable before snapshot, install only the hash-locked candidate, compare
-  immediately afterward, and complete the cold-boot functional checks.
-- Integration status: **Ready for physical test**; P09 remains open until the
-  before/update/after evidence and functional observations pass.
+- Physical result: **Passed**; the immutable comparison and cold-boot checks are
+  recorded above.
+- Remaining work: integrate the passed branch into `main`. P16 must repeat the
+  same preservation boundary around the final Beta v1.2.0 installation.
+- Integration status: **Ready for integration**.
