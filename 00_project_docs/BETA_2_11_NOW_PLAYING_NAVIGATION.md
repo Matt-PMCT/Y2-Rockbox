@@ -2,7 +2,7 @@
 
 Date: 2026-08-21
 
-Priority: `P04`
+Current priority: `P03`
 
 Original gate: `11`
 
@@ -15,6 +15,9 @@ Status: **PASSED AND MERGED INTO LOCAL MAIN — FINAL INTEGRATED REGRESSION OPEN
 The evidence-only branch was merged into local `main` at merge commit `575b76f`.
 It adds no runtime delta. The inherited behavior must still be preserved and
 rechecked on the final integrated candidate.
+
+Historical entries below retain the former `P04` label and worktree directory;
+the execution-order table is authoritative for the current `P03` label.
 
 ## Acceptance contract
 

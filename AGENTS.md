@@ -17,6 +17,11 @@ Do not infer acceptance from a branch name, old checked box, artifact filename,
 or successful offline build. The execution-order document defines current
 priority and status.
 
+Priority labels may be reassigned as work is reordered. Branch names, existing
+worktree directory names, and historical progress entries keep their original
+identifiers; always use the current label in the execution-order table for new
+handoffs, builds, and status reports.
+
 ## One agent, one branch, one worktree
 
 Every writing agent must have its own Git worktree and its own branch. Opening
@@ -53,7 +58,7 @@ repo='/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox'
 worktrees='/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees'
 mkdir -p "$worktrees"
 git -C "$repo" worktree add \
-  "$worktrees/P03-centre-button-wake" \
+  "$worktrees/P02-centre-button-wake" \
   beta2/10-centre-button-wake
 ```
 
