@@ -47,6 +47,11 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 !00_tools/check_y2_upstreams.py
 !00_tools/install_y2_upstream_check.sh
 !00_tools/run_y2_v93_container.sh
+!00_tools/build_y2_beta2_overlay_v1.py
+!00_tools/validate_y2_beta2_overlay_v1.py
+!00_tools/build_y2_beta2_overlay_v1_writer_support.py
+!00_tools/validate_y2_beta2_overlay_v1_writer_support.py
+!00_tools/run_y2_beta2_overlay_v1_guarded_writer_offline.py
 !00_tools/docker/
 !00_tools/docker/**
 !00_tools/build_y2_simulator_wsl.sh
@@ -134,6 +139,12 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 !00_tools/build_y2_rockbox_v88_system.sh
 !00_tools/build_y2_v88_innioasis_updater_full.py
 !00_tools/validate_y2_v88_route_readback_repair.py
+!00_tools/build_y2_beta_v0_1_0_guide.py
+!00_tools/assemble_y2_beta_v0_1_0_release.py
+!00_tools/build_rockbox_y2_v89_usb_display_restore_wsl.sh
+!00_tools/build_y2_rockbox_v89_system.sh
+!00_tools/build_y2_v89_innioasis_updater_full.py
+!00_tools/validate_y2_v89_usb_display_restore.py
 !00_tools/prepare_y2_v91_local_baselines.sh
 !00_tools/build_rockbox_y2_v91_runtime_fixes_wsl.sh
 !00_tools/build_y2_rockbox_v91_system.sh
@@ -177,6 +188,13 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 !00_tools/run_y2_v99_guarded_writer_offline.py
 !00_tools/validate_y2_v99_guarded_writer.py
 !00_tools/validate_y2_v99_execution_wrapper.py
+!00_tools/y2_beta2_boot_v2_lk_patch.S
+!00_tools/build_y2_beta2_boot_feedback_v2.py
+!00_tools/validate_y2_beta2_boot_feedback_v2.py
+!00_tools/build_y2_beta2_boot_v2_writer_support.py
+!00_tools/run_y2_beta2_boot_v2_guarded_writer_offline.py
+!00_tools/validate_y2_beta2_boot_v2_writer_support.py
+!00_tools/validate_y2_beta2_now_playing_navigation.py
 13_external_tools/
 hwparam.json
 
