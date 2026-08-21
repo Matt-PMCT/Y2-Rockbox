@@ -2,9 +2,12 @@
 
 Date: 2026-08-21
 
-Priority: **P05**  
-Original gate: **12**  
-Branch: `beta2/12-volume-long-press-skip`  
+Priority: **P05**
+
+Original gate: **12**
+
+Branch: `beta2/12-volume-long-press-skip`
+
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P05-volume-long-press-skip`
 
 Status: **Open — provisional focused implementation; integrated build and
