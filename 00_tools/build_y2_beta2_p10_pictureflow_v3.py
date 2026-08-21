@@ -28,6 +28,7 @@ REPORT = WORK / f"{STEM}-build.json"
 ZIP_TIMESTAMP = (2026, 8, 21, 12, 0, 0)
 FS_TIMESTAMP = "1787306400"
 ACCEPTED_MAIN = "fed352f5a92ae01df98d900242ae5aa2bde1666c"
+ACCEPTED_IMPLEMENTATION = "66175e47de63d2ed047629e3ddc92976bb17a1eb"
 ACCEPTED_SUBMODULE = "fc7e0796b52a850b0672b15185dfed9980375c85"
 FIRMWARE_FILES = (
     "EBR1", "EBR2", "MBR", "MT6582_Android_scatter.txt", "boot.img",
@@ -159,7 +160,7 @@ def build_system(base_sparse: bytes) -> dict[str, object]:
 def main() -> None:
     lock = json.loads(BASELINE_LOCK.read_text(encoding="utf-8"))
     if (lock["package"]["sha256"].upper() != BASE_SHA256
-            or lock["implementation_commit"] != ACCEPTED_MAIN
+            or lock["implementation_commit"] != ACCEPTED_IMPLEMENTATION
             or lock["rockbox_android_submodule_commit"] != ACCEPTED_SUBMODULE):
         raise RuntimeError("accepted baseline lock drifted")
     if not BASE.is_file() or sha256(BASE) != BASE_SHA256:
