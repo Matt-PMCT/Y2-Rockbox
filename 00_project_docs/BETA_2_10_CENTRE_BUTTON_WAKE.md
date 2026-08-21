@@ -2,8 +2,8 @@
 
 Date: 2026-08-21
 
-Status: **Open — inherited implementation passes its dedicated offline source
-contract; focused hardware qualification remains required**
+Status: **Provisional pass — project-owner approved for integration; final
+integrated physical regression remains open**
 
 ## Assignment
 
@@ -29,7 +29,19 @@ A short Centre press while the display is asleep must:
 3. not activate, enter, pause, or otherwise select the highlighted item; and
 4. leave playing audio uninterrupted.
 
-The release gate remains open until these behaviors pass on physical hardware.
+The inherited implementation and historical physical evidence are accepted as
+a provisional pass. The release-blocking checkbox remains open until these
+behaviors pass on the exact integrated candidate.
+
+## Provisional approval
+
+On 2026-08-21, the project owner approved P03 as a provisional pass safe to
+merge. This approval rests on the absence of a new runtime delta, the dedicated
+`12/12` offline source-contract result, and the complete V98 physical behavior.
+
+This is not a `Final pass`. The integration owner must preserve the P03
+implementation when incorporating P01 and P02, rebuild the exact candidate, and
+run the short physical regression below before closing the checkbox.
 
 ## Source audit
 
@@ -50,14 +62,14 @@ implementation is already inherited:
 The wake path contains no playback, media-button, PCM, audio-manager, or service
 stop action. Its only runtime effect is Rockbox task ownership.
 
-## Historical evidence boundary
+## Accepted provisional evidence
 
-V98 is supporting evidence, not current P03 acceptance. On that older physical
-image, audio continued through power-button sleep and one short Centre press
-returned directly to Now Playing in just under one second without visible
-navigation or select-through. The authoritative execution-order record still
-classifies P03 as open, so that result is not promoted to a focused or final
-pass here.
+On the physical V98 image, audio continued through power-button sleep and one
+short Centre press returned directly to Now Playing in just under one second
+without visible navigation or select-through. The project owner accepts this
+result, together with the no-runtime-delta audit, as the evidence for the P03
+provisional pass. It is not promoted to a final pass on a later integrated
+candidate.
 
 ## Offline validation
 
@@ -75,7 +87,7 @@ route guard, both `WAKE_DROPPED` keylayouts and their packaged-image readback
 checks, orphan-release ordering, ordinary awake Centre behavior, absence of
 audio-control operations, and physical-evidence marker strings.
 
-## Required focused physical test
+## Required final integrated physical regression
 
 After P01 and P02 are accepted and integrated:
 
