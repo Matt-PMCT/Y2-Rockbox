@@ -1,0 +1,177 @@
+build=y2-beta2-bluetooth-stock-v7-clean-presentation-handoff
+route=stock
+readiness=proven
+readiness_attempts=42
+environment_repaired=1
+effective_BOOTCLASSPATH=/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar
+route_owner=root init_shell bootstrap plus Y2RouteShieldService
+command=am start -W -n org.rockbox/.Y2FirmwareHomeActivity --es physical_route settings --es route stock
+ready_date=Sat Jan  1 00:00:01 GMT 2022
+ready_uptime=57.66 146.24
+dispatch_phase=root-exclusive-home-gate total_attempt=0 wrapper_result=0 has_expected_activity=1 has_error=0 date=Sat Jan  1 00:00:02 GMT 2022 uptime=58.62 146.45
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { cmp=org.rockbox/.Y2FirmwareHomeActivity (has extras) }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: org.rockbox/.Y2FirmwareHomeActivity
+ThisTime: 0
+TotalTime: 0
+Complete
+dispatch=success
+successful_phase=root-exclusive-home-gate
+successful_total_attempt=0
+success_date=Sat Jan  1 00:00:02 GMT 2022
+success_uptime=58.64 146.45
+dispatch_signal=/data/local/tmp/Y2_V81_DEBUG/route-dispatched-f8af7b82-d9e5-4df6-be62-cb06b691413d-stock.txt
+inline_takeover_log=/data/local/tmp/Y2_V81_DEBUG/inline-takeover-f8af7b82-d9e5-4df6-be62-cb06b691413d-stock.txt
+stock_handoff_attempt=0 wrapper_result=0 error=0 date=Sat Jan  1 00:00:10 GMT 2022 uptime=66.43 160.97
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { flg=0x4000000 cmp=com.innioasis.y2/com.innioasis.y1.activity.MainActivity }
+Status: ok
+Activity: com.innioasis.y2/com.innioasis.y1.activity.SplashActivity
+ThisTime: 2753
+TotalTime: 6802
+Complete
+--- foreground after explicit Stock start ---
+    mResumedActivity: ActivityRecord{42948bd8 u0 com.innioasis.y2/com.innioasis.y1.activity.SplashActivity t2}
+  mFocusedActivity: ActivityRecord{42948bd8 u0 com.innioasis.y2/com.innioasis.y1.activity.SplashActivity t2}
+  mCurrentFocus=Window{4258e188 u0 com.innioasis.y2/com.innioasis.y1.activity.SplashActivity}
+  mFocusedApp=AppWindowToken{42a80600 token=Token{42886ce0 ActivityRecord{42948bd8 u0 com.innioasis.y2/com.innioasis.y1.activity.SplashActivity t2}}}
+stock_handoff_attempt=1 wrapper_result=0 error=0 date=Sat Jan  1 00:00:12 GMT 2022 uptime=68.88 162.41
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { flg=0x4000000 cmp=com.innioasis.y2/com.innioasis.y1.activity.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity
+ThisTime: 68080
+TotalTime: 68080
+Complete
+--- foreground after explicit Stock start ---
+    mResumedActivity: ActivityRecord{422df310 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mFocusedActivity: ActivityRecord{422df310 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mCurrentFocus=Window{423aa5b0 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity}
+  mFocusedApp=AppWindowToken{426092b0 token=Token{42550cd0 ActivityRecord{422df310 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}}}
+stock_handoff_attempt=2 wrapper_result=0 error=0 date=Sat Jan  1 00:00:14 GMT 2022 uptime=71.03 166.55
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { flg=0x4000000 cmp=com.innioasis.y2/com.innioasis.y1.activity.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity
+ThisTime: 295
+TotalTime: 295
+Complete
+--- foreground after explicit Stock start ---
+    mResumedActivity: ActivityRecord{42795128 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mFocusedActivity: ActivityRecord{42795128 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mCurrentFocus=Window{42ac0400 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity}
+  mFocusedApp=AppWindowToken{42746b98 token=Token{42788d78 ActivityRecord{42795128 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}}}
+stock_handoff_attempt=3 wrapper_result=0 error=0 date=Sat Jan  1 00:00:17 GMT 2022 uptime=73.25 169.92
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { flg=0x4000000 cmp=com.innioasis.y2/com.innioasis.y1.activity.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: com.innioasis.y2/com.innioasis.y1.activity.MainActivity
+ThisTime: 72600
+TotalTime: 72600
+Complete
+--- foreground after explicit Stock start ---
+    mResumedActivity: ActivityRecord{426970c0 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mFocusedActivity: ActivityRecord{426970c0 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mCurrentFocus=Window{42b9d528 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity}
+  mFocusedApp=AppWindowToken{427756c8 token=Token{4256fff0 ActivityRecord{426970c0 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}}}
+stock_handoff_attempt=4 wrapper_result=0 error=0 date=Sat Jan  1 00:00:19 GMT 2022 uptime=75.62 173.37
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { flg=0x4000000 cmp=com.innioasis.y2/com.innioasis.y1.activity.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: com.innioasis.y2/com.innioasis.y1.activity.MainActivity
+ThisTime: 74889
+TotalTime: 74889
+Complete
+--- foreground after explicit Stock start ---
+    mResumedActivity: ActivityRecord{422d9d30 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mFocusedActivity: ActivityRecord{422d9d30 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mCurrentFocus=Window{422b2330 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity}
+  mFocusedApp=AppWindowToken{42bc2f88 token=Token{42b1d078 ActivityRecord{422d9d30 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}}}
+stock_handoff_attempt=5 wrapper_result=0 error=0 date=Sat Jan  1 00:00:21 GMT 2022 uptime=77.91 176.82
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { flg=0x4000000 cmp=com.innioasis.y2/com.innioasis.y1.activity.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: com.innioasis.y2/com.innioasis.y1.activity.MainActivity
+ThisTime: 77185
+TotalTime: 77185
+Complete
+--- foreground after explicit Stock start ---
+    mResumedActivity: ActivityRecord{423556a8 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mFocusedActivity: ActivityRecord{423556a8 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mCurrentFocus=Window{423bc350 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity}
+  mFocusedApp=AppWindowToken{429ea750 token=Token{4263ab98 ActivityRecord{423556a8 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}}}
+stock_handoff_attempt=6 wrapper_result=0 error=0 date=Sat Jan  1 00:00:24 GMT 2022 uptime=80.19 180.24
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { flg=0x4000000 cmp=com.innioasis.y2/com.innioasis.y1.activity.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: com.innioasis.y2/com.innioasis.y1.activity.MainActivity
+ThisTime: 79486
+TotalTime: 79486
+Complete
+--- foreground after explicit Stock start ---
+    mResumedActivity: ActivityRecord{4236fde0 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mFocusedActivity: ActivityRecord{4236fde0 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mCurrentFocus=Window{423f6068 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity}
+  mFocusedApp=AppWindowToken{427f0830 token=Token{42537a98 ActivityRecord{4236fde0 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}}}
+stock_handoff_attempt=7 wrapper_result=0 error=0 date=Sat Jan  1 00:00:26 GMT 2022 uptime=82.52 183.75
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { flg=0x4000000 cmp=com.innioasis.y2/com.innioasis.y1.activity.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: com.innioasis.y2/com.innioasis.y1.activity.MainActivity
+ThisTime: 81814
+TotalTime: 81814
+Complete
+--- foreground after explicit Stock start ---
+    mResumedActivity: ActivityRecord{424685b8 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mFocusedActivity: ActivityRecord{424685b8 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mCurrentFocus=Window{42494420 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity}
+  mFocusedApp=AppWindowToken{42ba9a20 token=Token{42ad9748 ActivityRecord{424685b8 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}}}
+stock_handoff_attempt=8 wrapper_result=0 error=0 date=Sat Jan  1 00:00:28 GMT 2022 uptime=84.82 187.21
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { flg=0x4000000 cmp=com.innioasis.y2/com.innioasis.y1.activity.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: com.innioasis.y2/com.innioasis.y1.activity.MainActivity
+ThisTime: 84108
+TotalTime: 84108
+Complete
+--- foreground after explicit Stock start ---
+    mResumedActivity: ActivityRecord{42537b98 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mFocusedActivity: ActivityRecord{42537b98 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mCurrentFocus=Window{424afa10 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity}
+  mFocusedApp=AppWindowToken{429ebf80 token=Token{423a69f0 ActivityRecord{42537b98 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}}}
+stock_handoff_attempt=9 wrapper_result=0 error=0 date=Sat Jan  1 00:00:31 GMT 2022 uptime=87.10 190.59
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { flg=0x4000000 cmp=com.innioasis.y2/com.innioasis.y1.activity.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: com.innioasis.y2/com.innioasis.y1.activity.MainActivity
+ThisTime: 86386
+TotalTime: 86386
+Complete
+--- foreground after explicit Stock start ---
+    mResumedActivity: ActivityRecord{425d55f8 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mFocusedActivity: ActivityRecord{425d55f8 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}
+  mCurrentFocus=Window{4258a4e0 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity}
+  mFocusedApp=AppWindowToken{427e72e8 token=Token{4237cbc0 ActivityRecord{425d55f8 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}}}
+stock_handoff=failed attempts=10 action=retain-diagnostics

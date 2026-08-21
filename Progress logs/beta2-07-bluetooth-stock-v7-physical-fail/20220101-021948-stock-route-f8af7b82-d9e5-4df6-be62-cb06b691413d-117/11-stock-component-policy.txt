@@ -1,0 +1,51 @@
+build=y2-beta2-bluetooth-stock-v7-clean-presentation-handoff
+route=stock
+policy=exclusive-router-home-plus-route-controlled-stock-activity-gate
+readiness_attempt=16
+date=Sat Jan  1 02:20:06 GMT 2022
+uptime=22.22 33.15
+--- apply only the components required by the selected route ---
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Component {org.rockbox/org.rockbox.Y2FirmwareHomeActivity} new state: enabled
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Component {org.rockbox/org.rockbox.Y2FirmwareRouteReceiver} new state: enabled
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Component {org.rockbox/org.rockbox.Y2StorageReceiver} new state: enabled
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Component {org.rockbox/org.rockbox.Helper.MediaButtonReceiver$MediaReceiver} new state: enabled
+--- selected Stock route: restore complete Stock HOME ---
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Component {com.innioasis.y2/com.innioasis.y1.receiver.BootCompletedReceiver} new state: enabled
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Component {com.innioasis.y2/com.innioasis.y1.receiver.SDReceiver} new state: enabled
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Component {com.innioasis.y2/com.innioasis.y1.ui.receiver.PlayControllerReceiver} new state: enabled
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Component {com.innioasis.y2/com.innioasis.y1.activity.SplashActivity} new state: enabled
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Component {com.innioasis.y2/com.innioasis.y1.activity.MainActivity} new state: enabled
+--- exact router and Stock component state ---
+        425036b8 org.rockbox/.Y2FirmwareHomeActivity filter 4236d4a0
+      enabledComponents:
+      org.rockbox.Y2FirmwareHomeActivity
+        423bf9c0 com.innioasis.y2/com.innioasis.y1.activity.SplashActivity filter 423c0558
+        423c4c20 com.innioasis.y2/com.innioasis.y1.activity.MainActivity filter 423c87b8
+        423df990 com.innioasis.y2/com.innioasis.y1.receiver.SDReceiver filter 423dfaa0
+        42613e60 com.innioasis.y2/com.innioasis.y1.receiver.BootCompletedReceiver filter 42619e88
+        4233fb00 com.innioasis.y2/com.innioasis.y1.ui.receiver.PlayControllerReceiver filter 42b59720
+        42613e60 com.innioasis.y2/com.innioasis.y1.receiver.BootCompletedReceiver filter 42619e88
+      enabledComponents:
+      com.innioasis.y1.receiver.BootCompletedReceiver
+      com.innioasis.y1.receiver.SDReceiver
+      com.innioasis.y1.activity.MainActivity
+      com.innioasis.y1.activity.SplashActivity
+      com.innioasis.y1.ui.receiver.PlayControllerReceiver
