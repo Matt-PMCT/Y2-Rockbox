@@ -2,6 +2,28 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — Beta v1.2.0 P06 provisional offline gate passes
+
+- Started the isolated `beta2/13-boot-settings-route-persistence` branch from
+  V99 snapshot `0f9e712`; P01–P05 are not integrated, so all P06 results remain
+  provisional.
+- Source review found no production-code defect. The current UI keeps only the
+  Rockbox/Stock normal default editable, derives Volume Up as the alternate
+  player, fixes Volume Down to Boot Settings, and preserves V88 LK for the
+  both-volume fastboot safety route.
+- Added a focused source/behavior validator. It passes `11/11`, including both
+  saved maps, a repeated unchanged Rockbox save, boot-bound readiness, atomic
+  mode-`0600` persistence, acknowledgement-before-reboot, invalid/stale request
+  rejection, V88 echo-only early readback, and fixed-route lineage.
+- Reports are in `Progress logs/beta2-p06-offline-validation/`. No firmware
+  artifact was built, no device was accessed, and no flash/write/fastboot
+  operation occurred.
+- P06 remains **Open**. After P01–P05 acceptance, the integration owner must
+  rebuild an exact integrated candidate, rerun offline and guarded-writer
+  checks, record its hash, and complete the ordered restart/cold-boot route
+  matrix plus a non-modifying both-volume fastboot safety check.
+- Work record: `00_project_docs/BETA_2_13_BOOT_SETTINGS_ROUTE_PERSISTENCE.md`.
+
 # 2026-08-13 - Beta 2 Authoritative Checklist Established
 
 Status: Beta 2 release blocked pending completion of every non-deferred gate
