@@ -1,0 +1,22 @@
+build=y2-beta2-bluetooth-stock-v6-explicit-stock-handoff
+route=rockbox
+session=20220101-001634-rockbox-route-4e79d7af-4ced-4b85-8f4b-c8ac21414154-116
+boot_id=4e79d7af-4ced-4b85-8f4b-c8ac21414154
+dispatch_signal=/data/local/tmp/Y2_V81_DEBUG/route-dispatched-4e79d7af-4ced-4b85-8f4b-c8ac21414154-rockbox.txt
+target_package=org.rockbox
+target_class=RockboxActivity
+target_component=org.rockbox/.RockboxActivity
+stock_package=com.innioasis.y2
+policy=validated-current-boot-dispatch-plus-same-snapshot-target-proof
+started_date=Sat Jan  1 00:16:54 GMT 2022
+started_uptime=23.94 32.74
+build=y2-beta2-bluetooth-stock-v6-explicit-stock-handoff date=Sat Jan  1 00:16:54 GMT 2022 uptime=24.04 32.78 inline=target-foreground-proved elapsed=0 action=preserve-stock-processes-for-home-idle-before-heavy-capture
+--- foreground proof ---
+    mResumedActivity: ActivityRecord{42170e18 u0 org.rockbox/.RockboxActivity t4}
+  mFocusedActivity: ActivityRecord{42170e18 u0 org.rockbox/.RockboxActivity t4}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{42171070 token=Token{4213e9a0 ActivityRecord{42170e18 u0 org.rockbox/.RockboxActivity t4}}}
+build=y2-beta2-bluetooth-stock-v6-explicit-stock-handoff date=Sat Jan  1 00:16:54 GMT 2022 uptime=24.09 32.81 inline=stock-processes-preserved-for-home-idle
+system 2197 184 536384 34812 ffffffff 418c26dc R com.innioasis.y2 
+inline=stock-process-preservation target_foreground=proved action=observe-only-no-kill
+build=y2-beta2-bluetooth-stock-v6-explicit-stock-handoff date=Sat Jan  1 00:16:54 GMT 2022 uptime=24.11 32.82 inline=target-foreground-proved action=observe-only-single-owner-coordinator

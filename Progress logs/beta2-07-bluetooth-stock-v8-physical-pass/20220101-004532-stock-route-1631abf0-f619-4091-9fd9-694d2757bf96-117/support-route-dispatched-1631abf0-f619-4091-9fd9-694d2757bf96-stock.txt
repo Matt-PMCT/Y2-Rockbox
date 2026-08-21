@@ -1,0 +1,9 @@
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup
+route=stock
+session=20220101-004532-stock-route-1631abf0-f619-4091-9fd9-694d2757bf96-117
+boot_id=1631abf0-f619-4091-9fd9-694d2757bf96
+dispatch_phase=root-exclusive-home-gate
+broadcast_output_validated=no
+root_bootstrap_validated=yes
+created_date=Sat Jan  1 00:00:01 GMT 2022
+created_uptime=57.97 146.10

@@ -147,7 +147,175 @@ Status: P03 inherited implementation passes a dedicated offline source contract
   source-contract result is `12/12` checks passed.
 - Added the active work record and exact final regression procedure in
   `00_project_docs/BETA_2_10_CENTRE_BUTTON_WAKE.md`.
+# 2026-08-21 — Bluetooth Stock V8 accepted in both boot orders
 
+- The exact V8 artifact was flashed and tested Stock-first, then rehashed,
+  flashed again, and tested Rockbox-first. Both writes completed at
+  `STEP:DONE`/`PROGRESS:100`; package SHA-256 remained
+  `98C09F61598C1E4D39009D28F0B3CFEE7FEC80CE6928A4A84AF1E59774A9504F`.
+- Stock's automatic media scan returned without a USB-storage cycle, and its
+  Music library populated. Stock freshly paired the JBL in the first order;
+  Rockbox freshly paired it after the second clean flash. The following UI in
+  each order inherited the shared Android bond and reconnected successfully.
+- Both UIs passed A2DP playback, Y2 play/pause and Next, disconnect pause,
+  reconnect, and resumed JBL playback. The Rockbox presentation regression
+  showed no persistent upper-right artifacts.
+- Four copied V8 SD sessions identify the exact build. Both Stock sessions used
+  one successful native Splash start and completed foreground isolation; both
+  Rockbox sessions completed hidden-Stock cleanup. All four quiesced without a
+  V7 relaunch loop or route failure. Beta v1.2.0 Bluetooth item 7 is complete.
+- A fresh-Rockbox-first `0 ms` wheel-vibration regression was independently
+  exposed during the reverse-order run. It remains owned by the wheel gate and
+  will be repaired from the integrated mainline; no wheel change is folded into
+  this accepted Bluetooth branch.
+
+# 2026-08-21 — Stock Bluetooth V7 SD root cause fixed in V8 candidate
+
+- V7 SD evidence proves its first Stock start succeeded into signed Splash and
+  first-run language selection. The script incorrectly demanded exact Main,
+  relaunched Main ten times over the legitimate language page, failed at uptime
+  88.13 seconds, and never created its Stock-quiesced marker. The presentation
+  guard consequently released through its 75-second fail-open at uptime 80.20
+  seconds, matching the delayed dim/black reveal.
+- Stock Files saw the SD music while Music stayed empty. Offline source confirms
+  first-use scanning starts from Stock Main; the repeated launches disrupted
+  that normal startup path. Stock launcher, Bluetooth, MediaProvider, Settings,
+  userdata, and accepted Rockbox Bluetooth remain exact, so payload mixing is
+  ruled out.
+- V8 starts signed Stock Splash once and passively accepts any signed Stock-owned
+  foreground Activity, including Splash, first-run language, scan UI and Main.
+  It never relaunches Main over a legitimate Stock page and retains V7's
+  Rockbox hidden-Stock cleanup.
+- Built `beta2-07-bluetooth-stock-v8-test.zip`, SHA-256
+  `98C09F61598C1E4D39009D28F0B3CFEE7FEC80CE6928A4A84AF1E59774A9504F`.
+  Focused validation passes 10/10, writer validation passes 9/9, repeat builds
+  are byte-identical, and the offline plan reports 12 writes, zero protected
+  overlaps, no whole-user erase, and no device access.
+
+# 2026-08-21 — Stock Bluetooth V7 closes the measured presentation gaps
+
+- V6 physically passed native Stock discovery, pairing, A2DP playback,
+  controls, disconnect pause, reconnect and resumed JBL playback. Its following
+  no-button Rockbox boot also reconnected the JBL and resumed A2DP playback.
+  The Bluetooth implementation itself is therefore preserved and functional.
+- Presentation still failed. Stock's native animation was released at uptime
+  58.40 seconds but Stock Main did not own foreground until 67.79 seconds. On
+  the Rockbox boot, a paired-device reconnect restarted `com.innioasis.y2`;
+  evidence found it alive after Rockbox foreground ownership. Its
+  `Y1Application` unconditionally starts vendor `StateBarService`, matching the
+  persistent upper-right residue. The prior clean boot had no Stock process.
+- V7 starts from exact V6 and changes only the route and guard scripts in boot
+  and recovery. It holds native animation until Stock Main is foreground and
+  isolated, and force-stops hidden Stock after Rockbox foreground ownership but
+  before Rockbox's first complete frame/root reveal. A failed cleanup stops the
+  handoff rather than exposing another dirty surface. The Volume-Up ready
+  haptic is moved to the same foreground/quiescence boundary.
+- Built `beta2-07-bluetooth-stock-v7-test.zip`, SHA-256
+  `1A66A8CD252F3D9997C411EA08991A19A74F8AB6C577530320492D88FA5BB0B8`.
+  Focused validation passes 10/10, writer validation passes 9/9, repeat builds
+  are byte-identical, and no device was accessed.
+
+# 2026-08-21 — Stock Bluetooth V6 repairs the proven foreground omission
+
+- V5 physical evidence proves the LK and route reconstruction worked:
+  `UNKNOWN BOOT` became physical Volume Up and selected the Stock route.
+  However, root brought `Y2FirmwareHomeActivity` forward and the app logged
+  `FirmwareRoute:stock route, no activity launched`. All later window samples
+  remained on that blank Rockbox HOME activity, exactly matching the black
+  screen and upper-right artifacts. Stock Main was never launched.
+- V6 starts again from exact Stock V3, which contains the physically accepted
+  Rockbox Bluetooth V2 payload and the Stock isolation that passed native
+  Bluetooth under normal boot. It retains V5's bounded `SW_REBOOT=3` marker
+  and adds only a conditional root handoff: after the router accepts the
+  reconstructed Volume-Up Stock route and blocks Rockbox, explicitly start the
+  signed Stock Main activity and prove it owns foreground.
+- Built `beta2-07-bluetooth-stock-v6-test.zip`, SHA-256
+  `D729B48953235E5BA1E248CDE8D32469059675418B575541AFCE7DDF232220A3`.
+  Repeat builds match; firmware checks pass 12/12, writer checks pass 9/9, and
+  both full offline preflights bind the exact artifact, plan 12 intended
+  writes, find zero protected overlaps, and report no device access.
+
+# 2026-08-21 — Stock Bluetooth V5 replaces rejected alarm marker
+
+- Stock V4 physically reached Android's power-off alarm screen because its
+  Volume-Up marker was MediaTek `ALARM_BOOT`. The normal power menu was
+  unavailable; one pinhole reset recovered the powered-off device cleanly. V4
+  is rejected and no Bluetooth test was attempted.
+- Stock V5 returns to the exact Stock V3 base and encodes Volume Up as
+  `SW_REBOOT=3`. MediaTek LK loads ordinary `boot.img` for that mode and emits
+  no factory/meta tag. The exact unchanged kernel reports this otherwise
+  unnamed mode through `/proc/boot_mode` as `UNKNOWN BOOT`, which the root route
+  script maps back to physical Volume Up before applying the saved route map.
+- Built `beta2-07-bluetooth-stock-v5-test.zip`, SHA-256
+  `20FC528CAA59F809B09410B16C054E59D0CB59B71D4C2289F3B683A6B79994BA`.
+  Only LK and one script in boot/recovery differ from V3; both kernels and all
+  Bluetooth, Stock, system, userdata, and remaining partition payloads are
+  exact. Repeat builds match; firmware checks pass 12/12, writer checks pass
+  9/9, and the complete offline writer preflight reports 12 intended writes,
+  zero protected overlaps, and no device access.
+
+# 2026-08-21 — Stock Bluetooth V4 removes the factory-boot variable
+
+- Stock V3 physically proved its Rockbox-runtime isolation, but JBL discovery
+  still failed when Stock was entered through Volume Up. A controlled route-map
+  swap then entered Stock through normal no-button boot on the exact same
+  installed image. The native page immediately found the JBL and TV; JBL
+  pairing, A2DP audio, Stock controls, disconnect pause, reconnect, and resumed
+  JBL playback all passed.
+- The controlled test isolates Volume Up's MediaTek `FACTORY_BOOT` environment
+  as the remaining cause. Stock V4 changes that LK input to `ALARM_BOOT`, which
+  loads normal boot without the factory/meta tag, while the route script maps
+  the resulting `/proc/boot_mode` indication back to physical Volume Up.
+- Built `beta2-07-bluetooth-stock-v4-test.zip`, SHA-256
+  `014CA7E2F6B462EF25BD8BA42C0BE6D6C60A9331A8843428E405C8649F530A00`.
+  Only LK and the route script inside boot/recovery differ from V3; the kernels,
+  system, Stock and Rockbox Bluetooth implementations, userdata, and all other
+  partitions remain exact. Repeat builds are byte-identical; firmware checks
+  pass 12/12, writer checks pass 9/9, and the complete offline writer preflight
+  plans 12 writes with zero protected overlaps and no device access.
+
+# 2026-08-20 — Stock Bluetooth V3 runtime-isolation candidate ready
+
+- Stock V2 physically failed native discovery: the actively discoverable JBL
+  Flip 6 did not appear during the first scan, Bluetooth off/on retry, or page
+  reopen. Its diagnostic storm was gone, so load reduction alone was not the
+  complete fix.
+- Exact image comparison also rules out userdata. The remaining meaningful
+  Stock-route difference is Rockbox's active route/storage/media receivers and
+  persistent route guard after Stock reaches foreground.
+- Stock V3 restores those Rockbox components at each boot, then on the Stock
+  route disables the three receivers, force-stops Rockbox, records an isolation
+  marker, and exits the route guard. The accepted root USB broker and all
+  non-Stock behavior remain intact.
+- Built `beta2-07-bluetooth-stock-v3-test.zip`, SHA-256
+  `D073603CD4730291BAB33B2F25A921F827DB7EF81BC546409A56D4F6CF989D18`.
+  Only two scripts inside boot and recovery differ from Stock V2; kernels and
+  every other partition are exact. Repeat build is byte-identical; firmware
+  checks pass `11/11`, writer checks pass `9/9`, and both preflights report no
+  device access. Physical testing remains.
+
+# 2026-08-20 — Stock Bluetooth V2 regression fix ready
+
+- Untouched official Stock 3.1.7 physically passed native JBL Flip 6 discovery,
+  pairing, A2DP playback, Stock play/pause and next, disconnect pause, automatic
+  reconnect, and resumed playback. The earlier manufacturer-defect conclusion
+  is rejected; the accepted integrated build has a runtime regression.
+- Failed integrated evidence shows Stock's hidden A2DP connect call was
+  accepted, then fell back to disconnected after about nine seconds while load
+  averages remained around 8.5–10.3. Two live log collectors, repeated system
+  snapshots/storage copies, and thousands of short-lived diagnostic helpers
+  continued after foreground readiness.
+- A binary audit proves the Bluetooth framework, APKs, signed Stock launcher,
+  native libraries, kernel, and firmware are exact official-Stock files.
+- Stock V2 retains the native Stock Bluetooth page and accepted Bluetooth V2
+  system image. It stops route diagnostics at foreground readiness and replaces
+  the duplicate early collector with a single marker. Only two scripts inside
+  boot and recovery change; both kernels and every other partition remain
+  exact.
+- Built `beta2-07-bluetooth-stock-v2-test.zip`, SHA-256
+  `83C9AFF38D545A84948A549BE5E1040CDBD07726E96E60CD570648F833C174F1`.
+  Repeat builds are byte-identical; firmware checks pass `12/12` and guarded-
+  writer checks pass `9/9` without device access. Physical testing remains.
 # 2026-08-19 — Beta v1.2.0 Bluetooth V2 physically accepted
 
 - The exact guarded V2 image completed with `STEP:DONE`, `PROGRESS:100`,
@@ -7502,3 +7670,59 @@ Important flashing constraint:
 
 - Flash V33 as `BOOTIMG` only using `Download Only`.
 - Do not use `Format All`, and do not select preloader, LK, system, userdata, or any other partition.
+# 2026-08-19 — Bluetooth item 7 reopened for Stock UI
+
+- Expanded physical testing found that accepted Bluetooth V2 passes through
+  Rockbox/Android Settings but fails through Stock's private Bluetooth screen.
+- Stock sees the saved JBL Flip 6 and remains at `Connecting`; Stock playback
+  stays local. The identical bond connects immediately through Android
+  Settings, isolating the failure to the Stock frontend rather than the radio,
+  bond database, or A2DP service.
+- The signed Stock launcher is unchanged from the accepted baseline. Its exact
+  private `com.innioasis.y1.bluetooth.BluetoothActivity` uses a separate hidden
+  reflective A2DP connection flow.
+- Opened isolated branch `beta2/07-bluetooth-stock-ui` from accepted `main`.
+  PictureFlow remains committed and untouched on its own branch.
+- Stock V1 will preserve the Stock APK and accepted Bluetooth V2 system image,
+  then redirect only the broken Stock Bluetooth activity to Android's proven
+  Bluetooth Settings with a clean Stock-root Back stack and SD diagnostics.
+- Built the deterministic Stock V1 physical-test package at SHA-256
+  `E0BD19D122209271F62952286F139AA4BB7A98F35D8C365B40B2F267F1FE9233`.
+  Focused validation passes 13/13 and guarded-writer validation passes 9/9.
+  Only the route guard in boot and recovery changes from accepted Bluetooth V2;
+  the system image, both UI APKs, userdata, kernels, and remaining firmware are
+  exact. No device was accessed during build or validation.
+- The guarded Stock V1 flash then completed with partition-table and sample
+  readback verification. A normal power-on reached the Rockbox root UI.
+  Physical testing is parked overnight with the Y2 powered off. Resume at the
+  Stock Bluetooth connection and audio-routing gate; do not merge this branch
+  until Stock and Rockbox both pass.
+- On resume, Stock V1 redirected to Android Settings as designed, but the fresh
+  Y2 state did not discover the JBL Flip 6 while a phone did. The Y2 did discover
+  an unrelated Tuya device. At the user's request, prepared a complete untouched
+  Stock 3.1.7 isolation restore before changing branch code.
+- Official Stock source SHA-256 is
+  `AD9B935F8C1E3914821E7C3759C6030D093DFB791E7E4C8DBCCAE15CD79B1306`.
+  Provenance/CRC/13-file verification passes and the protected-range-safe direct
+  writer passes 9/9 offline checks with exactly 12 writes and no device access.
+# 2026-08-21 — Stock Bluetooth V7 physical test exposes media-scan regression
+
+- Guarded V7 flashing completed with `STEP:DONE`, `PROGRESS:100`, and verified
+  legacy partition tables.
+- Volume-Up reached Stock language selection and Stock root, but the display
+  dimmed after the second haptic and showed about five seconds of black before
+  Stock became visible. This remains a final boot-sequence release blocker:
+  animation must stay bright and uninterrupted until the selected UI is ready.
+- Stock showed no normal media-scan prompt and its Music view was empty with
+  the SD card installed. A USB-storage toggle must not be required to trigger
+  indexing. The live test is distinguishing SD mount visibility from scanner
+  failure before any Bluetooth acceptance decision.
+- Item 7 remains open; V7 is neither accepted nor merged.
+- Offline extraction rules out payload mixing as the cause. V7 carries the
+  exact accepted Rockbox Bluetooth V2/Stock V3 system image; its Stock launcher,
+  Bluetooth, MediaProvider, and Settings APK/odex pairs match official Stock
+  byte-for-byte, and userdata is the official Stock sparse image. Files can see
+  the SD music, proving mount success. The remaining delta is the V6/V7
+  `SW_REBOOT` route's explicit `MainActivity` handoff versus Stock's older
+  natural HOME/Splash/receiver startup. SD diagnostics will determine whether
+  the first-use scan or boot receiver was missed before V8 changes that route.

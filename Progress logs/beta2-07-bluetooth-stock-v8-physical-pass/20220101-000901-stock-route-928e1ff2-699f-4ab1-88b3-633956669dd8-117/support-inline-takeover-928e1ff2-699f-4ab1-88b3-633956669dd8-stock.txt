@@ -1,0 +1,22 @@
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup
+route=stock
+session=20220101-000901-stock-route-928e1ff2-699f-4ab1-88b3-633956669dd8-117
+boot_id=928e1ff2-699f-4ab1-88b3-633956669dd8
+dispatch_signal=/data/local/tmp/Y2_V81_DEBUG/route-dispatched-928e1ff2-699f-4ab1-88b3-633956669dd8-stock.txt
+target_package=com.innioasis.y2
+target_class=MainActivity
+target_component=com.innioasis.y2/com.innioasis.y1.activity.MainActivity
+stock_package=com.innioasis.y2
+policy=validated-current-boot-dispatch-plus-same-snapshot-target-proof
+started_date=Sat Jan  1 00:09:18 GMT 2022
+started_uptime=21.36 39.70
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:09:23 GMT 2022 uptime=25.81 49.26 inline=target-foreground-proved elapsed=0 action=preserve-stock-processes-for-home-idle-before-heavy-capture
+--- foreground proof ---
+    mResumedActivity: ActivityRecord{41c366e0 u0 com.innioasis.y2/com.innioasis.y1.activity.MainActivity t2}
+  mFocusedActivity: ActivityRecord{41c366e0 u0 com.innioasis.y2/com.innioasis.y1.activity.MainActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{41dfa8f8 token=Token{420ff9a0 ActivityRecord{41ccff98 u0 com.innioasis.y2/com.innioasis.y1.settings.language.SetLanguageActivity t2}}}
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:09:23 GMT 2022 uptime=25.88 49.34 inline=stock-processes-preserved-for-home-idle
+system 1861 179 586120 52340 ffffffff 418a6b78 R com.innioasis.y2 
+inline=stock-process-preservation target_foreground=proved action=observe-only-no-kill
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:09:23 GMT 2022 uptime=25.90 49.36 inline=target-foreground-proved action=single-owner-route-cleanup-complete

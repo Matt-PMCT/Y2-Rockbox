@@ -1,0 +1,163 @@
+wallMs=1641148046105 elapsedMs=19899 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxActivity:fullscreen surface owner reason=settle-pass requestedFlags=5895 observedFlags=5895 windowFlags=1076430208
+wallMs=1641148046157 elapsedMs=19951 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxActivity:boot presentation released after verified foreground root
+wallMs=1641148046188 elapsedMs=19982 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxService:native presentation handoff complete bootanimStopped=true attempts=0 finalHapticOwner=init-guard
+wallMs=1641148046905 elapsedMs=20699 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxActivity:fullscreen surface owner reason=settle-pass requestedFlags=5895 observedFlags=5895 windowFlags=1076430208
+wallMs=1641148064610 elapsedMs=38404 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RelaunchGuard:healthy reason=native-main-alive-20s pid=3705
+DebugSnapshot:RockboxService:healthy-20s
+event=RockboxService:healthy-20s
+wallMs=1641148064621
+elapsedMs=38414
+buildVersion=beta2-01-boot-v13-continuous-fast-handoff
+pid=3705
+externalState=mounted
+externalStorageDirectory=/storage/sdcard0
+contextFilesDir=/data/data/org.rockbox/files
+contextExternalFilesDir=/storage/sdcard0/Android/data/org.rockbox/files
+model=Y2
+device=Y2
+product=Y2
+manufacturer=Y2
+androidRelease=4.4.2
+sdkInt=19
+bootState=default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+knownPaths:
+/storage/sdcard0 exists=true directory=true canRead=true canWrite=true
+/sdcard exists=true directory=true canRead=true canWrite=true
+/mnt/sdcard exists=true directory=true canRead=true canWrite=true
+/storage/sdcard1 exists=true directory=true canRead=true canWrite=true
+/mnt/external_sd exists=false directory=false canRead=false canWrite=false
+
+wallMs=1641148267858 elapsedMs=241651 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxButton:repeat-start source=framebuffer keyCode=26
+wallMs=1641148270156 elapsedMs=243950 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxActivity:fullscreen surface owner reason=window-focus requestedFlags=5895 observedFlags=5895 windowFlags=1076430080
+wallMs=1641148270179 elapsedMs=243973 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxActivity:fullscreen settle scheduled reason=window-focus
+wallMs=1641148270314 elapsedMs=244108 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxActivity:boot release gate reason=window-focus framebufferAttached=true surfaceReady=true firstFramePosted=true resumed=true windowFocused=true hasWindowFocus=true taskTop=true released=true servicePresent=true
+wallMs=1641148270348 elapsedMs=244142 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxActivity:fullscreen surface owner reason=settle-pass requestedFlags=5895 observedFlags=5895 windowFlags=1076430080
+wallMs=1641148270379 elapsedMs=244172 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxActivity:fullscreen surface owner reason=settle-pass requestedFlags=5895 observedFlags=5895 windowFlags=1076430080
+wallMs=1641148270434 elapsedMs=244227 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxActivity:onPause default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+wallMs=1641148270467 elapsedMs=244261 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxActivity:onPause no foreground reassert in v41 default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+wallMs=1641148270543 elapsedMs=244336 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted FirmwareHome:accepted init property route reason=onCreate physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641148270554 elapsedMs=244348 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted FirmwareHome:preferred HOME pinned router=org.rockbox/.Y2FirmwareHomeActivity candidates=4 bestMatch=1081344
+wallMs=1641148270561 elapsedMs=244354 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted FirmwareHome:onCreate root-bootstrap physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641148270603 elapsedMs=244397 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted FirmwareHome:accepted init property route reason=onResume physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641148270610 elapsedMs=244403 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted FirmwareHome:onResume physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641148270621 elapsedMs=244415 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted FirmwareHome:onPause
+wallMs=1641148270660 elapsedMs=244453 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxActivity:onStop default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+wallMs=1641148270699 elapsedMs=244493 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted RockboxActivity:onStop no foreground reassert in v41 default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+wallMs=1641148270740 elapsedMs=244533 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted FirmwareHome:accepted init property route reason=onResume physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641148270747 elapsedMs=244541 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted FirmwareHome:onResume physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641148270770 elapsedMs=244563 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3705 externalState=mounted FirmwareHome:onPause
+wallMs=1641177681462 elapsedMs=19280 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted Y2Marker:external writes enabled after root readiness
+wallMs=1641177681481 elapsedMs=19299 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxService:verified foreground root requested native handoff filePublished=true providerPublished=true
+wallMs=1641177681557 elapsedMs=19375 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxActivity:fullscreen surface owner reason=settle-pass requestedFlags=5895 observedFlags=5895 windowFlags=1076430208
+wallMs=1641177681833 elapsedMs=19651 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxActivity:boot presentation released after verified foreground root
+wallMs=1641177681865 elapsedMs=19683 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxService:native presentation handoff complete bootanimStopped=true attempts=1 finalHapticOwner=init-guard
+wallMs=1641177682305 elapsedMs=20123 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxActivity:fullscreen surface owner reason=settle-pass requestedFlags=5895 observedFlags=5895 windowFlags=1076430208
+wallMs=1641177700432 elapsedMs=38250 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RelaunchGuard:healthy reason=native-main-alive-20s pid=3596
+DebugSnapshot:RockboxService:healthy-20s
+event=RockboxService:healthy-20s
+wallMs=1641177700442
+elapsedMs=38260
+buildVersion=beta2-01-boot-v13-continuous-fast-handoff
+pid=3596
+externalState=mounted
+externalStorageDirectory=/storage/sdcard0
+contextFilesDir=/data/data/org.rockbox/files
+contextExternalFilesDir=/storage/sdcard0/Android/data/org.rockbox/files
+model=Y2
+device=Y2
+product=Y2
+manufacturer=Y2
+androidRelease=4.4.2
+sdkInt=19
+bootState=default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+knownPaths:
+/storage/sdcard0 exists=true directory=true canRead=true canWrite=true
+/sdcard exists=true directory=true canRead=true canWrite=true
+/mnt/sdcard exists=true directory=true canRead=true canWrite=true
+/storage/sdcard1 exists=true directory=true canRead=true canWrite=true
+/mnt/external_sd exists=false directory=false canRead=false canWrite=false
+
+wallMs=1641177814581 elapsedMs=152399 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641177814857 elapsedMs=152675 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641177815984 elapsedMs=153802 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxButton:repeat-start source=framebuffer keyCode=26
+wallMs=1641177818207 elapsedMs=156025 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxActivity:fullscreen surface owner reason=window-focus requestedFlags=5895 observedFlags=5895 windowFlags=1076430080
+wallMs=1641177818226 elapsedMs=156044 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxActivity:fullscreen settle scheduled reason=window-focus
+wallMs=1641177818359 elapsedMs=156177 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxActivity:boot release gate reason=window-focus framebufferAttached=true surfaceReady=true firstFramePosted=true resumed=true windowFocused=true hasWindowFocus=true taskTop=true released=true servicePresent=true
+wallMs=1641177818396 elapsedMs=156214 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxActivity:fullscreen surface owner reason=settle-pass requestedFlags=5895 observedFlags=5895 windowFlags=1076430080
+wallMs=1641177818556 elapsedMs=156374 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxActivity:onPause default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+wallMs=1641177818590 elapsedMs=156408 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxActivity:onPause no foreground reassert in v41 default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+wallMs=1641177818683 elapsedMs=156501 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted FirmwareHome:accepted init property route reason=onCreate physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641177818695 elapsedMs=156513 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted FirmwareHome:preferred HOME pinned router=org.rockbox/.Y2FirmwareHomeActivity candidates=4 bestMatch=1081344
+wallMs=1641177818702 elapsedMs=156520 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted FirmwareHome:onCreate root-bootstrap physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641177818746 elapsedMs=156564 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted FirmwareHome:accepted init property route reason=onResume physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641177818753 elapsedMs=156571 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted FirmwareHome:onResume physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641177818763 elapsedMs=156581 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted FirmwareHome:onPause
+wallMs=1641177818806 elapsedMs=156624 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxActivity:onStop default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+wallMs=1641177818836 elapsedMs=156654 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted RockboxActivity:onStop no foreground reassert in v41 default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+wallMs=1641177818874 elapsedMs=156692 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted FirmwareHome:accepted init property route reason=onResume physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641177818882 elapsedMs=156700 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted FirmwareHome:onResume physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641177818921 elapsedMs=156739 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3596 externalState=mounted FirmwareHome:onPause
+wallMs=1641180054391 elapsedMs=19215 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxService:verified foreground root requested native handoff filePublished=true providerPublished=true
+wallMs=1641180054444 elapsedMs=19267 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxActivity:fullscreen surface owner reason=settle-pass requestedFlags=5895 observedFlags=5895 windowFlags=1076430208
+wallMs=1641180054584 elapsedMs=19407 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxActivity:boot presentation released after verified foreground root
+wallMs=1641180054613 elapsedMs=19437 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxService:native presentation handoff complete bootanimStopped=true attempts=0 finalHapticOwner=init-guard
+wallMs=1641180055044 elapsedMs=19868 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxActivity:fullscreen surface owner reason=settle-pass requestedFlags=5895 observedFlags=5895 windowFlags=1076430208
+wallMs=1641180066319 elapsedMs=31143 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180066429 elapsedMs=31253 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180069555 elapsedMs=34379 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180069839 elapsedMs=34663 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180069939 elapsedMs=34763 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180073242 elapsedMs=38066 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RelaunchGuard:healthy reason=native-main-alive-20s pid=3512
+DebugSnapshot:RockboxService:healthy-20s
+event=RockboxService:healthy-20s
+wallMs=1641180073251
+elapsedMs=38075
+buildVersion=beta2-01-boot-v13-continuous-fast-handoff
+pid=3512
+externalState=mounted
+externalStorageDirectory=/storage/sdcard0
+contextFilesDir=/data/data/org.rockbox/files
+contextExternalFilesDir=/storage/sdcard0/Android/data/org.rockbox/files
+model=Y2
+device=Y2
+product=Y2
+manufacturer=Y2
+androidRelease=4.4.2
+sdkInt=19
+bootState=default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+knownPaths:
+/storage/sdcard0 exists=true directory=true canRead=true canWrite=true
+/sdcard exists=true directory=true canRead=true canWrite=true
+/mnt/sdcard exists=true directory=true canRead=true canWrite=true
+/storage/sdcard1 exists=true directory=true canRead=true canWrite=true
+/mnt/external_sd exists=false directory=false canRead=false canWrite=false
+
+wallMs=1641180166341 elapsedMs=131165 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180166581 elapsedMs=131404 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180166852 elapsedMs=131676 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180167136 elapsedMs=131960 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180167306 elapsedMs=132130 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180167511 elapsedMs=132335 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180167610 elapsedMs=132433 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180167711 elapsedMs=132535 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180168165 elapsedMs=132988 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180168264 elapsedMs=133088 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180168466 elapsedMs=133290 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted HapticFeedback:request source=wheel setting_index=0 base_ms=0 boost_ms=0 total_ms=0 hasVibrator=true
+wallMs=1641180225148 elapsedMs=189972 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxButton:repeat-start source=framebuffer keyCode=26
+wallMs=1641180227621 elapsedMs=192445 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxActivity:fullscreen surface owner reason=window-focus requestedFlags=5895 observedFlags=5895 windowFlags=1076430080
+wallMs=1641180227646 elapsedMs=192470 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxActivity:fullscreen settle scheduled reason=window-focus
+wallMs=1641180227769 elapsedMs=192593 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxActivity:boot release gate reason=window-focus framebufferAttached=true surfaceReady=true firstFramePosted=true resumed=true windowFocused=true hasWindowFocus=true taskTop=true released=true servicePresent=true
+wallMs=1641180227800 elapsedMs=192624 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxActivity:fullscreen surface owner reason=settle-pass requestedFlags=5895 observedFlags=5895 windowFlags=1076430080
+wallMs=1641180227896 elapsedMs=192720 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxActivity:onPause default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+wallMs=1641180227959 elapsedMs=192783 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxActivity:onPause no foreground reassert in v41 default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+wallMs=1641180228066 elapsedMs=192890 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted FirmwareHome:accepted init property route reason=onCreate physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641180228082 elapsedMs=192905 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted FirmwareHome:preferred HOME pinned router=org.rockbox/.Y2FirmwareHomeActivity candidates=4 bestMatch=1081344
+wallMs=1641180228088 elapsedMs=192912 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted FirmwareHome:onCreate root-bootstrap physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641180228128 elapsedMs=192952 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted FirmwareHome:accepted init property route reason=onResume physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641180228136 elapsedMs=192960 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted FirmwareHome:onResume physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641180228145 elapsedMs=192969 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted FirmwareHome:onPause
+wallMs=1641180228181 elapsedMs=193005 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxActivity:onStop default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+wallMs=1641180228208 elapsedMs=193032 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted RockboxActivity:onStop no foreground reassert in v41 default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+wallMs=1641180228246 elapsedMs=193070 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted FirmwareHome:accepted init property route reason=onResume physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641180228251 elapsedMs=193075 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted FirmwareHome:onResume physicalRoute=stock effectiveRoute=rockbox
+wallMs=1641180228265 elapsedMs=193089 buildVersion=beta2-01-boot-v13-continuous-fast-handoff pid=3512 externalState=mounted FirmwareHome:onPause

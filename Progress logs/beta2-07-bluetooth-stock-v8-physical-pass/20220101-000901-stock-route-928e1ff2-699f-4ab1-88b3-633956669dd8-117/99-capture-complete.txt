@@ -1,0 +1,8 @@
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup
+route=stock
+session=20220101-000901-stock-route-928e1ff2-699f-4ab1-88b3-633956669dd8-117
+completion=foreground-ready
+reason=runtime-diagnostics-quiesced
+diagnostic_policy=foreground-ready-quiescence
+completed_date=Sat Jan  1 00:09:26 GMT 2022
+completed_uptime=29.19 52.86

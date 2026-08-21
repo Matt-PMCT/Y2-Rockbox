@@ -1,0 +1,1 @@
+date=Sat Jan  1 00:00:35 GMT 2022 uptime=91.38 196.67 target=/storage/sdcard1 mode=small result=copied path=/storage/sdcard0/Y2_V81_DEBUG/20220101-021948-stock-route-f8af7b82-d9e5-4df6-be62-cb06b691413d-117

@@ -1,0 +1,1 @@
+console=ttyMT0,921600n1 vmalloc=496M slub_max_order=0 lcm=0-st7701_hvga_dsi_vdo_boe fps=3704 bootprof.pl_t=418 bootprof.lk_t=1524 printk.disable_uart=0 boot_reason=0

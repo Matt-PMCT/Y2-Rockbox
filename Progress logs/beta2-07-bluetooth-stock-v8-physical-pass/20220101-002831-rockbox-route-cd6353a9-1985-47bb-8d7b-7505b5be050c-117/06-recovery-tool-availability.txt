@@ -1,0 +1,12 @@
+Recovery command availability audit
+tool=head available=no
+tool=cut available=no
+tool=expr available=no
+tool=grep available=yes path=/system/bin/grep
+tool=cat available=yes path=cat
+tool=dumpsys available=yes path=/system/bin/dumpsys
+tool=am available=yes path=/system/bin/am
+tool=logcat available=yes path=/system/bin/logcat
+tool=getevent available=yes path=/system/bin/getevent
+tool=ps available=yes path=/system/bin/ps
+tool=sleep available=yes path=sleep

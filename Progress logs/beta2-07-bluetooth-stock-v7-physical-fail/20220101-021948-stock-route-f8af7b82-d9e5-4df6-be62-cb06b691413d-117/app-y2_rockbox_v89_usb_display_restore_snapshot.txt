@@ -1,0 +1,69 @@
+event=RockboxService:healthy-20s
+wallMs=1640995234852
+elapsedMs=92878
+buildVersion=89
+pid=2290
+externalState=mounted
+externalStorageDirectory=/storage/sdcard0
+contextFilesDir=/data/user/0/org.rockbox/files
+contextExternalFilesDir=/storage/sdcard0/Android/data/org.rockbox/files
+model=Y2
+device=Y2
+product=Y2
+manufacturer=Y2
+androidRelease=4.4.2
+sdkInt=19
+bootState=default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+knownPaths:
+/storage/sdcard0 exists=true directory=true canRead=true canWrite=true
+/sdcard exists=true directory=true canRead=true canWrite=true
+/mnt/sdcard exists=true directory=true canRead=true canWrite=true
+/storage/sdcard1 exists=true directory=true canRead=true canWrite=true
+/mnt/external_sd exists=false directory=false canRead=false canWrite=false
+
+event=RockboxService:healthy-20s
+wallMs=1641003114107
+elapsedMs=3382863
+buildVersion=89
+pid=1227
+externalState=mounted
+externalStorageDirectory=/storage/sdcard0
+contextFilesDir=/data/user/0/org.rockbox/files
+contextExternalFilesDir=/storage/sdcard0/Android/data/org.rockbox/files
+model=Y2
+device=Y2
+product=Y2
+manufacturer=Y2
+androidRelease=4.4.2
+sdkInt=19
+bootState=default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+knownPaths:
+/storage/sdcard0 exists=true directory=true canRead=true canWrite=true
+/sdcard exists=true directory=true canRead=true canWrite=true
+/mnt/sdcard exists=true directory=true canRead=true canWrite=true
+/storage/sdcard1 exists=true directory=true canRead=true canWrite=true
+/mnt/external_sd exists=false directory=false canRead=false canWrite=false
+
+event=RockboxService:healthy-20s
+wallMs=1641003245225
+elapsedMs=45810
+buildVersion=89
+pid=1224
+externalState=mounted
+externalStorageDirectory=/storage/sdcard0
+contextFilesDir=/data/user/0/org.rockbox/files
+contextExternalFilesDir=/storage/sdcard0/Android/data/org.rockbox/files
+model=Y2
+device=Y2
+product=Y2
+manufacturer=Y2
+androidRelease=4.4.2
+sdkInt=19
+bootState=default=rockbox selected=rockbox route=rockbox physicalRoute=stock effectiveRoute=rockbox detectedButton=unknown resolvedAction=rockbox firstChoice=true noButton=rockbox volumeUp=stock volumeDown=settings menu=stock center=settings left=default right=default play=default bootKeyCaptureActive=false bootSettingsActive=false usbStorageWindowActive=false usbReturnPending=false storageAction=firmware-session-reset storageReturnCandidate=false rockboxUsbSessionReady=true rapidRockboxFailures=0 relaunchBlocked=false rockboxLaunchAllowed=true stockLockoutUntilMs=0 bootElapsedMs=0
+knownPaths:
+/storage/sdcard0 exists=true directory=true canRead=true canWrite=true
+/sdcard exists=true directory=true canRead=true canWrite=true
+/mnt/sdcard exists=true directory=true canRead=true canWrite=true
+/storage/sdcard1 exists=true directory=true canRead=true canWrite=true
+/mnt/external_sd exists=false directory=false canRead=false canWrite=false
+

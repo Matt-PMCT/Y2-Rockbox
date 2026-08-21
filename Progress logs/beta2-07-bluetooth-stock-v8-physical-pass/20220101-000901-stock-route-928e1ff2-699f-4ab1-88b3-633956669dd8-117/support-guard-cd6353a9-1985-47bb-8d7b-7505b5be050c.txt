@@ -1,0 +1,137 @@
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:28:31 GMT 2022 uptime=4.51 13.72 guard=start policy=launch-independent-bounded-presentation-plus-system-broker physical_route=stock inherited_BOOTCLASSPATH= inherited_BOOTCLASSPATH_EX= effective_BOOTCLASSPATH=/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar effective_BOOTCLASSPATH_EX=/system/framework/mediatek-op.jar missing_boot_jars=
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:28:31 GMT 2022 uptime=4.53 13.74 guard=route-resolved route=rockbox source=authenticated-property-with-file-fallback
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:28:31 GMT 2022 uptime=4.62 13.74 bootanimation=release-armed route=rockbox property=y2.bootanim.rootready watcher_pid=206 poll_seconds=1 hard_fail_open_seconds=75 launch_owner=unchanged-v4
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:28:34 GMT 2022 uptime=7.26 15.10 system_broker=unavailable helper-ready-failed exit=4 output=
+===== cycle=0 repairs=0 date=Sat Jan  1 00:28:34 GMT 2022 uptime=7.27 15.12 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=1 repairs=0 date=Sat Jan  1 00:28:36 GMT 2022 uptime=9.15 18.74 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=2 repairs=0 date=Sat Jan  1 00:28:38 GMT 2022 uptime=11.08 22.45 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=3 repairs=0 date=Sat Jan  1 00:28:40 GMT 2022 uptime=12.96 26.20 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=4 repairs=0 date=Sat Jan  1 00:28:42 GMT 2022 uptime=14.81 30.03 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=5 repairs=0 date=Sat Jan  1 00:28:43 GMT 2022 uptime=16.65 33.79 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=6 repairs=0 date=Sat Jan  1 00:28:45 GMT 2022 uptime=18.53 37.74 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=7 repairs=0 date=Sat Jan  1 00:28:47 GMT 2022 uptime=20.38 41.45 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=8 repairs=0 date=Sat Jan  1 00:28:49 GMT 2022 uptime=22.26 45.35 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=9 repairs=0 date=Sat Jan  1 00:28:51 GMT 2022 uptime=24.19 47.81 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=10 repairs=0 date=Sat Jan  1 00:28:53 GMT 2022 uptime=26.08 50.36 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=11 repairs=0 date=Sat Jan  1 00:28:55 GMT 2022 uptime=27.96 53.10 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=12 repairs=0 date=Sat Jan  1 00:28:57 GMT 2022 uptime=29.84 55.63 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=13 repairs=0 date=Sat Jan  1 00:28:58 GMT 2022 uptime=31.68 59.21 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=14 repairs=0 date=Sat Jan  1 00:29:00 GMT 2022 uptime=33.52 61.39 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=15 repairs=0 date=Sat Jan  1 00:29:02 GMT 2022 uptime=35.38 63.47 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=16 repairs=0 date=Sat Jan  1 00:29:04 GMT 2022 uptime=37.24 65.50 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=17 repairs=0 date=Sat Jan  1 00:29:06 GMT 2022 uptime=39.10 67.56 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=18 repairs=0 date=Sat Jan  1 00:29:08 GMT 2022 uptime=40.97 69.75 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=19 repairs=0 date=Sat Jan  1 00:29:10 GMT 2022 uptime=42.85 71.78 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=20 repairs=0 date=Sat Jan  1 00:29:11 GMT 2022 uptime=44.69 73.82 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=21 repairs=0 date=Sat Jan  1 00:29:13 GMT 2022 uptime=46.53 75.85 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=22 repairs=0 date=Sat Jan  1 00:29:15 GMT 2022 uptime=48.37 77.80 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=23 repairs=0 date=Sat Jan  1 00:29:17 GMT 2022 uptime=50.24 79.81 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=24 repairs=0 date=Sat Jan  1 00:29:19 GMT 2022 uptime=52.06 81.76 =====
+physical_route=stock route=rockbox boot_completed=
+
+===== cycle=25 repairs=0 date=Sat Jan  1 00:29:21 GMT 2022 uptime=53.92 84.00 =====
+physical_route=stock route=rockbox boot_completed=
+
+build=y2-beta2-time-date-v1-verified-clock-broker date=Sat Jan  1 00:00:03 GMT 2022 uptime=61.02 114.44 system_broker=ready protocol=3 boot_id=cd6353a9-1985-47bb-8d7b-7505b5be050c route=rockbox
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:00:03 GMT 2022 uptime=61.04 114.44 system_broker=launcher-ready helper=/system/etc/y2_boot_route_broker.sh boot_id=cd6353a9-1985-47bb-8d7b-7505b5be050c
+===== cycle=26 repairs=0 date=Sat Jan  1 00:00:05 GMT 2022 uptime=63.83 115.72 =====
+physical_route=stock route=rockbox boot_completed=1
+    mResumedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+  mFocusedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:00:09 GMT 2022 uptime=66.93 117.33 bootanimation=released route=rockbox reason=rockbox-root-menu-ready watcher_cycle=31 hard_fail_open_seconds=75
+===== cycle=27 repairs=0 date=Sat Jan  1 00:00:09 GMT 2022 uptime=67.55 117.83 =====
+physical_route=stock route=rockbox boot_completed=1
+    mResumedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+  mFocusedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+===== cycle=28 repairs=0 date=Sat Jan  1 00:00:13 GMT 2022 uptime=71.12 122.66 =====
+physical_route=stock route=rockbox boot_completed=1
+    mResumedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+  mFocusedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+===== cycle=29 repairs=0 date=Sat Jan  1 00:00:16 GMT 2022 uptime=74.64 129.76 =====
+physical_route=stock route=rockbox boot_completed=1
+    mResumedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+  mFocusedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+===== cycle=30 repairs=0 date=Sat Jan  1 00:00:20 GMT 2022 uptime=78.06 135.58 =====
+physical_route=stock route=rockbox boot_completed=1
+    mResumedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+  mFocusedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+===== cycle=45 repairs=0 date=Sat Jan  1 00:01:12 GMT 2022 uptime=130.08 233.54 =====
+physical_route=stock route=rockbox boot_completed=1
+    mResumedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+  mFocusedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+===== cycle=60 repairs=0 date=Sat Jan  1 00:04:27 GMT 2022 uptime=325.84 470.59 =====
+physical_route=stock route=rockbox boot_completed=1
+    mResumedActivity: ActivityRecord{423745c0 u0 com.android.settings/.Settings$BluetoothSettingsActivity t1}
+  mFocusedActivity: ActivityRecord{423745c0 u0 com.android.settings/.Settings$BluetoothSettingsActivity t1}
+===== cycle=75 repairs=0 date=Sat Jan  1 00:05:20 GMT 2022 uptime=378.58 655.43 =====
+physical_route=stock route=rockbox boot_completed=1
+    mResumedActivity: ActivityRecord{423745c0 u0 com.android.settings/.Settings$BluetoothSettingsActivity t1}
+  mFocusedActivity: ActivityRecord{423745c0 u0 com.android.settings/.Settings$BluetoothSettingsActivity t1}
+===== cycle=90 repairs=0 date=Sat Jan  1 00:06:12 GMT 2022 uptime=430.80 786.38 =====
+physical_route=stock route=rockbox boot_completed=1
+    mResumedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+  mFocusedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+===== cycle=105 repairs=0 date=Sat Jan  1 00:07:06 GMT 2022 uptime=484.02 994.09 =====
+physical_route=stock route=rockbox boot_completed=1
+    mResumedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+  mFocusedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+===== cycle=120 repairs=0 date=Sat Jan  1 00:07:59 GMT 2022 uptime=537.51 1098.09 =====
+physical_route=stock route=rockbox boot_completed=1
+  mFocusedActivity: ActivityRecord{41cf5d70 u0 org.rockbox/.RockboxActivity t1}
+build=y2-beta2-time-date-v1-verified-clock-broker date=Sat Jan  1 00:08:31 GMT 2022 uptime=569.24 1263.59 usb_cleanup_broker=query-failed reason=usb-cleanup-unexpected-content-output output=WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Error while accessing provider:org.rockbox.y2.bootroutes
+java.lang.NullPointerException
+	at com.android.commands.content.Content$Command.execute(Content.java:375)
+	at com.android.commands.content.Content.main(Content.java:544)
+	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:243)
+	at dalvik.system.NativeStart.main(Native Method)

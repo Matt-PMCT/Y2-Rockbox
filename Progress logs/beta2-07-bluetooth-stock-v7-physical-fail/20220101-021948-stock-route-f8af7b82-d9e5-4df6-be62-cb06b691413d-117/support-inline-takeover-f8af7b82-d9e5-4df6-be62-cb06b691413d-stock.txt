@@ -1,0 +1,12 @@
+build=y2-beta2-bluetooth-stock-v7-clean-presentation-handoff
+route=stock
+session=20220101-021948-stock-route-f8af7b82-d9e5-4df6-be62-cb06b691413d-117
+boot_id=f8af7b82-d9e5-4df6-be62-cb06b691413d
+dispatch_signal=/data/local/tmp/Y2_V81_DEBUG/route-dispatched-f8af7b82-d9e5-4df6-be62-cb06b691413d-stock.txt
+target_package=com.innioasis.y2
+target_class=MainActivity
+target_component=com.innioasis.y2/com.innioasis.y1.activity.MainActivity
+stock_package=com.innioasis.y2
+policy=validated-current-boot-dispatch-plus-same-snapshot-target-proof
+started_date=Sat Jan  1 00:00:02 GMT 2022
+started_uptime=58.67 146.45
