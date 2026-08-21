@@ -2,8 +2,8 @@
 
 Date: 2026-08-21
 
-Status: **Open — offline evidence tooling passes; physical preservation proof is
-provisional behind P01–P08**
+Status: **Ready for integration — deterministic provisional candidate and
+offline evidence pass; physical acceptance remains blocked behind P01–P08**
 
 Branch: `beta2/09-user-data-config-preservation`
 
@@ -85,7 +85,7 @@ python3 -m py_compile \
 python3 00_tools/validate_y2_beta2_user_data_preservation.py
 ```
 
-Result on 2026-08-21: `11/11` passed.
+Result on 2026-08-21: `13/13` passed.
 
 Covered checks:
 
@@ -102,35 +102,64 @@ Covered checks:
 10. Removal of an installed third-party theme is detected.
 11. Evidence output inside a measured volume or over the before snapshot is
     rejected.
+12. A fresh worktree creates its ignored generated-wrapper parent before the
+    legacy Android build starts.
+13. The V99 guarded-writer tools resolve the shared toolchain from both the
+    primary repository layout and the nested isolated-worktree layout.
 
 No device was connected or accessed, and no physical execution started.
 
-## Provisional build start
+## Provisional deterministic build
 
-The P09 build start was requested on 2026-08-21. The isolated worktree command
-was:
+The P09 build was completed in this isolated worktree on 2026-08-21. Its
+immutable firmware input was the accepted V88 release package from the shared
+non-worktree release archive, SHA-256
+`40636d86943f6f0a1461b6d8c9285a1a50252253447b3dc7d11743533a88e4de`.
+The existing repository-local signing input was copied into this worktree's
+ignored `local-inputs` area, SHA-256
+`94da319b65c2514e84daaa6315eef0fac8eaec33ed8ee4d4d330d0ff09f4d232`.
+No generated artifact was copied from another worktree.
+
+The complete sequence was:
 
 ```sh
 bash 00_tools/run_y2_v93_container.sh build-v99-binaries
+python3 00_tools/build_y2_v97_branding.py \
+  --out-dir build-intermediates/y2-v97-integrated-fixes-branding
+python3 00_tools/build_y2_v99_runtime_completion_full.py
 ```
 
-It stopped in host preflight with exit status `2` before any build step or
-output creation:
+The first clean-worktree run exposed two portability assumptions, now fixed and
+covered by the focused validator:
 
-```text
-Missing Docker image y2-legacy-android:20260804; run 00_tools/bootstrap_y2_mac_dev.sh
-```
+- the generated Android wrapper now creates its worktree-local
+  `build-intermediates` parent; and
+- the offline guarded-writer tools locate the sibling shared toolchain from a
+  nested agent worktree without changing that toolchain.
 
-A direct image inspection also found that this execution environment cannot
-access the Docker daemon socket. The shared toolchain bootstrap was not run:
-P09 must not mutate the shared `y2-rbox-toolchains` directory, and a host build
-would write through `$HOME` outside the isolated worktree. No input or generated
-artifact was copied from another agent's worktree.
+After the fixes, the entire build/package sequence completed twice. The APK,
+system image, and full package were byte-identical across both runs:
 
-This is not a candidate build or a Ready-for-physical-test result. Once an
-isolated legacy container is available, P09 must still rebuild from the latest
-accepted P01–P08 integration baseline rather than present the older V99
-baseline as an eligible candidate.
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| `rockbox-y2-v99-runtime-completion.apk` | 9,935,661 | `c41c8adac17bb75aa0718ee0f4ec5a96f120fbeecf30a5e7fc2d97a66cf7a36b` |
+| `rockbox-y2-v99-full.zip` | 7,614,036 | `4dfa7de08ea8ef86147fee0df096e6e6c2c929ee0ede2aa4fabeda8e889a9f50` |
+| `system.img` | 522,156,388 | `f3d8200abf4f4254af05ad06f5d26fb593f795feb76296fb9bb631953571ca2d` |
+| `logo.bin` | 94,385 | `59f0b0b7c85ef2c1fc40af58501ccd6195611f579ea1349a4e39316f29018e0e` |
+| `y2-v99-runtime-completion-innioasis-full.zip` | 362,342,141 | `259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81` |
+
+The package changes only `boot.img`, `recovery.img`, `logo.bin`, and
+`system.img` relative to accepted V88; accepted V88 `lk.bin` remains exact.
+Offline validation passes runtime/package `9/9`, guarded-writer binding `7/7`,
+execution wrapper/launcher `7/7`, and P09 preservation `13/13`. The guarded
+checks reject execution without the separate exact approval path. No physical
+execution started and no device was connected or accessed.
+
+This exact package is a **provisional branch build**, not the next physically
+testable integrated package. P01–P08 are not all accepted, this branch is based
+on `0f9e712`, and only the integration owner may advance the accepted baseline
+and create that package. P09 must be rebuilt from the accepted P08 integration
+baseline before its hash can enter physical acceptance.
 
 ## Physical acceptance procedure
 
@@ -218,14 +247,18 @@ extraction, storage routing, package scatter, or guarded writer.
 - Base commit: recorded above; final commit is recorded in the branch handoff.
 - Files changed: the read-only snapshot/comparator, its focused offline
   validator, this work record, and the top progress entry.
-- Offline result: `11/11` passed; Python compilation passed.
-- Build result: the isolated legacy-container command started but stopped at
-  host preflight because the required Docker image/daemon was unavailable.
-- Artifacts: none built or copied.
+- Offline result: preservation `13/13`, runtime/package `9/9`, guarded-writer
+  binding `7/7`, and execution wrapper/launcher `7/7`; Python compilation
+  passed.
+- Build result: two complete isolated legacy-container builds produced
+  byte-identical APK, system image, and full-package hashes.
+- Artifact: provisional
+  `build-intermediates/y2-v99-runtime-completion-innioasis-full.zip`, SHA-256
+  `259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81`.
 - Physical result: not tested; no device access occurred.
-- Remaining work: incorporate the latest accepted P01–P08 baseline, rerun the
-  validator, make the isolated legacy container available, build/lock the exact
-  integrated candidate, obtain explicit device approval, and complete the
+- Remaining work: the integration owner must first accept/integrate P01–P08,
+  incorporate that exact baseline, rebuild and lock P09's candidate, obtain
+  explicit approval for the exact device step, and complete the
   before/update/after physical procedure.
-- Integration status: source-safe to review/integrate, but **provisional behind
-  earlier priorities**. P09 remains **Open**, not a focused or final pass.
+- Integration status: **Ready for integration**, but provisional behind earlier
+  priorities and not eligible for physical acceptance or a final pass.

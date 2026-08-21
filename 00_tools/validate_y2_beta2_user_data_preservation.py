@@ -18,6 +18,12 @@ SERVICE = (
     ROOT
     / "11_rockbox_android/rockbox-y1/android/src/org/rockbox/RockboxService.java"
 )
+BUILD_WRAPPER = ROOT / "00_tools/build_rockbox_y2_v99_runtime_completion_wsl.sh"
+TOOLCHAIN_CLIENTS = (
+    ROOT / "00_tools/run_y2_v99_guarded_writer_offline.py",
+    ROOT / "00_tools/validate_y2_v99_guarded_writer.py",
+    ROOT / "00_tools/validate_y2_v99_execution_wrapper.py",
+)
 
 
 def load_tool():
@@ -115,6 +121,28 @@ def main() -> None:
         and "folder.mkdirs()" in extraction
         and ".delete()" not in extraction,
         "resource refresh creates/updates files without deleting the existing theme tree",
+    )
+
+    build_wrapper = BUILD_WRAPPER.read_text(encoding="utf-8")
+    check(
+        "fresh_worktree_build_output_parent",
+        'mkdir -p "$(dirname "$GENERATED")"' in build_wrapper,
+        "the generated Android wrapper parent is created inside a fresh worktree",
+    )
+    toolchain_sources = {
+        path.name: path.read_text(encoding="utf-8") for path in TOOLCHAIN_CLIENTS
+    }
+    check(
+        "nested_worktree_toolchain_resolution",
+        all(
+            'ROOT.parent / "y2-rbox-toolchains"' in source
+            and 'ROOT.parents[1] / "y2-rbox-toolchains"' in source
+            for source in toolchain_sources.values()
+        ),
+        {
+            name: "repo-and-worktree-parent-candidates"
+            for name in toolchain_sources
+        },
     )
 
     with tempfile.TemporaryDirectory(prefix="y2-p09-validation-") as temporary:

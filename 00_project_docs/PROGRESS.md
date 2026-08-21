@@ -4,8 +4,8 @@ Newest updates go at the top of this file.
 
 # 2026-08-21 — P09 User-Data Preservation Evidence Prepared
 
-Status: Open; offline evidence tooling passes; physical proof is provisional
-behind P01–P08
+Status: Ready for integration; deterministic provisional build and offline
+evidence pass; physical acceptance remains blocked behind P01–P08
 
 - Reconciled Gate 09's incomplete evidence. V98 physically retained existing
   music, configuration, and `MacClassic-Dark`, but no immutable before/after
@@ -21,17 +21,20 @@ behind P01–P08
   before recording evidence, validates its manifest before comparison, and
   refuses to place output inside either measured volume or over the immutable
   before snapshot.
-- Focused offline validation passes `11/11`, including real CLI round-trips,
+- Focused offline validation passes `13/13`, including real CLI round-trips,
   deliberate mutations in every protected class, missing-theme detection, and
-  the nonzero CLI failure path. Python compilation passes.
-- The requested isolated firmware build was started with
-  `run_y2_v93_container.sh build-v99-binaries` but stopped at host preflight
-  with exit `2`: the legacy Docker image/daemon was unavailable. No build
-  output was created, no shared toolchain was bootstrapped, and no artifact or
-  input was copied from another agent's worktree.
-- No firmware was built, no device was connected or accessed, and no physical
-  execution started. P09 remains Open until the tool passes around the exact
-  eligible integrated candidate and the retained data is physically usable.
+  the nonzero CLI failure path. It also covers the clean-worktree build parent
+  and nested-worktree toolchain resolution fixes. Python compilation passes.
+- Completed the isolated legacy-container build/package sequence twice. APK,
+  system image, and full package were byte-identical across both builds. The
+  provisional full package is `362342141` bytes, SHA-256
+  `259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81`.
+- Runtime/package validation passes `9/9`; guarded-writer binding and execution
+  wrapper/launcher validation each pass `7/7`. The execution paths remain
+  separately approval-gated.
+- No device was connected or accessed and no physical execution started. P09
+  is Ready for integration, but P01–P08 must be accepted and an integration
+  owner must rebuild the exact integrated candidate before physical testing.
 
 # 2026-08-13 - Beta 2 Authoritative Checklist Established
 

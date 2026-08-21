@@ -26,8 +26,8 @@
     "format_skippable_partitions": false,
     "format_user_before_flash": false,
     "next_authority_required": "separate explicit physical approval",
-    "package": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/build-intermediates/y2-v99-runtime-completion-innioasis-full.zip",
-    "package_manifest": "/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox/config/y2-v99-guarded-writer-package-manifest.json",
+    "package": "/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P09-user-data-config-preservation/build-intermediates/y2-v99-runtime-completion-innioasis-full.zip",
+    "package_manifest": "/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P09-user-data-config-preservation/config/y2-v99-guarded-writer-package-manifest.json",
     "package_manifest_sha256": "b4c149f71bc64755eaa5ada1a14bd3f48fcb0fb79e3781a4d974cb480b34b05a",
     "package_sha256": "259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81",
     "preloader_target": "EMMC_BOOT_1-last",
@@ -122,7 +122,7 @@
     "binding_constants": {
       "passed": true,
       "detail": {
-        "binding_sha256": "e08e6d427ee1e6f01e3b97437be1e6495fddae8c9d86e6ba48d34763c85263d6",
+        "binding_sha256": "1c413b848539a83d89de5351814b073dd7b198525cda5336096cfc1aa51f8aa7",
         "writer_sha256": "7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486"
       }
     },

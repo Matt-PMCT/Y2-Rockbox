@@ -11,7 +11,18 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOLCHAINS = ROOT.parent / "y2-rbox-toolchains"
+
+
+def find_toolchains() -> Path:
+    """Resolve the shared toolchains beside either a repo or its worktree parent."""
+    candidates = (
+        ROOT.parent / "y2-rbox-toolchains",
+        ROOT.parents[1] / "y2-rbox-toolchains",
+    )
+    return next((path for path in candidates if path.is_dir()), candidates[0])
+
+
+TOOLCHAINS = find_toolchains()
 V88_WRITER = TOOLCHAINS / "run_y2_v88_gate_c_flash.py"
 V88_WRITER_SHA256 = "7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486"
 V99_PACKAGE = ROOT / "build-intermediates" / "y2-v99-runtime-completion-innioasis-full.zip"

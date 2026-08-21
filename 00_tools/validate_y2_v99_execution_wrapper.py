@@ -10,7 +10,18 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOLS = ROOT.parent / "y2-rbox-toolchains"
+
+
+def find_toolchains() -> Path:
+    """Resolve the shared toolchains beside either a repo or its worktree parent."""
+    candidates = (
+        ROOT.parent / "y2-rbox-toolchains",
+        ROOT.parents[1] / "y2-rbox-toolchains",
+    )
+    return next((path for path in candidates if path.is_dir()), candidates[0])
+
+
+TOOLS = find_toolchains()
 WRAPPER = TOOLS / "run_y2_v99_guarded_flash.py"
 LAUNCHER = TOOLS / "Launch Y2 V99 Guarded Flash.command"
 PYTHON = TOOLS / "innioasis-readback-venv/bin/python"

@@ -11,7 +11,18 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOLS = ROOT.parent / "y2-rbox-toolchains"
+
+
+def find_toolchains() -> Path:
+    """Resolve the shared toolchains beside either a repo or its worktree parent."""
+    candidates = (
+        ROOT.parent / "y2-rbox-toolchains",
+        ROOT.parents[1] / "y2-rbox-toolchains",
+    )
+    return next((path for path in candidates if path.is_dir()), candidates[0])
+
+
+TOOLS = find_toolchains()
 BINDING = ROOT / "00_tools/run_y2_v99_guarded_writer_offline.py"
 PACKAGE = ROOT / "build-intermediates/y2-v99-runtime-completion-innioasis-full.zip"
 MANIFEST = ROOT / "config/y2-v99-guarded-writer-package-manifest.json"
