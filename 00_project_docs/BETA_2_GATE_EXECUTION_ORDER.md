@@ -13,7 +13,7 @@ integration priority.
 | P02 | PictureFlow artwork and cache | `beta2/08-pictureflow-cache-artwork` | **Ready for integration** |
 | P03 | Centre-button screen wake | `beta2/10-centre-button-wake` | **Passed** |
 | P04 | Now Playing navigation | `beta2/11-now-playing-navigation` | **Passed** |
-| P05 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Ready for test** |
+| P05 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **In progress** |
 | P06 | Boot Settings and route persistence | `beta2/13-boot-settings-route-persistence` | **Passed** |
 | P07 | FM radio | `beta2/14-fm-radio` | **In progress** |
 | P08 | Boot feedback and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
