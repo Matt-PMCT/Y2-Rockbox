@@ -18,8 +18,9 @@ complete.
   reproduces on a current build after that complete flow.
 - Track numbers and durations in Database results are controlled by
   `.rockbox/tagnavi.config` formatting, not by the active theme. Playlist Viewer
-  separately exposes `Show Indices` and `Track Display`. This is a
-  documentation/configuration topic, not a release gate.
+  separately exposes `Show Indices` and `Track Display`. Beta V3 item 7 will
+  investigate both surfaces and provide a supported user-facing presentation
+  choice without treating the behavior as a theme defect.
 - Broader artwork handling and Stock/PictureFlow interoperability now belong to
   Beta V2 P11. They are not duplicated in Beta V3.
 - Wider Bluetooth-device compatibility, including AirPods, may be investigated
@@ -88,7 +89,21 @@ complete.
      process, or loss of playback/settings state.
    - Prove the restart repeatedly, after sleep/wake and after USB storage use.
 
-7. [ ] **Final Beta V3 release evidence**
+7. [ ] **Database and Playlist track-line presentation controls**
+   - Identify the exact Database and Playlist Viewer surfaces that prepend
+     track numbers and append duration.
+   - Separate Database `tagnavi.config` formatting from Playlist Viewer
+     `Show Indices` and `Track Display` behavior.
+   - Provide a supported user-facing way to choose among plain title, track
+     number plus title, title plus duration, and the combined presentation
+     where each surface supports it.
+   - Preserve the selected presentation across Rockbox restart and theme
+     changes without altering tag metadata, database order, playlist order, or
+     playback behavior.
+   - Verify long titles remain readable at 480x360 and document any format that
+     still requires `tagnavi_user.config` rather than a normal Settings toggle.
+
+8. [ ] **Final Beta V3 release evidence**
    - Rebuild the final candidate deterministically from pinned inputs.
    - Pass every focused gate above and the complete retained Beta V2 regression
      suite on physical hardware.
