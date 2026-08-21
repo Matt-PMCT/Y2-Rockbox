@@ -2,6 +2,91 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — Light Integrity Baseline V3 Reproduced and Offline-Passed
+
+Status: exact package ready for guarded bundle binding; focused physical pass
+required before P10
+
+- Diagnosed V2's saved-Stock plus Volume-Up Rockbox failure: the root route
+  script derived Rockbox correctly, but the Android wrapper rejected it against
+  the stale persisted `stock` route. V3 authenticates a mapped launch with the
+  root-published effective route and exact current Linux boot ID, then records
+  success only after the real target is foreground.
+- Extended the crash-safe feedback journal to suppress and restore Android
+  `SOUND_EFFECTS_ENABLED` with Stock haptics, addressing the Stock key tones
+  heard only after a Rockbox USB cycle.
+- Rebuilt twice in isolated clean Docker homes. The APK reproduced at SHA-256
+  `7d566e1a13f33f0586f6f621b0ae6df15ff35fdff6561e184cef7333bb684237`;
+  the complete package reproduced at SHA-256
+  `0e800fdbc28231dbf3dea3b64580cd3799b03ce290396eb7b8098d21f3e9f35c`.
+- The `20/20` focused validator proves that only `boot.img`, `recovery.img`,
+  and `system.img` differ from Integrity V2; all other partitions, accepted USB
+  guard, clock writer, broker, native library/resources, keylayouts, filesystem,
+  and preservation boundary remain exact.
+- Fastboot and simultaneous-volume input are removed from Beta v1.2 scope and
+  from the active documentation/test plan. They can be reconsidered only after
+  the supported boot and recovery paths are substantially more stable.
+- P10 remains paused until the exact V3 package passes the narrow saved-route,
+  post-USB feedback, playback, and ordinary-boot physical gate documented in
+  `00_project_docs/INTEGRITY_BASELINE_V3_BUILD_AND_TEST.md`.
+
+# 2026-08-21 — Integrity Baseline V2 Guarded Flash Passed
+
+Status: exact V2 candidate installed successfully; streamlined physical
+regression is next
+
+- Installed the exact Integrity Baseline V2 package with SHA-256
+  `98c09f61598c1e4d39009d28f0b3cfee7fec80ce6928a4a84af1e59774a9504f`
+  through the guarded Mac writer.
+- The writer matched the expected MT6582 Y2, exact eMMC CID
+  `4e58324d15010046e0f5444d42063522`, boot-region geometry, and USER size
+  before permitting any write.
+- All 12 ordered targets completed. Critical early-member sample readbacks and
+  final MBR/EBR1/EBR2 verification passed; the existing matching PRELOADER was
+  safely skipped. The writer reported `Flash complete` and exited successfully.
+- Protected auxiliary resets remained suppressed and no protected-range or
+  whole-USER erase was performed.
+- Preserved flash log:
+  `12_build_outputs/integrity-baseline-v2-3c1c0ba-flash-ready/physical-evidence/flash-integrity-v2-20260821.log`
+  with SHA-256
+  `ecb26886606d1ed8fd6cef9559026deaf7d483a5f7a4b546fe59e9382161c681`.
+- The Y2 has not yet been rebooted. Insert the diagnostic microSD before first
+  boot and run the focused time/date, route-artifact, Bluetooth, and baseline
+  smoke checks before P10.
+
+# 2026-08-21 — Integrity Baseline V2 Rebuilt and Flash-Ready
+
+Status: offline gates passed; exact guarded candidate ready for separately
+approved physical installation
+
+- Rejected the earlier `c292903f...e0e` integrity assembly as the wrong
+  partition lineage: it carried merged Git ancestry but rebuilt firmware from
+  V99/V88 and omitted the accepted `/system/bin/y2_clock_set` payload.
+- Rebuilt twice from the byte-exact, physically accepted Bluetooth/Stock V8
+  payload, which already contains the accepted Bluetooth V2 APK, Wheel V3
+  isolation, Time/Date V2 clock writer and monotonic native library, centre
+  wake keylayouts, route/USB lineage, and Stock/Rockbox cleanup. Both rebuilds
+  reproduced package SHA-256
+  `98c09f61598c1e4d39009d28f0b3cfee7fec80ce6928a4a84af1e59774a9504f`.
+- The strict final-ZIP gate passes `23/23`. It directly verifies every
+  partition hash, both boot ramdisks, Stock V8 handoff/cleanup, the accepted
+  USB guard, the LK Volume-Up/Volume-Down input lineage, clock
+  writer mode/context, broker binding, accepted Bluetooth/Wheel APK, monotonic
+  `librockbox.so`, centre-wake keylayouts, clean ext4 filesystem, and the P09
+  non-download FAT boundary.
+- Focused gates also pass: Bluetooth V2 `19/19`, Stock V8 `10/10`, Time/Date V2
+  `18/18`, centre wake `12/12`, Now Playing `8/8`, route persistence `11/11`,
+  and preservation `13/13`.
+- The guarded writer offline plan validates all 12 ordered writes, exact Y2
+  eMMC identity, payload rehash before connection, PRELOADER last, zero
+  protected-range overlap, zero auxiliary reset, and no whole-user erase. The
+  complete launcher was exercised through its first arm prompt and stopped on
+  `N`; no device was accessed and no physical execution started.
+- Flash-ready bundle:
+  `12_build_outputs/integrity-baseline-v2-3c1c0ba-flash-ready/`.
+- This is an internal integrity-test candidate, not a Beta release. Physical
+  testing remains required before progressing to P10.
+
 # 2026-08-21 — P09 User-Data Preservation Physical Gate Passed
 
 Status: Passed; ready for integration

@@ -4,6 +4,11 @@ Date: 2026-08-21
 
 Status: **RELEASE BLOCKED**
 
+Fastboot and the simultaneous-volume chord are outside Beta v1.2 scope. They
+are not features or test gates and do not block progression. The supported
+installation/recovery lane remains the guarded updater and powered-off pinhole
+procedure.
+
 Original gate numbers remain stable in branch names. `P01`–`P16` define current
 integration priority.
 
@@ -33,6 +38,11 @@ required physical acceptance remains open.
 `Ready for test` means an exact focused candidate is built and validated but
 still requires its approved physical gate. P14 retains its earlier pass as
 historical evidence and is intentionally not started as the final release check.
+
+P10 is temporarily paused behind the light Integrity V3 focused physical gate.
+Integrity V2 passed most combined checks but exposed a saved-route launch
+artifact/black-screen regression and post-USB Stock key tones. V3 repairs only
+those boundaries and must pass its narrow test before P10 work begins.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and

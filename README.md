@@ -3,7 +3,7 @@
 Rockbox for the Innioasis Y2, hosted inside its original Android 4.4.2
 firmware. The project adds a full-screen Rockbox player, selectable cold-boot
 routes, USB mass-storage return, and normal Rockbox theme support while
-retaining the stock Y2 interface and a fixed fastboot safety route.
+retaining the stock Y2 interface and its guarded updater/recovery path.
 
 > [!WARNING]
 > Firmware flashing can erase user data or make the player unbootable. This
@@ -126,11 +126,11 @@ The default map after flashing is:
 | No volume button | Rockbox |
 | Volume Up | Y2 stock interface |
 | Volume Down | Boot Settings |
-| Volume Up + Volume Down | Configured for fastboot, but unavailable in beta |
 
 Boot Settings changes only the normal-boot player. Volume Up automatically
-becomes the other player. Volume Down and the both-volume fastboot route are
-fixed and are not shown as choices.
+becomes the other player. Volume Down is fixed and is not shown as a choice.
+Simultaneously holding both volume buttons is unsupported and unassigned for
+the beta; it is not a feature or an acceptance test.
 
 ## Boot Settings
 
@@ -151,10 +151,9 @@ verified, acknowledged, and followed by an automatic restart. If Save times
 out, does not restart, or boots with the old choice, stop testing and preserve
 the complete SD debug folder.
 
-The both-volume route remains configured for fastboot, but the physical button
-chord did not open fastboot during V88 testing. Treat it as unavailable in the
-beta and retain the proven powered-off InnioasisUpdater/pinhole restore
-procedure.
+Fastboot is not included or advertised as a beta feature. Do not depend on a
+both-volume chord. Retain the proven powered-off guarded updater/pinhole restore
+procedure for installation and recovery.
 
 ## Using Rockbox
 

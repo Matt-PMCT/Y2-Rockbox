@@ -30,9 +30,10 @@ The local beta asset folder contained:
   commit.
 
 The beta disclosed destructive format-download flashing, Bluetooth as
-untested, the unavailable both-volume fastboot chord, unresolved date/time
-persistence, and the unsigned updater executable. Generated vendor and
-firmware assets remained out of Git history.
+untested, unresolved date/time persistence, and the unsigned updater
+executable. Fastboot is not a supported beta feature; installation and recovery
+use the documented updater/pinhole path. Generated vendor and firmware assets
+remained out of Git history.
 
 The public availability of the vendor updater and stock firmware is useful
 provenance, but it does not amend the third-party rights statement in

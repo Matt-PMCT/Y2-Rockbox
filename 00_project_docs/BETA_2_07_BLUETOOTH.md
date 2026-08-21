@@ -410,8 +410,10 @@ The exact bounded LK patch preserves:
 - no button as normal boot;
 - Volume Up as the saved/default Stock route;
 - Volume Down as Boot Settings/recovery;
-- both volume keys as fastboot;
 - all other LK code and all partition layout.
+
+Fastboot is not a Beta v1.2 feature and no simultaneous-volume behavior is
+claimed or required by this Bluetooth candidate.
 
 Artifact: `build-intermediates/beta2-07-bluetooth-stock-v4-test.zip`
 

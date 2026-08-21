@@ -62,7 +62,6 @@ preserving:
 - accepted V88 preloader and LK safety behavior as the binary preimage;
 - Volume Up to Stock;
 - Volume Down to Boot Settings;
-- both-volume fastboot safety;
 - charging and error display paths;
 - unchanged boot and recovery kernels unless separately justified;
 - Android's continuous animation shield for the later handoff.
@@ -92,8 +91,7 @@ tested V99 package:
 2. Replace exactly `lk.bin` offsets `0x0836..0x087B` with a 70-byte in-place
    routine. It configures the MT6323 vibrator rail at the Y2 board's verified
    2.8 V value, begins a 60 ms pulse, enables the backlight, retains the
-   fastboot notice, ends the pulse, and returns through the original platform
-   epilogue.
+   original platform epilogue, and ends the pulse.
 3. Remove V99's obsolete Android-init first haptic from both boot ramdisks, so
    it cannot produce an unwanted second startup buzz four seconds later.
 4. Preserve the destination-ready haptic and the installed Android animation.
@@ -376,7 +374,7 @@ Offline evidence supporting a compact implementation:
 
 For that reason, v5 must remain analysis-only until its LK and kernel hooks are
 assembled against exact binary preimages and independently prove: bounded
-control-flow deltas, preserved route/charging/fastboot paths, valid boot-image
+control-flow deltas, preserved route/charging paths, valid boot-image
 geometry, deterministic rebuilds, and a complete recovery package. No partial
 LK-only or Android-init-only candidate should be presented for physical flash.
 
@@ -500,4 +498,5 @@ completing the remaining Beta 2 blockers.
 - [ ] No-button boot reaches Rockbox cleanly.
 - [ ] Volume-Up boot reaches Stock cleanly.
 - [ ] Volume-Down boot reaches Boot Settings cleanly.
-- [ ] Both-volume fastboot safety remains intact.
+- [ ] Simultaneous-volume input is not exercised or claimed as a Beta v1.2
+      feature.
