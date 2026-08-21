@@ -105,6 +105,33 @@ Covered checks:
 
 No device was connected or accessed, and no physical execution started.
 
+## Provisional build start
+
+The P09 build start was requested on 2026-08-21. The isolated worktree command
+was:
+
+```sh
+bash 00_tools/run_y2_v93_container.sh build-v99-binaries
+```
+
+It stopped in host preflight with exit status `2` before any build step or
+output creation:
+
+```text
+Missing Docker image y2-legacy-android:20260804; run 00_tools/bootstrap_y2_mac_dev.sh
+```
+
+A direct image inspection also found that this execution environment cannot
+access the Docker daemon socket. The shared toolchain bootstrap was not run:
+P09 must not mutate the shared `y2-rbox-toolchains` directory, and a host build
+would write through `$HOME` outside the isolated worktree. No input or generated
+artifact was copied from another agent's worktree.
+
+This is not a candidate build or a Ready-for-physical-test result. Once an
+isolated legacy container is available, P09 must still rebuild from the latest
+accepted P01–P08 integration baseline rather than present the older V99
+baseline as an eligible candidate.
+
 ## Physical acceptance procedure
 
 This procedure is not authorization to flash or modify the Y2. Run it only
@@ -192,10 +219,13 @@ extraction, storage routing, package scatter, or guarded writer.
 - Files changed: the read-only snapshot/comparator, its focused offline
   validator, this work record, and the top progress entry.
 - Offline result: `11/11` passed; Python compilation passed.
-- Artifacts: none built.
+- Build result: the isolated legacy-container command started but stopped at
+  host preflight because the required Docker image/daemon was unavailable.
+- Artifacts: none built or copied.
 - Physical result: not tested; no device access occurred.
 - Remaining work: incorporate the latest accepted P01–P08 baseline, rerun the
-  validator, build/lock the exact integrated candidate, obtain explicit device
-  approval, and complete the before/update/after physical procedure.
+  validator, make the isolated legacy container available, build/lock the exact
+  integrated candidate, obtain explicit device approval, and complete the
+  before/update/after physical procedure.
 - Integration status: source-safe to review/integrate, but **provisional behind
   earlier priorities**. P09 remains **Open**, not a focused or final pass.

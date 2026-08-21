@@ -24,6 +24,11 @@ behind P01–P08
 - Focused offline validation passes `11/11`, including real CLI round-trips,
   deliberate mutations in every protected class, missing-theme detection, and
   the nonzero CLI failure path. Python compilation passes.
+- The requested isolated firmware build was started with
+  `run_y2_v93_container.sh build-v99-binaries` but stopped at host preflight
+  with exit `2`: the legacy Docker image/daemon was unavailable. No build
+  output was created, no shared toolchain was bootstrapped, and no artifact or
+  input was copied from another agent's worktree.
 - No firmware was built, no device was connected or accessed, and no physical
   execution started. P09 remains Open until the tool passes around the exact
   eligible integrated candidate and the retained data is physically usable.
