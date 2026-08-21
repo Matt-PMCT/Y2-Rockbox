@@ -1,0 +1,16 @@
+Y2 Beta 2 P05 volume-long-press V1 offline validation
+Result: 7/7 passed
+
+PASS required_artifacts: all present
+PASS focused_state_gate: [PASS] setting_default_off: setting is persisted and defaults to disabled
+[PASS] playback_settings_placement: setting remains under Playback Settings only
+[PASS] state_machine_built: focused state machine is part of Android firmware sources
+[PASS] short_press_volume_mapping: enabled short presses emit one complete volume event
+[PASS] held_skip_mapping: held up/down map to next/previous and latch after one action
+[PASS] state_machine_unit_tests: volume-longpress state tests passed: 75 checks
+P05 offline gate: 6/6 passed
+PASS apk_crc_arm_payload_and_p05_symbols: {'crc': None, 'apk_sha256': '33A9C015713B2C76E8915246C7DF8B3CC9961518BDC228B93E86A6B60D9500CB', 'librockbox_sha256': '28A6719D03987497EDF029462BD90C183C158099FD1FBD5526739419883EBC0C'}
+PASS system_exact_readback_filesystem_and_sparse: {'system_sha256': '2EDC32B01D4E41948371762EF91CFDCE8B4A63BF16F2500E9BE033A117660972', 'exact_readbacks': [True, True, True], 'e2fsck_returncode': 0, 'has_fill_chunks': False}
+PASS package_identity_crc_and_scope: {'crc': None, 'package_sha256': '9045EB709530D3F73BEDFD2F29F5B90EE6A090E5DB807EC79464DA64A9AEAB49', 'changed_from_v88': ['boot.img', 'recovery.img', 'logo.bin', 'system.img'], 'lk_preserved': True}
+PASS manifest_image_hashes: {'selected_partition_count': 12, 'component_sha256': {'apk': '33A9C015713B2C76E8915246C7DF8B3CC9961518BDC228B93E86A6B60D9500CB', 'system.img': '2EDC32B01D4E41948371762EF91CFDCE8B4A63BF16F2500E9BE033A117660972'}}
+PASS recorded_package_hash: 9045EB709530D3F73BEDFD2F29F5B90EE6A090E5DB807EC79464DA64A9AEAB49 *y2-beta2-p05-volume-longpress-v1-innioasis-full.zip

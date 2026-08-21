@@ -10,8 +10,8 @@ Branch: `beta2/12-volume-long-press-skip`
 
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P05-volume-long-press-skip`
 
-Status: **Open — provisional focused implementation; integrated build and
-physical proof remain incomplete**
+Status: **Ready for physical test — exact P05 V1 candidate built and guarded;
+provisional behind P01–P04**
 
 ## Baseline and commits
 
@@ -83,21 +83,43 @@ Additional checks:
 - `git diff --check`: passed in the Rockbox submodule and superproject.
 - `python3 -m py_compile 00_tools/validate_beta2_p05_volume_longpress.py`:
   passed.
-- Canonical container preflight could not start because local Docker image
-  `y2-legacy-android:20260804` is absent. No bootstrap/download was attempted
-  and no shared external toolchain was changed.
+- The canonical `y2-legacy-android:20260804` container compiled
+  `button-android.c` and `volume-longpress.c`, linked `librockbox.so`, signed
+  the APK, and produced the system image successfully.
+- Rebuilding the final package from the same inputs reproduced the exact same
+  byte size and SHA-256 hash.
+- `validate_beta2_p05_volume_longpress_v1_package.py`: `7/7` passed.
+- `validate_beta2_p05_volume_longpress_v1_guarded_writer.py`: `7/7` passed,
+  with `physical_execution_started: false` and `device_accessed: false`.
 
 ## Artifacts and physical evidence
 
-- APK/system/full-package artifacts: none produced.
-- Artifact SHA-256 hashes: not applicable.
+- Full package:
+  `build-intermediates/y2-beta2-p05-volume-longpress-v1-innioasis-full.zip`
+  (`362341928` bytes), SHA-256
+  `9045EB709530D3F73BEDFD2F29F5B90EE6A090E5DB807EC79464DA64A9AEAB49`.
+- APK:
+  `build-intermediates/rockbox-android-y2-beta2-p05-volume-longpress-v1/rockbox-y2-beta2-p05-volume-longpress-v1.apk`,
+  SHA-256
+  `33A9C015713B2C76E8915246C7DF8B3CC9961518BDC228B93E86A6B60D9500CB`.
+- System image:
+  `build-intermediates/y2-rockbox-system-prototype-v99-runtime-completion/system.img`,
+  SHA-256
+  `2EDC32B01D4E41948371762EF91CFDCE8B4A63BF16F2500E9BE033A117660972`.
+- Guarded-writer manifest:
+  `config/y2-beta2-p05-volume-longpress-v1-guarded-writer-package-manifest.json`,
+  SHA-256
+  `4F335C1A0933419EF69DBD5FFF81FDCD6BE31E3558A506506EF5DB47C5E3B34B`.
+- Exact changed scope from accepted V88: `boot.img`, `recovery.img`,
+  `logo.bin`, and `system.img`; `lk.bin` remains byte-identical to V88.
 - Y2 device access: none.
 - Physical testing: none.
 - Flashing/writing/updating: none.
 
-The `6/6` focused offline result is not a focused pass or final pass. The gate
-remains **Open** until an exact integrated candidate is built and the required
-hardware behavior is proven.
+The exact candidate is ready for the next physical test, but it is not a final
+pass. P05 remains provisional behind P01–P04; final acceptance requires a
+rebuild from the accepted earlier-priority integration baseline and physical
+proof of the behavior below.
 
 ## Required integrated physical test
 

@@ -2,6 +2,29 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 - P05 V1 Candidate Built and Guarded for Physical Test
+
+Status: ready for physical test; provisional behind P01–P04; no device accessed
+
+- Built the exact P05 V1 candidate with the canonical
+  `y2-legacy-android:20260804` container. The build compiled the focused volume
+  long-press implementation, linked `librockbox.so`, signed the APK, and
+  produced the system and full updater images successfully.
+- Rebuilt the final package from the same inputs and reproduced its exact size
+  and SHA-256 hash.
+- Full candidate:
+  `build-intermediates/y2-beta2-p05-volume-longpress-v1-innioasis-full.zip`
+  (`362341928` bytes), SHA-256
+  `9045EB709530D3F73BEDFD2F29F5B90EE6A090E5DB807EC79464DA64A9AEAB49`.
+- Offline gates pass: focused state behavior `6/6` with `75` compiled checks,
+  package integrity `7/7`, and guarded-writer binding `7/7`.
+- The guard is bound to the exact package, manifest, canonical writer, scatter,
+  known Y2 identity/geometry, and safe 12-write contract. Physical execution
+  remained disabled; the Y2 was not accessed, flashed, written, or updated.
+- P05 is ready for its next physical test but remains provisional behind
+  P01–P04 and cannot receive final acceptance from this candidate alone.
+  Record: `00_project_docs/BETA_2_12_VOLUME_LONG_PRESS_SKIP.md`.
+
 # 2026-08-21 - P05 Volume Long-Press State Gate Passes Offline
 
 Status: provisional P05 focused implementation; gate remains open pending an
