@@ -186,7 +186,7 @@ update-safe installer (item 17) are explicitly deferred to future development.
     short-press volume behavior. V98 short presses pass, but the setting is not
     visible; move it under Playback Settings in the next build.
 14. Complete volume-only Boot Settings behavior and non-lockout mapping rules,
-    while retaining fixed Volume-Down settings and both-volume fastboot safety.
+    while retaining fixed Volume-Down settings.
     V98's page exposes only the Normal Boot choice (`Rockbox`/`Y2 Stock`) plus
     `Save & restart`; Volume Up and Volume Down remain fixed and non-editable.
     Saving `Y2 Stock` physically passed and the following no-button restart
@@ -210,6 +210,8 @@ update-safe installer (item 17) are explicitly deferred to future development.
 - Public update-safe installer/patcher that preserves user data and builds
   from an official user-supplied Y2 firmware package.
 - Power-button Rockbox hold/lock plus a deliberate full-wheel unlock gesture.
+- Re-evaluate an optional service/fastboot entry only after the beta route and
+  recovery behavior are stable. It has no current button contract.
 
 ### Next integrated physical-test scope
 
@@ -249,8 +251,7 @@ Rockbox without a static-logo pause, black gap, dim frame, or upper-menu
 artifact.
 
 This is a next-build acceptance gate for both no-button Rockbox and Volume-Up
-Stock boots. It must not change the fixed Volume-Down Boot Settings or
-both-volume fastboot safety routes.
+Stock boots. It must not change the fixed Volume-Down Boot Settings route.
 
 ## 2026-07-19 - V66 Regression; V67 Integrated Theme Gate
 

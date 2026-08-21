@@ -2,6 +2,28 @@
 
 Newest updates go at the top of this file.
 
+## 2026-08-21 - Integrity V3 Accepted as the Forward Development Baseline
+
+Integrity V3 passed the focused physical route, clock, USB-return, feedback,
+playback and power regression. It is now the mandatory P10-onward development
+baseline. Package SHA-256 is
+`0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C`.
+
+Next: merge current `main` into P10, integrate PictureFlow onto the retained V3
+submodule commit, rebuild twice from the exact V3 package, and pass both the V3
+regression validator and P10 focused validator. The old P10 V2 candidate is
+superseded. Details:
+`INTEGRITY_BASELINE_V3_PHYSICAL_PASS_AND_P10_HANDOFF.md`.
+
+## 2026-08-21 - Fastboot Removed from Beta v1.2 Scope
+
+Fastboot and the simultaneous-volume chord are not Beta v1.2 features, release
+gates, or physical test steps. Any older roadmap entry that describes fastboot
+as a next, deferred, fixed, safety, or acceptance check is a superseded
+historical record only. Reconsider an optional service entry after the boot and
+recovery paths are substantially more stable. Until then, use the documented
+guarded updater and powered-off pinhole recovery procedure.
+
 > **Historical Windows development record.** The canonical forward roadmap is
 > `mac_support/Y2_CROSS_PLATFORM_DEVELOPMENT_ROADMAP_20260804.md`. V88 remains
 > the released, physically accepted Windows baseline; V93 remains an offline

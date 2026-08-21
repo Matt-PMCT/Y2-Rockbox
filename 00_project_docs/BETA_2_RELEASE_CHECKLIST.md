@@ -368,16 +368,22 @@ test builds, not Beta 2 releases.
 
 13. [ ] **Boot Settings and route persistence — focused pass; final integrated
     regression open**
-    - Fixed Volume-Down Boot Settings, Volume-Up Stock, and both-volume fastboot
-      safety must remain reliable and non-editable.
+    - Fixed Volume-Down Boot Settings and the derived opposite-player Volume-Up
+      route must remain reliable and non-editable.
     - Save each Normal Boot choice and prove it survives restart and cold boot
       without lockout.
     - Focused pass uses retained physical evidence: released V88 proved both
       saved maps and route consumption; V96 proved unchanged-Rockbox save,
       automatic restart, Volume-Up Stock, and later no-button Rockbox cold boot;
-      V98 proved the minimal Volume-Down UI and saved-Stock restart. V39 proved
-      the unchanged LK fastboot path, but one later V88 attempt did not enter;
-      the final integrated regression must therefore recheck the chord.
+      V98 proved the minimal Volume-Down UI and saved-Stock restart.
+    - Integrity V3 repaired the combined-build saved-Stock plus Volume-Up
+      Rockbox regression. The exact current-boot map authenticated, the real
+      Rockbox activity became foreground, and the project owner observed no
+      upper-right artifact, black stranding, or timeout. V3 is the accepted
+      development baseline; this item remains open only for the final integrated
+      release candidate.
+    - Fastboot and the simultaneous-volume chord are outside Beta v1.2 scope;
+      they are neither a release feature nor a required physical check.
 
 14. [ ] **FM radio**
     - Open the actual FM application, tune and seek stations, verify antenna and
@@ -406,6 +412,11 @@ move them into Beta 2 or mark them complete without an explicit scope decision.
 
 ## Completed evidence retained for Beta 2
 
+- [x] Integrity V3 is the physically accepted development baseline for P10
+  onward. Exact package SHA-256 is
+  `0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C`;
+  deterministic validation passed `20/20`; guarded flashing and the focused
+  clock, saved-route, USB-return, feedback and playback regression passed.
 - [x] V99 guarded physical flash completed with `STEP:DONE`, `PROGRESS:100`,
   partition-table verification, protected auxiliary resets suppressed, and no
   unnecessary PRELOADER rewrite.

@@ -1,13 +1,18 @@
 # Beta 2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V7 FOCUSED PHYSICAL PASS — P14 FINAL CROSS-ROUTE REGRESSION OPEN**
-
-The V7 result remains accepted focused evidence. Later Bluetooth integration
-changes the same route, Stock-process, presentation, and cleanup boundaries, so
-this gate is deliberately repeated at P14 on the fully integrated candidate;
-see `BETA_2_GATE_EXECUTION_ORDER.md`.
+Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS; RETAINED IN INTEGRITY V3**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
+
+## Integrity V3 combined regression
+
+Integrity V2 reopened this boundary only for saved-Stock plus Volume-Up
+Rockbox: the wrapper could remain black or show an upper-right artifact even
+though root selected Rockbox. Integrity V3 binds the mapped handoff to the
+exact current boot and accepts success only after the real Rockbox activity is
+foreground. The project owner then observed no artifact, black stranding or
+sleep-timeout failure on that route, and USB return also remained visually
+clean. V3 is the accepted P10-onward baseline.
 
 ## Observed baseline
 

@@ -2,7 +2,7 @@
   "priority": "P06",
   "original_gate": 13,
   "branch": "main",
-  "base_commit": "6a9d7816758db5a59839d36d63e699e66ce9de37",
+  "base_commit": "3c1c0ba2454f09303642b81b4d39c8db2ef2522f",
   "rockbox_commit": "f2096581880b7968e15f3a1971d1224c425528ef",
   "status": "passed",
   "acceptance": "focused-branch-pass-retained-physical-evidence",

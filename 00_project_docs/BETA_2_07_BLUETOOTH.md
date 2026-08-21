@@ -4,7 +4,16 @@ Date: 2026-08-20
 
 Branch: `beta2/07-bluetooth-stock-ui`
 
-Status: **passed on Stock V8; ready for integration**
+Status: **passed on Stock V8; merged and retained in accepted Integrity V3**
+
+## Integrity V3 lineage
+
+The narrow V3 physical test did not repeat Bluetooth, because the combined
+Bluetooth V2/Stock V8 behavior had already passed in both boot orders. V3 was
+built from that exact accepted firmware lineage, not the incomplete P09/V99
+assembly, and its `20/20` validator confirms the Bluetooth route and fallback
+contracts remain in the APK. Any later candidate must retain this V3 lineage
+and still stop if Bluetooth visibly regresses.
 
 ## Acceptance gate
 
@@ -410,8 +419,10 @@ The exact bounded LK patch preserves:
 - no button as normal boot;
 - Volume Up as the saved/default Stock route;
 - Volume Down as Boot Settings/recovery;
-- both volume keys as fastboot;
 - all other LK code and all partition layout.
+
+Fastboot is not a Beta v1.2 feature and no simultaneous-volume behavior is
+claimed or required by this Bluetooth candidate.
 
 Artifact: `build-intermediates/beta2-07-bluetooth-stock-v4-test.zip`
 

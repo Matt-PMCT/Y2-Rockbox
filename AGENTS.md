@@ -110,6 +110,17 @@ physical-test candidate from the older branch state. If `main` advances after a
 candidate is built, that candidate is superseded until rebuilt from the new
 baseline and all affected validators pass again.
 
+Git ancestry alone does not prove firmware lineage. Before building, read
+`config/y2-beta2-current-accepted-baseline.json`, verify the exact accepted
+package SHA-256 used as the firmware input, and record that hash in the branch
+handoff and candidate manifest. Any older package named as an integrated or
+baseline build is superseded unless the lock explicitly identifies it.
+
+When a feature branch and `main` point the Rockbox submodule at different
+commits, do not resolve the conflict by choosing either pointer wholesale.
+Integrate the feature changes onto the accepted-baseline submodule commit and
+prove that both the accepted fixes and the new feature remain present.
+
 ## Integration ownership
 
 The integration owner is the only agent allowed to:

@@ -1,0 +1,277 @@
+{
+  "candidate": "y2-beta2-integrity-baseline-v3",
+  "package_sha256": "0e800fdbc28231dbf3dea3b64580cd3799b03ce290396eb7b8098d21f3e9f35c",
+  "apk_sha256": "7d566e1a13f33f0586f6f621b0ae6df15ff35fdff6561e184cef7333bb684237",
+  "passed": 20,
+  "total": 20,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "required_inputs_present",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "accepted_integrity_v2_base_locked",
+      "passed": true,
+      "detail": "98c09f61598c1e4d39009d28f0b3cfee7fec80ce6928a4a84af1e59774a9504f"
+    },
+    {
+      "name": "candidate_zip_crc",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "minimal_partition_delta",
+      "passed": true,
+      "detail": [
+        "boot.img",
+        "recovery.img",
+        "system.img"
+      ]
+    },
+    {
+      "name": "all_other_integrity_v2_partitions_byte_exact",
+      "passed": true,
+      "detail": {
+        "EBR1": "0eca0f26847ffd17426ffd7c9e976a7e28017cf6bc454d6478c68d3b2c52a64e",
+        "EBR2": "699e1e33054e944e7b1776a539cd41551f4a066abc51535ccfc3d50b44c4ffc7",
+        "MBR": "4be9c92be18ba4169d4b050e18811c6650eab27a487f1c67f4a49efa01cd32a1",
+        "MT6582_Android_scatter.txt": "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e",
+        "cache.img": "4aaf54d75eb29fd157c8d796bb8434fef94f8117b9d5c2736bc81ab4a1a6a76a",
+        "lk.bin": "bd001af26174188ab34bb908b5b99e2bc128aa71299905c27353c67bb84d9664",
+        "logo.bin": "b1d37ff6c4b4868fe62fb97e662fba768699d0c27219e2199ee816bf643a1a2d",
+        "preloader_eastaeon82_wet_kk.bin": "4621b206b4211bf6f4bc14b7a52564a54ec87b0386fed0e3f6679f3f34caa1e7",
+        "secro.img": "acaf48de55477d23437a81e27241ec4cfb59186369919fdd942eae41bc262fb6",
+        "userdata.img": "552e325ecf2faffeb9351022147bbfda3b7cebe25df491b2d732e85c5c68f27c"
+      }
+    },
+    {
+      "name": "candidate_manifest_matches_payloads_and_scope",
+      "passed": true,
+      "detail": [
+        "boot.img",
+        "recovery.img",
+        "system.img"
+      ]
+    },
+    {
+      "name": "boot_recovery_scripts_match_and_kernels_retained",
+      "passed": true,
+      "detail": {
+        "boot.img": "b026b2859e9bf977eca0b5f8506f67024143fbadb18e9c28c23f5e7b6a51118d",
+        "recovery.img": "b026b2859e9bf977eca0b5f8506f67024143fbadb18e9c28c23f5e7b6a51118d"
+      }
+    },
+    {
+      "name": "accepted_usb_guard_byte_exact",
+      "passed": true,
+      "detail": "65f7473717721f6a10dab6d31ce37baa22614f2b150c2df4083c15051c3e81f1"
+    },
+    {
+      "name": "current_boot_route_and_target_proof_embedded",
+      "passed": true,
+      "detail": {
+        "BUILD=\"y2-beta2-integrity-v3-current-boot-route-proof\"": 1,
+        "--es boot_id \"$BOOT_ID\"": 1,
+        "dispatch=bootstrap-submitted": 1,
+        "success_gate=actual-target-foreground": 1,
+        "dispatch=success": 1,
+        "target_foreground_validated=yes": 1,
+        "event=rockbox-cold-handoff-stock-cleanup-complete": 1
+      }
+    },
+    {
+      "name": "guard_reassert_carries_current_boot_id",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "embedded_shell_scripts_parse",
+      "passed": true,
+      "detail": {
+        "route.sh": 0,
+        "guard.sh": 0,
+        "usb.sh": 0
+      }
+    },
+    {
+      "name": "integrity_v3_apk_crc",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "apk_delta_java_and_manifest_only",
+      "passed": true,
+      "detail": [
+        "AndroidManifest.xml",
+        "classes.dex"
+      ]
+    },
+    {
+      "name": "route_feedback_bluetooth_wheel_contracts_in_dex",
+      "passed": true,
+      "detail": {
+        "beta2-integrity-v3": 1,
+        "FirmwareHome:authenticated mapped current-boot route": 1,
+        "y2.firmware.effective_route": 1,
+        "y2_rockbox_saved_stock_sound_effects": 1,
+        "suppressSoundObserved": 1,
+        "restoreSoundObserved": 1,
+        "BluetoothAudio:wired fallback applied": 1,
+        "y2_rockbox_saved_stock_haptic": 1
+      }
+    },
+    {
+      "name": "modeled_route_authentication_matrix",
+      "passed": true,
+      "detail": {
+        "normal-rockbox": true,
+        "saved-stock-volume-up-rockbox": true,
+        "stale-boot-rejected": true,
+        "wrong-effective-rejected": true,
+        "empty-home-rejected": true
+      }
+    },
+    {
+      "name": "system_embeds_exact_integrity_v3_apk",
+      "passed": true,
+      "detail": "7d566e1a13f33f0586f6f621b0ae6df15ff35fdff6561e184cef7333bb684237"
+    },
+    {
+      "name": "accepted_time_date_and_native_payloads_retained",
+      "passed": true,
+      "detail": {
+        "clock": "a5ea6c4c60d701ba357b4dbdb353bff5535bb92bf3a6e4bb856c5525bea36318",
+        "broker": "9068cd5ba653eab6ac7e46bbdeb399abbea457ddb3bd7c59508928096a02ede7",
+        "librockbox": "4d1d5dfaf0962cf95f124eed9e53f96ecd551487a31789b0b0d277a52f40d284"
+      }
+    },
+    {
+      "name": "centre_wake_keylayouts_retained",
+      "passed": true,
+      "detail": "4bdd1312fa2e281df22ab35ed1c5860c9d40e597b3fa8567fc4b5e496f1ffbdd"
+    },
+    {
+      "name": "system_filesystem_clean",
+      "passed": true,
+      "detail": "e2fsck 1.47.4 (6-Mar-2025)"
+    },
+    {
+      "name": "system_sparse_image_has_no_fill_chunks",
+      "passed": true,
+      "detail": {
+        "chunk_counts": {
+          "0xcac1": 137,
+          "0xcac3": 61
+        },
+        "fill_patterns_block_totals": {},
+        "first_chunks": [
+          {
+            "blocks": 56,
+            "file_offset": 28,
+            "index": 0,
+            "total_size": 229388,
+            "type": "0xcac1"
+          },
+          {
+            "blocks": 1,
+            "file_offset": 229416,
+            "index": 1,
+            "total_size": 12,
+            "type": "0xcac3"
+          },
+          {
+            "blocks": 1,
+            "file_offset": 229428,
+            "index": 2,
+            "total_size": 4108,
+            "type": "0xcac1"
+          },
+          {
+            "blocks": 114,
+            "file_offset": 233536,
+            "index": 3,
+            "total_size": 466956,
+            "type": "0xcac1"
+          },
+          {
+            "blocks": 356,
+            "file_offset": 700492,
+            "index": 4,
+            "total_size": 12,
+            "type": "0xcac3"
+          },
+          {
+            "blocks": 1,
+            "file_offset": 700504,
+            "index": 5,
+            "total_size": 4108,
+            "type": "0xcac1"
+          },
+          {
+            "blocks": 3279,
+            "file_offset": 704612,
+            "index": 6,
+            "total_size": 12,
+            "type": "0xcac3"
+          },
+          {
+            "blocks": 1608,
+            "file_offset": 704624,
+            "index": 7,
+            "total_size": 6586380,
+            "type": "0xcac1"
+          },
+          {
+            "blocks": 1,
+            "file_offset": 7291004,
+            "index": 8,
+            "total_size": 4108,
+            "type": "0xcac1"
+          },
+          {
+            "blocks": 2299,
+            "file_offset": 7295112,
+            "index": 9,
+            "total_size": 9416716,
+            "type": "0xcac1"
+          },
+          {
+            "blocks": 1,
+            "file_offset": 16711828,
+            "index": 10,
+            "total_size": 4108,
+            "type": "0xcac1"
+          },
+          {
+            "blocks": 398,
+            "file_offset": 16715936,
+            "index": 11,
+            "total_size": 1630220,
+            "type": "0xcac1"
+          }
+        ],
+        "has_fill_chunks": false,
+        "header": {
+          "blk_sz": 4096,
+          "checksum": 0,
+          "chunk_hdr_sz": 12,
+          "file_hdr_sz": 28,
+          "magic": 3978755898,
+          "major": 1,
+          "minor": 0,
+          "total_blks": 209920,
+          "total_chunks": 198
+        },
+        "path": "/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/integration-main/build-intermediates/beta2-integrity-v3-system/system.img",
+        "raw_output_bytes": 859832320,
+        "raw_payload_bytes": 522158080,
+        "raw_size": 859832320,
+        "sha256": "e1ce4f73cb6f2f0b7fb2cc0d6ad86ba0f381ea9b0acd9f52ac7cbeafd53d6965",
+        "size": 522160484
+      }
+    }
+  ],
+  "device_action": "none"
+}
