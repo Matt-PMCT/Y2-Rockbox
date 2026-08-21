@@ -38,3 +38,12 @@ Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and
 offline evidence. Runtime-changing candidates still require ordered integration
 and exact combined-candidate validation.
+
+## Test-build baseline rule
+
+Every new physical-test build must contain the integration owner's latest local
+`main` commit. The integration owner merges accepted work into `main`, then
+merges that baseline into each active feature branch. Branch agents must verify
+`git merge-base --is-ancestor main HEAD` exits `0` immediately before building
+and record both full commit hashes with the candidate. A candidate built before
+`main` advances is superseded until it is rebuilt and revalidated.
