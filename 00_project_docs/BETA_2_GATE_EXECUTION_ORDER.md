@@ -9,7 +9,7 @@ integration priority.
 
 | Priority | Gate label | Branch | Status |
 |---|---|---|---|
-| P01 | Bluetooth: combined Rockbox + Stock | `beta2/07-bluetooth-stock-ui` | **In progress** |
+| P01 | Bluetooth: combined Rockbox + Stock | `beta2/07-bluetooth-stock-ui` | **Passed** |
 | P02 | PictureFlow artwork and cache | `beta2/08-pictureflow-cache-artwork` | **Ready for integration** |
 | P03 | Centre-button screen wake | `beta2/10-centre-button-wake` | **Passed** |
 | P04 | Now Playing navigation | `beta2/11-now-playing-navigation` | **Passed** |
