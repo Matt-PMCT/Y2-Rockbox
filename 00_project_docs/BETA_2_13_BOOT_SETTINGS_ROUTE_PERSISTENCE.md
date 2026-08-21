@@ -100,6 +100,56 @@ Coverage:
 The validator created no firmware package, accessed no device, and performed no
 flash, erase, format, reset, fastboot command, or other physical action.
 
+## Provisional build start
+
+The isolated P06 build was started on 2026-08-21. Build inputs were staged only
+inside this worktree and verified before use:
+
+```text
+accepted V88 package:
+40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE
+
+Android debug signing key:
+94DA319B65C2514E84DAAA6315EEF0FAC8EAEC33ED8EE4D4D330D0FF09F4D232
+```
+
+The canonical baseline preparation completed under
+`build-intermediates/v92-local-baseline`. It extracted the V88 APK/resources
+and produced the isolated raw system base. The host-only V97 branding stage
+also completed:
+
+```text
+build-intermediates/y2-v97-integrated-fixes-branding/logo.bin
+SHA-256: 59F0B0B7C85EF2C1FC40AF58501CCD6195611F579EA1349A4E39316F29018E0E
+changed slots: 0,38
+preserved slots: 1–37
+```
+
+The Android compilation stage is paused before APK creation because the managed
+execution sandbox cannot connect to Docker Desktop's Unix socket. The pinned
+`y2-legacy-android:20260804` container is mandatory for Java 8, Android API 19,
+build-tools 19.1.0, NDK r10e, and the Linux x86-64 toolchain. No substitute
+compiler or another worktree's V99 output was used.
+
+Resume from this exact worktree in a host terminal with Docker access:
+
+```sh
+bash 00_tools/run_y2_v93_container.sh build-v99-binaries
+```
+
+After that succeeds, build and validate the package before considering any
+physical step:
+
+```sh
+python3 00_tools/build_y2_v99_runtime_completion_full.py
+python3 00_tools/validate_y2_v99_runtime_completion.py
+python3 00_tools/validate_beta2_p06_boot_settings_route_persistence.py
+```
+
+Current build boundary: baseline and branding inputs ready; APK, P06 system
+image, full firmware package, guarded-writer binding, and physical package hash
+do not yet exist.
+
 ## Retained focused physical evidence
 
 Earlier images provide useful but incomplete evidence:
@@ -186,7 +236,7 @@ perform or recommend a modifying fastboot operation.
 - Files added: focused P06 validator, generated `11/11` reports, and this work
   record.
 - Production firmware behavior changed: no.
-- Artifact: none.
+- Artifact: none; the provisional build is paused before APK creation.
 - Artifact SHA-256: not applicable.
 - Physically tested in this branch: nothing.
 - Current status term: **Open**.

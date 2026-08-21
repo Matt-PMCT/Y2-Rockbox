@@ -2,6 +2,27 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — P06 provisional build started; container compile paused
+
+- Staged the accepted V88 package and Android debug signing key only inside the
+  isolated P06 worktree. Their SHA-256 values match the canonical locked values
+  `40636D...88E4DE` and `94DA31...F4D232`.
+- Canonical V88 baseline preparation completed under P06
+  `build-intermediates/`, including APK/resource extraction and raw system-image
+  conversion.
+- Rebuilt the V97/V99 branding input from that V88 package. `logo.bin` SHA-256
+  is `59F0B0B7C85EF2C1FC40AF58501CCD6195611F579EA1349A4E39316F29018E0E`;
+  only normal slots 0 and 38 changed, while charging/error slots 1–37 remained
+  exact.
+- Android compilation is paused before APK creation because the managed sandbox
+  cannot access Docker Desktop's Unix socket. The pinned legacy container is
+  required; no substitute compiler and no other worktree's generated V99
+  artifact were used.
+- Resume in this P06 worktree with
+  `bash 00_tools/run_y2_v93_container.sh build-v99-binaries`, then build and
+  validate the full package. There is currently no P06 test package or artifact
+  SHA-256, and no device action occurred.
+
 # 2026-08-21 — Beta v1.2.0 P06 provisional offline gate passes
 
 - Started the isolated `beta2/13-boot-settings-route-persistence` branch from
