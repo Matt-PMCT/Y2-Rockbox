@@ -22,6 +22,10 @@ Status: Track Seeking merged; remaining priorities relabeled P11–P17
 - Preserved the latest PictureFlow state under its new P11 label: the isolated
   branch's V3 candidate is Ready for test at SHA-256 `6bdea5a...e9aa`; no
   physical action or feature-code merge was performed during this docs update.
+- Audited the post-build `main` delta as documentation-only: it changes no
+  source, script, config, manifest, submodule pointer, firmware input,
+  validator, artifact lock, or generated payload. The exact P11 candidate is
+  therefore not superseded merely by recording this naming/status update.
 
 # 2026-08-21 — Integrity Baseline V3 Physically Passed and Locked on Main
 

@@ -80,6 +80,14 @@ merges that baseline into each active feature branch. Branch agents must verify
 and record both full commit hashes with the candidate. A candidate built before
 `main` advances is superseded until it is rebuilt and revalidated.
 
+The integration owner may retain an exact candidate across a later
+documentation-only `main` advance after auditing the complete changed-file
+list. The exception is valid only when source, scripts, configuration,
+manifests, submodule pointers, firmware inputs, validators, and artifact locks
+are unchanged. The Beta V2 naming/table update after the P11 V3 build meets
+that narrow condition, so it does not supersede the hash-locked PictureFlow
+candidate above.
+
 The ancestry check is necessary but not sufficient. The current artifact lock
 is `config/y2-beta2-current-accepted-baseline.json`. Until another baseline is
 physically accepted and that lock is intentionally advanced, every candidate

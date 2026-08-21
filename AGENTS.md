@@ -110,6 +110,17 @@ physical-test candidate from the older branch state. If `main` advances after a
 candidate is built, that candidate is superseded until rebuilt from the new
 baseline and all affected validators pass again.
 
+A post-build `main` advance may be classified as documentation-only by the
+integration owner without superseding the exact candidate. The owner must audit
+and record the complete changed-file list and prove that the advance changes
+only human-readable documentation, agent instructions, or text evidence. It
+must not change source, scripts, configuration, manifests, submodule pointers,
+firmware inputs, generated payloads, validators, or artifact-lock data. Any
+uncertain or non-documentation delta supersedes the candidate normally. This
+exception prevents the act of recording a completed build from invalidating
+that same byte-locked build; it does not permit feature work to bypass the
+latest accepted runtime baseline.
+
 Git ancestry alone does not prove firmware lineage. Before building, read
 `config/y2-beta2-current-accepted-baseline.json`, verify the exact accepted
 package SHA-256 used as the firmware input, and record that hash in the branch
