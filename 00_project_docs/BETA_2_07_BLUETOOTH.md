@@ -1,10 +1,24 @@
 # Beta 2 Item 07 — Bluetooth
 
-Date: 2026-08-19
+Date: 2026-08-21
 
-Branch: `beta2/07-bluetooth`
+Rockbox-focused branch: `beta2/07-bluetooth`
 
-Status: **V1 superseded before flash; V2 physically accepted**
+Combined integration branch: `beta2/07-bluetooth-stock-ui`
+
+Status: **Rockbox V2 focused pass retained; combined Rockbox/Stock gate open**
+
+The original V2 physical test proved the Rockbox half only. Native Stock
+Bluetooth was not exercised, and later failed on the integrated image despite
+passing on untouched official Stock. Stock V6 subsequently proved that native
+Stock Bluetooth and the following Rockbox Bluetooth regression can both
+function on one preserved system payload, but its Stock handoff exposed a long
+black interval and the following Rockbox boot retained upper-right Stock-process
+artifacts. Stock V7 is built and offline-validated to correct that presentation
+and process-cleanup boundary. It still needs the complete combined physical
+regression before the gate closes.
+
+See `BETA_2_GATE_EXECUTION_ORDER.md` for its P01 priority and current exit gate.
 
 ## Acceptance gate
 
@@ -20,6 +34,11 @@ Status: **V1 superseded before flash; V2 physically accepted**
   from the Y2 speaker. A manual Play resumes through wired headphones when
   connected, otherwise through normal local output.
 - Back returns cleanly from Android Bluetooth Settings to the Rockbox root UI.
+- Stock UI opens its native Bluetooth manager, discovers and connects the same
+  test device, routes Stock playback over A2DP, handles controls and
+  disconnect/reconnect, and returns cleanly to Stock.
+- Both routes pass on the same exact integrated image with a clean animation-to-
+  foreground handoff and no hidden Stock-process overlay artifacts.
 
 ## Evidence and root cause
 
@@ -160,5 +179,6 @@ Physical result: **passed on the exact V2 candidate**.
   fallback, reconnection refresh, 23 play/pause and 11 next key-down events, and
   no Rockbox crash or ANR.
 
-The Bluetooth gate is complete. The candidate remains an internal focused test
-image until the remaining Beta 2 checklist items pass.
+The Rockbox half of the Bluetooth gate passed on this candidate. The combined
+gate remains open until the Stock integration branch passes both routes and the
+presentation/process-cleanup regression on one exact image.

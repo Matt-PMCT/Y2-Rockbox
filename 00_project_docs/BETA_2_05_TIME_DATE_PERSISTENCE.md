@@ -2,8 +2,8 @@
 
 Branch: `beta2/05-time-date-persistence`
 
-Release state: physically accepted on Time/Date V2. The branch is ready to
-merge into the Beta v1.2.0 integration baseline.
+Release state: focused physical pass on Time/Date V2; P10 final integrated
+regression remains open.
 
 ## Persistent failure traced before V1
 
@@ -164,4 +164,6 @@ action fault, not a clock-persistence failure: the full cold reboot recreated
 the complete Rockbox/Android process stack and retained the value. The project
 owner deferred repair of that action to Beta v1.3.0.
 
-Beta v1.2.0 checklist item 5 is complete.
+This remains accepted focused evidence. Under the reordered Beta v1.2.0 gate
+model, P10 must repeat the time/date regression on the exact integrated release
+candidate before checklist item 5 closes finally.

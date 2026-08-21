@@ -1,6 +1,11 @@
 # Beta 2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS**
+Status: **V7 FOCUSED PHYSICAL PASS — P14 FINAL CROSS-ROUTE REGRESSION OPEN**
+
+The V7 result remains accepted focused evidence. Later Bluetooth integration
+changes the same route, Stock-process, presentation, and cleanup boundaries, so
+this gate is deliberately repeated at P14 on the fully integrated candidate;
+see `BETA_2_GATE_EXECUTION_ORDER.md`.
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 

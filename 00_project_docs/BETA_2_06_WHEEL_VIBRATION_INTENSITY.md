@@ -4,8 +4,8 @@ Date: 2026-08-19
 
 Branch: `beta2/06-wheel-vibration-intensity`
 
-Status: **V1 rejected; V2 core behavior accepted; V3 accepted on physical
-hardware**
+Status: **V1 rejected; V2 core behavior accepted; V3 focused physical pass;
+P11 final integrated regression open**
 
 ## Acceptance gate
 
@@ -244,4 +244,8 @@ not persist, or an accepted baseline feature regresses.
 - SD requests confirm Rockbox `setting_index=0`, `total_ms=0` and later
   `setting_index=5`, `total_ms=90`, matching the physical test.
 
-Physical result: **passed on V3**.
+Physical result: **focused pass on V3**.
+
+Under the reordered Beta v1.2.0 gate model, P11 must repeat the independent
+Stock/Rockbox haptic regression on the exact integrated release candidate before
+checklist item 6 closes finally.

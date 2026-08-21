@@ -9,15 +9,25 @@ Status: **RELEASE BLOCKED**
 This is the authoritative checklist for the next Y2 Rockbox beta release.
 Reference this document when selecting, developing, testing, or closing work.
 
+Execution priority is defined in `BETA_2_GATE_EXECUTION_ORDER.md`. Original
+gate numbers below are stable historical identifiers and no longer imply work
+order. `AGENTS.md` defines the mandatory isolated-worktree rules for parallel
+branch agents.
+
 **Do not ship, publish, tag, or describe Beta 2 as complete while any checkbox
 in Release-blocking work remains open.** An item may be checked only after its
 complete acceptance criteria have passed on physical hardware and the result is
 recorded here. Offline implementation alone is not a pass.
 
-Work through the release-blocking items one at a time. Diagnose the selected
-item, make a focused change, run its targeted offline checks, and physically
-test it when required before closing it. Intermediate development images are
-test builds, not Beta 2 releases.
+Focused implementation may occur in parallel only in separate Git worktrees.
+Integration, candidate building, device work, and physical acceptance proceed
+sequentially in the P01–P16 order. Intermediate development images are test
+builds, not Beta 2 releases.
+
+A historical focused physical pass is retained as evidence, but it is not a
+final pass after later integrated changes affect the same boot, route, Android
+process, system-image, USB, or presentation boundary. Such gates remain open
+until they pass again on the exact integrated release candidate.
 
 ## Release-blocking work
 
@@ -63,7 +73,8 @@ test builds, not Beta 2 releases.
      item 4 passes and must profile the complete preloader, LK, init, Android,
      route, Rockbox-service, native-main, and first-root-frame critical path.
 
-2. [x] **USB Storage screen on the first cable connection**
+2. [ ] **USB Storage screen on the first cable connection — focused pass;
+   final integrated regression open**
    - Verify first insertion from both Rockbox and Stock, including after a cold
      boot. Charging without the USB Storage screen is a failure.
    - Physical pass on accepted v6 baseline: Rockbox displayed USB Storage after
@@ -71,7 +82,8 @@ test builds, not Beta 2 releases.
      four seconds on the first insertion with `Turn on USB storage` active.
      Direct unplug returned immediately and cleanly to each route's root UI.
 
-3. [x] **Clean USB storage lifecycle on both routes**
+3. [ ] **Clean USB storage lifecycle on both routes — focused pass; final
+   integrated regression open**
    - Enable storage, mount both volumes, safely eject them on the Mac, disable
      storage, rebuild Rockbox storage where applicable, and unplug.
    - No crash dialog, frozen background, unwanted foreground UI, lost storage,
@@ -83,7 +95,8 @@ test builds, not Beta 2 releases.
      exception, process death, ANR, or crash dialog. Transient top-edge artifacts
      and feedback beeps are explicitly owned by items 4 and 6.
 
-4. [x] **Rockbox-only suppression of unwanted Stock overlays**
+4. [ ] **Rockbox-only suppression of unwanted Stock overlays — focused pass;
+   final cross-route regression open**
    - Stock database/media-scan prompts must not cover Rockbox.
    - Required Stock media scanning and storage services must continue to work
      normally on the Stock route.
@@ -125,9 +138,14 @@ test builds, not Beta 2 releases.
      no artifact or popup, clean unplug, and one prompt after stable
      unplug/reconnect. SD evidence confirms two successful launches for two
      physical cable sessions, one five-poll rearm, and no extra first-session
-     launch. Item 4 is complete.
+     launch. This focused result remains accepted evidence.
+   - Later Bluetooth integration changes boot routing, Stock process isolation,
+     animation release, and hidden Stock-process cleanup. Item 4 is therefore
+     deliberately reopened as P14, the final combined Rockbox/Stock behavior
+     regression before rollback and release evidence.
 
-5. [x] **Time and date saving and persistence**
+5. [ ] **Time and date saving and persistence — focused pass; final integrated
+   regression open**
    - Active work record: `BETA_2_05_TIME_DATE_PERSISTENCE.md`.
    - Set a new value, confirm live clock advance, then verify it after screen
      sleep, Rockbox restart, complete power-off, Rockbox boot, and Stock boot.
@@ -144,9 +162,11 @@ test builds, not Beta 2 releases.
      navigation remained responsive, seconds advanced across sleep/wake, the
      corrected value survived a full Rockbox cold reboot, Stock showed the same
      time and correct day, and January 2022 never returned. The separate
-     non-working `System → Restart Rockbox` action is deferred to v1.3.0.
+     non-working `System → Restart Rockbox` action is deferred to v1.3.0. This
+     is retained as a focused pass; the P10 integrated regression remains open.
 
-6. [x] **Wheel vibration intensity**
+6. [ ] **Wheel vibration intensity — focused pass; final integrated regression
+   open**
    - Active work record: `BETA_2_06_WHEEL_VIBRATION_INTENSITY.md`.
    - `0 ms` must produce no vibration from wheel movement or selection.
    - Non-zero levels must be clearly distinguishable, preview immediately, and
@@ -179,9 +199,10 @@ test builds, not Beta 2 releases.
      not alter Rockbox's saved `90 ms`. Sleep/wake remained normal.
    - SD evidence pairs all 18 Rockbox entries with 18 verified restores across
      both Stock states (`0` and `1`), with no failed write, incomplete restore,
-     or armed journal left behind. Item 6 is complete.
+     or armed journal left behind. This is retained as a focused pass; the P11
+     integrated regression remains open.
 
-7. [x] **Bluetooth**
+7. [ ] **Bluetooth — active combined Rockbox/Stock integration gate (P01)**
    - Active work record: `BETA_2_07_BLUETOOTH.md`.
    - Open a stable Bluetooth Settings screen, pair a device, route playback over
      A2DP, verify media controls, disconnect/reconnect, and confirm wired-output
@@ -203,7 +224,19 @@ test builds, not Beta 2 releases.
    - SD evidence identifies the exact V2 build and records two Settings
      launches, two A2DP connections, one disconnect with local-route fallback,
      successful reconnect refresh, remote media events, and no Rockbox crash or
-     ANR. Item 7 is complete.
+     ANR. This closes the Rockbox-only half, not the combined gate.
+   - The original physical test omitted native Stock Bluetooth. Official Stock
+     later proved the same JBL discovery, pairing, A2DP, controls, disconnect,
+     and reconnect path works, while the integrated image failed it. The gate
+     was correctly reopened as an integration regression.
+   - Stock V6 produced a combined image on which native Stock Bluetooth and the
+     following no-button Rockbox Bluetooth regression both functioned. It is
+     not accepted because Stock exposed a long black handoff and the following
+     Rockbox boot retained upper-right Stock-process artifacts.
+   - Stock V7 preserves both functional Bluetooth implementations and changes
+     only route/presentation cleanup in boot and recovery. Offline focused and
+     guarded-writer checks pass. Physical presentation plus complete Stock and
+     Rockbox Bluetooth regression remain required before item 7 can close.
 
 8. [ ] **PictureFlow artwork and cache stability**
    - Active work record: `BETA_2_08_PICTUREFLOW_CACHE_ARTWORK.md`.

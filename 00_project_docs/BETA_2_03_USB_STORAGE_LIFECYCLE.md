@@ -1,6 +1,10 @@
 # Beta 2 Item 3 — USB Storage Lifecycle
 
-Status: **PHYSICAL PASS — BRANCH PAUSED**
+Status: **FOCUSED PHYSICAL PASS — P13 FINAL INTEGRATED REGRESSION OPEN**
+
+The original result remains accepted evidence. Later integrated changes must
+repeat this gate on the exact release candidate before final closure; see
+`BETA_2_GATE_EXECUTION_ORDER.md`.
 
 Branch: `beta2/03-usb-storage-lifecycle`
 
