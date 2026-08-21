@@ -8,7 +8,7 @@ Size: 366,781,486 bytes
 SHA-256: 40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE
 Offline validation: 24/24 passed
 Reproducibility: identical SHA-256 across two package builds
-Physical status: saved-route readback repair passed; release gates remain
+Physical status: selected as the Beta v0.1.0 firmware base
 ```
 
 Additional payload hashes:
@@ -95,6 +95,26 @@ before reaching `provider-query-ok`; both saves then completed normally.
 Tracked evidence summary:
 `Progress logs/v88-physical-route-readback-pass/evidence-summary.md`
 
+The subsequent beta regression also passed:
+
+- saving the already-selected Rockbox choice and automatic restart;
+- no-button Rockbox and Volume-Up Stock boots;
+- 15-minute audio playback and hardware controls;
+- sleep and wake;
+- theme selection and persistence;
+- internal-storage and microSD playback;
+- USB storage enable, transfer, safe eject, disable and automatic Rockbox
+  return;
+- normal power off; and
+- official-stock rollback.
+
+The initially reported post-USB display scaling was resolved by physical
+comparison photographs. SNAZZ3 deliberately defines a 420-pixel-wide menu
+viewport starting 30 pixels from the left edge, while MacClassic uses an
+almost full-screen 468x354 viewport. V88 continued to report and draw a full
+480x360 framebuffer. The visual difference follows the selected theme and is
+not a USB display failure.
+
 ## Build
 
 From PowerShell in the repository root:
@@ -155,12 +175,23 @@ qualification.
 Stop on any flash error, save error, wrong route, missing marker, or unexpected
 formatting behavior. Do not retry by changing SP Flash Tool modes.
 
-## Release gate remaining
+## Beta v0.1.0 decision
 
-V88's saved-route readback repair is physically accepted, but V88 is not yet a
-public release. The returned evidence does not prove the unchanged-Rockbox
-save, Volume-Up Stock after Rockbox is selected, or fixed both-volume fastboot
-route. Public approval also still requires playback, controls, sleep/wake,
-power, USB, SD and theme regressions, successful official-stock rollback,
-redistribution/licensing confirmation, release checksums, and the
-self-contained flasher/firmware asset set described in the repository README.
+V88 is the physically tested base for Beta v0.1.0. The public asset is an
+outer-file rename of the byte-identical ZIP:
+
+```text
+Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip
+SHA-256:
+40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE
+```
+
+The remaining limitations are disclosed rather than treated as stable-release
+passes:
+
+- Bluetooth is untested.
+- The both-volume fastboot chord did not open fastboot.
+- Date/time persistence remains unresolved.
+- InnioasisUpdater performs a destructive full-device format-download.
+
+See `00_project_docs/Y2_ROCKBOX_BETA_V0.1.0_RELEASE.md`.
