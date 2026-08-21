@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 - P05 Volume Long-Press State Gate Passes Offline
+
+Status: provisional P05 focused implementation; gate remains open pending an
+integrated build and physical proof
+
+- Worked only in the isolated `beta2/12-volume-long-press-skip` worktree from
+  superproject base `0f9e712` and Rockbox submodule base `b5ceaa2`.
+- Replaced the embedded two-flag JNI gesture logic with a focused state machine
+  that preserves disabled passthrough and enabled short-volume behavior while
+  latching exactly one Next/Previous action per hold.
+- Added duplicate-down resistance, setting-disable cleanup, per-key state, and
+  deterministic re-arming after release.
+- Added a compiled C transition suite and focused validator. The P05 gate
+  passes `6/6`, including `75` state-machine checks.
+- Full Android build preflight is unavailable because the local canonical
+  Docker image `y2-legacy-android:20260804` is absent. No device was accessed,
+  no artifact was produced, and no external/shared toolchain was modified.
+- P05 remains provisional behind P01–P04 and is not a focused or final pass.
+  Record: `00_project_docs/BETA_2_12_VOLUME_LONG_PRESS_SKIP.md`.
+
 # 2026-08-13 - Beta 2 Authoritative Checklist Established
 
 Status: Beta 2 release blocked pending completion of every non-deferred gate
