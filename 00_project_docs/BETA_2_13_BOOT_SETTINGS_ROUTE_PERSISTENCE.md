@@ -1,4 +1,4 @@
-# Beta v1.2.0 P06 — Boot Settings and Route Persistence
+# Beta v1.2.0 P04 — Boot Settings and Route Persistence
 
 Date: 2026-08-21 (Australia/Sydney)
 
@@ -7,20 +7,23 @@ evidence; final integrated release regression remains required**
 
 ## Assignment
 
-- Priority: `P06`
+- Current priority: `P04`
 - Original gate: `13`
 - Branch: `beta2/13-boot-settings-route-persistence`
 - Worktree:
   `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P06-boot-settings-route-persistence`
 - Base parent commit: `0f9e71264acdceb9115327ec54da5974f1afd2c4`
 - Base Rockbox commit: `b5ceaa250ce987808b0026d96bcfbd8919d04f37`
-- Baseline identity: V99 snapshot, before accepted P01–P05 integration
+- Baseline identity: V99 snapshot, before the then-current P01–P05 integration
 
 This branch has no production-firmware delta. Its focused result is accepted
 from the released V88 route evidence plus the later V96 and V98 physical
-regressions on the same route/save lineage. P01 still owns the current
-integration baseline, and the combined release candidate retains a final route
+regressions on the same route/save lineage. Current `main` owns the integration
+baseline, and the combined release candidate retains a final route
 regression before Beta v1.2.0 release approval.
+
+Historical entries below retain the former `P06` label and worktree directory;
+the execution-order table is authoritative for the current `P04` label.
 
 ## Required behavior
 
