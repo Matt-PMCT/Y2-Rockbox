@@ -218,7 +218,7 @@ test builds, not Beta 2 releases.
    - V99 has already preserved MacClassic-Dark; the complete data gate remains
      open until all listed data is checked.
 
-10. [ ] **Centre-button screen wake — ready for integration; final integrated
+10. [ ] **Centre-button screen wake — branch passed and merged; final integrated
     regression open**
     - Active work record: `BETA_2_10_CENTRE_BUTTON_WAKE.md`.
     - Wake must be responsive, return to the previous screen, cause no
@@ -228,14 +228,18 @@ test builds, not Beta 2 releases.
       in just under one second without visible navigation or select-through.
     - P03 confirms that V99 inherits the complete implementation with no new
       runtime delta. Its dedicated deterministic source contract passes
-      `12/12`, and the project owner approves the branch as ready for
-      integration.
+      `12/12`; the project owner accepted the evidence-only branch and it is
+      merged into local `main`.
     - The checkbox remains open until the behavior passes on the exact
       integrated candidate after P01 and P02.
 
-11. [ ] **Back/Menu navigation from Now Playing**
+11. [ ] **Back/Menu navigation from Now Playing — branch passed and merged;
+    final integrated regression open**
     - Short press returns directly to the Rockbox root.
     - Long press deliberately returns to the previous browsing context.
+    - P04 confirms the inherited mappings with an `8/8` deterministic validator
+      and accepted prior physical evidence. The evidence-only branch is merged
+      into local `main`; the checkbox remains open for the exact final candidate.
 
 12. [ ] **Volume-button long-press track skipping**
     - The option must remain under Playback Settings.

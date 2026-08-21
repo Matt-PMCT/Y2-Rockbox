@@ -10,7 +10,11 @@ Branch: `beta2/11-now-playing-navigation`
 
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P04-now-playing-navigation`
 
-Status: **READY FOR INTEGRATION — PROVISIONAL FOCUSED PASS AFTER P01–P03**
+Status: **PASSED AND MERGED INTO LOCAL MAIN — FINAL INTEGRATED REGRESSION OPEN**
+
+The evidence-only branch was merged into local `main` at merge commit `575b76f`.
+It adds no runtime delta. The inherited behavior must still be preserved and
+rechecked on the final integrated candidate.
 
 ## Acceptance contract
 

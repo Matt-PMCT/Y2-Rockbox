@@ -1,0 +1,37 @@
+# Beta v1.2.0 Gate Priority Table
+
+Date: 2026-08-21
+
+Status: **RELEASE BLOCKED**
+
+Original gate numbers remain stable in branch names. `P01`–`P16` define current
+integration priority.
+
+| Priority | Gate label | Branch | Status |
+|---|---|---|---|
+| P01 | Bluetooth: combined Rockbox + Stock | `beta2/07-bluetooth-stock-ui` | **In progress** |
+| P02 | PictureFlow artwork and cache | `beta2/08-pictureflow-cache-artwork` | **Ready for integration** |
+| P03 | Centre-button screen wake | `beta2/10-centre-button-wake` | **Passed** |
+| P04 | Now Playing navigation | `beta2/11-now-playing-navigation` | **Passed** |
+| P05 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **In progress** |
+| P06 | Boot Settings and route persistence | `beta2/13-boot-settings-route-persistence` | **In progress** |
+| P07 | FM radio | `beta2/14-fm-radio` | **In progress** |
+| P08 | Boot feedback and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
+| P09 | User data and configuration preservation | `beta2/09-user-data-config-preservation` | **In progress** |
+| P10 | Time/date final regression | `beta2/05-time-date-persistence` | **Passed** |
+| P11 | Wheel vibration final regression | `beta2/06-wheel-vibration-intensity` | **Passed** |
+| P12 | USB first-connect final regression | `beta2/02-usb-first-connect` | **Passed** |
+| P13 | USB storage lifecycle final regression | `beta2/03-usb-storage-lifecycle` | **Passed** |
+| P14 | Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Passed** |
+| P15 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
+| P16 | Final release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
+
+`Passed` records accepted branch work merged into local `main`. All affected
+behaviors remain subject to the final integrated regression before release.
+`Ready for integration` means branch work exists but integration, rebuild, or
+required physical acceptance remains open.
+
+Later branches may be integrated before earlier priorities when they add no
+conflicting runtime delta and the project owner accepts existing physical and
+offline evidence. Runtime-changing candidates still require ordered integration
+and exact combined-candidate validation.

@@ -2,8 +2,8 @@
 
 Date: 2026-08-21
 
-Status: **Ready for integration — project-owner approved; final
-integrated physical regression remains open**
+Status: **Passed and merged into local main; final integrated regression remains
+open**
 
 ## Assignment
 
@@ -16,9 +16,9 @@ integrated physical regression remains open**
 - Pinned Rockbox source commit:
   `b5ceaa250ce987808b0026d96bcfbd8919d04f37`
 
-This branch is provisional behind P01 and P02. It is not eligible for physical
-acceptance until the integration owner incorporates the accepted P01 and P02
-baseline and rebuilds the exact P03 candidate.
+The evidence-only branch was merged into local `main` at merge commit `d9595da`.
+It adds no runtime delta. The inherited behavior must still be preserved and
+rechecked on the final integrated candidate.
 
 ## Acceptance contract
 

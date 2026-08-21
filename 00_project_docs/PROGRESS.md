@@ -21,20 +21,18 @@ remains required
   combined-candidate regression.
 - Work record: `BETA_2_11_NOW_PLAYING_NAVIGATION.md`.
 
-# 2026-08-21 - Beta 2 P03 Ready for Integration
+# 2026-08-21 - Beta 2 P03 Integrated
 
-Status: ready for integration; project-owner approved; final integrated physical
+Status: focused branch evidence accepted and merged; final integrated physical
 regression remains open
 
 - The project owner accepted the complete V98 physical behavior, the absence of
   a P03 runtime delta, and the dedicated `12/12` source-contract result as
   sufficient evidence for integration.
-- Gate 10 now records
-  `ready for integration; final integrated regression open`. Its release-blocking
-  checkbox remains unchecked because this is not a final pass.
-- The integration owner may merge the P03 handoff, preserve the inherited wake
-  implementation, rebuild the exact combined candidate, and run the short
-  physical regression before final closure.
+- Gate 10 is merged into local `main` with no runtime delta. Its release-blocking
+  checkbox remains unchecked pending the exact final combined-candidate test.
+- The integration owner must preserve the inherited wake implementation and run
+  the short physical regression before final closure.
 - No device access, package build, or physical step occurred for this status
   update.
 
