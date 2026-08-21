@@ -2,6 +2,78 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — P09 User-Data Preservation Physical Gate Passed
+
+Status: Passed; ready for integration
+
+- Installed the exact `c292903f...e0e` integrated candidate through the guarded
+  writer; all 12 write targets and their readbacks passed.
+- Immutable evidence hashes are `3d2f3d2e...d761a` before and
+  `fa348f69...c0ce6` after. The comparison passed all five categories across
+  2,998 files with no missing, changed, or added file.
+- After safe eject and a complete cold boot, MacClassic-Dark remained selected,
+  the database played a known SD-card track without rebuild, the saved `0 ms`
+  wheel setting remained silent, all seven installed themes remained, and
+  iClassic-MOD loaded before MacClassic-Dark was restored cleanly.
+- The observed delayed haptic/animation, interrupted animation, and long black
+  boot gap are recorded for P13 and do not change the P09 result.
+- P09 is ready to merge. P16 retains the requirement to repeat the immutable
+  preservation boundary around the final release installation.
+
+# 2026-08-21 — P09 Integrated Preservation Candidate Ready for Test
+
+Status: Ready for physical test; immutable before snapshot required before flash
+
+- Rebuilt P09 from branch head `24a96d2`, which contains the latest accepted
+  local `main` baseline `3118070` and therefore P01–P08. The ancestry check
+  passed immediately before the build.
+- Two complete isolated builds were byte-identical. The exact package is
+  `362350575` bytes with SHA-256
+  `c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e`.
+  The earlier pre-integration package `259cfe66...9eb81` is superseded.
+- Updated the runtime validator for the accepted verified native clock setter
+  and locked the new APK, system-image, package, manifest, writer, and launcher
+  identities. Runtime/package passes `9/9`; guarded writer and execution
+  wrapper each pass `7/7`; preservation evidence passes `13/13`.
+- No device was accessed and no physical write started. P09 cannot pass until
+  the immutable before snapshot is collected, this exact candidate is
+  installed, the after comparison passes all five categories, and the retained
+  state is physically confirmed after a cold boot.
+
+# 2026-08-21 — P09 User-Data Preservation Evidence Prepared
+
+Status: Ready for integration; deterministic provisional build and offline
+evidence pass; physical acceptance remains blocked behind P01–P08
+
+- Reconciled Gate 09's incomplete evidence. V98 physically retained existing
+  music, configuration, and `MacClassic-Dark`, but no immutable before/after
+  inventory covered database files and every installed third-party theme.
+- Confirmed the user-visible Rockbox storage boundary is the separate `FAT`
+  partition with `is_download: false`; the current source also retains the V41
+  user-config ownership and recoverable-database safeguards.
+- Added a read-only mounted-volume snapshot/comparator covering music on both
+  volumes, `config.cfg`, selected-theme fields, every `database*.tcd`, and all
+  pre-existing files in the theme asset directories. Added files are allowed;
+  any missing or byte-changed pre-existing file fails by category.
+- The tool requires a complete database and a named installed third-party theme
+  before recording evidence, validates its manifest before comparison, and
+  refuses to place output inside either measured volume or over the immutable
+  before snapshot.
+- Focused offline validation passes `13/13`, including real CLI round-trips,
+  deliberate mutations in every protected class, missing-theme detection, and
+  the nonzero CLI failure path. It also covers the clean-worktree build parent
+  and nested-worktree toolchain resolution fixes. Python compilation passes.
+- Completed the isolated legacy-container build/package sequence twice. APK,
+  system image, and full package were byte-identical across both builds. The
+  provisional full package is `362342141` bytes, SHA-256
+  `259cfe66b178b90c405bf2408c4cec92a90bde8c6014e66e39139e27be59eb81`.
+- Runtime/package validation passes `9/9`; guarded-writer binding and execution
+  wrapper/launcher validation each pass `7/7`. The execution paths remain
+  separately approval-gated.
+- No device was connected or accessed and no physical execution started. P09
+  is Ready for integration, but P01–P08 must be accepted and an integration
+  owner must rebuild the exact integrated candidate before physical testing.
+
 # 2026-08-21 — P06 focused branch marked Passed from retained beta evidence
 
 - Rechecked released V88 physical evidence: both Rockbox and Stock save

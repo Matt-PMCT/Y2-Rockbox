@@ -310,12 +310,20 @@ test builds, not Beta 2 releases.
    - Verify cache generation/rebuild, corrupt-cache recovery, return to Rockbox,
      and stability after restart.
 
-9. [ ] **User data and configuration preservation**
+9. [x] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,
      and installed/third-party themes across focused development updates and the
      final Beta 2 installation.
-   - V99 has already preserved MacClassic-Dark; the complete data gate remains
-     open until all listed data is checked.
+   - P09 passed on the exact integrated candidate. Immutable before/after
+     manifests covered 2,998 files with zero missing, changed, or added files;
+     music, database, settings, selected theme, and theme assets all reported
+     preserved.
+   - The cold-boot regression retained MacClassic-Dark, the functional database
+     and known SD-card playback, the saved silent `0 ms` wheel setting, and all
+     seven installed themes. iClassic-MOD loaded correctly and MacClassic-Dark
+     restored cleanly.
+   - P16 must repeat the same immutable preservation proof around the final Beta
+     v1.2.0 installation.
 
 10. [ ] **Centre-button screen wake — branch passed and merged; final integrated
     regression open**
