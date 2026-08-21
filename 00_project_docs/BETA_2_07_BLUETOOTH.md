@@ -594,3 +594,78 @@ Rockbox must transition directly from the animation to a usable foreground UI,
 with no large black interval and no persistent upper-right artifacts. Bluetooth
 functions already passed on the exact preserved system payload but remain part
 of the final regression check before item 7 closes.
+
+## Stock V7 physical test — partial result
+
+- The guarded V7 flash completed and verified successfully.
+- Volume-Up reached the Stock language-selection screen and then Stock root.
+- Presentation still failed: after the second haptic the display dimmed, went
+  black for about five seconds, and only then exposed Stock. The release gate
+  must be revisited in the final boot-sequence branch; animation must remain
+  bright and uninterrupted until the selected UI is genuinely drawable.
+- Stock did not show its normal media-scan prompt, and Music remained empty
+  despite the SD card being present. Requiring a USB-storage on/off cycle to
+  trigger indexing is not acceptable. The current physical test must first
+  distinguish an unmounted SD card from a mounted-but-unindexed media library.
+- Bluetooth item 7 remains open. No pass or merge is permitted from this
+  partial result.
+
+Offline comparison after the missing-scan report established that this is not
+a missing Stock or Rockbox Bluetooth payload:
+
+- V7 `system.img` is byte-identical to the physically accepted Rockbox
+  Bluetooth V2 and Stock V3 system image (`545EFFE2...A28ABA`).
+- The Stock `MyLauncher.apk`, Android `Bluetooth.apk/.odex`,
+  `MediaProvider.apk/.odex`, and `Settings.apk/.odex` extracted from V7 are
+  byte-identical to official Stock 3.1.7.
+- V7 `userdata.img` is also the exact official Stock sparse image. The SD card
+  is mounted because Stock Files lists its music, so this is specifically a
+  Stock database-scan launch failure rather than missing media or storage.
+- The material handoff difference from the earlier scan-capable path is the
+  reconstructed Volume-Up `SW_REBOOT` route: V6/V7 explicitly start Stock
+  `MainActivity`, while the older path allowed Stock's normal HOME/Splash and
+  boot receivers to establish its runtime. Stock source shows first-use scan
+  initiation in `MainActivity` and boot/remount recovery in
+  `BootCompletedReceiver`/`SDReceiver`. The V7 SD trace is required to identify
+  which trigger was missed or interrupted before changing the handoff.
+
+## Stock V7 SD root cause and V8 candidate
+
+The V7 trace identifies a deterministic handoff bug, not a Bluetooth or storage
+payload problem:
+
+- Android completed at uptime 57.64 seconds and the first explicit Stock start
+  succeeded.
+- Stock correctly showed `SplashActivity`, then first-run
+  `SetLanguageActivity`. V7 accepted only exact `MainActivity`, so it issued ten
+  repeated Main starts over the legitimate language screen.
+- The loop ended as `explicit-stock-handoff-failed` at uptime 88.13 seconds.
+  No Stock-quiesced marker was created, so animation release came from the
+  75-second fail-open at uptime 80.20 seconds. This explains the slow dim/black
+  reveal.
+- Stock source starts the first-use database scan from `MainActivity`. Repeated
+  forced starts during the Splash/language transition explain why Files saw the
+  mounted SD while Music remained unindexed.
+
+V8 starts the signed Stock `SplashActivity` exactly once, then passively accepts
+any foreground Activity owned by the signed Stock package. This covers the
+legitimate Splash, first-run language, scan-dialog and root flows without
+relaunching Main. It retains V7's Rockbox hidden-Stock cleanup and changes only
+the route and guard scripts in boot/recovery.
+
+Artifact: `build-intermediates/beta2-07-bluetooth-stock-v8-test.zip`
+
+SHA-256: `98C09F61598C1E4D39009D28F0B3CFEE7FEC80CE6928A4A84AF1E59774A9504F`
+
+Offline result:
+
+- Focused validation passes 10/10.
+- Guarded-writer validation passes 9/9.
+- A repeat build is byte-identical.
+- The offline writer plans 12 exact writes, finds zero protected overlaps,
+  performs no whole-user erase, and reports no device access.
+- System, official Stock launcher/Bluetooth/media files, accepted Rockbox
+  Bluetooth V2, userdata, cache, LK, kernels and every other partition remain
+  byte-identical to V7.
+
+V8 remains a focused physical-test candidate, not an accepted Beta release.

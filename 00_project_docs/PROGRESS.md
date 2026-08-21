@@ -2,6 +2,29 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — Stock Bluetooth V7 SD root cause fixed in V8 candidate
+
+- V7 SD evidence proves its first Stock start succeeded into signed Splash and
+  first-run language selection. The script incorrectly demanded exact Main,
+  relaunched Main ten times over the legitimate language page, failed at uptime
+  88.13 seconds, and never created its Stock-quiesced marker. The presentation
+  guard consequently released through its 75-second fail-open at uptime 80.20
+  seconds, matching the delayed dim/black reveal.
+- Stock Files saw the SD music while Music stayed empty. Offline source confirms
+  first-use scanning starts from Stock Main; the repeated launches disrupted
+  that normal startup path. Stock launcher, Bluetooth, MediaProvider, Settings,
+  userdata, and accepted Rockbox Bluetooth remain exact, so payload mixing is
+  ruled out.
+- V8 starts signed Stock Splash once and passively accepts any signed Stock-owned
+  foreground Activity, including Splash, first-run language, scan UI and Main.
+  It never relaunches Main over a legitimate Stock page and retains V7's
+  Rockbox hidden-Stock cleanup.
+- Built `beta2-07-bluetooth-stock-v8-test.zip`, SHA-256
+  `98C09F61598C1E4D39009D28F0B3CFEE7FEC80CE6928A4A84AF1E59774A9504F`.
+  Focused validation passes 10/10, writer validation passes 9/9, repeat builds
+  are byte-identical, and the offline plan reports 12 writes, zero protected
+  overlaps, no whole-user erase, and no device access.
+
 # 2026-08-21 — Stock Bluetooth V7 closes the measured presentation gaps
 
 - V6 physically passed native Stock discovery, pairing, A2DP playback,
@@ -7517,3 +7540,24 @@ Important flashing constraint:
   `AD9B935F8C1E3914821E7C3759C6030D093DFB791E7E4C8DBCCAE15CD79B1306`.
   Provenance/CRC/13-file verification passes and the protected-range-safe direct
   writer passes 9/9 offline checks with exactly 12 writes and no device access.
+# 2026-08-21 — Stock Bluetooth V7 physical test exposes media-scan regression
+
+- Guarded V7 flashing completed with `STEP:DONE`, `PROGRESS:100`, and verified
+  legacy partition tables.
+- Volume-Up reached Stock language selection and Stock root, but the display
+  dimmed after the second haptic and showed about five seconds of black before
+  Stock became visible. This remains a final boot-sequence release blocker:
+  animation must stay bright and uninterrupted until the selected UI is ready.
+- Stock showed no normal media-scan prompt and its Music view was empty with
+  the SD card installed. A USB-storage toggle must not be required to trigger
+  indexing. The live test is distinguishing SD mount visibility from scanner
+  failure before any Bluetooth acceptance decision.
+- Item 7 remains open; V7 is neither accepted nor merged.
+- Offline extraction rules out payload mixing as the cause. V7 carries the
+  exact accepted Rockbox Bluetooth V2/Stock V3 system image; its Stock launcher,
+  Bluetooth, MediaProvider, and Settings APK/odex pairs match official Stock
+  byte-for-byte, and userdata is the official Stock sparse image. Files can see
+  the SD music, proving mount success. The remaining delta is the V6/V7
+  `SW_REBOOT` route's explicit `MainActivity` handoff versus Stock's older
+  natural HOME/Splash/receiver startup. SD diagnostics will determine whether
+  the first-use scan or boot receiver was missed before V8 changes that route.

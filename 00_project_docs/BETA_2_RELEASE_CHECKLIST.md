@@ -277,6 +277,22 @@ test builds, not Beta 2 releases.
      focused checks pass 10/10, writer checks pass 9/9, and repeat builds are
      byte-identical. Item 7 remains open for the clean Stock/Rockbox physical
      presentation regression.
+   - Stock V7 physically reached Stock, but still dimmed and exposed an
+     approximately five-second black interval before the language/Stock UI.
+     It also did not initiate the normal Stock SD media scan and Music was
+     empty. Boot presentation is retained as a final pre-release gate, while
+     automatic Stock media indexing is an immediate functional blocker. V7 is
+     not accepted or merged.
+   - V7 SD evidence proves the first Stock start succeeded into Splash and the
+     legitimate first-run language screen. The script incorrectly demanded
+     exact Main foreground, relaunched Main ten times, failed its handoff, and
+     reached the animation's 75-second fail-open. V8 removes that loop, starts
+     signed Stock Splash once, and passively accepts signed Stock Splash,
+     language, scan and Main states. Its focused validation passes 10/10,
+     writer validation passes 9/9, and repeat SHA-256 is
+     `98C09F61598C1E4D39009D28F0B3CFEE7FEC80CE6928A4A84AF1E59774A9504F`.
+     Item 7 remains open for Stock automatic media scan, Bluetooth regression,
+     and clean no-button Rockbox presentation.
 
 8. [ ] **PictureFlow artwork and cache stability**
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.

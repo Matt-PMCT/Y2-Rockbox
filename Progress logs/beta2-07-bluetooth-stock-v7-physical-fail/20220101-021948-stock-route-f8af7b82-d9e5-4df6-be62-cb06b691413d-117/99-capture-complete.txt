@@ -1,0 +1,8 @@
+build=y2-beta2-bluetooth-stock-v7-clean-presentation-handoff
+route=stock
+session=20220101-021948-stock-route-f8af7b82-d9e5-4df6-be62-cb06b691413d-117
+completion=fail-safe
+reason=explicit-stock-handoff-failed
+diagnostic_policy=foreground-ready-quiescence
+completed_date=Sat Jan  1 00:00:32 GMT 2022
+completed_uptime=88.13 191.49
