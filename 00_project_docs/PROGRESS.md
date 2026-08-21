@@ -2,16 +2,17 @@
 
 Newest updates go at the top of this file.
 
-# 2026-08-21 - Beta 2 P03 Approved as a Provisional Pass
+# 2026-08-21 - Beta 2 P03 Ready for Integration
 
-Status: project-owner provisional pass; safe for integration; final integrated
-physical regression remains open
+Status: ready for integration; project-owner approved; final integrated physical
+regression remains open
 
 - The project owner accepted the complete V98 physical behavior, the absence of
   a P03 runtime delta, and the dedicated `12/12` source-contract result as
-  sufficient evidence for a provisional pass.
-- Gate 10 now records `provisional pass; final integrated regression open`. Its
-  release-blocking checkbox remains unchecked because this is not a final pass.
+  sufficient evidence for integration.
+- Gate 10 now records
+  `ready for integration; final integrated regression open`. Its release-blocking
+  checkbox remains unchecked because this is not a final pass.
 - The integration owner may merge the P03 handoff in sequence after P01 and
   P02, preserve the inherited wake implementation, rebuild the exact combined
   candidate, and run the short physical regression before final closure.

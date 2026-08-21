@@ -2,7 +2,7 @@
 
 Date: 2026-08-21
 
-Status: **Provisional pass — project-owner approved for integration; final
+Status: **Ready for integration — project-owner approved; final
 integrated physical regression remains open**
 
 ## Assignment
@@ -30,14 +30,14 @@ A short Centre press while the display is asleep must:
 4. leave playing audio uninterrupted.
 
 The inherited implementation and historical physical evidence are accepted as
-a provisional pass. The release-blocking checkbox remains open until these
-behaviors pass on the exact integrated candidate.
+sufficient for integration. The release-blocking checkbox remains open until
+these behaviors pass on the exact integrated candidate.
 
-## Provisional approval
+## Integration approval
 
-On 2026-08-21, the project owner approved P03 as a provisional pass safe to
-merge. This approval rests on the absence of a new runtime delta, the dedicated
-`12/12` offline source-contract result, and the complete V98 physical behavior.
+On 2026-08-21, the project owner approved P03 as ready for integration. This
+approval rests on the absence of a new runtime delta, the dedicated `12/12`
+offline source-contract result, and the complete V98 physical behavior.
 
 This is not a `Final pass`. The integration owner must preserve the P03
 implementation when incorporating P01 and P02, rebuild the exact candidate, and
@@ -62,14 +62,14 @@ implementation is already inherited:
 The wake path contains no playback, media-button, PCM, audio-manager, or service
 stop action. Its only runtime effect is Rockbox task ownership.
 
-## Accepted provisional evidence
+## Accepted integration evidence
 
 On the physical V98 image, audio continued through power-button sleep and one
 short Centre press returned directly to Now Playing in just under one second
 without visible navigation or select-through. The project owner accepts this
 result, together with the no-runtime-delta audit, as the evidence for the P03
-provisional pass. It is not promoted to a final pass on a later integrated
-candidate.
+ready-for-integration status. It is not promoted to a final pass on a later
+integrated candidate.
 
 ## Offline validation
 
