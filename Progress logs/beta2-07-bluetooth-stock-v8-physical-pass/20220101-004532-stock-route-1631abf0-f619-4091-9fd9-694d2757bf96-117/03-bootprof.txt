@@ -1,0 +1,15 @@
+----------------------------------------
+1	    BOOT PROF (unit:msec)
+----------------------------------------
+       419        : preloader
+      1525        : lk
+----------------------------------------
+      2362.425153 : Kernel_init_done
+      4096.809845 : INIT: on init start
+      4281.675768 : INIT:eMMC:Mount_START
+      4555.333153 : INIT:eMMC:Mount_END
+      4557.192307 : INIT:PROTECT:Mount_START
+      4606.926307 : INIT:PROTECT:Mount_END
+      4676.492460 : post-fs-data: on modem start
+      4694.873691 : INIT: user build setting
+----------------------------------------

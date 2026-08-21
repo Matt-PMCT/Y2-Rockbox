@@ -1,0 +1,27 @@
+build=y2-beta2-bluetooth-stock-v6-explicit-stock-handoff
+route=rockbox
+readiness=proven
+readiness_attempts=8
+environment_repaired=1
+effective_BOOTCLASSPATH=/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar
+route_owner=root init_shell bootstrap plus Y2RouteShieldService
+command=am start -W -n org.rockbox/.Y2FirmwareHomeActivity --es physical_route stock --es route rockbox
+ready_date=Sat Jan  1 00:16:53 GMT 2022
+ready_uptime=23.04 32.00
+dispatch_phase=root-exclusive-home-gate total_attempt=0 wrapper_result=0 has_expected_activity=1 has_error=0 date=Sat Jan  1 00:16:54 GMT 2022 uptime=23.90 32.70
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { cmp=org.rockbox/.Y2FirmwareHomeActivity (has extras) }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: org.rockbox/.Y2FirmwareHomeActivity
+ThisTime: 0
+TotalTime: 0
+Complete
+dispatch=success
+successful_phase=root-exclusive-home-gate
+successful_total_attempt=0
+success_date=Sat Jan  1 00:16:54 GMT 2022
+success_uptime=23.91 32.71
+dispatch_signal=/data/local/tmp/Y2_V81_DEBUG/route-dispatched-4e79d7af-4ced-4b85-8f4b-c8ac21414154-rockbox.txt
+inline_takeover_log=/data/local/tmp/Y2_V81_DEBUG/inline-takeover-4e79d7af-4ced-4b85-8f4b-c8ac21414154-rockbox.txt

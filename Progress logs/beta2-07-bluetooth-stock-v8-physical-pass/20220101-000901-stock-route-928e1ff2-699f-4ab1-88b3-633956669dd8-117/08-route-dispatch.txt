@@ -1,0 +1,41 @@
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup
+route=stock
+readiness=proven
+readiness_attempts=7
+environment_repaired=1
+effective_BOOTCLASSPATH=/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar
+route_owner=root init_shell bootstrap plus Y2RouteShieldService
+command=am start -W -n org.rockbox/.Y2FirmwareHomeActivity --es physical_route settings --es route stock
+ready_date=Sat Jan  1 00:09:17 GMT 2022
+ready_uptime=20.51 38.09
+dispatch_phase=root-exclusive-home-gate total_attempt=0 wrapper_result=0 has_expected_activity=1 has_error=0 date=Sat Jan  1 00:09:18 GMT 2022 uptime=21.32 39.62
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { cmp=org.rockbox/.Y2FirmwareHomeActivity (has extras) }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: org.rockbox/.Y2FirmwareHomeActivity
+ThisTime: 0
+TotalTime: 0
+Complete
+dispatch=success
+successful_phase=root-exclusive-home-gate
+successful_total_attempt=0
+success_date=Sat Jan  1 00:09:18 GMT 2022
+success_uptime=21.34 39.66
+dispatch_signal=/data/local/tmp/Y2_V81_DEBUG/route-dispatched-928e1ff2-699f-4ab1-88b3-633956669dd8-stock.txt
+inline_takeover_log=/data/local/tmp/Y2_V81_DEBUG/inline-takeover-928e1ff2-699f-4ab1-88b3-633956669dd8-stock.txt
+stock_handoff=single-native-splash-start wrapper_result=0 error=0 date=Sat Jan  1 00:09:23 GMT 2022 uptime=25.70 49.12
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Starting: Intent { flg=0x10000000 cmp=com.innioasis.y2/com.innioasis.y1.activity.SplashActivity }
+Status: ok
+Activity: com.innioasis.y2/com.innioasis.y1.activity.SplashActivity
+ThisTime: 3414
+TotalTime: 3414
+Complete
+--- foreground after single native Stock start ---
+  mFocusedActivity: ActivityRecord{41c366e0 u0 com.innioasis.y2/com.innioasis.y1.activity.MainActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{4209ee80 token=Token{41e804b0 ActivityRecord{41c366e0 u0 com.innioasis.y2/com.innioasis.y1.activity.MainActivity t2}}}
+stock_handoff=submitted-once component=com.innioasis.y2/com.innioasis.y1.activity.SplashActivity followup=passive-stock-foreground-proof

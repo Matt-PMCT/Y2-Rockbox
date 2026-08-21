@@ -1,0 +1,26 @@
+Y2 V81 BOOTCLASSPATH-repaired bounded route diagnostics
+build=y2-beta2-bluetooth-stock-v6-explicit-stock-handoff
+physical_route=settings
+route=stock
+route_map_key=volume_up
+route_map_source=built-in-defaults
+route_map_file=/data/system/y2_boot_routes.conf
+session=20220101-003246-stock-route-a340f8f1-5e55-4f69-ad35-07561498a0e5-117
+boot_id=a340f8f1-5e55-4f69-ad35-07561498a0e5
+internal_output=/data/local/tmp/Y2_V81_DEBUG/20220101-003246-stock-route-a340f8f1-5e55-4f69-ad35-07561498a0e5-117
+capture_window_seconds=300
+selection_owner=immutable physical route plus saved effective mapping
+physical_route_property_immutable=yes
+start_trigger=post-fs-data
+readiness=Settings uses package/activity/router readiness; Stock uses boot completion; Rockbox starts behind the native animation when writable storage is ready
+dispatch=Settings launches at UI readiness; Stock and Rockbox retain their stronger readiness gates
+counter_implementation=shell built-in arithmetic only
+date=Sat Jan  1 00:32:46 GMT 2022
+uptime=4.59 13.98
+id=uid=0(root) gid=0(root) groups=1000(system),1004(input),1007(log),1015(sdcard_rw),1023(media_rw),1028(sdcard_r),2000(shell) context=u:r:init_shell:s0
+selinux=Enforcing
+ro.bootmode=unknown
+ro.factorytest=0
+sys.boot_completed=
+service.bootanim.exit=
+y2.bootanim.rootready=0

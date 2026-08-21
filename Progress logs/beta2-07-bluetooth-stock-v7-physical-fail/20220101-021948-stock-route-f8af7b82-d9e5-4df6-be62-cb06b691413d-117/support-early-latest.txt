@@ -1,0 +1,5 @@
+build=y2-beta2-bluetooth-stock-v2-diagnostics-quiesced
+route=stock
+diagnostic_policy=single-marker-no-live-collectors
+boot_id=f8af7b82-d9e5-4df6-be62-cb06b691413d
+uptime=4.54 13.91

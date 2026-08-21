@@ -1,0 +1,2 @@
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:00:00 GMT 2022 uptime=56.89 146.01 broker=start route=stock route_wait=0 parser=shell-builtins authority=root-init-shell activity=com.android.systemui/.usb.UsbStorageActivity policy=rockbox-session-latched-stable-disconnect-rearm rearm_cycles=5
+build=y2-beta2-overlay-v7-usb-session-latch date=Sat Jan  1 00:00:00 GMT 2022 uptime=56.93 146.02 usb_state_change previous=unknown current=DISCONNECTED config=mass_storage,adb framework_state=mass_storage,adb session_latched=0 disconnect_cycles=0 prompted=0

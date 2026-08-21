@@ -1,0 +1,22 @@
+elapsed=0 date=Sat Jan  1 00:00:09 GMT 2022 uptime=65.31 157.99 boot_completed=1
+    mResumedActivity: ActivityRecord{41c80c40 u0 com.innioasis.y2/com.innioasis.y1.activity.MainActivity t2}
+  mFocusedActivity: ActivityRecord{41c80c40 u0 com.innioasis.y2/com.innioasis.y1.activity.MainActivity t2}
+  mCurrentFocus=null
+  mFocusedApp=AppWindowToken{423e48e0 token=Token{41dd1d50 ActivityRecord{41c80c40 u0 com.innioasis.y2/com.innioasis.y1.activity.MainActivity t2}}}
+event=target-first-foreground elapsed=0 date=Sat Jan  1 00:00:09 GMT 2022 uptime=65.33 158.00
+target_package=com.innioasis.y2 target_class=MainActivity target_component=com.innioasis.y2/com.innioasis.y1.activity.MainActivity
+event=stock-runtime-isolation-begin
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Component {org.rockbox/org.rockbox.Y2FirmwareRouteReceiver} new state: disabled
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Component {org.rockbox/org.rockbox.Y2StorageReceiver} new state: disabled
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+Component {org.rockbox/org.rockbox.Helper.MediaButtonReceiver$MediaReceiver} new state: disabled
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.
+event=stock-runtime-isolation-complete marker=/data/local/tmp/Y2_V81_DEBUG/stock-quiesced-1631abf0-f619-4091-9fd9-694d2757bf96.txt
+event=stock-ready-haptic-after-foreground-quiescence
+event=runtime-diagnostics-quiesced route=stock target=com.innioasis.y2/com.innioasis.y1.activity.MainActivity

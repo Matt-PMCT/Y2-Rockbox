@@ -1,0 +1,105 @@
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:45:32 GMT 2022 uptime=4.63 14.17 guard=start policy=launch-independent-bounded-presentation-plus-system-broker physical_route=stock inherited_BOOTCLASSPATH= inherited_BOOTCLASSPATH_EX= effective_BOOTCLASSPATH=/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar effective_BOOTCLASSPATH_EX=/system/framework/mediatek-op.jar missing_boot_jars=
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:45:32 GMT 2022 uptime=4.66 14.18 guard=route-resolved route=stock source=authenticated-property-with-file-fallback
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:45:32 GMT 2022 uptime=4.73 14.18 bootanimation=release-armed route=stock property=y2.bootanim.rootready watcher_pid=205 poll_seconds=1 hard_fail_open_seconds=75 launch_owner=unchanged-v4
+===== cycle=0 repairs=0 date=Sat Jan  1 00:45:32 GMT 2022 uptime=4.75 14.18 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=1 repairs=0 date=Sat Jan  1 00:45:34 GMT 2022 uptime=5.80 14.28 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=2 repairs=0 date=Sat Jan  1 00:45:35 GMT 2022 uptime=6.87 15.25 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=3 repairs=0 date=Sat Jan  1 00:45:36 GMT 2022 uptime=7.90 16.85 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=4 repairs=0 date=Sat Jan  1 00:45:37 GMT 2022 uptime=8.94 18.39 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=5 repairs=0 date=Sat Jan  1 00:45:38 GMT 2022 uptime=9.98 19.30 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=6 repairs=0 date=Sat Jan  1 00:45:39 GMT 2022 uptime=11.02 19.93 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=7 repairs=0 date=Sat Jan  1 00:45:40 GMT 2022 uptime=12.07 20.70 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=8 repairs=0 date=Sat Jan  1 00:45:41 GMT 2022 uptime=13.10 21.38 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=9 repairs=0 date=Sat Jan  1 00:45:42 GMT 2022 uptime=14.14 22.19 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=10 repairs=0 date=Sat Jan  1 00:45:43 GMT 2022 uptime=15.18 23.04 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=11 repairs=0 date=Sat Jan  1 00:45:44 GMT 2022 uptime=16.22 23.73 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=12 repairs=0 date=Sat Jan  1 00:45:45 GMT 2022 uptime=17.25 24.47 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=13 repairs=0 date=Sat Jan  1 00:45:46 GMT 2022 uptime=18.30 25.35 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=14 repairs=0 date=Sat Jan  1 00:45:47 GMT 2022 uptime=19.34 26.23 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=15 repairs=0 date=Sat Jan  1 00:45:48 GMT 2022 uptime=20.41 26.94 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=16 repairs=0 date=Sat Jan  1 00:45:49 GMT 2022 uptime=21.47 27.81 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=17 repairs=0 date=Sat Jan  1 00:45:50 GMT 2022 uptime=22.51 28.51 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=18 repairs=0 date=Sat Jan  1 00:45:51 GMT 2022 uptime=23.55 60.22 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=19 repairs=0 date=Sat Jan  1 00:45:52 GMT 2022 uptime=24.58 62.28 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=20 repairs=0 date=Sat Jan  1 00:45:53 GMT 2022 uptime=25.62 64.28 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=21 repairs=0 date=Sat Jan  1 00:45:54 GMT 2022 uptime=26.66 65.86 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=22 repairs=0 date=Sat Jan  1 00:45:55 GMT 2022 uptime=27.69 66.85 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=23 repairs=0 date=Sat Jan  1 00:45:56 GMT 2022 uptime=28.73 67.84 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=24 repairs=0 date=Sat Jan  1 00:45:58 GMT 2022 uptime=29.78 69.16 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=25 repairs=0 date=Sat Jan  1 00:45:59 GMT 2022 uptime=30.82 70.93 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=26 repairs=0 date=Sat Jan  1 00:46:00 GMT 2022 uptime=31.85 72.25 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=27 repairs=0 date=Sat Jan  1 00:46:01 GMT 2022 uptime=32.89 73.15 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=28 repairs=0 date=Sat Jan  1 00:46:02 GMT 2022 uptime=33.93 74.04 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=29 repairs=0 date=Sat Jan  1 00:46:03 GMT 2022 uptime=34.98 74.91 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=30 repairs=0 date=Sat Jan  1 00:46:04 GMT 2022 uptime=36.02 75.66 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=45 repairs=0 date=Sat Jan  1 00:46:19 GMT 2022 uptime=51.23 87.75 =====
+physical_route=stock route=stock boot_completed=
+
+===== cycle=60 repairs=0 date=Sat Jan  1 00:00:10 GMT 2022 uptime=66.45 158.30 =====
+physical_route=stock route=stock boot_completed=1
+
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:00:13 GMT 2022 uptime=69.24 158.95 bootanimation=released route=stock reason=stock-main-foreground-quiesced watcher_cycle=64 hard_fail_open_seconds=75
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:00:13 GMT 2022 uptime=69.53 159.10 bootanimation=released route=stock reason=stock-main-foreground-quiesced marker=/data/local/tmp/Y2_V81_DEBUG/stock-quiesced-1631abf0-f619-4091-9fd9-694d2757bf96.txt cycles=63
+build=y2-beta2-bluetooth-stock-v8-native-stock-startup date=Sat Jan  1 00:00:13 GMT 2022 uptime=69.55 159.10 guard=exit reason=stock-runtime-isolated marker=/data/local/tmp/Y2_V81_DEBUG/stock-quiesced-1631abf0-f619-4091-9fd9-694d2757bf96.txt cycles=63
