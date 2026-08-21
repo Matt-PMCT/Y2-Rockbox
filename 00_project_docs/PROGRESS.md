@@ -2,6 +2,25 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 - P04 Now Playing Navigation Integrated
+
+Status: focused branch evidence accepted and merged; final integrated regression
+remains required
+
+- Audited the P04 parent baseline `0f9e712` and Rockbox submodule baseline
+  `b5ceaa2`. The required short Back/Menu to root and long Back to previous
+  browser mappings are already present, so no runtime source change is needed.
+- Added the read-only P04 validator. It verifies exclusive button mappings,
+  modeled short/long event sequences with no release-through, WPS destinations,
+  Android Back translation, action prerequisite semantics, and Centre-button
+  play/pause retention.
+- The focused offline gate passes `8/8`. No firmware image, package, or flash
+  artifact was created, and the Y2 was not accessed.
+- The project owner accepted the prior V98 physical evidence and unchanged
+  mappings for branch integration. The behavior remains scheduled for the final
+  combined-candidate regression.
+- Work record: `BETA_2_11_NOW_PLAYING_NAVIGATION.md`.
+
 # 2026-08-21 - Beta 2 P03 Ready for Integration
 
 Status: ready for integration; project-owner approved; final integrated physical
