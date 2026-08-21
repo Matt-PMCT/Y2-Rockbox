@@ -218,9 +218,20 @@ test builds, not Beta 2 releases.
    - V99 has already preserved MacClassic-Dark; the complete data gate remains
      open until all listed data is checked.
 
-10. [ ] **Centre-button screen wake**
+10. [ ] **Centre-button screen wake — ready for integration; final integrated
+    regression open**
+    - Active work record: `BETA_2_10_CENTRE_BUTTON_WAKE.md`.
     - Wake must be responsive, return to the previous screen, cause no
       select-through, and never interrupt playing audio.
+    - V98 physically demonstrated the complete behavior: audio continued
+      through sleep and one short Centre press returned directly to Now Playing
+      in just under one second without visible navigation or select-through.
+    - P03 confirms that V99 inherits the complete implementation with no new
+      runtime delta. Its dedicated deterministic source contract passes
+      `12/12`, and the project owner approves the branch as ready for
+      integration.
+    - The checkbox remains open until the behavior passes on the exact
+      integrated candidate after P01 and P02.
 
 11. [ ] **Back/Menu navigation from Now Playing**
     - Short press returns directly to the Rockbox root.

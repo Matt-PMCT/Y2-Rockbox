@@ -2,6 +2,39 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 - Beta 2 P03 Ready for Integration
+
+Status: ready for integration; project-owner approved; final integrated physical
+regression remains open
+
+- The project owner accepted the complete V98 physical behavior, the absence of
+  a P03 runtime delta, and the dedicated `12/12` source-contract result as
+  sufficient evidence for integration.
+- Gate 10 now records
+  `ready for integration; final integrated regression open`. Its release-blocking
+  checkbox remains unchecked because this is not a final pass.
+- The integration owner may merge the P03 handoff, preserve the inherited wake
+  implementation, rebuild the exact combined candidate, and run the short
+  physical regression before final closure.
+- No device access, package build, or physical step occurred for this status
+  update.
+
+# 2026-08-21 - Beta 2 P03 Centre-Wake Contract Audited
+
+Status: P03 inherited implementation passes a dedicated offline source contract
+
+- Confirmed the isolated assignment on `beta2/10-centre-button-wake` at parent
+  base `0f9e71264acdceb9115327ec54da5974f1afd2c4` with Rockbox source
+  `b5ceaa250ce987808b0026d96bcfbd8919d04f37`.
+- Audited the inherited three-layer implementation: both Y2 Centre keylayouts
+  use `ENTER WAKE_DROPPED`, Rockbox consumes the orphan post-wake release, and a
+  Rockbox-only post-boot `SCREEN_ON` receiver restores the existing `singleTask`
+  activity without touching audio.
+- Added `00_tools/validate_y2_beta2_10_centre_button_wake.py`; its deterministic
+  source-contract result is `12/12` checks passed.
+- Added the active work record and exact final regression procedure in
+  `00_project_docs/BETA_2_10_CENTRE_BUTTON_WAKE.md`.
+
 # 2026-08-19 — Beta v1.2.0 Bluetooth V2 physically accepted
 
 - The exact guarded V2 image completed with `STEP:DONE`, `PROGRESS:100`,
@@ -724,7 +757,6 @@ Status: 29/29 independent offline checks pass; no device write performed
   is `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V2 Guarded Flash.command`.
 - Issue 01 remains open. Physical testing must verify coordinated feedback and
   measure any static first-frame interval during the LK-to-Android handoff.
-
 # 2026-08-13 - Beta 2 Authoritative Checklist Established
 
 Status: Beta 2 release blocked pending completion of every non-deferred gate
