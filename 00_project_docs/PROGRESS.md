@@ -2,6 +2,32 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-21 — P09 User-Data Preservation Evidence Prepared
+
+Status: Open; offline evidence tooling passes; physical proof is provisional
+behind P01–P08
+
+- Reconciled Gate 09's incomplete evidence. V98 physically retained existing
+  music, configuration, and `MacClassic-Dark`, but no immutable before/after
+  inventory covered database files and every installed third-party theme.
+- Confirmed the user-visible Rockbox storage boundary is the separate `FAT`
+  partition with `is_download: false`; the current source also retains the V41
+  user-config ownership and recoverable-database safeguards.
+- Added a read-only mounted-volume snapshot/comparator covering music on both
+  volumes, `config.cfg`, selected-theme fields, every `database*.tcd`, and all
+  pre-existing files in the theme asset directories. Added files are allowed;
+  any missing or byte-changed pre-existing file fails by category.
+- The tool requires a complete database and a named installed third-party theme
+  before recording evidence, validates its manifest before comparison, and
+  refuses to place output inside either measured volume or over the immutable
+  before snapshot.
+- Focused offline validation passes `11/11`, including real CLI round-trips,
+  deliberate mutations in every protected class, missing-theme detection, and
+  the nonzero CLI failure path. Python compilation passes.
+- No firmware was built, no device was connected or accessed, and no physical
+  execution started. P09 remains Open until the tool passes around the exact
+  eligible integrated candidate and the retained data is physically usable.
+
 # 2026-08-13 - Beta 2 Authoritative Checklist Established
 
 Status: Beta 2 release blocked pending completion of every non-deferred gate
