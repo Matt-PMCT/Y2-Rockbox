@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
 STEM = "beta2-p10-pictureflow-v2-integrated"
 PACKAGE = WORK / f"{STEM}-test.zip"
-EXPECTED_PACKAGE_SHA256 = "SET_AFTER_FIRST_BUILD"
+EXPECTED_PACKAGE_SHA256 = "55B99D276A81AD2EB8FCB51A2E40E2F5B7A65F78FA29220D738094A8D673E159"
 ACCEPTED_P09 = (
     ROOT.parent / "agent-worktrees/P09-user-data-config-preservation"
     / "build-intermediates/y2-v99-runtime-completion-innioasis-full.zip"
@@ -286,8 +286,14 @@ def main() -> None:
             name for name in set(old_manifest) | set(new_manifest)
             if old_manifest.get(name) != new_manifest.get(name)
         )
-        check("system_payload_delta_apk_only",
-              file_delta == ["app/Rockbox.apk"], file_delta)
+        mirrored_resources = new_tree / "lib/libmisc.so"
+        check("system_payload_delta_pictureflow_only",
+              file_delta == ["app/Rockbox.apk", "lib/libmisc.so"]
+              and mirrored_resources.read_bytes() == new_resources
+              and (old_tree / "lib/libmisc.so").read_bytes() == old_resources,
+              {"delta": file_delta,
+               "resource_mirror_exact":
+                   mirrored_resources.read_bytes() == new_resources})
 
     passed = sum(1 for item in checks if item["passed"])
     report = {
