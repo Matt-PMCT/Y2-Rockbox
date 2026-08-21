@@ -1,6 +1,6 @@
 # Beta V2 Gate Priority Table
 
-Date: 2026-08-21
+Date: 2026-08-22
 
 Status: **RELEASE BLOCKED**
 
@@ -24,7 +24,7 @@ integration priority.
 | P08 | USB storage lifecycle final regression | `beta2/03-usb-storage-lifecycle` | **Merged** |
 | P09 | User data flow and configuration preservation | `beta2/09-user-data-config-preservation` | **Merged** |
 | P10 | Track seeking: hold Previous/Next | `main` (V90–V93 lineage) | **Merged** |
-| P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **Ready for test** |
+| P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **In progress** |
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **In progress** |
 | P13 | FM radio | `beta2/14-fm-radio` | **In progress** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
@@ -46,15 +46,18 @@ baseline for P11 onward. Its exact package SHA-256 is
 implementation commit is `66175e47de63d2ed047629e3ddc92976bb17a1eb`;
 and Rockbox submodule commit is
 `fc7e0796b52a850b0672b15185dfed9980375c85`. P11's V3 candidate was rebuilt
-twice from that exact baseline and is ready for focused physical testing at
-SHA-256 `6bdea5a57e7ad5a598abfffc562fe56eb6b5f30fc85ce406b64e5ed80940e9aa`.
-It passed Integrity V3 `20/20`, the legacy-named P10 PictureFlow validator
-`17/17`, guarded writer `7/7`, and execution wrapper `7/7`. The old PictureFlow
-V2 package is superseded and must not be flashed. P11's physical gate now also
-requires representative Stock-visible, embedded, oversized, external and
-missing/malformed artwork coverage. The existing V3 candidate remains the
-first test candidate; any uncovered decoder/interoperability failure reopens
-implementation and requires a rebuilt package.
+twice from that exact baseline at SHA-256
+`6bdea5a57e7ad5a598abfffc562fe56eb6b5f30fc85ce406b64e5ed80940e9aa` and
+passed Integrity V3 `20/20`, the legacy-named P10 PictureFlow validator `17/17`,
+guarded writer `7/7`, and execution wrapper `7/7`.
+
+The 2026-08-22 Now Playing Centre-context runtime change advances the Rockbox
+submodule on `main`, so that earlier P11 candidate is superseded and must not be
+flashed as the next test build. P11 is back **In progress** until it incorporates
+the new `main`, rebuilds, repeats its offline validation and records a new exact
+hash. Its physical gate must cover representative Stock-visible, embedded,
+oversized, external and missing/malformed artwork as well as the Centre-context
+regression recorded in `BETA_2_NOW_PLAYING_CONTEXT_AND_BUTTON_MAPPING.md`.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and
@@ -88,9 +91,9 @@ The integration owner may retain an exact candidate across a later
 documentation-only `main` advance after auditing the complete changed-file
 list. The exception is valid only when source, scripts, configuration,
 manifests, submodule pointers, firmware inputs, validators, and artifact locks
-are unchanged. The Beta V2 naming/table update after the P11 V3 build meets
-that narrow condition, so it does not supersede the hash-locked PictureFlow
-candidate above.
+are unchanged. The earlier Beta V2 naming/table update after the P11 V3 build
+met that narrow condition. The 2026-08-22 Centre-context keymap change does not;
+it explicitly supersedes the former hash-locked PictureFlow candidate.
 
 The ancestry check is necessary but not sufficient. The current artifact lock
 is `config/y2-beta2-current-accepted-baseline.json`. Until another baseline is

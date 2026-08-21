@@ -317,12 +317,15 @@ test builds, not Beta V2 releases.
      missing/invalid-art diagnostics. Missing, malformed, oversized, or
      unsupported artwork must never crash playback, poison the cache, or become
      a persisted false-missing placeholder.
-   - V3 supersedes V2 and is ready for focused physical test at SHA-256
+   - The former V3 candidate at SHA-256
      `6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA`.
      It uses the exact accepted Integrity V3 input, reproduced byte-for-byte
      across two clean builds, and passes Integrity `20/20`, the legacy-named
      P10 PictureFlow validator `17/17`, guarded writer `7/7`, and execution
-     wrapper `7/7`. This checkbox remains open until the complete physical
+     wrapper `7/7`. It is superseded by the 2026-08-22 Centre-context runtime
+     change and must not be used as the next test build. P11 must incorporate
+     current `main`, rebuild and record a new exact hash. This checkbox remains
+     open until the complete physical
      carousel/cache/rebuild/restart and broadened artwork-interoperability
      sequence passes. If the current candidate exposes an unsupported case,
      implementation resumes and a new deterministic candidate is required.
@@ -361,9 +364,13 @@ test builds, not Beta V2 releases.
     final integrated regression open**
     - Short press returns directly to the Rockbox root.
     - Long press deliberately returns to the previous browsing context.
-    - P03 confirms the inherited mappings with an `8/8` deterministic validator
-      and accepted prior physical evidence. The evidence-only branch is merged
-      into local `main`; the checkbox remains open for the exact final candidate.
+    - P03 confirms the inherited Back/Menu mappings and accepted prior physical
+      evidence. The evidence-only branch is merged into local `main`.
+    - The 2026-08-22 extension retains short-Centre play/pause and adds a
+      one-second Centre hold for the standard Now Playing context menu,
+      including Bookmarks. Its expanded deterministic contract passes `12/12`;
+      physical regression remains open on the next integrated P11 candidate
+      and the exact final candidate.
 
 12. [ ] **Volume-button long-press track skipping**
     - The option must remain under Playback Settings.

@@ -59,7 +59,7 @@ Accepted Rockbox Android submodule commit: FC7E0796B52A850B0672B15185DFED9980375
 Integrity V3 result: deterministic build and 20/20 offline validation passed; guarded physical flash and the focused clock, saved-route, USB-return, feedback, playback and power regression passed. It is the mandatory P11-onward development baseline.
 Protected-range status: complete 2026-08-06 readback proved PROTECT_F/PROTECT_S/EXPDB contain intact coherently evolved live data; no restore write was performed and the older backup must not overwrite them.
 Baseline lock: config/y2-beta2-current-accepted-baseline.json
-Next scope: physically qualify P11 PictureFlow candidate SHA-256 6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA through its focused carousel/cache/rebuild/restart sequence when explicitly approved. The old PictureFlow candidate and all earlier integrity packages are superseded.
+Next scope: P11 must incorporate current local `main`, including the 2026-08-22 Now Playing Centre-context mapping, and create a newly hashed PictureFlow candidate before physical qualification. SHA-256 6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA and all earlier PictureFlow/integrity packages are superseded as future test inputs.
 Release state: Integrity V3 is a development baseline, not a Beta V2 release. P11-P17 and final release approval remain open; P10 Track Seeking is merged.
 ```
 

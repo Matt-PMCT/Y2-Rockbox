@@ -2,6 +2,27 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — Now Playing Centre Hold Opens Context Menu
+
+Status: runtime mapping offline-passed; local-main integration and physical
+regression pending
+
+- Retained short-Centre play/pause and mapped a one-second Centre hold to the
+  standard Rockbox Now Playing context menu.
+- Used exact press prerequisites so release after a long press does not also
+  toggle playback. Existing short/long Back/Menu navigation and Previous/Next
+  track seeking are unchanged.
+- Confirmed in source that the context route includes Rockbox's Bookmarks
+  create/list controls. Future lyrics access should use this context/plugin
+  path first; short Centre remains play/pause for Beta V2.
+- Expanded `validate_y2_beta2_now_playing_navigation.py`; all `12/12` checks
+  pass. No device was accessed and no firmware or flash artifact was created.
+- Added `BETA_2_NOW_PLAYING_CONTEXT_AND_BUTTON_MAPPING.md` with the exact
+  mapping and focused physical checklist.
+- Because this advances Rockbox runtime source, the former P11 candidate
+  `6bdea5a...e9aa` is superseded. P11 must incorporate the new local `main`,
+  rebuild, revalidate and record a new package hash before its next test.
+
 # 2026-08-21 — Beta V2 Naming Standardized and Track Seeking Recorded
 
 Status: Track Seeking merged; remaining priorities relabeled P11–P17
