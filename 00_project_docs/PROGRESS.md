@@ -2,6 +2,24 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — Integrated P12 V2 Screen-Off Hold Candidate Ready
+
+Status: deterministic candidate offline-qualified; physical matrix required
+
+- Added a screen-off classifier to Rockbox's existing Android music-volume
+  broadcast path. It requires three bounded same-direction events, restores
+  pre-hold volume, dispatches one native skip, and suppresses held repeats.
+- Awake behavior remains governed by the existing native state machine; the
+  setting remains off by default and disabled behavior remains passthrough.
+- Two clean builds reproduced the exact APK and 362,417,264-byte firmware
+  package. Package SHA-256 is `d0cfa784...fe42`; only `system.img` differs from
+  accepted P11.
+- Integrated validation passes `10/10`, awake transitions pass `75/75`, sleep
+  classifier transitions pass `22/22`, and guarded-writer checks pass `7/7`
+  without device access.
+- The next action is physical testing of the exact V2, with particular focus on
+  short volume changes and one-and-only-one long-hold skip while asleep.
+
 # 2026-08-22 — P12 V1 Awake Pass, Screen-Off Hold Repair Required
 
 Status: V1 not accepted; V2 implementation in progress

@@ -11,7 +11,7 @@ Branch: `beta2/12-volume-long-press-skip`
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P05-volume-long-press-skip`
 
 Status: **P12 V1 partially passed awake behavior but failed screen-off holds;
-V2 sleep-path repair in progress**
+exact V2 sleep-path candidate ready for physical testing**
 
 ## Baseline and commits
 
@@ -22,6 +22,10 @@ V2 sleep-path repair in progress**
 - Focused Rockbox implementation: `a5a25dbee5ef4d0bbd6aecd5447cb8dafcf78ad4`
 - Superproject implementation/validator commit:
   `3e2ab6b8cc9e22cb021624ace9757962a58f627e`
+- V2 Rockbox sleep-path implementation:
+  `d1cbc96b13ab7d48942e17dd8b0cedc218b8be8e`
+- V2 superproject implementation and builder commits:
+  `f7ecdd5` and `a19708e`
 
 The focused implementation began on the V99 snapshot and its V1 artifact was
 provisional. The branch now contains accepted P01–P11 through current `main`,
@@ -136,6 +140,32 @@ Additional checks:
   same-direction events, restores the pre-hold volume, emits one native
   Next/Previous action, and suppresses later held repeats. Disabled mode and
   ordinary short presses retain existing behavior.
+
+## Current integrated P12 V2 candidate
+
+- Exact base: accepted P11 package, SHA-256
+  `227C3EDED0EEE1E90D5DBFE9E56F979AA4AECB2FFC25619D4510810F15557768`.
+- Full package:
+  `build-intermediates/beta2-p12-volume-longpress-v2-p11-base-test.zip`
+  (`362417264` bytes), SHA-256
+  `D0CFA784CA4B24D67FEE5E9BB8D65E9C111DB40D0284B2BAC3F378E5B2DDFE42`.
+- APK SHA-256:
+  `96C59DFE86A716B40103A86C12AE289E6EB9C5E785DAE97DE13B39EE01953F29`.
+- System image SHA-256:
+  `9F60042FE732DCBC115CB14141385815781807AADB8397194EE46997FEB0A588`.
+- Exact retained P11 resource archive SHA-256:
+  `AD5C3E365C54A60473122BA58B91F670E35FA5BB7D9E28B92F7973389FA14491`.
+- Only `system.img` differs from accepted P11; all other firmware partitions
+  are byte-identical.
+- Two clean Android/native builds reproduced the exact APK hash, and two full
+  firmware builds reproduced the exact package byte count and SHA-256.
+- Integrated validation passes `10/10`; awake and sleep focused gates pass
+  `6/6` each with `75` and `22` compiled transitions respectively; the guarded
+  writer passes `7/7` without device access.
+- Guarded-writer package manifest SHA-256:
+  `92F1B2E7D7BD5D3279F4EB101848A841AF5CB37A099C5F4ECA7799784B95FDAC`.
+- P12 remains **In progress** until this exact V2 passes the full physical
+  matrix below.
 
 ## Artifacts and physical evidence
 
