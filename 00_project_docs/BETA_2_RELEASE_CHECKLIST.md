@@ -305,7 +305,7 @@ test builds, not Beta V2 releases.
      isolation/hidden-Stock cleanup, and diagnostic quiescence without the V7
      relaunch loop or a route failure. Item 7 is complete.
 
-8. [ ] **PictureFlow artwork interoperability and cache stability**
+8. [x] **PictureFlow artwork interoperability and cache stability**
    - Active work record: `BETA_2_08_PICTUREFLOW_CACHE_ARTWORK.md`.
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.
    - Albums with real artwork must settle on the correct cover; faster
@@ -368,8 +368,12 @@ test builds, not Beta V2 releases.
      candidate SHA-256 is
      `227C3EDED0EEE1E90D5DBFE9E56F979AA4AECB2FFC25619D4510810F15557768`.
      Focused validation passes `21/21`; guarded writer and execution wrapper pass
-     `7/7` each. Physical acceptance is limited to correct SPYCE missing-art
-     display and basic launch/exit/reopen stability; preload speed is Beta 3 work.
+     `7/7` each.
+   - V8 physically flashed with `STEP:DONE` / `PROGRESS:100`, reached Rockbox,
+     and opened a functional PictureFlow carousel. The missing-art slide remained
+     plain black. The project owner accepted the Beta 2 gate on that functional
+     result and deferred both the branded SPYCE missing-art slide and faster
+     adjacent-cover loading to Beta 3. P11 is complete for Beta 2.
 
 9. [x] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,

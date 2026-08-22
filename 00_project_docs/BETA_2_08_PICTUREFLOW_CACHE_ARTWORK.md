@@ -562,3 +562,27 @@ Rockbox APK and its mirrored resource archive.
 5. Exit PictureFlow, reopen it, and confirm the SPYCE missing-art cover remains.
 6. Restart once and repeat the missing-art check. Cover preload speed is not a
    failure condition for this Beta 2 test; it is recorded for Beta 3.
+
+## Final Beta 2 disposition
+
+V8 flashed successfully with `STEP:DONE` and `PROGRESS:100`. Rockbox reached a
+responsive root UI and PictureFlow opened its functional carousel. The SPYCE
+missing-art slide still rendered as plain black.
+
+The project owner accepted P11 as **Passed for Beta 2** and authorized merging
+all branch work into `main`. The earlier V8 placeholder-focused test order is
+closed by that explicit scope decision. The following are deferred to Beta 3:
+
+- replace the plain-black missing-art slide with the supplied flat SPYCE art;
+- preload adjacent real covers quickly enough that scrolling never exposes a
+  temporary blank slide.
+
+Preserved physical evidence:
+
+```text
+12_build_outputs/beta2-p11-pictureflow-v8-physical-evidence/evidence.json
+flash log SHA-256:
+7B922AE67586A5D0ADD6DFA941ECF241FF93ECB4FCD7124A102DDD32C231806E
+```
+
+Integration status: **Passed; merged into main**.

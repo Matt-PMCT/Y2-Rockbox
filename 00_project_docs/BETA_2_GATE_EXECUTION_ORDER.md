@@ -24,7 +24,7 @@ integration priority.
 | P08 | USB storage lifecycle final regression | `beta2/03-usb-storage-lifecycle` | **Merged** |
 | P09 | User data flow and configuration preservation | `beta2/09-user-data-config-preservation` | **Merged** |
 | P10 | Track seeking: hold Previous/Next | `main` (V90–V93 lineage) | **Merged** |
-| P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **Ready for test** |
+| P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **Merged** |
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **In progress** |
 | P13 | FM radio | `beta2/14-fm-radio` | **In progress** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
@@ -95,6 +95,13 @@ cache version 9 / `PFR9` invalidates the derived black slide, and resource marke
 Focused validation passes `21/21`; guarded writer and execution wrapper pass
 `7/7` each. P11 remains **Ready for test** on V8 only; adjacent-cover preload
 speed is not a Beta 2 acceptance gate.
+
+V8 then flashed with `STEP:DONE` / `PROGRESS:100`, Rockbox reached a responsive
+root, and PictureFlow opened its functional carousel. The missing-art slide
+remained plain black. The project owner accepted P11 for Beta 2 on the proven
+functional carousel and explicitly deferred both the branded SPYCE missing-art
+slide and faster adjacent-cover loading to Beta 3. P11 is **Passed and merged**;
+those two deferred polish items must not reopen the Beta 2 gate.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and

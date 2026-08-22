@@ -2,6 +2,21 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — P11 PictureFlow Accepted for Beta 2
+
+Status: physical gate passed by project-owner scope decision; merge authorized
+
+- Exact V8 flashed with `STEP:DONE` / `PROGRESS:100`, Rockbox reached root, and
+  PictureFlow opened a fundamentally functional carousel.
+- The missing-art placeholder remained plain black. The project owner accepted
+  P11 for Beta 2 and deferred the branded SPYCE placeholder plus faster
+  adjacent-cover loading to Beta 3.
+- The physical flash log is preserved at
+  `12_build_outputs/beta2-p11-pictureflow-v8-physical-evidence/` with SHA-256
+  `7b922ae...806e`.
+- All P11 branch work is authorized for merge into `main`; P11 must not be
+  reopened in Beta 2 for either deferred PictureFlow polish item.
+
 # 2026-08-22 — P11 PictureFlow V8 SPYCE Placeholder Repair Ready
 
 Status: deterministic focused candidate ready for physical test; not a Beta release
