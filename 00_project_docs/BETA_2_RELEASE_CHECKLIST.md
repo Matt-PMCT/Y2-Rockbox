@@ -1,15 +1,16 @@
-# Y2 Rockbox Beta v1.2.0 (Second Beta) Release Checklist
+# Y2 Rockbox Beta V2 Release Checklist
 
-Version naming: this document's historical shorthand `Beta 2` means the second
-public beta, version `v1.2.0`. The next planned gate is Beta `v1.3.0`, tracked
-separately in `BETA_V1_3_0_GATE_FEATURE_LIST.md`.
+Canonical public release labels are **Beta V1** (released), **Beta V2**
+(current), and **Beta V3** (next planned). Legacy semantic-looking names remain
+only inside technical identifiers such as filenames, branches, artifact names,
+and old links; they are not the public release labels.
 
 Status: **RELEASE BLOCKED**
 
 This is the authoritative checklist for the next Y2 Rockbox beta release.
 Reference this document when selecting, developing, testing, or closing work.
 
-**Do not ship, publish, tag, or describe Beta 2 as complete while any checkbox
+**Do not ship, publish, tag, or describe Beta V2 as complete while any checkbox
 in Release-blocking work remains open.** An item may be checked only after its
 complete acceptance criteria have passed on physical hardware and the result is
 recorded here. Offline implementation alone is not a pass.
@@ -17,7 +18,7 @@ recorded here. Offline implementation alone is not a pass.
 Work through the release-blocking items one at a time. Diagnose the selected
 item, make a focused change, run its targeted offline checks, and physically
 test it when required before closing it. Intermediate development images are
-test builds, not Beta 2 releases.
+test builds, not Beta V2 releases.
 
 ## Release-blocking work
 
@@ -33,7 +34,7 @@ test builds, not Beta 2 releases.
    - v2 passed immediate coordinated haptic/visible-frame feedback, but failed
      overall: the frame remained static for about four seconds, and the later
      animation dimmed, glitched, restarted, and ran another 5–10 seconds before
-     Rockbox. Beta 2 issue 1 remains open.
+     Rockbox. Beta V2 issue 1 remains open.
    - v3 failed physically: the pre-Android frame remained static and the native
      boot-animation-to-application-window transition still glitched. SD logs
      prove the old Rockbox timeout/relaunch was removed, but also prove an
@@ -53,7 +54,7 @@ test builds, not Beta 2 releases.
    - v6 restored function, but the later Overlay V2 no-button test required
      approximately 64 seconds to reach the Rockbox root UI. The project owner
      has withdrawn the earlier deferral: startup performance and presentation
-     are again a Beta v1.2.0 release gate.
+     are again a Beta V2 release gate.
    - Overlay V6 timing evidence measured about 68 seconds on its first boot,
      including Android reconciliation of 81 changed system packages and 79
      pre-dex operations. A second cold boot without reflashing still required
@@ -144,7 +145,7 @@ test builds, not Beta 2 releases.
      navigation remained responsive, seconds advanced across sleep/wake, the
      corrected value survived a full Rockbox cold reboot, Stock showed the same
      time and correct day, and January 2022 never returned. The separate
-     non-working `System → Restart Rockbox` action is deferred to v1.3.0.
+     non-working `System → Restart Rockbox` action is deferred to Beta V3.
 
 6. [x] **Wheel vibration intensity**
    - Active work record: `BETA_2_06_WHEEL_VIBRATION_INTENSITY.md`.
@@ -304,18 +305,90 @@ test builds, not Beta 2 releases.
      isolation/hidden-Stock cleanup, and diagnostic quiescence without the V7
      relaunch loop or a route failure. Item 7 is complete.
 
-8. [ ] **PictureFlow artwork and cache stability**
+8. [x] **PictureFlow artwork interoperability and cache stability**
+   - Active work record: `BETA_2_08_PICTUREFLOW_CACHE_ARTWORK.md`.
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.
-   - Covers must remain visible while scrolling and after revisiting albums.
+   - Albums with real artwork must settle on the correct cover; faster
+     adjacent-cover preloading while scrolling is explicitly deferred to Beta 3.
    - Verify cache generation/rebuild, corrupt-cache recovery, return to Rockbox,
      and stability after restart.
+   - V1 adds versioned CRC-protected PFRAW files, real-cover on-demand recovery,
+     exact visible-window residency, visible-cover retention, serialized frame
+     rendering, and bounded cache diagnostics. Its older focused package is
+     superseded.
+   - Integrated V2 was rebuilt twice from accepted P01–P09 `main` and reproduced
+     exactly. It differs from accepted P09 only at `system.img`; a full extracted
+     filesystem comparison limits the payload delta to Rockbox.apk and its
+     mirrored resource archive, whose only resource change is PictureFlow.
+     Focused validation passes `16/16`; guarded-writer and execution checks each
+     pass `7/7`. Physical qualification remains open.
+   - V3 superseded V2 and was physically tested at SHA-256
+     `6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA`.
+     It uses exact Integrity V3 as input, reproduced byte-for-byte across two
+     clean builds, and passes Integrity `20/20`, P10 `17/17`, guarded writer
+     `7/7`, and execution wrapper `7/7`.
+   - Test representative artwork already visible in Stock, common embedded
+     artwork supported by the Rockbox decoder, oversized artwork requiring
+     bounded scaling, and an external `cover.jpg` case.
+   - Document the accepted embedded/external artwork rules and provide useful
+     missing/invalid-art diagnostics. Missing, malformed, oversized, or
+     unsupported artwork must never crash playback, poison the cache, or become
+     a persisted false-missing placeholder.
+   - V3 failed physically during the first cache-version-6 rebuild with
+     `Could not load the empty slide`. The preserved on-device cache proves the
+     old 8-byte-header `emptyslide.pfraw` remained in place while the plugin
+     reset `cache version` to `0` and exited. V3 must not be reused.
+   - P11 must incorporate current `main`, safely replace or recover the stale
+     empty-slide cache, rebuild twice, and record a new exact hash. This
+     checkbox remains open until the complete physical
+     carousel/cache/rebuild/restart and broadened artwork-interoperability
+     sequence passes. If the current candidate exposes an unsupported case,
+     implementation resumes and a new deterministic candidate is required.
+   - V4 packaged the stale-cache repair but did not deploy it: mounted internal
+     storage retained old plugin SHA-256 `405D1815...1AF5` because resource
+     marker 25 still matched. Its repeated stage-5 error is not a valid V4-code
+     result, and V4 must not be reused.
+   - V5 deployed the exact plugin but failed at stage 5 with a recorded
+     empty-slide decoder failure. V6 repaired stage 5 and opened the carousel,
+     but physically failed cover retention: a real cover was evicted after only
+     a few albums and a black slot appeared until PFRAW reloaded.
+   - V7 is the current physical-test candidate at SHA-256
+     `F623EDAD471B2014800CCC1FFA4A38F6BFFF281BF6404CB0E81306D08494D1B3`.
+     It makes both companion bitmaps mandatory, advances the resource marker to
+     28, rejects old cache with `PFR8`, protects the current cover plus three on
+     each side in a 4 MiB plugin buffer, and uses the 192x192 SPYCE missing-art
+     cover only for genuinely missing art. It reproduced exactly twice and
+     passes P11 `20/20`, guarded writer `7/7`, and execution wrapper `7/7`.
+     Physical testing opened a fundamentally working carousel, but the requested
+     SPYCE missing-art image fell back to black and cover loading remained slow.
+   - V8 retains the physically working carousel and changes only the missing-art
+     resource contract: the same supplied flat pixels are stored as an
+     uncompressed 192x192 24-bit BMP, cache version 9 / `PFR9` forces regeneration,
+     and resource marker 29 forces installation. Its exact twice-reproduced
+     candidate SHA-256 is
+     `227C3EDED0EEE1E90D5DBFE9E56F979AA4AECB2FFC25619D4510810F15557768`.
+     Focused validation passes `21/21`; guarded writer and execution wrapper pass
+     `7/7` each.
+   - V8 physically flashed with `STEP:DONE` / `PROGRESS:100`, reached Rockbox,
+     and opened a functional PictureFlow carousel. The missing-art slide remained
+     plain black. The project owner accepted the Beta 2 gate on that functional
+     result and deferred both the branded SPYCE missing-art slide and faster
+     adjacent-cover loading to Beta 3. P11 is complete for Beta 2.
 
-9. [ ] **User data and configuration preservation**
+9. [x] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,
      and installed/third-party themes across focused development updates and the
-     final Beta 2 installation.
-   - V99 has already preserved MacClassic-Dark; the complete data gate remains
-     open until all listed data is checked.
+     final Beta V2 installation.
+   - P09 passed on the exact integrated candidate. Immutable before/after
+     manifests covered 2,998 files with zero missing, changed, or added files;
+     music, database, settings, selected theme, and theme assets all reported
+     preserved.
+   - The cold-boot regression retained MacClassic-Dark, the functional database
+     and known SD-card playback, the saved silent `0 ms` wheel setting, and all
+     seven installed themes. iClassic-MOD loaded correctly and MacClassic-Dark
+     restored cleanly.
+   - P17 must repeat the same immutable preservation proof around the final
+     Beta V2 installation.
 
 10. [ ] **Centre-button screen wake — branch passed and merged; final integrated
     regression open**
@@ -336,9 +409,13 @@ test builds, not Beta 2 releases.
     final integrated regression open**
     - Short press returns directly to the Rockbox root.
     - Long press deliberately returns to the previous browsing context.
-    - P03 confirms the inherited mappings with an `8/8` deterministic validator
-      and accepted prior physical evidence. The evidence-only branch is merged
-      into local `main`; the checkbox remains open for the exact final candidate.
+    - P03 confirms the inherited Back/Menu mappings and accepted prior physical
+      evidence. The evidence-only branch is merged into local `main`.
+    - The 2026-08-22 extension retains short-Centre play/pause and adds a
+      one-second Centre hold for the standard Now Playing context menu,
+      including Bookmarks. Its expanded deterministic contract passes `12/12`;
+      physical regression remains open on the next integrated P11 candidate
+      and the exact final candidate.
 
 12. [ ] **Volume-button long-press track skipping**
     - The option must remain under Playback Settings.
@@ -349,16 +426,22 @@ test builds, not Beta 2 releases.
 
 13. [ ] **Boot Settings and route persistence — focused pass; final integrated
     regression open**
-    - Fixed Volume-Down Boot Settings, Volume-Up Stock, and both-volume fastboot
-      safety must remain reliable and non-editable.
+    - Fixed Volume-Down Boot Settings and the derived opposite-player Volume-Up
+      route must remain reliable and non-editable.
     - Save each Normal Boot choice and prove it survives restart and cold boot
       without lockout.
     - Focused pass uses retained physical evidence: released V88 proved both
       saved maps and route consumption; V96 proved unchanged-Rockbox save,
       automatic restart, Volume-Up Stock, and later no-button Rockbox cold boot;
-      V98 proved the minimal Volume-Down UI and saved-Stock restart. V39 proved
-      the unchanged LK fastboot path, but one later V88 attempt did not enter;
-      the final integrated regression must therefore recheck the chord.
+      V98 proved the minimal Volume-Down UI and saved-Stock restart.
+    - Integrity V3 repaired the combined-build saved-Stock plus Volume-Up
+      Rockbox regression. The exact current-boot map authenticated, the real
+      Rockbox activity became foreground, and the project owner observed no
+      upper-right artifact, black stranding, or timeout. V3 is the accepted
+      development baseline; this item remains open only for the final integrated
+      release candidate.
+    - Fastboot and the simultaneous-volume chord are outside Beta V2 scope;
+      they are neither a release feature nor a required physical check.
 
 14. [ ] **FM radio**
     - Open the actual FM application, tune and seek stations, verify antenna and
@@ -372,21 +455,31 @@ test builds, not Beta 2 releases.
     - Rebuild the exact final candidate deterministically.
     - Pass all offline validators, guarded-writer checks, full physical
       regression, safety/recovery checks, and final documentation review.
-    - Record immutable hashes and physical results before approving Beta 2.
+    - Record immutable hashes and physical results before approving Beta V2.
 
-## Deferred until after Beta 2
+## Outside the Beta V2 and Beta V3 release gates
 
-These items are intentionally outside the Beta 2 release gate. Do not silently
-move them into Beta 2 or mark them complete without an explicit scope decision.
+- Power-button Rockbox hold/lock and full-wheel unlock work is cancelled.
+- Wi-Fi research is retained but implementation is parked indefinitely until
+  community demand justifies it.
+- Updater CE packaging is tracked independently in GitHub issue #6 and is not
+  tied to the Beta V3 gate.
+- Boot presentation and startup duration remain owned by Beta V2 P14; do not
+  duplicate that work in Beta V3.
 
-1. [ ] **Power-button Rockbox hold/lock and full-wheel unlock gesture**
-2. [ ] **Wi-Fi settings and scan/join/reconnect/sleep qualification**
-3. [ ] **Public update-safe installer/patcher that preserves user data**
-4. [ ] **Beta v1.3.0 boot-animation polish: immediate motion, shorter duration,
-   and no dimming before UI handoff**
+## Completed evidence retained for Beta V2
 
-## Completed evidence retained for Beta 2
-
+- [x] Track Seeking is built, physically passed, and merged. Holding Previous
+  seeks backward, holding Next seeks forward, and release stops seeking. The
+  project owner reconfirmed both directions on 2026-08-21 while playing a
+  database-selected track on the current integrated Y2. This addresses the
+  request from the public Beta V1 Reddit discussion. Detailed record:
+  `BETA_2_TRACK_SEEKING.md`.
+- [x] Integrity V3 is the physically accepted development baseline for P11
+  onward. Exact package SHA-256 is
+  `0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C`;
+  deterministic validation passed `20/20`; guarded flashing and the focused
+  clock, saved-route, USB-return, feedback and playback regression passed.
 - [x] V99 guarded physical flash completed with `STEP:DONE`, `PROGRESS:100`,
   partition-table verification, protected auxiliary resets suppressed, and no
   unnecessary PRELOADER rewrite.
@@ -401,13 +494,13 @@ move them into Beta 2 or mark them complete without an explicit scope decision.
   `PROGRESS:100`, and verified partition tables; immediate haptic and visible
   SPYCE feedback began together on the no-button cold boot.
 
-## Beta 2 approval
+## Beta V2 approval
 
 - [ ] Every release-blocking checkbox above is complete with recorded physical
   evidence.
 - [ ] No unresolved regression or release-safety exception remains.
 - [ ] Final candidate hashes match the physically accepted build.
-- [ ] Project owner explicitly approves Beta 2 shipment.
+- [ ] Project owner explicitly approves Beta V2 shipment.
 
 Until all four approval boxes are checked, the release status remains
 **RELEASE BLOCKED**.

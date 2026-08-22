@@ -1,4 +1,4 @@
-Beta v1.2.0 P06 boot-settings/route-persistence offline validation
+Beta V2 P06 boot-settings/route-persistence offline validation
 Result: 11/11 passed
 Status: Passed; retained physical evidence accepted; final integrated regression open
 

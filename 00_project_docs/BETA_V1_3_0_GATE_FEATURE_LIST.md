@@ -1,149 +1,118 @@
-# Y2 Rockbox Beta v1.3.0 Gate Feature List
+# Y2 Rockbox Beta V3 Gate Feature List
 
-Status: **PLANNED — BLOCKED ON BETA v1.2.0 COMPLETION**
+Status: **PLANNED — BLOCKED ON BETA V2 COMPLETION**
 
-This is the authoritative feature gate for the third public beta, version
-`v1.3.0`. The second public beta is version `v1.2.0` and remains governed by
-`BETA_2_RELEASE_CHECKLIST.md`.
+This is the authoritative feature gate for **Beta V3**. **Beta V2** remains
+governed by `BETA_2_RELEASE_CHECKLIST.md`. The legacy filename is retained as a
+stable technical identifier; it is not the release label.
 
-Do not begin by moving incomplete v1.2.0 work into this list. Beta v1.2.0 must
-first complete its existing release gates. Beta v1.3.0 must then retain that
-accepted baseline and complete every checkbox below before it is published,
-tagged, or described as complete.
+Beta V3 must start from the exact accepted Beta V2 source and artifact hashes.
+Incomplete Beta V2 work must not be moved here merely to make Beta V2 appear
+complete.
 
-## Community-feedback triage against Beta v1.2.0
+## Scope decisions
 
-Source: [Rockbox for the Innioasis Y2 - Public Beta v0.1.0 Reddit thread](https://www.reddit.com/r/innioasis/comments/1v9rs6u/rockbox_for_the_innioasis_y2_public_beta_v010/),
-including comments reviewed on 2026-08-14.
-
-| Community feedback | Beta v1.2.0 coverage | Beta v1.3.0 disposition |
-| --- | --- | --- |
-| Bluetooth does not work | Fully covered by v1.2.0 item 7: settings, pairing, A2DP, controls, reconnect, and wired fallback. | Do not duplicate. Retain as a v1.3.0 regression requirement only. |
-| Missing/corrupt PictureFlow covers | Core stability is covered by v1.2.0 item 8. | Keep core stability in v1.2.0; add broader artwork formats, scaling, and diagnostics to v1.3.0 item 5. |
-| Existing music, themes, and configuration must survive | Covered by v1.2.0 item 9, with rollback and release evidence in items 15-16. | Do not duplicate baseline preservation; v1.3.0 item 9 adds the previously deferred update-safe public workflow. |
-| Mac installation concern | Later thread feedback confirmed Mac installation works; v1.2.0 final cross-platform evidence remains required. | Regression coverage only; not a new v1.3.0 feature. |
-| Manual theme did not appear | The reporter withdrew this after finding their own installation error. | Treat as diagnostics/documentation evidence under v1.3.0 item 4, not as a confirmed loader bug. |
-| Equalizer changes trigger a persistent crash/reboot loop | Not covered by v1.2.0. | v1.3.0 item 3. |
-| Lyrics cannot be found while playing music | Not covered by v1.2.0. | v1.3.0 item 4. |
-| Themes render at the wrong scale; users cannot tell 240p from 360p | Native theme persistence is covered, but compatibility labelling and diagnosis are not. | v1.3.0 item 4. |
-| Stock-visible artwork is missing in Rockbox and PictureFlow | Only the core PictureFlow stability portion is covered by v1.2.0. | v1.3.0 item 5 for normalization, interoperability, and diagnostics. |
-| Predictable library ordering and faster large-library navigation | Not covered by v1.2.0. | v1.3.0 item 6. |
-| Backup instructions do not clearly identify what a flash erases | Basic preservation, rollback, and final documentation are covered by v1.2.0. | The update-safe installer and generated backup receipt remain v1.3.0 item 9. |
-| Upstream the work | Not covered by v1.2.0. | v1.3.0 item 10; external maintainer acceptance is not required for release. |
-| Interest in PodOne and other 480x360 iPod-style themes | Not covered by v1.2.0. | v1.3.0 item 11. |
+- The external-microSD database comment is not a Beta V3 gate. The expected
+  user flow is `Settings -> General Settings -> Database -> Initialize Now` or
+  `Update Now`, followed by a Rockbox restart. Reopen this only if the failure
+  reproduces on a current build after that complete flow.
+- The equalizer crash/reflash report came from one Reddit comment and has not
+  been independently reproduced. Retain it as background feedback only. Do not
+  schedule it as a Beta V3 gate unless repeated reports or a current-build
+  reproduction establish a pattern.
+- Track numbers and durations in Database results are controlled by
+  `.rockbox/tagnavi.config` formatting, not by the active theme. Playlist Viewer
+  separately exposes `Show Indices` and `Track Display`. Beta V3 item 6 will
+  investigate both surfaces and provide a supported user-facing presentation
+  choice without treating the behavior as a theme defect.
+- Broader artwork handling and Stock/PictureFlow interoperability now belong to
+  Beta V2 P11. They are not duplicated in Beta V3.
+- Wider Bluetooth-device compatibility, including AirPods, may be investigated
+  after Beta V2. It carries no compatibility promise and is not a Beta V3
+  release blocker.
+- Output-volume-range calibration is not planned as a Beta V3 gate.
+- Updater CE packaging remains tracked in GitHub issue #6 and is not tied to
+  the Beta V3 release gate.
+- Power-button hold/lock and wheel-unlock work is cancelled.
+- Wi-Fi work is parked indefinitely. Retain the research, but do not schedule
+  implementation until community demand justifies it.
+- The established Y1 theme channel is sufficient. Do not create a separate Y2
+  theme-channel project.
+- Video playback remains a Stock feature. Shuffle is already supported and
+  needs regression coverage only.
 
 ## Release-blocking feature gates
 
-1. [ ] **Accepted Beta v1.2.0 baseline and non-regression**
-   - Every v1.2.0 release-blocking and approval checkbox is complete.
-   - Start v1.3.0 from the exact accepted v1.2.0 source and artifact hashes.
-   - Retain boot routes, USB lifecycle, Stock-overlay isolation, time/date,
-     haptics, Bluetooth, PictureFlow stability, user data, controls, FM,
-     rollback, guarded writing, and cross-platform reproducibility.
+1. [ ] **Accepted Beta V2 baseline and non-regression**
+   - Every Beta V2 release-blocking and approval checkbox is complete.
+   - Start Beta V3 from the exact accepted Beta V2 source and artifact hashes.
+   - Retain the complete accepted Beta V2 behavior and safety contracts.
 
-2. [ ] **Boot-animation presentation polish deferred from v1.2.0**
-   - Begin visible motion immediately with power-on feedback.
-   - Remove the static first frame, excessive duration, dim phase, black gap,
-     restart, title glitch, and upper-menu artifact.
-   - Hand directly into Rockbox, Stock, and Boot Settings without changing the
-     accepted route or fastboot safety behavior.
-
-3. [ ] **Equalizer crash recovery and settings safety**
-   - Reproduce and repair the reported crash for every EQ band, preset,
-     enable/disable path, reset, Rockbox restart, cold boot, and MP3 playback.
-   - Reject or repair invalid persisted DSP state.
-   - Reset EQ must recover normal playback without reflashing.
-   - If saved EQ state cannot load safely, playback must start with EQ bypassed
-     and show a recoverable diagnostic rather than entering a reboot loop.
-
-4. [ ] **Lyrics plus 480x360 theme compatibility and diagnostics**
-   - Support and document the selected synchronized/plain-text lyric formats,
-     filenames, storage paths, and Now Playing access route.
+2. [ ] **Lyrics plus 480x360 theme compatibility and diagnostics**
+   - Support and document selected synchronized/plain-text lyric formats,
+     filenames, storage paths, and the Now Playing access route.
    - Clearly identify the Y2 build as native `480x360`/360p.
    - Diagnose wrong-resolution layouts, missing theme assets, incomplete
      `.rockbox` copies, and unsupported 240p assumptions.
    - Missing or malformed lyrics/themes must not affect playback or boot.
+   - Reuse the existing Y1 theme channel rather than creating a separate one.
 
-5. [ ] **Album-art normalization and PictureFlow interoperability**
-   - Preserve the v1.2.0 PictureFlow corruption/cache stability pass.
-   - Accept common embedded artwork used successfully by Stock where memory
-     and format support permit, with safe bounded scaling for oversized art.
-   - Document when external `cover.jpg` is required and provide deterministic
-     cache rebuild plus missing/invalid-art diagnostics.
-   - Large, malformed, or unsupported artwork must not crash playback or poison
-     the PictureFlow cache.
+3. [ ] **High-resolution FLAC stability**
+   - Reproduce the reported failure on long-running high-resolution FLAC,
+     including the reported 192 kHz case.
+   - Record codec, container, bit depth, sample rate, channel count, file hash,
+     failure time, and runtime diagnostics.
+   - Supported formats must play through complete tracks without crash,
+     restart, truncation, or corrupted output.
+   - Unsupported combinations must fail truthfully and safely rather than
+     crashing after playback begins.
 
-6. [ ] **Predictable library ordering and large-library navigation**
-   - Qualify track number, disc number, album, artist, filename, and M3U order
-     on both internal and microSD libraries.
-   - Preserve selected ordering and browsing context across restart and cold
-     boot.
-   - Provide fast alphabetic or equivalent accelerated navigation without
-     breaking normal click-wheel precision.
+4. [ ] **DAC and wired-audio path qualification**
+   - Identify the actual Android/MediaTek audio path used by Rockbox and Stock.
+   - Determine whether direct access to the Y2 DAC is technically available
+     without weakening route, volume, power, or recovery safety.
+   - Compare supported wired playback against Stock using repeatable files and
+     output hardware.
+   - If direct DAC access is not safely achievable, document the verified audio
+     path and limitation rather than claiming unsupported hardware control.
 
-7. [ ] **Power-button hold/lock and deliberate wheel unlock**
-   - Implement the feature deferred from v1.2.0 at the app layer without
-     changing the physical power-off safety path.
-   - Lock must prevent accidental actions while playback continues.
-   - Unlock must require a deliberate, documented full-wheel gesture and must
-     not select through into the current screen.
+5. [ ] **Settings action audit and Restart Rockbox repair**
+   - Inventory every Y2-visible Rockbox Settings action and record whether it
+     is functional, intentionally unsupported, or misleading on this target.
+   - Remove or clearly label entries that cannot safely work on the Y2.
+   - Repair `System -> Restart Rockbox`: Centre must acknowledge the request and
+     return to Rockbox without a Stock leak, black-screen deadlock, duplicate
+     process, or loss of playback/settings state.
+   - Prove the restart repeatedly, after sleep/wake and after USB storage use.
 
-8. [ ] **Wi-Fi settings and lifecycle qualification**
-   - Open usable Wi-Fi settings without exposing or trapping the Stock launcher.
-   - Prove scan, join, authentication failure, reconnect, sleep/wake, power-off,
-     and coexistence with Bluetooth and playback.
-   - Do not ship an unrestricted root or ADB service over Wi-Fi.
+6. [ ] **Database and Playlist track-line presentation controls**
+   - Identify the exact Database and Playlist Viewer surfaces that prepend
+     track numbers and append duration.
+   - Separate Database `tagnavi.config` formatting from Playlist Viewer
+     `Show Indices` and `Track Display` behavior.
+   - Provide a supported user-facing way to choose among plain title, track
+     number plus title, title plus duration, and the combined presentation
+     where each surface supports it.
+   - Preserve the selected presentation across Rockbox restart and theme
+     changes without altering tag metadata, database order, playlist order, or
+     playback behavior.
+   - Verify long titles remain readable at 480x360 and document any format that
+     still requires `tagnavi_user.config` rather than a normal Settings toggle.
 
-9. [ ] **Update-safe public installer, backup receipt, and recovery UX**
-   - Consume an official user-supplied Y2 firmware package and verify its exact
-     supported identity before patching.
-   - Inventory internal storage, microSD, `.rockbox`, database, settings,
-     themes, Android state, and the official recovery package.
-   - Explain exactly what each operation erases or preserves and produce a
-     human-readable backup/restore receipt.
-   - Prove update, interrupted-update recovery, rollback, and preservation on
-     both macOS and Windows without the unsafe updater path.
+7. [ ] **Final Beta V3 release evidence**
+   - Rebuild the final candidate deterministically from pinned inputs.
+   - Pass every focused gate above and the complete retained Beta V2 regression
+     suite on physical hardware.
+   - Record immutable artifact hashes, source revisions, known limitations,
+     recovery instructions, and project-owner approval.
 
-10. [ ] **Portable upstream contribution plan**
-    - Separate generic Android/Rockbox fixes from Y2-only firmware, routing,
-      hardware, and recovery policy.
-    - Record the delta against the active `rockbox-y1/rockbox` lineage and
-      official Rockbox, with focused tests and reviewable patch groups.
-    - Submit suitable changes where maintainers consider them in scope.
-      Upstream acceptance is external and is not itself a release blocker; the
-      separable, documented patch plan is the gate.
+## Beta V3 approval
 
-11. [ ] **Community 480x360 theme channel**
-    - Publish contribution rules covering resolution metadata, complete assets,
-      screenshots, licensing, provenance, and supported Rockbox revision.
-    - Add an automated compatibility smoke test and manual rendering check.
-    - Qualify a small curated set, including community-requested minimal
-      iPod-style themes where licensing permits.
-    - Never overwrite or delete a user's existing themes during installation or
-      resource updates.
-
-12. [ ] **Repair the System → Restart Rockbox action**
-    - Centre press must visibly acknowledge the request and restart Rockbox.
-    - Return to the Rockbox root UI without a Stock foreground leak, black-screen
-      deadlock, duplicate process, or loss of playback/settings state.
-    - Prove the action repeatedly, after sleep/wake, and after USB storage use.
-    - Keep the already accepted full power-off path unchanged.
-
-13. [ ] **Final Beta v1.3.0 release evidence**
-    - Rebuild the final candidate deterministically from pinned inputs.
-    - Pass every focused gate above and the complete retained v1.2.0 regression
-      suite on physical hardware.
-    - Complete macOS and Windows installation/update/rollback evidence.
-    - Record immutable artifact hashes, source revisions, known limitations,
-      recovery instructions, and project-owner approval.
-
-## Beta v1.3.0 approval
-
-- [ ] Beta v1.2.0 was released from its fully accepted baseline.
-- [ ] Every v1.3.0 gate above has physical evidence or an explicitly applicable
-  documentation/reproducibility result.
-- [ ] No v1.2.0 release behavior regressed.
+- [ ] Beta V2 was released from its fully accepted baseline.
+- [ ] Every Beta V3 gate above has physical evidence or an explicitly
+  applicable documentation/reproducibility result.
+- [ ] No Beta V2 release behavior regressed.
 - [ ] Final hashes match the physically accepted artifacts.
-- [ ] Project owner explicitly approves Beta v1.3.0 shipment.
+- [ ] Project owner explicitly approves Beta V3 shipment.
 
-Until all approval boxes are checked, Beta v1.3.0 remains **RELEASE BLOCKED**.
+Until all approval boxes are checked, Beta V3 remains **RELEASE BLOCKED**.

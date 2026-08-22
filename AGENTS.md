@@ -1,11 +1,11 @@
-# Beta v1.2.0 Branch-Agent Rules
+# Beta V2 Branch-Agent Rules
 
 These instructions apply to every agent working anywhere in this repository.
 They supplement `CODEX.md`; safety rules in either file remain mandatory.
 
 ## Required reading before work
 
-Before inspecting, editing, building, or testing a Beta v1.2.0 branch, read:
+Before inspecting, editing, building, or testing a Beta V2 branch, read:
 
 1. `CODEX.md`
 2. `00_project_docs/BETA_2_GATE_EXECUTION_ORDER.md`
@@ -77,7 +77,7 @@ offline validation, and documentation in parallel. They must label resulting
 packages as provisional when an earlier priority is not yet accepted.
 
 Only the integration owner may advance the accepted baseline. Physical
-acceptance remains sequential in P01–P16 order. Before physical acceptance, a
+acceptance remains sequential in P01–P17 order. Before physical acceptance, a
 later branch must incorporate the latest accepted baseline, rebuild its exact
 candidate, and rerun all affected validators.
 
@@ -109,6 +109,28 @@ owner to merge the latest `main` into the branch. Do not build or reuse a
 physical-test candidate from the older branch state. If `main` advances after a
 candidate is built, that candidate is superseded until rebuilt from the new
 baseline and all affected validators pass again.
+
+A post-build `main` advance may be classified as documentation-only by the
+integration owner without superseding the exact candidate. The owner must audit
+and record the complete changed-file list and prove that the advance changes
+only human-readable documentation, agent instructions, or text evidence. It
+must not change source, scripts, configuration, manifests, submodule pointers,
+firmware inputs, generated payloads, validators, or artifact-lock data. Any
+uncertain or non-documentation delta supersedes the candidate normally. This
+exception prevents the act of recording a completed build from invalidating
+that same byte-locked build; it does not permit feature work to bypass the
+latest accepted runtime baseline.
+
+Git ancestry alone does not prove firmware lineage. Before building, read
+`config/y2-beta2-current-accepted-baseline.json`, verify the exact accepted
+package SHA-256 used as the firmware input, and record that hash in the branch
+handoff and candidate manifest. Any older package named as an integrated or
+baseline build is superseded unless the lock explicitly identifies it.
+
+When a feature branch and `main` point the Rockbox submodule at different
+commits, do not resolve the conflict by choosing either pointer wholesale.
+Integrate the feature changes onto the accepted-baseline submodule commit and
+prove that both the accepted fixes and the new feature remain present.
 
 ## Integration ownership
 

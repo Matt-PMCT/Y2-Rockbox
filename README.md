@@ -3,11 +3,11 @@
 Rockbox for the Innioasis Y2, hosted inside its original Android 4.4.2
 firmware. The project adds a full-screen Rockbox player, selectable cold-boot
 routes, USB mass-storage return, and normal Rockbox theme support while
-retaining the stock Y2 interface and a fixed fastboot safety route.
+retaining the stock Y2 interface and its guarded updater/recovery path.
 
 > [!WARNING]
 > Firmware flashing can erase user data or make the player unbootable. This
-> project is releasing Beta v0.1.0 from the physically tested V88 base. Verify
+> project is releasing Beta V1 from the physically tested V88 base. Verify
 > the exact SHA-256 in the release notes before flashing. Innioasis Updater
 > 1.1.2 has been proven to
 > hardcode SP Flash Tool `format-download`; it is not a Download Only frontend.
@@ -31,7 +31,20 @@ from a different MediaTek device.
 
 ## Current release status
 
-Beta v0.1.0 uses V88, the latest physically tested firmware. Saved-route
+Public beta releases now use simple ordinal labels: **Beta V1** is the released
+V88 build, **Beta V2** is the current release under development, and **Beta
+V3** is the next planned beta. Existing branches, filenames, URLs, and artifact
+names retain their legacy identifiers so documented commands and hashes remain
+valid.
+
+Development note: Beta V2 work now uses physically accepted Integrity
+Baseline V3 for P11 onward. Its exact internal package SHA-256 is
+`0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C`.
+This does not replace or publish the Beta V1 release below. The baseline
+lock and historical PictureFlow integration handoff are documented in
+[INTEGRITY_BASELINE_V3_PHYSICAL_PASS_AND_P10_HANDOFF.md](00_project_docs/INTEGRITY_BASELINE_V3_PHYSICAL_PASS_AND_P10_HANDOFF.md).
+
+Beta V1 uses V88, the latest physically tested firmware. Saved-route
 readback, playback, controls, sleep/wake, theme persistence, internal and
 microSD playback, USB storage/return, the Stock route, power off and official
 stock rollback passed physically.
@@ -51,7 +64,7 @@ Physically rejected: y2-v86-boot-save-repair-innioasis-full.zip
 Reason: Provider worked; route-map write used unavailable shell command printf
 Physically rejected: y2-v87-vendor-shell-save-innioasis-full.zip
 Reason: Save passed; early route-map reader still used unavailable printf
-Beta v0.1.0 base: y2-v88-route-readback-repair-innioasis-full.zip
+Beta V1 base: y2-v88-route-readback-repair-innioasis-full.zip
 Release asset: Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip
 SHA-256: 40636D86943F6F0A1461B6D8C9285A1A50252253447B3DC7D11743533A88E4DE
 Offline validation: 24/24 checks; byte-for-byte package reproduction passed
@@ -88,7 +101,7 @@ copy of music or settings.
 
 ## Flashing
 
-Beta v0.1.0 is the exact complete 12-partition V88 package under the public
+Beta V1 is the exact complete 12-partition V88 package under the public
 filename `Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip`. The outer rename
 does not alter its bytes or validated SHA-256. Do not convert it into a
 selective update and do not use the rejected three-partition package.
@@ -96,14 +109,14 @@ selective update and do not use the rejected three-partition package.
 Flashing is a real device write. Back up first, verify the exact SHA-256 above,
 and follow the illustrated beta guide without improvising retries.
 
-## Beta v0.1.0 release assets
+## Beta V1 release assets
 
 The assembled beta folder is self-contained for installation. Users do not
 need a separate scatter file, Download Agent, partition image or USB driver
 bundle. It contains:
 
 - `README-FIRST.txt`;
-- the complete Y2 Rockbox Beta v0.1.0 firmware ZIP;
+- the complete Y2 Rockbox Beta V1 firmware ZIP;
 - `InnioasisUpdater_Setup_1.1.2.exe`, including its driver-install stage;
 - an illustrated flashing, operation, USB and theme-install PDF;
 - `SHA256SUMS.txt`;
@@ -126,11 +139,11 @@ The default map after flashing is:
 | No volume button | Rockbox |
 | Volume Up | Y2 stock interface |
 | Volume Down | Boot Settings |
-| Volume Up + Volume Down | Configured for fastboot, but unavailable in beta |
 
 Boot Settings changes only the normal-boot player. Volume Up automatically
-becomes the other player. Volume Down and the both-volume fastboot route are
-fixed and are not shown as choices.
+becomes the other player. Volume Down is fixed and is not shown as a choice.
+Simultaneously holding both volume buttons is unsupported and unassigned for
+the beta; it is not a feature or an acceptance test.
 
 ## Boot Settings
 
@@ -151,10 +164,9 @@ verified, acknowledged, and followed by an automatic restart. If Save times
 out, does not restart, or boots with the old choice, stop testing and preserve
 the complete SD debug folder.
 
-The both-volume route remains configured for fastboot, but the physical button
-chord did not open fastboot during V88 testing. Treat it as unavailable in the
-beta and retain the proven powered-off InnioasisUpdater/pinhole restore
-procedure.
+Fastboot is not included or advertised as a beta feature. Do not depend on a
+both-volume chord. Retain the proven powered-off guarded updater/pinhole restore
+procedure for installation and recovery.
 
 ## Using Rockbox
 
@@ -235,7 +247,7 @@ tools to the source repository.
 
 Original parent-project code and documentation are licensed under
 GPL-2.0-or-later; see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). The
-modified Rockbox submodule retains its upstream licenses. The Beta v0.1.0
+modified Rockbox submodule retains its upstream licenses. The Beta V1
 asset set therefore includes the exact V88 Rockbox source commit as well as the
 parent build and validation source. A reachable public repository remains the
 preferred long-term source location.

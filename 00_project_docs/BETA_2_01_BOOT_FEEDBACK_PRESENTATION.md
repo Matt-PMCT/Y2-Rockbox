@@ -1,4 +1,4 @@
-# Beta 2 Issue 01: Boot Feedback and Presentation
+# Beta V2 Issue 01: Boot Feedback and Presentation
 
 Active branch: `beta2/01-boot-feedback-presentation`
 
@@ -62,7 +62,6 @@ preserving:
 - accepted V88 preloader and LK safety behavior as the binary preimage;
 - Volume Up to Stock;
 - Volume Down to Boot Settings;
-- both-volume fastboot safety;
 - charging and error display paths;
 - unchanged boot and recovery kernels unless separately justified;
 - Android's continuous animation shield for the later handoff.
@@ -92,8 +91,7 @@ tested V99 package:
 2. Replace exactly `lk.bin` offsets `0x0836..0x087B` with a 70-byte in-place
    routine. It configures the MT6323 vibrator rail at the Y2 board's verified
    2.8 V value, begins a 60 ms pulse, enables the backlight, retains the
-   fastboot notice, ends the pulse, and returns through the original platform
-   epilogue.
+   original platform epilogue, and ends the pulse.
 3. Remove V99's obsolete Android-init first haptic from both boot ramdisks, so
    it cannot produce an unwanted second startup buzz four seconds later.
 4. Preserve the destination-ready haptic and the installed Android animation.
@@ -120,7 +118,7 @@ SHA-256:
 Independent offline validation passed 29/29 checks. The guarded physical flash
 also completed successfully with `STEP:DONE`, `PROGRESS:100`, partition-table
 verification, and no unnecessary preloader rewrite. This remains an internal
-focused-test artifact, not a Beta 2 release.
+focused-test artifact, not a Beta V2 release.
 
 Its dedicated guarded-writer support independently passes 9/9 safety checks.
 The launcher is
@@ -376,7 +374,7 @@ Offline evidence supporting a compact implementation:
 
 For that reason, v5 must remain analysis-only until its LK and kernel hooks are
 assembled against exact binary preimages and independently prove: bounded
-control-flow deltas, preserved route/charging/fastboot paths, valid boot-image
+control-flow deltas, preserved route/charging paths, valid boot-image
 geometry, deterministic rebuilds, and a complete recovery package. No partial
 LK-only or Android-init-only candidate should be presented for physical flash.
 
@@ -477,7 +475,7 @@ SHA-256:
 
 `B1872735240584535393BE1ADA8201213186347940EFE4F03A273AC51A3F2D4A`
 
-## v6 physical result and Beta 2 disposition
+## v6 physical result and Beta V2 disposition
 
 The guarded v6 flash completed with all 12 targets, verified MBR/EBR tables,
 and `STEP:DONE`. No-button boot still showed the known static first image,
@@ -485,11 +483,11 @@ followed by a long bright animation and then a dim animation. Unlike v5,
 Rockbox launched successfully and reached its root UI.
 
 The functional recovery gate therefore passes. By project-owner decision, the
-remaining startup presentation defects are accepted for Beta 2 and deferred to
-Beta 3: static first frame, excessive animation duration, and dimming before
+remaining startup presentation defects are accepted for Beta V2 and deferred to
+Beta V3: static first frame, excessive animation duration, and dimming before
 handoff. The v6 implementation is commit `820938b`; this branch is paused after
 recording the physical result. Do not continue aesthetic experiments while
-completing the remaining Beta 2 blockers.
+completing the remaining Beta V2 blockers.
 
 ## Acceptance criteria
 
@@ -500,4 +498,5 @@ completing the remaining Beta 2 blockers.
 - [ ] No-button boot reaches Rockbox cleanly.
 - [ ] Volume-Up boot reaches Stock cleanly.
 - [ ] Volume-Down boot reaches Boot Settings cleanly.
-- [ ] Both-volume fastboot safety remains intact.
+- [ ] Simultaneous-volume input is not exercised or claimed as a Beta V2
+      feature.

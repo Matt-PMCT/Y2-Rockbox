@@ -4,9 +4,90 @@ Newest updates go at the top of this file. Add new ideas using the template at t
 
 > **Historical feature record.** Prior version-specific sequencing is preserved
 > as evidence. Current priorities and release gates are governed by
-> `BETA_2_RELEASE_CHECKLIST.md`. Beta 2 must not ship until every checkbox in
+> `BETA_2_RELEASE_CHECKLIST.md`. Beta v1.2.0 must not ship until every checkbox in
 > that document's release-blocking section is complete. This file remains the
 > historical issue record and source context.
+
+## 2026-08-14 - Beta v1.3.0 Community Feedback Intake
+
+Source: [Rockbox for the Innioasis Y2 - Public Beta v0.1.0 Reddit thread](https://www.reddit.com/r/innioasis/comments/1v9rs6u/rockbox_for_the_innioasis_y2_public_beta_v010/),
+including comments visible through 2026-08-14.
+
+This intake has been compared item-by-item with the second-beta (`v1.2.0`)
+release gate. The uncovered work is now authoritative in
+`BETA_V1_3_0_GATE_FEATURE_LIST.md`. It does not move an existing v1.2.0 gate
+into v1.3.0. Bluetooth and baseline PictureFlow stability remain v1.2.0 work
+under `BETA_2_RELEASE_CHECKLIST.md`; their entries below are additional
+usability and compatibility follow-ups only.
+
+### Beta v1.3.0 feature and fix register
+
+1. **Equalizer crash recovery and settings safety — critical.** A tester
+   reported that changing any equalizer setting caused Rockbox to crash, and
+   that MP3 playback then immediately crashed/rebooted even after reverting the
+   setting; reflashing was their only known recovery. Reproduce with every EQ
+   band, preset, enable/disable, reset, Rockbox restart, and cold boot. Reject
+   invalid persisted DSP state, make Reset EQ recover without a reflash, and
+   retain a fail-safe path that starts playback with EQ bypassed if saved
+   settings cannot be loaded safely.
+2. **Lyrics support and discoverability.** A tester could not find lyrics while
+   music was playing. Prove synchronized and plain-text lyric behavior on the
+   480x360 Now Playing screen, define supported embedded/sidecar formats and
+   filename rules, add an obvious hardware-button/menu route, and document the
+   workflow. Missing or malformed lyrics must not affect playback.
+3. **360p theme compatibility, labelling, and diagnostics.** Multiple testers
+   tried themes that rendered at the wrong scale and asked whether the build is
+   240p or 360p. Identify the Y2 build prominently as native `480x360`, publish
+   a curated compatible theme set, and add a preflight/diagnostic that explains
+   missing assets, wrong viewport dimensions, unsupported 240p layouts, and
+   incomplete `.rockbox` directory copies. Investigate an optional host-side
+   240p-to-360p conversion assistant without silently rewriting a user's theme.
+4. **Album-art normalization and PictureFlow interoperability.** Testers
+   reported that art visible in Stock was missing from Rockbox Now Playing and
+   PictureFlow, leading them to manually downscale covers. After the v1.2.0
+   cache-corruption/rendering gate passes, accept common embedded cover formats,
+   safely scale oversized art within bounded memory, document when PictureFlow
+   requires external `cover.jpg`, and offer deterministic cache rebuild and
+   missing-art diagnostics. A large or malformed cover must never crash or
+   poison the cache.
+5. **Library ordering and persistent navigation.** Community discussion values
+   Rockbox primarily for predictable organization compared with Stock's upload-
+   time ordering. Qualify track-number, disc-number, album, artist, filename,
+   and M3U order on large internal/microSD libraries; preserve the selected sort
+   and browsing context across restart; and add fast alphabetic navigation so
+   large collections do not require long wheel scrolling.
+6. **Backup, restore, and update guidance in the installer.** Comments showed
+   uncertainty about whether “back everything up” means music, internal storage,
+   the operating system, or the microSD card. Add a preflight inventory that
+   names each affected storage area, requires a verified user-data backup,
+   confirms that official recovery is available, explains what a flash erases,
+   and produces a human-readable backup/restore receipt. This complements, and
+   does not replace, the existing update-safe installer and rollback gates.
+7. **Portable upstream contribution plan.** A commenter asked for the work to
+   be upstreamed. Split generic Android/Rockbox fixes from Y2-only firmware,
+   routing, and hardware policy; document the delta against the active
+   `rockbox-y1/rockbox` lineage and official Rockbox; add focused tests; and
+   prepare reviewable patches where maintainers consider the changes in scope.
+8. **Community 480x360 theme channel.** Preserve and document community interest
+   in PodOne and other minimal iPod-style ports. Define contribution rules,
+   screenshots, asset/licence checks, resolution metadata, and a compatibility
+   smoke test so community themes can be distributed without bundling broken or
+   incomplete payloads.
+
+### Feedback already owned elsewhere
+
+- Bluetooth was reported non-functional. Pairing, A2DP, controls, reconnect,
+  and wired fallback remain Beta v1.2.0 release-blocking item 7.
+- Missing/corrupt PictureFlow art remains Beta v1.2.0 release-blocking item 8;
+  Beta v1.3.0 gate item 5 expands format handling and user diagnostics after
+  stability.
+- Mac installation was initially reported unavailable, then confirmed working
+  in a later comment. Retain it as a regression platform, not a new feature.
+- One manually installed-theme report was withdrawn by its author after they
+  found their own installation mistake. It is evidence for clearer diagnostics,
+  not a confirmed theme-loader defect.
+- Questions about Android hosting versus bare-metal Rockbox are documentation
+  feedback; the current Android-hosted architecture remains intentional.
 
 ## 2026-08-07 - Active Future-Fix Register
 
@@ -105,7 +186,7 @@ update-safe installer (item 17) are explicitly deferred to future development.
     short-press volume behavior. V98 short presses pass, but the setting is not
     visible; move it under Playback Settings in the next build.
 14. Complete volume-only Boot Settings behavior and non-lockout mapping rules,
-    while retaining fixed Volume-Down settings and both-volume fastboot safety.
+    while retaining fixed Volume-Down settings.
     V98's page exposes only the Normal Boot choice (`Rockbox`/`Y2 Stock`) plus
     `Save & restart`; Volume Up and Volume Down remain fixed and non-editable.
     Saving `Y2 Stock` physically passed and the following no-button restart
@@ -129,6 +210,8 @@ update-safe installer (item 17) are explicitly deferred to future development.
 - Public update-safe installer/patcher that preserves user data and builds
   from an official user-supplied Y2 firmware package.
 - Power-button Rockbox hold/lock plus a deliberate full-wheel unlock gesture.
+- Re-evaluate an optional service/fastboot entry only after the beta route and
+  recovery behavior are stable. It has no current button contract.
 
 ### Next integrated physical-test scope
 
@@ -168,8 +251,7 @@ Rockbox without a static-logo pause, black gap, dim frame, or upper-menu
 artifact.
 
 This is a next-build acceptance gate for both no-button Rockbox and Volume-Up
-Stock boots. It must not change the fixed Volume-Down Boot Settings or
-both-volume fastboot safety routes.
+Stock boots. It must not change the fixed Volume-Down Boot Settings route.
 
 ## 2026-07-19 - V66 Regression; V67 Integrated Theme Gate
 

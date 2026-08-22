@@ -1,8 +1,8 @@
 # Beta 2 Gate 12: Volume-Button Long-Press Track Skipping
 
-Date: 2026-08-21
+Date: 2026-08-22
 
-Priority: **P05**
+Priority: **P12**
 
 Original gate: **12**
 
@@ -10,21 +10,23 @@ Branch: `beta2/12-volume-long-press-skip`
 
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P05-volume-long-press-skip`
 
-Status: **Ready for physical test — exact P05 V1 candidate built and guarded;
-provisional behind P01–P04**
+Status: **Integrated source ready for rebuild — the old V1 package is stale and
+must not be flashed**
 
 ## Baseline and commits
 
-- Superproject base: `0f9e71264acdceb9115327ec54da5974f1afd2c4`
-- Rockbox submodule base: `b5ceaa250ce987808b0026d96bcfbd8919d04f37`
+- Latest accepted superproject base: `656343839150aa9ac3b62dd4491a268ce388b872`
+- Passed P11 Rockbox base: `6af0c770baf0603da65576f69df74a6ddff09a68`
+- Integrated P12 Rockbox source: `acd779a57f696dde18d18e2298c8d3bc40870530`
 - Focused Rockbox implementation: `a5a25dbee5ef4d0bbd6aecd5447cb8dafcf78ad4`
 - Superproject implementation/validator commit:
   `3e2ab6b8cc9e22cb021624ace9757962a58f627e`
 
-This branch is based on the V99 snapshot. P01 owns the current integration
-baseline, so this P05 result is provisional behind P01–P04. The integration
-owner must incorporate the accepted earlier priorities, rebuild P05 from that
-baseline, and rerun affected checks before physical acceptance.
+The focused implementation began on the V99 snapshot and its V1 artifact was
+provisional. The branch now contains accepted P01–P11 through current `main`,
+including the passed P11 PictureFlow runtime. The state-machine implementation
+merged without a production-code conflict. A new P12 candidate must be rebuilt
+and hash-bound from this source before physical acceptance.
 
 ## Focused implementation
 
@@ -116,15 +118,15 @@ Additional checks:
 - Physical testing: none.
 - Flashing/writing/updating: none.
 
-The exact candidate is ready for the next physical test, but it is not a final
-pass. P05 remains provisional behind P01–P04; final acceptance requires a
-rebuild from the accepted earlier-priority integration baseline and physical
+The historical V1 candidate is **not eligible for physical testing** because it
+predates accepted P11 `main`. It remains retained only as offline evidence. P12
+requires a fresh deterministic build from the integrated source and physical
 proof of the behavior below.
 
 ## Required integrated physical test
 
-After P01–P04 are accepted and incorporated, rebuild the exact P05 candidate,
-record its immutable hashes, and verify during continuous playback:
+After producing the new integrated P12 candidate and recording its immutable
+hashes, verify during continuous playback:
 
 1. Confirm `Volume Long-Press Track Skip` remains under Playback Settings.
 2. Disable it. Short Volume Up/Down must change volume only. Hold each key
@@ -144,4 +146,4 @@ record its immutable hashes, and verify during continuous playback:
 7. Restart Rockbox and confirm the saved option and both modes still behave as
    selected.
 
-Only that exact integrated-candidate result can advance P05 to **Final pass**.
+Only that exact integrated-candidate result can advance P12 to **Passed**.

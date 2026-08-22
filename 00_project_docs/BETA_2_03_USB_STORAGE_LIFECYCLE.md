@@ -1,8 +1,18 @@
-# Beta 2 Item 3 — USB Storage Lifecycle
+# Beta V2 Item 3 — USB Storage Lifecycle
 
-Status: **PHYSICAL PASS — BRANCH PAUSED**
+Status: **PHYSICAL PASS — MERGED AND RETAINED IN INTEGRITY V3**
 
 Branch: `beta2/03-usb-storage-lifecycle`
+
+## Integrity V3 regression
+
+The accepted V3 baseline repeated the focused Rockbox lifecycle: both Mac
+volumes mounted, both were safely ejected, disabling storage restored Rockbox,
+and cable removal left Rockbox foreground. The route remained healthy and the
+new feedback isolation prevented the Stock key tones exposed by Integrity V2.
+The direct non-exported SystemUI activity still logs a denied attempt before
+the authoritative root broker succeeds; this is accepted diagnostic fallback
+noise because the complete physical lifecycle passed.
 
 ## Acceptance evidence
 

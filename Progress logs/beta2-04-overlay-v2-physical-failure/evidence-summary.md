@@ -1,4 +1,4 @@
-# Beta 2 Item 4 Overlay V2 Physical Failure
+# Beta V2 Item 4 Overlay V2 Physical Failure
 
 Captured: 2026-08-14 AEST
 

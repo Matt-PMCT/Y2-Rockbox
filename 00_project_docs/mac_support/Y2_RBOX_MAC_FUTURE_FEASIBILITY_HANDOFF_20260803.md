@@ -67,7 +67,7 @@ Y2_MAC_FLASH_NEXT_STEPS_20260731.md
 Y2_MAC_SUPPORT_CODEX_HANDOFF_20260731.md
 ```
 
-The complete corresponding source for Beta v0.1.0 is stored in:
+The complete corresponding source for Beta V1 is stored in:
 
 ```text
 artifacts/windows-release-v0.1.0-beta/Y2-Rockbox-Beta-v0.1.0-Source.zip

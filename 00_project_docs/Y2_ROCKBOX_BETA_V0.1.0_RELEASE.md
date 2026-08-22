@@ -1,10 +1,10 @@
-# Y2 Rockbox Beta v0.1.0 Release
+# Y2 Rockbox Beta V1 Release
 
 Date: 2026-07-29
 
 ## Release decision
 
-Beta v0.1.0 uses the physically tested V88 firmware unchanged. The release
+Beta V1 uses the physically tested V88 firmware unchanged. The release
 asset is an outer-file rename of the exact tested ZIP, so its bytes and
 SHA-256 remain identical:
 

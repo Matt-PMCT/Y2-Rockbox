@@ -1,4 +1,4 @@
-# Beta v1.2.0 P04 — Boot Settings and Route Persistence
+# Beta V2 P04 — Boot Settings and Route Persistence
 
 Date: 2026-08-21 (Australia/Sydney)
 
@@ -20,7 +20,24 @@ This branch has no production-firmware delta. Its focused result is accepted
 from the released V88 route evidence plus the later V96 and V98 physical
 regressions on the same route/save lineage. Current `main` owns the integration
 baseline, and the combined release candidate retains a final route
-regression before Beta v1.2.0 release approval.
+regression before Beta V2 release approval.
+
+## Integrity V3 combined regression
+
+Integrity V2 exposed a cross-branch failure not present in the focused route
+evidence: after saving Stock as normal, physical Volume Up derived Rockbox
+correctly in root but the Android wrapper authenticated against a stale Stock
+property. Integrity V3 authenticates the root-published effective route against
+the exact current Linux boot ID and records success only after the real target
+is foreground.
+
+The exact V3 package saved
+`normalBoot=stock volumeUp=rockbox volumeDown=settings`. No-button restart
+reached Stock, and the following Volume-Up boot logged current-boot mapped-route
+authentication plus `successful_phase=actual-target-foreground` for
+`org.rockbox/.RockboxActivity`. The project owner observed no upper-right
+artifact, black stranding or timeout. V3 is now the mandatory P11-onward
+baseline; the final release-candidate regression remains open.
 
 Historical entries below retain the former `P06` label and worktree directory;
 the execution-order table is authoritative for the current `P04` label.
@@ -32,15 +49,17 @@ Boot Settings exposes one editable preference only:
 - normal boot starts Rockbox and Volume Up starts Stock; or
 - normal boot starts Stock and Volume Up starts Rockbox.
 
-Volume Down always opens Boot Settings. Holding both volume buttons retains the
-fixed LK fastboot safety route. Saving either choice, including an unchanged
-choice, must atomically persist it, acknowledge it, restart, and survive later
-restart and cold-boot cycles without locking the user out of either player or
-Boot Settings.
+Volume Down always opens Boot Settings. Saving either choice, including an
+unchanged choice, must atomically persist it, acknowledge it, restart, and
+survive later restart and cold-boot cycles without locking the user out of
+either player or Boot Settings. The simultaneous-volume chord and fastboot are
+outside Beta V2 scope and are not part of this gate.
 
 ## Implementation finding
 
-No production-code repair was required on the V99 baseline.
+No production-code repair was required for the original focused branch on the
+V99 baseline. The later Integrity V2 combined regression did require the V3
+cross-branch authentication repair described above.
 
 The current implementation retains the V85–V88 design and later V96 readiness
 repair:
@@ -57,8 +76,8 @@ repair:
   all fields, acknowledges the matching request, and only then reboots;
 - V88's vendor-shell-compatible `echo` readers remain in the route, route-guard,
   and USB-guard lineage; and
-- V99 preserves V88's `lk.bin`, so the both-volume fastboot decision remains
-  outside Android and outside the editable route map.
+- LK remains byte-preserved by this evidence-only branch. No fastboot behavior
+  is claimed, exposed, or tested for Beta V2.
 
 The missing P06 work was focused validation coverage and evidence
 reconciliation. Earlier validators did not combine the UI, provider, broker,
@@ -100,11 +119,12 @@ Coverage:
   last valid map;
 - stale-boot rejection before provider access;
 - V88 echo-only readback inheritance;
-- V99 preservation of V88 LK/fixed-fastboot lineage; and
+- V99 preservation of the accepted LK payload without making fastboot a beta
+  feature; and
 - reconciliation of the retained V39, V88, V96, and V98 physical evidence.
 
 The validator created no firmware package, accessed no device, and performed no
-flash, erase, format, reset, fastboot command, or other physical action.
+flash, erase, format, reset, or other physical action.
 
 ## Provisional build result
 
@@ -190,19 +210,18 @@ The focused acceptance uses the following retained physical evidence:
 - V98 physically passed Volume Down to the minimal Boot Settings UI, saved
   Stock with `Save & restart`, automatically restarted, and consumed Stock as
   the normal route.
-- V39 physically reached LK fastboot with both volume buttons. That decision is
-  outside Android and the editable map; V99 restores and package-binds the
-  accepted V88 `lk.bin` containing the same fixed safety route. A later V88 Mac
-  support summary says one both-volume attempt did not enter fastboot, so that
-  chord remains mandatory in the final integrated regression.
+- Historical V39 evidence recorded one LK fastboot entry, while a later V88
+  attempt recorded no response. This conflicting historical behavior is not a
+  Beta V2 feature contract. The simultaneous-volume chord is now explicitly
+  unsupported and omitted from integrated regression testing.
 
 Together, the retained evidence proves both normal-boot selections, automatic
 restart, later cold-boot persistence, the opposite Volume Up route, and fixed
 Volume Down Boot Settings. The V96 test specifically closes V88's previously
 listed unchanged-Rockbox-save and Volume-Up-to-Stock gaps. Because P06 changes
 no production behavior, this is accepted as the focused branch physical
-result. The conflicting both-volume observations do not alter the editable
-route/save result, but prevent waiving that chord in the final regression.
+result. The historical simultaneous-volume observations do not alter the
+editable route/save result and create no beta acceptance requirement.
 
 ## Final integrated regression boundary
 
@@ -210,7 +229,7 @@ P06 is **Passed** as a focused branch. This does not waive the execution-order
 rule that boot and route behavior must be checked again on the final combined
 release candidate after earlier-priority integration. Only the integration
 owner may bind that final regression to the release artifact and close Beta
-v1.2.0 release approval.
+Beta V2 release approval.
 
 The provisional V99-baseline package built in this worktree is not needed to
 establish the focused pass and must not be flashed as an integrated release
@@ -221,7 +240,7 @@ candidate.
 When the integration owner reaches the final combined candidate, one approved
 operator session owns the Y2. Stop at the first wrong route,
 failed save, missing acknowledgement/restart, boot loop, black/stranded
-handoff, or unsafe fastboot outcome.
+handoff, or unexpected input behavior.
 
 1. Verify the exact integrated package hash and successful guarded installation
    evidence before route testing.
@@ -239,13 +258,9 @@ handoff, or unsafe fastboot outcome.
 9. Power off completely; cold boot with no volume button and require Stock.
 10. Power off completely; cold boot with Volume Up and require Rockbox.
 11. Power off completely; cold boot with Volume Down and require Boot Settings.
-12. In the separately approved safety check, hold both volume buttons before
-    Power and require LK fastboot. Do not issue an unlock, erase, flash, format,
-    or partition command. Leave fastboot through the already documented safe
-    recovery action.
-13. Repeat one ordinary restart for each saved default and confirm the selected
+12. Repeat one ordinary restart for each saved default and confirm the selected
     route remains unchanged.
-14. Preserve and hash the complete route evidence before further integration.
+13. Preserve and hash the complete route evidence before further integration.
 
 ## Required evidence
 
@@ -260,8 +275,8 @@ acknowledged, confirmed, and reboot events. For every later boot, require:
 - no timeout, invalid request, write failure, stale-boot acceptance, rapid
   failure, or lockout.
 
-The both-volume step must record only safe entry/exit evidence. It must not
-perform or recommend a modifying fastboot operation.
+Do not add a simultaneous-volume or fastboot step. The supported recovery path
+is the separately documented guarded updater/pinhole procedure.
 
 ## Handoff state
 

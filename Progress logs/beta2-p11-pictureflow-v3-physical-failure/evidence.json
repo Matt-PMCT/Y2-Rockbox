@@ -1,0 +1,31 @@
+{
+  "date": "2026-08-22",
+  "candidate_sha256": "6bdea5a57e7ad5a598abfffc562fe56eb6b5f30fc85ce406b64e5ed80940e9aa",
+  "physical_result": "failed-empty-slide-initialization",
+  "message": "Could not load the empty slide",
+  "pictureflow_stage": 5,
+  "cache_root": "/.rockbox/rocks.data/pictureflow",
+  "emptyslide_pfraw": {
+    "bytes": 92168,
+    "sha256": "bb29518e8785e70784430d53962d9dc0b2d1956f5a7cd970b1b95c9455776662",
+    "first_64_bytes_hex": "c0000000f0000000000000002814000000000300ffffffff50150000481500002807f15f4814000002003400030000000301000004000000540000006c140000",
+    "legacy_width": 192,
+    "legacy_height": 240,
+    "expected_legacy_bytes": 92168,
+    "has_pfraw_v6_magic": false
+  },
+  "pictureflow_config": {
+    "bytes": 440,
+    "sha256": "15b1b1a2589ff47c997f8cafebd6174b531e4ebfafc83967ead04d48bf6bf48a",
+    "cache_version": 0,
+    "art_cache_inspected": 171
+  },
+  "bundled_empty_slide_bmp": {
+    "bytes": 11078,
+    "sha256": "325fd0558f16cf47448bd89add6c54078b614d4ff00efbff11a7619fae0483bf",
+    "matches_built_source": true
+  },
+  "preserved_cache_directory": "12_build_outputs/beta2-p11-pictureflow-v3-physical-evidence/failed-empty-slide-cache",
+  "flash_log": "12_build_outputs/beta2-p11-pictureflow-v3-physical-evidence/flash-pictureflow-v3-20260822.log",
+  "flash_log_sha256": "b6c61b04fe13dcaeffd02c2709288c2f6ffd78fcb2383b45ba69dc4d5eb55fed"
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only offline validator for Beta 2 P04 / original Gate 11."""
+"""Read-only offline validator for Beta V2 Now Playing navigation."""
 
 from __future__ import annotations
 
@@ -21,6 +21,10 @@ ANDROID_BUTTONS = (
     / "button-application.c"
 )
 ACTION = ROCKBOX / "apps" / "action.c"
+ONPLAY = ROCKBOX / "apps" / "onplay.c"
+FRAMEBUFFER = (
+    ROCKBOX / "android" / "src" / "org" / "rockbox" / "RockboxFramebuffer.java"
+)
 
 MAPPING_RE = re.compile(
     r"\{\s*(ACTION_[A-Z0-9_]+)\s*,\s*"
@@ -69,7 +73,7 @@ def mapped_action(
 
 
 def main() -> None:
-    required = (KEYMAP, WPS, ANDROID_BUTTONS, ACTION)
+    required = (KEYMAP, WPS, ANDROID_BUTTONS, ACTION, ONPLAY, FRAMEBUFFER)
     missing = [str(path.relative_to(ROOT)) for path in required if not path.is_file()]
     if missing:
         raise SystemExit("Missing required source: " + ", ".join(missing))
@@ -78,6 +82,8 @@ def main() -> None:
     wps = WPS.read_text(encoding="utf-8")
     android_buttons = ANDROID_BUTTONS.read_text(encoding="utf-8")
     action = ACTION.read_text(encoding="utf-8")
+    onplay = ONPLAY.read_text(encoding="utf-8")
+    framebuffer = FRAMEBUFFER.read_text(encoding="utf-8")
     mappings = parsed_mappings(keymap)
 
     checks: list[tuple[str, bool, str]] = []
@@ -105,6 +111,27 @@ def main() -> None:
         "menu_compatibility_mappings",
         menu_mappings == expected_menu,
         "Menu keeps short-root and long-context compatibility",
+    )
+
+    centre_mappings = [
+        entry for entry in mappings if "BUTTON_DPAD_CENTER" in entry[1]
+    ]
+    expected_centre = [
+        (
+            "ACTION_WPS_PLAY",
+            "BUTTON_DPAD_CENTER|BUTTON_REL",
+            "BUTTON_DPAD_CENTER",
+        ),
+        (
+            "ACTION_WPS_CONTEXT",
+            "BUTTON_DPAD_CENTER|BUTTON_REPEAT",
+            "BUTTON_DPAD_CENTER",
+        ),
+    ]
+    check(
+        "exclusive_centre_mappings",
+        centre_mappings == expected_centre,
+        "Centre has only short play/pause and first-repeat context mappings",
     )
 
     short_back = [
@@ -138,6 +165,47 @@ def main() -> None:
         f"hold resolves once without release-through: {long_back}",
     )
 
+    short_centre = [
+        mapped_action(
+            mappings,
+            "BUTTON_DPAD_CENTER",
+            "BUTTON_NONE|BUTTON_REL",
+        ),
+        mapped_action(
+            mappings,
+            "BUTTON_DPAD_CENTER|BUTTON_REL",
+            "BUTTON_DPAD_CENTER",
+        ),
+    ]
+    check(
+        "short_centre_sequence",
+        short_centre == ["ACTION_NONE", "ACTION_WPS_PLAY"],
+        f"press/release toggles playback once: {short_centre}",
+    )
+
+    long_centre = [
+        mapped_action(
+            mappings,
+            "BUTTON_DPAD_CENTER",
+            "BUTTON_NONE|BUTTON_REL",
+        ),
+        mapped_action(
+            mappings,
+            "BUTTON_DPAD_CENTER|BUTTON_REPEAT",
+            "BUTTON_DPAD_CENTER",
+        ),
+        mapped_action(
+            mappings,
+            "BUTTON_DPAD_CENTER|BUTTON_REL",
+            "BUTTON_DPAD_CENTER|BUTTON_REPEAT",
+        ),
+    ]
+    check(
+        "long_centre_sequence",
+        long_centre == ["ACTION_NONE", "ACTION_WPS_CONTEXT", "ACTION_NONE"],
+        f"hold opens context once without play/pause release-through: {long_centre}",
+    )
+
     check(
         "wps_destinations",
         re.search(
@@ -167,6 +235,19 @@ def main() -> None:
     )
 
     check(
+        "android_centre_translation_and_repeat",
+        re.search(
+            r"case\s+KEYCODE_ENTER\s*:\s*return\s+BUTTON_DPAD_CENTER\s*;",
+            android_buttons,
+        )
+        is not None
+        and "CENTER_KEYCODE = KeyEvent.KEYCODE_ENTER" in framebuffer
+        and "LONG_PRESS_DURATION_MS = 1000" in framebuffer
+        and "buttonHandlerRepeat(CENTER_KEYCODE);" in framebuffer,
+        "Y2 Centre keycode 66 emits one Rockbox repeat after the one-second hold",
+    )
+
+    check(
         "prerequisite_engine_contract",
         "cur->items[i].pre_button_code == last->button" in action
         and "cur->items[i].pre_button_code == BUTTON_NONE" in action,
@@ -174,14 +255,18 @@ def main() -> None:
     )
 
     check(
-        "centre_playback_regression_guard",
-        (
-            "ACTION_WPS_PLAY",
-            "BUTTON_DPAD_CENTER|BUTTON_REL",
-            "BUTTON_NONE",
+        "context_dispatch_and_bookmark_access",
+        re.search(
+            r"case\s+ACTION_WPS_CONTEXT\s*:\s*\{.*?"
+            r"onplay\(state->id3->path,\s*"
+            r"FILE_ATTR_AUDIO,\s*CONTEXT_WPS",
+            wps,
+            re.DOTALL,
         )
-        in mappings,
-        "Centre release remains play/pause in Now Playing",
+        is not None
+        and "MAKE_ONPLAYMENU(bookmark_menu" in onplay
+        and "&bookmark_menu," in onplay,
+        "Centre hold reaches the WPS context menu containing Bookmarks",
     )
 
     passed = sum(result for _, result, _ in checks)

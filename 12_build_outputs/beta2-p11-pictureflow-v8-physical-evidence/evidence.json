@@ -1,0 +1,33 @@
+{
+  "date": "2026-08-22",
+  "priority": "P11",
+  "branch": "beta2/08-pictureflow-cache-artwork",
+  "candidate": "beta2-p11-pictureflow-v8-integrity-test",
+  "candidate_sha256": "227c3eded0eee1e90d5dbfe9e56f979aa4aecb2ffc25619d4510810f15557768",
+  "flash": {
+    "result": "passed",
+    "terminal_markers": [
+      "STEP:DONE",
+      "PROGRESS:100",
+      "Gate C V88 flash complete"
+    ],
+    "log": "flash-pictureflow-v8-20260822.log",
+    "log_sha256": "7b922ae67586a5d0add6dfa941ecf241ff93ecb4fcd7124a102ddd32c231806e"
+  },
+  "physical_observations": {
+    "rockbox_root_reached": true,
+    "pictureflow_carousel_opened": true,
+    "pictureflow_fundamentally_functional": true,
+    "spyce_missing_art_placeholder_displayed": false,
+    "observed_missing_art_placeholder": "plain black",
+    "adjacent_cover_loading_still_slow": true
+  },
+  "owner_decision": {
+    "beta2_p11_result": "passed",
+    "merge_authorized": true,
+    "deferred_to_beta3": [
+      "SPYCE missing-art placeholder",
+      "faster adjacent-cover preloading and carousel art-cache polish"
+    ]
+  }
+}

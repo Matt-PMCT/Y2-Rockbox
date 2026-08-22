@@ -1,4 +1,4 @@
-# Beta 2 Item 4 Overlay V3 Physical Partial
+# Beta V2 Item 4 Overlay V3 Physical Partial
 
 Date: 2026-08-14
 
