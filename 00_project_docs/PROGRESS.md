@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-23 — P12 V5 Screen-Off Track Skipping Passed
+
+Status: complete physical pass; merge authorized
+
+- The exact V5 package flashed with `STEP:DONE`, `PROGRESS:100`, and verified
+  legacy partition tables, then reached a responsive Rockbox root UI.
+- Rockbox passed enabled and disabled short/held behavior in both awake and
+  sleeping states. Each enabled sleeping hold produced exactly one skip, with
+  no duplicate action, stuck input, or retained transient volume change.
+- The option persisted across restart and remained functional.
+- Stock completed media scan and playback, then kept short and held Volume
+  Up/Down as volume-only controls. No skip occurred, proving route isolation.
+- The SD Rockbox marker proves explicit receiver delivery for Up and Down,
+  including both a normal restored-volume hold and a maximum-volume boundary
+  hold. The optional standalone helper log was absent; the successful runtime
+  marker and physical behavior remain conclusive.
+- P12 is passed and may merge. Screen-off Play/Pause, newly requested after
+  observing Stock behavior, is separate work and must use a new branch after
+  P12 reaches `main`.
+
 # 2026-08-23 — P12 V4 Transport Failure Proven; Explicit V5 Ready
 
 Status: V4 rejected; deterministic V5 offline-qualified for physical test

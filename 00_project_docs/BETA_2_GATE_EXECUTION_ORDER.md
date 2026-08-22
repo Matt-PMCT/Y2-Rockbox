@@ -25,7 +25,7 @@ integration priority.
 | P09 | User data flow and configuration preservation | `beta2/09-user-data-config-preservation` | **Merged** |
 | P10 | Track seeking: hold Previous/Next | `main` (V90–V93 lineage) | **Merged** |
 | P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **Merged** |
-| P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Ready for test — V5** |
+| P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Passed — merge authorized** |
 | P13 | FM radio | `beta2/14-fm-radio` | **In progress** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
 | P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Not yet started** |

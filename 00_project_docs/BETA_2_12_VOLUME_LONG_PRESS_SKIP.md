@@ -10,9 +10,7 @@ Branch: `beta2/12-volume-long-press-skip`
 
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P05-volume-long-press-skip`
 
-Status: **P12 V1 and V2 pass awake behavior but fail screen-off holds;
-V3 rejected after physical JNI failure; V4 rejected after transport failure;
-V5 explicit-receiver candidate ready**
+Status: **Passed on P12 V5; merge authorized**
 
 ## Baseline and commits
 
@@ -329,7 +327,34 @@ Additional checks:
   `7/7`; the 75-transition awake gate passes `6/6`; the accepted Integrity V3
   baseline re-passes `20/20`; and the hash-bound writer passes `7/7` with no
   device access.
-- P12 remains **In progress** until this exact V5 passes the physical matrix.
+- P12 V5 passed the complete physical matrix described below.
+
+## P12 V5 physical pass
+
+- The exact hash-bound package flashed with `STEP:DONE`, `PROGRESS:100`, and
+  passing legacy partition-table verification.
+- Rockbox reached a responsive root UI. The saved setting was `Yes`.
+- With Rockbox awake, short presses changed volume and held Volume Up/Down
+  performed exactly one Next/Previous action.
+- With Rockbox asleep, short presses changed volume only and held Volume
+  Up/Down performed exactly one Next/Previous action. Continued holding and
+  release caused no duplicate skip or stuck input.
+- Setting the option to `No` disabled track skipping awake and asleep. Setting
+  it back to `Yes` and restarting retained the choice and the screen-off
+  behavior.
+- Stock completed its media scan and played a library track. Short and held
+  Volume Up/Down remained normal volume-only controls; no track skipped. This
+  proves the helper stayed isolated from the Stock route.
+- The SD runtime marker records successful explicit delivery in both
+  directions. Representative records include:
+  `keyCode=24 dispatched=true ... boundaryHold=true`,
+  `keyCode=25 dispatched=true ... restored=15 boundaryHold=false`, and the
+  matching `explicit receiver handled=true` entries.
+- `/storage/sdcard0/y2_p12_volume_hold_v5.log` was not present after testing.
+  The main Rockbox marker independently proves delivery, so this missing
+  auxiliary diagnostic does not invalidate the physical behavior. Future
+  diagnostic work must not reopen or alter the accepted P12 feature.
+- P12 is **Passed**. Only the exact accepted V5 source may merge into `main`.
 
 ## Artifacts and physical evidence
 
@@ -388,4 +413,4 @@ hashes, verify during continuous playback:
 8. Restart Rockbox and confirm the saved option and both modes still behave as
    selected.
 
-Only that exact integrated-candidate result can advance P12 to **Passed**.
+The exact V5 completed this matrix and advanced P12 to **Passed**.
