@@ -4,8 +4,8 @@ Date: 2026-08-22
 
 Branch: `beta2/08-pictureflow-cache-artwork`
 
-Status: **Ready for physical test — V4 repairs the physically observed stale
-empty-slide upgrade failure and retains current main**
+Status: **Ready for physical test — V5 forces the retained V4 stale-cache
+repair onto persistent storage and retains current main**
 
 ## Current integration setup
 
@@ -234,7 +234,7 @@ is not part of the firmware or Git history.
 - The approval-gated execution wrapper passes `7/7`, rejects unapproved paths,
   and confirms no updater, writer, MediaTek USB device, or device access.
 
-## V3 physical failure and V4 repair
+## V3 physical failure, V4 repair, and V5 deployment
 
 V3 flashed successfully and booted to a responsive Rockbox root UI, but the
 first PictureFlow launch stopped at load stage 5 with `Could not load the empty
@@ -284,6 +284,51 @@ guarded writer and approval-gated execution wrapper pass `7/7` each. Only
 `system.img` differs from Integrity V3, and no device was accessed while
 building or validating V4.
 
+The repeated stage-5 error after flashing V4 was not a valid execution of its
+repair. Read-only mounted-storage inspection found installed
+`.rockbox/rocks/demos/pictureflow.rock` SHA-256
+`405D1815B9338BF578B1F730BA58C738C3523AA4DFB9D66AEA6BA1E654361AF5`,
+which matches the older V99/Integrity-era plugin rather than V4 SHA-256
+`523ECAAD...55E5`. `RockboxService` still used resource marker version 25, so
+the persistent marker caused extraction to be skipped even though the firmware
+APK and resource mirror contained V4. V4 therefore never ran on the device.
+
+V5 changes the deployment identity to resource marker version 26 while
+retaining the V4 PictureFlow repair. Rockbox startup must now refresh packaged
+resources and replace the installed plugin. The resource archive contains
+neither `.rockbox/config.cfg` nor `.rockbox/rocks.data/`, so this refresh does
+not package-overwrite the user's Rockbox configuration or existing PictureFlow
+cache state.
+
+The exact repeat-built V5 candidate is:
+
+```text
+build-intermediates/beta2-p11-pictureflow-v5-integrity-test.zip
+size: 362408688 bytes
+SHA-256: D7BACE0D7356B876126CC66A0530DED17E38C9DD797E64B5AE324561450B453A
+
+Accepted Integrity V3 input SHA-256:
+0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C
+
+System image SHA-256:
+3D76C57D3947ABEAB5FB6F998077FABF012A83CD3B5AA7BDB7BD674FA3559ABA
+
+Rockbox APK SHA-256:
+1FA5CBA4B68EA13073F212C9F24268ABC4ABD6F63A411B75F610E8700C0CDF35
+
+Rockbox resource archive SHA-256:
+6DC8E5DFA520D82DEFB2703FC512C7294C656B669C3E8E6685FBA265C52931C6
+
+PictureFlow plugin SHA-256:
+51DAA68DD0A80707E7087DC89138D40CC120A57AFEC08500FF38BC9479CD82CC
+```
+
+Two clean builds reproduced the package, APK, resource archive, sparse/raw
+system images, core library and PictureFlow plugin byte-for-byte. Integrity V3
+passes `20/20`; V5 focused validation passes `19/19`; the guarded writer and
+execution wrapper pass `7/7` each; and the offline execution plan reproduced
+identically twice without device access.
+
 ## Current handoff
 
 - Priority/original gate: P11 / Gate 08. Historical P10 labels remain only in
@@ -291,8 +336,8 @@ building or validating V4.
 - Branch/worktree: `beta2/08-pictureflow-cache-artwork` at
   `/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox`.
 - Accepted firmware input: Integrity V3 SHA-256 `0e800f...f35c`.
-- Runtime implementation: Rockbox submodule commit `1178ac4`.
-- Exact physical candidate: P11 V4 SHA-256 `188cda9...36bb`.
+- Runtime implementation: Rockbox submodule commit `df7bcd5`.
+- Exact physical candidate: P11 V5 SHA-256 `d7bace0d...b453a`.
 - Physical result: not yet tested.
 - Integration status: **Ready for test**. Do not merge or mark passed until the
   complete focused physical order below succeeds and SD/cache evidence is
@@ -300,29 +345,35 @@ building or validating V4.
 
 ## Focused physical test order
 
-1. Boot normally to a responsive Rockbox root UI.
-2. Launch PictureFlow from Shortcuts with the failed V3 cache still present.
+1. Boot normally to a responsive Rockbox root UI and allow resource extraction
+   to complete.
+2. Before launching PictureFlow, connect USB storage and verify internal
+   `.rockbox/y2_resource_version.txt` contains `26` and installed
+   `.rockbox/rocks/demos/pictureflow.rock` has SHA-256
+   `51DAA68DD0A80707E7087DC89138D40CC120A57AFEC08500FF38BC9479CD82CC`.
+   Turn USB storage off and return cleanly to Rockbox.
+3. Launch PictureFlow from Shortcuts with the failed V3 cache still present.
    Require load stage 5 and the complete cache-version-6 rebuild to finish
    without `Could not load the empty slide`; do not interrupt it or remove
    power.
-3. Find albums with known covers, including the album that previously showed
+4. Find albums with known covers, including the album that previously showed
    narrow glitched pixels.
-4. Include representative artwork already visible in Stock: at least one
+5. Include representative artwork already visible in Stock: at least one
    supported embedded cover, one oversized cover that requires bounded
    handling, one external `cover.jpg`, and one deliberately missing, malformed,
    or unsupported cover. Record which case each album exercises.
-5. Scroll slowly across at least ten albums. Confirm all visible side covers
+6. Scroll slowly across at least ten albums. Confirm all visible side covers
    remain artwork rather than placeholders or blank slots.
-6. Scroll away from a known cover, continue several albums, then scroll back.
+7. Scroll away from a known cover, continue several albums, then scroll back.
    Repeat in both directions. The same cover must already be present immediately.
-7. Scroll quickly forward and backward through a longer range. Stop on several
+8. Scroll quickly forward and backward through a longer range. Stop on several
    albums and require stable, correct artwork with no glitched pixels.
-8. Hold centre for one second, open `PictureFlow Main Menu`, run `Rebuild Cache`,
+9. Hold centre for one second, open `PictureFlow Main Menu`, run `Rebuild Cache`,
    and repeat the scroll-away/scroll-back check after it completes.
-9. Exit PictureFlow normally, reopen it, and repeat the revisit check.
-10. Restart the Y2, reopen PictureFlow, and confirm the same artwork remains
+10. Exit PictureFlow normally, reopen it, and repeat the revisit check.
+11. Restart the Y2, reopen PictureFlow, and confirm the same artwork remains
    stable without an unexpected rebuild or corruption.
-11. Power off and return the SD card for diagnostic and cache-file verification
+12. Power off and return the SD card for diagnostic and cache-file verification
     before the branch can pass.
 
 Stop the focused test if cache rebuilding freezes, artwork becomes narrow random

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate P11 PictureFlow V4 against accepted Integrity V3."""
+"""Validate P11 PictureFlow V5 against accepted Integrity V3."""
 
 from __future__ import annotations
 
@@ -18,14 +18,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
-STEM = "beta2-p11-pictureflow-v4-integrity"
+STEM = "beta2-p11-pictureflow-v5-integrity"
 PACKAGE = WORK / f"{STEM}-test.zip"
 BASE = WORK / "beta2-integrity-v3-test.zip"
-APK = (WORK / "rockbox-android-y2-beta2-pictureflow-v4"
-       / "rockbox-y2-beta2-pictureflow-v4.apk")
-FULL = (WORK / "rockbox-android-y2-beta2-pictureflow-v4"
-        / "rockbox-y2-beta2-pictureflow-v4-full.zip")
+APK = (WORK / "rockbox-android-y2-beta2-pictureflow-v5"
+       / "rockbox-y2-beta2-pictureflow-v5.apk")
+FULL = (WORK / "rockbox-android-y2-beta2-pictureflow-v5"
+        / "rockbox-y2-beta2-pictureflow-v5-full.zip")
 SOURCE = ROOT / "11_rockbox_android/rockbox-y1/apps/plugins/pictureflow/pictureflow.c"
+RESOURCE_SERVICE = (ROOT / "11_rockbox_android/rockbox-y1/android/src/org/rockbox"
+                    / "RockboxService.java")
 BASELINE_LOCK = ROOT / "config/y2-beta2-current-accepted-baseline.json"
 INTEGRITY_REPORT = ROOT / "Progress logs/integrity-v3-offline-validation/validation.json"
 REPORT = WORK / f"{STEM}-focused-validation.json"
@@ -33,12 +35,17 @@ FAILURE_EVIDENCE = (ROOT / "Progress logs/beta2-p11-pictureflow-v3-physical-fail
                     / "evidence.json")
 EXPECTED_MAIN = "496810fb3d1c7392ab2eb10fc85f221ba08fb7f6"
 EXPECTED_BASE = "0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C"
-EXPECTED_PACKAGE = "188CDA9F6BE48F3A9AE39CE011BD8D064F7CFF1D421986D00F660BC0BD7236BB"
-EXPECTED_APK = "4DF76812C1D07B8D28185505D811AF60E2569E0A8F9F73E70BC2311DBCB7145D"
-EXPECTED_FULL = "FE723AF8CC996670B60AF0BE8D4847E6709A0E5DF3D440AAE085EE801A7E219A"
-EXPECTED_SYSTEM = "F9A146C81C648E30A5A1D7887C65872BD78443DB5C3E0B3394A8E794DD41F484"
-EXPECTED_PLUGIN = "523ECAAD81D05D6D0F5EDC10427B82D6076B87B88A3E7AC55DC13F15157355E5"
+EXPECTED_PACKAGE = "D7BACE0D7356B876126CC66A0530DED17E38C9DD797E64B5AE324561450B453A"
+EXPECTED_APK = "1FA5CBA4B68EA13073F212C9F24268ABC4ABD6F63A411B75F610E8700C0CDF35"
+EXPECTED_FULL = "6DC8E5DFA520D82DEFB2703FC512C7294C656B669C3E8E6685FBA265C52931C6"
+EXPECTED_SYSTEM = "3D76C57D3947ABEAB5FB6F998077FABF012A83CD3B5AA7BDB7BD674FA3559ABA"
+EXPECTED_PLUGIN = "51DAA68DD0A80707E7087DC89138D40CC120A57AFEC08500FF38BC9479CD82CC"
 EXPECTED_LIBROCKBOX = "7F306E8AF159AA8548FA2DC3A4EAC991D0FDFB26EB65D0D17D4F957967C71A91"
+V4_PLUGIN = "523ECAAD81D05D6D0F5EDC10427B82D6076B87B88A3E7AC55DC13F15157355E5"
+INSTALLED_OLD_PLUGIN = "405D1815B9338BF578B1F730BA58C738C3523AA4DFB9D66AEA6BA1E654361AF5"
+INSTALLED_EVIDENCE = (ROOT / "12_build_outputs"
+                      / "beta2-p11-pictureflow-v4-physical-evidence"
+                      / "installed-runtime-mismatch/pictureflow.rock")
 PLUGIN_MEMBER = ".rockbox/rocks/demos/pictureflow.rock"
 FIRMWARE_FILES = (
     "EBR1", "EBR2", "MBR", "MT6582_Android_scatter.txt", "boot.img",
@@ -164,7 +171,7 @@ def main() -> None:
         "load_albumart_on_demand", "visible_slides_resident",
         "free_all_slide_prio(pf_cfg.num_slides)",
         "rb->queue_remove_from_head(&thread_q, EV_WAKEUP)",
-        "pictureflow-cache-v1.log", "build=beta2-p11-pictureflow-v4",
+        "pictureflow-cache-v1.log", "build=beta2-p11-pictureflow-v5",
         "atomic_replace_fallbacks", "empty_slide_write_failures",
         "empty_slide_memory_fallbacks",
         "if (!rb->file_exists(filename) || rb->remove(filename) < 0",
@@ -190,7 +197,7 @@ def main() -> None:
 
     evidence = json.loads(FAILURE_EVIDENCE.read_text(encoding="utf-8"))
     empty = evidence["emptyslide_pfraw"]
-    check("v3_physical_failure_bound_to_v4_repair",
+    check("v3_physical_failure_bound_to_v5_repair",
           evidence["physical_result"] == "failed-empty-slide-initialization"
           and evidence["candidate_sha256"].upper()
               == "6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA"
@@ -205,7 +212,7 @@ def main() -> None:
     simg2img = command("simg2img", "/opt/homebrew/bin/simg2img")
     debugfs_tool = command("debugfs", "/opt/homebrew/opt/e2fsprogs/sbin/debugfs")
     e2fsck = command("e2fsck", "/opt/homebrew/opt/e2fsprogs/sbin/e2fsck")
-    with tempfile.TemporaryDirectory(prefix="y2-p11-v4-") as temp_name:
+    with tempfile.TemporaryDirectory(prefix="y2-p11-v5-") as temp_name:
         temp = Path(temp_name)
         old_sparse, new_sparse = temp / "v3.img", temp / "p11.img"
         old_raw, new_raw = temp / "v3.raw.img", temp / "p11.raw.img"
@@ -267,7 +274,7 @@ def main() -> None:
                             "lib/armeabi/libmisc.so", "lib/armeabi/librockbox.so"]
               and old_native == new_native
               and digest(new_rockbox) == EXPECTED_LIBROCKBOX
-              and b"beta2-p11-pictureflow-v4" in dex
+              and b"beta2-p11-pictureflow-v5" in dex
               and all(token in dex for token in retained_tokens),
               {"delta": apk_delta, "core_native_exact": old_native == new_native,
                "current_main_librockbox": digest(new_rockbox),
@@ -279,14 +286,34 @@ def main() -> None:
             resource_delta = [name for name in resource_names
                               if old_res.read(name) != new_res.read(name)]
             plugin = new_res.read(PLUGIN_MEMBER)
+            new_resource_names = new_res.namelist()
         check("pictureflow_plugin_only_resource_delta",
               resource_delta == [PLUGIN_MEMBER]
               and digest(plugin) == EXPECTED_PLUGIN
               and b"pictureflow-cache-v1.log" in plugin
-              and b"beta2-p11-pictureflow-v4" in plugin
+              and b"beta2-p11-pictureflow-v5" in plugin
               and b"atomic_replace_fallbacks" in plugin
               and b"empty_slide_memory_fallbacks" in plugin,
               {"resource_delta": resource_delta, "plugin_sha256": digest(plugin)})
+
+        service = RESOURCE_SERVICE.read_text(encoding="utf-8")
+        installed_hash = file_digest(INSTALLED_EVIDENCE)
+        config_packaged = ".rockbox/config.cfg" in new_resource_names
+        cache_state_packaged = any(name.startswith(".rockbox/rocks.data/")
+                                   for name in new_resource_names)
+        check("resource_refresh_deploys_v5_without_user_state",
+              'Y2_RESOURCE_VERSION = "26"' in service
+              and "doExtract = !resourcesCurrent || !requiredResourcesPresent" in service
+              and b"beta2-p11-pictureflow-v5" in dex
+              and not config_packaged and not cache_state_packaged
+              and installed_hash == INSTALLED_OLD_PLUGIN
+              and installed_hash not in (V4_PLUGIN, EXPECTED_PLUGIN),
+              {"resource_version": 26,
+               "installed_old_plugin": installed_hash,
+               "v4_plugin": V4_PLUGIN,
+               "v5_plugin": EXPECTED_PLUGIN,
+               "config_packaged": config_packaged,
+               "cache_state_packaged": cache_state_packaged})
 
         old_tree, new_tree = temp / "v3-tree", temp / "p11-tree"
         old_tree.mkdir()
@@ -301,7 +328,7 @@ def main() -> None:
 
     sparse = subprocess.run([
         "python3", str(ROOT / "00_tools/y2_sparse_compat.py"),
-        str(WORK / "beta2-p11-pictureflow-v4-system/system.img")],
+        str(WORK / "beta2-p11-pictureflow-v5-system/system.img")],
         capture_output=True, text=True)
     sparse_json = json.loads(sparse.stdout) if sparse.returncode == 0 else {}
     check("system_sparse_has_no_fill_chunks",

@@ -56,16 +56,24 @@ empty slide`. Preserved internal-cache evidence proved that a stale 92,168-byte
 legacy `emptyslide.pfraw` remained in place while the plugin reset its cache
 version to zero. V3 is rejected and must not be reused.
 
-P11 V4 incorporates current `main` `496810f...`, including the Now Playing
-Centre-context runtime, and repairs stale derived-cache replacement with a
-clean in-memory fallback. Its exact twice-reproduced candidate SHA-256 is
-`188cda9f6be48f3a9ae39ce011bd8d064f7cff1d421986d00f660bc0bd7236bb`.
-Integrity V3 passes `20/20`; P11 focused validation passes `18/18`; guarded
-writer and execution wrapper pass `7/7` each. P11 is **Ready for test**. Its
-physical gate must first prove the failed V3 cache upgrades without the empty
-slide error, then cover representative Stock-visible, embedded, oversized,
-external and missing/malformed artwork plus the Centre-context regression in
-`BETA_2_NOW_PLAYING_CONTEXT_AND_BUTTON_MAPPING.md`.
+P11 V4 incorporated current `main` `496810f...` and repaired stale
+derived-cache replacement, but its physical result was invalidated by a runtime
+deployment mismatch. The installed `pictureflow.rock` remained the older
+`405d1815...1af5` plugin because the persistent resource marker was still
+version 25; the packaged V4 plugin `523ecaad...55e5` never ran. Repeating the
+same stage-5 error therefore did not test the V4 repair.
+
+P11 V5 retains the V4 cache repair and advances only the Rockbox resource marker
+to version 26, forcing the exact plugin onto persistent storage without
+packaging `config.cfg` or `rocks.data`. Its exact twice-reproduced candidate
+SHA-256 is
+`d7bace0d7356b876126cc66a0530ded17e38c9dd797e64b5ae324561450b453a`.
+Integrity V3 passes `20/20`; P11 focused validation passes `19/19`; guarded
+writer and execution wrapper pass `7/7` each. P11 is **Ready for test**. Before
+PictureFlow is launched, the physical gate must prove resource marker 26 and
+installed plugin SHA-256 `51daa68d...82cc`, then prove the failed V3 cache
+upgrades without the empty-slide error and complete the artwork and
+Centre-context regressions.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and

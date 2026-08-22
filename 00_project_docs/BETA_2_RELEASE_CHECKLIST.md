@@ -343,12 +343,17 @@ test builds, not Beta V2 releases.
      carousel/cache/rebuild/restart and broadened artwork-interoperability
      sequence passes. If the current candidate exposes an unsupported case,
      implementation resumes and a new deterministic candidate is required.
-   - V4 is the current physical-test candidate at SHA-256
-     `188CDA9F6BE48F3A9AE39CE011BD8D064F7CFF1D421986D00F660BC0BD7236BB`.
-     It safely replaces the stale derived empty slide and retains a clean RAM
-     fallback if persistence still fails. It contains current main, reproduced
-     exactly twice, and passes Integrity `20/20`, P11 `18/18`, guarded writer
-     `7/7`, and execution wrapper `7/7`. Physical acceptance remains open.
+   - V4 packaged the stale-cache repair but did not deploy it: mounted internal
+     storage retained old plugin SHA-256 `405D1815...1AF5` because resource
+     marker 25 still matched. Its repeated stage-5 error is not a valid V4-code
+     result, and V4 must not be reused.
+   - V5 is the current physical-test candidate at SHA-256
+     `D7BACE0D7356B876126CC66A0530DED17E38C9DD797E64B5AE324561450B453A`.
+     It retains the V4 repair and advances the resource marker to 26 so plugin
+     SHA-256 `51DAA68D...82CC` is installed. User `config.cfg` and `rocks.data`
+     are excluded from the resource payload. It reproduced exactly twice and
+     passes Integrity `20/20`, P11 `19/19`, guarded writer `7/7`, and execution
+     wrapper `7/7`. Physical acceptance remains open.
 
 9. [x] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,

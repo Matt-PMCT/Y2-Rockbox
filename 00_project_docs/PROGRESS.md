@@ -2,6 +2,30 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — P11 PictureFlow V5 Deployment Repair Ready
+
+Status: deterministic focused candidate ready for physical test; not a Beta release
+
+- Read-only mounted-storage evidence invalidated the repeated V4 stage-5 result:
+  installed `pictureflow.rock` was old SHA-256 `405d1815...1af5`, not packaged
+  V4 SHA-256 `523ecaad...55e5`. Resource marker version 25 caused startup to
+  skip extraction, so neither V3 nor V4 PictureFlow code actually ran.
+- V5 retains the V4 atomic stale-file replacement and in-memory empty-slide
+  fallback, then advances the Rockbox resource marker to version 26 so the
+  exact new plugin is deployed. The resource payload excludes user
+  `config.cfg` and `rocks.data` state.
+- Two clean legacy-container builds reproduced package, APK, resources,
+  sparse/raw system images, core library and plugin exactly. Candidate
+  `beta2-p11-pictureflow-v5-integrity-test.zip` is 362,408,688 bytes with
+  SHA-256 `d7bace0d...b453a`; only `system.img` differs from Integrity V3.
+- Integrity V3 passes `20/20`; focused V5 validation passes `19/19`; guarded
+  writer and execution wrapper pass `7/7` each. Two direct offline wrapper runs
+  were identical and did not access the Y2.
+- The physical test must verify marker `26` and installed plugin SHA-256
+  `51daa68d...82cc` before opening PictureFlow. It must then prove stage 5,
+  cache rebuild, carousel persistence, manual rebuild, reopen, restart and
+  diagnostics before P11 may pass.
+
 # 2026-08-22 — P11 PictureFlow V4 Stale-Cache Repair Ready
 
 Status: deterministic focused candidate ready for physical test; not a Beta release
