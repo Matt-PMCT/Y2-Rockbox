@@ -479,3 +479,86 @@ Stop the focused test if cache rebuilding freezes, artwork becomes narrow random
 pixels, a known cover becomes a placeholder/blank slot, a cover appears only
 after revisiting or waiting, PictureFlow becomes unresponsive, or an accepted
 baseline feature regresses.
+
+## V7 physical result and revised Beta 2 scope
+
+V7 physically completed initialization and opened a fundamentally functional
+carousel. It did not display the supplied SPYCE missing-art cover: genuinely
+missing artwork remained plain black. Real covers also continued to load more
+slowly than requested while moving through the carousel.
+
+The project owner changed the Beta 2 scope after this test:
+
+- PictureFlow's fundamental launch and carousel behavior are accepted.
+- The SPYCE image must replace the plain-black missing-art cover in Beta 2.
+- Faster adjacent-cover loading and preload-window tuning are deferred to Beta 3.
+
+The V7 bitmap was an opaque 192x192 image stored in an alpha-capable 32-bit
+extended BMP container. Rockbox did not produce a usable slide from that decode
+path and `create_empty_slide()` correctly selected its emergency black fallback.
+V8 preserves every supplied visual pixel while dropping only the unused alpha
+byte and extended header. The resulting asset is an uncompressed top-down
+192x192 24-bit Windows BMP:
+
+```text
+SPYCE missing-art BMP SHA-256:
+B7FE4948C4EDC3094150580C705B90F90EF6D6007C6A93283A8B947B8D76197C
+
+dimensions: 192x192
+depth: 24-bit RGB
+compression: none
+decoded native bytes: 73,728
+PictureFlow slide buffer: 92,160 bytes
+```
+
+Cache version 9 / `PFR9` prevents reuse of V7's derived black
+`emptyslide.pfraw`. Android resource marker 29 forces the replacement bitmap and
+V8 plugin to be extracted without packaging user configuration or cache state.
+No carousel-loading logic changed between V7 and V8.
+
+The exact repeat-built V8 candidate is:
+
+```text
+build-intermediates/beta2-p11-pictureflow-v8-integrity-test.zip
+size: 362413309 bytes
+SHA-256: 227C3EDED0EEE1E90D5DBFE9E56F979AA4AECB2FFC25619D4510810F15557768
+
+System image SHA-256:
+6BCC68B7982E06ECC905140292E9CC3CA73358BAD66D9F5D37C2F93BF6C66CA2
+
+Rockbox APK SHA-256:
+6051FA4D9643179E3E1F148792BDC0E120D09CE71B4BEEAAE92339EDCA8379C0
+
+Rockbox resource archive SHA-256:
+AD5C3E365C54A60473122BA58B91F670E35FA5BB7D9E28B92F7973389FA14491
+
+PictureFlow plugin SHA-256:
+ED3C27E3CA83EFAECCAE1F5FAF5F490BCBB8CA3F2EBACDDC7974C97E66D18ADB
+```
+
+Two package builds reproduced V8 exactly. Focused validation passes `21/21`;
+guarded writer and execution wrapper pass `7/7` each. Only `system.img` differs
+from accepted Integrity V3, and the extracted filesystem delta is limited to
+Rockbox APK and its mirrored resource archive.
+
+## V8 current handoff
+
+- Branch: `beta2/08-pictureflow-cache-artwork`.
+- Rockbox submodule source: `6af0c77`.
+- Exact physical candidate: P11 V8 SHA-256 `227c3ede...7768`.
+- Integration status: **Ready for test**. Do not merge or mark passed until the
+  short placeholder-focused physical test succeeds.
+- Superseded: the earlier V7 handoff and its twelve-step cache-speed test order.
+
+## V8 placeholder-focused physical test
+
+1. Boot normally to a responsive Rockbox root UI.
+2. Launch PictureFlow and allow the cache-version-9 rebuild to finish without an
+   empty-slide error or freeze.
+3. Navigate to at least one album known to have no artwork. It must display the
+   flat red-on-black SPYCE cover, never the emergency plain-black slide.
+4. Confirm an album with real artwork still settles on its real cover and the
+   SPYCE art is not used as a transient loading placeholder.
+5. Exit PictureFlow, reopen it, and confirm the SPYCE missing-art cover remains.
+6. Restart once and repeat the missing-art check. Cover preload speed is not a
+   failure condition for this Beta 2 test; it is recorded for Beta 3.

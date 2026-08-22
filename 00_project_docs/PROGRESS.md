@@ -2,6 +2,25 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — P11 PictureFlow V8 SPYCE Placeholder Repair Ready
+
+Status: deterministic focused candidate ready for physical test; not a Beta release
+
+- V7 physically opened a functional PictureFlow carousel without the former
+  stage-5 empty-slide failure. The project owner accepted the fundamental
+  carousel behavior for Beta 2 and moved faster adjacent-cover loading to Beta 3.
+- The requested SPYCE missing-art cover still rendered as plain black. V7's
+  resource was a 192x192 alpha-capable 32-bit extended BMP; Rockbox rejected that
+  decode path and intentionally used the emergency black fallback.
+- V8 preserves the exact flat red-on-black pixels and changes only their storage
+  to an uncompressed 192x192 24-bit Windows BMP. It does not use the shaded
+  generated variant. Cache version 9 / `PFR9` replaces the old derived black
+  slide and resource marker 29 forces the V8 bitmap and plugin to install.
+- Two package builds reproduced the 362,413,309-byte candidate exactly at
+  SHA-256 `227c3ede...7768`; only `system.img` differs from Integrity V3.
+- Focused V8 validation passes `21/21`; guarded writer and execution wrapper
+  pass `7/7` each. No device was accessed during build or validation.
+
 # 2026-08-22 — P11 PictureFlow V7 Seven-Cover Window Ready
 
 Status: deterministic focused candidate ready for physical test; not a Beta release

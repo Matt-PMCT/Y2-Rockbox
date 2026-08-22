@@ -82,6 +82,20 @@ resource marker 28. Its twice-reproduced candidate SHA-256 is
 Focused validation passes `20/20`; guarded writer and execution wrapper pass
 `7/7` each. P11 remains **Ready for test** on V7 only.
 
+V7 physically opened a functional carousel without the former stage-5 failure.
+The project owner accepted PictureFlow's fundamental operation for Beta 2 and
+deferred faster adjacent-cover loading to Beta 3. V7 did not display the
+requested SPYCE missing-art artwork: its 192x192 alpha-capable 32-bit BMP fell
+through the Rockbox decoder path to the deterministic black fallback. V8 changes
+only that asset contract and the identities needed to force its installation:
+the exact same opaque pixels are stored as an uncompressed 24-bit Windows BMP,
+cache version 9 / `PFR9` invalidates the derived black slide, and resource marker
+29 forces extraction. Its twice-reproduced candidate SHA-256 is
+`227c3eded0eee1e90d5dbfe9e56f979aa4aecb2ffc25619d4510810f15557768`.
+Focused validation passes `21/21`; guarded writer and execution wrapper pass
+`7/7` each. P11 remains **Ready for test** on V8 only; adjacent-cover preload
+speed is not a Beta 2 acceptance gate.
+
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and
 offline evidence. Runtime-changing candidates still require ordered integration

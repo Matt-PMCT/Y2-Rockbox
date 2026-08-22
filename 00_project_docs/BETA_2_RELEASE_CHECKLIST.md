@@ -308,7 +308,8 @@ test builds, not Beta V2 releases.
 8. [ ] **PictureFlow artwork interoperability and cache stability**
    - Active work record: `BETA_2_08_PICTUREFLOW_CACHE_ARTWORK.md`.
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.
-   - Covers must remain visible while scrolling and after revisiting albums.
+   - Albums with real artwork must settle on the correct cover; faster
+     adjacent-cover preloading while scrolling is explicitly deferred to Beta 3.
    - Verify cache generation/rebuild, corrupt-cache recovery, return to Rockbox,
      and stability after restart.
    - V1 adds versioned CRC-protected PFRAW files, real-cover on-demand recovery,
@@ -358,7 +359,17 @@ test builds, not Beta V2 releases.
      each side in a 4 MiB plugin buffer, and uses the 192x192 SPYCE missing-art
      cover only for genuinely missing art. It reproduced exactly twice and
      passes P11 `20/20`, guarded writer `7/7`, and execution wrapper `7/7`.
-     Physical acceptance remains open.
+     Physical testing opened a fundamentally working carousel, but the requested
+     SPYCE missing-art image fell back to black and cover loading remained slow.
+   - V8 retains the physically working carousel and changes only the missing-art
+     resource contract: the same supplied flat pixels are stored as an
+     uncompressed 192x192 24-bit BMP, cache version 9 / `PFR9` forces regeneration,
+     and resource marker 29 forces installation. Its exact twice-reproduced
+     candidate SHA-256 is
+     `227C3EDED0EEE1E90D5DBFE9E56F979AA4AECB2FFC25619D4510810F15557768`.
+     Focused validation passes `21/21`; guarded writer and execution wrapper pass
+     `7/7` each. Physical acceptance is limited to correct SPYCE missing-art
+     display and basic launch/exit/reopen stability; preload speed is Beta 3 work.
 
 9. [x] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,
