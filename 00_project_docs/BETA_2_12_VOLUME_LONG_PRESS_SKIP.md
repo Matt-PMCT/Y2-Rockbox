@@ -10,14 +10,15 @@ Branch: `beta2/12-volume-long-press-skip`
 
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P05-volume-long-press-skip`
 
-Status: **Integrated source ready for rebuild — the old V1 package is stale and
-must not be flashed**
+Status: **Integrated P12 V1 build in progress — the old provisional V1 package
+is stale and must not be flashed**
 
 ## Baseline and commits
 
 - Latest accepted superproject base: `656343839150aa9ac3b62dd4491a268ce388b872`
 - Passed P11 Rockbox base: `6af0c770baf0603da65576f69df74a6ddff09a68`
-- Integrated P12 Rockbox source: `acd779a57f696dde18d18e2298c8d3bc40870530`
+- Integrated P12 Rockbox source and Android build identity:
+  `893c6cc42f80a91fbeac799a2602dc25a5315ede`
 - Focused Rockbox implementation: `a5a25dbee5ef4d0bbd6aecd5447cb8dafcf78ad4`
 - Superproject implementation/validator commit:
   `3e2ab6b8cc9e22cb021624ace9757962a58f627e`
@@ -118,7 +119,7 @@ Additional checks:
 - Physical testing: none.
 - Flashing/writing/updating: none.
 
-The historical V1 candidate is **not eligible for physical testing** because it
+The historical provisional V1 candidate is **not eligible for physical testing** because it
 predates accepted P11 `main`. It remains retained only as offline evidence. P12
 requires a fresh deterministic build from the integrated source and physical
 proof of the behavior below.
