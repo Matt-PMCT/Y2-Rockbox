@@ -2,6 +2,20 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — Integrated P12 Volume Long-Press V1 Ready
+
+Status: deterministic candidate offline-qualified; physical matrix required
+
+- Built P12 from exact accepted P11 package `227c3ede...7768`; only
+  `system.img` changes and the P11 resource archive remains byte-identical.
+- Two full native/APK and firmware builds reproduced the exact 362,415,703-byte
+  package at SHA-256 `6a6128c6...f5d1`.
+- Integrated image validation passes `9/9`, the focused gate passes `6/6` with
+  all `75` compiled input transitions, and guarded-writer validation passes
+  `7/7` without device access.
+- The next action is the focused physical disabled/enabled short-press and
+  long-hold matrix on this exact candidate.
+
 # 2026-08-22 — P12 Volume Long-Press Branch Updated to Passed P11 Main
 
 Status: implementation retained; integrated candidate rebuild required

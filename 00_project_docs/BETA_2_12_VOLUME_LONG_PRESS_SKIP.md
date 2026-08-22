@@ -10,8 +10,8 @@ Branch: `beta2/12-volume-long-press-skip`
 
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P05-volume-long-press-skip`
 
-Status: **Integrated P12 V1 build in progress — the old provisional V1 package
-is stale and must not be flashed**
+Status: **Integrated P12 V1 is deterministically built and offline-qualified;
+ready for the focused physical test**
 
 ## Baseline and commits
 
@@ -94,6 +94,30 @@ Additional checks:
 - `validate_beta2_p05_volume_longpress_v1_package.py`: `7/7` passed.
 - `validate_beta2_p05_volume_longpress_v1_guarded_writer.py`: `7/7` passed,
   with `physical_execution_started: false` and `device_accessed: false`.
+
+## Current integrated P12 V1 candidate
+
+- Exact base: accepted and merged P11 package, SHA-256
+  `227C3EDED0EEE1E90D5DBFE9E56F979AA4AECB2FFC25619D4510810F15557768`.
+- Full package:
+  `build-intermediates/beta2-p12-volume-longpress-v1-p11-base-test.zip`
+  (`362415703` bytes), SHA-256
+  `6A6128C65664FD4391990123F5148DCC09F2AF27E38EBA936B7162F45656F5D1`.
+- APK SHA-256:
+  `8BA40D697768B69B02B6470C2CC9738A65243F10F1CCA03753A91091CD7A45E4`.
+- System image SHA-256:
+  `E9104E41C9F9B6EF440A4616053CF275FA589A2ABAF067B67E0E8984326E99AE`.
+- Exact retained P11 resource archive SHA-256:
+  `AD5C3E365C54A60473122BA58B91F670E35FA5BB7D9E28B92F7973389FA14491`.
+- Only `system.img` differs from the accepted P11 package. All other firmware
+  partitions are byte-identical.
+- Two clean Android/native and firmware package builds reproduced the exact APK,
+  byte count, and package SHA-256.
+- Integrated validation passes `9/9`; the state-machine sub-gate passes `6/6`
+  with all `75` compiled transitions; the guarded writer passes `7/7`.
+- The writer plans the proven 12-partition order, preserves protected ranges,
+  performs no whole-user erase, and writes preloader last.
+- No device was accessed while building or validating this candidate.
 
 ## Artifacts and physical evidence
 
