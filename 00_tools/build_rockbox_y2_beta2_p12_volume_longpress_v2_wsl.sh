@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 P12_VERSION="${P12_VERSION:-v2}"
-case "$P12_VERSION" in v2|v3|v4) ;; *) echo "Invalid P12 version" >&2; exit 2 ;; esac
+case "$P12_VERSION" in v2|v3|v4|v5) ;; *) echo "Invalid P12 version" >&2; exit 2 ;; esac
 V99_OUT="$ROOT/build-intermediates/rockbox-android-y2-v99-runtime-completion"
 P11_FULL="$ROOT/build-intermediates/rockbox-android-y2-beta2-pictureflow-v8/rockbox-y2-beta2-pictureflow-v8-full.zip"
 OUT="$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-$P12_VERSION"
@@ -18,7 +18,8 @@ bash "$ROOT/00_tools/build_rockbox_y2_v99_runtime_completion_wsl.sh"
 case "$OUT" in
     "$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v2"|\
     "$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v3"|\
-    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v4") ;;
+    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v4"|\
+    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v5") ;;
     *) echo "Refusing unsafe P12 output path: $OUT" >&2; exit 2 ;;
 esac
 rm -rf "$OUT"
@@ -87,7 +88,7 @@ from pathlib import Path
 
 root, apk_path, full_path = map(Path, sys.argv[1:4])
 version = sys.argv[4]
-version_code = {"v2": "115", "v3": "116", "v4": "117"}[version]
+version_code = {"v2": "115", "v3": "116", "v4": "117", "v5": "118"}[version]
 manifest = (root / "11_rockbox_android/rockbox-y1/android/AndroidManifest.xml").read_text()
 marker = (root / "11_rockbox_android/rockbox-y1/android/src/org/rockbox/Y2Marker.java").read_text()
 service = (root / "11_rockbox_android/rockbox-y1/android/src/org/rockbox/RockboxService.java").read_text()
@@ -109,10 +110,15 @@ with zipfile.ZipFile(apk_path) as apk:
     dex = apk.read("classes.dex")
     native = apk.read("lib/armeabi/librockbox.so")
 tokens = [f"beta2-p12-volume-longpress-{version}".encode()]
-tokens += ([b"SleepVolumeLongPress:dispatch",
-            b"SleepVolumeLongPress:suppressed held repeat"] if version == "v2"
-           else [b"SleepVolumeLongPress:raw-hold dispatch",
-                 b"org.rockbox.action.Y2_SLEEP_VOLUME_HOLD"])
+if version == "v2":
+    tokens += [b"SleepVolumeLongPress:dispatch",
+               b"SleepVolumeLongPress:suppressed held repeat"]
+elif version in ("v3", "v4"):
+    tokens += [b"SleepVolumeLongPress:raw-hold dispatch",
+               b"org.rockbox.action.Y2_SLEEP_VOLUME_HOLD"]
+else:
+    tokens += [b"SleepVolumeLongPress:explicit raw-hold dispatch",
+               b"Y2SleepVolumeHoldReceiver"]
 for token in tokens:
     if token not in dex:
         raise SystemExit(f"compiled P12 identity absent: {token!r}")
@@ -124,6 +130,9 @@ subprocess.run(["python3", str(root / "00_tools/validate_beta2_p05_volume_longpr
                check=True)
 if version == "v2":
     subprocess.run(["python3", str(root / "00_tools/validate_beta2_p12_sleep_volume_longpress.py")],
+                   check=True)
+elif version == "v5":
+    subprocess.run(["python3", str(root / "00_tools/validate_beta2_p12_explicit_volume_hold.py")],
                    check=True)
 else:
     subprocess.run(["python3", str(root / "00_tools/validate_beta2_p12_raw_volume_hold.py")],

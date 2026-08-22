@@ -422,7 +422,14 @@ test builds, not Beta V2 releases.
     - With it disabled, short and long presses must only change volume.
     - With it enabled, short presses change volume and long presses perform
       previous/next track without accidental repeats or stuck input.
-    - V99 passes setting placement; functional testing remains open.
+    - V99 passes setting placement. P12 V1–V4 proved awake behavior and the
+      raw-key/JNI boundaries but failed screen-off skipping.
+    - V5 replaces the unproven implicit helper broadcast with an explicit
+      Rockbox receiver, bounded wake lock and persistent SD transport log. Its
+      twice-reproduced package SHA-256 is
+      `1127A6E7B9009EC31B37C080F914B5E433848CC7A579B926D7E4CB16AE1BC491`;
+      focused validation passes `12/12` and the guarded writer passes `7/7`.
+      Physical disabled/enabled awake and screen-off qualification remains open.
 
 13. [ ] **Boot Settings and route persistence — focused pass; final integrated
     regression open**

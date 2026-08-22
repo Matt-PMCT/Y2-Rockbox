@@ -2,13 +2,36 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-23 — P12 V4 Transport Failure Proven; Explicit V5 Ready
+
+Status: V4 rejected; deterministic V5 offline-qualified for physical test
+
+- Corrected the earlier V3 evidence claim: its SD session proves monitor
+  startup/input open and a separate JNI mismatch, but not end-to-end private
+  hold-signal delivery.
+- V4 physically proved the corrected JNI path and armed screen-off Up/Down
+  volume changes, but no raw-hold dispatch, rejection, or transport failure
+  reached the APK. Its implicit broadcast transport is therefore rejected.
+- Android 4.4 research confirms the behavior is possible. CyanogenMod 11
+  implements the same screen-off volume-hold conversion in key policy; the Y1
+  Rockbox and JJ Launcher projects only consume existing media keys.
+- V5 retains non-grabbing `mtk-kpd` timing and targets a declared Rockbox
+  receiver explicitly. The receiver uses a bounded wake lock and preserves the
+  boot, route, screen, active-playback and saved-option gates. Persistent SD
+  transport diagnostics now record down/up and actual command completion.
+- Two complete builds reproduced the exact 362,427,605-byte package at SHA-256
+  `1127a6e7...bc491`. Only `system.img` differs from accepted P11.
+- Focused validation passes `12/12`, source delivery checks pass `7/7`, the
+  awake gate passes `6/6`, Integrity V3 re-passes `20/20`, and the hash-bound
+  writer passes `7/7` without device access.
+
 # 2026-08-22 — P12 V3 JNI Failure Proven; V4 Candidate Ready
 
 Status: V3 rejected; deterministic V4 offline-qualified for physical test
 
 - The physical V3 SD session proves the raw monitor opened `mtk-kpd` event0
-  and the private hold signal reached the V3 APK. It then failed at both new
-  JNI calls with `UnsatisfiedLinkError`.
+  and separately records both new JNI calls failing with `UnsatisfiedLinkError`.
+  It does not prove the private hold signal reached the V3 APK.
 - Root cause was an APK/system native-library mismatch: Android loaded the old
   `/system/lib/librockbox.so`, not the updated copy packaged in the APK.
 - V4 installs one identical P12 native library in both locations and verifies

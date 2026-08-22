@@ -1,6 +1,6 @@
 # Beta 2 Gate 12: Volume-Button Long-Press Track Skipping
 
-Date: 2026-08-22
+Date: 2026-08-23
 
 Priority: **P12**
 
@@ -11,7 +11,8 @@ Branch: `beta2/12-volume-long-press-skip`
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P05-volume-long-press-skip`
 
 Status: **P12 V1 and V2 pass awake behavior but fail screen-off holds;
-V3 rejected after physical JNI failure; V4 JNI-complete candidate ready**
+V3 rejected after physical JNI failure; V4 rejected after transport failure;
+V5 explicit-receiver candidate ready**
 
 ## Baseline and commits
 
@@ -30,6 +31,8 @@ V3 rejected after physical JNI failure; V4 JNI-complete candidate ready**
   `eb62b6d65edcbffd2e4d07117ab53e265198206d`
 - V4 Rockbox JNI-complete identity:
   `d2a12ce18bd81a6d321da02d5cf58cd694e5587d`
+- V5 Rockbox explicit-receiver identity:
+  `52f6936ad2df2a99a385b960fed99be2ac455e51`
 
 The focused implementation began on the V99 snapshot and its V1 artifact was
 provisional. The branch now contains accepted P01–P11 through current `main`,
@@ -226,13 +229,15 @@ Additional checks:
   did not skip.
 - The post-flash SD session
   `Y2_V81_DEBUG/20220101-021250-rockbox-route-df70b674-c1b4-43dd-88d3-d483f818816e-117`
-  proves the V3 monitor started, opened `/dev/input/event0` as `mtk-kpd`, and
-  delivered the private hold signal to the V3 APK.
-- The same live log records `UnsatisfiedLinkError` for both new
-  `RockboxFramebuffer` JNI methods. Android loaded the unchanged
+  proves the V3 monitor started and opened `/dev/input/event0` as `mtk-kpd`.
+  It does **not** contain a private hold-signal receipt or dispatch marker.
+- The live log separately records `UnsatisfiedLinkError` for both new
+  `RockboxFramebuffer` JNI methods while Rockbox evaluates the screen-off
+  volume path. Android loaded the unchanged
   `/system/lib/librockbox.so`, while V3 had placed the new native binary only
-  inside the APK. The physical input and broker paths therefore worked, but
-  dispatch could not enter native Rockbox.
+  inside the APK. The JNI mismatch is proven, but the earlier statement that
+  V3 also proved end-to-end private-signal delivery was too strong and is
+  corrected here.
 - V3 is rejected and cannot merge.
 
 ## Current integrated P12 V4 candidate
@@ -258,7 +263,73 @@ Additional checks:
 - Integrated validation passes `12/12`; the awake state-machine and raw-key
   focused gates pass `6/6` each, and the hash-bound guarded writer passes
   `7/7` without device access.
-- P12 remains **In progress** until this exact V4 passes the physical matrix.
+- P12 remains **In progress**; V4 was physically rejected and cannot merge.
+
+## P12 V4 physical result and transport boundary
+
+- The exact hash-bound V4 flashed successfully and reached a responsive
+  Rockbox root UI. The saved option was `Yes`, playback was active, and awake
+  long-press skipping remained functional.
+- Screen-off long Volume Up/Down holds still did not skip.
+- The V4 SD evidence proves the helper started and opened `mtk-kpd` event0.
+  The APK also armed pending Up and Down volume changes, proving the corrected
+  JNI library was loaded and the Android volume callback was active.
+- There is no `raw-hold dispatch`, `signal rejected`, explicit `am` failure, or
+  receiver marker. The implicit package broadcast used by V4 never has a
+  proven arrival at Rockbox. V4 therefore fixed the JNI mismatch but did not
+  fix hold-signal transport.
+- Historical input captures still show genuine `KEY_VOLUMEUP` and
+  `KEY_VOLUMEDOWN` down/up pairs, including approximately 1.381-second and
+  0.889-second holds. Raw hold detection remains technically viable.
+
+## Android 4.4 and related-project research
+
+- The [Y1 Rockbox fork](https://github.com/multiwirth/rockbox-y1) registers a
+  normal media-button receiver but contains no volume-hold-to-track-skip
+  conversion.
+- [JJ Launcher](https://github.com/ismileblue/y1_launcher)'s screen-off media
+  receiver handles existing Media Next/Previous events; it does not generate
+  those events from volume holds.
+- CyanogenMod 11 contains the canonical Android 4.4 implementation: while the
+  screen is off and music is active, a held Volume Up/Down schedules one Media
+  Next/Previous event under a wake lock, while a short release changes volume.
+  Source: [CM11 PhoneWindowManager](https://github.com/CyanogenMod/android_frameworks_base/blob/cm-11.0/policy/src/com/android/internal/policy/impl/PhoneWindowManager.java).
+- The extracted Y2 `PhoneWindowManager` owns screen-off volume input and has
+  media-key wake-lock dispatch support, but its volume path only changes volume.
+  Replacing the complete vendor `android.policy.jar` would be a much larger
+  and riskier system delta than this focused gate requires.
+- V5 keeps the proven non-grabbing event0 timer and replaces the unproven
+  implicit transport with an explicit manifest receiver inside Rockbox. The
+  receiver takes a bounded partial wake lock and retains the current-boot,
+  Rockbox-route, screen-off, active-playback and saved-option checks.
+
+## Current integrated P12 V5 candidate
+
+- Full package:
+  `build-intermediates/beta2-p12-volume-longpress-v5-p11-base-test.zip`
+  (`362427605` bytes), SHA-256
+  `1127A6E7B9009EC31B37C080F914B5E433848CC7A579B926D7E4CB16AE1BC491`.
+- APK SHA-256:
+  `6D083E4E2607BD92DB7DA4EAEA602F4AFB51C0F0E4350E5BE8B92DBABD9EC64B`.
+- APK and `/system/lib/librockbox.so` SHA-256:
+  `D6948047A0B4278FD6C0EDA057E2004DCB1FC74EE5D00C1229DC927F882B94A0`.
+- Explicit-receiver monitor SHA-256:
+  `3CD6C8E22AE5E796EB7AFD3CBCB70AF90D549B015F3BCFFF2C288D982AA4E73A`.
+- Only `system.img` differs from accepted P11. All other firmware partitions
+  and the accepted P11 resource archive remain byte-identical.
+- The helper sends an explicit component broadcast to
+  `org.rockbox/.Y2SleepVolumeHoldReceiver`, waits for and records the real
+  command result, and persists down/up/delivery diagnostics at
+  `/storage/sdcard0/y2_p12_volume_hold_v5.log`.
+- A matching initial volume step is restored before exactly one Next/Previous.
+  A hold at the volume boundary is also accepted without requiring a volume
+  change broadcast. Stock does not start the helper.
+- Two complete package builds reproduced the exact byte count and SHA-256.
+  P12 focused validation passes `12/12`; explicit-delivery source checks pass
+  `7/7`; the 75-transition awake gate passes `6/6`; the accepted Integrity V3
+  baseline re-passes `20/20`; and the hash-bound writer passes `7/7` with no
+  device access.
+- P12 remains **In progress** until this exact V5 passes the physical matrix.
 
 ## Artifacts and physical evidence
 
