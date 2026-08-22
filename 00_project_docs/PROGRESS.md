@@ -15,7 +15,7 @@ Status: deterministic candidate offline-qualified; physical matrix required
   enabled, and the matching initial Android volume step is pending. It restores
   that step and dispatches exactly one Previous/Next action.
 - Two complete builds reproduced the exact 362,426,203-byte package at SHA-256
-  `dd7aed34...beb5`. Integrated validation passes `11/11`, focused raw-key
+  `a2138979...a58c`. Integrated validation passes `11/11`, focused raw-key
   checks pass `6/6`, and the guarded writer passes `7/7` without device access.
 
 # 2026-08-22 — P12 V2 Screen-Off Hold Failed; Raw-Key V3 Required

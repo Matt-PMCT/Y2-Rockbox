@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BINDING_PATH = (ROOT / "00_tools"
                 / "run_y2_beta2_p12_volume_longpress_v3_guarded_writer_offline.py")
-APPROVAL_TOKEN = "Y2-P12-VOLUME-LONGPRESS-V3-DD7AED34"
+APPROVAL_TOKEN = "Y2-P12-VOLUME-LONGPRESS-V3-A2138979"
 
 
 def load_binding():

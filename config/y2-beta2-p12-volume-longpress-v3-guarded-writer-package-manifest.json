@@ -1,6 +1,6 @@
 {
   "output": {
-    "sha256": "dd7aed34ee23fd22880cb0625cd84b210cfb07cc9b4d2f901efb7307449cbeb5",
+    "sha256": "a2138979a5defac4cf54ba4b8e02e3414cf25bde750ebb7d35f581e0b503a58c",
     "member_count": 47
   },
   "members": [
@@ -192,7 +192,7 @@
     {
       "name": "beta2-p12-volume-longpress-v3-p11-base-test.json",
       "size": 3194,
-      "sha256": "88cd45eba6f5fe690ade593e4cf2543920d2b264529368ad6c2d1305c3e8f69c"
+      "sha256": "352bbf47806a50959359a208c6922c30e9c225de719d8db3c2196fc3b4484b1a"
     },
     {
       "name": "boot.img",

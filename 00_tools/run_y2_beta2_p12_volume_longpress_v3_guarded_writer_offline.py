@@ -41,10 +41,10 @@ SOURCE_WRITER = TOOLCHAINS / "run_y2_v88_gate_c_flash.py"
 SOURCE_WRITER_SHA256 = "7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486"
 LOCKED_PACKAGE = (ROOT / "build-intermediates"
                   / "beta2-p12-volume-longpress-v3-p11-base-test.zip")
-LOCKED_PACKAGE_SHA256 = "dd7aed34ee23fd22880cb0625cd84b210cfb07cc9b4d2f901efb7307449cbeb5"
+LOCKED_PACKAGE_SHA256 = "a2138979a5defac4cf54ba4b8e02e3414cf25bde750ebb7d35f581e0b503a58c"
 LOCKED_MANIFEST = (ROOT / "config"
                    / "y2-beta2-p12-volume-longpress-v3-guarded-writer-package-manifest.json")
-LOCKED_MANIFEST_SHA256 = "157b4e601ba8a36abcc9fbc1e399afb8911d813dd73e5b53c7069437fb1f14c8"
+LOCKED_MANIFEST_SHA256 = "57cafce5862aebc51238e2fc1ff00fd1a7cea3c44adeb95a129ccce45f6f6bd2"
 LOCKED_SCATTER_SHA256 = "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e"
 
 

@@ -32,9 +32,9 @@ WRITER = TOOLS / "run_y2_v88_gate_c_flash.py"
 PYTHON = TOOLS / "innioasis-readback-venv/bin/python"
 REPORT = (ROOT / "build-intermediates"
           / "beta2-p12-volume-longpress-v3-guarded-writer.json")
-PACKAGE_SHA = "dd7aed34ee23fd22880cb0625cd84b210cfb07cc9b4d2f901efb7307449cbeb5"
-MANIFEST_SHA = "157b4e601ba8a36abcc9fbc1e399afb8911d813dd73e5b53c7069437fb1f14c8"
-BINDING_SHA = "9a7f5445e8e9bc756194dc74e9634acdc32fe735894237307a852057551d64db"
+PACKAGE_SHA = "a2138979a5defac4cf54ba4b8e02e3414cf25bde750ebb7d35f581e0b503a58c"
+MANIFEST_SHA = "57cafce5862aebc51238e2fc1ff00fd1a7cea3c44adeb95a129ccce45f6f6bd2"
+BINDING_SHA = "65db59f46cec4ce9b6dd93ade9ca6e4372cb34262166d8f377c9e473e179eaa6"
 WRITER_SHA = "7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486"
 ORDER = ["MBR", "EBR1", "UBOOT", "BOOTIMG", "RECOVERY", "SEC_RO",
          "LOGO", "EBR2", "ANDROID", "CACHE", "USRDATA", "PRELOADER"]
