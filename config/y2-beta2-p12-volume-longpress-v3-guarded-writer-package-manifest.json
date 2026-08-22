@@ -1,0 +1,243 @@
+{
+  "output": {
+    "sha256": "dd7aed34ee23fd22880cb0625cd84b210cfb07cc9b4d2f901efb7307449cbeb5",
+    "member_count": 47
+  },
+  "members": [
+    {
+      "name": "BETA2-01-BOOT-V6-READ-ME-FIRST.txt",
+      "size": 245,
+      "sha256": "441863a1552c03028b7ca8d06272161516f7557d68fea9029f1a2741cf61f205"
+    },
+    {
+      "name": "BETA2-04-OVERLAY-V5-READ-ME-FIRST.txt",
+      "size": 186,
+      "sha256": "4579d588690c6960e52f66e6bd18b723f5869c0f77717814ff3c8d93743fabcb"
+    },
+    {
+      "name": "BETA2-04-OVERLAY-V6-READ-ME-FIRST.txt",
+      "size": 180,
+      "sha256": "743d99f4f1b8eee00a68ec8b48d8d42625bd55508f58941846dd7bf056e95a55"
+    },
+    {
+      "name": "BETA2-04-OVERLAY-V7-READ-ME-FIRST.txt",
+      "size": 231,
+      "sha256": "e316a8246d0e69a25675e02ff8cc57ab1ea4c55ad496c99441a6354e819872aa"
+    },
+    {
+      "name": "BETA2-05-TIME-DATE-V1-READ-ME-FIRST.txt",
+      "size": 260,
+      "sha256": "f9fda6e79c35dc4f5046d94e4cf11579affc0380fea3e1bbf39dcafc4bc4c93e"
+    },
+    {
+      "name": "BETA2-05-TIME-DATE-V2-READ-ME-FIRST.txt",
+      "size": 265,
+      "sha256": "de41417d856633547203f7854b2fa53fc7af2dfac265b8c4b1c1c28aea9c1496"
+    },
+    {
+      "name": "BETA2-06-WHEEL-VIBRATION-V2-READ-ME-FIRST.txt",
+      "size": 244,
+      "sha256": "f116a5a13ccec61229ce985e255e03fd09d4862866cb9b29b5c8b819f701fd72"
+    },
+    {
+      "name": "BETA2-06-WHEEL-VIBRATION-V3-READ-ME-FIRST.txt",
+      "size": 266,
+      "sha256": "f98f9334eda182e62793a14a2cc7db2f485070c7bd383c38c1c36428fdb32ea7"
+    },
+    {
+      "name": "BETA2-07-BLUETOOTH-STOCK-V2-READ-ME-FIRST.txt",
+      "size": 203,
+      "sha256": "ea5e69a77d04499daee00e546c0dd8642d451378855fc202b8fcae7dcd946334"
+    },
+    {
+      "name": "BETA2-07-BLUETOOTH-STOCK-V3-READ-ME-FIRST.txt",
+      "size": 175,
+      "sha256": "537626b670aa1347cf9518e97c9246fbf4be066736c2fc6a033aad337fdfb749"
+    },
+    {
+      "name": "BETA2-07-BLUETOOTH-STOCK-V6-READ-ME-FIRST.txt",
+      "size": 173,
+      "sha256": "8da11a33c90560c23a31b9f78b65a281ff0b81d3129299b52ed763e223ef28ec"
+    },
+    {
+      "name": "BETA2-07-BLUETOOTH-STOCK-V7-READ-ME-FIRST.txt",
+      "size": 177,
+      "sha256": "228a60b03a708d6b792d0cf99164497ddb1ca391239f23511c4268a1263f61d7"
+    },
+    {
+      "name": "BETA2-07-BLUETOOTH-STOCK-V8-READ-ME-FIRST.txt",
+      "size": 171,
+      "sha256": "2b80181a11ecd40a7bbded7cada6a50a9a421264b75f127b68fb28d399de0e2e"
+    },
+    {
+      "name": "BETA2-07-BLUETOOTH-V2-READ-ME-FIRST.txt",
+      "size": 238,
+      "sha256": "558f1842a1a7eb0f21f83885d5d853f8694436f94faee7c8793e957774721a92"
+    },
+    {
+      "name": "BETA2-P11-PICTUREFLOW-V8-READ-ME-FIRST.txt",
+      "size": 455,
+      "sha256": "7ea30998f124ee31a8ec80d2793c73c7c736d6c045789c88d1eeedc3365a151d"
+    },
+    {
+      "name": "BETA2-P12-VOLUME-LONGPRESS-V3-READ-ME-FIRST.txt",
+      "size": 254,
+      "sha256": "05bde33436c4e0af49463eb8914a0eb91a8074da9848bc5929932edeb4fd441b"
+    },
+    {
+      "name": "EBR1",
+      "size": 512,
+      "sha256": "0eca0f26847ffd17426ffd7c9e976a7e28017cf6bc454d6478c68d3b2c52a64e"
+    },
+    {
+      "name": "EBR2",
+      "size": 512,
+      "sha256": "699e1e33054e944e7b1776a539cd41551f4a066abc51535ccfc3d50b44c4ffc7"
+    },
+    {
+      "name": "INTEGRITY-V3-READ-ME-FIRST.txt",
+      "size": 225,
+      "sha256": "e78a286bcd0278310b2e307187617d9559ad41022fb75ed0d8248cb281a46ff7"
+    },
+    {
+      "name": "MBR",
+      "size": 512,
+      "sha256": "4be9c92be18ba4169d4b050e18811c6650eab27a487f1c67f4a49efa01cd32a1"
+    },
+    {
+      "name": "MT6582_Android_scatter.txt",
+      "size": 7666,
+      "sha256": "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e"
+    },
+    {
+      "name": "beta2-01-boot-feedback-v6-recovery-test.json",
+      "size": 3040,
+      "sha256": "e9b9c24cf9ed06d066eba6a40f7d96ce7de226d95707033de49a775b0f61f79b"
+    },
+    {
+      "name": "beta2-04-overlay-v5-test.json",
+      "size": 2680,
+      "sha256": "58ae9a87c37a5d283037bddff4867e8b7e4f164ad41b00feb072202d41e577ae"
+    },
+    {
+      "name": "beta2-04-overlay-v6-test.json",
+      "size": 2890,
+      "sha256": "0f48008fe03e0980e5f9efdff736830b24ea2317f5031be8c75352fbf75519c6"
+    },
+    {
+      "name": "beta2-04-overlay-v7-test.json",
+      "size": 3236,
+      "sha256": "10a1ef65600abd8f58aa6e15c9104f7949fa17e5d72e4f05f813eae3b613d7b6"
+    },
+    {
+      "name": "beta2-05-time-date-v1-test.json",
+      "size": 3325,
+      "sha256": "b8c3f5157918f972f69632c8b6fd69d07b640884e6984c37f2e292eb04244af0"
+    },
+    {
+      "name": "beta2-05-time-date-v2-test.json",
+      "size": 2904,
+      "sha256": "9bbbe5e2bfa5b3e67b9705a2f9871f0008563c3107106529ea80f15f25a8acc8"
+    },
+    {
+      "name": "beta2-06-wheel-vibration-v2-test.json",
+      "size": 2826,
+      "sha256": "d22cbef37d08d98d7af8b47d2b8ca624e3bd9d3a0bbfbf1ce0a1d1f20667c080"
+    },
+    {
+      "name": "beta2-06-wheel-vibration-v3-test.json",
+      "size": 2976,
+      "sha256": "a8ff52501c1f35039079f0058b46f75843c4696b0e12a0a6d6b51a74c3bc31be"
+    },
+    {
+      "name": "beta2-07-bluetooth-stock-v2-test.json",
+      "size": 3489,
+      "sha256": "986f2e8f95d7ab2c8dd046b1ac9d35b3cb5e6abc9e21cc8dcfc74bdedc7c7562"
+    },
+    {
+      "name": "beta2-07-bluetooth-stock-v3-test.json",
+      "size": 3339,
+      "sha256": "f44e14802528e5563ca8c67aed664f8c7e32c5c6099a2eae63bb027331528afa"
+    },
+    {
+      "name": "beta2-07-bluetooth-stock-v6-test.json",
+      "size": 3752,
+      "sha256": "776d7cceb18e8d04b0e2d39d2e2cc5e26ff6709d52b599019945dd6d183bbbe0"
+    },
+    {
+      "name": "beta2-07-bluetooth-stock-v7-test.json",
+      "size": 3211,
+      "sha256": "4e7fe54e3eef11d5345f8fbf5e5e6321fc76b37db667f32df5c056596e9b611b"
+    },
+    {
+      "name": "beta2-07-bluetooth-stock-v8-test.json",
+      "size": 3311,
+      "sha256": "fe608474f1344ed9489392bcb41e15f89e0f1fabc2fa2eed136b43336aa772a2"
+    },
+    {
+      "name": "beta2-07-bluetooth-v2-test.json",
+      "size": 2700,
+      "sha256": "fb2c7dbdc85d9e31bfe08eb0853fb9f576c28651dc356fdf6961817d84026445"
+    },
+    {
+      "name": "beta2-integrity-v3-test.json",
+      "size": 3307,
+      "sha256": "943afdfea06a87782ccca7811c1d974c4080299c59c3676df1b19bbd23c885b9"
+    },
+    {
+      "name": "beta2-p11-pictureflow-v8-integrity-test.json",
+      "size": 3428,
+      "sha256": "15d80c75541ab562ccbc72a8e7a4f01bb2bec2db1cd2afdd6a3c0328fced0e7a"
+    },
+    {
+      "name": "beta2-p12-volume-longpress-v3-p11-base-test.json",
+      "size": 3194,
+      "sha256": "88cd45eba6f5fe690ade593e4cf2543920d2b264529368ad6c2d1305c3e8f69c"
+    },
+    {
+      "name": "boot.img",
+      "size": 5810176,
+      "sha256": "e12d902740e72a87c172cddbeb5388facac87ab6497276f4ab33f56e711a8dce"
+    },
+    {
+      "name": "cache.img",
+      "size": 6316180,
+      "sha256": "4aaf54d75eb29fd157c8d796bb8434fef94f8117b9d5c2736bc81ab4a1a6a76a"
+    },
+    {
+      "name": "lk.bin",
+      "size": 242440,
+      "sha256": "bd001af26174188ab34bb908b5b99e2bc128aa71299905c27353c67bb84d9664"
+    },
+    {
+      "name": "logo.bin",
+      "size": 114955,
+      "sha256": "b1d37ff6c4b4868fe62fb97e662fba768699d0c27219e2199ee816bf643a1a2d"
+    },
+    {
+      "name": "preloader_eastaeon82_wet_kk.bin",
+      "size": 120384,
+      "sha256": "4621b206b4211bf6f4bc14b7a52564a54ec87b0386fed0e3f6679f3f34caa1e7"
+    },
+    {
+      "name": "recovery.img",
+      "size": 5799936,
+      "sha256": "f9462c51caa6aa1caa5652b237756aa7b44ed5aa9e25fba0606d6004d79f2d92"
+    },
+    {
+      "name": "secro.img",
+      "size": 135168,
+      "sha256": "acaf48de55477d23437a81e27241ec4cfb59186369919fdd942eae41bc262fb6"
+    },
+    {
+      "name": "system.img",
+      "size": 522189156,
+      "sha256": "57702ba165aba4ad9e9ab23b4dbed119b3482d58530d624757ff1420a5c98144"
+    },
+    {
+      "name": "userdata.img",
+      "size": 15290768,
+      "sha256": "552e325ecf2faffeb9351022147bbfda3b7cebe25df491b2d732e85c5c68f27c"
+    }
+  ]
+}

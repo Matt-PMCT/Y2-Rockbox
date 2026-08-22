@@ -2,11 +2,13 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+P12_VERSION="${P12_VERSION:-v2}"
+case "$P12_VERSION" in v2|v3) ;; *) echo "Invalid P12 version" >&2; exit 2 ;; esac
 V99_OUT="$ROOT/build-intermediates/rockbox-android-y2-v99-runtime-completion"
 P11_FULL="$ROOT/build-intermediates/rockbox-android-y2-beta2-pictureflow-v8/rockbox-y2-beta2-pictureflow-v8-full.zip"
-OUT="$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v2"
-APK_NAME="rockbox-y2-beta2-p12-volume-longpress-v2.apk"
-FULL_NAME="rockbox-y2-beta2-p12-volume-longpress-v2-full.zip"
+OUT="$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-$P12_VERSION"
+APK_NAME="rockbox-y2-beta2-p12-volume-longpress-$P12_VERSION.apk"
+FULL_NAME="rockbox-y2-beta2-p12-volume-longpress-$P12_VERSION-full.zip"
 
 test "$(shasum -a 256 "$P11_FULL" | awk '{print toupper($1)}')" = \
     "AD5C3E365C54A60473122BA58B91F670E35FA5BB7D9E28B92F7973389FA14491"
@@ -14,7 +16,8 @@ test "$(shasum -a 256 "$P11_FULL" | awk '{print toupper($1)}')" = \
 bash "$ROOT/00_tools/build_rockbox_y2_v99_runtime_completion_wsl.sh"
 
 case "$OUT" in
-    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v2") ;;
+    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v2"|\
+    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v3") ;;
     *) echo "Refusing unsafe P12 output path: $OUT" >&2; exit 2 ;;
 esac
 rm -rf "$OUT"
@@ -74,7 +77,7 @@ jarsigner -verify "$OUT/$APK_NAME" >/dev/null
 rm -f "$OUT/p12-unsigned.apk" "$OUT/p12-signed.apk" \
     "$OUT/p12-signed-normalized.apk"
 
-python3 - "$ROOT" "$OUT/$APK_NAME" "$OUT/$FULL_NAME" <<'PY'
+python3 - "$ROOT" "$OUT/$APK_NAME" "$OUT/$FULL_NAME" "$P12_VERSION" <<'PY'
 import hashlib
 import subprocess
 import sys
@@ -82,13 +85,15 @@ import zipfile
 from pathlib import Path
 
 root, apk_path, full_path = map(Path, sys.argv[1:4])
+version = sys.argv[4]
+version_code = "115" if version == "v2" else "116"
 manifest = (root / "11_rockbox_android/rockbox-y1/android/AndroidManifest.xml").read_text()
 marker = (root / "11_rockbox_android/rockbox-y1/android/src/org/rockbox/Y2Marker.java").read_text()
 service = (root / "11_rockbox_android/rockbox-y1/android/src/org/rockbox/RockboxService.java").read_text()
-if 'android:versionCode="115"' not in manifest or \
-        'android:versionName="1.0-beta2-p12-volume-longpress-v2"' not in manifest:
+if f'android:versionCode="{version_code}"' not in manifest or \
+        f'android:versionName="1.0-beta2-p12-volume-longpress-{version}"' not in manifest:
     raise SystemExit("P12 Android identity is absent")
-if 'BUILD_VERSION = "beta2-p12-volume-longpress-v2"' not in marker:
+if f'BUILD_VERSION = "beta2-p12-volume-longpress-{version}"' not in marker:
     raise SystemExit("P12 marker identity is absent")
 if 'Y2_RESOURCE_VERSION = "29"' not in service:
     raise SystemExit("accepted P11 resource identity drifted")
@@ -102,9 +107,12 @@ with zipfile.ZipFile(apk_path) as apk:
         raise SystemExit("APK and accepted P11 resources differ")
     dex = apk.read("classes.dex")
     native = apk.read("lib/armeabi/librockbox.so")
-for token in (b"beta2-p12-volume-longpress-v2",
-              b"SleepVolumeLongPress:dispatch",
-              b"SleepVolumeLongPress:suppressed held repeat"):
+tokens = [f"beta2-p12-volume-longpress-{version}".encode()]
+tokens += ([b"SleepVolumeLongPress:dispatch",
+            b"SleepVolumeLongPress:suppressed held repeat"] if version == "v2"
+           else [b"SleepVolumeLongPress:raw-hold dispatch",
+                 b"org.rockbox.action.Y2_SLEEP_VOLUME_HOLD"])
+for token in tokens:
     if token not in dex:
         raise SystemExit(f"compiled P12 identity absent: {token!r}")
 for token in (b"volume_longpress_handle", b"volume_longpress_reset",
@@ -113,8 +121,12 @@ for token in (b"volume_longpress_handle", b"volume_longpress_reset",
         raise SystemExit(f"compiled P12 native token absent: {token!r}")
 subprocess.run(["python3", str(root / "00_tools/validate_beta2_p05_volume_longpress.py")],
                check=True)
-subprocess.run(["python3", str(root / "00_tools/validate_beta2_p12_sleep_volume_longpress.py")],
-               check=True)
+if version == "v2":
+    subprocess.run(["python3", str(root / "00_tools/validate_beta2_p12_sleep_volume_longpress.py")],
+                   check=True)
+else:
+    subprocess.run(["python3", str(root / "00_tools/validate_beta2_p12_raw_volume_hold.py")],
+                   check=True)
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest().upper()

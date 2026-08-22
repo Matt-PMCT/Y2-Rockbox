@@ -10,8 +10,8 @@ Branch: `beta2/12-volume-long-press-skip`
 
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P05-volume-long-press-skip`
 
-Status: **P12 V1 partially passed awake behavior but failed screen-off holds;
-exact V2 sleep-path candidate ready for physical testing**
+Status: **P12 V1 and V2 pass awake behavior but fail screen-off holds;
+V3 raw-key repair in progress**
 
 ## Baseline and commits
 
@@ -164,8 +164,53 @@ Additional checks:
   writer passes `7/7` without device access.
 - Guarded-writer package manifest SHA-256:
   `92F1B2E7D7BD5D3279F4EB101848A841AF5CB37A099C5F4ECA7799784B95FDAC`.
-- P12 remains **In progress** until this exact V2 passes the full physical
-  matrix below.
+- P12 remains **In progress**. V2 failed the screen-off hold test and is not
+  eligible to merge.
+
+## P12 V2 physical result and V3 root cause
+
+- The exact V2 package flashed successfully (`STEP:DONE`, `PROGRESS:100`) and
+  reached the Rockbox root UI.
+- Disabled short presses and holds remained volume-only. Enabled awake holds
+  still skipped forward/back correctly.
+- While the screen was asleep, short presses changed volume but a three-second
+  hold produced only one volume step and no track skip. It did not ramp or
+  repeat, so V2's three-broadcast classifier could never recognize the hold.
+- Historical raw-input evidence on the physical SD card proves the hardware
+  still emits separate `EV_KEY` down and up events on `/dev/input/event0`
+  (`mtk-kpd`) while asleep. The elapsed time between those events reliably
+  carries the hold duration even though Android emits only one music-volume
+  broadcast.
+- V3 therefore moves only hold-duration detection into a narrow root-owned
+  monitor launched by the existing trusted boot broker. It reads event0
+  without grabbing it, emits one private Rockbox signal after a genuine hold,
+  and leaves Android's normal short-press volume path intact. Rockbox accepts
+  that signal only on the current Rockbox boot, while its screen is off, while
+  playback is running, and while the existing option is enabled.
+
+## Current integrated P12 V3 candidate
+
+- Full package:
+  `build-intermediates/beta2-p12-volume-longpress-v3-p11-base-test.zip`
+  (`362426203` bytes), SHA-256
+  `DD7AED34EE23FD22880CB0625CD84B210CFB07CC9B4D2F901EFB7307449CBEB5`.
+- APK SHA-256:
+  `6D82149D91848F1250E5AA6B3EA5AF5D8B858278AF53D4383D2D229005FC2630`.
+- Raw-key monitor SHA-256:
+  `7F5F988D03A2655AB0B3C4C0316B5B157686B7568E633A1FC8CBF756A7C3853C`.
+- Exact retained P11 resource archive SHA-256:
+  `AD5C3E365C54A60473122BA58B91F670E35FA5BB7D9E28B92F7973389FA14491`.
+- Only `system.img` differs from accepted P11. All other firmware partitions
+  remain byte-identical.
+- Two complete system/package builds reproduced the exact package byte count
+  and SHA-256.
+- Integrated validation passes `11/11`; the focused raw-key gate passes `6/6`,
+  the awake state-machine gate passes `6/6` with `75` compiled transitions,
+  and the hash-bound guarded writer passes `7/7` without device access.
+- The monitor is an ARMv7 ELF at `/system/bin/y2_volume_hold`, mode `0755`,
+  label `toolbox_exec`, and is launched only for the Rockbox route by the
+  existing boot-ID-verified root broker. It does not use `EVIOCGRAB`.
+- P12 remains **In progress** until this exact V3 passes the physical matrix.
 
 ## Artifacts and physical evidence
 

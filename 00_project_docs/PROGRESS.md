@@ -2,6 +2,38 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — Integrated P12 Raw-Key V3 Candidate Ready
+
+Status: deterministic candidate offline-qualified; physical matrix required
+
+- Built V3 from the exact accepted P11 package; only `system.img` differs and
+  the accepted P11 resource archive remains byte-identical.
+- Added a non-grabbing ARMv7 monitor for the proven `mtk-kpd` event0 down/up
+  pair. The trusted broker starts it only on the Rockbox route, and its private
+  signal is bound to the current boot ID.
+- Rockbox accepts the signal only while its screen is asleep, its option is
+  enabled, and the matching initial Android volume step is pending. It restores
+  that step and dispatches exactly one Previous/Next action.
+- Two complete builds reproduced the exact 362,426,203-byte package at SHA-256
+  `dd7aed34...beb5`. Integrated validation passes `11/11`, focused raw-key
+  checks pass `6/6`, and the guarded writer passes `7/7` without device access.
+
+# 2026-08-22 — P12 V2 Screen-Off Hold Failed; Raw-Key V3 Required
+
+Status: V2 rejected; P12 remains in progress
+
+- The exact V2 candidate flashed successfully and retained all awake P12
+  behavior, including disabled volume-only input and enabled one-skip holds.
+- With the screen asleep, a short press changed volume, but a three-second hold
+  generated only one volume step and no skip. The Android music-volume
+  broadcast layer therefore cannot distinguish a hold on this firmware.
+- SD evidence records distinct raw down/up events from `/dev/input/event0`
+  (`mtk-kpd`) with accurate held durations and no intervening repeat events.
+- V3 will use a non-grabbing, root-owned raw-key monitor and a private,
+  boot-bound Rockbox signal. Short presses remain on Android's existing path;
+  an enabled screen-off hold restores the initial volume step and dispatches
+  exactly one Previous/Next action.
+
 # 2026-08-22 — Integrated P12 V2 Screen-Off Hold Candidate Ready
 
 Status: deterministic candidate offline-qualified; physical matrix required
