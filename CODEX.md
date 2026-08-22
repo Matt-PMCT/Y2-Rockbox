@@ -2,6 +2,11 @@
 
 This project is a safety-first Android-hosted Rockbox port for the Innioasis Y2.
 
+Before any Beta v1.2.0 branch work, read and follow `AGENTS.md` and
+`00_project_docs/BETA_2_GATE_EXECUTION_ORDER.md`. Every writing agent must use
+its own branch and worktree; final integration and physical acceptance remain
+sequential.
+
 Current restart handoff:
 `00_project_docs/Y2_V99_RUNTIME_COMPLETION_BUILD_AND_TEST.md`. Read it plus the
 protected-readback handoff it references before any new device action.

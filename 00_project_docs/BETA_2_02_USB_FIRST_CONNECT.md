@@ -1,6 +1,10 @@
 # Beta V2 Item 2 — USB First Connect
 
-Status: **PHYSICAL PASS — BRANCH PAUSED**
+Status: **FOCUSED PHYSICAL PASS — P12 FINAL INTEGRATED REGRESSION OPEN**
+
+The original result remains accepted evidence. Later integrated changes must
+repeat this gate on the exact release candidate before final closure; see
+`BETA_2_GATE_EXECUTION_ORDER.md`.
 
 Branch: `beta2/02-usb-first-connect`
 

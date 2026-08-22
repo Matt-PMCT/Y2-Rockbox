@@ -24,7 +24,7 @@ integration priority.
 | P08 | USB storage lifecycle final regression | `beta2/03-usb-storage-lifecycle` | **Merged** |
 | P09 | User data flow and configuration preservation | `beta2/09-user-data-config-preservation` | **Merged** |
 | P10 | Track seeking: hold Previous/Next | `main` (V90–V93 lineage) | **Merged** |
-| P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **In progress** |
+| P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **Merged** |
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **In progress** |
 | P13 | FM radio | `beta2/14-fm-radio` | **In progress** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
@@ -51,13 +51,57 @@ twice from that exact baseline at SHA-256
 passed Integrity V3 `20/20`, the legacy-named P10 PictureFlow validator `17/17`,
 guarded writer `7/7`, and execution wrapper `7/7`.
 
-The 2026-08-22 Now Playing Centre-context runtime change advances the Rockbox
-submodule on `main`, so that earlier P11 candidate is superseded and must not be
-flashed as the next test build. P11 is back **In progress** until it incorporates
-the new `main`, rebuilds, repeats its offline validation and records a new exact
-hash. Its physical gate must cover representative Stock-visible, embedded,
-oversized, external and missing/malformed artwork as well as the Centre-context
-regression recorded in `BETA_2_NOW_PLAYING_CONTEXT_AND_BUTTON_MAPPING.md`.
+V3 then failed physically at PictureFlow load stage 5 with `Could not load the
+empty slide`. Preserved internal-cache evidence proved that a stale 92,168-byte
+legacy `emptyslide.pfraw` remained in place while the plugin reset its cache
+version to zero. V3 is rejected and must not be reused.
+
+P11 V4 incorporated current `main` `496810f...` and repaired stale
+derived-cache replacement, but its physical result was invalidated by a runtime
+deployment mismatch. The installed `pictureflow.rock` remained the older
+`405d1815...1af5` plugin because the persistent resource marker was still
+version 25; the packaged V4 plugin `523ecaad...55e5` never ran. Repeating the
+same stage-5 error therefore did not test the V4 repair.
+
+P11 V5 physically proved exact plugin deployment but failed at stage 5 with one
+empty-slide decoder failure. V6 makes both companion bitmaps mandatory Android
+resources, advances the marker to 27, rejects legacy cache data with `PFR7`,
+records the exact decoder/probe results, and generates a deterministic blank
+slide if decoding still fails. Its exact twice-reproduced candidate SHA-256 is
+`c27250cb88a9ca170c9ef1bbb3df40e53fd92846274c950c28eac31e53ca859f`.
+Integrity V3 passes `20/20`; P11 V6 validation passes `19/19`; guarded writer
+and execution wrapper pass `7/7` each. P11 remains **Ready for test**.
+
+V6 physically passed stage 5 and opened the carousel, but failed cover
+retention: scrolling only a few albums evicted a real decoded cover and exposed
+a black slot while it reloaded from PFRAW. V7 raises the Android plugin buffer
+from 512 KiB to 4 MiB, protects the current cover plus three on each side, uses
+cache version 8 / `PFR8`, and packages the 192x192 SPYCE missing-art cover under
+resource marker 28. Its twice-reproduced candidate SHA-256 is
+`f623edad471b2014800ccc1ffa4a38f6bfff281bf6404cb0e81306d08494d1b3`.
+Focused validation passes `20/20`; guarded writer and execution wrapper pass
+`7/7` each. P11 remains **Ready for test** on V7 only.
+
+V7 physically opened a functional carousel without the former stage-5 failure.
+The project owner accepted PictureFlow's fundamental operation for Beta 2 and
+deferred faster adjacent-cover loading to Beta 3. V7 did not display the
+requested SPYCE missing-art artwork: its 192x192 alpha-capable 32-bit BMP fell
+through the Rockbox decoder path to the deterministic black fallback. V8 changes
+only that asset contract and the identities needed to force its installation:
+the exact same opaque pixels are stored as an uncompressed 24-bit Windows BMP,
+cache version 9 / `PFR9` invalidates the derived black slide, and resource marker
+29 forces extraction. Its twice-reproduced candidate SHA-256 is
+`227c3eded0eee1e90d5dbfe9e56f979aa4aecb2ffc25619d4510810f15557768`.
+Focused validation passes `21/21`; guarded writer and execution wrapper pass
+`7/7` each. P11 remains **Ready for test** on V8 only; adjacent-cover preload
+speed is not a Beta 2 acceptance gate.
+
+V8 then flashed with `STEP:DONE` / `PROGRESS:100`, Rockbox reached a responsive
+root, and PictureFlow opened its functional carousel. The missing-art slide
+remained plain black. The project owner accepted P11 for Beta 2 on the proven
+functional carousel and explicitly deferred both the branded SPYCE missing-art
+slide and faster adjacent-cover loading to Beta 3. P11 is **Passed and merged**;
+those two deferred polish items must not reopen the Beta 2 gate.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and

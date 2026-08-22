@@ -305,11 +305,28 @@ test builds, not Beta V2 releases.
      isolation/hidden-Stock cleanup, and diagnostic quiescence without the V7
      relaunch loop or a route failure. Item 7 is complete.
 
-8. [ ] **PictureFlow artwork interoperability and cache stability**
+8. [x] **PictureFlow artwork interoperability and cache stability**
+   - Active work record: `BETA_2_08_PICTUREFLOW_CACHE_ARTWORK.md`.
    - Open and navigate PictureFlow without corrupt/glitched placeholder art.
-   - Covers must remain visible while scrolling and after revisiting albums.
+   - Albums with real artwork must settle on the correct cover; faster
+     adjacent-cover preloading while scrolling is explicitly deferred to Beta 3.
    - Verify cache generation/rebuild, corrupt-cache recovery, return to Rockbox,
      and stability after restart.
+   - V1 adds versioned CRC-protected PFRAW files, real-cover on-demand recovery,
+     exact visible-window residency, visible-cover retention, serialized frame
+     rendering, and bounded cache diagnostics. Its older focused package is
+     superseded.
+   - Integrated V2 was rebuilt twice from accepted P01–P09 `main` and reproduced
+     exactly. It differs from accepted P09 only at `system.img`; a full extracted
+     filesystem comparison limits the payload delta to Rockbox.apk and its
+     mirrored resource archive, whose only resource change is PictureFlow.
+     Focused validation passes `16/16`; guarded-writer and execution checks each
+     pass `7/7`. Physical qualification remains open.
+   - V3 superseded V2 and was physically tested at SHA-256
+     `6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA`.
+     It uses exact Integrity V3 as input, reproduced byte-for-byte across two
+     clean builds, and passes Integrity `20/20`, P10 `17/17`, guarded writer
+     `7/7`, and execution wrapper `7/7`.
    - Test representative artwork already visible in Stock, common embedded
      artwork supported by the Rockbox decoder, oversized artwork requiring
      bounded scaling, and an external `cover.jpg` case.
@@ -317,18 +334,46 @@ test builds, not Beta V2 releases.
      missing/invalid-art diagnostics. Missing, malformed, oversized, or
      unsupported artwork must never crash playback, poison the cache, or become
      a persisted false-missing placeholder.
-   - The former V3 candidate at SHA-256
-     `6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA`.
-     It uses the exact accepted Integrity V3 input, reproduced byte-for-byte
-     across two clean builds, and passes Integrity `20/20`, the legacy-named
-     P10 PictureFlow validator `17/17`, guarded writer `7/7`, and execution
-     wrapper `7/7`. It is superseded by the 2026-08-22 Centre-context runtime
-     change and must not be used as the next test build. P11 must incorporate
-     current `main`, rebuild and record a new exact hash. This checkbox remains
-     open until the complete physical
+   - V3 failed physically during the first cache-version-6 rebuild with
+     `Could not load the empty slide`. The preserved on-device cache proves the
+     old 8-byte-header `emptyslide.pfraw` remained in place while the plugin
+     reset `cache version` to `0` and exited. V3 must not be reused.
+   - P11 must incorporate current `main`, safely replace or recover the stale
+     empty-slide cache, rebuild twice, and record a new exact hash. This
+     checkbox remains open until the complete physical
      carousel/cache/rebuild/restart and broadened artwork-interoperability
      sequence passes. If the current candidate exposes an unsupported case,
      implementation resumes and a new deterministic candidate is required.
+   - V4 packaged the stale-cache repair but did not deploy it: mounted internal
+     storage retained old plugin SHA-256 `405D1815...1AF5` because resource
+     marker 25 still matched. Its repeated stage-5 error is not a valid V4-code
+     result, and V4 must not be reused.
+   - V5 deployed the exact plugin but failed at stage 5 with a recorded
+     empty-slide decoder failure. V6 repaired stage 5 and opened the carousel,
+     but physically failed cover retention: a real cover was evicted after only
+     a few albums and a black slot appeared until PFRAW reloaded.
+   - V7 is the current physical-test candidate at SHA-256
+     `F623EDAD471B2014800CCC1FFA4A38F6BFFF281BF6404CB0E81306D08494D1B3`.
+     It makes both companion bitmaps mandatory, advances the resource marker to
+     28, rejects old cache with `PFR8`, protects the current cover plus three on
+     each side in a 4 MiB plugin buffer, and uses the 192x192 SPYCE missing-art
+     cover only for genuinely missing art. It reproduced exactly twice and
+     passes P11 `20/20`, guarded writer `7/7`, and execution wrapper `7/7`.
+     Physical testing opened a fundamentally working carousel, but the requested
+     SPYCE missing-art image fell back to black and cover loading remained slow.
+   - V8 retains the physically working carousel and changes only the missing-art
+     resource contract: the same supplied flat pixels are stored as an
+     uncompressed 192x192 24-bit BMP, cache version 9 / `PFR9` forces regeneration,
+     and resource marker 29 forces installation. Its exact twice-reproduced
+     candidate SHA-256 is
+     `227C3EDED0EEE1E90D5DBFE9E56F979AA4AECB2FFC25619D4510810F15557768`.
+     Focused validation passes `21/21`; guarded writer and execution wrapper pass
+     `7/7` each.
+   - V8 physically flashed with `STEP:DONE` / `PROGRESS:100`, reached Rockbox,
+     and opened a functional PictureFlow carousel. The missing-art slide remained
+     plain black. The project owner accepted the Beta 2 gate on that functional
+     result and deferred both the branded SPYCE missing-art slide and faster
+     adjacent-cover loading to Beta 3. P11 is complete for Beta 2.
 
 9. [x] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,

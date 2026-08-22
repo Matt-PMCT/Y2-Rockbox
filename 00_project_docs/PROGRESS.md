@@ -2,6 +2,214 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — P11 PictureFlow Accepted for Beta 2
+
+Status: physical gate passed by project-owner scope decision; merge authorized
+
+- Exact V8 flashed with `STEP:DONE` / `PROGRESS:100`, Rockbox reached root, and
+  PictureFlow opened a fundamentally functional carousel.
+- The missing-art placeholder remained plain black. The project owner accepted
+  P11 for Beta 2 and deferred the branded SPYCE placeholder plus faster
+  adjacent-cover loading to Beta 3.
+- The physical flash log is preserved at
+  `12_build_outputs/beta2-p11-pictureflow-v8-physical-evidence/` with SHA-256
+  `7b922ae...806e`.
+- All P11 branch work is authorized for merge into `main`; P11 must not be
+  reopened in Beta 2 for either deferred PictureFlow polish item.
+
+# 2026-08-22 — P11 PictureFlow V8 SPYCE Placeholder Repair Ready
+
+Status: deterministic focused candidate ready for physical test; not a Beta release
+
+- V7 physically opened a functional PictureFlow carousel without the former
+  stage-5 empty-slide failure. The project owner accepted the fundamental
+  carousel behavior for Beta 2 and moved faster adjacent-cover loading to Beta 3.
+- The requested SPYCE missing-art cover still rendered as plain black. V7's
+  resource was a 192x192 alpha-capable 32-bit extended BMP; Rockbox rejected that
+  decode path and intentionally used the emergency black fallback.
+- V8 preserves the exact flat red-on-black pixels and changes only their storage
+  to an uncompressed 192x192 24-bit Windows BMP. It does not use the shaded
+  generated variant. Cache version 9 / `PFR9` replaces the old derived black
+  slide and resource marker 29 forces the V8 bitmap and plugin to install.
+- Two package builds reproduced the 362,413,309-byte candidate exactly at
+  SHA-256 `227c3ede...7768`; only `system.img` differs from Integrity V3.
+- Focused V8 validation passes `21/21`; guarded writer and execution wrapper
+  pass `7/7` each. No device was accessed during build or validation.
+
+# 2026-08-22 — P11 PictureFlow V7 Seven-Cover Window Ready
+
+Status: deterministic focused candidate ready for physical test; not a Beta release
+
+- V6 physically passed stage 5 and opened PictureFlow, but scrolling from the
+  first album to approximately the fourth evicted the first real cover. A black
+  slot appeared while PFRAW reloaded when the user scrolled back.
+- Root cause is RAM residency, not disk-cache corruption: Android reserved only
+  512 KiB for plugins, with one quarter used by the decoder. V7 raises this to
+  4 MiB and protects exactly seven carousel covers—the current album plus three
+  on each side—before presenting the new position.
+- The Y2 worst-case seven-cover window is 645,120 bytes against a nominal
+  3,145,728-byte slide allocation. Cache diagnostics now record the actual
+  buffer, preload failures, render misses, evictions, and resident high-water.
+- Cache version 8 / `PFR8` refreshes derived files. Resource marker 28 deploys
+  the V7 plugin and the new 192x192 flat red-on-black SPYCE missing-art cover;
+  that cover is not used as a loading placeholder for albums with real art.
+- Two complete package builds reproduced the 362,413,883-byte candidate exactly
+  at SHA-256 `f623edad...d1b3`; only `system.img` differs from Integrity V3.
+- Focused V7 validation passes `20/20`; guarded writer and execution wrapper
+  pass `7/7` each. No device was accessed during V7 build or validation.
+
+# 2026-08-22 — P11 PictureFlow V6 Empty-Slide Recovery Ready
+
+Status: deterministic focused candidate ready for physical test; not a Beta release
+
+- V5 ran the exact installed plugin but stopped at stage 5. Its device log
+  records one empty-slide decode failure before any PFRAW write or RAM fallback.
+- The stale 92,168-byte file retained untouched `192x240` target dimensions and
+  arbitrary pixels, matching the old unchecked early-failure serialization.
+- V6 requires the plugin plus both companion bitmaps, advances the resource
+  marker to 27, bumps derived cache to `PFR7`, and uses a deterministic black
+  placeholder if the bitmap cannot decode. Exact probe/decoder/buffer results
+  are now written to the bounded diagnostic log.
+- Two post-commit builds reproduced the 362,409,459-byte candidate exactly at
+  SHA-256 `c27250cb...a859f`; only `system.img` differs from Integrity V3.
+- Integrity V3 passes `20/20`; focused V6 passes `19/19`; guarded writer and
+  execution wrapper pass `7/7` each. No device was accessed during validation.
+
+# 2026-08-22 — P11 PictureFlow V5 Deployment Repair Ready
+
+Status: deterministic focused candidate ready for physical test; not a Beta release
+
+- Read-only mounted-storage evidence invalidated the repeated V4 stage-5 result:
+  installed `pictureflow.rock` was old SHA-256 `405d1815...1af5`, not packaged
+  V4 SHA-256 `523ecaad...55e5`. Resource marker version 25 caused startup to
+  skip extraction, so neither V3 nor V4 PictureFlow code actually ran.
+- V5 retains the V4 atomic stale-file replacement and in-memory empty-slide
+  fallback, then advances the Rockbox resource marker to version 26 so the
+  exact new plugin is deployed. The resource payload excludes user
+  `config.cfg` and `rocks.data` state.
+- Two clean legacy-container builds reproduced package, APK, resources,
+  sparse/raw system images, core library and plugin exactly. Candidate
+  `beta2-p11-pictureflow-v5-integrity-test.zip` is 362,408,688 bytes with
+  SHA-256 `d7bace0d...b453a`; only `system.img` differs from Integrity V3.
+- Integrity V3 passes `20/20`; focused V5 validation passes `19/19`; guarded
+  writer and execution wrapper pass `7/7` each. Two direct offline wrapper runs
+  were identical and did not access the Y2.
+- The physical test must verify marker `26` and installed plugin SHA-256
+  `51daa68d...82cc` before opening PictureFlow. It must then prove stage 5,
+  cache rebuild, carousel persistence, manual rebuild, reopen, restart and
+  diagnostics before P11 may pass.
+
+# 2026-08-22 — P11 PictureFlow V4 Stale-Cache Repair Ready
+
+Status: deterministic focused candidate ready for physical test; not a Beta release
+
+- Bound the V4 repair to the preserved V3 failure: the old 92,168-byte
+  `emptyslide.pfraw` had a legacy `192x240` header and no `PFR6` magic, while
+  the bundled empty-slide BMP was present and intact.
+- PictureFlow now retries atomic replacement by removing only the verified
+  derived-cache target when Android/FAT refuses overwrite. If persistence still
+  fails, the decoded bundled placeholder remains available from RAM instead of
+  aborting launch.
+- V4 includes current `main` `496810f...` and Rockbox submodule `1178ac4...`,
+  including the accepted Now Playing Centre-context implementation.
+- Two clean builds reproduced all six locked artifacts exactly. Candidate
+  `beta2-p11-pictureflow-v4-integrity-test.zip` is 362,408,628 bytes with
+  SHA-256 `188cda9f...36bb`; only `system.img` differs from accepted Integrity
+  V3.
+- Integrity V3 re-passes `20/20`; P11 focused validation passes `18/18`;
+  guarded writer and execution wrapper pass `7/7` each. Offline writer output
+  is repeatable and no device was accessed.
+- Physical testing must first prove the preserved stale cache upgrades without
+  the V3 empty-slide error, then complete carousel, rebuild, reopen, restart,
+  artwork-interoperability and Centre-context regressions.
+
+# 2026-08-22 — P11 PictureFlow V3 Physical Empty-Slide Failure
+
+Status: failed focused physical test; V3 superseded; repair in progress
+
+- Guarded installation of exact V3 SHA-256 `6bdea5a...e9aa` completed with all
+  12 targets, partition-table readback, protected-range suppression, and no
+  unnecessary PRELOADER rewrite.
+- Normal boot reached a responsive Rockbox root UI, but PictureFlow stopped at
+  load stage 5 with `Could not load the empty slide`; Centre returned to
+  Shortcuts. The carousel test could not begin.
+- The complete internal PictureFlow cache was preserved before any alteration.
+  `emptyslide.pfraw` is the stale 92,168-byte legacy file with an 8-byte
+  `192x240` header, not the required cache-v6 `PFR6` header. The plugin config
+  records `cache version: 0`, proving the forced upgrade failed and reset the
+  cache instead of recovering it.
+- The external SD held the music library but not this cache. Exact cache and
+  flash evidence is under
+  `12_build_outputs/beta2-p11-pictureflow-v3-physical-evidence/`.
+- V4 must integrate current `main`, safely replace the stale empty slide and
+  retain an in-memory fallback if derived-cache persistence fails. V3 must not
+  be flashed again.
+
+# 2026-08-21 — P10 PictureFlow V3 Rebuilt from Accepted Integrity V3
+
+Status: Ready for focused physical test; not a Beta release
+
+- Merged latest accepted `main` `fed352f5...` into the isolated P10 branch and
+  intentionally integrated PictureFlow onto accepted Rockbox submodule
+  `fc7e079...`. The resulting submodule `13c3310...` retains all Integrity V3
+  route/feedback changes and adds only P10 identity plus PictureFlow source.
+- Used exact accepted Integrity V3 package SHA-256 `0e800f...f35c` as the
+  firmware input. The old P10 V2 `55b99d...e159` remains superseded.
+- Two clean builds reproduced APK `96aa3a...fa77`, resource archive
+  `dfff7f...70e2`, system image `b84b91...694c`, and complete candidate
+  `6bdea5...e9aa` byte-for-byte.
+- Integrity V3 re-passed `20/20`. P10 validation passes `17/17`: every
+  non-system partition is exact, only the APK/resource mirror changes inside
+  system, only PictureFlow changes inside Rockbox resources, and the filesystem
+  is clean and no-FILL.
+- Guarded writer and execution wrapper each pass `7/7`: 12 ordered writes,
+  PRELOADER last, no whole-user erase, no auxiliary reset or protected overlap,
+  all unapproved paths rejected, and no device access.
+- Exact candidate:
+  `build-intermediates/beta2-p10-pictureflow-v3-integrity-test.zip`, 362408161
+  bytes, SHA-256
+  `6bdea5a57e7ad5a598abfffc562fe56eb6b5f30fc85ce406b64e5ed80940e9aa`.
+- Physical acceptance is still open. The next authorized step is the guarded
+  flash followed by the focused PictureFlow cache, scroll, rebuild, reopen and
+  restart sequence. The untracked `IMG_1980.jpg` reference remains untouched.
+
+# 2026-08-21 — P10 Integrated PictureFlow V2 Ready for Physical Test
+
+Status: Ready for test; exact hash-locked candidate, not a Beta release
+
+- Rebuilt the retained V1 PictureFlow implementation on accepted P01–P09
+  `main` commit `3c1c0ba`; build-time P10 head was `4723116` and the ancestry
+  check passed.
+- Two full container builds reproduced APK `84D9D501...D6556E`, system image
+  `517E357F...274D8`, source package `98A1677F...9E883`, and final candidate
+  `55B99D27...3E159` exactly.
+- The 362,350,842-byte candidate is
+  `beta2-p10-pictureflow-v2-integrated-test.zip`. It differs from physically
+  accepted P09 only at `system.img`.
+- Full filesystem comparison limits the delta to Rockbox.apk and its mirrored
+  libmisc resource archive. Core/codec native libraries are exact and the only
+  resource delta is the CRC/cache-hardened PictureFlow plugin.
+- Integrated validation passes `16/16`; the guarded writer binding and
+  approval-gated execution wrapper each pass `7/7`. No physical execution
+  started and no device write occurred.
+- Physical acceptance must now complete cache-v6 rebuild, slow and fast
+  scrolling, repeated revisit, manual rebuild, corrupt-cache recovery, reopen,
+  restart, and final SD diagnostic review.
+
+# 2026-08-21 — P10 PictureFlow Reopened on Latest Accepted Baseline
+
+Status: In progress; integrated rebuild required before physical testing
+
+- Retained the committed V1 PictureFlow implementation on
+  `beta2/08-pictureflow-cache-artwork` and preserved the worktree's pre-existing
+  documentation/manifests in commit `ec689ef` before baseline integration.
+- Began merging accepted `main` commit `3c1c0ba` into P10. PictureFlow source
+  and its Rockbox submodule commit had no code conflict with P01–P09.
+- The previously built V1 package predates P09 and is superseded. It must not be
+  flashed or reused.
+- Next work is to complete the merge, rerun the focused PictureFlow validators,
+  audit the integrated delta, rebuild deterministically, and only then present
+  an exact hash-locked candidate for physical cache/artwork testing.
 # 2026-08-22 — Now Playing Centre Hold Opens Context Menu
 
 Status: runtime mapping merged into local `main`; physical regression pending
