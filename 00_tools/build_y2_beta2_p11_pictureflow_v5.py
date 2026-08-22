@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build P11 PictureFlow V4 from the exact accepted Integrity V3 package."""
+"""Build P11 PictureFlow V5 from the exact accepted Integrity V3 package."""
 
 from __future__ import annotations
 
@@ -17,11 +17,11 @@ WORK = ROOT / "build-intermediates"
 BASE = WORK / "beta2-integrity-v3-test.zip"
 BASE_SHA256 = "0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C"
 BASELINE_LOCK = ROOT / "config/y2-beta2-current-accepted-baseline.json"
-APK_DIR = WORK / "rockbox-android-y2-beta2-pictureflow-v4"
-APK = APK_DIR / "rockbox-y2-beta2-pictureflow-v4.apk"
-FULL = APK_DIR / "rockbox-y2-beta2-pictureflow-v4-full.zip"
-OUT_DIR = WORK / "beta2-p11-pictureflow-v4-system"
-STEM = "beta2-p11-pictureflow-v4-integrity"
+APK_DIR = WORK / "rockbox-android-y2-beta2-pictureflow-v5"
+APK = APK_DIR / "rockbox-y2-beta2-pictureflow-v5.apk"
+FULL = APK_DIR / "rockbox-y2-beta2-pictureflow-v5-full.zip"
+OUT_DIR = WORK / "beta2-p11-pictureflow-v5-system"
+STEM = "beta2-p11-pictureflow-v5-integrity"
 OUT = WORK / f"{STEM}-test.zip"
 OUT_SHA = WORK / f"{STEM}-test.zip.sha256.txt"
 REPORT = WORK / f"{STEM}-build.json"
@@ -77,7 +77,7 @@ def deterministic_zip(path: Path, members: dict[str, bytes]) -> None:
             archive.writestr(info, members[name])
     with zipfile.ZipFile(path) as archive:
         if archive.testzip() is not None:
-            raise RuntimeError("P11 PictureFlow V4 package failed CRC")
+            raise RuntimeError("P11 PictureFlow V5 package failed CRC")
 
 
 def build_system(base_sparse: bytes) -> dict[str, object]:
@@ -91,8 +91,8 @@ def build_system(base_sparse: bytes) -> dict[str, object]:
     raw = OUT_DIR / "system.raw.img"
     sparse_fill = OUT_DIR / "system.fill.img"
     sparse = OUT_DIR / "system.img"
-    apk_copy = OUT_DIR / "Rockbox.pictureflow-v4.apk"
-    resource_copy = OUT_DIR / "libmisc.pictureflow-v4.so"
+    apk_copy = OUT_DIR / "Rockbox.pictureflow-v5.apk"
+    resource_copy = OUT_DIR / "libmisc.pictureflow-v5.so"
     sparse_base.write_bytes(base_sparse)
     shutil.copyfile(APK, apk_copy)
     resource_copy.write_bytes(FULL.read_bytes())
@@ -193,7 +193,7 @@ def main() -> None:
         "priority": "P11",
         "original_gate": 8,
         "branch": "beta2/08-pictureflow-cache-artwork",
-        "iteration": "v4-integrity-empty-slide-recovery",
+        "iteration": "v5-resource-refresh-and-empty-slide-recovery",
         "status": "physical-test candidate; not a Beta release",
         "build_parent_commit": git("rev-parse", "HEAD"),
         "accepted_main": ACCEPTED_MAIN,
@@ -208,6 +208,8 @@ def main() -> None:
             "full-frame serialization against background buflib eviction",
             "bounded PictureFlow cache diagnostics and corrupt-cache recovery",
             "safe stale empty-slide replacement with an in-memory fallback",
+            "resource marker 26 forces the V5 plugin onto persistent storage",
+            "resource extraction excludes user configuration and cache state",
             "accepted Now Playing Centre-hold context mapping from current main",
         ],
         "system": {key: (str(value) if isinstance(value, Path) else value)
@@ -219,12 +221,13 @@ def main() -> None:
     }
     members[f"{STEM}-test.json"] = (
         json.dumps(manifest, indent=2) + "\n").encode("utf-8")
-    members["BETA2-P11-PICTUREFLOW-V4-READ-ME-FIRST.txt"] = (
-        "Y2 BETA v1.2.0 P11 - PICTUREFLOW V4 ON INTEGRITY V3\n\n"
+    members["BETA2-P11-PICTUREFLOW-V5-READ-ME-FIRST.txt"] = (
+        "Y2 BETA v1.2.0 P11 - PICTUREFLOW V5 ON INTEGRITY V3\n\n"
         "INTERNAL PHYSICAL-TEST ARTIFACT. THIS IS NOT A BETA RELEASE.\n"
         "Only system.img differs from the physically accepted Integrity V3 "
-        "package. V4 repairs the physically observed stale empty-slide cache "
-        "upgrade failure. Allow PictureFlow cache version 6 to rebuild, then test "
+        "package. V5 forces the updated PictureFlow resource onto persistent "
+        "storage, then repairs the stale empty-slide cache upgrade. Verify the "
+        "installed plugin identity, allow cache version 6 to rebuild, then test "
         "slow and fast scrolling, revisit stability, rebuild, reopen and "
         "cold restart.\n"
     ).encode("utf-8")
