@@ -4,8 +4,8 @@ Date: 2026-08-22
 
 Branch: `beta2/08-pictureflow-cache-artwork`
 
-Status: **Ready for physical test — V5 forces the retained V4 stale-cache
-repair onto persistent storage and retains current main**
+Status: **Ready for physical test — V6 repairs the empty-slide resource
+contract and prevents uninitialised placeholder pixels**
 
 ## Current integration setup
 
@@ -17,10 +17,9 @@ Current priority P11 remains on its dedicated branch and primary worktree:
   `496810fb3d1c7392ab2eb10fc85f221ba08fb7f6`;
 - committed V1 implementation: `dac003273860d51d46b45c42f6f6b1e7c4df4c42`;
   and
-- V4 build parent: `a811f373e1d98a8145c74f866c733ef3edee0797`;
+- V6 build parent: `ba20d49` plus the recorded working-tree implementation;
   and
-- integrated Rockbox submodule:
-  `1178ac4cae18704ce6698f12ba62f54a3a6ec61d`.
+- integrated Rockbox submodule: `038c179`.
 
 V1 and V2 predate the accepted Integrity V3 baseline. V3 used the correct
 baseline but failed physically on the stale empty-slide cache. Their evidence
@@ -234,7 +233,7 @@ is not part of the firmware or Git history.
 - The approval-gated execution wrapper passes `7/7`, rejects unapproved paths,
   and confirms no updater, writer, MediaTek USB device, or device access.
 
-## V3 physical failure, V4 repair, and V5 deployment
+## V3 physical failure, V4 repair, V5 deployment, and V6 recovery
 
 V3 flashed successfully and booted to a responsive Rockbox root UI, but the
 first PictureFlow launch stopped at load stage 5 with `Could not load the empty
@@ -329,6 +328,51 @@ passes `20/20`; V5 focused validation passes `19/19`; the guarded writer and
 execution wrapper pass `7/7` each; and the offline execution plan reproduced
 identically twice without device access.
 
+V5 physically proved that resource marker 26 deployed the exact plugin, but it
+still stopped at stage 5. Its bounded device log records
+`empty_slide_decode_failures=1` with no PFRAW read, write, or memory-fallback
+activity. The old 92,168-byte file begins with untouched target dimensions
+`192x240` followed by arbitrary cache memory—the exact pattern produced when
+older PictureFlow ignored an early BMP open/decode failure and serialized the
+unchanged target buffer. V5 did not record the decoder return code, and the
+Android required-resource list checked only `pictureflow.rock`, not the two
+companion bitmaps, so their runtime presence could not be guaranteed.
+
+V6 closes both failure paths:
+
+- resource marker 27 forces a refresh and treats `pictureflow.rock`,
+  `pictureflow_emptyslide.bmp`, and `pictureflow_splash.bmp` as mandatory;
+- cache version 7 / `PFR7` rejects every older derived placeholder;
+- the plugin records the resource-presence check, size-probe result, decoder
+  return, and album-art buffer size; and
+- if the bundled bitmap still cannot decode, PictureFlow creates a
+  deterministic black native slide rather than aborting or exposing
+  uninitialised pixels.
+
+The exact repeat-built V6 candidate is:
+
+```text
+build-intermediates/beta2-p11-pictureflow-v6-integrity-test.zip
+size: 362409459 bytes
+SHA-256: C27250CB88A9CA170C9EF1BBB3DF40E53FD92846274C950C28EAC31E53CA859F
+
+System image SHA-256:
+5397EDC80CA6BF6679E33D41B658400F4B61FCF32ABA6D748CE1E9D0EE4B5790
+
+Rockbox APK SHA-256:
+EBB0D6235CA16D0E7817BDA920D129E330ADBA2948B0C7B69F23EB89C3732CD6
+
+Rockbox resource archive SHA-256:
+1DA22896C89075C0ED57CB2E241D403D0E3BEE567205863DB3E568D565E334B3
+
+PictureFlow plugin SHA-256:
+6792D38BEA367C655155694FC3250B8661E45A69A45F84AB24330B135D2AD496
+```
+
+Two post-commit package builds reproduced V6 exactly. Integrity V3 passes
+`20/20`; focused V6 validation passes `19/19`; guarded writer and execution
+wrapper pass `7/7` each. Only `system.img` differs from Integrity V3.
+
 ## Current handoff
 
 - Priority/original gate: P11 / Gate 08. Historical P10 labels remain only in
@@ -336,8 +380,8 @@ identically twice without device access.
 - Branch/worktree: `beta2/08-pictureflow-cache-artwork` at
   `/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox`.
 - Accepted firmware input: Integrity V3 SHA-256 `0e800f...f35c`.
-- Runtime implementation: Rockbox submodule commit `df7bcd5`.
-- Exact physical candidate: P11 V5 SHA-256 `d7bace0d...b453a`.
+- Runtime implementation: Rockbox submodule commit `038c179`.
+- Exact physical candidate: P11 V6 SHA-256 `c27250cb...a859f`.
 - Physical result: not yet tested.
 - Integration status: **Ready for test**. Do not merge or mark passed until the
   complete focused physical order below succeeds and SD/cache evidence is
@@ -348,12 +392,12 @@ identically twice without device access.
 1. Boot normally to a responsive Rockbox root UI and allow resource extraction
    to complete.
 2. Before launching PictureFlow, connect USB storage and verify internal
-   `.rockbox/y2_resource_version.txt` contains `26` and installed
+   `.rockbox/y2_resource_version.txt` contains `27` and installed
    `.rockbox/rocks/demos/pictureflow.rock` has SHA-256
-   `51DAA68DD0A80707E7087DC89138D40CC120A57AFEC08500FF38BC9479CD82CC`.
+   `6792D38BEA367C655155694FC3250B8661E45A69A45F84AB24330B135D2AD496`.
    Turn USB storage off and return cleanly to Rockbox.
 3. Launch PictureFlow from Shortcuts with the failed V3 cache still present.
-   Require load stage 5 and the complete cache-version-6 rebuild to finish
+   Require load stage 5 and the complete cache-version-7 rebuild to finish
    without `Could not load the empty slide`; do not interrupt it or remove
    power.
 4. Find albums with known covers, including the album that previously showed

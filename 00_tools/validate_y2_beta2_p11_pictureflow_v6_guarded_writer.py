@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline safety validation for the P11 PictureFlow V5 writer binding."""
+"""Offline safety validation for the P11 PictureFlow V6 writer binding."""
 
 from __future__ import annotations
 
@@ -22,20 +22,20 @@ def find_toolchains() -> Path:
 
 TOOLS = find_toolchains()
 BINDING = (ROOT / "00_tools"
-           / "run_y2_beta2_p11_pictureflow_v5_guarded_writer_offline.py")
+           / "run_y2_beta2_p11_pictureflow_v6_guarded_writer_offline.py")
 PACKAGE = (ROOT / "build-intermediates"
-           / "beta2-p11-pictureflow-v5-integrity-test.zip")
+           / "beta2-p11-pictureflow-v6-integrity-test.zip")
 MANIFEST = (ROOT / "config"
-            / "y2-beta2-p11-pictureflow-v5-guarded-writer-package-manifest.json")
+            / "y2-beta2-p11-pictureflow-v6-guarded-writer-package-manifest.json")
 BINARY = (ROOT / "build-intermediates"
-          / "beta2-p11-pictureflow-v5-integrity-focused-validation.json")
+          / "beta2-p11-pictureflow-v6-integrity-focused-validation.json")
 WRITER = TOOLS / "run_y2_v88_gate_c_flash.py"
 PYTHON = TOOLS / "innioasis-readback-venv/bin/python"
 REPORT = (ROOT / "build-intermediates"
-          / "beta2-p11-pictureflow-v5-guarded-writer.json")
-PACKAGE_SHA = "d7bace0d7356b876126cc66a0530ded17e38c9dd797e64b5ae324561450b453a"
-MANIFEST_SHA = "684883e23f081b1b4d31697fc7158a4224947781f608308340dfbe5ff235f334"
-BINDING_SHA = "b801f71f440ff3db0fcc62d7d11be4f94613ace0a75db0cc49cf25f58790f0ce"
+          / "beta2-p11-pictureflow-v6-guarded-writer.json")
+PACKAGE_SHA = "c27250cb88a9ca170c9ef1bbb3df40e53fd92846274c950c28eac31e53ca859f"
+MANIFEST_SHA = "cf512c8de63cff33a8a2c52ca46210dca016d35552ab401470b4f987b0e4d258"
+BINDING_SHA = "622b54836790adc2adf1b34a611bb2fbce88786005ee0802cafdd2e54591be18"
 WRITER_SHA = "7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486"
 ORDER = ["MBR", "EBR1", "UBOOT", "BOOTIMG", "RECOVERY", "SEC_RO",
          "LOGO", "EBR2", "ANDROID", "CACHE", "USRDATA", "PRELOADER"]
@@ -50,7 +50,7 @@ def sha(path: Path) -> str:
 
 
 def load_binding():
-    spec = importlib.util.spec_from_file_location("p11_v5_binding", BINDING)
+    spec = importlib.util.spec_from_file_location("p11_v6_binding", BINDING)
     if spec is None or spec.loader is None:
         raise RuntimeError(BINDING)
     module = importlib.util.module_from_spec(spec)
@@ -121,7 +121,7 @@ def main() -> None:
 
     passed = sum(item["passed"] for item in checks.values())
     report = {
-        "candidate": "P11 PictureFlow V5 guarded writer binding",
+        "candidate": "P11 PictureFlow V6 guarded writer binding",
         "status": "offline-pass-explicit-physical-approval-required"
             if passed == len(checks) else "fail",
         "passed": passed, "total": len(checks),

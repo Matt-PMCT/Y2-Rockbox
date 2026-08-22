@@ -347,13 +347,14 @@ test builds, not Beta V2 releases.
      storage retained old plugin SHA-256 `405D1815...1AF5` because resource
      marker 25 still matched. Its repeated stage-5 error is not a valid V4-code
      result, and V4 must not be reused.
-   - V5 is the current physical-test candidate at SHA-256
-     `D7BACE0D7356B876126CC66A0530DED17E38C9DD797E64B5AE324561450B453A`.
-     It retains the V4 repair and advances the resource marker to 26 so plugin
-     SHA-256 `51DAA68D...82CC` is installed. User `config.cfg` and `rocks.data`
-     are excluded from the resource payload. It reproduced exactly twice and
-     passes Integrity `20/20`, P11 `19/19`, guarded writer `7/7`, and execution
-     wrapper `7/7`. Physical acceptance remains open.
+   - V5 deployed the exact plugin but failed at stage 5 with a recorded
+     empty-slide decoder failure. V6 is the current physical-test candidate at
+     SHA-256 `C27250CB88A9CA170C9EF1BBB3DF40E53FD92846274C950C28EAC31E53CA859F`.
+     It makes both companion bitmaps mandatory, advances the resource marker to
+     27, rejects old cache with `PFR7`, and generates a deterministic blank
+     slide if decoding fails. It reproduced exactly twice and passes Integrity
+     `20/20`, P11 `19/19`, guarded writer `7/7`, and execution wrapper `7/7`.
+     Physical acceptance remains open.
 
 9. [x] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate P11 PictureFlow V5 against accepted Integrity V3."""
+"""Validate P11 PictureFlow V6 against accepted Integrity V3."""
 
 from __future__ import annotations
 
@@ -18,13 +18,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
-STEM = "beta2-p11-pictureflow-v5-integrity"
+STEM = "beta2-p11-pictureflow-v6-integrity"
 PACKAGE = WORK / f"{STEM}-test.zip"
 BASE = WORK / "beta2-integrity-v3-test.zip"
-APK = (WORK / "rockbox-android-y2-beta2-pictureflow-v5"
-       / "rockbox-y2-beta2-pictureflow-v5.apk")
-FULL = (WORK / "rockbox-android-y2-beta2-pictureflow-v5"
-        / "rockbox-y2-beta2-pictureflow-v5-full.zip")
+APK = (WORK / "rockbox-android-y2-beta2-pictureflow-v6"
+       / "rockbox-y2-beta2-pictureflow-v6.apk")
+FULL = (WORK / "rockbox-android-y2-beta2-pictureflow-v6"
+        / "rockbox-y2-beta2-pictureflow-v6-full.zip")
 SOURCE = ROOT / "11_rockbox_android/rockbox-y1/apps/plugins/pictureflow/pictureflow.c"
 RESOURCE_SERVICE = (ROOT / "11_rockbox_android/rockbox-y1/android/src/org/rockbox"
                     / "RockboxService.java")
@@ -35,11 +35,11 @@ FAILURE_EVIDENCE = (ROOT / "Progress logs/beta2-p11-pictureflow-v3-physical-fail
                     / "evidence.json")
 EXPECTED_MAIN = "496810fb3d1c7392ab2eb10fc85f221ba08fb7f6"
 EXPECTED_BASE = "0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C"
-EXPECTED_PACKAGE = "D7BACE0D7356B876126CC66A0530DED17E38C9DD797E64B5AE324561450B453A"
-EXPECTED_APK = "1FA5CBA4B68EA13073F212C9F24268ABC4ABD6F63A411B75F610E8700C0CDF35"
-EXPECTED_FULL = "6DC8E5DFA520D82DEFB2703FC512C7294C656B669C3E8E6685FBA265C52931C6"
-EXPECTED_SYSTEM = "3D76C57D3947ABEAB5FB6F998077FABF012A83CD3B5AA7BDB7BD674FA3559ABA"
-EXPECTED_PLUGIN = "51DAA68DD0A80707E7087DC89138D40CC120A57AFEC08500FF38BC9479CD82CC"
+EXPECTED_PACKAGE = "C27250CB88A9CA170C9EF1BBB3DF40E53FD92846274C950C28EAC31E53CA859F"
+EXPECTED_APK = "EBB0D6235CA16D0E7817BDA920D129E330ADBA2948B0C7B69F23EB89C3732CD6"
+EXPECTED_FULL = "1DA22896C89075C0ED57CB2E241D403D0E3BEE567205863DB3E568D565E334B3"
+EXPECTED_SYSTEM = "5397EDC80CA6BF6679E33D41B658400F4B61FCF32ABA6D748CE1E9D0EE4B5790"
+EXPECTED_PLUGIN = "6792D38BEA367C655155694FC3250B8661E45A69A45F84AB24330B135D2AD496"
 EXPECTED_LIBROCKBOX = "7F306E8AF159AA8548FA2DC3A4EAC991D0FDFB26EB65D0D17D4F957967C71A91"
 V4_PLUGIN = "523ECAAD81D05D6D0F5EDC10427B82D6076B87B88A3E7AC55DC13F15157355E5"
 INSTALLED_OLD_PLUGIN = "405D1815B9338BF578B1F730BA58C738C3523AA4DFB9D66AEA6BA1E654361AF5"
@@ -165,15 +165,17 @@ def main() -> None:
 
     source = SOURCE.read_text(encoding="utf-8")
     source_tokens = (
-        "#define CACHE_VERSION 6", "#define PFRAW_MAGIC",
+        "#define CACHE_VERSION 7", "#define PFRAW_MAGIC 0x37524650U",
         "bmph.crc32 = rb->crc_32",
         "rb->crc_32(data, pixel_bytes, 0xffffffff) != bmph.crc32",
         "load_albumart_on_demand", "visible_slides_resident",
         "free_all_slide_prio(pf_cfg.num_slides)",
         "rb->queue_remove_from_head(&thread_q, EV_WAKEUP)",
-        "pictureflow-cache-v1.log", "build=beta2-p11-pictureflow-v5",
+        "pictureflow-cache-v1.log", "build=beta2-p11-pictureflow-v6",
         "atomic_replace_fallbacks", "empty_slide_write_failures",
-        "empty_slide_memory_fallbacks",
+        "empty_slide_memory_fallbacks", "empty_slide_generated_fallbacks",
+        "empty_slide_size_probe_result",
+        "rb->memset(aa_cache.input_bmp.data, 0",
         "if (!rb->file_exists(filename) || rb->remove(filename) < 0",
         "hid = alloc_bitmap_slide(&aa_cache.input_bmp, 0)",
     )
@@ -192,12 +194,12 @@ def main() -> None:
     crc = zlib.crc32(payload) & 0xFFFFFFFF
     corrupt = bytearray(payload)
     corrupt[7] ^= 0xFF
-    check("pfraw_v6_crc_model", (zlib.crc32(corrupt) & 0xFFFFFFFF) != crc,
+    check("pfraw_v7_crc_model", (zlib.crc32(corrupt) & 0xFFFFFFFF) != crc,
           {"payload_bytes": len(payload), "crc32": hex(crc)})
 
     evidence = json.loads(FAILURE_EVIDENCE.read_text(encoding="utf-8"))
     empty = evidence["emptyslide_pfraw"]
-    check("v3_physical_failure_bound_to_v5_repair",
+    check("v3_physical_failure_bound_to_v6_repair",
           evidence["physical_result"] == "failed-empty-slide-initialization"
           and evidence["candidate_sha256"].upper()
               == "6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA"
@@ -212,7 +214,7 @@ def main() -> None:
     simg2img = command("simg2img", "/opt/homebrew/bin/simg2img")
     debugfs_tool = command("debugfs", "/opt/homebrew/opt/e2fsprogs/sbin/debugfs")
     e2fsck = command("e2fsck", "/opt/homebrew/opt/e2fsprogs/sbin/e2fsck")
-    with tempfile.TemporaryDirectory(prefix="y2-p11-v5-") as temp_name:
+    with tempfile.TemporaryDirectory(prefix="y2-p11-v6-") as temp_name:
         temp = Path(temp_name)
         old_sparse, new_sparse = temp / "v3.img", temp / "p11.img"
         old_raw, new_raw = temp / "v3.raw.img", temp / "p11.raw.img"
@@ -274,7 +276,7 @@ def main() -> None:
                             "lib/armeabi/libmisc.so", "lib/armeabi/librockbox.so"]
               and old_native == new_native
               and digest(new_rockbox) == EXPECTED_LIBROCKBOX
-              and b"beta2-p11-pictureflow-v5" in dex
+              and b"beta2-p11-pictureflow-v6" in dex
               and all(token in dex for token in retained_tokens),
               {"delta": apk_delta, "core_native_exact": old_native == new_native,
                "current_main_librockbox": digest(new_rockbox),
@@ -291,9 +293,10 @@ def main() -> None:
               resource_delta == [PLUGIN_MEMBER]
               and digest(plugin) == EXPECTED_PLUGIN
               and b"pictureflow-cache-v1.log" in plugin
-              and b"beta2-p11-pictureflow-v5" in plugin
+              and b"beta2-p11-pictureflow-v6" in plugin
               and b"atomic_replace_fallbacks" in plugin
-              and b"empty_slide_memory_fallbacks" in plugin,
+              and b"empty_slide_memory_fallbacks" in plugin
+              and b"empty_slide_generated_fallbacks" in plugin,
               {"resource_delta": resource_delta, "plugin_sha256": digest(plugin)})
 
         service = RESOURCE_SERVICE.read_text(encoding="utf-8")
@@ -301,17 +304,19 @@ def main() -> None:
         config_packaged = ".rockbox/config.cfg" in new_resource_names
         cache_state_packaged = any(name.startswith(".rockbox/rocks.data/")
                                    for name in new_resource_names)
-        check("resource_refresh_deploys_v5_without_user_state",
-              'Y2_RESOURCE_VERSION = "26"' in service
+        check("resource_refresh_deploys_v6_without_user_state",
+              'Y2_RESOURCE_VERSION = "27"' in service
               and "doExtract = !resourcesCurrent || !requiredResourcesPresent" in service
-              and b"beta2-p11-pictureflow-v5" in dex
+              and '"rocks/demos/pictureflow_emptyslide.bmp"' in service
+              and '"rocks/demos/pictureflow_splash.bmp"' in service
+              and b"beta2-p11-pictureflow-v6" in dex
               and not config_packaged and not cache_state_packaged
               and installed_hash == INSTALLED_OLD_PLUGIN
               and installed_hash not in (V4_PLUGIN, EXPECTED_PLUGIN),
-              {"resource_version": 26,
+              {"resource_version": 27,
                "installed_old_plugin": installed_hash,
                "v4_plugin": V4_PLUGIN,
-               "v5_plugin": EXPECTED_PLUGIN,
+               "v6_plugin": EXPECTED_PLUGIN,
                "config_packaged": config_packaged,
                "cache_state_packaged": cache_state_packaged})
 
@@ -328,7 +333,7 @@ def main() -> None:
 
     sparse = subprocess.run([
         "python3", str(ROOT / "00_tools/y2_sparse_compat.py"),
-        str(WORK / "beta2-p11-pictureflow-v5-system/system.img")],
+        str(WORK / "beta2-p11-pictureflow-v6-system/system.img")],
         capture_output=True, text=True)
     sparse_json = json.loads(sparse.stdout) if sparse.returncode == 0 else {}
     check("system_sparse_has_no_fill_chunks",

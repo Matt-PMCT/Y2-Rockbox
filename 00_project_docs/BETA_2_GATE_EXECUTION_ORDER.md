@@ -63,17 +63,14 @@ deployment mismatch. The installed `pictureflow.rock` remained the older
 version 25; the packaged V4 plugin `523ecaad...55e5` never ran. Repeating the
 same stage-5 error therefore did not test the V4 repair.
 
-P11 V5 retains the V4 cache repair and advances only the Rockbox resource marker
-to version 26, forcing the exact plugin onto persistent storage without
-packaging `config.cfg` or `rocks.data`. Its exact twice-reproduced candidate
-SHA-256 is
-`d7bace0d7356b876126cc66a0530ded17e38c9dd797e64b5ae324561450b453a`.
-Integrity V3 passes `20/20`; P11 focused validation passes `19/19`; guarded
-writer and execution wrapper pass `7/7` each. P11 is **Ready for test**. Before
-PictureFlow is launched, the physical gate must prove resource marker 26 and
-installed plugin SHA-256 `51daa68d...82cc`, then prove the failed V3 cache
-upgrades without the empty-slide error and complete the artwork and
-Centre-context regressions.
+P11 V5 physically proved exact plugin deployment but failed at stage 5 with one
+empty-slide decoder failure. V6 makes both companion bitmaps mandatory Android
+resources, advances the marker to 27, rejects legacy cache data with `PFR7`,
+records the exact decoder/probe results, and generates a deterministic blank
+slide if decoding still fails. Its exact twice-reproduced candidate SHA-256 is
+`c27250cb88a9ca170c9ef1bbb3df40e53fd92846274c950c28eac31e53ca859f`.
+Integrity V3 passes `20/20`; P11 V6 validation passes `19/19`; guarded writer
+and execution wrapper pass `7/7` each. P11 remains **Ready for test**.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and

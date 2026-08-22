@@ -2,6 +2,23 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — P11 PictureFlow V6 Empty-Slide Recovery Ready
+
+Status: deterministic focused candidate ready for physical test; not a Beta release
+
+- V5 ran the exact installed plugin but stopped at stage 5. Its device log
+  records one empty-slide decode failure before any PFRAW write or RAM fallback.
+- The stale 92,168-byte file retained untouched `192x240` target dimensions and
+  arbitrary pixels, matching the old unchecked early-failure serialization.
+- V6 requires the plugin plus both companion bitmaps, advances the resource
+  marker to 27, bumps derived cache to `PFR7`, and uses a deterministic black
+  placeholder if the bitmap cannot decode. Exact probe/decoder/buffer results
+  are now written to the bounded diagnostic log.
+- Two post-commit builds reproduced the 362,409,459-byte candidate exactly at
+  SHA-256 `c27250cb...a859f`; only `system.img` differs from Integrity V3.
+- Integrity V3 passes `20/20`; focused V6 passes `19/19`; guarded writer and
+  execution wrapper pass `7/7` each. No device was accessed during validation.
+
 # 2026-08-22 — P11 PictureFlow V5 Deployment Repair Ready
 
 Status: deterministic focused candidate ready for physical test; not a Beta release

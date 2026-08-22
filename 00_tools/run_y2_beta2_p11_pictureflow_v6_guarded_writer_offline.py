@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline binding for the exact P11 PictureFlow V5 guarded writer."""
+"""Offline binding for the exact P11 PictureFlow V6 guarded writer."""
 
 from __future__ import annotations
 
@@ -23,11 +23,11 @@ TOOLCHAINS = find_toolchains()
 SOURCE_WRITER = TOOLCHAINS / "run_y2_v88_gate_c_flash.py"
 SOURCE_WRITER_SHA256 = "7ab27a426f8755090ce5ac2a024ecb2cd0198f855a52b54f95646c2550cb2486"
 LOCKED_PACKAGE = (ROOT / "build-intermediates"
-                  / "beta2-p11-pictureflow-v5-integrity-test.zip")
-LOCKED_PACKAGE_SHA256 = "d7bace0d7356b876126cc66a0530ded17e38c9dd797e64b5ae324561450b453a"
+                  / "beta2-p11-pictureflow-v6-integrity-test.zip")
+LOCKED_PACKAGE_SHA256 = "c27250cb88a9ca170c9ef1bbb3df40e53fd92846274c950c28eac31e53ca859f"
 LOCKED_MANIFEST = (ROOT / "config"
-                   / "y2-beta2-p11-pictureflow-v5-guarded-writer-package-manifest.json")
-LOCKED_MANIFEST_SHA256 = "684883e23f081b1b4d31697fc7158a4224947781f608308340dfbe5ff235f334"
+                   / "y2-beta2-p11-pictureflow-v6-guarded-writer-package-manifest.json")
+LOCKED_MANIFEST_SHA256 = "cf512c8de63cff33a8a2c52ca46210dca016d35552ab401470b4f987b0e4d258"
 LOCKED_SCATTER_SHA256 = "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e"
 
 
@@ -44,7 +44,7 @@ def load_locked_writer():
             or sha256_file(SOURCE_WRITER) != SOURCE_WRITER_SHA256):
         raise RuntimeError("proven V88 single-process writer is missing or drifted")
     spec = importlib.util.spec_from_file_location(
-        "y2_gate_c_beta2_p11_pictureflow_v5", SOURCE_WRITER)
+        "y2_gate_c_beta2_p11_pictureflow_v6", SOURCE_WRITER)
     if spec is None or spec.loader is None:
         raise RuntimeError(SOURCE_WRITER)
     module = importlib.util.module_from_spec(spec)
@@ -64,7 +64,7 @@ def offline_plan() -> dict[str, object]:
     plan = writer.validate_locked_package()
     writer.prepare_runtime()
     plan.update({
-        "binding": "beta2-p11-pictureflow-v5-integrity-test",
+        "binding": "beta2-p11-pictureflow-v6-integrity-test",
         "source_writer": str(SOURCE_WRITER),
         "source_writer_sha256": SOURCE_WRITER_SHA256,
         "package_manifest": str(LOCKED_MANIFEST),
@@ -88,7 +88,7 @@ def main() -> int:
         print(json.dumps(offline_plan(), indent=2, sort_keys=True))
         return 0
     except (RuntimeError, writer.GateCGuardError) as exc:
-        print(f"P11 PictureFlow V5 guarded-writer offline failure: {exc}")
+        print(f"P11 PictureFlow V6 guarded-writer offline failure: {exc}")
         return 1
 
 
