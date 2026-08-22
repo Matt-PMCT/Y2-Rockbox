@@ -2,6 +2,164 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-23 — P12 V5 Screen-Off Track Skipping Passed
+
+Status: complete physical pass; merge authorized
+
+- The exact V5 package flashed with `STEP:DONE`, `PROGRESS:100`, and verified
+  legacy partition tables, then reached a responsive Rockbox root UI.
+- Rockbox passed enabled and disabled short/held behavior in both awake and
+  sleeping states. Each enabled sleeping hold produced exactly one skip, with
+  no duplicate action, stuck input, or retained transient volume change.
+- The option persisted across restart and remained functional.
+- Stock completed media scan and playback, then kept short and held Volume
+  Up/Down as volume-only controls. No skip occurred, proving route isolation.
+- The SD Rockbox marker proves explicit receiver delivery for Up and Down,
+  including both a normal restored-volume hold and a maximum-volume boundary
+  hold. The optional standalone helper log was absent; the successful runtime
+  marker and physical behavior remain conclusive.
+- P12 is passed and may merge. Screen-off Play/Pause, newly requested after
+  observing Stock behavior, is separate work and must use a new branch after
+  P12 reaches `main`.
+
+# 2026-08-23 — P12 V4 Transport Failure Proven; Explicit V5 Ready
+
+Status: V4 rejected; deterministic V5 offline-qualified for physical test
+
+- Corrected the earlier V3 evidence claim: its SD session proves monitor
+  startup/input open and a separate JNI mismatch, but not end-to-end private
+  hold-signal delivery.
+- V4 physically proved the corrected JNI path and armed screen-off Up/Down
+  volume changes, but no raw-hold dispatch, rejection, or transport failure
+  reached the APK. Its implicit broadcast transport is therefore rejected.
+- Android 4.4 research confirms the behavior is possible. CyanogenMod 11
+  implements the same screen-off volume-hold conversion in key policy; the Y1
+  Rockbox and JJ Launcher projects only consume existing media keys.
+- V5 retains non-grabbing `mtk-kpd` timing and targets a declared Rockbox
+  receiver explicitly. The receiver uses a bounded wake lock and preserves the
+  boot, route, screen, active-playback and saved-option gates. Persistent SD
+  transport diagnostics now record down/up and actual command completion.
+- Two complete builds reproduced the exact 362,427,605-byte package at SHA-256
+  `1127a6e7...bc491`. Only `system.img` differs from accepted P11.
+- Focused validation passes `12/12`, source delivery checks pass `7/7`, the
+  awake gate passes `6/6`, Integrity V3 re-passes `20/20`, and the hash-bound
+  writer passes `7/7` without device access.
+
+# 2026-08-22 — P12 V3 JNI Failure Proven; V4 Candidate Ready
+
+Status: V3 rejected; deterministic V4 offline-qualified for physical test
+
+- The physical V3 SD session proves the raw monitor opened `mtk-kpd` event0
+  and separately records both new JNI calls failing with `UnsatisfiedLinkError`.
+  It does not prove the private hold signal reached the V3 APK.
+- Root cause was an APK/system native-library mismatch: Android loaded the old
+  `/system/lib/librockbox.so`, not the updated copy packaged in the APK.
+- V4 installs one identical P12 native library in both locations and verifies
+  both required JNI entry points as dynamic exports after final system-image
+  readback.
+- Two complete builds reproduced the exact 362,426,574-byte package at SHA-256
+  `7dc23578...bb63c`. Only `system.img` differs from accepted P11.
+- Integrated validation passes `12/12`, both focused gates pass `6/6`, and the
+  hash-bound guarded writer passes `7/7` with no device access.
+
+# 2026-08-22 — Integrated P12 Raw-Key V3 Candidate Ready
+
+Status: deterministic candidate offline-qualified; physical matrix required
+
+- Built V3 from the exact accepted P11 package; only `system.img` differs and
+  the accepted P11 resource archive remains byte-identical.
+- Added a non-grabbing ARMv7 monitor for the proven `mtk-kpd` event0 down/up
+  pair. The trusted broker starts it only on the Rockbox route, and its private
+  signal is bound to the current boot ID.
+- Rockbox accepts the signal only while its screen is asleep, its option is
+  enabled, and the matching initial Android volume step is pending. It restores
+  that step and dispatches exactly one Previous/Next action.
+- Two complete builds reproduced the exact 362,426,203-byte package at SHA-256
+  `a2138979...a58c`. Integrated validation passes `11/11`, focused raw-key
+  checks pass `6/6`, and the guarded writer passes `7/7` without device access.
+
+# 2026-08-22 — P12 V2 Screen-Off Hold Failed; Raw-Key V3 Required
+
+Status: V2 rejected; P12 remains in progress
+
+- The exact V2 candidate flashed successfully and retained all awake P12
+  behavior, including disabled volume-only input and enabled one-skip holds.
+- With the screen asleep, a short press changed volume, but a three-second hold
+  generated only one volume step and no skip. The Android music-volume
+  broadcast layer therefore cannot distinguish a hold on this firmware.
+- SD evidence records distinct raw down/up events from `/dev/input/event0`
+  (`mtk-kpd`) with accurate held durations and no intervening repeat events.
+- V3 will use a non-grabbing, root-owned raw-key monitor and a private,
+  boot-bound Rockbox signal. Short presses remain on Android's existing path;
+  an enabled screen-off hold restores the initial volume step and dispatches
+  exactly one Previous/Next action.
+
+# 2026-08-22 — Integrated P12 V2 Screen-Off Hold Candidate Ready
+
+Status: deterministic candidate offline-qualified; physical matrix required
+
+- Added a screen-off classifier to Rockbox's existing Android music-volume
+  broadcast path. It requires three bounded same-direction events, restores
+  pre-hold volume, dispatches one native skip, and suppresses held repeats.
+- Awake behavior remains governed by the existing native state machine; the
+  setting remains off by default and disabled behavior remains passthrough.
+- Two clean builds reproduced the exact APK and 362,417,264-byte firmware
+  package. Package SHA-256 is `d0cfa784...fe42`; only `system.img` differs from
+  accepted P11.
+- Integrated validation passes `10/10`, awake transitions pass `75/75`, sleep
+  classifier transitions pass `22/22`, and guarded-writer checks pass `7/7`
+  without device access.
+- The next action is physical testing of the exact V2, with particular focus on
+  short volume changes and one-and-only-one long-hold skip while asleep.
+
+# 2026-08-22 — P12 V1 Awake Pass, Screen-Off Hold Repair Required
+
+Status: V1 not accepted; V2 implementation in progress
+
+- Exact P12 V1 flashed successfully and reached Rockbox root after clearing the
+  post-flash power-controller state with one pinhole reset.
+- Playback Settings placement/default, disabled short/hold volume behavior, and
+  enabled awake long-press track skipping behaved correctly.
+- Screen-off short presses changed volume, but screen-off holds did not skip.
+  This expands the P12 acceptance matrix and blocks the merge.
+- Source tracing shows the screen-off keys bypass the foreground framebuffer
+  state machine and are handled by Android AudioService. V2 uses Rockbox's
+  existing music-volume broadcast hook to classify a bounded hold, restore the
+  pre-hold volume, dispatch one native skip, and suppress later repeats.
+- The new pure classifier passes `22/22` transitions and its integration gate
+  passes `6/6`; a fresh deterministic image is still required.
+
+# 2026-08-22 — Integrated P12 Volume Long-Press V1 Ready
+
+Status: deterministic candidate offline-qualified; physical matrix required
+
+- Built P12 from exact accepted P11 package `227c3ede...7768`; only
+  `system.img` changes and the P11 resource archive remains byte-identical.
+- Two full native/APK and firmware builds reproduced the exact 362,415,703-byte
+  package at SHA-256 `6a6128c6...f5d1`.
+- Integrated image validation passes `9/9`, the focused gate passes `6/6` with
+  all `75` compiled input transitions, and guarded-writer validation passes
+  `7/7` without device access.
+- The next action is the focused physical disabled/enabled short-press and
+  long-hold matrix on this exact candidate.
+
+# 2026-08-22 — P12 Volume Long-Press Branch Updated to Passed P11 Main
+
+Status: implementation retained; integrated candidate rebuild required
+
+- Merged clean `main` `6563438`, including accepted P01–P11 and the P11
+  PictureFlow runtime, into isolated branch `beta2/12-volume-long-press-skip`.
+- Merged the passed P11 Rockbox runtime into the focused long-press state-machine
+  implementation at submodule commit `acd779a` without a production-code
+  conflict.
+- The earlier V1 package `9045eb70...ab49` remains useful offline evidence but
+  is prohibited for physical testing because it predates the accepted P11 main.
+- The next work is a new deterministic P12 package from this integrated baseline,
+  followed by the focused validator, guarded-writer checks, and physical
+  disabled/enabled short/hold matrix.
+- Earlier branch work passed `6/6` focused checks and `75` compiled state-machine
+  transitions; those checks must be rerun against the integrated source.
+
 # 2026-08-22 — P11 PictureFlow Accepted for Beta 2
 
 Status: physical gate passed by project-owner scope decision; merge authorized

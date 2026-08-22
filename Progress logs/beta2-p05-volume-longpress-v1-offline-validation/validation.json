@@ -1,0 +1,71 @@
+{
+  "candidate": "y2-beta2-p05-volume-longpress-v1",
+  "status": "ready-for-physical-test-provisional-behind-p01-p04",
+  "passed": 7,
+  "total": 7,
+  "all_passed": true,
+  "apk_sha256": "33A9C015713B2C76E8915246C7DF8B3CC9961518BDC228B93E86A6B60D9500CB",
+  "system_sha256": "2EDC32B01D4E41948371762EF91CFDCE8B4A63BF16F2500E9BE033A117660972",
+  "package_sha256": "9045EB709530D3F73BEDFD2F29F5B90EE6A090E5DB807EC79464DA64A9AEAB49",
+  "checks": {
+    "required_artifacts": {
+      "passed": true,
+      "detail": "all present"
+    },
+    "focused_state_gate": {
+      "passed": true,
+      "detail": "[PASS] setting_default_off: setting is persisted and defaults to disabled\n[PASS] playback_settings_placement: setting remains under Playback Settings only\n[PASS] state_machine_built: focused state machine is part of Android firmware sources\n[PASS] short_press_volume_mapping: enabled short presses emit one complete volume event\n[PASS] held_skip_mapping: held up/down map to next/previous and latch after one action\n[PASS] state_machine_unit_tests: volume-longpress state tests passed: 75 checks\nP05 offline gate: 6/6 passed"
+    },
+    "apk_crc_arm_payload_and_p05_symbols": {
+      "passed": true,
+      "detail": {
+        "crc": null,
+        "apk_sha256": "33A9C015713B2C76E8915246C7DF8B3CC9961518BDC228B93E86A6B60D9500CB",
+        "librockbox_sha256": "28A6719D03987497EDF029462BD90C183C158099FD1FBD5526739419883EBC0C"
+      }
+    },
+    "system_exact_readback_filesystem_and_sparse": {
+      "passed": true,
+      "detail": {
+        "system_sha256": "2EDC32B01D4E41948371762EF91CFDCE8B4A63BF16F2500E9BE033A117660972",
+        "exact_readbacks": [
+          true,
+          true,
+          true
+        ],
+        "e2fsck_returncode": 0,
+        "has_fill_chunks": false
+      }
+    },
+    "package_identity_crc_and_scope": {
+      "passed": true,
+      "detail": {
+        "crc": null,
+        "package_sha256": "9045EB709530D3F73BEDFD2F29F5B90EE6A090E5DB807EC79464DA64A9AEAB49",
+        "changed_from_v88": [
+          "boot.img",
+          "recovery.img",
+          "logo.bin",
+          "system.img"
+        ],
+        "lk_preserved": true
+      }
+    },
+    "manifest_image_hashes": {
+      "passed": true,
+      "detail": {
+        "selected_partition_count": 12,
+        "component_sha256": {
+          "apk": "33A9C015713B2C76E8915246C7DF8B3CC9961518BDC228B93E86A6B60D9500CB",
+          "system.img": "2EDC32B01D4E41948371762EF91CFDCE8B4A63BF16F2500E9BE033A117660972"
+        }
+      }
+    },
+    "recorded_package_hash": {
+      "passed": true,
+      "detail": "9045EB709530D3F73BEDFD2F29F5B90EE6A090E5DB807EC79464DA64A9AEAB49 *y2-beta2-p05-volume-longpress-v1-innioasis-full.zip"
+    }
+  },
+  "physical_execution_started": false,
+  "device_accessed": false
+}

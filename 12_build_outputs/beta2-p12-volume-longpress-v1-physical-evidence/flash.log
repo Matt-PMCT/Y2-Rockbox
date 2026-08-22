@@ -1,0 +1,246 @@
+[17:50:56] === Flash started platform=Darwin ===
+[17:50:56] Log path: /var/folders/t7/vxsdrm7s79x5qnj_v0b7yblm0000gn/T/flash_pre67lu4.log
+[17:50:57] Gate C guard armed: immutable V88 package and signed writer verified
+[17:50:57] Extracting firmware package: /Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P05-volume-long-press-skip/build-intermediates/beta2-p12-volume-longpress-v1-p11-base-test.zip
+[17:50:57] Extracting to: /var/folders/t7/vxsdrm7s79x5qnj_v0b7yblm0000gn/T/innioasis_6b384f97529af748
+[17:50:57] Scatter file: /var/folders/t7/vxsdrm7s79x5qnj_v0b7yblm0000gn/T/innioasis_6b384f97529af748/MT6582_Android_scatter.txt
+[17:50:57] Package platform: MT6582
+[17:50:58] Gate C execution: extracted payload rehashed; direct single-process MTK core (no writer child)
+[17:50:58] Initializing mtkclient...
+[17:50:58]   Legacy USER address bias: physical_start_addr + 0x800000
+[17:50:58]   Partition PRELOADER: preloader_eastaeon82_wet_kk.bin
+[17:50:58]   Partition MBR: MBR
+[17:50:58]   Partition EBR1: EBR1
+[17:50:58]   Partition UBOOT: lk.bin
+[17:50:58]   Partition BOOTIMG: boot.img
+[17:50:58]   Partition RECOVERY: recovery.img
+[17:50:58]   Partition SEC_RO: secro.img
+[17:50:58]   Partition LOGO: logo.bin
+[17:50:58]   Partition EBR2: EBR2
+[17:50:58]   Partition ANDROID: system.img
+[17:50:58]   Partition CACHE: cache.img
+[17:50:58]   Partition USRDATA: userdata.img
+[17:50:58] Found 12 partition image(s)
+[17:50:58] Using preloader: preloader_eastaeon82_wet_kk.bin
+[17:50:58] Waiting for MTK device...
+[17:50:58] • Normal device: power off, then connect USB
+[17:50:58] • Bricked device: connect USB directly (BROM recovery mode)
+[17:50:58] • Not detected in 10s: unplug and replug
+[17:51:49] Gate C guard: exact Y2 CID/geometry and MT6582 PRELOADER/LEGACY/eMMC Download Only strategy verified
+[17:51:49] Device profile: hwcode=0x6582 cpu=MT6582_MT6574_MT8382 da=LEGACY storage=emmc brom=no
+[17:51:49] macOS write strategy: chunk=512KB retries=1 large_partition_reconnect=off segmented_write=50MB user_write=all-segmented sparse_input=convert-raw sparse_write=regions cache/userdata=write format_user=skip safe_full_flash=on legacy_user=SDMMC_WRITE_DATA preloader_order=last preloader=composite
+[17:51:49] eMMC boot partition: boot1=4.00MB boot2=4.00MB
+[17:51:49]   USER address auto-probe: equivalent top candidates resolve to the same physical layout (physical_start_addr + 0xB80000, linear_start_addr - 0x880000); continuing
+[17:51:49]   USER address auto-probe: physical_start_addr + 0xB80000, score=16 (MBR@0xB80000 has 55AA, MBR@0xB80000 has plausible partition entries, MBR@0xB80000 matches package image, EBR1@0xC00000 has 55AA, EBR1@0xC00000 has plausible partition entries, EBR1@0xC00000 matches package image, MBR/EBR1 dual signatures, plausible partition entries, and matching relative layout)
+[17:51:49]   Image rule PRELOADER: preloader_eastaeon82_wet_kk.bin [name=none source=PRELOADER payload=PRELOADER action=preloader-special]
+[17:51:49]   Image rule MBR: MBR [name=none source=RAW payload=RAW action=write-raw]
+[17:51:49]   Image rule EBR1: EBR1 [name=none source=RAW payload=RAW action=write-raw]
+[17:51:49]   Image rule UBOOT: lk.bin [name=none source=RAW payload=RAW action=write-raw]
+[17:51:49]   Image rule BOOTIMG: boot.img [name=none source=ANDROID_BOOT payload=ANDROID_BOOT action=write-image]
+[17:51:49]   Image rule RECOVERY: recovery.img [name=none source=ANDROID_BOOT payload=ANDROID_BOOT action=write-image]
+[17:51:49]   Image rule SEC_RO: secro.img [name=none source=MTK_SEC_REGION payload=MTK_SEC_REGION action=write-image]
+[17:51:49]   Image rule LOGO: logo.bin [name=none source=RAW payload=RAW action=write-raw]
+[17:51:49]   Image rule EBR2: EBR2 [name=none source=RAW payload=RAW action=write-raw]
+[17:51:49]   Image rule ANDROID: system.img [name=none source=ANDROID_SPARSE payload=ANDROID_SPARSE action=write-image]
+[17:51:49] Sparse image detected, converting to raw...
+[17:51:49]   sparse->raw: system.img -> system.raw.img [raw=820.0MB data=498.0MB regions=61]
+[17:51:49]   Image rule CACHE: cache.img [name=none source=ANDROID_SPARSE payload=ANDROID_SPARSE action=write-image]
+[17:51:49]   sparse->raw: cache.img -> cache.raw.img [raw=126.0MB data=6.0MB regions=1]
+[17:51:49]   Image rule USRDATA: userdata.img [name=none source=ANDROID_SPARSE payload=ANDROID_SPARSE action=write-image]
+[17:51:49]   sparse->raw: userdata.img -> userdata.raw.img [raw=799.0MB data=14.6MB regions=10]
+[17:51:49] Write order strategy: moving preloader to the end for legacy package
+[17:51:49] Device connected, starting write...
+[17:51:49] Total write size: 1756.7MB (12 partition(s))
+[17:51:49] Reading partition table...
+[17:51:49] ⚠️ Failed to read GPT partition table; falling back to per-partition reads
+[17:51:49] Layout plan: legacy MBR/EBR package. Partition-table images will be written in scatter order; downloadable partitions are erased by target range before writing, and protected partitions are not erased proactively.
+[17:51:49] GPT sync: legacy MBR/EBR package uses bundled partition-table images; skipping GPT sync
+[17:51:49] Legacy MBR/EBR package skips whole USER erase and overwrites downloadable partitions with Download Only semantics
+[17:51:49] Gate C guard: verified then suppressed PROTECT_F, PROTECT_S, SECCFG and EXPDB auxiliary resets
+[17:51:49] Writing MBR (1/12): MBR [0.0MB]
+[17:51:49]   partition_range start=0xB80000 end=0xBFFFFF partition_size=0.5MB file_size=0.0MB
+[17:51:49]   Flash Tool UI End reference start=0x1400000 end=0x14001FF transfer_data=0.0MB
+[17:51:49]   Partition MBR: legacy mode uses scatter physical+0xB80000 physical write address start=0xB80000 end=0xBFFFFF size=0.5MB
+[17:51:49]   Partition MBR: Flash Tool UI linear address start=0x1400000 end=0x147FFFF
+[17:51:49]   Segmented write 1/1: offset=0x0 start=0xB80000 end=0xB801FF size=0.0MB
+[17:51:49]   MBR sample readback verification passed
+[17:51:49] Writing EBR1 (2/12): EBR1 [0.0MB]
+[17:51:49]   partition_range start=0xC00000 end=0xC7FFFF partition_size=0.5MB file_size=0.0MB
+[17:51:49]   Flash Tool UI End reference start=0x1480000 end=0x14801FF transfer_data=0.0MB
+[17:51:49]   Partition EBR1: legacy mode uses scatter physical+0xB80000 physical write address start=0xC00000 end=0xC7FFFF size=0.5MB
+[17:51:49]   Partition EBR1: Flash Tool UI linear address start=0x1480000 end=0x14FFFFF
+[17:51:49]   Segmented write 1/1: offset=0x0 start=0xC00000 end=0xC001FF size=0.0MB
+[17:51:50]   EBR1 sample readback verification passed
+[17:51:50] Writing UBOOT (3/12): lk.bin [0.2MB]
+[17:51:50]   partition_range start=0x28A0000 end=0x28FFFFF partition_size=0.4MB file_size=0.2MB
+[17:51:50]   Flash Tool UI End reference start=0x3120000 end=0x315B307 transfer_data=0.2MB
+[17:51:50]   Partition UBOOT: legacy mode uses scatter physical+0xB80000 physical write address start=0x28A0000 end=0x28FFFFF size=0.4MB
+[17:51:50]   Partition UBOOT: Flash Tool UI linear address start=0x3120000 end=0x317FFFF
+[17:51:50]   Pre-erasing partition UBOOT start=0x28A0000 end=0x28FFFFF (0.4MB) ...
+[17:51:50]   Segmented write 1/1: offset=0x0 start=0x28A0000 end=0x28DB307 size=0.2MB
+[17:51:50]   UBOOT sample readback verification passed
+[17:51:50] Writing BOOTIMG (4/12): boot.img [5.5MB]
+[17:51:50]   partition_range start=0x2900000 end=0x38FFFFF partition_size=16.0MB file_size=5.5MB
+[17:51:50]   Flash Tool UI End reference start=0x3180000 end=0x370A7FF transfer_data=5.5MB
+[17:51:50]   Partition BOOTIMG: legacy mode uses scatter physical+0xB80000 physical write address start=0x2900000 end=0x38FFFFF size=16.0MB
+[17:51:50]   Partition BOOTIMG: Flash Tool UI linear address start=0x3180000 end=0x417FFFF
+[17:51:50]   Pre-erasing partition BOOTIMG start=0x2900000 end=0x38FFFFF (16.0MB) ...
+[17:51:50]   Segmented write 1/1: offset=0x0 start=0x2900000 end=0x2E8A7FF size=5.5MB
+[17:51:50]   BOOTIMG sample readback verification passed
+[17:51:50] Writing RECOVERY (5/12): recovery.img [5.5MB]
+[17:51:50]   partition_range start=0x3900000 end=0x48FFFFF partition_size=16.0MB file_size=5.5MB
+[17:51:50]   Flash Tool UI End reference start=0x4180000 end=0x4707FFF transfer_data=5.5MB
+[17:51:50]   Partition RECOVERY: legacy mode uses scatter physical+0xB80000 physical write address start=0x3900000 end=0x48FFFFF size=16.0MB
+[17:51:50]   Partition RECOVERY: Flash Tool UI linear address start=0x4180000 end=0x517FFFF
+[17:51:50]   Pre-erasing partition RECOVERY start=0x3900000 end=0x48FFFFF (16.0MB) ...
+[17:51:50]   Segmented write 1/1: offset=0x0 start=0x3900000 end=0x3E87FFF size=5.5MB
+[17:51:51]   RECOVERY sample readback verification passed
+[17:51:51] Writing SEC_RO (6/12): secro.img [0.1MB]
+[17:51:51]   partition_range start=0x4900000 end=0x4EFFFFF partition_size=6.0MB file_size=0.1MB
+[17:51:51]   Flash Tool UI End reference start=0x5180000 end=0x51A0FFF transfer_data=0.1MB
+[17:51:51]   Partition SEC_RO: legacy mode uses scatter physical+0xB80000 physical write address start=0x4900000 end=0x4EFFFFF size=6.0MB
+[17:51:51]   Partition SEC_RO: Flash Tool UI linear address start=0x5180000 end=0x577FFFF
+[17:51:51]   Pre-erasing partition SEC_RO start=0x4900000 end=0x4EFFFFF (6.0MB) ...
+[17:51:51]   Segmented write 1/1: offset=0x0 start=0x4900000 end=0x4920FFF size=0.1MB
+[17:51:51]   SEC_RO sample readback verification passed
+[17:51:51] Writing LOGO (7/12): logo.bin [0.1MB]
+[17:51:51]   partition_range start=0x4F80000 end=0x527FFFF partition_size=3.0MB file_size=0.1MB
+[17:51:51]   Flash Tool UI End reference start=0x5800000 end=0x581C10A transfer_data=0.1MB
+[17:51:51]   Partition LOGO: legacy mode uses scatter physical+0xB80000 physical write address start=0x4F80000 end=0x527FFFF size=3.0MB
+[17:51:51]   Partition LOGO: Flash Tool UI linear address start=0x5800000 end=0x5AFFFFF
+[17:51:51]   Pre-erasing partition LOGO start=0x4F80000 end=0x527FFFF (3.0MB) ...
+[17:51:51]   Segmented write 1/1: offset=0x0 start=0x4F80000 end=0x4F9C10A size=0.1MB
+[17:51:52]   LOGO sample readback verification passed
+[17:51:52] Writing EBR2 (8/12): EBR2 [0.0MB]
+[17:51:52]   partition_range start=0x5280000 end=0x52FFFFF partition_size=0.5MB file_size=0.0MB
+[17:51:52]   Flash Tool UI End reference start=0x5B00000 end=0x5B001FF transfer_data=0.0MB
+[17:51:52]   Partition EBR2: legacy mode uses scatter physical+0xB80000 physical write address start=0x5280000 end=0x52FFFFF size=0.5MB
+[17:51:52]   Partition EBR2: Flash Tool UI linear address start=0x5B00000 end=0x5B7FFFF
+[17:51:52]   Segmented write 1/1: offset=0x0 start=0x5280000 end=0x52801FF size=0.0MB
+[17:51:52]   EBR2 sample readback verification passed
+[17:51:52] Writing ANDROID (9/12): system.raw.img [820.0MB]
+[17:51:52]   partition_range start=0x5D00000 end=0x390FFFFF partition_size=820.0MB file_size=820.0MB
+[17:51:52]   Flash Tool UI End reference start=0x6580000 end=0x25779FFF transfer_data=498.0MB
+[17:51:52]   Partition ANDROID: legacy mode uses scatter physical+0xB80000 physical write address start=0x5D00000 end=0x390FFFFF size=820.0MB
+[17:51:52]   Partition ANDROID: Flash Tool UI linear address start=0x6580000 end=0x3997FFFF
+[17:51:52]   Segmented pre-erase for partition ANDROID start=0x5D00000 end=0x390FFFFF (820.0MB), segment=128MB ...
+[17:51:52]     Erase segment 1/7: start=0x5D00000 end=0xDCFFFFF
+[17:51:52]     Erase segment 2/7: start=0xDD00000 end=0x15CFFFFF
+[17:51:52]     Erase segment 3/7: start=0x15D00000 end=0x1DCFFFFF
+[17:51:52]     Erase segment 4/7: start=0x1DD00000 end=0x25CFFFFF
+[17:51:52]     Erase segment 5/7: start=0x25D00000 end=0x2DCFFFFF
+[17:51:52]     Erase segment 6/7: start=0x2DD00000 end=0x35CFFFFF
+[17:51:52]     Erase segment 7/7: start=0x35D00000 end=0x390FFFFF
+[17:51:52]   Region write 1/61: file_offset=0x0 start=0x5D00000 end=0x5D37FFF
+[17:51:52]   Region write 2/61: file_offset=0x39000 start=0x5D39000 end=0x5DABFFF
+[17:51:52]   Region write 3/61: file_offset=0x210000 start=0x5F10000 end=0x5F10FFF
+[17:51:52]   Region write 4/61: file_offset=0xEE0000 start=0x6BE0000 end=0x7CB2FFF
+[17:51:54]   Region write 5/61: file_offset=0x1FB4000 start=0x7CB4000 end=0x7CBDFFF
+[17:51:54]   Region write 6/61: file_offset=0x1FBF000 start=0x7CBF000 end=0xAEBEFFF
+[17:51:58]   Region write 6/61: file_offset=0x51BF000 start=0xAEBF000 end=0xB13AFFF
+[17:51:59]   Region write 7/61: file_offset=0x543E000 start=0xB13E000 end=0xB500FFF
+[17:51:59]   Region write 8/61: file_offset=0x5808000 start=0xB508000 end=0xBD57FFF
+[17:52:00]   Region write 9/61: file_offset=0x6059000 start=0xBD59000 end=0xBD5FFFF
+[17:52:00]   Region write 10/61: file_offset=0x6078000 start=0xBD78000 end=0xC8CBFFF
+[17:52:01]   Region write 11/61: file_offset=0x6BCF000 start=0xC8CF000 end=0xC8CFFFF
+[17:52:01]   Region write 12/61: file_offset=0x6BD3000 start=0xC8D3000 end=0xC8DAFFF
+[17:52:01]   Region write 13/61: file_offset=0x6C74000 start=0xC974000 end=0xC97BFFF
+[17:52:01]   Region write 14/61: file_offset=0x6D16000 start=0xCA16000 end=0xCA17FFF
+[17:52:01]   Region write 15/61: file_offset=0x6D1B000 start=0xCA1B000 end=0xCA1BFFF
+[17:52:02]   Region write 16/61: file_offset=0x6D1F000 start=0xCA1F000 end=0xCA26FFF
+[17:52:02]   Region write 17/61: file_offset=0x6DC0000 start=0xCAC0000 end=0xCAC7FFF
+[17:52:02]   Region write 18/61: file_offset=0x6E62000 start=0xCB62000 end=0xD22BFFF
+[17:52:02]   Region write 19/61: file_offset=0x752D000 start=0xD22D000 end=0xD84BFFF
+[17:52:03]   Region write 20/61: file_offset=0x7B4D000 start=0xD84D000 end=0xDD01FFF
+[17:52:04]   Region write 21/61: file_offset=0x8039000 start=0xDD39000 end=0xDD39FFF
+[17:52:04]   Region write 22/61: file_offset=0x8210000 start=0xDF10000 end=0xEF1EFFF
+[17:52:05]   Region write 23/61: file_offset=0x9220000 start=0xEF20000 end=0x1211FFFF
+[17:52:10]   Region write 23/61: file_offset=0xC420000 start=0x12120000 end=0x12AE7FFF
+[17:52:11]   Region write 24/61: file_offset=0xCDEB000 start=0x12AEB000 end=0x13A99FFF
+[17:52:12]   Region write 25/61: file_offset=0xDD9D000 start=0x13A9D000 end=0x13AA7FFF
+[17:52:12]   Region write 26/61: file_offset=0xDDAA000 start=0x13AAA000 end=0x13AB3FFF
+[17:52:12]   Region write 27/61: file_offset=0xDDB6000 start=0x13AB6000 end=0x13ACCFFF
+[17:52:12]   Region write 28/61: file_offset=0xDDCF000 start=0x13ACF000 end=0x13ADAFFF
+[17:52:13]   Region write 29/61: file_offset=0xDDDC000 start=0x13ADC000 end=0x13AF0FFF
+[17:52:13]   Region write 30/61: file_offset=0xDDF5000 start=0x13AF5000 end=0x13B01FFF
+[17:52:13]   Region write 31/61: file_offset=0xDE03000 start=0x13B03000 end=0x13B04FFF
+[17:52:13]   Region write 32/61: file_offset=0xDE0A000 start=0x13B0A000 end=0x13B0BFFF
+[17:52:13]   Region write 33/61: file_offset=0xDE11000 start=0x13B11000 end=0x13B12FFF
+[17:52:13]   Region write 34/61: file_offset=0xDE18000 start=0x13B18000 end=0x13B19FFF
+[17:52:13]   Region write 35/61: file_offset=0xDE1D000 start=0x13B1D000 end=0x13B1EFFF
+[17:52:13]   Region write 36/61: file_offset=0xDE23000 start=0x13B23000 end=0x13B24FFF
+[17:52:13]   Region write 37/61: file_offset=0xDE2A000 start=0x13B2A000 end=0x13B2BFFF
+[17:52:13]   Region write 38/61: file_offset=0xDE2F000 start=0x13B2F000 end=0x13B30FFF
+[17:52:14]   Region write 39/61: file_offset=0xDE37000 start=0x13B37000 end=0x13B38FFF
+[17:52:14]   Region write 40/61: file_offset=0xDE3A000 start=0x13B3A000 end=0x13C7CFFF
+[17:52:14]   Region write 41/61: file_offset=0xDF7F000 start=0x13C7F000 end=0x13C94FFF
+[17:52:14]   Region write 42/61: file_offset=0xDF99000 start=0x13C99000 end=0x13CB0FFF
+[17:52:14]   Region write 43/61: file_offset=0xDFB2000 start=0x13CB2000 end=0x1416CFFF
+[17:52:15]   Region write 44/61: file_offset=0xE46E000 start=0x1416E000 end=0x14654FFF
+[17:52:15]   Region write 45/61: file_offset=0xE956000 start=0x14656000 end=0x15056FFF
+[17:52:16]   Region write 46/61: file_offset=0xF35C000 start=0x1505C000 end=0x15973FFF
+[17:52:17]   Region write 47/61: file_offset=0xFC75000 start=0x15975000 end=0x1597BFFF
+[17:52:17]   Region write 48/61: file_offset=0xFC82000 start=0x15982000 end=0x15996FFF
+[17:52:17]   Region write 49/61: file_offset=0xFC98000 start=0x15998000 end=0x15998FFF
+[17:52:17]   Region write 50/61: file_offset=0xFCAD000 start=0x159AD000 end=0x15D00FFF
+[17:52:18]   Region write 51/61: file_offset=0x101D7000 start=0x15ED7000 end=0x16A8EFFF
+[17:52:19]   Region write 52/61: file_offset=0x10D90000 start=0x16A90000 end=0x19BF9FFF
+[17:52:23]   Region write 53/61: file_offset=0x13F5B000 start=0x19C5B000 end=0x1B2FDFFF
+[17:52:25]   Region write 54/61: file_offset=0x15606000 start=0x1B306000 end=0x1DD01FFF
+[17:52:30]   Region write 55/61: file_offset=0x18039000 start=0x1DD39000 end=0x1DD39FFF
+[17:52:30]   Region write 56/61: file_offset=0x18210000 start=0x1DF10000 end=0x1F9C9FFF
+[17:52:32]   Region write 57/61: file_offset=0x19CCB000 start=0x1F9CB000 end=0x22BCAFFF
+[17:52:37]   Region write 57/61: file_offset=0x1CECB000 start=0x22BCB000 end=0x25D00FFF
+[17:52:42]   Region write 58/61: file_offset=0x201D7000 start=0x25ED7000 end=0x26855FFF
+[17:52:43]   Region write 59/61: file_offset=0x28000000 start=0x2DD00000 end=0x2DD01FFF
+[17:52:43]   Region write 60/61: file_offset=0x28039000 start=0x2DD39000 end=0x2DD39FFF
+[17:52:43]   Region write 61/61: file_offset=0x30000000 start=0x35D00000 end=0x35D00FFF
+[17:52:44]   Region write complete: data=498.0MB skipped_DONT_CARE=322.0MB regions=61
+[17:52:44] Writing CACHE (10/12): cache.raw.img [126.0MB]
+[17:52:44]   partition_range start=0x39100000 end=0x40EFFFFF partition_size=126.0MB file_size=126.0MB
+[17:52:44]   Flash Tool UI End reference start=0x39980000 end=0x39F85FFF transfer_data=6.0MB
+[17:52:44]   Partition CACHE: legacy mode uses scatter physical+0xB80000 physical write address start=0x39100000 end=0x40EFFFFF size=126.0MB
+[17:52:44]   Partition CACHE: Flash Tool UI linear address start=0x39980000 end=0x4177FFFF
+[17:52:44]   Pre-erasing partition CACHE start=0x39100000 end=0x40EFFFFF (126.0MB) ...
+[17:52:44]   Region write 1/1: file_offset=0x0 start=0x39100000 end=0x39705FFF
+[17:52:44]   Region write complete: data=6.0MB skipped_DONT_CARE=120.0MB regions=1
+[17:52:44] Writing USRDATA (11/12): userdata.raw.img [799.0MB]
+[17:52:44]   partition_range start=0x40F00000 end=0x72EFFFFF partition_size=800.0MB file_size=799.0MB
+[17:52:44]   Flash Tool UI End reference start=0x41780000 end=0x42614FFF transfer_data=14.6MB
+[17:52:44]   Partition USRDATA: legacy mode uses scatter physical+0xB80000 physical write address start=0x40F00000 end=0x72EFFFFF size=800.0MB
+[17:52:44]   Partition USRDATA: Flash Tool UI linear address start=0x41780000 end=0x7377FFFF
+[17:52:44]   Segmented pre-erase for partition USRDATA start=0x40F00000 end=0x72EFFFFF (800.0MB), segment=128MB ...
+[17:52:44]     Erase segment 1/7: start=0x40F00000 end=0x48EFFFFF
+[17:52:44]     Erase segment 2/7: start=0x48F00000 end=0x50EFFFFF
+[17:52:44]     Erase segment 3/7: start=0x50F00000 end=0x58EFFFFF
+[17:52:44]     Erase segment 4/7: start=0x58F00000 end=0x60EFFFFF
+[17:52:44]     Erase segment 5/7: start=0x60F00000 end=0x68EFFFFF
+[17:52:44]     Erase segment 6/7: start=0x68F00000 end=0x70EFFFFF
+[17:52:44]     Erase segment 7/7: start=0x70F00000 end=0x72EFFFFF
+[17:52:44]   Region write 1/10: file_offset=0x0 start=0x40F00000 end=0x41D82FFF
+[17:52:46]   Region write 2/10: file_offset=0x8000000 start=0x48F00000 end=0x48F01FFF
+[17:52:46]   Region write 3/10: file_offset=0x8039000 start=0x48F39000 end=0x48F3AFFF
+[17:52:46]   Region write 4/10: file_offset=0x10000000 start=0x50F00000 end=0x50F01FFF
+[17:52:46]   Region write 5/10: file_offset=0x18000000 start=0x58F00000 end=0x58F01FFF
+[17:52:46]   Region write 6/10: file_offset=0x18039000 start=0x58F39000 end=0x58F3AFFF
+[17:52:46]   Region write 7/10: file_offset=0x20000000 start=0x60F00000 end=0x60F01FFF
+[17:52:47]   Region write 8/10: file_offset=0x28000000 start=0x68F00000 end=0x68F01FFF
+[17:52:47]   Region write 9/10: file_offset=0x28039000 start=0x68F39000 end=0x68F3AFFF
+[17:52:47]   Region write 10/10: file_offset=0x30000000 start=0x70F00000 end=0x70F01FFF
+[17:52:47]   Region write complete: data=14.6MB skipped_DONT_CARE=784.4MB regions=10
+[17:52:47] Verifying USER partition table before final Legacy preloader write
+[17:52:47]   MBR sample readback verification passed
+[17:52:47]   EBR1 sample readback verification passed
+[17:52:47]   EBR2 sample readback verification passed
+[17:52:47] Legacy partition table verification passed: MBR, EBR1, EBR2
+[17:52:47] Writing PRELOADER (12/12): preloader_eastaeon82_wet_kk.bin [0.1MB]
+[17:52:47]   write_target=boot1 start=0x0 end=0x1D63F file_size=0.1MB
+[17:52:47]   preloader BRLYT data size: 0x40000 (scatter preloader partition_size=0x1400000, aligned to default 0x40000)
+[17:52:47]   Generated complete BRLYT boot header for preloader
+[17:52:47]   Legacy preloader uses BootROM header image (264192 bytes)
+[17:52:47]   preloader match check: boot1 already matches package image
+[17:52:47]   preloader match check: boot1 already matches package image; skipping write
+[17:52:47]   Legacy WRITE_IMAGE preloader write complete; skipping same-session readback verification
+[17:52:47] Partition table remains verified; final preloader write only changed boot storage
+[17:52:47] Flash complete! Disconnect USB and reboot the device.
+[17:52:49] === Flash flow finished ===
