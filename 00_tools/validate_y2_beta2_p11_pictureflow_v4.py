@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate P10 PictureFlow V3 against accepted Integrity V3."""
+"""Validate P11 PictureFlow V4 against accepted Integrity V3."""
 
 from __future__ import annotations
 
@@ -18,24 +18,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
-STEM = "beta2-p10-pictureflow-v3-integrity"
+STEM = "beta2-p11-pictureflow-v4-integrity"
 PACKAGE = WORK / f"{STEM}-test.zip"
 BASE = WORK / "beta2-integrity-v3-test.zip"
-APK = (WORK / "rockbox-android-y2-beta2-pictureflow-v3"
-       / "rockbox-y2-beta2-pictureflow-v3.apk")
-FULL = (WORK / "rockbox-android-y2-beta2-pictureflow-v3"
-        / "rockbox-y2-beta2-pictureflow-v3-full.zip")
+APK = (WORK / "rockbox-android-y2-beta2-pictureflow-v4"
+       / "rockbox-y2-beta2-pictureflow-v4.apk")
+FULL = (WORK / "rockbox-android-y2-beta2-pictureflow-v4"
+        / "rockbox-y2-beta2-pictureflow-v4-full.zip")
 SOURCE = ROOT / "11_rockbox_android/rockbox-y1/apps/plugins/pictureflow/pictureflow.c"
 BASELINE_LOCK = ROOT / "config/y2-beta2-current-accepted-baseline.json"
 INTEGRITY_REPORT = ROOT / "Progress logs/integrity-v3-offline-validation/validation.json"
 REPORT = WORK / f"{STEM}-focused-validation.json"
-EXPECTED_MAIN = "fed352f5a92ae01df98d900242ae5aa2bde1666c"
+FAILURE_EVIDENCE = (ROOT / "Progress logs/beta2-p11-pictureflow-v3-physical-failure"
+                    / "evidence.json")
+EXPECTED_MAIN = "496810fb3d1c7392ab2eb10fc85f221ba08fb7f6"
 EXPECTED_BASE = "0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C"
-EXPECTED_PACKAGE = "6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA"
-EXPECTED_APK = "96AA3AFD2F109B07BC2A46260B3624114A035528AB6BFC5B9B2A7E549517FA77"
-EXPECTED_FULL = "DFFF7F87076FC025C528AF8F0F56946A1003EE80942A4A42C8CE18B83E8670E2"
-EXPECTED_SYSTEM = "B84B91D51485814BCC1E8647A8E7D204A522EDBEF41513579D5338AAA98F694C"
-EXPECTED_PLUGIN = "24B76792DAFE1A512F2C6DE5333AFc00E957CEE4B8EA4D49F6894ADA6BC5705B".upper()
+EXPECTED_PACKAGE = "188CDA9F6BE48F3A9AE39CE011BD8D064F7CFF1D421986D00F660BC0BD7236BB"
+EXPECTED_APK = "4DF76812C1D07B8D28185505D811AF60E2569E0A8F9F73E70BC2311DBCB7145D"
+EXPECTED_FULL = "FE723AF8CC996670B60AF0BE8D4847E6709A0E5DF3D440AAE085EE801A7E219A"
+EXPECTED_SYSTEM = "F9A146C81C648E30A5A1D7887C65872BD78443DB5C3E0B3394A8E794DD41F484"
+EXPECTED_PLUGIN = "523ECAAD81D05D6D0F5EDC10427B82D6076B87B88A3E7AC55DC13F15157355E5"
+EXPECTED_LIBROCKBOX = "7F306E8AF159AA8548FA2DC3A4EAC991D0FDFB26EB65D0D17D4F957967C71A91"
 PLUGIN_MEMBER = ".rockbox/rocks/demos/pictureflow.rock"
 FIRMWARE_FILES = (
     "EBR1", "EBR2", "MBR", "MT6582_Android_scatter.txt", "boot.img",
@@ -126,7 +129,7 @@ def main() -> None:
 
     with zipfile.ZipFile(BASE) as old_zip, zipfile.ZipFile(PACKAGE) as new_zip:
         check("zip_crc", old_zip.testzip() is None and new_zip.testzip() is None,
-              "accepted V3 and P10 candidate CRC clean")
+              "accepted V3 and P11 candidate CRC clean")
         old = {name: old_zip.read(name) for name in old_zip.namelist()}
         new = {name: new_zip.read(name) for name in new_zip.namelist()}
 
@@ -143,7 +146,7 @@ def main() -> None:
     manifest = json.loads(new[f"{STEM}-test.json"])
     image_hashes = manifest.get("image_sha256", {})
     check("candidate_manifest",
-          manifest.get("priority") == "P10"
+          manifest.get("priority") == "P11"
           and manifest.get("original_gate") == 8
           and manifest.get("accepted_main") == EXPECTED_MAIN
           and manifest.get("base", {}).get("sha256") == EXPECTED_BASE
@@ -161,7 +164,11 @@ def main() -> None:
         "load_albumart_on_demand", "visible_slides_resident",
         "free_all_slide_prio(pf_cfg.num_slides)",
         "rb->queue_remove_from_head(&thread_q, EV_WAKEUP)",
-        "pictureflow-cache-v1.log", "build=beta2-p10-pictureflow-v3",
+        "pictureflow-cache-v1.log", "build=beta2-p11-pictureflow-v4",
+        "atomic_replace_fallbacks", "empty_slide_write_failures",
+        "empty_slide_memory_fallbacks",
+        "if (!rb->file_exists(filename) || rb->remove(filename) < 0",
+        "hid = alloc_bitmap_slide(&aa_cache.input_bmp, 0)",
     )
     check("pictureflow_source_contract", all(token in source for token in source_tokens),
           {token: token in source for token in source_tokens})
@@ -181,13 +188,27 @@ def main() -> None:
     check("pfraw_v6_crc_model", (zlib.crc32(corrupt) & 0xFFFFFFFF) != crc,
           {"payload_bytes": len(payload), "crc32": hex(crc)})
 
+    evidence = json.loads(FAILURE_EVIDENCE.read_text(encoding="utf-8"))
+    empty = evidence["emptyslide_pfraw"]
+    check("v3_physical_failure_bound_to_v4_repair",
+          evidence["physical_result"] == "failed-empty-slide-initialization"
+          and evidence["candidate_sha256"].upper()
+              == "6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA"
+          and empty["bytes"] == 8 + 192 * 240 * 2
+          and empty["legacy_width"] == 192
+          and empty["legacy_height"] == 240
+          and empty["has_pfraw_v6_magic"] is False
+          and evidence["pictureflow_config"]["cache_version"] == 0
+          and evidence["bundled_empty_slide_bmp"]["matches_built_source"] is True,
+          evidence)
+
     simg2img = command("simg2img", "/opt/homebrew/bin/simg2img")
     debugfs_tool = command("debugfs", "/opt/homebrew/opt/e2fsprogs/sbin/debugfs")
     e2fsck = command("e2fsck", "/opt/homebrew/opt/e2fsprogs/sbin/e2fsck")
-    with tempfile.TemporaryDirectory(prefix="y2-p10-v3-") as temp_name:
+    with tempfile.TemporaryDirectory(prefix="y2-p11-v4-") as temp_name:
         temp = Path(temp_name)
-        old_sparse, new_sparse = temp / "v3.img", temp / "p10.img"
-        old_raw, new_raw = temp / "v3.raw.img", temp / "p10.raw.img"
+        old_sparse, new_sparse = temp / "v3.img", temp / "p11.img"
+        old_raw, new_raw = temp / "v3.raw.img", temp / "p11.raw.img"
         old_sparse.write_bytes(old["system.img"])
         new_sparse.write_bytes(new["system.img"])
         subprocess.run([simg2img, str(old_sparse), str(old_raw)], check=True,
@@ -204,8 +225,8 @@ def main() -> None:
                           for word in ("unexpected inconsistency", "corrupt", "error")),
               fsck_text.strip().splitlines()[-1])
 
-        old_apk, new_apk = temp / "Rockbox.v3.apk", temp / "Rockbox.p10.apk"
-        old_lib, new_lib = temp / "libmisc.v3.so", temp / "libmisc.p10.so"
+        old_apk, new_apk = temp / "Rockbox.v3.apk", temp / "Rockbox.p11.apk"
+        old_lib, new_lib = temp / "libmisc.v3.so", temp / "libmisc.p11.so"
         for raw, target, output in (
                 (old_raw, "/app/Rockbox.apk", old_apk),
                 (new_raw, "/app/Rockbox.apk", new_apk),
@@ -225,10 +246,13 @@ def main() -> None:
                                if old_apk_zip.read(name) != new_apk_zip.read(name))
             old_native = {name: old_apk_zip.read(name) for name in old_apk_zip.namelist()
                           if name.startswith("lib/armeabi/") and name.endswith(".so")
-                          and name != "lib/armeabi/libmisc.so"}
+                          and name not in ("lib/armeabi/libmisc.so",
+                                           "lib/armeabi/librockbox.so")}
             new_native = {name: new_apk_zip.read(name) for name in new_apk_zip.namelist()
                           if name.startswith("lib/armeabi/") and name.endswith(".so")
-                          and name != "lib/armeabi/libmisc.so"}
+                          and name not in ("lib/armeabi/libmisc.so",
+                                           "lib/armeabi/librockbox.so")}
+            new_rockbox = new_apk_zip.read("lib/armeabi/librockbox.so")
             old_resources = old_apk_zip.read("lib/armeabi/libmisc.so")
             new_resources = new_apk_zip.read("lib/armeabi/libmisc.so")
             dex = new_apk_zip.read("classes.dex")
@@ -238,12 +262,15 @@ def main() -> None:
             b"suppressSoundObserved", b"restoreSoundObserved",
             b"BluetoothAudio:wired fallback applied", b"y2_rockbox_saved_stock_haptic",
         )
-        check("apk_delta_and_v3_contracts",
-              apk_delta == ["AndroidManifest.xml", "classes.dex", "lib/armeabi/libmisc.so"]
+        check("apk_delta_and_current_main_contracts",
+              apk_delta == ["AndroidManifest.xml", "classes.dex",
+                            "lib/armeabi/libmisc.so", "lib/armeabi/librockbox.so"]
               and old_native == new_native
-              and b"beta2-p10-pictureflow-v3" in dex
+              and digest(new_rockbox) == EXPECTED_LIBROCKBOX
+              and b"beta2-p11-pictureflow-v4" in dex
               and all(token in dex for token in retained_tokens),
               {"delta": apk_delta, "core_native_exact": old_native == new_native,
+               "current_main_librockbox": digest(new_rockbox),
                "v3_tokens": {token.decode(): token in dex for token in retained_tokens}})
 
         with zipfile.ZipFile(io.BytesIO(old_resources)) as old_res, \
@@ -256,10 +283,12 @@ def main() -> None:
               resource_delta == [PLUGIN_MEMBER]
               and digest(plugin) == EXPECTED_PLUGIN
               and b"pictureflow-cache-v1.log" in plugin
-              and b"beta2-p10-pictureflow-v3" in plugin,
+              and b"beta2-p11-pictureflow-v4" in plugin
+              and b"atomic_replace_fallbacks" in plugin
+              and b"empty_slide_memory_fallbacks" in plugin,
               {"resource_delta": resource_delta, "plugin_sha256": digest(plugin)})
 
-        old_tree, new_tree = temp / "v3-tree", temp / "p10-tree"
+        old_tree, new_tree = temp / "v3-tree", temp / "p11-tree"
         old_tree.mkdir()
         new_tree.mkdir()
         debugfs(debugfs_tool, old_raw, f"rdump / {old_tree.name}", temp)
@@ -272,7 +301,7 @@ def main() -> None:
 
     sparse = subprocess.run([
         "python3", str(ROOT / "00_tools/y2_sparse_compat.py"),
-        str(WORK / "beta2-p10-pictureflow-v3-system/system.img")],
+        str(WORK / "beta2-p11-pictureflow-v4-system/system.img")],
         capture_output=True, text=True)
     sparse_json = json.loads(sparse.stdout) if sparse.returncode == 0 else {}
     check("system_sparse_has_no_fill_chunks",

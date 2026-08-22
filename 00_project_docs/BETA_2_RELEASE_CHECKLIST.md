@@ -343,6 +343,12 @@ test builds, not Beta V2 releases.
      carousel/cache/rebuild/restart and broadened artwork-interoperability
      sequence passes. If the current candidate exposes an unsupported case,
      implementation resumes and a new deterministic candidate is required.
+   - V4 is the current physical-test candidate at SHA-256
+     `188CDA9F6BE48F3A9AE39CE011BD8D064F7CFF1D421986D00F660BC0BD7236BB`.
+     It safely replaces the stale derived empty slide and retains a clean RAM
+     fallback if persistence still fails. It contains current main, reproduced
+     exactly twice, and passes Integrity `20/20`, P11 `18/18`, guarded writer
+     `7/7`, and execution wrapper `7/7`. Physical acceptance remains open.
 
 9. [x] **User data and configuration preservation**
    - Preserve existing music, database files, Rockbox settings, selected theme,

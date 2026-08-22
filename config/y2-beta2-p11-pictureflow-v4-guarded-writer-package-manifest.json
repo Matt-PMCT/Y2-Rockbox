@@ -1,6 +1,6 @@
 {
   "output": {
-    "sha256": "6bdea5a57e7ad5a598abfffc562fe56eb6b5f30fc85ce406b64e5ed80940e9aa",
+    "sha256": "188cda9f6be48f3a9ae39ce011bd8d064f7cff1d421986d00f660bc0bd7236bb",
     "member_count": 45
   },
   "members": [
@@ -75,9 +75,9 @@
       "sha256": "558f1842a1a7eb0f21f83885d5d853f8694436f94faee7c8793e957774721a92"
     },
     {
-      "name": "BETA2-P10-PICTUREFLOW-V3-READ-ME-FIRST.txt",
-      "size": 323,
-      "sha256": "63baa77f0d2429fce60bf3250945308ebdbdc9a00653808df3e7fe32c398dd11"
+      "name": "BETA2-P11-PICTUREFLOW-V4-READ-ME-FIRST.txt",
+      "size": 399,
+      "sha256": "846a2987adbb128398d4ff4a65ae81d781808de6a962c63ed2ed6e6d7cc379a0"
     },
     {
       "name": "EBR1",
@@ -180,9 +180,9 @@
       "sha256": "943afdfea06a87782ccca7811c1d974c4080299c59c3676df1b19bbd23c885b9"
     },
     {
-      "name": "beta2-p10-pictureflow-v3-integrity-test.json",
-      "size": 2884,
-      "sha256": "e9a941aed90028149153bcc4d166807d0b5d8f77a68f4551cccb6a4b35af154f"
+      "name": "beta2-p11-pictureflow-v4-integrity-test.json",
+      "size": 3048,
+      "sha256": "086e7337e5135b13d4178456fea961dcba486c213607663b4feeea7d26cf61fb"
     },
     {
       "name": "boot.img",
@@ -222,7 +222,7 @@
     {
       "name": "system.img",
       "size": 522164580,
-      "sha256": "b84b91d51485814bcc1e8647a8e7d204a522edbef41513579d5338aaa98f694c"
+      "sha256": "f9a146c81c648e30a5a1d7887c65872bd78443db5c3e0b3394a8e794dd41f484"
     },
     {
       "name": "userdata.img",

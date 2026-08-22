@@ -2,6 +2,30 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — P11 PictureFlow V4 Stale-Cache Repair Ready
+
+Status: deterministic focused candidate ready for physical test; not a Beta release
+
+- Bound the V4 repair to the preserved V3 failure: the old 92,168-byte
+  `emptyslide.pfraw` had a legacy `192x240` header and no `PFR6` magic, while
+  the bundled empty-slide BMP was present and intact.
+- PictureFlow now retries atomic replacement by removing only the verified
+  derived-cache target when Android/FAT refuses overwrite. If persistence still
+  fails, the decoded bundled placeholder remains available from RAM instead of
+  aborting launch.
+- V4 includes current `main` `496810f...` and Rockbox submodule `1178ac4...`,
+  including the accepted Now Playing Centre-context implementation.
+- Two clean builds reproduced all six locked artifacts exactly. Candidate
+  `beta2-p11-pictureflow-v4-integrity-test.zip` is 362,408,628 bytes with
+  SHA-256 `188cda9f...36bb`; only `system.img` differs from accepted Integrity
+  V3.
+- Integrity V3 re-passes `20/20`; P11 focused validation passes `18/18`;
+  guarded writer and execution wrapper pass `7/7` each. Offline writer output
+  is repeatable and no device was accessed.
+- Physical testing must first prove the preserved stale cache upgrades without
+  the V3 empty-slide error, then complete carousel, rebuild, reopen, restart,
+  artwork-interoperability and Centre-context regressions.
+
 # 2026-08-22 — P11 PictureFlow V3 Physical Empty-Slide Failure
 
 Status: failed focused physical test; V3 superseded; repair in progress

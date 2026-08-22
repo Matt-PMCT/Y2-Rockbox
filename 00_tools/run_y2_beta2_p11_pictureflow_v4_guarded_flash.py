@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Approval-gated execution wrapper for exact P10 PictureFlow V3."""
+"""Approval-gated execution wrapper for exact P11 PictureFlow V4."""
 
 from __future__ import annotations
 
@@ -11,13 +11,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BINDING_PATH = (ROOT / "00_tools"
-                / "run_y2_beta2_p10_pictureflow_v3_guarded_writer_offline.py")
-APPROVAL_TOKEN = "Y2-P10-PICTUREFLOW-V3-6BDEA5A5"
+                / "run_y2_beta2_p11_pictureflow_v4_guarded_writer_offline.py")
+APPROVAL_TOKEN = "Y2-P11-PICTUREFLOW-V4-188CDA9F"
 
 
 def load_binding():
     spec = importlib.util.spec_from_file_location(
-        "p10_pictureflow_v3_binding", BINDING_PATH)
+        "p11_pictureflow_v4_binding", BINDING_PATH)
     if spec is None or spec.loader is None:
         raise RuntimeError(BINDING_PATH)
     module = importlib.util.module_from_spec(spec)
@@ -50,7 +50,7 @@ def main() -> int:
             return 0
         return execute(args.approval_token)
     except (RuntimeError, binding.writer.GateCGuardError) as exc:
-        print(f"P10 PictureFlow V3 guarded execution failure: {exc}")
+        print(f"P11 PictureFlow V4 guarded execution failure: {exc}")
         return 2
 
 

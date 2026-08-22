@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline gate for the P10 PictureFlow V3 execution wrapper."""
+"""Offline gate for the P11 PictureFlow V4 execution wrapper."""
 
 from __future__ import annotations
 
@@ -21,14 +21,14 @@ def find_toolchains() -> Path:
 
 TOOLS = find_toolchains()
 WRAPPER = (ROOT / "00_tools"
-           / "run_y2_beta2_p10_pictureflow_v3_guarded_flash.py")
+           / "run_y2_beta2_p11_pictureflow_v4_guarded_flash.py")
 PYTHON = TOOLS / "innioasis-readback-venv/bin/python"
 BINDING_VALIDATOR = (ROOT / "00_tools"
-                     / "validate_y2_beta2_p10_pictureflow_v3_guarded_writer.py")
-EXPECTED_WRAPPER_SHA = "0a358d6b23aa87fe32d97f2febc11bb35afd0de7f3e422fb277953dad86e58a5"
-PACKAGE_SHA = "6bdea5a57e7ad5a598abfffc562fe56eb6b5f30fc85ce406b64e5ed80940e9aa"
+                     / "validate_y2_beta2_p11_pictureflow_v4_guarded_writer.py")
+EXPECTED_WRAPPER_SHA = "f3a2894a2ec60021c83d081d4b3b3a723429fce368ba3c6d436440163e227826"
+PACKAGE_SHA = "188cda9f6be48f3a9ae39ce011bd8d064f7cff1d421986d00f660bc0bd7236bb"
 REPORT = (ROOT / "build-intermediates"
-          / "beta2-p10-pictureflow-v3-execution-validation.json")
+          / "beta2-p11-pictureflow-v4-execution-validation.json")
 
 
 def sha(path: Path) -> str:
@@ -36,7 +36,7 @@ def sha(path: Path) -> str:
 
 
 def load_wrapper():
-    spec = importlib.util.spec_from_file_location("p10_v3_execution", WRAPPER)
+    spec = importlib.util.spec_from_file_location("p11_v4_execution", WRAPPER)
     if spec is None or spec.loader is None:
         raise RuntimeError(WRAPPER)
     module = importlib.util.module_from_spec(spec)
@@ -106,7 +106,7 @@ def main() -> None:
     parse = subprocess.run([str(PYTHON), "-m", "py_compile", str(WRAPPER),
                             str(Path(__file__))], capture_output=True, text=True)
     check("wrapper_contract", parse.returncode == 0
-          and "Y2-P10-PICTUREFLOW-V3-6BDEA5A5" in WRAPPER.read_text()
+          and "Y2-P11-PICTUREFLOW-V4-188CDA9F" in WRAPPER.read_text()
           and "--approval-token" in WRAPPER.read_text(),
           {"parse": parse.returncode, "approval_gated": True})
 
@@ -120,7 +120,7 @@ def main() -> None:
 
     passed = sum(item["passed"] for item in checks.values())
     report = {
-        "candidate": "P10 PictureFlow V3 guarded execution wrapper",
+        "candidate": "P11 PictureFlow V4 guarded execution wrapper",
         "status": "offline-pass-explicit-physical-approval-required"
             if passed == len(checks) else "fail",
         "passed": passed, "total": len(checks),

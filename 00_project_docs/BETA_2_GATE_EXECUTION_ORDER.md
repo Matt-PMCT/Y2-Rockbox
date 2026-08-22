@@ -24,7 +24,7 @@ integration priority.
 | P08 | USB storage lifecycle final regression | `beta2/03-usb-storage-lifecycle` | **Merged** |
 | P09 | User data flow and configuration preservation | `beta2/09-user-data-config-preservation` | **Merged** |
 | P10 | Track seeking: hold Previous/Next | `main` (V90–V93 lineage) | **Merged** |
-| P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **In progress** |
+| P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **Ready for test** |
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **In progress** |
 | P13 | FM radio | `beta2/14-fm-radio` | **In progress** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
@@ -51,13 +51,21 @@ twice from that exact baseline at SHA-256
 passed Integrity V3 `20/20`, the legacy-named P10 PictureFlow validator `17/17`,
 guarded writer `7/7`, and execution wrapper `7/7`.
 
-The 2026-08-22 Now Playing Centre-context runtime change advances the Rockbox
-submodule on `main`, so that earlier P11 candidate is superseded and must not be
-flashed as the next test build. P11 is back **In progress** until it incorporates
-the new `main`, rebuilds, repeats its offline validation and records a new exact
-hash. Its physical gate must cover representative Stock-visible, embedded,
-oversized, external and missing/malformed artwork as well as the Centre-context
-regression recorded in `BETA_2_NOW_PLAYING_CONTEXT_AND_BUTTON_MAPPING.md`.
+V3 then failed physically at PictureFlow load stage 5 with `Could not load the
+empty slide`. Preserved internal-cache evidence proved that a stale 92,168-byte
+legacy `emptyslide.pfraw` remained in place while the plugin reset its cache
+version to zero. V3 is rejected and must not be reused.
+
+P11 V4 incorporates current `main` `496810f...`, including the Now Playing
+Centre-context runtime, and repairs stale derived-cache replacement with a
+clean in-memory fallback. Its exact twice-reproduced candidate SHA-256 is
+`188cda9f6be48f3a9ae39ce011bd8d064f7cff1d421986d00f660bc0bd7236bb`.
+Integrity V3 passes `20/20`; P11 focused validation passes `18/18`; guarded
+writer and execution wrapper pass `7/7` each. P11 is **Ready for test**. Its
+physical gate must first prove the failed V3 cache upgrades without the empty
+slide error, then cover representative Stock-visible, embedded, oversized,
+external and missing/malformed artwork plus the Centre-context regression in
+`BETA_2_NOW_PLAYING_CONTEXT_AND_BUTTON_MAPPING.md`.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and

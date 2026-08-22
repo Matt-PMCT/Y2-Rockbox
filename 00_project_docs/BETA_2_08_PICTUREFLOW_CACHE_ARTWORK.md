@@ -1,32 +1,31 @@
 # Beta V2 Item 08 — PictureFlow Artwork Interoperability and Cache Stability
 
-Date: 2026-08-21
+Date: 2026-08-22
 
 Branch: `beta2/08-pictureflow-cache-artwork`
 
-Status: **Ready for physical test — V3 candidate rebuilt deterministically
-from the physically accepted Integrity V3 baseline; broadened artwork
-interoperability is now part of physical acceptance**
+Status: **Ready for physical test — V4 repairs the physically observed stale
+empty-slide upgrade failure and retains current main**
 
 ## Current integration setup
 
-Current priority P11 remains on its dedicated branch and primary worktree. The
-legacy validator and historical entries retain the older P10 label:
+Current priority P11 remains on its dedicated branch and primary worktree:
 
 - branch: `beta2/08-pictureflow-cache-artwork`;
 - worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox`;
 - accepted integration baseline: `main` at
-  `fed352f5a92ae01df98d900242ae5aa2bde1666c`;
+  `496810fb3d1c7392ab2eb10fc85f221ba08fb7f6`;
 - committed V1 implementation: `dac003273860d51d46b45c42f6f6b1e7c4df4c42`;
   and
-- V3 build source: `1dad22b2ebfa27d96e0cfd943931d7b2a2fa5ef8`;
+- V4 build parent: `a811f373e1d98a8145c74f866c733ef3edee0797`;
   and
-- integrated Rockbox submodule: `13c331081adfa3b7034335d884cf64abc4f2b38a`.
+- integrated Rockbox submodule:
+  `1178ac4cae18704ce6698f12ba62f54a3a6ec61d`.
 
-The V1 and V2 packages predate the accepted Integrity V3 baseline and are
-superseded. Their implementation and evidence remain useful, but neither may
-be flashed. The current V3 candidate uses the exact locked Integrity V3 package
-as its firmware input.
+V1 and V2 predate the accepted Integrity V3 baseline. V3 used the correct
+baseline but failed physically on the stale empty-slide cache. Their evidence
+remains useful, but none may be flashed. V4 uses exact Integrity V3 as its
+firmware input and contains current main's Centre-context runtime.
 
 ## Acceptance gate
 
@@ -235,15 +234,65 @@ is not part of the firmware or Git history.
 - The approval-gated execution wrapper passes `7/7`, rejects unapproved paths,
   and confirms no updater, writer, MediaTek USB device, or device access.
 
+## V3 physical failure and V4 repair
+
+V3 flashed successfully and booted to a responsive Rockbox root UI, but the
+first PictureFlow launch stopped at load stage 5 with `Could not load the empty
+slide`. The complete internal cache was preserved before alteration. Its
+`emptyslide.pfraw` was exactly 92,168 bytes: an old 8-byte `192x240` header plus
+pixels, with no cache-v6 `PFR6` magic. The bundled empty-slide BMP was present,
+intact and byte-exact to the build source. This isolates the failure to stale
+PFRAW replacement/persistence, not a missing resource.
+
+V4 now:
+
+- tries the ordinary atomic rename first;
+- if Android/FAT refuses to replace an existing derived-cache target, verifies
+  that exact target, removes only it, and retries the rename;
+- keeps the successfully decoded bundled empty slide in RAM even if cache-file
+  persistence still fails; and
+- records atomic replacement, decode, write and RAM-fallback counters in the
+  bounded PictureFlow diagnostic log.
+
+The exact repeat-built V4 candidate is:
+
+```text
+build-intermediates/beta2-p11-pictureflow-v4-integrity-test.zip
+size: 362408628 bytes
+SHA-256: 188CDA9F6BE48F3A9AE39CE011BD8D064F7CFF1D421986D00F660BC0BD7236BB
+
+Accepted Integrity V3 input SHA-256:
+0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C
+
+System image SHA-256:
+F9A146C81C648E30A5A1D7887C65872BD78443DB5C3E0B3394A8E794DD41F484
+
+Rockbox APK SHA-256:
+4DF76812C1D07B8D28185505D811AF60E2569E0A8F9F73E70BC2311DBCB7145D
+
+Rockbox resource archive SHA-256:
+FE723AF8CC996670B60AF0BE8D4847E6709A0E5DF3D440AAE085EE801A7E219A
+
+PictureFlow plugin SHA-256:
+523ECAAD81D05D6D0F5EDC10427B82D6076B87B88A3E7AC55DC13F15157355E5
+```
+
+Two clean legacy-container builds reproduced the APK, resource archive,
+PictureFlow plugin, sparse/raw system images and complete firmware ZIP exactly.
+Integrity V3 re-passes `20/20`; focused P11 validation passes `18/18`; the
+guarded writer and approval-gated execution wrapper pass `7/7` each. Only
+`system.img` differs from Integrity V3, and no device was accessed while
+building or validating V4.
+
 ## Current handoff
 
 - Priority/original gate: P11 / Gate 08. Historical P10 labels remain only in
-  older artifacts and the validator name.
+  older artifacts.
 - Branch/worktree: `beta2/08-pictureflow-cache-artwork` at
   `/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox`.
 - Accepted firmware input: Integrity V3 SHA-256 `0e800f...f35c`.
-- Runtime implementation: Rockbox submodule commit `13c3310`.
-- Exact physical candidate: P10 V3 SHA-256 `6bdea5...e9aa`.
+- Runtime implementation: Rockbox submodule commit `1178ac4`.
+- Exact physical candidate: P11 V4 SHA-256 `188cda9...36bb`.
 - Physical result: not yet tested.
 - Integration status: **Ready for test**. Do not merge or mark passed until the
   complete focused physical order below succeeds and SD/cache evidence is
@@ -252,8 +301,10 @@ is not part of the firmware or Git history.
 ## Focused physical test order
 
 1. Boot normally to a responsive Rockbox root UI.
-2. Launch PictureFlow from Shortcuts. Allow the first cache-version-6 rebuild to
-   finish; do not interrupt it or remove power.
+2. Launch PictureFlow from Shortcuts with the failed V3 cache still present.
+   Require load stage 5 and the complete cache-version-6 rebuild to finish
+   without `Could not load the empty slide`; do not interrupt it or remove
+   power.
 3. Find albums with known covers, including the album that previously showed
    narrow glitched pixels.
 4. Include representative artwork already visible in Stock: at least one
