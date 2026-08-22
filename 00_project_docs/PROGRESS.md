@@ -2,6 +2,23 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — P12 V3 JNI Failure Proven; V4 Candidate Ready
+
+Status: V3 rejected; deterministic V4 offline-qualified for physical test
+
+- The physical V3 SD session proves the raw monitor opened `mtk-kpd` event0
+  and the private hold signal reached the V3 APK. It then failed at both new
+  JNI calls with `UnsatisfiedLinkError`.
+- Root cause was an APK/system native-library mismatch: Android loaded the old
+  `/system/lib/librockbox.so`, not the updated copy packaged in the APK.
+- V4 installs one identical P12 native library in both locations and verifies
+  both required JNI entry points as dynamic exports after final system-image
+  readback.
+- Two complete builds reproduced the exact 362,426,574-byte package at SHA-256
+  `7dc23578...bb63c`. Only `system.img` differs from accepted P11.
+- Integrated validation passes `12/12`, both focused gates pass `6/6`, and the
+  hash-bound guarded writer passes `7/7` with no device access.
+
 # 2026-08-22 — Integrated P12 Raw-Key V3 Candidate Ready
 
 Status: deterministic candidate offline-qualified; physical matrix required

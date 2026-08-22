@@ -11,7 +11,7 @@ Branch: `beta2/12-volume-long-press-skip`
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P05-volume-long-press-skip`
 
 Status: **P12 V1 and V2 pass awake behavior but fail screen-off holds;
-V3 raw-key repair in progress**
+V3 rejected after physical JNI failure; V4 JNI-complete candidate ready**
 
 ## Baseline and commits
 
@@ -26,6 +26,10 @@ V3 raw-key repair in progress**
   `d1cbc96b13ab7d48942e17dd8b0cedc218b8be8e`
 - V2 superproject implementation and builder commits:
   `f7ecdd5` and `a19708e`
+- V3 Rockbox raw-key implementation and identity:
+  `eb62b6d65edcbffd2e4d07117ab53e265198206d`
+- V4 Rockbox JNI-complete identity:
+  `d2a12ce18bd81a6d321da02d5cf58cd694e5587d`
 
 The focused implementation began on the V99 snapshot and its V1 artifact was
 provisional. The branch now contains accepted P01–P11 through current `main`,
@@ -211,6 +215,50 @@ Additional checks:
   label `toolbox_exec`, and is launched only for the Rockbox route by the
   existing boot-ID-verified root broker. It does not use `EVIOCGRAB`.
 - P12 remains **In progress** until this exact V3 passes the physical matrix.
+
+## P12 V3 physical result and exact failure
+
+- The hash-bound V3 package flashed successfully and reached a responsive
+  Rockbox root UI.
+- The saved option remained `Yes`, playback was active, and awake long-press
+  skipping remained functional.
+- With the screen asleep, short presses still changed volume but long presses
+  did not skip.
+- The post-flash SD session
+  `Y2_V81_DEBUG/20220101-021250-rockbox-route-df70b674-c1b4-43dd-88d3-d483f818816e-117`
+  proves the V3 monitor started, opened `/dev/input/event0` as `mtk-kpd`, and
+  delivered the private hold signal to the V3 APK.
+- The same live log records `UnsatisfiedLinkError` for both new
+  `RockboxFramebuffer` JNI methods. Android loaded the unchanged
+  `/system/lib/librockbox.so`, while V3 had placed the new native binary only
+  inside the APK. The physical input and broker paths therefore worked, but
+  dispatch could not enter native Rockbox.
+- V3 is rejected and cannot merge.
+
+## Current integrated P12 V4 candidate
+
+- Full package:
+  `build-intermediates/beta2-p12-volume-longpress-v4-p11-base-test.zip`
+  (`362426574` bytes), SHA-256
+  `7DC2357807AE212E97F5FA21E17DCCF98A81BD69F5F080C833BA09C876DBB63C`.
+- APK SHA-256:
+  `7C5E2BDCCA9A623C1782DA0268E58434F66981082A58B81BDA7D816053311BD8`.
+- APK and `/system/lib/librockbox.so` native-library SHA-256:
+  `D6948047A0B4278FD6C0EDA057E2004DCB1FC74EE5D00C1229DC927F882B94A0`.
+- Raw-key monitor SHA-256:
+  `7F5F988D03A2655AB0B3C4C0316B5B157686B7568E633A1FC8CBF756A7C3853C`.
+- Only `system.img` differs from accepted P11; all other firmware partitions
+  and the accepted P11 resource archive remain byte-identical.
+- V4 installs the exact APK-native `librockbox.so` into `/system/lib`, with
+  mode `0644` and `system_file` SELinux context. Readback proves byte identity.
+- Both missing JNI methods are verified as dynamic exports in the APK member
+  and final system image. This directly closes the observed V3 failure.
+- Two complete system/package builds reproduced the exact byte count and
+  package SHA-256.
+- Integrated validation passes `12/12`; the awake state-machine and raw-key
+  focused gates pass `6/6` each, and the hash-bound guarded writer passes
+  `7/7` without device access.
+- P12 remains **In progress** until this exact V4 passes the physical matrix.
 
 ## Artifacts and physical evidence
 

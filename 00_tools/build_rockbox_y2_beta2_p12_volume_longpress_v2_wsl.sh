@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 P12_VERSION="${P12_VERSION:-v2}"
-case "$P12_VERSION" in v2|v3) ;; *) echo "Invalid P12 version" >&2; exit 2 ;; esac
+case "$P12_VERSION" in v2|v3|v4) ;; *) echo "Invalid P12 version" >&2; exit 2 ;; esac
 V99_OUT="$ROOT/build-intermediates/rockbox-android-y2-v99-runtime-completion"
 P11_FULL="$ROOT/build-intermediates/rockbox-android-y2-beta2-pictureflow-v8/rockbox-y2-beta2-pictureflow-v8-full.zip"
 OUT="$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-$P12_VERSION"
@@ -17,7 +17,8 @@ bash "$ROOT/00_tools/build_rockbox_y2_v99_runtime_completion_wsl.sh"
 
 case "$OUT" in
     "$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v2"|\
-    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v3") ;;
+    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v3"|\
+    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v4") ;;
     *) echo "Refusing unsafe P12 output path: $OUT" >&2; exit 2 ;;
 esac
 rm -rf "$OUT"
@@ -86,7 +87,7 @@ from pathlib import Path
 
 root, apk_path, full_path = map(Path, sys.argv[1:4])
 version = sys.argv[4]
-version_code = "115" if version == "v2" else "116"
+version_code = {"v2": "115", "v3": "116", "v4": "117"}[version]
 manifest = (root / "11_rockbox_android/rockbox-y1/android/AndroidManifest.xml").read_text()
 marker = (root / "11_rockbox_android/rockbox-y1/android/src/org/rockbox/Y2Marker.java").read_text()
 service = (root / "11_rockbox_android/rockbox-y1/android/src/org/rockbox/RockboxService.java").read_text()
