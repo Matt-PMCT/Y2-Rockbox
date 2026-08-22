@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build P10 PictureFlow V3 from the exact accepted Integrity V3 package."""
+"""Build P11 PictureFlow V4 from the exact accepted Integrity V3 package."""
 
 from __future__ import annotations
 
@@ -17,17 +17,17 @@ WORK = ROOT / "build-intermediates"
 BASE = WORK / "beta2-integrity-v3-test.zip"
 BASE_SHA256 = "0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C"
 BASELINE_LOCK = ROOT / "config/y2-beta2-current-accepted-baseline.json"
-APK_DIR = WORK / "rockbox-android-y2-beta2-pictureflow-v3"
-APK = APK_DIR / "rockbox-y2-beta2-pictureflow-v3.apk"
-FULL = APK_DIR / "rockbox-y2-beta2-pictureflow-v3-full.zip"
-OUT_DIR = WORK / "beta2-p10-pictureflow-v3-system"
-STEM = "beta2-p10-pictureflow-v3-integrity"
+APK_DIR = WORK / "rockbox-android-y2-beta2-pictureflow-v4"
+APK = APK_DIR / "rockbox-y2-beta2-pictureflow-v4.apk"
+FULL = APK_DIR / "rockbox-y2-beta2-pictureflow-v4-full.zip"
+OUT_DIR = WORK / "beta2-p11-pictureflow-v4-system"
+STEM = "beta2-p11-pictureflow-v4-integrity"
 OUT = WORK / f"{STEM}-test.zip"
 OUT_SHA = WORK / f"{STEM}-test.zip.sha256.txt"
 REPORT = WORK / f"{STEM}-build.json"
-ZIP_TIMESTAMP = (2026, 8, 21, 12, 0, 0)
+ZIP_TIMESTAMP = (2026, 8, 22, 2, 0, 0)
 FS_TIMESTAMP = "1787306400"
-ACCEPTED_MAIN = "fed352f5a92ae01df98d900242ae5aa2bde1666c"
+ACCEPTED_MAIN = "496810fb3d1c7392ab2eb10fc85f221ba08fb7f6"
 ACCEPTED_IMPLEMENTATION = "66175e47de63d2ed047629e3ddc92976bb17a1eb"
 ACCEPTED_SUBMODULE = "fc7e0796b52a850b0672b15185dfed9980375c85"
 FIRMWARE_FILES = (
@@ -77,12 +77,12 @@ def deterministic_zip(path: Path, members: dict[str, bytes]) -> None:
             archive.writestr(info, members[name])
     with zipfile.ZipFile(path) as archive:
         if archive.testzip() is not None:
-            raise RuntimeError("P10 PictureFlow V3 package failed CRC")
+            raise RuntimeError("P11 PictureFlow V4 package failed CRC")
 
 
 def build_system(base_sparse: bytes) -> dict[str, object]:
     if OUT_DIR.resolve().parent != WORK.resolve():
-        raise RuntimeError(f"unsafe P10 system output path: {OUT_DIR}")
+        raise RuntimeError(f"unsafe P11 system output path: {OUT_DIR}")
     if OUT_DIR.exists():
         shutil.rmtree(OUT_DIR)
     OUT_DIR.mkdir(parents=True)
@@ -91,8 +91,8 @@ def build_system(base_sparse: bytes) -> dict[str, object]:
     raw = OUT_DIR / "system.raw.img"
     sparse_fill = OUT_DIR / "system.fill.img"
     sparse = OUT_DIR / "system.img"
-    apk_copy = OUT_DIR / "Rockbox.pictureflow-v3.apk"
-    resource_copy = OUT_DIR / "libmisc.pictureflow-v3.so"
+    apk_copy = OUT_DIR / "Rockbox.pictureflow-v4.apk"
+    resource_copy = OUT_DIR / "libmisc.pictureflow-v4.so"
     sparse_base.write_bytes(base_sparse)
     shutil.copyfile(APK, apk_copy)
     resource_copy.write_bytes(FULL.read_bytes())
@@ -137,7 +137,7 @@ def build_system(base_sparse: bytes) -> dict[str, object]:
     if fsck.returncode not in (0, 1) or any(
             token in fsck_text.lower()
             for token in ("unexpected inconsistency", "corrupt", "error")):
-        raise RuntimeError("P10 system filesystem validation failed")
+        raise RuntimeError("P11 system filesystem validation failed")
 
     subprocess.run([img2simg, str(raw), str(sparse_fill)], check=True,
                    text=True, capture_output=True)
@@ -166,12 +166,12 @@ def main() -> None:
     if not BASE.is_file() or sha256(BASE) != BASE_SHA256:
         raise RuntimeError("exact accepted Integrity V3 package is missing or drifted")
     if not APK.is_file() or not FULL.is_file():
-        raise RuntimeError("fresh P10 Android payload is missing")
+        raise RuntimeError("fresh P11 Android payload is missing")
     if git("rev-parse", "main") != ACCEPTED_MAIN:
-        raise RuntimeError("local main advanced; P10 candidate would be stale")
+        raise RuntimeError("local main advanced; P11 candidate would be stale")
     if subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor",
                        "main", "HEAD"]).returncode != 0:
-        raise RuntimeError("latest main is not an ancestor of P10")
+        raise RuntimeError("latest main is not an ancestor of P11")
 
     with zipfile.ZipFile(BASE) as archive:
         if archive.testzip() is not None:
@@ -190,10 +190,10 @@ def main() -> None:
     manifest = {
         "package": f"{STEM}-test",
         "release": "Beta v1.2.0",
-        "priority": "P10",
+        "priority": "P11",
         "original_gate": 8,
         "branch": "beta2/08-pictureflow-cache-artwork",
-        "iteration": "v3-integrity",
+        "iteration": "v4-integrity-empty-slide-recovery",
         "status": "physical-test candidate; not a Beta release",
         "build_parent_commit": git("rev-parse", "HEAD"),
         "accepted_main": ACCEPTED_MAIN,
@@ -207,6 +207,8 @@ def main() -> None:
             "complete visible-window residency and retention while scrolling",
             "full-frame serialization against background buflib eviction",
             "bounded PictureFlow cache diagnostics and corrupt-cache recovery",
+            "safe stale empty-slide replacement with an in-memory fallback",
+            "accepted Now Playing Centre-hold context mapping from current main",
         ],
         "system": {key: (str(value) if isinstance(value, Path) else value)
                    for key, value in system_report.items()},
@@ -217,11 +219,12 @@ def main() -> None:
     }
     members[f"{STEM}-test.json"] = (
         json.dumps(manifest, indent=2) + "\n").encode("utf-8")
-    members["BETA2-P10-PICTUREFLOW-V3-READ-ME-FIRST.txt"] = (
-        "Y2 BETA v1.2.0 P10 - PICTUREFLOW V3 ON INTEGRITY V3\n\n"
+    members["BETA2-P11-PICTUREFLOW-V4-READ-ME-FIRST.txt"] = (
+        "Y2 BETA v1.2.0 P11 - PICTUREFLOW V4 ON INTEGRITY V3\n\n"
         "INTERNAL PHYSICAL-TEST ARTIFACT. THIS IS NOT A BETA RELEASE.\n"
         "Only system.img differs from the physically accepted Integrity V3 "
-        "package. Allow PictureFlow cache version 6 to rebuild, then test "
+        "package. V4 repairs the physically observed stale empty-slide cache "
+        "upgrade failure. Allow PictureFlow cache version 6 to rebuild, then test "
         "slow and fast scrolling, revisit stability, rebuild, reopen and "
         "cold restart.\n"
     ).encode("utf-8")
