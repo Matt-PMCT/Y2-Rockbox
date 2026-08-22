@@ -10,8 +10,8 @@ Branch: `beta2/12-volume-long-press-skip`
 
 Worktree: `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P05-volume-long-press-skip`
 
-Status: **Integrated P12 V1 is deterministically built and offline-qualified;
-ready for the focused physical test**
+Status: **P12 V1 partially passed awake behavior but failed screen-off holds;
+V2 sleep-path repair in progress**
 
 ## Baseline and commits
 
@@ -119,6 +119,24 @@ Additional checks:
   performs no whole-user erase, and writes preloader last.
 - No device was accessed while building or validating this candidate.
 
+## P12 V1 physical result
+
+- Exact V1 flashed successfully with `STEP:DONE` and `PROGRESS:100`.
+- Rockbox reached root after one required pinhole reset of the post-flash power
+  controller state.
+- The option was present under Playback Settings and defaulted to `No`.
+- Disabled short presses and holds changed volume only; the track did not skip.
+- Enabled long-press track skipping worked while Rockbox was awake.
+- With the screen asleep, single presses still changed Android music volume but
+  long presses did not skip. P12 therefore remains **In progress**.
+- Root cause: awake key events enter `RockboxFramebuffer` and the native P12
+  state machine, but screen-off volume repeats are owned by Android AudioService
+  and reach Rockbox only through its existing music-volume broadcast receiver.
+- V2 classifies the screen-off broadcast sequence, requires three bounded
+  same-direction events, restores the pre-hold volume, emits one native
+  Next/Previous action, and suppresses later held repeats. Disabled mode and
+  ordinary short presses retain existing behavior.
+
 ## Artifacts and physical evidence
 
 - Full package:
@@ -168,7 +186,12 @@ hashes, verify during continuous playback:
 6. Alternate short and long presses in both directions, then use other
    playback/navigation keys. Require no stuck, lost, duplicated, or delayed
    input.
-7. Restart Rockbox and confirm the saved option and both modes still behave as
+7. Put the screen to sleep while playback continues. With the option enabled,
+   short Volume Up/Down presses must still change volume, while holding Volume
+   Up emits exactly one Next and holding Volume Down emits exactly one Previous.
+   Continued holding and release must not create extra skips or leave the
+   restored volume changing.
+8. Restart Rockbox and confirm the saved option and both modes still behave as
    selected.
 
 Only that exact integrated-candidate result can advance P12 to **Passed**.

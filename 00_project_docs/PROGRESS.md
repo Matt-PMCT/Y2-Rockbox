@@ -2,6 +2,23 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — P12 V1 Awake Pass, Screen-Off Hold Repair Required
+
+Status: V1 not accepted; V2 implementation in progress
+
+- Exact P12 V1 flashed successfully and reached Rockbox root after clearing the
+  post-flash power-controller state with one pinhole reset.
+- Playback Settings placement/default, disabled short/hold volume behavior, and
+  enabled awake long-press track skipping behaved correctly.
+- Screen-off short presses changed volume, but screen-off holds did not skip.
+  This expands the P12 acceptance matrix and blocks the merge.
+- Source tracing shows the screen-off keys bypass the foreground framebuffer
+  state machine and are handled by Android AudioService. V2 uses Rockbox's
+  existing music-volume broadcast hook to classify a bounded hold, restore the
+  pre-hold volume, dispatch one native skip, and suppress later repeats.
+- The new pure classifier passes `22/22` transitions and its integration gate
+  passes `6/6`; a fresh deterministic image is still required.
+
 # 2026-08-22 — Integrated P12 Volume Long-Press V1 Ready
 
 Status: deterministic candidate offline-qualified; physical matrix required
