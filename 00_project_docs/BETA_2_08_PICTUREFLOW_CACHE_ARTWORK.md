@@ -4,8 +4,8 @@ Date: 2026-08-22
 
 Branch: `beta2/08-pictureflow-cache-artwork`
 
-Status: **Ready for physical test — V6 repairs the empty-slide resource
-contract and prevents uninitialised placeholder pixels**
+Status: **Ready for physical test — V7 keeps the current cover plus three
+covers per side resident and adds the SPYCE missing-art cover**
 
 ## Current integration setup
 
@@ -17,9 +17,9 @@ Current priority P11 remains on its dedicated branch and primary worktree:
   `496810fb3d1c7392ab2eb10fc85f221ba08fb7f6`;
 - committed V1 implementation: `dac003273860d51d46b45c42f6f6b1e7c4df4c42`;
   and
-- V6 build parent: `ba20d49` plus the recorded working-tree implementation;
+- V7 build parent: `b4b5ddd9d66f56278d2cef1cea42ebb1347903df`;
   and
-- integrated Rockbox submodule: `038c179`.
+- integrated Rockbox submodule: `f8348ad4842b7e5c71b5bbc36aa101f87527efd7`.
 
 V1 and V2 predate the accepted Integrity V3 baseline. V3 used the correct
 baseline but failed physically on the stale empty-slide cache. Their evidence
@@ -34,7 +34,7 @@ firmware input and contains current main's Centre-context runtime.
   and back, and after revisiting it repeatedly.
 - Fast scrolling does not expose narrow glitched pixels, stale textures, or an
   ordinary cache-miss placeholder.
-- A genuinely missing or unreadable cover may use the clean `?` artwork, but a
+- A genuinely missing or unreadable cover may use the clean SPYCE artwork, but a
   temporary RAM/disk miss may not be stored as missing art.
 - Rebuild Cache and corrupt-cache recovery complete safely.
 - PictureFlow exits cleanly to Rockbox and remains stable after restart.
@@ -373,6 +373,60 @@ Two post-commit package builds reproduced V6 exactly. Integrity V3 passes
 `20/20`; focused V6 validation passes `19/19`; guarded writer and execution
 wrapper pass `7/7` each. Only `system.img` differs from Integrity V3.
 
+V6 then passed stage 5 and opened the carousel, proving the resource and
+empty-slide recovery. Its plain black missing-art slide was clean, but the main
+cache gate still failed: moving from the first album to approximately the
+fourth evicted the first decoded cover, and scrolling back briefly rendered a
+blank slot before the disk PFRAW reloaded. The derived disk cache was valid;
+the limiting factor was the Android port's historical 512 KiB plugin buffer.
+PictureFlow reserved one quarter for decoding and had only enough remaining RAM
+for a few 192-pixel covers.
+
+V7 implements the physically requested window: the current album and exactly
+three albums to its left and right are protected and loaded before their
+carousel position is presented. The Android plugin buffer is 4 MiB. On the
+Y2's 480x360 Rockbox geometry, seven worst-case 192x240 RGB565 covers require
+645,120 bytes, while the nominal slide allocation is 3,145,728 bytes. This is
+nearly five times the required window and is not dependent on favorable cover
+dimensions. Cache version 8 / `PFR8` refreshes derived data, and diagnostics now
+record the visible radius, complete slide-buffer size, evictions, preload
+failures, render misses, and maximum resident-slide count.
+
+The user-supplied flat red-on-black SPYCE artwork is deterministically resized
+to 192x192 and packaged as the missing-art bitmap. It is used only after the
+database/decoder confirms that an album has no usable cover; it is not a
+loading placeholder for a real cover. Resource marker 28 forces deployment of
+both the V7 plugin and this new bitmap.
+
+The exact repeat-built V7 candidate is:
+
+```text
+build-intermediates/beta2-p11-pictureflow-v7-integrity-test.zip
+size: 362413883 bytes
+SHA-256: F623EDAD471B2014800CCC1FFA4A38F6BFFF281BF6404CB0E81306D08494D1B3
+
+System image SHA-256:
+F23105B760A1796236369A8C4DBE88F15533B7D483CD40703CB76EE3586B7DD7
+
+Rockbox APK SHA-256:
+8583BD93DA6B2E135617583486FD09C5F85DD1C5D5176D554617A68D3950A004
+
+Rockbox resource archive SHA-256:
+F24CD856C1159FE421D0A63DCDE1D15103749552DE63FA79C300A10934834478
+
+PictureFlow plugin SHA-256:
+E93797C2609D36816FEE77F3D22566D322976FCC7E80E1A9D708370C1E2B9CF4
+
+SPYCE missing-art BMP SHA-256:
+C3ADD4C69308370E2DEC3E87326CBE77DFEF2B1C77CB4AE5CC920D31C9D6FE30
+```
+
+Two package builds reproduced V7 exactly. Focused V7 validation passes `20/20`;
+guarded writer and execution wrapper pass `7/7` each. Only `system.img` differs
+from accepted Integrity V3, the extracted filesystem changes only Rockbox APK
+and its mirrored resource archive, and no device was accessed during V7 build
+or validation.
+
 ## Current handoff
 
 - Priority/original gate: P11 / Gate 08. Historical P10 labels remain only in
@@ -380,8 +434,8 @@ wrapper pass `7/7` each. Only `system.img` differs from Integrity V3.
 - Branch/worktree: `beta2/08-pictureflow-cache-artwork` at
   `/Users/bryce/Developer/GitHub/RockBox Y2/y2-rbox`.
 - Accepted firmware input: Integrity V3 SHA-256 `0e800f...f35c`.
-- Runtime implementation: Rockbox submodule commit `038c179`.
-- Exact physical candidate: P11 V6 SHA-256 `c27250cb...a859f`.
+- Runtime implementation: Rockbox submodule commit `f8348ad`.
+- Exact physical candidate: P11 V7 SHA-256 `f623edad...d1b3`.
 - Physical result: not yet tested.
 - Integration status: **Ready for test**. Do not merge or mark passed until the
   complete focused physical order below succeeds and SD/cache evidence is
@@ -392,12 +446,12 @@ wrapper pass `7/7` each. Only `system.img` differs from Integrity V3.
 1. Boot normally to a responsive Rockbox root UI and allow resource extraction
    to complete.
 2. Before launching PictureFlow, connect USB storage and verify internal
-   `.rockbox/y2_resource_version.txt` contains `27` and installed
+   `.rockbox/y2_resource_version.txt` contains `28` and installed
    `.rockbox/rocks/demos/pictureflow.rock` has SHA-256
-   `6792D38BEA367C655155694FC3250B8661E45A69A45F84AB24330B135D2AD496`.
+   `E93797C2609D36816FEE77F3D22566D322976FCC7E80E1A9D708370C1E2B9CF4`.
    Turn USB storage off and return cleanly to Rockbox.
 3. Launch PictureFlow from Shortcuts with the failed V3 cache still present.
-   Require load stage 5 and the complete cache-version-7 rebuild to finish
+   Require load stage 5 and the complete cache-version-8 rebuild to finish
    without `Could not load the empty slide`; do not interrupt it or remove
    power.
 4. Find albums with known covers, including the album that previously showed
@@ -406,8 +460,9 @@ wrapper pass `7/7` each. Only `system.img` differs from Integrity V3.
    supported embedded cover, one oversized cover that requires bounded
    handling, one external `cover.jpg`, and one deliberately missing, malformed,
    or unsupported cover. Record which case each album exercises.
-6. Scroll slowly across at least ten albums. Confirm all visible side covers
-   remain artwork rather than placeholders or blank slots.
+6. Scroll slowly across at least ten albums. Confirm the current cover and the
+   three covers on each available side remain artwork rather than placeholders
+   or blank slots.
 7. Scroll away from a known cover, continue several albums, then scroll back.
    Repeat in both directions. The same cover must already be present immediately.
 8. Scroll quickly forward and backward through a longer range. Stop on several

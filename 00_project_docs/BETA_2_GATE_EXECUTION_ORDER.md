@@ -72,6 +72,16 @@ slide if decoding still fails. Its exact twice-reproduced candidate SHA-256 is
 Integrity V3 passes `20/20`; P11 V6 validation passes `19/19`; guarded writer
 and execution wrapper pass `7/7` each. P11 remains **Ready for test**.
 
+V6 physically passed stage 5 and opened the carousel, but failed cover
+retention: scrolling only a few albums evicted a real decoded cover and exposed
+a black slot while it reloaded from PFRAW. V7 raises the Android plugin buffer
+from 512 KiB to 4 MiB, protects the current cover plus three on each side, uses
+cache version 8 / `PFR8`, and packages the 192x192 SPYCE missing-art cover under
+resource marker 28. Its twice-reproduced candidate SHA-256 is
+`f623edad471b2014800ccc1ffa4a38f6bfff281bf6404cb0e81306d08494d1b3`.
+Focused validation passes `20/20`; guarded writer and execution wrapper pass
+`7/7` each. P11 remains **Ready for test** on V7 only.
+
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and
 offline evidence. Runtime-changing candidates still require ordered integration

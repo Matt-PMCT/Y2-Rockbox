@@ -2,6 +2,28 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — P11 PictureFlow V7 Seven-Cover Window Ready
+
+Status: deterministic focused candidate ready for physical test; not a Beta release
+
+- V6 physically passed stage 5 and opened PictureFlow, but scrolling from the
+  first album to approximately the fourth evicted the first real cover. A black
+  slot appeared while PFRAW reloaded when the user scrolled back.
+- Root cause is RAM residency, not disk-cache corruption: Android reserved only
+  512 KiB for plugins, with one quarter used by the decoder. V7 raises this to
+  4 MiB and protects exactly seven carousel covers—the current album plus three
+  on each side—before presenting the new position.
+- The Y2 worst-case seven-cover window is 645,120 bytes against a nominal
+  3,145,728-byte slide allocation. Cache diagnostics now record the actual
+  buffer, preload failures, render misses, evictions, and resident high-water.
+- Cache version 8 / `PFR8` refreshes derived files. Resource marker 28 deploys
+  the V7 plugin and the new 192x192 flat red-on-black SPYCE missing-art cover;
+  that cover is not used as a loading placeholder for albums with real art.
+- Two complete package builds reproduced the 362,413,883-byte candidate exactly
+  at SHA-256 `f623edad...d1b3`; only `system.img` differs from Integrity V3.
+- Focused V7 validation passes `20/20`; guarded writer and execution wrapper
+  pass `7/7` each. No device was accessed during V7 build or validation.
+
 # 2026-08-22 — P11 PictureFlow V6 Empty-Slide Recovery Ready
 
 Status: deterministic focused candidate ready for physical test; not a Beta release

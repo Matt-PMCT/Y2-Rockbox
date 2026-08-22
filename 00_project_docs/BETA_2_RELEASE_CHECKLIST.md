@@ -348,12 +348,16 @@ test builds, not Beta V2 releases.
      marker 25 still matched. Its repeated stage-5 error is not a valid V4-code
      result, and V4 must not be reused.
    - V5 deployed the exact plugin but failed at stage 5 with a recorded
-     empty-slide decoder failure. V6 is the current physical-test candidate at
-     SHA-256 `C27250CB88A9CA170C9EF1BBB3DF40E53FD92846274C950C28EAC31E53CA859F`.
+     empty-slide decoder failure. V6 repaired stage 5 and opened the carousel,
+     but physically failed cover retention: a real cover was evicted after only
+     a few albums and a black slot appeared until PFRAW reloaded.
+   - V7 is the current physical-test candidate at SHA-256
+     `F623EDAD471B2014800CCC1FFA4A38F6BFFF281BF6404CB0E81306D08494D1B3`.
      It makes both companion bitmaps mandatory, advances the resource marker to
-     27, rejects old cache with `PFR7`, and generates a deterministic blank
-     slide if decoding fails. It reproduced exactly twice and passes Integrity
-     `20/20`, P11 `19/19`, guarded writer `7/7`, and execution wrapper `7/7`.
+     28, rejects old cache with `PFR8`, protects the current cover plus three on
+     each side in a 4 MiB plugin buffer, and uses the 192x192 SPYCE missing-art
+     cover only for genuinely missing art. It reproduced exactly twice and
+     passes P11 `20/20`, guarded writer `7/7`, and execution wrapper `7/7`.
      Physical acceptance remains open.
 
 9. [x] **User data and configuration preservation**
