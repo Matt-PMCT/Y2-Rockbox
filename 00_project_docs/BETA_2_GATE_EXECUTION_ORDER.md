@@ -1,15 +1,15 @@
-# Beta v1.2.0 Gate Priority Table
+# Beta V2 Gate Priority Table
 
-Date: 2026-08-21
+Date: 2026-08-22
 
 Status: **RELEASE BLOCKED**
 
-Fastboot and the simultaneous-volume chord are outside Beta v1.2 scope. They
+Fastboot and the simultaneous-volume chord are outside Beta V2 scope. They
 are not features or test gates and do not block progression. The supported
 installation/recovery lane remains the guarded updater and powered-off pinhole
 procedure.
 
-Original gate numbers remain stable in branch names. `P01`–`P16` define current
+Original gate numbers remain stable in branch names. `P01`–`P17` define current
 integration priority.
 
 | Priority | Gate label | Branch | Status |
@@ -23,33 +23,41 @@ integration priority.
 | P07 | USB first-connect final regression | `beta2/02-usb-first-connect` | **Merged** |
 | P08 | USB storage lifecycle final regression | `beta2/03-usb-storage-lifecycle` | **Merged** |
 | P09 | User data flow and configuration preservation | `beta2/09-user-data-config-preservation` | **Merged** |
-| P10 | PictureFlow artwork and cache | `beta2/08-pictureflow-cache-artwork` | **Ready for test** |
-| P11 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **In progress** |
-| P12 | FM radio | `beta2/14-fm-radio` | **In progress** |
-| P13 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
-| P14 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Not yet started** |
-| P15 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
-| P16 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
+| P10 | Track seeking: hold Previous/Next | `main` (V90–V93 lineage) | **Merged** |
+| P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **In progress** |
+| P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **In progress** |
+| P13 | FM radio | `beta2/14-fm-radio` | **In progress** |
+| P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
+| P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Not yet started** |
+| P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
+| P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
 
 `Merged` records an accepted focused result whose branch work is contained in
 `main`. A final integrated regression may still remain before release.
 `Ready for integration` means branch work exists but integration, rebuild, or
 required physical acceptance remains open.
 `Ready for test` means an exact focused candidate is built and validated but
-still requires its approved physical gate. P14 retains its earlier pass as
+still requires its approved physical gate. P15 retains its earlier pass as
 historical evidence and is intentionally not started as the final release check.
 
 Integrity V3 passed its focused physical gate and is the accepted development
-baseline for P10 onward. Its exact package SHA-256 is
+baseline for P11 onward. Its exact package SHA-256 is
 `0e800fdbc28231dbf3dea3b64580cd3799b03ce290396eb7b8098d21f3e9f35c`;
 implementation commit is `66175e47de63d2ed047629e3ddc92976bb17a1eb`;
 and Rockbox submodule commit is
-`fc7e0796b52a850b0672b15185dfed9980375c85`. P10 integration and rebuild are
-complete: V3 SHA-256 is
-`6bdea5a57e7ad5a598abfffc562fe56eb6b5f30fc85ce406b64e5ed80940e9aa`.
-It passed Integrity V3 `20/20`, focused P10 `17/17`, guarded writer `7/7`, and
-execution wrapper `7/7` offline gates. The old P10 V2 package is superseded and
-must not be flashed. Focused physical PictureFlow acceptance remains open.
+`fc7e0796b52a850b0672b15185dfed9980375c85`. P11's V3 candidate was rebuilt
+twice from that exact baseline at SHA-256
+`6bdea5a57e7ad5a598abfffc562fe56eb6b5f30fc85ce406b64e5ed80940e9aa` and
+passed Integrity V3 `20/20`, the legacy-named P10 PictureFlow validator `17/17`,
+guarded writer `7/7`, and execution wrapper `7/7`.
+
+The 2026-08-22 Now Playing Centre-context runtime change advances the Rockbox
+submodule on `main`, so that earlier P11 candidate is superseded and must not be
+flashed as the next test build. P11 is back **In progress** until it incorporates
+the new `main`, rebuilds, repeats its offline validation and records a new exact
+hash. Its physical gate must cover representative Stock-visible, embedded,
+oversized, external and missing/malformed artwork as well as the Centre-context
+regression recorded in `BETA_2_NOW_PLAYING_CONTEXT_AND_BUTTON_MAPPING.md`.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and
@@ -59,14 +67,15 @@ and exact combined-candidate validation.
 ## Order rationale
 
 - P09 establishes the preservation inventory and comparison flow before more
-  test packages are installed. P16 must repeat the complete preservation proof
+  test packages are installed. P17 must repeat the complete preservation proof
   on the final package.
-- P10–P12 complete the remaining bounded application features, including the
-  still-release-blocking FM gate omitted from the proposed list.
-- P13 intentionally follows the feature work because boot changes cross route,
+- P10 records the already-integrated, physically proven track-seeking feature.
+- P11–P13 complete the remaining bounded application features, including the
+  still-release-blocking FM gate.
+- P14 intentionally follows the feature work because boot changes cross route,
   process, system-image, and presentation boundaries.
-- P14 is the final combined Rockbox/Stock overlay regression after boot work.
-- P15 proves rollback/recovery on the integrated candidate, then P16 performs
+- P15 is the final combined Rockbox/Stock overlay regression after boot work.
+- P16 proves rollback/recovery on the integrated candidate, then P17 performs
   the deterministic full build and collects final release evidence.
 
 ## Test-build baseline rule
@@ -78,9 +87,17 @@ merges that baseline into each active feature branch. Branch agents must verify
 and record both full commit hashes with the candidate. A candidate built before
 `main` advances is superseded until it is rebuilt and revalidated.
 
+The integration owner may retain an exact candidate across a later
+documentation-only `main` advance after auditing the complete changed-file
+list. The exception is valid only when source, scripts, configuration,
+manifests, submodule pointers, firmware inputs, validators, and artifact locks
+are unchanged. The earlier Beta V2 naming/table update after the P11 V3 build
+met that narrow condition. The 2026-08-22 Centre-context keymap change does not;
+it explicitly supersedes the former hash-locked PictureFlow candidate.
+
 The ancestry check is necessary but not sufficient. The current artifact lock
 is `config/y2-beta2-current-accepted-baseline.json`. Until another baseline is
 physically accepted and that lock is intentionally advanced, every candidate
 must use the exact Integrity V3 package as its firmware input and retain its
 submodule fixes. Rebuilding from V99/V88, the P09 package, Integrity V2, or the
-old P10 package is prohibited even if Git ancestry appears correct.
+old PictureFlow package is prohibited even if Git ancestry appears correct.

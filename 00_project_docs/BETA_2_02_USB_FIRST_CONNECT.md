@@ -1,4 +1,4 @@
-# Beta 2 Item 2 — USB First Connect
+# Beta V2 Item 2 — USB First Connect
 
 Status: **FOCUSED PHYSICAL PASS — P12 FINAL INTEGRATED REGRESSION OPEN**
 

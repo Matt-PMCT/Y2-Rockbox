@@ -16,7 +16,7 @@ the two regressions exposed by the V2 combined test:
 - after a Rockbox USB-storage cycle, Android Stock key sounds could become
   audible even though Rockbox framebuffer sound remained disabled.
 
-Fastboot and simultaneous-volume input are explicitly outside Beta v1.2 scope.
+Fastboot and simultaneous-volume input are explicitly outside Beta V2 scope.
 They are not features, safety claims, or physical test steps.
 
 ## V2 evidence and diagnosis
@@ -123,9 +123,10 @@ the next cold boot, both USB volumes completed their lifecycle, and no V3 rapid
 Rockbox failure, blocked relaunch or feedback-isolation failure was found.
 
 The full physical analysis, immutable session digests, superseded-artifact list
-and mandatory P10 integration contract are in
+and historical P10 PictureFlow integration contract are in
 `INTEGRITY_BASELINE_V3_PHYSICAL_PASS_AND_P10_HANDOFF.md`.
 
-Integrity V3 is now the mandatory baseline for P10 and every later Beta v1.2.0
-candidate. P10 is unblocked, but its old package is superseded and must be
-rebuilt from the exact V3 package and submodule lineage.
+Integrity V3 is now the mandatory baseline for current P11 and every later
+Beta V2 candidate. PictureFlow V3 has since been rebuilt from this exact
+package and is ready for focused physical testing at SHA-256
+`6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA`.

@@ -2,6 +2,28 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-22 — P11 PictureFlow V3 Physical Empty-Slide Failure
+
+Status: failed focused physical test; V3 superseded; repair in progress
+
+- Guarded installation of exact V3 SHA-256 `6bdea5a...e9aa` completed with all
+  12 targets, partition-table readback, protected-range suppression, and no
+  unnecessary PRELOADER rewrite.
+- Normal boot reached a responsive Rockbox root UI, but PictureFlow stopped at
+  load stage 5 with `Could not load the empty slide`; Centre returned to
+  Shortcuts. The carousel test could not begin.
+- The complete internal PictureFlow cache was preserved before any alteration.
+  `emptyslide.pfraw` is the stale 92,168-byte legacy file with an 8-byte
+  `192x240` header, not the required cache-v6 `PFR6` header. The plugin config
+  records `cache version: 0`, proving the forced upgrade failed and reset the
+  cache instead of recovering it.
+- The external SD held the music library but not this cache. Exact cache and
+  flash evidence is under
+  `12_build_outputs/beta2-p11-pictureflow-v3-physical-evidence/`.
+- V4 must integrate current `main`, safely replace the stale empty slide and
+  retain an in-memory fallback if derived-cache persistence fails. V3 must not
+  be flashed again.
+
 # 2026-08-21 — P10 PictureFlow V3 Rebuilt from Accepted Integrity V3
 
 Status: Ready for focused physical test; not a Beta release
@@ -67,10 +89,58 @@ Status: In progress; integrated rebuild required before physical testing
 - Next work is to complete the merge, rerun the focused PictureFlow validators,
   audit the integrated delta, rebuild deterministically, and only then present
   an exact hash-locked candidate for physical cache/artwork testing.
+# 2026-08-22 — Now Playing Centre Hold Opens Context Menu
+
+Status: runtime mapping merged into local `main`; physical regression pending
+
+- Retained short-Centre play/pause and mapped a one-second Centre hold to the
+  standard Rockbox Now Playing context menu.
+- Used exact press prerequisites so release after a long press does not also
+  toggle playback. Existing short/long Back/Menu navigation and Previous/Next
+  track seeking are unchanged.
+- Confirmed in source that the context route includes Rockbox's Bookmarks
+  create/list controls. Future lyrics access should use this context/plugin
+  path first; short Centre remains play/pause for Beta V2.
+- Expanded `validate_y2_beta2_now_playing_navigation.py`; all `12/12` checks
+  pass. No device was accessed and no firmware or flash artifact was created.
+- Added `BETA_2_NOW_PLAYING_CONTEXT_AND_BUTTON_MAPPING.md` with the exact
+  mapping and focused physical checklist.
+- Merged parent commit `369006dcd6d000d69dd09f3f7d46538486b551dd`
+  with Rockbox submodule commit
+  `1dc8d4b0ac4e926d7e4536de723b435739b2bbbd` into local `main`.
+- Because this advances Rockbox runtime source, the former P11 candidate
+  `6bdea5a...e9aa` is superseded. P11 must incorporate the new local `main`,
+  rebuild, revalidate and record a new package hash before its next test.
+
+# 2026-08-21 — Beta V2 Naming Standardized and Track Seeking Recorded
+
+Status: Track Seeking merged; remaining priorities relabeled P11–P17
+
+- Standardized human-facing beta names across project Markdown: the released
+  build is Beta V1, the current release is Beta V2, and the next planned beta
+  is Beta V3. Legacy branch, filename, link, and artifact identifiers remain
+  unchanged so existing workflows and hashes stay valid.
+- Added Track Seeking as Beta V2 P10 with status Merged. The implementation is
+  already contained in `main`, and retained V95 evidence records backward and
+  forward seeking plus correct stop-on-release behavior. This closes the
+  feature request raised in the public Beta V1 Reddit discussion.
+- The project owner reconfirmed the integrated behavior on 2026-08-21 by
+  booting the Y2 into Rockbox, playing a database-selected track, and seeking
+  successfully in both directions.
+- Relabeled the remaining work P11–P17 without renaming its established
+  branches. The current table is `BETA_2_GATE_EXECUTION_ORDER.md`; the feature
+  record is `BETA_2_TRACK_SEEKING.md`.
+- Preserved the latest PictureFlow state under its new P11 label: the isolated
+  branch's V3 candidate is Ready for test at SHA-256 `6bdea5a...e9aa`; no
+  physical action or feature-code merge was performed during this docs update.
+- Audited the post-build `main` delta as documentation-only: it changes no
+  source, script, config, manifest, submodule pointer, firmware input,
+  validator, artifact lock, or generated payload. The exact P11 candidate is
+  therefore not superseded merely by recording this naming/status update.
 
 # 2026-08-21 — Integrity Baseline V3 Physically Passed and Locked on Main
 
-Status: accepted development baseline; P10 unblocked for integration and a
+Status: accepted development baseline; PictureFlow (now P11) unblocked for integration and a
 fresh V3-based rebuild
 
 - The project owner completed the exact V3 focused test and reported every
@@ -128,7 +198,7 @@ required before P10
   and `system.img` differ from Integrity V2; all other partitions, accepted USB
   guard, clock writer, broker, native library/resources, keylayouts, filesystem,
   and preservation boundary remain exact.
-- Fastboot and simultaneous-volume input are removed from Beta v1.2 scope and
+- Fastboot and simultaneous-volume input are removed from Beta V2 scope and
   from the active documentation/test plan. They can be reconsidered only after
   the supported boot and recovery paths are substantially more stable.
 - At this offline-build point P10 remained paused pending the narrow physical
@@ -206,7 +276,7 @@ Status: Passed; ready for integration
   iClassic-MOD loaded before MacClassic-Dark was restored cleanly.
 - The observed delayed haptic/animation, interrupted animation, and long black
   boot gap are recorded for P13 and do not change the P09 result.
-- P09 is ready to merge. P16 retains the requirement to repeat the immutable
+- P09 is ready to merge. P17 retains the requirement to repeat the immutable
   preservation boundary around the final release installation.
 
 # 2026-08-21 — P09 Integrated Preservation Candidate Ready for Test
@@ -303,7 +373,7 @@ evidence pass; physical acceptance remains blocked behind P01–P08
   P06 physical acceptance until P01–P05 are accepted/integrated and the exact
   integrated candidate is rebuilt and hash-bound.
 
-# 2026-08-21 — Beta v1.2.0 P06 provisional offline gate passes
+# 2026-08-21 — Beta V2 P06 provisional offline gate passes
 
 - Started the isolated `beta2/13-boot-settings-route-persistence` branch from
   V99 snapshot `0f9e712`; P01–P05 are not integrated, so all P06 results remain
@@ -344,7 +414,7 @@ remains required
   combined-candidate regression.
 - Work record: `BETA_2_11_NOW_PLAYING_NAVIGATION.md`.
 
-# 2026-08-21 - Beta 2 P03 Integrated
+# 2026-08-21 - Beta V2 P03 Integrated
 
 Status: focused branch evidence accepted and merged; final integrated physical
 regression remains open
@@ -359,7 +429,7 @@ regression remains open
 - No device access, package build, or physical step occurred for this status
   update.
 
-# 2026-08-21 - Beta 2 P03 Centre-Wake Contract Audited
+# 2026-08-21 - Beta V2 P03 Centre-Wake Contract Audited
 
 Status: P03 inherited implementation passes a dedicated offline source contract
 
@@ -390,7 +460,7 @@ Status: P03 inherited implementation passes a dedicated offline source contract
 - Four copied V8 SD sessions identify the exact build. Both Stock sessions used
   one successful native Splash start and completed foreground isolation; both
   Rockbox sessions completed hidden-Stock cleanup. All four quiesced without a
-  V7 relaunch loop or route failure. Beta v1.2.0 Bluetooth item 7 is complete.
+  V7 relaunch loop or route failure. Beta V2 Bluetooth item 7 is complete.
 - A fresh-Rockbox-first `0 ms` wheel-vibration regression was independently
   exposed during the reverse-order run. It remains owned by the wheel gate and
   will be repaired from the integrated mainline; no wheel change is folded into
@@ -543,7 +613,7 @@ Status: P03 inherited implementation passes a dedicated offline source contract
   `83C9AFF38D545A84948A549BE5E1040CDBD07726E96E60CD570648F833C174F1`.
   Repeat builds are byte-identical; firmware checks pass `12/12` and guarded-
   writer checks pass `9/9` without device access. Physical testing remains.
-# 2026-08-19 — Beta v1.2.0 Bluetooth V2 physically accepted
+# 2026-08-19 — Beta V2 Bluetooth V2 physically accepted
 
 - The exact guarded V2 image completed with `STEP:DONE`, `PROGRESS:100`,
   verified partition tables, no protected auxiliary reset, and no unnecessary
@@ -561,7 +631,7 @@ Status: P03 inherited implementation passes a dedicated offline source contract
   resolved Settings launches, two A2DP connections, one disconnect and local
   fallback, reconnect refresh, 23 play/pause and 11 next key-down events, and no
   Rockbox crash or ANR.
-- Beta v1.2.0 checklist item 7 is complete. Parked boot-presentation work remains
+- Beta V2 checklist item 7 is complete. Parked boot-presentation work remains
   isolated.
 
 # 2026-08-19 — Bluetooth V2 rebased onto accepted Wheel V3
@@ -581,7 +651,7 @@ Status: P03 inherited implementation passes a dedicated offline source contract
   and the package hash. Focused checks pass `19/19`; guarded-writer checks pass
   `9/9`; offline preflight accessed no device.
 
-# 2026-08-19 — Beta v1.2.0 item 07 Bluetooth V1 candidate
+# 2026-08-19 — Beta V2 item 07 Bluetooth V1 candidate
 
 - Started isolated branch `beta2/07-bluetooth` from the merged, physically
   accepted Wheel V2 baseline. Parked boot-presentation work remains excluded.
@@ -620,7 +690,7 @@ Status: P03 inherited implementation passes a dedicated offline source contract
 - A first-boot upper-right artifact remained for ten seconds but did not recur
   on either later Rockbox cold boot. It is retained as presentation/overlay
   evidence and did not affect haptic acceptance.
-- Beta v1.2.0 checklist item 6 is complete on V3.
+- Beta V2 checklist item 6 is complete on V3.
 
 # 2026-08-19 — Wheel V2 separation reopened; crash-safe V3 ready
 
@@ -642,7 +712,7 @@ Status: P03 inherited implementation passes a dedicated offline source contract
 - Physical acceptance now requires both Stock directions: Stock ON must survive
   Rockbox `0 ms` and forced shutdown; Stock OFF must survive Rockbox non-zero;
   each Rockbox intensity must also remain unchanged by Stock's setting.
-# 2026-08-19 — Beta v1.2.0 item 06 wheel vibration physically accepted
+# 2026-08-19 — Beta V2 item 06 wheel vibration physically accepted
 
 - The V2 guarded flash completed with `STEP:DONE`, `PROGRESS:100`, exact Y2
   CID/geometry and partition-table verification, protected auxiliary resets
@@ -659,7 +729,7 @@ Status: P03 inherited implementation passes a dedicated offline source contract
   and observed `0`. There were no suppression/restoration failures, so Stock's
   silent navigation was not a leaked Rockbox preference.
 - The SD marker recorded explicit wheel requests across the complete bounded
-  `0–220 ms` map, including every physically compared value. Beta v1.2.0
+  `0–220 ms` map, including every physically compared value. Beta V2
   checklist item 6 is complete. The unrelated uncertain shutdown/route event
   remains owned by item 13 rather than this branch.
 
@@ -689,7 +759,7 @@ Status: P03 inherited implementation passes a dedicated offline source contract
   both offline preflights proving no device access. Physical testing remains
   required; this is not a Beta release.
 
-# 2026-08-19 — Beta v1.2.0 item 06 wheel-vibration V1 candidate
+# 2026-08-19 — Beta V2 item 06 wheel-vibration V1 candidate
 
 - Started isolated branch `beta2/06-wheel-vibration-intensity` from the merged,
   physically accepted Time/Date V2 baseline.
@@ -712,7 +782,7 @@ Status: P03 inherited implementation passes a dedicated offline source contract
   both preflights proving no device access. Physical testing remains required;
   this is not a Beta release.
 
-# 2026-08-19 — Beta v1.2.0 item 05 time/date physically accepted
+# 2026-08-19 — Beta V2 item 05 time/date physically accepted
 
 - The exact Time/Date V2 guarded flash completed with `STEP:DONE`,
   `PROGRESS:100`, exact Y2 CID/geometry verification, MBR/EBR readback, no
@@ -727,12 +797,12 @@ Status: P03 inherited implementation passes a dedicated offline source contract
   Wednesday label for 19 August 2026. January 2022 did not return.
 - `System → Restart Rockbox` did not respond to Centre. The stronger full cold
   reboot still proved persistence across complete process recreation; the
-  separate menu action repair is deferred to Beta v1.3.0.
-- Beta v1.2.0 checklist item 5 is complete. The branch is ready to merge into
+  separate menu action repair is deferred to Beta V3.
+- Beta V2 checklist item 5 is complete. The branch is ready to merge into
   the integration baseline; the next unresolved release gate is item 6, wheel
   vibration intensity.
 
-# 2026-08-18 — Beta v1.2.0 item 05 time/date V2 ready for physical test
+# 2026-08-18 — Beta V2 item 05 time/date V2 ready for physical test
 
 - V1 physically displayed `Time and date saved`, proving that the complete
   editor/JNI/broker/RTC path returned success, but Rockbox remained frozen on
@@ -758,7 +828,7 @@ Status: P03 inherited implementation passes a dedicated offline source contract
   guarded writer/launcher validation passes `9/9` with no device access. Item
   5 remains pending physical save, UI continuation, and persistence testing.
 
-# 2026-08-18 — Beta v1.2.0 item 05 time/date V1 ready for physical test
+# 2026-08-18 — Beta V2 item 05 time/date V1 ready for physical test
 
 - Started `beta2/05-time-date-persistence` from accepted `main` commit
   `3c9d53a`, with the boot-feedback branch kept parked and out of scope.
@@ -849,7 +919,7 @@ Status: v2 rejected; v3 locked candidate ready for guarded physical test
 
 - The exact V2 guarded flash completed at 100 percent. No-button boot reached
   Rockbox, but took approximately 64 seconds. The project owner restored boot
-  duration/presentation to the Beta v1.2.0 release gate: target under ten
+  duration/presentation to the Beta V2 release gate: target under ten
   seconds, hard maximum fifteen seconds.
 - Rockbox USB export passed through both Mac mounts and safe ejection, but
   device-side disable remained on `Rockbox Restoring storage...`; cable removal
@@ -880,25 +950,25 @@ Status: v2 rejected; v3 locked candidate ready for guarded physical test
   preflight without device access. The next authority boundary is the exact
   `FLASH OVERLAY V3` confirmation; no V3 device action has occurred.
 
-# 2026-08-14 - Beta v1.3.0 Gate Feature List Established
+# 2026-08-14 - Beta V3 Gate Feature List Established
 
-Status: planned; blocked on completion of Beta v1.2.0
+Status: planned; blocked on completion of Beta V2
 
 - Formalized the version naming: the existing second-beta checklist is public
-  Beta `v1.2.0`; the following public beta is `v1.3.0`.
+  `Beta V2`; the following public beta is `Beta V3`.
 - Compared every actionable item from the public-beta Reddit feedback thread
-  against the v1.2.0 gate instead of copying the whole thread into the next
+  against the Beta V2 gate instead of copying the whole thread into the next
   release.
 - Bluetooth, baseline PictureFlow stability, data preservation, rollback, and
-  Mac regression remain owned by v1.2.0.
+  Mac regression remain owned by Beta V2.
 - Created `BETA_V1_3_0_GATE_FEATURE_LIST.md` for the uncovered EQ, lyrics,
   360p-theme diagnostics, expanded album-art handling, library navigation,
   update-safe installer, upstream-plan, and community-theme work, plus the
-  power-lock, Wi-Fi, and boot-polish features already deferred from v1.2.0.
-- V1.3.0 cannot begin by inheriting an incomplete v1.2.0 gate and cannot ship
-  unless the accepted v1.2.0 behavior passes its complete regression suite.
+  power-lock, Wi-Fi, and boot-polish features already deferred from Beta V2.
+- Beta V3 cannot begin by inheriting an incomplete Beta V2 gate and cannot ship
+  unless the accepted Beta V2 behavior passes its complete regression suite.
 
-# 2026-08-14 - Beta 2 Item 4 Overlay-Suppression v1 Physical Failure
+# 2026-08-14 - Beta V2 Item 4 Overlay-Suppression v1 Physical Failure
 
 Status: v1 rejected; v2 focused candidate and guarded launcher ready offline
 
@@ -924,7 +994,7 @@ Status: v1 rejected; v2 focused candidate and guarded launcher ready offline
   execution wrapper, and launcher pass 9/9 with 12 exact writes, PRELOADER
   last, no whole-user erase, no auxiliary resets, and no device access.
 
-# 2026-08-14 - Beta 2 Item 4 Overlay-Suppression v1 Ready
+# 2026-08-14 - Beta V2 Item 4 Overlay-Suppression v1 Ready
 
 Status: focused candidate and guarded writer pass offline; no device accessed
 
@@ -954,7 +1024,7 @@ Status: focused candidate and guarded writer pass offline; no device accessed
 - Physical acceptance must prove a clean Rockbox USB return without top-edge
   artifacts and then prove Stock media scanning still works normally.
 
-# 2026-08-14 - Beta 2 USB Storage Lifecycle Physical Pass
+# 2026-08-14 - Beta V2 USB Storage Lifecycle Physical Pass
 
 Status: checklist item 3 complete; branch paused
 
@@ -980,7 +1050,7 @@ Status: checklist item 3 complete; branch paused
 - No source or firmware change was required to pass item 3. Item 4, suppression
   of unwanted Stock overlays on Rockbox, is next.
 
-# 2026-08-14 - Beta 2 USB First-Connect Physical Pass
+# 2026-08-14 - Beta V2 USB First-Connect Physical Pass
 
 Status: checklist item 2 complete; branch paused
 
@@ -991,7 +1061,7 @@ Status: checklist item 2 complete; branch paused
   and actionable. Unplugging without enabling storage returned Rockbox to the
   foreground after about 1.5 seconds.
 - After a cold Volume-Up boot, Stock reached its root UI. The boot still showed
-  a long black animation-to-Stock gap, which remains deferred Beta 3 boot
+  a long black animation-to-Stock gap, which remains deferred Beta V3 boot
   presentation work.
 - From the Stock root UI, the USB Storage screen appeared on the first cable
   insertion after about four seconds. `Turn on USB storage` was blue and ready
@@ -1002,16 +1072,16 @@ Status: checklist item 2 complete; branch paused
 
 # 2026-08-14 - Boot Feedback v6 Functional Pass; Branch Paused
 
-Status: Beta 2 item 1 function accepted; remaining presentation polish deferred
+Status: Beta V2 item 1 function accepted; remaining presentation polish deferred
 
 - The hash-pinned v6 guarded flash completed all 12 targets with
   `STEP:DONE`, `PROGRESS:100`, and verified MBR/EBR partition tables.
 - Physical no-button boot retained the known static first image, followed by a
   long bright animation and then a dim animation, but Rockbox successfully
   reached its root UI. The v5 launch regression is resolved.
-- Project-owner disposition: accept this as the Beta 2 functional pass, pause
+- Project-owner disposition: accept this as the Beta V2 functional pass, pause
   `beta2/01-boot-feedback-presentation`, and defer immediate-motion, duration,
-  and brightness polish to Beta 3.
+  and brightness polish to Beta V3.
 - The next active blocker is item 2, first-connection USB Storage UI, on its
   dedicated `beta2/02-usb-first-connect` branch. Existing evidence says
   Rockbox passed first insertion while Stock required an unplug/reconnect.
@@ -1045,7 +1115,7 @@ Status: v5 physical fail; v6 candidate 7/7 and guarded writer 9/9 offline pass
   The early static frame and dimming remain open; v6 tests functional boot
   recovery before further aesthetic changes.
 
-# 2026-08-13 - Beta 2 Boot Feedback v5 Ready for Focused Physical Test
+# 2026-08-13 - Beta V2 Boot Feedback v5 Ready for Focused Physical Test
 
 Status: candidate 9/9 and guarded writer 9/9 offline pass; no device accessed
 
@@ -1083,7 +1153,7 @@ Status: candidate 9/9 and guarded writer 9/9 offline pass; no device accessed
   `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V5 Guarded Flash.command` and
   requires `FLASH BOOT V5` before any physical write.
 
-# 2026-08-13 - Beta 2 Boot Feedback v4 Physical Result and v5 Root Cause
+# 2026-08-13 - Beta V2 Boot Feedback v4 Physical Result and v5 Root Cause
 
 Status: v4 final handoff improved; issue remains open; v5 binary safety gate in progress
 
@@ -1119,7 +1189,7 @@ Status: v4 final handoff improved; issue remains open; v5 binary safety gate in 
   state/boot arguments and cross-check the kernel copy path; no address may be
   guessed.
 
-# 2026-08-13 - Beta 2 Boot Feedback v4 Ready for Focused Physical Test
+# 2026-08-13 - Beta V2 Boot Feedback v4 Ready for Focused Physical Test
 
 Status: candidate 11/11 and guarded writer 9/9 offline pass; no device accessed
 
@@ -1154,7 +1224,7 @@ Status: candidate 11/11 and guarded writer 9/9 offline pass; no device accessed
   `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V4 Guarded Flash.command` and
   requires `FLASH BOOT V4` before any physical write.
 
-# 2026-08-13 - Beta 2 Boot Feedback v3 Physical Result
+# 2026-08-13 - Beta V2 Boot Feedback v3 Physical Result
 
 Status: single Rockbox owner passed; complete boot presentation failed
 
@@ -1180,7 +1250,7 @@ Status: single Rockbox owner passed; complete boot presentation failed
 - v4 must retain native animation ownership until Rockbox root readiness and
   make a direct fixed-brightness handoff. Issue 01 remains open.
 
-# 2026-08-13 - Beta 2 Boot Feedback v3 Ready for Focused Physical Test
+# 2026-08-13 - Beta V2 Boot Feedback v3 Ready for Focused Physical Test
 
 Status: candidate 9/9 and guarded writer 9/9 offline pass; no device accessed
 
@@ -1213,7 +1283,7 @@ Status: candidate 9/9 and guarded writer 9/9 offline pass; no device accessed
   `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V3 Guarded Flash.command` and
   requires `FLASH BOOT V3` before any physical write.
 
-# 2026-08-13 - Beta 2 Boot Feedback v2 Physical Result
+# 2026-08-13 - Beta V2 Boot Feedback v2 Physical Result
 
 Status: immediate feedback passed; continuous boot presentation failed
 
@@ -1237,7 +1307,7 @@ Status: immediate feedback passed; continuous boot presentation failed
   relaunch at 68.31 s while the stock boot-animation surface is still active.
   This overlapping ownership explains the observed dim/glitch/restart.
 
-# 2026-08-13 - Beta 2 Boot Feedback v2 Ready for Focused Physical Test
+# 2026-08-13 - Beta V2 Boot Feedback v2 Ready for Focused Physical Test
 
 Status: 29/29 independent offline checks pass; no device write performed
 
@@ -1265,13 +1335,13 @@ Status: 29/29 independent offline checks pass; no device write performed
   is `../y2-rbox-toolchains/Launch Y2 Beta2 Boot V2 Guarded Flash.command`.
 - Issue 01 remains open. Physical testing must verify coordinated feedback and
   measure any static first-frame interval during the LK-to-Android handoff.
-# 2026-08-13 - Beta 2 Authoritative Checklist Established
+# 2026-08-13 - Beta V2 Authoritative Checklist Established
 
-Status: Beta 2 release blocked pending completion of every non-deferred gate
+Status: Beta V2 release blocked pending completion of every non-deferred gate
 
 - `BETA_2_RELEASE_CHECKLIST.md` is now the authoritative work and release gate.
 - Unresolved work is separated from the three explicitly deferred features.
-- Beta 2 must not be shipped, published, tagged, or called complete while any
+- Beta V2 must not be shipped, published, tagged, or called complete while any
   release-blocking checkbox remains open.
 - Development proceeds one checklist issue at a time using focused diagnosis,
   implementation, offline validation, and physical acceptance evidence.

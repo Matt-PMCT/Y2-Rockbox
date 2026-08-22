@@ -7,9 +7,9 @@ Date: 2026-07-14
 > `mac_support/Y2_CROSS_PLATFORM_DEVELOPMENT_ROADMAP_20260804.md` for the V88/V93
 > cross-platform release path.
 
-## 2026-07-29 Beta v0.1.0 Addendum
+## 2026-07-29 Beta V1 Addendum
 
-The project prepared an explicitly labelled Beta v0.1.0 from the physically
+The project prepared an explicitly labelled Beta V1 from the physically
 tested V88 full package. V88 passed saved boot-route readback, playback,
 controls, sleep/wake, theme persistence, internal and microSD playback, USB
 storage/return, power off, and official-stock rollback.
@@ -20,7 +20,7 @@ firmware.
 
 The local beta asset folder contained:
 
-- the byte-identical V88 firmware under a Beta v0.1.0 release filename;
+- the byte-identical V88 firmware under a Beta V1 release filename;
 - InnioasisUpdater 1.1.2, as directed by the project owner;
 - an illustrated flashing, operation, USB, and theme-install guide;
 - a plain-text quick start;

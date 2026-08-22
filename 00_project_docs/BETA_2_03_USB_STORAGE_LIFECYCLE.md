@@ -1,4 +1,4 @@
-# Beta 2 Item 3 — USB Storage Lifecycle
+# Beta V2 Item 3 — USB Storage Lifecycle
 
 Status: **PHYSICAL PASS — MERGED AND RETAINED IN INTEGRITY V3**
 

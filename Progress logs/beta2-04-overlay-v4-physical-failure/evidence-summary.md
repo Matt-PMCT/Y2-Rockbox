@@ -1,4 +1,4 @@
-# Beta 2 Item 4 Overlay V4 Physical Failure
+# Beta V2 Item 4 Overlay V4 Physical Failure
 
 Date: 2026-08-14
 

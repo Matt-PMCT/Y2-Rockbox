@@ -1,4 +1,4 @@
-# Beta 2 Item 06 — Wheel Vibration Intensity
+# Beta V2 Item 06 — Wheel Vibration Intensity
 
 Date: 2026-08-19
 

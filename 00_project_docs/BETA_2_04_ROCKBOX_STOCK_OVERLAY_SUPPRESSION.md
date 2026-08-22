@@ -1,4 +1,4 @@
-# Beta 2 Item 4 — Rockbox Stock-Overlay Suppression
+# Beta V2 Item 4 — Rockbox Stock-Overlay Suppression
 
 Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS; RETAINED IN INTEGRITY V3**
 
@@ -12,7 +12,7 @@ though root selected Rockbox. Integrity V3 binds the mapped handoff to the
 exact current boot and accepts success only after the real Rockbox activity is
 foreground. The project owner then observed no artifact, black stranding or
 sleep-timeout failure on that route, and USB return also remained visually
-clean. V3 is the accepted P10-onward baseline.
+clean. V3 is the accepted P11-onward baseline.
 
 ## Observed baseline
 
@@ -106,7 +106,7 @@ media-scan/storage behavior.
 ## V2 physical failure
 
 - Guarded flash and no-button boot completed, but Rockbox required about
-  64 seconds to reach its root UI. That duration is now a separate Beta v1.2.0
+  64 seconds to reach its root UI. That duration is now a separate Beta V2
   release gate with a sub-10-second target and 15-second maximum.
 - USB Storage appeared in about three seconds, enabled normally, and mounted
   both internal storage and `SD_CARD` on macOS. Both were safely ejected.
@@ -468,5 +468,5 @@ five-second wait, reconnecting must open USB Storage exactly once.
 Preserved evidence:
 `Progress logs/beta2-04-overlay-v7-physical-pass/evidence-summary.md`.
 
-Beta v1.2.0 checklist item 4 is accepted. Further boot-duration work belongs
+Beta V2 checklist item 4 is accepted. Further boot-duration work belongs
 to checklist item 1, not this completed branch.

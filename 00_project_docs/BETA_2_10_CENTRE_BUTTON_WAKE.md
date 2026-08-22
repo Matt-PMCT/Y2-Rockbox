@@ -1,4 +1,4 @@
-# Beta v1.2.0 P02 / Original Gate 10: Centre-Button Screen Wake
+# Beta V2 P02 / Original Gate 10: Centre-Button Screen Wake
 
 Date: 2026-08-21
 
