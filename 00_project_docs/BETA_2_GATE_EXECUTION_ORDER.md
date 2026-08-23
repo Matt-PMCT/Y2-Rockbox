@@ -1,6 +1,6 @@
 # Beta V2 Gate Priority Table
 
-Date: 2026-08-22
+Date: 2026-08-24
 
 Status: **RELEASE BLOCKED**
 
@@ -25,7 +25,7 @@ integration priority.
 | P09 | User data flow and configuration preservation | `beta2/09-user-data-config-preservation` | **Merged** |
 | P10 | Track seeking: hold Previous/Next | `main` (V90–V93 lineage) | **Merged** |
 | P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **Merged** |
-| P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Passed — merge authorized** |
+| P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Merged** |
 | P13 | FM radio | `beta2/14-fm-radio` | **In progress** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
 | P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Not yet started** |
@@ -102,6 +102,11 @@ remained plain black. The project owner accepted P11 for Beta 2 on the proven
 functional carousel and explicitly deferred both the branded SPYCE missing-art
 slide and faster adjacent-cover loading to Beta 3. P11 is **Passed and merged**;
 those two deferred polish items must not reopen the Beta 2 gate.
+
+P12 V5 physically passed enabled and disabled short/held Volume behavior in
+both awake and sleeping states, option persistence, and Stock route isolation.
+It is merged into local `main` at `7feefb77eaa6b78d4f5ee75309c763b3e1ad3bfc`.
+Screen-off Play/Pause is separate deferred Beta V3 work and does not reopen P12.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and
