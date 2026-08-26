@@ -1,6 +1,6 @@
 # Beta V2 Gate Priority Table
 
-Date: 2026-08-24
+Date: 2026-08-26
 
 Status: **RELEASE BLOCKED**
 
@@ -26,7 +26,7 @@ integration priority.
 | P10 | Track seeking: hold Previous/Next | `main` (V90–V93 lineage) | **Merged** |
 | P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **Merged** |
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Merged** |
-| P13 | FM radio | `beta2/14-fm-radio` | **In progress** |
+| P13 | FM radio | `beta2/14-fm-radio` | **Ready for test** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
 | P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Not yet started** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
@@ -107,6 +107,13 @@ P12 V5 physically passed enabled and disabled short/held Volume behavior in
 both awake and sleeping states, option persistence, and Stock route isolation.
 It is merged into local `main` at `7feefb77eaa6b78d4f5ee75309c763b3e1ad3bfc`.
 Screen-off Play/Pause is separate deferred Beta V3 work and does not reopen P12.
+
+P13 FM V14 is the current focused physical-test candidate. It is built from the
+accepted P12 baseline, changes only `boot.img` and `system.img`, and is locked at
+SHA-256 `dcd1dcbe7508a8ee4c848adeaa56a31d319bc161f03f7886f990ba26694c7aab`.
+Focused validation passes `11/11` and its hash-bound guarded writer passes
+`7/7`. V14 has not yet received physical acceptance, so P13 is **Ready for
+test**, not passed or eligible for merge.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and
