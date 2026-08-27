@@ -24,6 +24,30 @@ The latest project-owner criteria supersede the earlier 10/15-second target:
 - no-button reaches Rockbox, Volume Up reaches Stock, and Volume Down reaches
   Boot Settings without regressing the accepted route map.
 
+## Final P14 release goals
+
+The 2026-08-27 project-owner decision adds an explicit Rockbox title handoff.
+P14 may pass only when one exact integrated build proves all of the following:
+
+1. A no-button cold boot reaches a visible, responsive Rockbox root in under
+   30.000 seconds from Power.
+2. After the first visible SPYCE frame, no panel-lit black frame appears at any
+   point in the boot sequence.
+3. A stable initial SPYCE logo is permitted. Once SPYCE motion begins, it stays
+   bright and continuous until the Rockbox title framebuffer is ready.
+4. The visible no-button order is exactly `SPYCE animation -> Rockbox title ->
+   Rockbox root`. The title must be clearly visible rather than a torn or
+   single-frame flash.
+5. The animation stops only after a complete Rockbox title frame has been
+   posted. The root menu then replaces the title naturally; neither transition
+   may expose Android, black, a dim logo, or an upper-right artifact.
+6. Exactly two startup haptics remain: first visible life and responsive
+   selected-UI readiness. Showing the Rockbox title must not add a haptic.
+7. Presentation remains fail-open and cannot prevent launch, input,
+   sleep/wake, or recovery if a title/readiness signal is lost.
+8. No-button Rockbox, Volume-Up Stock, and Volume-Down Boot Settings retain
+   their accepted route semantics and clean selected-UI handoffs.
+
 ## Post-P12 physical baseline — 2026-08-27
 
 The clean P14 branch was physically baselined before any new implementation.
@@ -59,6 +83,60 @@ black. No intermediate Rockbox title screen is visible in the recording; the
 handoff is directly from black to the root menu. The video proves root
 presentation, but it does not contain enough post-root interaction to time
 input responsiveness independently.
+
+## Post-P12 code findings and selected repair
+
+Static inspection of the exact P12 V5 payload and accepted P12 source explains
+the measured baseline:
+
+- `/system/bin/bootanimation` still watches Android's generic
+  `service.bootanim.exit` property. The baseline animation therefore ends at
+  66.013 seconds even though Rockbox does not appear until 72.143 seconds. That
+  early generic exit is the direct cause of the 6.130-second black handoff.
+- `apps/main.c::show_logo_boot()` explicitly returns without drawing on
+  Android. The normal Rockbox title is therefore suppressed by design, so the
+  requested title cannot appear in the accepted P12 image.
+- `sbin/y2v36route.sh` performs package-wide `dumpsys`, component mutations,
+  writable-storage probing, synchronous `am start -W`, repeated evidence
+  copying, and `sync` on the cold-boot path. The exact baseline does not submit
+  the authenticated HOME route until those gates finish.
+- The packaged animation contains 117 frames but only 39 unique frames: three
+  byte-identical copies of one motion cycle. Android 4.4 decodes and uploads
+  all 117 frames on its first pass, repeating two thirds of the texture work.
+- Historical V13 and V17 evidence proves the Y2 can reach responsive Rockbox in
+  24–26 seconds when launch enters through the authenticated Rockbox HOME
+  router without the inherited diagnostic and component-policy critical path.
+
+The final branch will implement a fresh post-P12 handoff rather than merge an
+old boot package:
+
+1. Start from the exact accepted P12 V5 package and current `main`; retain all
+   P01–P12 runtime work.
+2. Keep the proven LK first-frame/first-haptic behavior. Do not reintroduce the
+   rejected LK or early-Linux animation workers.
+3. Reduce the Android animation archive to its one byte-identical 39-frame
+   cycle, preserving the exact displayed motion while eliminating 78 redundant
+   first-pass decodes/uploads.
+4. Change the native boot-animation exit owner from Android's generic boot
+   completion to a dedicated, bounded `y2.bootanim.titlegate` property.
+5. Restore Rockbox's native Android title draw. After its complete framebuffer
+   has been posted, publish a boot-ID-bound title-ready signal. The root-owned
+   presentation guard validates that signal, opens the title gate, and exposes
+   the already-present title without a black interval.
+6. Keep root readiness separate from title readiness. Root readiness emits the
+   second/final haptic and the root menu naturally replaces the title; it no
+   longer decides whether the boot-animation surface disappears.
+7. Move Rockbox cold launch onto the previously proven authenticated HOME path
+   as soon as native Package/Activity services are ready. Defer diagnostic
+   export, Stock component policy, expensive Java clients, and storage evidence
+   collection until after foreground dispatch.
+8. Retain a bounded route reassert and a presentation-only fail-open. Neither
+   the animation gate nor missing diagnostics may block Rockbox launch.
+
+This separates the two deadlines cleanly: the authenticated route is
+responsible for achieving the under-30-second functional root, while the
+title-ready gate is responsible only for the clean animation-to-title visual
+handoff.
 
 V17 is the most useful historical control: it reached responsive Rockbox in 26
 seconds with an 11-second stable logo and then smooth motion, but showed a
