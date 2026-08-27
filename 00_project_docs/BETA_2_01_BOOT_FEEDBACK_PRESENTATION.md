@@ -24,6 +24,42 @@ The latest project-owner criteria supersede the earlier 10/15-second target:
 - no-button reaches Rockbox, Volume Up reaches Stock, and Volume Down reaches
   Boot Settings without regressing the accepted route map.
 
+## Post-P12 physical baseline — 2026-08-27
+
+The clean P14 branch was physically baselined before any new implementation.
+The device was flashed with the exact accepted P12 V5 package:
+
+- package: `beta2-p12-volume-longpress-v5-p11-base-test.zip`;
+- SHA-256: `1127A6E7B9009EC31B37C080F914B5E433848CC7A579B926D7E4CB16AE1BC491`;
+- source video: `/Users/bryce/Downloads/IMG_3116.MOV`;
+- video SHA-256: `34F98F5C4BD4A5615BDE2566A13D0FEBFDBE4A0D1AE1B32F7AB76EC715525991`;
+- video duration: 74.853 seconds.
+
+Frame-by-frame analysis produced this timeline. Absolute timestamps are from
+the first video frame because the exact electrical power-on instant is not
+visible precisely enough to use as frame zero.
+
+| Event | Video timestamp | Duration to next event |
+|---|---:|---:|
+| Recording begins; panel is off | 0.000 s | 2.75 s to probable first haptic |
+| Probable first haptic in the audio waveform | approximately 2.75 s | 1.75 s to visible feedback |
+| Backlight/first faint SPYCE frame | 4.503 s | 0.042 s to full logo |
+| Full-bright static SPYCE logo | 4.545 s | 7.882 s static |
+| SPYCE animation begins | 12.427 s | 53.586 s animated presentation |
+| Animation disappears; black handoff begins | 66.013 s | 6.130 s black |
+| Probable destination haptic in the audio waveform | approximately 72.08 s | approximately 0.06 s to root |
+| Rockbox root first appears | 72.143 s | — |
+
+The accepted-feature baseline therefore takes approximately 72.14 seconds
+from the start of the recording to visible Rockbox root, or 67.64 seconds from
+first visible feedback to root. It has three clear P14 presentation failures:
+the first visible response is late, the initial logo remains static for nearly
+eight seconds, and the animation hands off through more than six seconds of
+black. No intermediate Rockbox title screen is visible in the recording; the
+handoff is directly from black to the root menu. The video proves root
+presentation, but it does not contain enough post-root interaction to time
+input responsiveness independently.
+
 V17 is the most useful historical control: it reached responsive Rockbox in 26
 seconds with an 11-second stable logo and then smooth motion, but showed a
 roughly three-second animation glitch before handoff. V18's cycle-deduplication
