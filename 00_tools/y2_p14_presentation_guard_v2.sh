@@ -8,6 +8,10 @@ TITLE_PROPERTY="y2.bootanim.titlegate"
 TITLE_URI="content://org.rockbox.y2.bootroutes/title_ready"
 CONTENT="/system/bin/content"
 TOOLBOX="/system/bin/toolbox"
+ROCKBOX_PACKAGE="org.rockbox"
+ROCKBOX_ROUTE_RECEIVER="org.rockbox/org.rockbox.Y2FirmwareRouteReceiver"
+ROCKBOX_STORAGE_RECEIVER="org.rockbox/org.rockbox.Y2StorageReceiver"
+ROCKBOX_MEDIA_RECEIVER="org.rockbox/org.rockbox.Helper.MediaButtonReceiver\$MediaReceiver"
 
 is_mounted() {
     WANTED="$1"
@@ -64,7 +68,21 @@ while [ "$(getprop "$ROUTE_PROPERTY" 2>/dev/null)" = "$PHYSICAL_ROUTE" ]; do
     fi
 
     if [ -n "$RELEASE" ]; then
+        if [ "$RELEASE" = "stock-foreground" ]; then
+            # Preserve the accepted Stock isolation contract only after Stock
+            # owns the foreground; doing this earlier breaks its first-run and
+            # media-scan path.
+            pm disable "$ROCKBOX_ROUTE_RECEIVER" >> "$LOG" 2>&1
+            pm disable "$ROCKBOX_STORAGE_RECEIVER" >> "$LOG" 2>&1
+            pm disable "$ROCKBOX_MEDIA_RECEIVER" >> "$LOG" 2>&1
+            am force-stop "$ROCKBOX_PACKAGE" >> "$LOG" 2>&1
+            echo "event=stock-rockbox-isolation-complete uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
+        fi
         setprop "$TITLE_PROPERTY" 1
+        if { [ "$ROUTE" = "stock" ] || [ "$ROUTE" = "settings" ]; } && \
+           [ -w /sys/class/timed_output/vibrator/enable ]; then
+            echo 65 > /sys/class/timed_output/vibrator/enable
+        fi
         echo "event=presentation-release route=$ROUTE reason=$RELEASE cycle=$CYCLE uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
         chmod 0644 "$LOG"
         export_log
