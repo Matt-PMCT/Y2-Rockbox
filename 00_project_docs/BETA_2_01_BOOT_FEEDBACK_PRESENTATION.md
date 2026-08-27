@@ -2,6 +2,43 @@
 
 Active branch: `beta2/01-boot-feedback-presentation-final`
 
+## 2026-08-27 P14 V2 ready for physical test
+
+P14 V2 corrects both V1 root causes without importing rejected historical boot
+branches. It is built from the same exact accepted P12 package and current P14
+branch ancestry.
+
+- Native title readiness now crosses the existing isolated Binder provider at
+  `content://org.rockbox.y2.bootroutes/title_ready`; no app-private file is
+  read by `init_shell`.
+- The route waits for registered Rockbox/Stock components and writable primary
+  storage, then requires an acknowledged `am start -W` result and retries only
+  real dispatch errors.
+- The presentation guard has no clock-only release. It cannot deliberately
+  reveal a blank Android surface when no destination frame has been proved.
+- Stock receiver isolation still occurs after Stock owns the foreground, and
+  Stock/Boot Settings retain their destination haptic.
+- Minimal V2 route and presentation breadcrumbs are copied to mounted storage
+  so another failed boot is diagnosable without ADB.
+
+Exact twice-reproduced candidate:
+
+- package: `build-intermediates/beta2-p14-boot-presentation-v2-p12-base-test.zip`;
+- bytes: `362407577`;
+- SHA-256: `65DA82FAEB4B4AFF0F68CF483EDCF575A85AC0C3E70F671A0198E25DD09DDE09`;
+- APK SHA-256: `D95AE71DD9D79A8DCC27EA3589F8D7A644CCF9F196EE0B40ECD1C8DD4259F199`;
+- accepted P12 input SHA-256:
+  `1127A6E7B9009EC31B37C080F914B5E433848CC7A579B926D7E4CB16AE1BC491`;
+- Rockbox submodule commit:
+  `193e9db762`;
+- focused validation: `22/22`;
+- guarded writer validation: `7/7`;
+- physical/device action during build and validation: none.
+
+The physical gate is unchanged: under 30 seconds to responsive Rockbox root;
+`SPYCE animation -> one-second Rockbox title -> Rockbox root`; no dimming,
+freeze, lit black handoff, upper-right artifact, or extra haptic.
+
 ## 2026-08-27 P14 V1 physical result: rejected
 
 P14 V1 was flashed exactly, but the first ordinary power attempt showed no

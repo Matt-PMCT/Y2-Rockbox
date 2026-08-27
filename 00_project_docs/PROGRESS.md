@@ -2,6 +2,19 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-27 — P14 V2 Corrected Candidate Ready
+
+- Replaced V1's known-broken app-private title file with a boot-ID-bound
+  `title_ready` endpoint in the existing isolated Binder provider.
+- Restored registered-component, writable-primary-storage, acknowledged launch,
+  and dispatch-retry correctness while leaving P12 feature/runtime work intact.
+- Removed the timer-only presentation release that exposed the blank Android
+  surface in `IMG_3119.MOV`.
+- Retained post-foreground Stock isolation and the two-haptic route contract.
+- Complete package reproduced byte-for-byte twice at
+  `65DA82FA...9DDE09`; focused validation passes `22/22`; guarded writer
+  validation passes `7/7`; no device access occurred.
+
 # 2026-08-27 — P14 V1 Physical Failure and V2 Root Cause
 
 - Exact P14 V1 was rejected physically. Video `IMG_3119.MOV` shows animation
