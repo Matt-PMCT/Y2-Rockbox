@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
 P14_VARIANT = os.environ.get("Y2_P14_VARIANT", "v1")
-if P14_VARIANT not in ("v1", "v2"):
+if P14_VARIANT not in ("v1", "v2", "v3"):
     raise RuntimeError(f"unsupported P14 variant: {P14_VARIANT}")
 BUILD_ID = f"beta2-p14-boot-presentation-{P14_VARIANT}"
 P12_ROOT = (ROOT.parent / "P05-volume-long-press-skip" / "build-intermediates")
@@ -375,7 +375,9 @@ def main() -> None:
         "branch": "beta2/01-boot-feedback-presentation-final",
         "iteration": ("v1-fast-authenticated-title-handoff"
                       if P14_VARIANT == "v1"
-                      else "v2-verified-route-provider-title-handoff"),
+                      else ("v2-verified-route-provider-title-handoff"
+                            if P14_VARIANT == "v2"
+                            else "v3-direct-route-late-title-handoff")),
         "status": "physical-test candidate; not a Beta release",
         "build_parent_commit": head_commit,
         "accepted_main": main_commit,
@@ -398,22 +400,32 @@ def main() -> None:
             "complete native Rockbox title frame restored on Android",
             ("boot-ID-bound private title-ready file published after lcd_update"
              if P14_VARIANT == "v1"
-             else "boot-ID-bound Binder title-ready signal published after lcd_update"),
+             else ("boot-ID-bound Binder title-ready signal published after lcd_update"
+                   if P14_VARIANT == "v2"
+                   else "boot-ID-bound Binder title-ready signal published only at the final pre-root framebuffer")),
             "one-second one-shot title dwell before root-menu drawing",
             "native bootanimation exits only through y2.bootanim.titlegate",
             "117 source frames deduplicated to one exact 39-frame motion cycle",
             ("route-critical path reduced to service readiness, component policy and asynchronous authenticated HOME dispatch"
              if P14_VARIANT == "v1"
-             else "route waits for registered Rockbox/Stock components and writable primary storage before dispatch"),
+             else ("route waits for registered Rockbox/Stock components and writable primary storage before dispatch"
+                   if P14_VARIANT == "v2"
+                   else "acknowledged HOME dispatch itself is the package-readiness probe; storage readiness remains in the app coordinator")),
             ("package dumps, writable-storage probes, synchronous am -W waits and storage evidence copies removed from launch-critical path"
              if P14_VARIANT == "v1"
-             else "authenticated HOME dispatch is synchronously acknowledged and retried only on a real launch error"),
+             else ("authenticated HOME dispatch is synchronously acknowledged and retried only on a real launch error"
+                   if P14_VARIANT == "v2"
+                   else "unsupported KitKat toolbox usleep calls and tight Binder/package polling loops are removed")),
             ("one bounded authenticated HOME reassert at 22 seconds"
              if P14_VARIANT == "v1"
-             else "presentation timeout never exposes a blank Android surface"),
+             else ("presentation timeout never exposes a blank Android surface"
+                   if P14_VARIANT == "v2"
+                   else "title gate accepts the final title marker, with root-ready and resumed-Rockbox functional fallbacks")),
             ("presentation-only 35-second fail-open cannot block route launch"
              if P14_VARIANT == "v1"
-             else "minimal route and presentation evidence is exported to mounted storage without blocking launch"),
+             else ("minimal route and presentation evidence is exported to mounted storage without blocking launch"
+                   if P14_VARIANT == "v2"
+                   else "exactly one destination haptic can be emitted per Android boot")),
             "accepted P12 USB guard and broker retained byte-for-byte",
         ],
         "boot_image_patches": image_reports,
