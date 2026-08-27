@@ -36,8 +36,8 @@ P14 may pass only when one exact integrated build proves all of the following:
 3. A stable initial SPYCE logo is permitted. Once SPYCE motion begins, it stays
    bright and continuous until the Rockbox title framebuffer is ready.
 4. The visible no-button order is exactly `SPYCE animation -> Rockbox title ->
-   Rockbox root`. The title must be clearly visible rather than a torn or
-   single-frame flash.
+   Rockbox root`. The complete title frame remains visible for one second; it
+   must never degrade into a torn or single-frame flash.
 5. The animation stops only after a complete Rockbox title frame has been
    posted. The root menu then replaces the title naturally; neither transition
    may expose Android, black, a dim logo, or an upper-right artifact.
@@ -122,7 +122,8 @@ old boot package:
 5. Restore Rockbox's native Android title draw. After its complete framebuffer
    has been posted, publish a boot-ID-bound title-ready signal. The root-owned
    presentation guard validates that signal, opens the title gate, and exposes
-   the already-present title without a black interval.
+   the already-present title without a black interval. Native startup holds the
+   title for one second before it is allowed to draw the root menu.
 6. Keep root readiness separate from title readiness. Root readiness emits the
    second/final haptic and the root menu naturally replaces the title; it no
    longer decides whether the boot-animation surface disappears.

@@ -32,7 +32,8 @@ test builds, not Beta V2 releases.
      artifact.
    - The no-button visible order must be `SPYCE animation -> Rockbox title ->
      Rockbox root`. The animation may stop only after a complete title frame is
-     ready; no black frame may separate any of those stages.
+     ready; the title remains visible for one second, and no black frame may
+     separate any of those stages.
    - Verify no-button Rockbox, Volume-Up Stock, and Volume-Down Boot Settings.
    - V99 fails: the backlight appears about four seconds before the haptic and
      animation.
