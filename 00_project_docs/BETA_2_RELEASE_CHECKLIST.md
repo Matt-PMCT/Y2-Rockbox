@@ -453,6 +453,10 @@ test builds, not Beta V2 releases.
       they are neither a release feature nor a required physical check.
 
 14. [ ] **FM radio**
+    - **Deferred to Beta V3; still in progress.** Completion resumes when
+      Innioasis releases a Y2 software version with demonstrably working FM
+      radio. P13 does not block the remaining Beta V2 gates, and none of its
+      rejected implementation is merged into the post-P12 `main` baseline.
     - Open the actual FM application, tune and seek stations, verify antenna and
       audio routing, control volume, and return cleanly to Rockbox.
 

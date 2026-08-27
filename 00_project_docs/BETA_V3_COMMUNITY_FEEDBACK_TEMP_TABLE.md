@@ -28,7 +28,7 @@ promotes it into the authoritative Beta V3 gate list or another roadmap.
 | T06 | Output-volume-range calibration | Previously considered, then explicitly excluded from Beta V3. | **Discarded** |
 | T07 | Equalizer crash investigation | One unverified Reddit report described a crash requiring recovery. It was removed from V3 until a current-build reproduction or repeated reports establish a pattern. | **Evidence hold** |
 | T08 | Separate Y2 theme channel and extra theme tooling | A dedicated Y2 theme channel was rejected because the established Y1 channel and manual `.rockbox` workflow are sufficient. Conditional desktop and on-device theme importers were documented but never started. | **Discarded / fallback only** |
-| T09 | Native Rockbox FM integration | Beta V2 P13 uses the bounded Android/Stock FM route. A native Rockbox FM driver was recorded only as a later possibility and has not started. | **Future alternative — not started** |
+| T09 | FM radio completion/native alternative | Beta V2 P13 is deferred in progress after released Y2 software produced only invalid RF static. Resume when Innioasis publishes demonstrably working Y2 FM software; retain native Rockbox integration as a later alternative. | **Beta V3 deferred — awaiting manufacturer input** |
 | T10 | Additional front-button boot mappings | Boot-time MENU, Centre, Left, Right, Play/Pause, and the former front-button probe were retired in favour of the proven volume-only route contract. | **Discarded** |
 | T11 | In-session Rockbox route-switch actions | Rockbox-facing `Switch to Stock`, `Boot Settings`, and the former in-session escape hatch were removed in favour of deliberate power-cycle routing. | **Discarded** |
 | T12 | Rockbox-side video playback | Video remains available through Stock and was intentionally excluded from the Rockbox release plan. | **Discarded** |
@@ -51,7 +51,7 @@ promotes it into the authoritative Beta V3 gate list or another roadmap.
 | Android-hosted implementation explanation | Existing architecture documentation covers the design; final public-facing release guidance belongs to Beta V2 P17. |
 | Manually installed theme not appearing | The reporter withdrew this after identifying user error. |
 | Public updater and CE-package request | Existing updater work and GitHub issue #6 already own this request, so it is not classified as untouched temporary work. |
-| FM radio | Active Beta V2 P13 work is already in progress; only the separate native-driver idea remains in T09. |
+| FM radio | P13 is deferred to Beta V3 and remains in progress pending demonstrably working Innioasis Y2 FM software; T09 records that handoff. |
 | Shuffle | Already supported and requires regression coverage rather than a new feature gate. |
 | External-microSD database report | Current evidence indicates the normal Initialize/Update Database plus restart flow; reopen only if it reproduces after that complete flow. |
 | General praise, project-process discussion, and AI-assisted-development comments | No product defect or bounded feature request to schedule. |

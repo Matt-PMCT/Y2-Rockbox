@@ -26,7 +26,7 @@ integration priority.
 | P10 | Track seeking: hold Previous/Next | `main` (V90–V93 lineage) | **Merged** |
 | P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **Merged** |
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Merged** |
-| P13 | FM radio | `beta2/14-fm-radio` | **Ready for test** |
+| P13 | FM radio | `beta2/14-fm-radio-clean-v15` | **Deferred to Beta V3 — in progress; awaiting working Innioasis FM software** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
 | P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Not yet started** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
@@ -37,7 +37,9 @@ integration priority.
 `Ready for integration` means branch work exists but integration, rebuild, or
 required physical acceptance remains open.
 `Ready for test` means an exact focused candidate is built and validated but
-still requires its approved physical gate. P15 retains its earlier pass as
+still requires its approved physical gate. `Deferred to Beta V3` means the work
+is preserved and still in progress but does not block the remaining Beta V2
+gates. P15 retains its earlier pass as
 historical evidence and is intentionally not started as the final release check.
 
 Integrity V3 passed its focused physical gate and is the accepted development
@@ -108,12 +110,13 @@ both awake and sleeping states, option persistence, and Stock route isolation.
 It is merged into local `main` at `7feefb77eaa6b78d4f5ee75309c763b3e1ad3bfc`.
 Screen-off Play/Pause is separate deferred Beta V3 work and does not reopen P12.
 
-P13 FM V14 is the current focused physical-test candidate. It is built from the
-accepted P12 baseline, changes only `boot.img` and `system.img`, and is locked at
-SHA-256 `dcd1dcbe7508a8ee4c848adeaa56a31d319bc161f03f7886f990ba26694c7aab`.
-Focused validation passes `11/11` and its hash-bound guarded writer passes
-`7/7`. V14 has not yet received physical acceptance, so P13 is **Ready for
-test**, not passed or eligible for merge.
+P13 FM did not pass. Its later isolated driver, firmware, antenna-mode and
+headphone tests remained on `beta2/14-fm-radio-clean-v15`; none of that rejected
+implementation is merged into `main`. The tuner accepted power, tune and
+long/short antenna commands but never received a valid RF signal, and two wired
+headphone pairs made no measurable difference. Investigation is preserved at
+P13 commit `d8ae1e8` and deferred in progress to Beta V3. It resumes when
+Innioasis releases a Y2 software version with demonstrably working FM radio.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and
@@ -126,8 +129,8 @@ and exact combined-candidate validation.
   test packages are installed. P17 must repeat the complete preservation proof
   on the final package.
 - P10 records the already-integrated, physically proven track-seeking feature.
-- P11–P13 complete the remaining bounded application features, including the
-  still-release-blocking FM gate.
+- P11–P12 complete the bounded Beta V2 application features. P13 FM is deferred
+  to Beta V3 and does not block the remaining Beta V2 gates.
 - P14 intentionally follows the feature work because boot changes cross route,
   process, system-image, and presentation boundaries.
 - P15 is the final combined Rockbox/Stock overlay regression after boot work.
