@@ -1,6 +1,35 @@
 # Beta V2 Issue 01: Boot Feedback and Presentation
 
-Active branch: `beta2/01-boot-feedback-presentation`
+Active branch: `beta2/01-boot-feedback-presentation-final`
+
+## 2026-08-27 clean final-gate restart
+
+P14 now starts from local `main` commit `4a6e436`, whose runtime source is the
+accepted post-P12 baseline. The later `main` commits are documentation-only;
+no rejected P13 FM implementation is present. The historical boot branch is
+evidence only and must not be merged wholesale because it predates several
+accepted gates and contains rejected V7–V18 experiments.
+
+The latest project-owner criteria supersede the earlier 10/15-second target:
+
+- visible full-bright SPYCE feedback and the first haptic should appear within
+  approximately two seconds; an initial stable logo is acceptable;
+- once motion starts, it must remain smooth and continuous—no freeze, restart,
+  dimming, black gap, title glitch, or upper-right artifact;
+- a responsive Rockbox root must appear in under 30 seconds;
+- the second and final haptic occurs only when the selected UI is actually
+  ready;
+- presentation must fail open and can never block Rockbox launch, sleep/wake,
+  input, or the three established routes;
+- no-button reaches Rockbox, Volume Up reaches Stock, and Volume Down reaches
+  Boot Settings without regressing the accepted route map.
+
+V17 is the most useful historical control: it reached responsive Rockbox in 26
+seconds with an 11-second stable logo and then smooth motion, but showed a
+roughly three-second animation glitch before handoff. V18's cycle-deduplication
+idea was never accepted as a physical baseline. The new branch will re-derive a
+minimal candidate from post-P12 `main`, using prior binaries and scripts only
+as read-only evidence.
 
 ## Version history
 

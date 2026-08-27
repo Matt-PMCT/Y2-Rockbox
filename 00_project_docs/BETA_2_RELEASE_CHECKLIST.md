@@ -24,10 +24,12 @@ test builds, not Beta V2 releases.
 
 1. [ ] **Boot feedback, presentation, and startup duration**
    - Active work record: `BETA_2_01_BOOT_FEEDBACK_PRESENTATION.md`.
-   - Backlight, first haptic, and normal-brightness animation must begin together
-     without an apparently dead or backlight-only interval.
-   - Animation must run continuously into the selected UI without a static or
-     dim logo, black gap, restart, title glitch, or menu artifact.
+   - Full-bright visible SPYCE feedback and the first haptic should appear
+     within approximately two seconds. The revised target permits a stable
+     initial logo before animation begins.
+   - Once animation begins, it must run continuously into the selected UI
+     without a freeze, dim logo, black gap, restart, title glitch, or menu
+     artifact.
    - Verify no-button Rockbox, Volume-Up Stock, and Volume-Down Boot Settings.
    - V99 fails: the backlight appears about four seconds before the haptic and
      animation.
@@ -59,10 +61,10 @@ test builds, not Beta V2 releases.
      including Android reconciliation of 81 changed system packages and 79
      pre-dex operations. A second cold boot without reflashing still required
      about 38 seconds, confirming that ordinary startup also fails this gate.
-   - Target: usable Rockbox root UI in under 10 seconds from Power. Hard
-     acceptance ceiling: 15 seconds. The deep-dive starts immediately after
-     item 4 passes and must profile the complete preloader, LK, init, Android,
-     route, Rockbox-service, native-main, and first-root-frame critical path.
+   - Superseding target: a responsive Rockbox root UI in under 30 seconds from
+     Power. Presentation must remain fail-open and must not block launch,
+     sleep/wake, input, or route selection. Exactly two startup haptics are
+     expected: first visible life and selected-UI readiness.
 
 2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold
