@@ -2,6 +2,72 @@
 
 Active branch: `beta2/01-boot-feedback-presentation-final`
 
+## 2026-08-27 P14 V1 ready for physical test
+
+Status: **Ready for test**; no physical execution has started.
+
+The clean post-P12 implementation is complete and hash-bound. It restores the
+native Rockbox title, publishes a boot-ID-authenticated title-ready marker only
+after the complete framebuffer is posted, and holds that title for one second
+before the root menu is drawn. The native Android animation now ends only on
+that authenticated title signal, with a bounded 35-second presentation
+fail-open. Rockbox root readiness remains a separate signal and owns the second
+startup haptic.
+
+Cold-launch work was reduced to the authenticated HOME dispatch: package and
+activity service readiness, selected-route component policy, and one
+asynchronous activity start. Storage evidence, package dumps, synchronous
+`am -W`, and launch-critical copies/syncs were removed. Cold Rockbox startup
+uses primary writable storage only; the accepted strict secondary-storage and
+quiet-time checks remain on USB/native-exit recovery. Stock-route Rockbox
+receiver isolation remains intact and runs only after Stock owns foreground.
+
+The boot animation contains one 39-frame cycle instead of three byte-identical
+copies of that cycle. Its pixels, rate, and continuous loop are unchanged. The
+boot-animation binary has one same-length property-name substitution and no
+control-flow patch. LK, logo, both kernels, preloader, userdata, cache, secro,
+partition tables, the accepted USB guard, and the P12 runtime features remain
+byte-identical to the accepted P12 package.
+
+Exact physical-test candidate:
+
+- package: `build-intermediates/beta2-p14-boot-presentation-v1-p12-base-test.zip`;
+- bytes: `362405972`;
+- SHA-256: `EC9C96EB9F144D3A8C19E3D65DFEB8CE0CDD8B5726684E7BE3FAF4096E6D7CFC`;
+- APK SHA-256: `EFCDCB2AC122FE8F348D473670A83DDC1DB544643FE8983904C696C859A2FF16`;
+- accepted P12 input SHA-256:
+  `1127A6E7B9009EC31B37C080F914B5E433848CC7A579B926D7E4CB16AE1BC491`;
+- accepted Integrity V3 lineage SHA-256:
+  `0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C`;
+- build/source commit: `d5ca0d0`;
+- Rockbox submodule commit: `a8a4b703c4dad7ce9ec22cd661b67e01b299a90e`;
+- guarded-writer support commit: `3dead5c`.
+
+Two complete package assemblies reproduced the exact package and APK hashes.
+Focused validation passes `29/29`; the hash-bound guarded writer passes `7/7`
+with the accepted 12-write order, no whole-user erase, no protected-range
+overlap, and no device access. The Innioasis updater bundle independently
+re-verifies its signed seal after the offline preflight.
+
+Physical acceptance must prove, on the same exact package:
+
+1. no-button boot displays `SPYCE animation -> Rockbox title (one second) ->
+   Rockbox root`, with root visible and responsive in under 30 seconds;
+2. no black gap, dimming, freeze, title tear, restart, or upper-right artifact;
+3. exactly two haptics: first visible life and selected-UI readiness;
+4. Power sleep/wake and basic root input remain responsive;
+5. Volume Up reaches clean Stock and Volume Down reaches clean Boot Settings,
+   preserving their accepted route behavior.
+
+Branch handoff: priority P14, original gate 1, branch
+`beta2/01-boot-feedback-presentation-final`, worktree
+`/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P14-boot-feedback-final`.
+Base is local `main` `4a6e436`; runtime implementation ends at `d5ca0d0`, with
+writer-only support at `3dead5c`. Changed runtime areas are the Rockbox title
+handoff/JNI marker, compact route and presentation guards, fresh accepted-
+feature APK/native library, and deduplicated native animation. Physical status
+is untested; the branch is **Ready for test**, not passed or safe to merge.
+
 ## 2026-08-27 clean final-gate restart
 
 P14 now starts from local `main` commit `4a6e436`, whose runtime source is the

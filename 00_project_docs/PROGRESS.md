@@ -2,6 +2,29 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-27 — P14 V1 Deterministic Candidate Ready
+
+Status: **Ready for test**; physical execution not started
+
+- Built P14 V1 from current local `main` `4a6e436` and the exact accepted P12
+  package `1127A6E7...BC491`; no rejected P13 FM work is present.
+- The visible contract is now native animation, complete Rockbox title for one
+  second, then Rockbox root. A boot-ID-authenticated title marker owns the
+  animation release; presentation fails open at 35 seconds and cannot own the
+  Rockbox launch gate.
+- The authenticated Rockbox HOME path no longer blocks on package dumps,
+  synchronous `am -W`, storage evidence copies, or sync. The native animation
+  was reduced from three identical 39-frame cycles to one continuously looped
+  cycle without changing its pixels or frame rate.
+- Two full assemblies reproduced the exact 362,405,972-byte candidate at
+  SHA-256 `EC9C96EB...6D7CFC`; APK SHA-256 is `EFCDCB2A...2FF16`.
+- Focused validation passes `29/29`; the hash-bound guarded writer passes
+  `7/7`, preserves the accepted 12-write/protected-range-safe contract, and
+  did not access the device. The signed updater seal re-verifies cleanly.
+- Required physical gate: under-30-second responsive no-button root, one-second
+  title, no black/dim/freeze/artifact, exactly two haptics, clean sleep/wake,
+  and clean Stock plus Boot Settings route boots.
+
 # 2026-08-23 — P12 V5 Screen-Off Track Skipping Passed
 
 Status: complete physical pass; merge authorized
