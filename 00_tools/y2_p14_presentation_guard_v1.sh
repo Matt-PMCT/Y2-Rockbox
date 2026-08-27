@@ -8,6 +8,10 @@ TITLE_PROPERTY="y2.bootanim.titlegate"
 TITLE_FILE="/data/data/org.rockbox/files/y2_boot_title_ready.txt"
 ROUTER_HOME="org.rockbox/.Y2FirmwareHomeActivity"
 STOCK_PACKAGE="com.innioasis.y2"
+ROCKBOX_PACKAGE="org.rockbox"
+ROCKBOX_ROUTE_RECEIVER="org.rockbox/org.rockbox.Y2FirmwareRouteReceiver"
+ROCKBOX_STORAGE_RECEIVER="org.rockbox/org.rockbox.Y2StorageReceiver"
+ROCKBOX_MEDIA_RECEIVER="org.rockbox/org.rockbox.Helper.MediaButtonReceiver\$MediaReceiver"
 TOOLBOX="/system/bin/toolbox"
 
 read_kv() {
@@ -77,6 +81,16 @@ while [ "$(getprop "$ROUTE_PROPERTY" 2>/dev/null)" = "$PHYSICAL_ROUTE" ]; do
     fi
 
     if [ -n "$RELEASE" ]; then
+        if [ "$RELEASE" = "stock-foreground" ]; then
+            # Preserve the accepted Stock-route isolation contract. Do this
+            # only after Stock owns the foreground so it cannot delay or
+            # contaminate the no-button Rockbox startup path.
+            pm disable "$ROCKBOX_ROUTE_RECEIVER" >> "$LOG" 2>&1
+            pm disable "$ROCKBOX_STORAGE_RECEIVER" >> "$LOG" 2>&1
+            pm disable "$ROCKBOX_MEDIA_RECEIVER" >> "$LOG" 2>&1
+            am force-stop "$ROCKBOX_PACKAGE" >> "$LOG" 2>&1
+            echo "event=stock-rockbox-isolation-complete uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
+        fi
         setprop "$TITLE_PROPERTY" 1
         if { [ "$ROUTE" = "stock" ] || [ "$ROUTE" = "settings" ]; } && \
            [ "$READY_HAPTIC" -eq 0 ] && \
