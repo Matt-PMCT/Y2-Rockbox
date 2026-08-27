@@ -16,23 +16,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
+P14_VARIANT = os.environ.get("Y2_P14_VARIANT", "v1")
+if P14_VARIANT not in ("v1", "v2"):
+    raise RuntimeError(f"unsupported P14 variant: {P14_VARIANT}")
+BUILD_ID = f"beta2-p14-boot-presentation-{P14_VARIANT}"
 P12_ROOT = (ROOT.parent / "P05-volume-long-press-skip" / "build-intermediates")
 BASE = P12_ROOT / "beta2-p12-volume-longpress-v5-p11-base-test.zip"
 BASE_SHA256 = "1127A6E7B9009EC31B37C080F914B5E433848CC7A579B926D7E4CB16AE1BC491"
 INTEGRITY_V3_SHA256 = "0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C"
 BASELINE_LOCK = ROOT / "config/y2-beta2-current-accepted-baseline.json"
-APK_DIR = WORK / "rockbox-android-y2-beta2-p14-boot-presentation-v1"
-APK = APK_DIR / "rockbox-y2-beta2-p14-boot-presentation-v1.apk"
-FULL = APK_DIR / "rockbox-y2-beta2-p14-boot-presentation-v1-full.zip"
+APK_DIR = WORK / f"rockbox-android-y2-{BUILD_ID}"
+APK = APK_DIR / f"rockbox-y2-{BUILD_ID}.apk"
+FULL = APK_DIR / f"rockbox-y2-{BUILD_ID}-full.zip"
 MONITOR = APK_DIR / "y2_volume_hold"
-IMAGE_WORK = WORK / "beta2-p14-boot-presentation-v1-images"
-SYSTEM_WORK = WORK / "beta2-p14-boot-presentation-v1-system"
-STEM = "beta2-p14-boot-presentation-v1-p12-base"
+IMAGE_WORK = WORK / f"{BUILD_ID}-images"
+SYSTEM_WORK = WORK / f"{BUILD_ID}-system"
+STEM = f"{BUILD_ID}-p12-base"
 OUT = WORK / f"{STEM}-test.zip"
 OUT_SHA = WORK / f"{STEM}-test.zip.sha256.txt"
 REPORT = WORK / f"{STEM}-build.json"
-ROUTE_SOURCE = ROOT / "00_tools/y2_p14_boot_route_v1.sh"
-GUARD_SOURCE = ROOT / "00_tools/y2_p14_presentation_guard_v1.sh"
+ROUTE_SOURCE = ROOT / f"00_tools/y2_p14_boot_route_{P14_VARIANT}.sh"
+GUARD_SOURCE = ROOT / f"00_tools/y2_p14_presentation_guard_{P14_VARIANT}.sh"
 ZIP_TIMESTAMP = (2026, 8, 27, 9, 0, 0)
 CPIO_MTIME = 1787814000
 FS_TIMESTAMP = "1787814000"
@@ -369,7 +373,9 @@ def main() -> None:
         "priority": "P14",
         "original_gate": 1,
         "branch": "beta2/01-boot-feedback-presentation-final",
-        "iteration": "v1-fast-authenticated-title-handoff",
+        "iteration": ("v1-fast-authenticated-title-handoff"
+                      if P14_VARIANT == "v1"
+                      else "v2-verified-route-provider-title-handoff"),
         "status": "physical-test candidate; not a Beta release",
         "build_parent_commit": head_commit,
         "accepted_main": main_commit,
@@ -390,14 +396,24 @@ def main() -> None:
         },
         "changes": [
             "complete native Rockbox title frame restored on Android",
-            "boot-ID-bound atomic title-ready signal published after lcd_update",
+            ("boot-ID-bound private title-ready file published after lcd_update"
+             if P14_VARIANT == "v1"
+             else "boot-ID-bound Binder title-ready signal published after lcd_update"),
             "one-second one-shot title dwell before root-menu drawing",
             "native bootanimation exits only through y2.bootanim.titlegate",
             "117 source frames deduplicated to one exact 39-frame motion cycle",
-            "route-critical path reduced to service readiness, component policy and asynchronous authenticated HOME dispatch",
-            "package dumps, writable-storage probes, synchronous am -W waits and storage evidence copies removed from launch-critical path",
-            "one bounded authenticated HOME reassert at 22 seconds",
-            "presentation-only 35-second fail-open cannot block route launch",
+            ("route-critical path reduced to service readiness, component policy and asynchronous authenticated HOME dispatch"
+             if P14_VARIANT == "v1"
+             else "route waits for registered Rockbox/Stock components and writable primary storage before dispatch"),
+            ("package dumps, writable-storage probes, synchronous am -W waits and storage evidence copies removed from launch-critical path"
+             if P14_VARIANT == "v1"
+             else "authenticated HOME dispatch is synchronously acknowledged and retried only on a real launch error"),
+            ("one bounded authenticated HOME reassert at 22 seconds"
+             if P14_VARIANT == "v1"
+             else "presentation timeout never exposes a blank Android surface"),
+            ("presentation-only 35-second fail-open cannot block route launch"
+             if P14_VARIANT == "v1"
+             else "minimal route and presentation evidence is exported to mounted storage without blocking launch"),
             "accepted P12 USB guard and broker retained byte-for-byte",
         ],
         "boot_image_patches": image_reports,
@@ -410,8 +426,8 @@ def main() -> None:
     }
     members[f"{STEM}-test.json"] = (
         json.dumps(manifest, indent=2) + "\n").encode("utf-8")
-    members["BETA2-P14-BOOT-PRESENTATION-V1-READ-ME-FIRST.txt"] = (
-        "Y2 BETA v1.2.0 P14 - BOOT PRESENTATION V1 ON ACCEPTED P12\n\n"
+    members[f"BETA2-P14-BOOT-PRESENTATION-{P14_VARIANT.upper()}-READ-ME-FIRST.txt"] = (
+        f"Y2 BETA v1.2.0 P14 - BOOT PRESENTATION {P14_VARIANT.upper()} ON ACCEPTED P12\n\n"
         "INTERNAL PHYSICAL-TEST ARTIFACT. THIS IS NOT A BETA RELEASE.\n"
         "Target: responsive Rockbox root under 30 seconds with uninterrupted "
         "SPYCE animation, a complete one-second Rockbox title, no lit black "

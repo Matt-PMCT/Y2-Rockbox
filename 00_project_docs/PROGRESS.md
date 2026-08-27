@@ -2,6 +2,22 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-27 — P14 V1 Physical Failure and V2 Root Cause
+
+- Exact P14 V1 was rejected physically. Video `IMG_3119.MOV` shows animation
+  until about 60 seconds, lit black by about 65 seconds, vendor status icons
+  over the blank surface by about 75 seconds, and no Rockbox title/root through
+  the 91.528-second recording.
+- The SD card has no P14 export or fresh Rockbox completion marker.
+- Root cause 1: the V1 fast route removed P12's package-component, writable
+  storage, acknowledged-dispatch, and retry correctness gates.
+- Root cause 2: the V1 title signal crossed directly from app-private storage
+  to `init_shell`, the same transport already proved broken by V81/V82 and
+  replaced with Binder IPC in V83.
+- V2 work is limited to a boot-ID-authenticated provider title signal, proven
+  component/storage readiness, acknowledged route dispatch, and removal of the
+  timer-only blank-surface release.
+
 # 2026-08-27 — P14 V1 Deterministic Candidate Ready
 
 Status: **Ready for test**; physical execution not started

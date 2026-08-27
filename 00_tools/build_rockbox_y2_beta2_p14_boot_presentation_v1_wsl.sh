@@ -3,9 +3,21 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 V99_OUT="$ROOT/build-intermediates/rockbox-android-y2-v99-runtime-completion"
-OUT="$ROOT/build-intermediates/rockbox-android-y2-beta2-p14-boot-presentation-v1"
-APK_NAME="rockbox-y2-beta2-p14-boot-presentation-v1.apk"
-FULL_NAME="rockbox-y2-beta2-p14-boot-presentation-v1-full.zip"
+P14_VARIANT="${Y2_P14_VARIANT:-v1}"
+case "$P14_VARIANT" in
+    v1)
+        BUILD_ID="beta2-p14-boot-presentation-v1"
+        VERSION_CODE="119"
+        ;;
+    v2)
+        BUILD_ID="beta2-p14-boot-presentation-v2"
+        VERSION_CODE="120"
+        ;;
+    *) echo "Unsupported P14 Android variant: $P14_VARIANT" >&2; exit 2 ;;
+esac
+OUT="$ROOT/build-intermediates/rockbox-android-y2-$BUILD_ID"
+APK_NAME="rockbox-y2-$BUILD_ID.apk"
+FULL_NAME="rockbox-y2-$BUILD_ID-full.zip"
 ACCEPTED_P12_FULL="/workspace/accepted-p12/rockbox-y2-beta2-p12-volume-longpress-v5-full.zip"
 ACCEPTED_P12_FULL_SHA256="ad5c3e365c54a60473122ba58b91f670e35fa5bb7d9e28b92f7973389fa14491"
 NDK_BIN="$ANDROID_NDK_PATH/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin"
@@ -17,7 +29,8 @@ test "$(sha256sum "$ACCEPTED_P12_FULL" | awk '{print $1}')" = \
 bash "$ROOT/00_tools/build_rockbox_y2_v99_runtime_completion_wsl.sh"
 
 case "$OUT" in
-    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p14-boot-presentation-v1") ;;
+    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p14-boot-presentation-v1"|\
+    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p14-boot-presentation-v2") ;;
     *) echo "Refusing unsafe P14 Android output path: $OUT" >&2; exit 2 ;;
 esac
 rm -rf "$OUT"
@@ -83,25 +96,28 @@ jarsigner -verify "$OUT/$APK_NAME" >/dev/null
 "$NDK_BIN/arm-linux-androideabi-strip" "$MONITOR"
 chmod 0755 "$MONITOR"
 
-python3 - "$ROOT" "$OUT/$APK_NAME" "$OUT/$FULL_NAME" "$MONITOR" <<'PY'
+python3 - "$ROOT" "$OUT/$APK_NAME" "$OUT/$FULL_NAME" "$MONITOR" \
+    "$BUILD_ID" "$VERSION_CODE" <<'PY'
 import hashlib
 import sys
 import zipfile
 from pathlib import Path
 
 root, apk_path, full_path, monitor = map(Path, sys.argv[1:5])
+build_id, version_code = sys.argv[5:7]
 manifest = (root / "11_rockbox_android/rockbox-y1/android/AndroidManifest.xml").read_text()
 marker = (root / "11_rockbox_android/rockbox-y1/android/src/org/rockbox/Y2Marker.java").read_text()
 main = (root / "11_rockbox_android/rockbox-y1/apps/main.c").read_text()
 service = (root / "11_rockbox_android/rockbox-y1/android/src/org/rockbox/RockboxService.java").read_text()
-if 'android:versionCode="119"' not in manifest or \
-        'android:versionName="1.0-beta2-p14-boot-presentation-v1"' not in manifest:
+provider = (root / "11_rockbox_android/rockbox-y1/android/src/org/rockbox/Y2BootRouteProvider.java").read_text()
+if ('android:versionCode="%s"' % version_code) not in manifest or \
+        ('android:versionName="1.0-%s"' % build_id) not in manifest:
     raise SystemExit("P14 Android identity is absent")
-if 'BUILD_VERSION = "beta2-p14-boot-presentation-v1"' not in marker:
+if ('BUILD_VERSION = "%s"' % build_id) not in marker:
     raise SystemExit("P14 marker identity is absent")
-for token in ("android_rockbox_title_ready();", "sleep(HZ);",
-              "y2_boot_title_ready.txt", "notifyRockboxTitleReady"):
-    if token not in main + service:
+for token in ("android_rockbox_title_ready();", "notifyRockboxTitleReady",
+              "TITLE_READY_URI", "TITLE_READY_SIGNAL"):
+    if token not in main + service + provider:
         raise SystemExit("P14 title handoff source token absent: " + token)
 with zipfile.ZipFile(apk_path) as apk:
     if apk.testzip() is not None:
@@ -110,8 +126,8 @@ with zipfile.ZipFile(apk_path) as apk:
         raise SystemExit("P14 APK resources differ from accepted P12")
     dex = apk.read("classes.dex")
     native = apk.read("lib/armeabi/librockbox.so")
-for token in (b"beta2-p14-boot-presentation-v1", b"y2_boot_title_ready.txt",
-              b"notifyRockboxTitleReady", b"SleepVolumeLongPress:explicit raw-hold dispatch"):
+for token in (build_id.encode(), b"title_ready", b"notifyRockboxTitleReady",
+              b"SleepVolumeLongPress:explicit raw-hold dispatch"):
     if token not in dex:
         raise SystemExit("compiled P14 Java token absent: %r" % (token,))
 for token in (b"android_rockbox_title_ready", b"volume_longpress_handle",

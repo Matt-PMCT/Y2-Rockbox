@@ -349,6 +349,11 @@ build_beta2_p14_boot_presentation_v1_apk() {
     bash "$ROOT/00_tools/build_rockbox_y2_beta2_p14_boot_presentation_v1_wsl.sh"
 }
 
+build_beta2_p14_boot_presentation_v2_apk() {
+    prepare_v99_build_tree
+    bash "$ROOT/00_tools/build_rockbox_y2_beta2_p14_boot_presentation_v2_wsl.sh"
+}
+
 build_beta2_wheel_v3_apk() {
     prepare_v99_build_tree
     bash "$ROOT/00_tools/build_rockbox_y2_beta2_wheel_v3_wsl.sh"
@@ -479,6 +484,10 @@ case "${1:-preflight}" in
     build-beta2-p14-boot-presentation-v1-apk)
         preflight
         build_beta2_p14_boot_presentation_v1_apk
+        ;;
+    build-beta2-p14-boot-presentation-v2-apk)
+        preflight
+        build_beta2_p14_boot_presentation_v2_apk
         ;;
     build-beta2-wheel-v3-apk)
         preflight

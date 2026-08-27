@@ -2,7 +2,44 @@
 
 Active branch: `beta2/01-boot-feedback-presentation-final`
 
-## 2026-08-27 P14 V1 ready for physical test
+## 2026-08-27 P14 V1 physical result: rejected
+
+P14 V1 was flashed exactly, but the first ordinary power attempt showed no
+life until the pinhole reset. After reset, the 91.528-second physical video
+`/Users/bryce/Downloads/IMG_3119.MOV` shows SPYCE for roughly one minute,
+followed by a lit black surface and then the vendor status icons over that
+blank surface. No Rockbox title, Rockbox frame, or Rockbox root appears.
+
+The supplied SD card contains no P14 route, presentation, title-ready, or
+runtime-completion evidence for this boot. This is consistent with the V1
+implementation, which removed launch-critical exports and never reached a
+successful Rockbox marker path.
+
+Static comparison against the exact accepted P12 route identifies two direct
+faults:
+
+1. V1 treated live package/activity Binder services as proof that the Rockbox
+   package had been scanned. It then issued an unverified asynchronous HOME
+   start and only one early reassert. P12 instead verified the Rockbox and
+   Stock components, writable primary storage, the `am start -W` result, and
+   retried real launch errors.
+2. V1 published title readiness in the private
+   `/data/data/org.rockbox/files` directory and attempted to read it directly
+   from `init_shell`. The repository's V81/V82 physical evidence already
+   proves that this package-UID/SELinux crossing cannot reliably carry data;
+   V83 replaced the same failed design with the current narrow Binder
+   `ContentProvider`.
+
+The arbitrary 35-second presentation timeout then released the animation
+without a proven destination frame, exposing the blank Android/status-bar
+surface visible in the video. V1 is evidence only and must not be flashed,
+merged, or released.
+
+P14 V2 therefore restores only the essential accepted launch gates and uses a
+new boot-ID-bound `title_ready` provider endpoint. It does not reuse the failed
+private file and never releases the animation merely because a timer expired.
+
+## 2026-08-27 P14 V1 candidate record
 
 Status: **Ready for test**; no physical execution has started.
 
