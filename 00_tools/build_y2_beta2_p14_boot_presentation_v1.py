@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
 P14_VARIANT = os.environ.get("Y2_P14_VARIANT", "v1")
-if P14_VARIANT not in ("v1", "v2", "v3", "v4"):
+if P14_VARIANT not in ("v1", "v2", "v3", "v4", "v5"):
     raise RuntimeError(f"unsupported P14 variant: {P14_VARIANT}")
 BUILD_ID = f"beta2-p14-boot-presentation-{P14_VARIANT}"
 P12_ROOT = (ROOT.parent / "P05-volume-long-press-skip" / "build-intermediates")
@@ -37,7 +37,9 @@ OUT_SHA = WORK / f"{STEM}-test.zip.sha256.txt"
 REPORT = WORK / f"{STEM}-build.json"
 ROUTE_SOURCE = ROOT / f"00_tools/y2_p14_boot_route_{P14_VARIANT}.sh"
 GUARD_SOURCE = ROOT / (
-    "00_tools/y2_p14_presentation_guard_v3.sh"
+    "00_tools/y2_p14_presentation_guard_v5.sh"
+    if P14_VARIANT == "v5"
+    else "00_tools/y2_p14_presentation_guard_v3.sh"
     if P14_VARIANT == "v4"
     else f"00_tools/y2_p14_presentation_guard_{P14_VARIANT}.sh")
 ZIP_TIMESTAMP = (2026, 8, 27, 9, 0, 0)
@@ -159,6 +161,35 @@ def patch_bootanimation_binary(source: bytes) -> bytes:
     result = source.replace(old, new, 1)
     if len(result) != len(source) or result.count(new) != 1 or old in result:
         raise RuntimeError("P14 bootanimation binary patch failed")
+    return result
+
+
+def focused_five_target_scatter(source: bytes) -> bytes:
+    """Retain only the historically proven state-preserving P14 targets."""
+    text = source.decode("utf-8")
+    keep = {"UBOOT", "BOOTIMG", "RECOVERY", "LOGO", "ANDROID"}
+    pieces = text.split("- partition_index: ")
+    output = pieces[0]
+    seen: set[str] = set()
+    for block in pieces[1:]:
+        partition = ""
+        for line in block.splitlines():
+            if line.startswith("  partition_name: "):
+                partition = line.split(":", 1)[1].strip()
+                break
+        if partition in keep:
+            seen.add(partition)
+        elif partition:
+            anchor = "  is_download: true\n"
+            if anchor in block:
+                block = block.replace(anchor, "  is_download: false\n", 1)
+        output += "- partition_index: " + block
+    if seen != keep:
+        raise RuntimeError(f"focused scatter target drift: {sorted(seen)}")
+    result = output.encode("utf-8")
+    expected = "DC2F0769ED4697FE16846FAB092A2D7FD91F6EA117957C9EC4B8EF5ECA83E658"
+    if sha256_bytes(result) != expected:
+        raise RuntimeError("focused five-target scatter differs from proven V10-V17")
     return result
 
 
@@ -365,9 +396,16 @@ def main() -> None:
     image_reports = patch_boot_images(members)
     system_report = build_system(base_firmware["system.img"])
     members["system.img"] = Path(system_report["system_img"]).read_bytes()
+    if P14_VARIANT == "v5":
+        members["MT6582_Android_scatter.txt"] = focused_five_target_scatter(
+            base_firmware["MT6582_Android_scatter.txt"])
     changed = [name for name in FIRMWARE_FILES
                if members[name] != base_firmware[name]]
-    if changed != ["boot.img", "recovery.img", "system.img"]:
+    expected_changed = (["MT6582_Android_scatter.txt", "boot.img",
+                         "recovery.img", "system.img"]
+                        if P14_VARIANT == "v5"
+                        else ["boot.img", "recovery.img", "system.img"])
+    if changed != expected_changed:
         raise RuntimeError(f"unexpected P14 partition delta: {changed}")
 
     manifest = {
@@ -382,7 +420,9 @@ def main() -> None:
                             if P14_VARIANT == "v2"
                             else ("v3-direct-route-late-title-handoff"
                                   if P14_VARIANT == "v3"
-                                  else "v4-prelaunch-package-settle"))),
+                                  else ("v4-prelaunch-package-settle"
+                                        if P14_VARIANT == "v4"
+                                        else "v5-state-preserving-async-route")))),
         "status": "physical-test candidate; not a Beta release",
         "build_parent_commit": head_commit,
         "accepted_main": main_commit,
@@ -393,7 +433,16 @@ def main() -> None:
             "sha256": BASE_SHA256,
             "physical_result": "P12 accepted and merged; P14 baseline timed at 72.143 seconds",
         },
-        "changed_from_p12": changed,
+        "changed_from_p12": [name for name in changed
+                              if name != "MT6582_Android_scatter.txt"],
+        "writer": ({
+            "mode": "five-target Download Only",
+            "write_order": ["UBOOT", "BOOTIMG", "RECOVERY", "LOGO", "ANDROID"],
+            "preserved": ["PRELOADER", "MBR", "EBR1", "SEC_RO", "EBR2",
+                          "CACHE", "USRDATA"],
+            "scatter_sha256": sha256_bytes(
+                members["MT6582_Android_scatter.txt"]),
+        } if P14_VARIANT == "v5" else {"mode": "legacy full package"}),
         "release_goals": {
             "responsive_rockbox_root_seconds": "under 30.000",
             "visible_order": "SPYCE animation -> Rockbox title -> Rockbox root",
@@ -417,14 +466,18 @@ def main() -> None:
                    if P14_VARIANT == "v2"
                    else ("acknowledged HOME dispatch itself is the package-readiness probe; storage readiness remains in the app coordinator"
                          if P14_VARIANT == "v3"
-                         else "Rockbox package components settle before acknowledged HOME dispatch; only the separate Stock package is changed afterward"))),
+                         else ("Rockbox package components settle before acknowledged HOME dispatch; only the separate Stock package is changed afterward"
+                               if P14_VARIANT == "v4"
+                               else "real package-command readiness precedes one nonblocking authenticated HOME dispatch")))),
             ("package dumps, writable-storage probes, synchronous am -W waits and storage evidence copies removed from launch-critical path"
              if P14_VARIANT == "v1"
              else ("authenticated HOME dispatch is synchronously acknowledged and retried only on a real launch error"
                    if P14_VARIANT == "v2"
                    else ("unsupported KitKat toolbox usleep calls and tight Binder/package polling loops are removed"
                          if P14_VARIANT == "v3"
-                         else "post-launch pm mutations against org.rockbox are prohibited because KitKat may kill the changed package"))),
+                         else ("post-launch pm mutations against org.rockbox are prohibited because KitKat may kill the changed package"
+                               if P14_VARIANT == "v4"
+                               else "am start -W and all package mutation are absent from the launch-critical path")))),
             ("one bounded authenticated HOME reassert at 22 seconds"
              if P14_VARIANT == "v1"
              else ("presentation timeout never exposes a blank Android surface"
@@ -435,6 +488,12 @@ def main() -> None:
              else ("minimal route and presentation evidence is exported to mounted storage without blocking launch"
                    if P14_VARIANT == "v2"
                    else "exactly one destination haptic can be emitted per Android boot")),
+            *( [
+                "bounded boot-only bright wake lock prevents native animation dimming",
+                "native backing framebuffer is cleared without posting before root draw",
+                "post-root HOME holds for the SCREEN_ON receiver to restore the existing Rockbox task",
+                "focused writer preserves CACHE and USRDATA",
+            ] if P14_VARIANT == "v5" else [] ),
             "accepted P12 USB guard and broker retained byte-for-byte",
         ],
         "boot_image_patches": image_reports,
