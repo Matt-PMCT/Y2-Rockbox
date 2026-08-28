@@ -2,6 +2,63 @@
 
 Active branch: `beta2/01-boot-feedback-presentation-final`
 
+## 2026-08-28 P14 V3 rejected; V4 ready for physical test
+
+The 92.408-second physical video `/Users/bryce/Downloads/IMG_3124.MOV`
+rejects V3. Frame review measured the first visible SPYCE frame at about 3.0
+seconds, motion starting around 10.5 seconds, the complete Rockbox title at
+about 66.5 seconds, and a lit black surface beginning around 68.5 seconds and
+remaining through the end of the recording. The complete title and its dwell
+were visually correct, but Rockbox root never appeared. V3 therefore failed
+the under-30-second, continuous-handoff, visible-root, and functional gates.
+
+The SD runtime marker identifies the black surface as the existing crash
+safety shield, not an animation-only gap. At roughly 73.6 seconds it records
+`rapidRockboxFailures=2` and `relaunchBlocked=true`; Firmware Home then held the
+black shield because two rapid Rockbox process losses had already occurred.
+
+The decisive implementation fault was V3's post-dispatch component policy.
+After acknowledged HOME launch, it ran `pm enable` against three components in
+the already-running `org.rockbox` package. Android 4.4's `pm enable` calls
+`setComponentEnabledSetting(..., flags=0)`; Package Manager can kill the
+changed package because `DONT_KILL_APP` is absent. That behavior exactly
+matches the two recorded process losses.
+
+Official Android 4.4 references for this diagnosis:
+
+- `pm enable` implementation:
+  `https://android.googlesource.com/platform/frameworks/base/+/a8854b2b749482095315e79a568b6f7a1b071641/cmds/pm/src/com/android/commands/pm/Pm.java`;
+- Package Manager component-change and kill behavior:
+  `https://android.googlesource.com/platform/frameworks/base/+/c2af31f/services/java/com/android/server/PackageManagerService.java`;
+- `DONT_KILL_APP` flag contract:
+  `https://android.googlesource.com/platform/frameworks/base/+/c4858a2/core/java/android/content/pm/PackageManager.java`.
+
+V4 retains V3's physically approved final native title implementation
+byte-for-byte. It repairs all three Rockbox component states before HOME is
+started, waits one supported Android 4.4 second for package-change handling to
+settle, and only then performs the acknowledged launch. After dispatch, only
+the separate Stock package may be changed; static validation proves there is
+no post-launch `org.rockbox` mutation.
+
+Exact twice-reproduced V4 candidate:
+
+- package: `build-intermediates/beta2-p14-boot-presentation-v4-p12-base-test.zip`;
+- bytes: `362408213`;
+- SHA-256: `ADFE9551B2224D65CEB7EADF6BAFC70A4274DC700F96D455546EC43EF1B2C345`;
+- APK SHA-256: `BB393731E6209F11F995F8D8870BDE43A5E5631ECC554AC85A71B684D4E3794B`;
+- accepted P12 input SHA-256:
+  `1127A6E7B9009EC31B37C080F914B5E433848CC7A579B926D7E4CB16AE1BC491`;
+- runtime implementation commit: `0efcd8584092ab67bd04cb7376e78dace374c3a0`;
+- Rockbox submodule commit: `15a52a9a92b746cea99fc50665428892b68c7f81`;
+- focused validation: `26/26`;
+- guarded writer validation: `7/7`;
+- physical/device action during build and validation: none.
+
+The physical gate is unchanged. V4 is ready for test only and is not passed or
+mergeable until hardware proves a responsive Rockbox root in under 30 seconds,
+the approved complete title, no black gap or artifact, exactly two haptics, and
+working root input and sleep/wake.
+
 ## 2026-08-28 P14 V3 ready for physical test
 
 P14 V2 is rejected. The 110.215-second physical video

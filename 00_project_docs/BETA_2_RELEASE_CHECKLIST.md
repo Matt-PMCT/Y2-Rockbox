@@ -74,12 +74,17 @@ test builds, not Beta V2 releases.
      Android 4.4 `toolbox usleep` call, which made intended half-second retries
      execute as a tight startup loop. It also signalled title readiness before
      Rockbox initialization was complete and could repeat the ready haptic.
-   - P14 V3 replaces those loops with supported one-second sleeps, dispatches
-     HOME before noncritical policy, bounds provider polling, moves title
-     readiness to the final pre-root point, and makes the root haptic one-shot.
-     Its exact candidate is reproduced twice at SHA-256
-     `BE729DD4...4A8286`; focused validation passes `26/26` and its hash-bound
-     guarded writer passes `7/7`. Physical acceptance remains open.
+   - P14 V3 fixed the unsupported retry loop and produced a complete, stable
+     Rockbox title, but `IMG_3124.MOV` shows the title only at about 66.5
+     seconds followed by a lit black screen through the 92.4-second end. SD
+     evidence records two rapid Rockbox process losses and the relaunch safety
+     block. V3 is rejected.
+   - P14 V4 preserves the approved title path and moves all `org.rockbox`
+     component repairs before HOME launch. This avoids Android 4.4 Package
+     Manager killing the running app after dispatch. Its exact candidate is
+     reproduced twice at SHA-256 `ADFE9551...B2C345`; focused validation passes
+     `26/26` and its hash-bound guarded writer passes `7/7`. Physical
+     acceptance remains open.
 
 2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold

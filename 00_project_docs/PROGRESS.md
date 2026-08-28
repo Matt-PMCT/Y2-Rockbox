@@ -2,6 +2,29 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-28 — P14 V3 Physical Failure Proven; V4 Ready
+
+- `IMG_3124.MOV` measures first SPYCE at about 3.0 seconds, animation at 10.5
+  seconds, the complete Rockbox title at about 66.5 seconds, and a lit black
+  screen from about 68.5 seconds through the 92.408-second end. Rockbox root
+  never appeared, so V3 is rejected despite its good title frame and dwell.
+- The SD marker records `rapidRockboxFailures=2` and `relaunchBlocked=true`.
+  The black surface was the existing process-loss safety shield.
+- V3 changed three `org.rockbox` components with `pm enable` after acknowledged
+  HOME dispatch. Android 4.4 performs that operation without `DONT_KILL_APP`,
+  allowing Package Manager to kill the running package. This accounts for the
+  two rapid losses.
+- V4 retains the V3 native title path byte-for-byte, repairs Rockbox component
+  state before launch, allows one supported second for package changes to
+  settle, and prohibits post-launch Rockbox package mutation.
+- Two builds reproduced package SHA-256
+  `ADFE9551B2224D65CEB7EADF6BAFC70A4274DC700F96D455546EC43EF1B2C345`
+  and APK SHA-256
+  `BB393731E6209F11F995F8D8870BDE43A5E5631ECC554AC85A71B684D4E3794B`.
+  Focused validation passes `26/26`; guarded-writer validation passes `7/7`;
+  no physical/device action occurred. V4 is ready for physical test, not
+  passed.
+
 # 2026-08-28 — P14 V2 Rejected; Root-Cause-Driven V3 Ready
 
 - `IMG_3120.MOV` proves V2 never reached Rockbox through 110.215 seconds and
