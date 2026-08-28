@@ -2,6 +2,27 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-28 — P14 V2 Rejected; Root-Cause-Driven V3 Ready
+
+- `IMG_3120.MOV` proves V2 never reached Rockbox through 110.215 seconds and
+  produced extra haptics. SD evidence records 646 nominal readiness retries in
+  roughly 61 seconds.
+- The decisive fault was `toolbox usleep`: official Android 4.4 toolbox has no
+  such command, so the supposed half-second delays returned immediately and
+  hammered package/provider services during startup.
+- V2 also marked the early Rockbox logo as title-ready even though upstream
+  startup still had storage, settings, and database initialization remaining.
+- V3 uses supported one-second sleeps, removes repeated package dumps and
+  storage probes from pre-dispatch, bounds provider queries, dispatches HOME
+  before noncritical policy, and publishes the complete title only at the final
+  pre-root point. Its destination haptic is one-shot per boot.
+- Two builds reproduced the exact package SHA-256
+  `BE729DD4F70030A114CC0FD9BDEBDB8B5648B71FA750F35500381D027F4A8286`
+  and APK SHA-256
+  `D5D3410602ADC3067ED8443779B1B4ADAF2759276AA45F2677EE7788860CA7F0`.
+  Focused validation passes `26/26`; the guarded writer passes `7/7`; no device
+  was accessed. P14 V3 is ready for physical test, not passed.
+
 # 2026-08-27 — P14 V2 Corrected Candidate Ready
 
 - Replaced V1's known-broken app-private title file with a boot-ID-bound

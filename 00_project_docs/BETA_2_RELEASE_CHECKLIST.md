@@ -69,6 +69,17 @@ test builds, not Beta V2 releases.
      Power. Presentation must remain fail-open and must not block launch,
      sleep/wake, input, or route selection. Exactly two startup haptics are
      expected: first visible life and selected-UI readiness.
+   - Final-gate P14 V2 is rejected: its physical video ran SPYCE for more than
+     110 seconds without reaching Rockbox. Its route log exposed an unsupported
+     Android 4.4 `toolbox usleep` call, which made intended half-second retries
+     execute as a tight startup loop. It also signalled title readiness before
+     Rockbox initialization was complete and could repeat the ready haptic.
+   - P14 V3 replaces those loops with supported one-second sleeps, dispatches
+     HOME before noncritical policy, bounds provider polling, moves title
+     readiness to the final pre-root point, and makes the root haptic one-shot.
+     Its exact candidate is reproduced twice at SHA-256
+     `BE729DD4...4A8286`; focused validation passes `26/26` and its hash-bound
+     guarded writer passes `7/7`. Physical acceptance remains open.
 
 2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold

@@ -2,6 +2,68 @@
 
 Active branch: `beta2/01-boot-feedback-presentation-final`
 
+## 2026-08-28 P14 V3 ready for physical test
+
+P14 V2 is rejected. The 110.215-second physical video
+`/Users/bryce/Downloads/IMG_3120.MOV` shows the SPYCE animation continuing
+through the end of the recording, with multiple haptics and no Rockbox title or
+root. Its SD route log records 646 nominal readiness attempts between uptime
+4.52 and 65.24 seconds. The scripts used `toolbox usleep`, but Android 4.4's
+official toolbox does not provide that command; each intended 500 ms delay
+therefore returned immediately and turned startup into a tight loop of package
+and provider queries. V2 also published title readiness from
+`show_logo_boot()`, which upstream Rockbox calls before storage, settings, and
+database initialization, rather than immediately before `root_menu()`.
+
+V3 makes the launch and presentation paths truthful and bounded:
+
+- every retry uses Android 4.4's supported one-second `toolbox sleep`;
+- the route no longer performs repeated package dumps or writable-storage
+  probes before dispatch, and an acknowledged Rockbox HOME frame is dispatched
+  before noncritical component policy;
+- the presentation guard issues at most one bounded provider query per second;
+- Rockbox draws the complete title and publishes title readiness at the final
+  pre-root point, after all initialization, then naturally enters root;
+- root readiness can safely release presentation if the title transport is
+  lost, so presentation cannot block a functional Rockbox launch;
+- the root-ready haptic is one-shot per boot, while later root redraws still
+  update route state without vibrating again;
+- the Java animation loader now agrees with the packaged 39-frame animation.
+
+Official implementation references used for the repair:
+
+- Android 4.4 toolbox dispatcher and supported commands:
+  `https://android.googlesource.com/platform/system/core/+/refs/tags/android-4.4_r1/toolbox/`;
+- Android 4.4 integer sleep implementation:
+  `https://android.googlesource.com/platform/system/core/+/refs/tags/android-4.4_r1/toolbox/sleep.c`;
+- AOSP BootAnimation frame-boundary exit behavior:
+  `https://android.googlesource.com/platform/frameworks/base/+/dd214a796f8b97070645226d6a61f8651f9e13a0/cmds/bootanimation/BootAnimation.cpp`;
+- AOSP `content` provider command lifecycle:
+  `https://android.googlesource.com/platform/frameworks/base/+/792926a/cmds/content/src/com/android/commands/content/Content.java`;
+- AOSP acknowledged `am start -W` behavior:
+  `https://android.googlesource.com/platform/frameworks/base/+/4c5eb22/cmds/am/src/com/android/commands/am/Am.java`;
+- upstream Rockbox startup ordering:
+  `https://github.com/Rockbox/rockbox/blob/master/apps/main.c`.
+
+Exact twice-reproduced candidate:
+
+- package: `build-intermediates/beta2-p14-boot-presentation-v3-p12-base-test.zip`;
+- bytes: `362408253`;
+- SHA-256: `BE729DD4F70030A114CC0FD9BDEBDB8B5648B71FA750F35500381D027F4A8286`;
+- APK SHA-256: `D5D3410602ADC3067ED8443779B1B4ADAF2759276AA45F2677EE7788860CA7F0`;
+- accepted P12 input SHA-256:
+  `1127A6E7B9009EC31B37C080F914B5E433848CC7A579B926D7E4CB16AE1BC491`;
+- runtime implementation commit: `a66f4bb145696a31a84baccd9a82f3f0020c3718`;
+- Rockbox submodule commit: `c509c5ee564a86f40873b45a2488a96dc0c58e34`;
+- focused validation: `26/26`;
+- guarded writer validation: `7/7`;
+- physical/device action during build and validation: none.
+
+The physical gate remains: responsive Rockbox root in under 30 seconds;
+`SPYCE animation -> complete Rockbox title -> Rockbox root`; no black gap,
+dimming, freeze, upper-right artifact, restart, or extra haptic. V3 is ready
+for test only and is not passed or mergeable until the hardware result passes.
+
 ## 2026-08-27 P14 V2 ready for physical test
 
 P14 V2 corrects both V1 root causes without importing rejected historical boot
