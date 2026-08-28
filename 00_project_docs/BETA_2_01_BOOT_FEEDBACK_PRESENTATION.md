@@ -2,6 +2,94 @@
 
 Active branch: `beta2/01-boot-feedback-presentation-final`
 
+## 2026-08-28 P14 V4 rejected; root causes and V5 boundary
+
+The 76.475-second physical video `/Users/bryce/Downloads/IMG_3125.MOV`
+rejects V4. Frame review measures first visible SPYCE at about 3.0 seconds,
+motion beginning around 7.5 seconds, dimming at about 57 seconds, the complete
+Rockbox title around 66.5 seconds, and a visually corrupt root around 68.5
+seconds. The root retains title pixels. It accepts wheel input, but the first
+Power sleep/wake test failed. V4 therefore fails duration, brightness,
+continuous handoff, clean-root, and sleep/wake gates.
+
+The three fresh SD files are readable and internally consistent:
+
+- `y2_p14_v4_route_latest.txt`, SHA-256
+  `89D03312BA8CA2E7A2C44F363EB140CA75F3D8DB53595D69119F2F4679A73508`;
+- `y2_p14_v3_presentation_latest.txt`, SHA-256
+  `A8D5FA4811A2C283B157701D01D3EF79F3BCF1A791922A7766DD233DD01FF590`;
+- `y2_rockbox_v99_runtime_completion_marker.txt`, SHA-256
+  `E398A8D84F17F83B2667A4B4F7AC8237BA14B93A215D2AE80013D2243151153`.
+
+The evidence separates five faults:
+
+1. V4 treats `service check package/activity` as command readiness. Its first
+   three `pm enable` calls fail with `Could not access Package Manager`, and
+   early `am` calls cannot connect to Activity Manager. The accepted
+   `am start -W` then blocks for 33.834 seconds before Android reports the HOME
+   window drawn. Route dispatch is not acknowledged until uptime 57.59.
+2. The presentation guard cannot begin its provider gate until that blocking
+   command returns. It then kills each Java `content query` after one second
+   under startup load, misses Rockbox's valid title/root publications, and
+   releases only through `rockbox-foreground-transport-fail-open` at uptime
+   62.13. The handoff is therefore diagnostic, not authenticated.
+3. No visible application window owns `FLAG_KEEP_SCREEN_ON` during the native
+   animation. Android's screen timeout consequently dims the animation. A
+   previously implemented, isolated `SCREEN_BRIGHT_WAKE_LOCK` at submodule
+   commit `9444b7c175` directly addresses this fault; the broad candidate that
+   later reverted it failed for a separate launch-gate change.
+4. Native startup draws the title, waits 2.25 seconds, then enters the root
+   menu without clearing the native backing framebuffer. The first root list
+   draw is partial, while Android promotes every dirty update to the complete
+   surface. Stale title pixels therefore survive into the root. Clearing only
+   the backing buffer immediately before `root_menu()` allows the root draw to
+   replace the title without posting an intermediate black frame.
+5. The P14 V4 guarded writer rewrites all 12 targets, including `CACHE` and
+   `USRDATA`. That erases the persisted date/time and forces Android's
+   post-system-flash package reconciliation and dex work. The incorrect 2022
+   clock is therefore not a P05 runtime regression. Historical V13/V17 writers
+   instead wrote only `UBOOT`, `BOOTIMG`, `RECOVERY`, `LOGO`, and `ANDROID`,
+   preserving state; V17 physically reached responsive root in 26 seconds.
+
+The Power trace narrows the sleep/wake failure without pretending to prove more
+than the marker contains. Android received `KEYCODE_POWER`, paused and stopped
+Rockbox, then created/resumed Firmware Home. Rockbox never logged a subsequent
+resume. The key itself therefore reached Android; the broken part is returning
+from the HOME/screen-off lifecycle to the existing Rockbox task. V5 must add
+explicit screen-state markers around the existing `SCREEN_ON` receiver and
+make that receiver, rather than an unconditional HOME redispatch, the sole
+post-root wake return path.
+
+Under 30 seconds is achievable on an ordinary, state-preserving update/cold
+boot; the hardware has already proved 24–26 seconds. It cannot be honestly
+guaranteed on the first boot after deliberately rewriting SYSTEM, CACHE, and
+USRDATA because Android 4.4 must rebuild package and dex state on that path.
+
+V5 must not be built by incrementally patching V4's timing. Its constrained
+design is:
+
+1. Use a guarded five-target writer and preserve `CACHE`, `USRDATA`, partition
+   tables, preloader, and protected ranges.
+2. Wait for a real package command (`pm path org.rockbox` or an exact component
+   query) to succeed before applying component policy. Apply that policy once.
+3. Start the authenticated HOME router once with nonblocking `am start -n` and
+   mark dispatch accepted immediately; do not wait for a window draw with
+   `-W`, and do not mutate either application package on the critical path.
+4. Keep the current boot-ID-authenticated provider mailbox, but query it only
+   after the Rockbox process/provider is live and give the query a realistic
+   bounded timeout. Title/root publication, not a foreground fail-open, owns
+   native-animation release.
+5. Hold a bounded boot-only bright wake lock from native-animation ownership
+   through the title handoff, then release it before normal Rockbox operation.
+6. Display the title for one second, clear the native backing framebuffer
+   without posting it, draw root, then emit the final readiness haptic.
+7. Make Firmware Home sleep-aware after root readiness: it must not use
+   `TURN_SCREEN_ON` or redispatch merely because Power blanked the display;
+   after a real wake it should return to the existing single-task Rockbox
+   activity.
+
+No V5 candidate exists yet. V4 remains rejected and must not be merged.
+
 ## 2026-08-28 P14 V3 rejected; V4 ready for physical test
 
 The 92.408-second physical video `/Users/bryce/Downloads/IMG_3124.MOV`

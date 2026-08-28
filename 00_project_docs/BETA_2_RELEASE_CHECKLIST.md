@@ -83,8 +83,20 @@ test builds, not Beta V2 releases.
      component repairs before HOME launch. This avoids Android 4.4 Package
      Manager killing the running app after dispatch. Its exact candidate is
      reproduced twice at SHA-256 `ADFE9551...B2C345`; focused validation passes
-     `26/26` and its hash-bound guarded writer passes `7/7`. Physical
-     acceptance remains open.
+     `26/26` and its hash-bound guarded writer passes `7/7`.
+   - P14 V4 is physically rejected. `IMG_3125.MOV` reaches a visually corrupt
+     root only at about 68.5 seconds, after dimming and a glitched handoff; the
+     first sleep/wake test then failed. The route log proves synchronous
+     `am start -W` blocked for 33.834 seconds, while the presentation guard
+     missed the valid title/root provider signals and released only through a
+     diagnostic foreground fail-open. The full 12-partition writer also
+     rewrote `CACHE` and `USRDATA`, causing first-boot reconciliation and
+     resetting the saved clock. V5 is not built. Its required architecture is
+     a five-partition state-preserving update, package-command readiness rather
+     than binder-only readiness, one nonblocking authenticated HOME dispatch,
+     bounded authenticated title/root observation, a boot-only brightness wake
+     lock, a clean native framebuffer before root draw, and explicit
+     post-root sleep/wake handling.
 
 2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold

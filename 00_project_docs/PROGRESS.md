@@ -2,6 +2,29 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-28 — P14 V4 Physical Failure Diagnosed; V5 Not Built
+
+- `IMG_3125.MOV` reaches first SPYCE at about 3.0 seconds, dims around 57
+  seconds, shows the title around 66.5 seconds, and reaches a title-contaminated
+  root around 68.5 seconds. The first sleep/wake test then failed.
+- The route log proves `am start -W` blocked for 33.834 seconds and dispatch
+  was not acknowledged until uptime 57.59. The presentation guard subsequently
+  missed valid provider readiness and released through its diagnostic
+  foreground fail-open at uptime 62.13.
+- Root contamination is stale native title pixels: the title backing buffer is
+  never cleared before the root menu's partial first draw.
+- Dimming is Android's normal screen timeout while no visible window owns
+  `KEEP_SCREEN_ON`; the bounded boot-presentation wake-lock design already
+  exists as isolated prior work.
+- V4's 12-target writer rewrote both `CACHE` and `USRDATA`, resetting the saved
+  clock and triggering slow first-boot package/dex work. Historical five-target
+  V17 preserved state and physically reached responsive root in 26 seconds.
+- Under 30 seconds remains achievable for a state-preserving update and normal
+  cold boot. V5 must use a five-target writer, a real package-readiness probe,
+  one nonblocking authenticated HOME dispatch, a bounded authenticated ready
+  query, a boot-only wake lock, a clean title-to-root backing-buffer handoff,
+  and sleep-aware Firmware Home behavior. No V5 was built during diagnosis.
+
 # 2026-08-28 — P14 V3 Physical Failure Proven; V4 Ready
 
 - `IMG_3124.MOV` measures first SPYCE at about 3.0 seconds, animation at 10.5
