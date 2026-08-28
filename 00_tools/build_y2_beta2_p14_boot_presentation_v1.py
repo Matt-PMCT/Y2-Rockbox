@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
 P14_VARIANT = os.environ.get("Y2_P14_VARIANT", "v1")
-if P14_VARIANT not in ("v1", "v2", "v3", "v4", "v5"):
+if P14_VARIANT not in ("v1", "v2", "v3", "v4", "v5", "v6"):
     raise RuntimeError(f"unsupported P14 variant: {P14_VARIANT}")
 BUILD_ID = f"beta2-p14-boot-presentation-{P14_VARIANT}"
 P12_ROOT = (ROOT.parent / "P05-volume-long-press-skip" / "build-intermediates")
@@ -38,7 +38,7 @@ REPORT = WORK / f"{STEM}-build.json"
 ROUTE_SOURCE = ROOT / f"00_tools/y2_p14_boot_route_{P14_VARIANT}.sh"
 GUARD_SOURCE = ROOT / (
     "00_tools/y2_p14_presentation_guard_v5.sh"
-    if P14_VARIANT == "v5"
+    if P14_VARIANT in ("v5", "v6")
     else "00_tools/y2_p14_presentation_guard_v3.sh"
     if P14_VARIANT == "v4"
     else f"00_tools/y2_p14_presentation_guard_{P14_VARIANT}.sh")
@@ -201,8 +201,17 @@ def patch_boot_images(members: dict[str, bytes]) -> dict[str, object]:
     IMAGE_WORK.mkdir(parents=True)
     PATCHER.OUT = IMAGE_WORK
     PATCHER.CPIO_MTIME = CPIO_MTIME
-    route = ROUTE_SOURCE.read_bytes()
+    route_source = (ROOT / "00_tools/y2_p14_boot_route_v5.sh"
+                    if P14_VARIANT == "v6" else ROUTE_SOURCE)
+    route = route_source.read_bytes()
     guard = GUARD_SOURCE.read_bytes()
+    if P14_VARIANT == "v6":
+        route = route.replace(b"p14-v5", b"p14-v6").replace(
+                b"p14_v5", b"p14_v6").replace(
+                b"presentation-v5", b"presentation-v6")
+        guard = guard.replace(b"p14-v5", b"p14-v6").replace(
+                b"p14_v5", b"p14_v6").replace(
+                b"presentation-v5", b"presentation-v6")
     if not route.startswith(b"#!/system/bin/sh\n") \
             or not guard.startswith(b"#!/system/bin/sh\n"):
         raise RuntimeError("P14 init scripts have invalid shebangs")
@@ -396,14 +405,14 @@ def main() -> None:
     image_reports = patch_boot_images(members)
     system_report = build_system(base_firmware["system.img"])
     members["system.img"] = Path(system_report["system_img"]).read_bytes()
-    if P14_VARIANT == "v5":
+    if P14_VARIANT in ("v5", "v6"):
         members["MT6582_Android_scatter.txt"] = focused_five_target_scatter(
             base_firmware["MT6582_Android_scatter.txt"])
     changed = [name for name in FIRMWARE_FILES
                if members[name] != base_firmware[name]]
     expected_changed = (["MT6582_Android_scatter.txt", "boot.img",
                          "recovery.img", "system.img"]
-                        if P14_VARIANT == "v5"
+                        if P14_VARIANT in ("v5", "v6")
                         else ["boot.img", "recovery.img", "system.img"])
     if changed != expected_changed:
         raise RuntimeError(f"unexpected P14 partition delta: {changed}")
@@ -422,7 +431,9 @@ def main() -> None:
                                   if P14_VARIANT == "v3"
                                   else ("v4-prelaunch-package-settle"
                                         if P14_VARIANT == "v4"
-                                        else "v5-state-preserving-async-route")))),
+                                        else ("v5-state-preserving-async-route"
+                                              if P14_VARIANT == "v5"
+                                              else "v6-cross-process-route-race-repair"))))),
         "status": "physical-test candidate; not a Beta release",
         "build_parent_commit": head_commit,
         "accepted_main": main_commit,
@@ -442,7 +453,7 @@ def main() -> None:
                           "CACHE", "USRDATA"],
             "scatter_sha256": sha256_bytes(
                 members["MT6582_Android_scatter.txt"]),
-        } if P14_VARIANT == "v5" else {"mode": "legacy full package"}),
+        } if P14_VARIANT in ("v5", "v6") else {"mode": "legacy full package"}),
         "release_goals": {
             "responsive_rockbox_root_seconds": "under 30.000",
             "visible_order": "SPYCE animation -> Rockbox title -> Rockbox root",
@@ -493,7 +504,13 @@ def main() -> None:
                 "native backing framebuffer is cleared without posting before root draw",
                 "post-root HOME holds for the SCREEN_ON receiver to restore the existing Rockbox task",
                 "focused writer preserves CACHE and USRDATA",
-            ] if P14_VARIANT == "v5" else [] ),
+            ] if P14_VARIANT in ("v5", "v6") else [] ),
+            *( [
+                "boot-ID-authenticated route is copied into the isolated route process",
+                "two-second Firmware Home watchdog prevents an endless animation if service authorization is absent",
+                "route rejection is explicit in the runtime marker instead of silent",
+                "final Rockbox title dwell is approximately one second",
+            ] if P14_VARIANT == "v6" else [] ),
             "accepted P12 USB guard and broker retained byte-for-byte",
         ],
         "boot_image_patches": image_reports,
