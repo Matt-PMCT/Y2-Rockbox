@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
 P14_VARIANT = os.environ.get("Y2_P14_VARIANT", "v1")
-if P14_VARIANT not in ("v1", "v2", "v3"):
+if P14_VARIANT not in ("v1", "v2", "v3", "v4"):
     raise RuntimeError(f"unsupported P14 variant: {P14_VARIANT}")
 BUILD_ID = f"beta2-p14-boot-presentation-{P14_VARIANT}"
 P12_ROOT = (ROOT.parent / "P05-volume-long-press-skip" / "build-intermediates")
@@ -36,7 +36,10 @@ OUT = WORK / f"{STEM}-test.zip"
 OUT_SHA = WORK / f"{STEM}-test.zip.sha256.txt"
 REPORT = WORK / f"{STEM}-build.json"
 ROUTE_SOURCE = ROOT / f"00_tools/y2_p14_boot_route_{P14_VARIANT}.sh"
-GUARD_SOURCE = ROOT / f"00_tools/y2_p14_presentation_guard_{P14_VARIANT}.sh"
+GUARD_SOURCE = ROOT / (
+    "00_tools/y2_p14_presentation_guard_v3.sh"
+    if P14_VARIANT == "v4"
+    else f"00_tools/y2_p14_presentation_guard_{P14_VARIANT}.sh")
 ZIP_TIMESTAMP = (2026, 8, 27, 9, 0, 0)
 CPIO_MTIME = 1787814000
 FS_TIMESTAMP = "1787814000"
@@ -377,7 +380,9 @@ def main() -> None:
                       if P14_VARIANT == "v1"
                       else ("v2-verified-route-provider-title-handoff"
                             if P14_VARIANT == "v2"
-                            else "v3-direct-route-late-title-handoff")),
+                            else ("v3-direct-route-late-title-handoff"
+                                  if P14_VARIANT == "v3"
+                                  else "v4-prelaunch-package-settle"))),
         "status": "physical-test candidate; not a Beta release",
         "build_parent_commit": head_commit,
         "accepted_main": main_commit,
@@ -410,12 +415,16 @@ def main() -> None:
              if P14_VARIANT == "v1"
              else ("route waits for registered Rockbox/Stock components and writable primary storage before dispatch"
                    if P14_VARIANT == "v2"
-                   else "acknowledged HOME dispatch itself is the package-readiness probe; storage readiness remains in the app coordinator")),
+                   else ("acknowledged HOME dispatch itself is the package-readiness probe; storage readiness remains in the app coordinator"
+                         if P14_VARIANT == "v3"
+                         else "Rockbox package components settle before acknowledged HOME dispatch; only the separate Stock package is changed afterward"))),
             ("package dumps, writable-storage probes, synchronous am -W waits and storage evidence copies removed from launch-critical path"
              if P14_VARIANT == "v1"
              else ("authenticated HOME dispatch is synchronously acknowledged and retried only on a real launch error"
                    if P14_VARIANT == "v2"
-                   else "unsupported KitKat toolbox usleep calls and tight Binder/package polling loops are removed")),
+                   else ("unsupported KitKat toolbox usleep calls and tight Binder/package polling loops are removed"
+                         if P14_VARIANT == "v3"
+                         else "post-launch pm mutations against org.rockbox are prohibited because KitKat may kill the changed package"))),
             ("one bounded authenticated HOME reassert at 22 seconds"
              if P14_VARIANT == "v1"
              else ("presentation timeout never exposes a blank Android surface"
