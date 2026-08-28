@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Focused offline validation for the state-preserving P14 V5 candidate."""
+"""Focused offline validation for state-preserving P14 V5/V6 candidates."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -16,14 +17,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
+VARIANT = os.environ.get("Y2_P14_VALIDATION_VARIANT", "v5")
+if VARIANT not in ("v5", "v6"):
+    raise RuntimeError(f"unsupported P14 validation variant: {VARIANT}")
+BUILD_ID = f"beta2-p14-boot-presentation-{VARIANT}"
 P12_ROOT = ROOT.parent / "P05-volume-long-press-skip" / "build-intermediates"
 BASE = P12_ROOT / "beta2-p12-volume-longpress-v5-p11-base-test.zip"
 BASE_SHA = "1127A6E7B9009EC31B37C080F914B5E433848CC7A579B926D7E4CB16AE1BC491"
-STEM = "beta2-p14-boot-presentation-v5-p12-base"
+STEM = f"{BUILD_ID}-p12-base"
 CANDIDATE = WORK / f"{STEM}-test.zip"
-APK_DIR = WORK / "rockbox-android-y2-beta2-p14-boot-presentation-v5"
-APK = APK_DIR / "rockbox-y2-beta2-p14-boot-presentation-v5.apk"
-FULL = APK_DIR / "rockbox-y2-beta2-p14-boot-presentation-v5-full.zip"
+APK_DIR = WORK / f"rockbox-android-y2-{BUILD_ID}"
+APK = APK_DIR / f"rockbox-y2-{BUILD_ID}.apk"
+FULL = APK_DIR / f"rockbox-y2-{BUILD_ID}-full.zip"
 MONITOR = APK_DIR / "y2_volume_hold"
 ROUTE_SOURCE = ROOT / "00_tools/y2_p14_boot_route_v5.sh"
 GUARD_SOURCE = ROOT / "00_tools/y2_p14_presentation_guard_v5.sh"
@@ -85,6 +90,15 @@ def parse_downloads(scatter: bytes) -> tuple[str, ...]:
     return tuple(names)
 
 
+def expected_script(path: Path) -> bytes:
+    payload = path.read_bytes()
+    if VARIANT == "v6":
+        payload = payload.replace(b"p14-v5", b"p14-v6").replace(
+            b"p14_v5", b"p14_v6").replace(
+            b"presentation-v5", b"presentation-v6")
+    return payload
+
+
 def main() -> None:
     checks: list[dict[str, object]] = []
 
@@ -131,7 +145,9 @@ def main() -> None:
     manifest = json.loads(new[f"{STEM}-test.json"])
     writer = manifest.get("writer", {})
     check("state_preserving_manifest",
-          manifest.get("iteration") == "v5-state-preserving-async-route"
+          manifest.get("iteration") == (
+              "v5-state-preserving-async-route" if VARIANT == "v5"
+              else "v6-cross-process-route-race-repair")
           and manifest.get("base", {}).get("sha256") == BASE_SHA
           and manifest.get("changed_from_p12")
               == ["boot.img", "recovery.img", "system.img"]
@@ -159,8 +175,9 @@ def main() -> None:
           and kernels["boot.img"] == digest(old_boot_parts["kernel"])
           and kernels["recovery.img"] == digest(old_recovery_parts["kernel"]),
           kernels)
-    check("embedded_v5_scripts_exact",
-          route == ROUTE_SOURCE.read_bytes() and guard == GUARD_SOURCE.read_bytes(),
+    check("embedded_variant_scripts_exact",
+          route == expected_script(ROUTE_SOURCE)
+          and guard == expected_script(GUARD_SOURCE),
           {"route": digest(route), "guard": digest(guard)})
     check("accepted_usb_and_earlydiag_exact",
           all(image_entries["boot.img"][name] == old_scripts[name]
@@ -205,7 +222,7 @@ def main() -> None:
           and "presentation-timeout" not in guard_text,
           {"queries": guard_text.count('$CONTENT" query'),
            "failOpen": "rockbox-foreground-transport-fail-open" in guard_text})
-    with tempfile.TemporaryDirectory(prefix="y2-p14-v5-shell-") as name:
+    with tempfile.TemporaryDirectory(prefix=f"y2-p14-{VARIANT}-shell-") as name:
         shell_results = {}
         for filename, payload in (("route.sh", route), ("guard.sh", guard)):
             path = Path(name) / filename
@@ -225,10 +242,12 @@ def main() -> None:
     final_start = main_source.index("global_status.last_volume_change = 0;")
     final_end = main_source.index("root_menu();", final_start)
     final_block = main_source[final_start:final_end]
+    title_sleep = ("sleep(2 * HZ + HZ / 4);" if VARIANT == "v5"
+                   else "sleep(HZ + HZ / 4);")
     check("clean_title_to_root_backing_store",
           final_block.index("show_logo_boot();")
               < final_block.index("android_rockbox_title_ready();")
-              < final_block.index("sleep(2 * HZ + HZ / 4);")
+              < final_block.index(title_sleep)
               < final_block.index("lcd_clear_display();")
           and "lcd_update" not in final_block[final_block.index(
               "lcd_clear_display();"):], final_block)
@@ -246,11 +265,27 @@ def main() -> None:
           and "owner=SCREEN_ON-receiver" in home
           and "screen-on reasserted existing Rockbox task ownership" in receiver,
           "HOME cannot turn the panel back on after root; SCREEN_ON restores singleTask")
+    if VARIANT == "v6":
+        check("cross_process_route_race_closed",
+              "EXTRA_AUTHENTICATED_ROUTE" in shield
+              and "EXTRA_AUTHENTICATED_BOOT_ID" in shield
+              and "acceptAuthenticatedRouteStart" in shield
+              and "route-shield-authenticated-intent" in shield
+              and "addAuthenticatedRoute(coordinator, route);" in home
+              and "addAuthenticatedRoute(coordinator, route, currentBootId);"
+                  in receiver,
+              "boot-ID-bound route is established inside :route before validation")
+        check("endless_animation_watchdog",
+              "ROCKBOX_SERVICE_FALLBACK_MS = 2000L" in home
+              and "firmware-home-service-watchdog" in home
+              and "fallback launched Rockbox" in home
+              and "reject route start" in shield,
+              "missing service authorization gets one bounded fallback launch")
 
     simg2img = command("simg2img", "/opt/homebrew/bin/simg2img")
     debugfs = command("debugfs", "/opt/homebrew/opt/e2fsprogs/sbin/debugfs")
     e2fsck = command("e2fsck", "/opt/homebrew/opt/e2fsprogs/sbin/e2fsck")
-    with tempfile.TemporaryDirectory(prefix="y2-p14-v5-system-") as name:
+    with tempfile.TemporaryDirectory(prefix=f"y2-p14-{VARIANT}-system-") as name:
         temp = Path(name)
         sparse, raw = temp / "system.img", temp / "system.raw"
         sparse.write_bytes(new["system.img"])
@@ -279,10 +314,10 @@ def main() -> None:
               and resources == FULL.read_bytes(),
               {"apk": file_digest(system_apk), "native": file_digest(system_native)})
         compiled_tokens = (
-            b"beta2-p14-boot-presentation-v5", b"rockbox_root_ready_boot_id",
+            BUILD_ID.encode(), b"rockbox_root_ready_boot_id",
             b"SCREEN_ON-receiver", b"boot presentation wake lock acquired",
             b"screen-on reasserted existing Rockbox task ownership")
-        check("compiled_v5_contract",
+        check("compiled_variant_contract",
               all(token in dex for token in compiled_tokens),
               {token.decode(): dex.count(token) for token in compiled_tokens})
         with zipfile.ZipFile(io.BytesIO(animation.read_bytes())) as archive:

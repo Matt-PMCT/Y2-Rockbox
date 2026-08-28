@@ -3,15 +3,19 @@
 
 import hashlib
 import json
+import os
 import zipfile
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+VARIANT = os.environ.get("Y2_P14_WRITER_VARIANT", "v5")
+if VARIANT not in ("v5", "v6"):
+    raise RuntimeError(f"unsupported P14 writer variant: {VARIANT}")
 PACKAGE = (ROOT / "build-intermediates"
-           / "beta2-p14-boot-presentation-v5-p12-base-test.zip")
+           / f"beta2-p14-boot-presentation-{VARIANT}-p12-base-test.zip")
 MANIFEST = (ROOT / "config"
-            / "y2-beta2-p14-boot-presentation-v5-guarded-writer-package-manifest.json")
+            / f"y2-beta2-p14-boot-presentation-{VARIANT}-guarded-writer-package-manifest.json")
 
 
 def digest(data: bytes) -> str:
@@ -29,7 +33,7 @@ def file_digest(path: Path) -> str:
 def main() -> None:
     with zipfile.ZipFile(PACKAGE) as archive:
         if archive.testzip() is not None:
-            raise RuntimeError("P14 V5 package failed CRC")
+            raise RuntimeError(f"P14 {VARIANT.upper()} package failed CRC")
         members = [{"name": item.filename, "size": item.file_size,
                     "sha256": digest(archive.read(item))}
                    for item in archive.infolist()]

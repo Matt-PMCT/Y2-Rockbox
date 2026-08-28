@@ -92,16 +92,30 @@ test builds, not Beta V2 releases.
      diagnostic foreground fail-open. The full 12-partition writer also
      rewrote `CACHE` and `USRDATA`, causing first-boot reconciliation and
      resetting the saved clock.
-   - P14 V5 implements that required architecture: a five-partition
+   - P14 V5 implemented that required architecture: a five-partition
      state-preserving update, real package-command readiness, one nonblocking
      authenticated HOME dispatch, bounded authenticated title/root observation,
      a boot-only brightness wake lock, a clean native framebuffer before root
      draw, and explicit post-root sleep/wake handling. The APK rebuilt to the
      same SHA-256, the complete package rebuilt byte-identically twice, focused
-     validation passes `22/22`, and the state-preserving guarded writer passes
-     `7/7`. V5 is ready for physical testing; it is not accepted until the
-     under-30-second, clean title/root, responsiveness, and sleep/wake gates pass
-     on hardware.
+     validation passed `22/22`, and the state-preserving guarded writer passed
+     `7/7`. It nevertheless failed physically: the animation ran for more than
+     two minutes and Rockbox never launched.
+   - V5 SD evidence proves the route script dispatched HOME at uptime 18.65,
+     but the isolated `:route` process had cached `route=unset` from an earlier
+     storage broadcast. It silently rejected the service start at uptime
+     18.715. No Rockbox authorization, activity, native-core, title, or root
+     marker followed. This is an Android 4.4 cross-process preference race,
+     not an SD-card or animation-decoding failure.
+   - P14 V6 carries the already-authenticated route and current boot ID in the
+     in-package service intent, establishes that session inside `:route` before
+     validation, records any rejection explicitly, and adds one two-second
+     Firmware Home fallback if service authorization is absent. The final title
+     dwell is approximately one second. The package remains a five-target,
+     state-preserving update. Focused validation passes `24/24`; its hash-bound
+     guarded writer passes `7/7`. V6 is ready for physical testing and is not
+     accepted until all under-30-second, clean-title/root, responsiveness, and
+     sleep/wake gates pass on hardware.
 
 2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold

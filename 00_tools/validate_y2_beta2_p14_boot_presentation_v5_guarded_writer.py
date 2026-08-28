@@ -5,12 +5,17 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import zipfile
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+VARIANT = os.environ.get("Y2_P14_WRITER_VARIANT", "v5")
+if VARIANT not in ("v5", "v6"):
+    raise RuntimeError(f"unsupported P14 writer variant: {VARIANT}")
+VARIANT_LABEL = VARIANT.upper()
 TOOLS = next((path for path in (
     ROOT.parent / "y2-rbox-toolchains",
     ROOT.parents[1] / "y2-rbox-toolchains") if path.is_dir()),
@@ -18,20 +23,31 @@ TOOLS = next((path for path in (
 PYTHON = TOOLS / "innioasis-readback-venv/bin/python"
 BINDING = (ROOT / "00_tools"
            / "run_y2_beta2_p14_boot_presentation_v5_guarded_writer_offline.py")
-FLASH = ROOT / "00_tools/run_y2_beta2_p14_boot_presentation_v5_guarded_flash.py"
+FLASH = ROOT / ("00_tools/run_y2_beta2_p14_boot_presentation_v5_guarded_flash.py"
+                if VARIANT == "v5" else
+                "00_tools/run_y2_beta2_p14_boot_presentation_v6_guarded_flash.py")
 PACKAGE = (ROOT / "build-intermediates"
-           / "beta2-p14-boot-presentation-v5-p12-base-test.zip")
+           / f"beta2-p14-boot-presentation-{VARIANT}-p12-base-test.zip")
 MANIFEST = (ROOT / "config"
-            / "y2-beta2-p14-boot-presentation-v5-guarded-writer-package-manifest.json")
+            / f"y2-beta2-p14-boot-presentation-{VARIANT}-guarded-writer-package-manifest.json")
 FOCUSED = (ROOT / "build-intermediates"
-           / "beta2-p14-boot-presentation-v5-p12-base-focused-validation.json")
+           / f"beta2-p14-boot-presentation-{VARIANT}-p12-base-focused-validation.json")
 RAW = (ROOT / "build-intermediates"
-       / "beta2-p14-boot-presentation-v5-system/system.raw.img")
+       / f"beta2-p14-boot-presentation-{VARIANT}-system/system.raw.img")
 REPORT = (ROOT / "build-intermediates"
-          / "beta2-p14-boot-presentation-v5-guarded-writer.json")
-PACKAGE_SHA = "48efd12d0afe50f22a900878cd99a7967c371ebbb61eee3e87905a9014655147"
-MANIFEST_SHA = "baef4a7812b58ba345fad2b1c59e6141312943da994189cdc1b6ea2389afab8c"
-RAW_SHA = "4c43651a837d3c5fd37924c7b38a3b2dc2fa7a6405983ce623e5c970d41695c2"
+          / f"beta2-p14-boot-presentation-{VARIANT}-guarded-writer.json")
+PACKAGE_SHA = {
+    "v5": "48efd12d0afe50f22a900878cd99a7967c371ebbb61eee3e87905a9014655147",
+    "v6": "59449b90b05de4b99344c9f0522c781eb23ef6a9180b549300b700b3a057960f",
+}[VARIANT]
+MANIFEST_SHA = {
+    "v5": "baef4a7812b58ba345fad2b1c59e6141312943da994189cdc1b6ea2389afab8c",
+    "v6": "cbaa6d518479a17da87bae1427277a51d8398a71cab44a243ba3e1364f04b6a0",
+}[VARIANT]
+RAW_SHA = {
+    "v5": "4c43651a837d3c5fd37924c7b38a3b2dc2fa7a6405983ce623e5c970d41695c2",
+    "v6": "efdd346f4d2bd1e64efa875a3a7619d49c58a88ff05b33b42cc19c579d1702dc",
+}[VARIANT]
 ORDER = ["UBOOT", "BOOTIMG", "RECOVERY", "LOGO", "ANDROID"]
 
 
@@ -51,7 +67,8 @@ def main() -> None:
 
     focused = json.loads(FOCUSED.read_text(encoding="utf-8"))
     check("focused_candidate", focused.get("status") == "PASS"
-          and focused.get("passed") == 22 and focused.get("total") == 22
+          and focused.get("passed") == (22 if VARIANT == "v5" else 24)
+          and focused.get("total") == (22 if VARIANT == "v5" else 24)
           and focused.get("candidate_sha256", "").lower() == PACKAGE_SHA,
           {"result": f"{focused.get('passed')}/{focused.get('total')}",
            "package": focused.get("candidate_sha256")})
@@ -104,7 +121,7 @@ def main() -> None:
           and plan.get("android_full_readback_bytes") == 859832320
           and plan.get("android_full_readback_sha256") == RAW_SHA
           and plan.get("focused_final_verifier")
-              == "five-target-full-readback; Android compared to pinned P14 V5 raw image",
+              == f"five-target-full-readback; Android compared to pinned P14 {VARIANT_LABEL} raw image",
           {key: plan.get(key) for key in (
               "postwrite_full_readbacks", "android_full_readback_bytes",
               "android_full_readback_sha256", "focused_final_verifier")})
@@ -120,7 +137,7 @@ def main() -> None:
            "device_accessed": plan.get("device_accessed")})
 
     passed = sum(bool(item["passed"]) for item in checks.values())
-    report = {"candidate": "P14 V5 state-preserving guarded writer",
+    report = {"candidate": f"P14 {VARIANT_LABEL} state-preserving guarded writer",
               "status": "offline-pass-hash-bound" if passed == len(checks) else "fail",
               "passed": passed, "total": len(checks),
               "physical_execution_started": False, "device_accessed": False,

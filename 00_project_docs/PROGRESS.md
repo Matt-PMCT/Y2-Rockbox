@@ -2,6 +2,27 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-29 — P14 V5 Route Race Proven; State-Preserving V6 Ready
+
+- V5 physically failed with more than two minutes of animation and no Rockbox;
+  the operator stopped it with the pinhole reset.
+- SD evidence proves route dispatch completed at uptime 18.65 seconds. The
+  isolated `:route` process had already cached `route=unset`, then silently
+  rejected the Rockbox service start at uptime 18.715. No authorization,
+  activity, native-core, title, or root marker followed.
+- V6 carries the authenticated route and boot ID directly into the non-exported
+  service, refreshes the route session within `:route`, logs every rejection,
+  and adds one two-second HOME fallback if service authorization is missing.
+- The final title dwell is reduced to approximately one second. The accepted
+  P12 features, V5 brightness/sleep lifecycle, and five-target state-preserving
+  writer remain intact.
+- Exact V6 package SHA-256 is
+  `59449B90B05DE4B99344C9F0522C781EB23EF6A9180B549300B700B3A057960F`;
+  APK SHA-256 is
+  `E265377262D86B6DB22D1C39C0C752B63ECE26B9CF912016B54FDCC69ED273B8`.
+  Focused validation passes `24/24`; guarded-writer validation passes `7/7`;
+  no device was accessed. V6 is ready for the complete P14 physical gate.
+
 # 2026-08-28 — P14 V4 Physical Failure Diagnosed; V5 Not Built
 
 - `IMG_3125.MOV` reaches first SPYCE at about 3.0 seconds, dims around 57

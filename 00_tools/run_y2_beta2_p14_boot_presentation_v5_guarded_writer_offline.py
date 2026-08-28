@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import signal
 import sys
 import tempfile
@@ -17,17 +18,32 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
+VARIANT = os.environ.get("Y2_P14_WRITER_VARIANT", "v5")
+if VARIANT not in ("v5", "v6"):
+    raise RuntimeError(f"unsupported P14 writer variant: {VARIANT}")
+VARIANT_LABEL = VARIANT.upper()
 TOOLCHAINS = ROOT.parent / "y2-rbox-toolchains"
 BASE_BINDING = ROOT / "00_tools/_y2_p14_v5_focused_writer_base.py"
 BASE_BINDING_SHA256 = "2482b0373ad1fac7105e86f4c2f1352ceae48161daf8808c874ee5f628c143da"
-LOCKED_PACKAGE = ROOT / "build-intermediates/beta2-p14-boot-presentation-v5-p12-base-test.zip"
-LOCKED_PACKAGE_SHA256 = "48efd12d0afe50f22a900878cd99a7967c371ebbb61eee3e87905a9014655147"
-LOCKED_MANIFEST = ROOT / "config/y2-beta2-p14-boot-presentation-v5-guarded-writer-package-manifest.json"
-LOCKED_MANIFEST_SHA256 = "baef4a7812b58ba345fad2b1c59e6141312943da994189cdc1b6ea2389afab8c"
+LOCKED_PACKAGE = ROOT / (
+    f"build-intermediates/beta2-p14-boot-presentation-{VARIANT}-p12-base-test.zip")
+LOCKED_PACKAGE_SHA256 = {
+    "v5": "48efd12d0afe50f22a900878cd99a7967c371ebbb61eee3e87905a9014655147",
+    "v6": "59449b90b05de4b99344c9f0522c781eb23ef6a9180b549300b700b3a057960f",
+}[VARIANT]
+LOCKED_MANIFEST = ROOT / (
+    f"config/y2-beta2-p14-boot-presentation-{VARIANT}-guarded-writer-package-manifest.json")
+LOCKED_MANIFEST_SHA256 = {
+    "v5": "baef4a7812b58ba345fad2b1c59e6141312943da994189cdc1b6ea2389afab8c",
+    "v6": "cbaa6d518479a17da87bae1427277a51d8398a71cab44a243ba3e1364f04b6a0",
+}[VARIANT]
 LOCKED_SCATTER_SHA256 = "dc2f0769ed4697fe16846fab092a2d7fd91f6ea117957c9ec4b8ef5eca83e658"
 SYSTEM_RAW = (ROOT / "build-intermediates"
-              / "beta2-p14-boot-presentation-v5-system/system.raw.img")
-SYSTEM_RAW_SHA256 = "4c43651a837d3c5fd37924c7b38a3b2dc2fa7a6405983ce623e5c970d41695c2"
+              / f"beta2-p14-boot-presentation-{VARIANT}-system/system.raw.img")
+SYSTEM_RAW_SHA256 = {
+    "v5": "4c43651a837d3c5fd37924c7b38a3b2dc2fa7a6405983ce623e5c970d41695c2",
+    "v6": "efdd346f4d2bd1e64efa875a3a7619d49c58a88ff05b33b42cc19c579d1702dc",
+}[VARIANT]
 SYSTEM_RAW_BYTES = 859832320
 
 EXPECTED_SCATTER_ORDER = ("UBOOT", "BOOTIMG", "RECOVERY", "LOGO", "ANDROID")
@@ -169,7 +185,7 @@ def validate_locked_package() -> dict[str, Any]:
         "prewrite_table_probes": list(TABLE_PROBES),
         "postwrite_full_readbacks": list(EXPECTED_FINAL_ORDER),
         "focused_final_verifier":
-            "five-target-full-readback; Android compared to pinned P14 V5 raw image",
+            f"five-target-full-readback; Android compared to pinned P14 {VARIANT_LABEL} raw image",
         "android_full_readback_bytes": SYSTEM_RAW_BYTES,
         "android_full_readback_sha256": SYSTEM_RAW_SHA256,
         "preserved_partitions": [
@@ -314,7 +330,7 @@ def offline_plan() -> dict[str, object]:
     plan = validate_locked_package()
     writer.prepare_runtime()
     plan.update({
-        "binding": "beta2-p14-boot-presentation-v5-state-preserving",
+        "binding": f"beta2-p14-boot-presentation-{VARIANT}-state-preserving",
         "base_binding": str(BASE_BINDING),
         "base_binding_sha256": BASE_BINDING_SHA256,
         "source_writer": str(base.SOURCE_WRITER),

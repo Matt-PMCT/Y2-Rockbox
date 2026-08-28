@@ -7,17 +7,31 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import zipfile
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+VARIANT = os.environ.get("Y2_P14_WRITER_VARIANT", "v5")
+if VARIANT not in ("v5", "v6"):
+    raise RuntimeError(f"unsupported P14 writer variant: {VARIANT}")
+VARIANT_LABEL = VARIANT.upper()
 BINDING_PATH = (ROOT / "00_tools"
                 / "run_y2_beta2_p14_boot_presentation_v5_guarded_writer_offline.py")
-BINDING_SHA256 = "f68de2060e2003325f9dd30087b83eff75abefc085411d5a2fc1a294c03c543a"
-PACKAGE_SHA256 = "48efd12d0afe50f22a900878cd99a7967c371ebbb61eee3e87905a9014655147"
-MANIFEST_SHA256 = "baef4a7812b58ba345fad2b1c59e6141312943da994189cdc1b6ea2389afab8c"
-SYSTEM_RAW_SHA256 = "4c43651a837d3c5fd37924c7b38a3b2dc2fa7a6405983ce623e5c970d41695c2"
+BINDING_SHA256 = "95bc1148c874d8fffa5cd2b2852bfec885aa41da59d4e64039eb8ec100a708d6"
+PACKAGE_SHA256 = {
+    "v5": "48efd12d0afe50f22a900878cd99a7967c371ebbb61eee3e87905a9014655147",
+    "v6": "59449b90b05de4b99344c9f0522c781eb23ef6a9180b549300b700b3a057960f",
+}[VARIANT]
+MANIFEST_SHA256 = {
+    "v5": "baef4a7812b58ba345fad2b1c59e6141312943da994189cdc1b6ea2389afab8c",
+    "v6": "cbaa6d518479a17da87bae1427277a51d8398a71cab44a243ba3e1364f04b6a0",
+}[VARIANT]
+SYSTEM_RAW_SHA256 = {
+    "v5": "4c43651a837d3c5fd37924c7b38a3b2dc2fa7a6405983ce623e5c970d41695c2",
+    "v6": "efdd346f4d2bd1e64efa875a3a7619d49c58a88ff05b33b42cc19c579d1702dc",
+}[VARIANT]
 
 
 class P14V5ExecutionGuardError(RuntimeError):
@@ -65,7 +79,7 @@ def validated_plan() -> dict[str, object]:
         "execution_model": "single-process-direct-mtk-core",
         "extracted_payload_rehash_before_connect": True,
         "focused_final_verifier":
-            "five-target-full-readback; Android compared to pinned P14 V5 raw image",
+            f"five-target-full-readback; Android compared to pinned P14 {VARIANT_LABEL} raw image",
         "android_full_readback_bytes": 859832320,
         "android_full_readback_sha256": SYSTEM_RAW_SHA256,
         "state_preserving_update": True,
@@ -105,7 +119,7 @@ def main() -> int:
         return binding.run_execute()
     except (P14V5ExecutionGuardError, binding.writer.GateCGuardError,
             zipfile.BadZipFile, json.JSONDecodeError) as exc:
-        print(f"P14 V5 guarded execution failure: {exc}")
+        print(f"P14 {VARIANT_LABEL} guarded execution failure: {exc}")
         return 1
 
 

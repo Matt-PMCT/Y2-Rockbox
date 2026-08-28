@@ -2,6 +2,53 @@
 
 Active branch: `beta2/01-boot-feedback-presentation-final`
 
+## 2026-08-29 P14 V5 rejected; V6 closes the isolated-route race
+
+V5 is physically rejected. Its animation ran for more than two minutes without
+Rockbox and the operator stopped it with the pinhole reset. The SD chronology
+proves the shell route was not stalled: it accepted nonblocking HOME dispatch
+at uptime 18.65 seconds. Firmware Home authenticated Rockbox and committed the
+session at 18.643–18.708. The already-running `:route` process had handled a
+storage broadcast with `route=unset` at 18.677, then entered
+`Y2RouteShieldService.onStartCommand` at 18.715 and emitted nothing further.
+
+The exact failure is Android 4.4 cross-process SharedPreferences staleness. V5
+silently compared the stale `unset` route with required `rockbox`, stopped the
+service, and left no launch owner. The animation then waited indefinitely for a
+title that could never be produced.
+
+V6 fixes only that handoff class of failure while retaining the P12 feature
+baseline and V5's five-target state-preserving writer:
+
+- Firmware Home and the authenticated route receiver copy the selected route
+  and current Linux boot ID into the non-exported service intent;
+- `:route` validates that boot ID and establishes its own current session
+  before launch validation;
+- every mismatch now produces an explicit marker;
+- if no Binder launch authorization exists after two seconds, Firmware Home
+  performs one boot-bound singleTask Rockbox fallback instead of allowing an
+  endless animation;
+- the complete final Rockbox title remains for approximately one second before
+  the clean root draw.
+
+V6 focused validation passes `24/24`; its state-preserving writer passes `7/7`.
+No device was accessed during those checks. The physical criteria remain:
+responsive root under 30 seconds, SPYCE animation to a complete title to a
+clean root, no dim/black/glitch/artifacts, immediate input, working short-Power
+sleep/wake and timeout sleep, and intact user state.
+
+Exact V6 candidate SHA-256:
+`59449B90B05DE4B99344C9F0522C781EB23EF6A9180B549300B700B3A057960F`.
+
+APK SHA-256:
+`E265377262D86B6DB22D1C39C0C752B63ECE26B9CF912016B54FDCC69ED273B8`.
+
+Raw Android image SHA-256:
+`EFDD346F4D2BD1E64EFA875A3A7619D49C58A88FF05B33B42CC19C579D1702DC`.
+
+Package-member manifest SHA-256:
+`CBAA6D518479A17DA87BAE1427277A51D8398A71CAB44A243BA3E1364F04B6A0`.
+
 ## 2026-08-28 P14 V4 rejected; root causes and V5 boundary
 
 The 76.475-second physical video `/Users/bryce/Downloads/IMG_3125.MOV`

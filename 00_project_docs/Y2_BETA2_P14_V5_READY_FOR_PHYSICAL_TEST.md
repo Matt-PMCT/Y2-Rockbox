@@ -4,8 +4,24 @@ Date: 2026-08-28
 
 Branch: `beta2/01-boot-feedback-presentation-final`
 
-Status: Ready for physical test. P14 V1–V4 remain rejected. V5 is not a Beta
-release and is not accepted until the complete physical gate passes.
+Status: **Physically rejected.** P14 V1–V5 are rejected. V5 ran the native
+animation for more than two minutes without launching Rockbox and was stopped
+with the pinhole reset. Use the separately documented V6 candidate only.
+
+## V5 physical failure evidence
+
+The root route script completed its nonblocking HOME dispatch at uptime
+18.65 seconds. Android then created Firmware Home, authenticated the Rockbox
+route, and committed the new route session. A storage broadcast in the
+separate `:route` process had already cached `route=unset`, however. The route
+service logged `onStartCommand` at uptime 18.715 and produced no launch,
+authorization, native-core, title, or root event afterward.
+
+V5 silently rejected the service start because Android 4.4's cross-process
+SharedPreferences view was stale. No code remained to launch Rockbox, while
+the native animation gate correctly continued waiting. The empty presentation
+export is consistent with the pinhole reset interrupting its final copy and is
+not used as evidence that the guard never ran.
 
 ## Physical pass criteria
 
