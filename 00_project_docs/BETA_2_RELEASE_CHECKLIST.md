@@ -91,12 +91,17 @@ test builds, not Beta V2 releases.
      missed the valid title/root provider signals and released only through a
      diagnostic foreground fail-open. The full 12-partition writer also
      rewrote `CACHE` and `USRDATA`, causing first-boot reconciliation and
-     resetting the saved clock. V5 is not built. Its required architecture is
-     a five-partition state-preserving update, package-command readiness rather
-     than binder-only readiness, one nonblocking authenticated HOME dispatch,
-     bounded authenticated title/root observation, a boot-only brightness wake
-     lock, a clean native framebuffer before root draw, and explicit
-     post-root sleep/wake handling.
+     resetting the saved clock.
+   - P14 V5 implements that required architecture: a five-partition
+     state-preserving update, real package-command readiness, one nonblocking
+     authenticated HOME dispatch, bounded authenticated title/root observation,
+     a boot-only brightness wake lock, a clean native framebuffer before root
+     draw, and explicit post-root sleep/wake handling. The APK rebuilt to the
+     same SHA-256, the complete package rebuilt byte-identically twice, focused
+     validation passes `22/22`, and the state-preserving guarded writer passes
+     `7/7`. V5 is ready for physical testing; it is not accepted until the
+     under-30-second, clean title/root, responsiveness, and sleep/wake gates pass
+     on hardware.
 
 2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold
