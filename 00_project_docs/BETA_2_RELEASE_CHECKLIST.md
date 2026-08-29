@@ -124,9 +124,20 @@ test builds, not Beta V2 releases.
      environment, preserves a single native-animation brightness owner with a
      CPU-only wake lock, and retains one Android-side Rockbox destination
      haptic. The APK/package rebuilt byte-identically twice. Focused validation
-     passes `26/26`; its hash-bound state-preserving writer passes `7/7`. V7 is
-     ready for physical testing and is not accepted until all under-30-second,
-     clean-title/root, two-haptic, responsiveness, and sleep/wake gates pass.
+     passes `26/26`; its hash-bound state-preserving writer passes `7/7`.
+   - P14 V7 is the accepted stability/timing benchmark but does not close the
+     gate. `IMG_3127.MOV` reaches first visible SPYCE around 2.73 seconds,
+     motion around 10.4 seconds, and a clean responsive root around 26.48
+     seconds with no dimming, black gap, glitch, or artifact. Sleep/wake works.
+     The Rockbox title is not visibly exposed because the guard releases about
+     1.235 seconds after publication, leaving only about 85 ms before root.
+   - P14 V8 retains the complete V7 path and changes only the native title hold
+     from 1.25 to 2.5 seconds. The measured path predicts about 1.265 visible
+     title seconds and root around 27.73 seconds. Its package reproduced twice
+     at SHA-256 `3FEB37A...91E689`; focused validation passes `27/27` and the
+     hash-bound state-preserving writer passes `7/7`. V8 is ready for physical
+     testing and is not accepted until the under-30-second title/root,
+     two-haptic, responsiveness, and sleep/wake gates pass.
 
 2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold

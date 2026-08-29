@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIANT = os.environ.get("Y2_P14_WRITER_VARIANT", "v5")
-if VARIANT not in ("v5", "v6", "v7"):
+if VARIANT not in ("v5", "v6", "v7", "v8"):
     raise RuntimeError(f"unsupported P14 writer variant: {VARIANT}")
 VARIANT_LABEL = VARIANT.upper()
 TOOLS = next((path for path in (
@@ -27,6 +27,7 @@ FLASH = ROOT / {
     "v5": "00_tools/run_y2_beta2_p14_boot_presentation_v5_guarded_flash.py",
     "v6": "00_tools/run_y2_beta2_p14_boot_presentation_v6_guarded_flash.py",
     "v7": "00_tools/run_y2_beta2_p14_boot_presentation_v7_guarded_flash.py",
+    "v8": "00_tools/run_y2_beta2_p14_boot_presentation_v8_guarded_flash.py",
 }[VARIANT]
 PACKAGE = (ROOT / "build-intermediates"
            / f"beta2-p14-boot-presentation-{VARIANT}-p12-base-test.zip")
@@ -42,16 +43,19 @@ PACKAGE_SHA = {
     "v5": "48efd12d0afe50f22a900878cd99a7967c371ebbb61eee3e87905a9014655147",
     "v6": "59449b90b05de4b99344c9f0522c781eb23ef6a9180b549300b700b3a057960f",
     "v7": "6d498baba0ae5a80229c0772ae5ec586553bb02dfbb80228eae4376f718a999a",
+    "v8": "3feb37a830a10b9677145b4282415f46a5017f475d69a6629e7848d0be91e689",
 }[VARIANT]
 MANIFEST_SHA = {
     "v5": "baef4a7812b58ba345fad2b1c59e6141312943da994189cdc1b6ea2389afab8c",
     "v6": "cbaa6d518479a17da87bae1427277a51d8398a71cab44a243ba3e1364f04b6a0",
     "v7": "9922ddc1e60ca3bd71d315173da4a724de5679ffef0a33c2c56ff2682a3972d4",
+    "v8": "a65d866cde6d04ec31c1d336085fab6662ca0817b357080c1f8c7c9d49b3bf48",
 }[VARIANT]
 RAW_SHA = {
     "v5": "4c43651a837d3c5fd37924c7b38a3b2dc2fa7a6405983ce623e5c970d41695c2",
     "v6": "efdd346f4d2bd1e64efa875a3a7619d49c58a88ff05b33b42cc19c579d1702dc",
     "v7": "b651b0ce0196e42bb062302fcb971b52a6a0627fcf968319f524c3f84ab2850f",
+    "v8": "d539b740039d5da938098787a60fef28b3609788a7ef60e1cac4749bbdea5deb",
 }[VARIANT]
 ORDER = ["UBOOT", "BOOTIMG", "RECOVERY", "LOGO", "ANDROID"]
 
@@ -72,8 +76,10 @@ def main() -> None:
 
     focused = json.loads(FOCUSED.read_text(encoding="utf-8"))
     check("focused_candidate", focused.get("status") == "PASS"
-          and focused.get("passed") == {"v5": 22, "v6": 24, "v7": 26}[VARIANT]
-          and focused.get("total") == {"v5": 22, "v6": 24, "v7": 26}[VARIANT]
+          and focused.get("passed") == {"v5": 22, "v6": 24, "v7": 26,
+                                          "v8": 27}[VARIANT]
+          and focused.get("total") == {"v5": 22, "v6": 24, "v7": 26,
+                                         "v8": 27}[VARIANT]
           and focused.get("candidate_sha256", "").lower() == PACKAGE_SHA,
           {"result": f"{focused.get('passed')}/{focused.get('total')}",
            "package": focused.get("candidate_sha256")})

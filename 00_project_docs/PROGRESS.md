@@ -2,6 +2,27 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-29 — P14 V7 Stable Benchmark; V8 Title Candidate Ready
+
+- `IMG_3127.MOV` establishes the V7 rollback benchmark: first visible SPYCE at
+  about 2.73 seconds, motion around 10.4 seconds, and clean responsive Rockbox
+  root around 26.48 seconds. Brightness stays constant, the handoff is clean,
+  and short-Power sleep/wake works. The required Rockbox title is not visible.
+- SD chronology proves a timing race rather than a failed title render. The
+  complete title is posted at uptime 21.155, the authenticated guard releases
+  animation at about 22.39, and root is drawn at 22.475. V7's 1.25-second hold
+  therefore leaves only about 85 ms of exposed title.
+- V8 retains V7's route, animation, brightness, haptic, sleep/wake, and clean
+  root behavior and changes only the native title hold to 2.5 seconds. The
+  measured path predicts about 1.265 visible title seconds and root around
+  27.73 seconds.
+- Two independent builds reproduced package SHA-256
+  `3FEB37A830A10B9677145B4282415F46A5017F475D69A6629E7848D0BE91E689`
+  and APK SHA-256
+  `E76B3DB371F73B1AABAE57F1CE10C12065AE2E9055B13910AC1D9D7704352F88`.
+  Focused validation passes `27/27`; the state-preserving guarded writer passes
+  `7/7`; no device was accessed. V8 is ready for the P14 physical gate.
+
 # 2026-08-29 — P14 V6 Transport Failure Proven; V7 Ready
 
 - `IMG_3126.MOV` measures first visible SPYCE around 4 seconds, motion around

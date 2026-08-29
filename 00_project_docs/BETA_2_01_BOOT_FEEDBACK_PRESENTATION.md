@@ -2,6 +2,54 @@
 
 Active branch: `beta2/01-boot-feedback-presentation-final`
 
+## 2026-08-29 P14 V7 benchmark accepted; V8 ready for physical test
+
+The project owner accepted V7 as the rollback benchmark for stability and
+timing, not as the completed P14 gate. Frame review of
+`/Users/bryce/Downloads/IMG_3127.MOV` measures first visible SPYCE at about
+2.73 seconds, motion beginning around 10.4 seconds, and a clean, responsive
+Rockbox root around 26.48 seconds. The sequence has no dimming, freeze, black
+gap, restart, title contamination, or upper-right artifact, and short-Power
+sleep/wake works. The sole missing gate is a visibly readable Rockbox title.
+
+The V7 SD chronology isolates that omission without changing the proven route:
+
+- native final initialization begins at uptime 20.230 seconds;
+- the first Rockbox framebuffer is ready at 20.472;
+- the complete title is posted and published at 21.155;
+- the authenticated presentation guard observes it around 22.37 and releases
+  native animation at 22.39;
+- Rockbox root is ready at 22.475 and the final haptic follows at 22.499.
+
+The measured title-publication-to-animation-release delay is therefore about
+1.235 seconds. V7 held the title for only 1.25 seconds total, leaving roughly
+85 ms between animation release and root draw—too short to perceive.
+
+V8 changes only that bounded native hold to 2.5 seconds. It deliberately does
+not add a new process, readiness poll, HOME launch, wake lock, brightness owner,
+or haptic. Using the measured V7 path, the title should remain visibly exposed
+for about 1.265 seconds and clean root should appear around 27.73 seconds,
+inside the 30-second gate.
+
+The APK and complete five-target package were independently built twice and
+were byte-identical. Focused validation passes `27/27`; the hash-bound writer
+passes `7/7`. The accepted Integrity V3 evidence remains `20/20`. The writer
+targets only `UBOOT`, `BOOTIMG`, `RECOVERY`, `LOGO`, and `ANDROID`, preserving
+preloader, partition tables, protected regions, cache, userdata, and the
+accepted P12 USB path. No device was accessed during build or validation.
+
+Exact V8 candidate SHA-256:
+`3FEB37A830A10B9677145B4282415F46A5017F475D69A6629E7848D0BE91E689`.
+
+APK SHA-256:
+`E76B3DB371F73B1AABAE57F1CE10C12065AE2E9055B13910AC1D9D7704352F88`.
+
+Raw Android image SHA-256:
+`D539B740039D5DA938098787A60FEF28B3609788A7EF60E1CAC4749BBDEA5DEB`.
+
+Package-member manifest SHA-256:
+`A65D866CDE6D04EC31C1D336085FAB6662CA0817B357080C1F8C7C9D49B3BF48`.
+
 ## 2026-08-29 P14 V6 rejected; V7 ready for physical test
 
 The 73.872-second physical video `/Users/bryce/Downloads/IMG_3126.MOV`
