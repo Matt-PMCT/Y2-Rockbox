@@ -344,6 +344,46 @@ build_beta2_p12_volume_longpress_v5_apk() {
     bash "$ROOT/00_tools/build_rockbox_y2_beta2_p12_volume_longpress_v5_wsl.sh"
 }
 
+build_beta2_p14_boot_presentation_v1_apk() {
+    prepare_v99_build_tree
+    bash "$ROOT/00_tools/build_rockbox_y2_beta2_p14_boot_presentation_v1_wsl.sh"
+}
+
+build_beta2_p14_boot_presentation_v2_apk() {
+    prepare_v99_build_tree
+    bash "$ROOT/00_tools/build_rockbox_y2_beta2_p14_boot_presentation_v2_wsl.sh"
+}
+
+build_beta2_p14_boot_presentation_v3_apk() {
+    prepare_v99_build_tree
+    Y2_P14_VARIANT=v3 bash "$ROOT/00_tools/build_rockbox_y2_beta2_p14_boot_presentation_v1_wsl.sh"
+}
+
+build_beta2_p14_boot_presentation_v4_apk() {
+    prepare_v99_build_tree
+    Y2_P14_VARIANT=v4 bash "$ROOT/00_tools/build_rockbox_y2_beta2_p14_boot_presentation_v1_wsl.sh"
+}
+
+build_beta2_p14_boot_presentation_v5_apk() {
+    prepare_v99_build_tree
+    Y2_P14_VARIANT=v5 bash "$ROOT/00_tools/build_rockbox_y2_beta2_p14_boot_presentation_v1_wsl.sh"
+}
+
+build_beta2_p14_boot_presentation_v6_apk() {
+    prepare_v99_build_tree
+    Y2_P14_VARIANT=v6 bash "$ROOT/00_tools/build_rockbox_y2_beta2_p14_boot_presentation_v1_wsl.sh"
+}
+
+build_beta2_p14_boot_presentation_v7_apk() {
+    prepare_v99_build_tree
+    Y2_P14_VARIANT=v7 bash "$ROOT/00_tools/build_rockbox_y2_beta2_p14_boot_presentation_v1_wsl.sh"
+}
+
+build_beta2_p14_boot_presentation_v8_apk() {
+    prepare_v99_build_tree
+    Y2_P14_VARIANT=v8 bash "$ROOT/00_tools/build_rockbox_y2_beta2_p14_boot_presentation_v1_wsl.sh"
+}
+
 build_beta2_wheel_v3_apk() {
     prepare_v99_build_tree
     bash "$ROOT/00_tools/build_rockbox_y2_beta2_wheel_v3_wsl.sh"
@@ -471,6 +511,38 @@ case "${1:-preflight}" in
         preflight
         build_beta2_p12_volume_longpress_v5_apk
         ;;
+    build-beta2-p14-boot-presentation-v1-apk)
+        preflight
+        build_beta2_p14_boot_presentation_v1_apk
+        ;;
+    build-beta2-p14-boot-presentation-v2-apk)
+        preflight
+        build_beta2_p14_boot_presentation_v2_apk
+        ;;
+    build-beta2-p14-boot-presentation-v3-apk)
+        preflight
+        build_beta2_p14_boot_presentation_v3_apk
+        ;;
+    build-beta2-p14-boot-presentation-v4-apk)
+        preflight
+        build_beta2_p14_boot_presentation_v4_apk
+        ;;
+    build-beta2-p14-boot-presentation-v5-apk)
+        preflight
+        build_beta2_p14_boot_presentation_v5_apk
+        ;;
+    build-beta2-p14-boot-presentation-v6-apk)
+        preflight
+        build_beta2_p14_boot_presentation_v6_apk
+        ;;
+    build-beta2-p14-boot-presentation-v7-apk)
+        preflight
+        build_beta2_p14_boot_presentation_v7_apk
+        ;;
+    build-beta2-p14-boot-presentation-v8-apk)
+        preflight
+        build_beta2_p14_boot_presentation_v8_apk
+        ;;
     build-beta2-wheel-v3-apk)
         preflight
         build_beta2_wheel_v3_apk
@@ -486,7 +558,7 @@ case "${1:-preflight}" in
         exec bash
         ;;
     *)
-        echo "Usage: $0 {preflight|prepare|build-v93|build-v94|build-v95|build-v96-binaries|validate-v96-binaries|build-v96-package|validate-v96-package|build-v97-binaries|validate-v97-binaries|build-v97-package|build-v98-binaries|build-v99-binaries|build-beta2-boot-v4-apk|build-beta2-boot-v5-apk|build-beta2-time-date-v2-apk|build-beta2-wheel-v1-apk|build-beta2-wheel-v2-apk|build-beta2-wheel-v3-apk|build-beta2-bluetooth-v1-apk|build-beta2-bluetooth-v2-apk|build-beta2-pictureflow-v1-apk|build-beta2-pictureflow-v6-apk|build-beta2-pictureflow-v7-apk|build-beta2-pictureflow-v8-apk|build-beta2-p12-volume-longpress-v1-apk|build-beta2-p12-volume-longpress-v2-apk|build-beta2-p12-volume-longpress-v3-apk|build-beta2-p12-volume-longpress-v4-apk|build-beta2-p12-volume-longpress-v5-apk|build-integrity-v3-apk|shell}" >&2
+        echo "Usage: $0 {preflight|prepare|build-v93|build-v94|build-v95|build-v96-binaries|validate-v96-binaries|build-v96-package|validate-v96-package|build-v97-binaries|validate-v97-binaries|build-v97-package|build-v98-binaries|build-v99-binaries|build-beta2-boot-v4-apk|build-beta2-boot-v5-apk|build-beta2-time-date-v2-apk|build-beta2-wheel-v1-apk|build-beta2-wheel-v2-apk|build-beta2-wheel-v3-apk|build-beta2-bluetooth-v1-apk|build-beta2-bluetooth-v2-apk|build-beta2-pictureflow-v1-apk|build-beta2-pictureflow-v6-apk|build-beta2-pictureflow-v7-apk|build-beta2-pictureflow-v8-apk|build-beta2-p12-volume-longpress-v1-apk|build-beta2-p12-volume-longpress-v2-apk|build-beta2-p12-volume-longpress-v3-apk|build-beta2-p12-volume-longpress-v4-apk|build-beta2-p12-volume-longpress-v5-apk|build-beta2-p14-boot-presentation-v1-apk|build-beta2-p14-boot-presentation-v7-apk|build-beta2-p14-boot-presentation-v8-apk|build-integrity-v3-apk|shell}" >&2
         exit 2
         ;;
 esac

@@ -27,7 +27,7 @@ integration priority.
 | P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **Merged** |
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Merged** |
 | P13 | FM radio | `beta2/14-fm-radio-clean-v15` | **Deferred to Beta V3 — in progress; awaiting working Innioasis FM software** |
-| P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation` | **Not yet started** |
+| P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged — P14 V8 physically passed; V7 retained as rollback benchmark** |
 | P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Not yet started** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
 | P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
@@ -109,6 +109,35 @@ P12 V5 physically passed enabled and disabled short/held Volume behavior in
 both awake and sleeping states, option persistence, and Stock route isolation.
 It is merged into local `main` at `7feefb77eaa6b78d4f5ee75309c763b3e1ad3bfc`.
 Screen-off Play/Pause is separate deferred Beta V3 work and does not reopen P12.
+
+P14 V7 physically established the stable benchmark. `IMG_3127.MOV` shows first
+visible SPYCE at about 2.73 seconds, motion at about 10.4 seconds, and a clean,
+responsive Rockbox root at about 26.48 seconds. The animation remained smooth
+and at one brightness, the handoff had no black gap or artifact, and short-Power
+sleep/wake worked. V7 did not visibly expose the required Rockbox title. Its SD
+chronology proves why: the guard released the animation about 1.235 seconds
+after title publication, leaving only about 85 ms of V7's 1.25-second native
+title hold before root drawing.
+
+P14 V8 retains V7's physically proven route, animation, brightness, haptic,
+sleep/wake, and clean-root logic byte-for-byte. It changes only the native title
+hold from 1.25 to 2.5 seconds, providing a predicted 1.265 visible seconds after
+the measured guard delay and a predicted root time of about 27.73 seconds. The
+complete package rebuilt byte-identically twice at SHA-256
+`3feb37a830a10b9677145b4282415f46a5017f475d69a6629e7848d0be91e689`.
+Focused validation passes `27/27`; its hash-bound five-target writer passes
+`7/7`. V8 is ready for physical testing and is not yet accepted.
+
+P14 V8 then physically passed on that exact candidate. `IMG_3128.MOV` records
+first visible SPYCE at 2.9 seconds, continuous motion from 10.8 seconds, the
+complete title from 25.8 through 27.9 seconds, and clean responsive root at
+28.0 seconds. No dimming, black gap, freeze, restart, artifact, or title pixel
+contamination is visible; navigation and repeated short-Power sleep/wake work.
+Returned SD evidence authenticates the title release and native root signal,
+records the one-shot final haptic and no rapid Rockbox failure, and confirms
+preserved configuration/database/resources. The project owner accepted the
+roughly 2.1-second readable title dwell inside the hard under-30-second gate.
+P14 is passed and merged; P15 is next.
 
 P13 FM did not pass. Its later isolated driver, firmware, antenna-mode and
 headphone tests remained on `beta2/14-fm-radio-clean-v15`; none of that rejected

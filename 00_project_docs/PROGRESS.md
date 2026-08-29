@@ -2,6 +2,206 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-29 — P14 V8 Physically Passed
+
+- Exact candidate SHA-256
+  `3FEB37A830A10B9677145B4282415F46A5017F475D69A6629E7848D0BE91E689`
+  flashed with `STEP:DONE` / `PROGRESS:100` and full readback of all five
+  state-preserving targets.
+- Frame review of `IMG_3128.MOV` records first visible SPYCE at 2.9 seconds,
+  motion at 10.8 seconds, complete Rockbox title at 25.8–27.9 seconds, and a
+  clean responsive root at 28.0 seconds.
+- The sequence has no dimming, black gap, freeze, restart, upper-right artifact,
+  or title contamination. Root navigation responds immediately and two
+  short-Power sleep/wake cycles succeed.
+- Current-boot SD evidence records authenticated title release, native root
+  readiness, one one-shot Android destination haptic, no rapid Rockbox failure,
+  and preserved theme, database, media, and resources.
+- The project owner accepted the physical result. P14 is passed and merged;
+  P15 is the next Beta V2 gate.
+
+# 2026-08-29 — P14 V7 Stable Benchmark; V8 Title Candidate Ready
+
+- `IMG_3127.MOV` establishes the V7 rollback benchmark: first visible SPYCE at
+  about 2.73 seconds, motion around 10.4 seconds, and clean responsive Rockbox
+  root around 26.48 seconds. Brightness stays constant, the handoff is clean,
+  and short-Power sleep/wake works. The required Rockbox title is not visible.
+- SD chronology proves a timing race rather than a failed title render. The
+  complete title is posted at uptime 21.155, the authenticated guard releases
+  animation at about 22.39, and root is drawn at 22.475. V7's 1.25-second hold
+  therefore leaves only about 85 ms of exposed title.
+- V8 retains V7's route, animation, brightness, haptic, sleep/wake, and clean
+  root behavior and changes only the native title hold to 2.5 seconds. The
+  measured path predicts about 1.265 visible title seconds and root around
+  27.73 seconds.
+- Two independent builds reproduced package SHA-256
+  `3FEB37A830A10B9677145B4282415F46A5017F475D69A6629E7848D0BE91E689`
+  and APK SHA-256
+  `E76B3DB371F73B1AABAE57F1CE10C12065AE2E9055B13910AC1D9D7704352F88`.
+  Focused validation passes `27/27`; the state-preserving guarded writer passes
+  `7/7`; no device was accessed. V8 is ready for the P14 physical gate.
+
+# 2026-08-29 — P14 V6 Transport Failure Proven; V7 Ready
+
+- `IMG_3126.MOV` measures first visible SPYCE around 4 seconds, motion around
+  10 seconds, and responsive Rockbox root around 58 seconds. Sleep/wake passes,
+  but V6 fails duration, title, constant-brightness, and two-haptic gates.
+- Current-boot SD evidence proves package readiness at uptime 14.01,
+  authenticated Rockbox dispatch around 18.75, and no authenticated title
+  release. Presentation remains hidden until the 45-cycle foreground fail-open
+  at uptime 53.10.
+- V7 supplies the canonical KitKat runtime environment to the init `content`
+  client so it can read the boot-ID-authenticated provider mailbox. It also
+  replaces the brightness-changing screen wake lock with a CPU-only wake lock;
+  the native animation is the sole panel-brightness owner.
+- The existing final Rockbox haptic remains one-shot and the complete title is
+  still posted for 1.25 seconds before the clean root draw.
+- APK and complete package were rebuilt twice byte-identically. Exact package
+  SHA-256 is
+  `6D498BABA0AE5A80229C0772AE5EC586553BB02DFBB80228EAE4376F718A999A`;
+  focused validation passes `26/26`, guarded-writer validation passes `7/7`,
+  and no device was accessed. V7 is ready for the complete P14 physical gate.
+
+# 2026-08-29 — P14 V5 Route Race Proven; State-Preserving V6 Ready
+
+- V5 physically failed with more than two minutes of animation and no Rockbox;
+  the operator stopped it with the pinhole reset.
+- SD evidence proves route dispatch completed at uptime 18.65 seconds. The
+  isolated `:route` process had already cached `route=unset`, then silently
+  rejected the Rockbox service start at uptime 18.715. No authorization,
+  activity, native-core, title, or root marker followed.
+- V6 carries the authenticated route and boot ID directly into the non-exported
+  service, refreshes the route session within `:route`, logs every rejection,
+  and adds one two-second HOME fallback if service authorization is missing.
+- The final title dwell is reduced to approximately one second. The accepted
+  P12 features, V5 brightness/sleep lifecycle, and five-target state-preserving
+  writer remain intact.
+- Exact V6 package SHA-256 is
+  `59449B90B05DE4B99344C9F0522C781EB23EF6A9180B549300B700B3A057960F`;
+  APK SHA-256 is
+  `E265377262D86B6DB22D1C39C0C752B63ECE26B9CF912016B54FDCC69ED273B8`.
+  Focused validation passes `24/24`; guarded-writer validation passes `7/7`;
+  no device was accessed. V6 is ready for the complete P14 physical gate.
+
+# 2026-08-28 — P14 V4 Physical Failure Diagnosed; V5 Not Built
+
+- `IMG_3125.MOV` reaches first SPYCE at about 3.0 seconds, dims around 57
+  seconds, shows the title around 66.5 seconds, and reaches a title-contaminated
+  root around 68.5 seconds. The first sleep/wake test then failed.
+- The route log proves `am start -W` blocked for 33.834 seconds and dispatch
+  was not acknowledged until uptime 57.59. The presentation guard subsequently
+  missed valid provider readiness and released through its diagnostic
+  foreground fail-open at uptime 62.13.
+- Root contamination is stale native title pixels: the title backing buffer is
+  never cleared before the root menu's partial first draw.
+- Dimming is Android's normal screen timeout while no visible window owns
+  `KEEP_SCREEN_ON`; the bounded boot-presentation wake-lock design already
+  exists as isolated prior work.
+- V4's 12-target writer rewrote both `CACHE` and `USRDATA`, resetting the saved
+  clock and triggering slow first-boot package/dex work. Historical five-target
+  V17 preserved state and physically reached responsive root in 26 seconds.
+- Under 30 seconds remains achievable for a state-preserving update and normal
+  cold boot. V5 must use a five-target writer, a real package-readiness probe,
+  one nonblocking authenticated HOME dispatch, a bounded authenticated ready
+  query, a boot-only wake lock, a clean title-to-root backing-buffer handoff,
+  and sleep-aware Firmware Home behavior. No V5 was built during diagnosis.
+
+# 2026-08-28 — P14 V3 Physical Failure Proven; V4 Ready
+
+- `IMG_3124.MOV` measures first SPYCE at about 3.0 seconds, animation at 10.5
+  seconds, the complete Rockbox title at about 66.5 seconds, and a lit black
+  screen from about 68.5 seconds through the 92.408-second end. Rockbox root
+  never appeared, so V3 is rejected despite its good title frame and dwell.
+- The SD marker records `rapidRockboxFailures=2` and `relaunchBlocked=true`.
+  The black surface was the existing process-loss safety shield.
+- V3 changed three `org.rockbox` components with `pm enable` after acknowledged
+  HOME dispatch. Android 4.4 performs that operation without `DONT_KILL_APP`,
+  allowing Package Manager to kill the running package. This accounts for the
+  two rapid losses.
+- V4 retains the V3 native title path byte-for-byte, repairs Rockbox component
+  state before launch, allows one supported second for package changes to
+  settle, and prohibits post-launch Rockbox package mutation.
+- Two builds reproduced package SHA-256
+  `ADFE9551B2224D65CEB7EADF6BAFC70A4274DC700F96D455546EC43EF1B2C345`
+  and APK SHA-256
+  `BB393731E6209F11F995F8D8870BDE43A5E5631ECC554AC85A71B684D4E3794B`.
+  Focused validation passes `26/26`; guarded-writer validation passes `7/7`;
+  no physical/device action occurred. V4 is ready for physical test, not
+  passed.
+
+# 2026-08-28 — P14 V2 Rejected; Root-Cause-Driven V3 Ready
+
+- `IMG_3120.MOV` proves V2 never reached Rockbox through 110.215 seconds and
+  produced extra haptics. SD evidence records 646 nominal readiness retries in
+  roughly 61 seconds.
+- The decisive fault was `toolbox usleep`: official Android 4.4 toolbox has no
+  such command, so the supposed half-second delays returned immediately and
+  hammered package/provider services during startup.
+- V2 also marked the early Rockbox logo as title-ready even though upstream
+  startup still had storage, settings, and database initialization remaining.
+- V3 uses supported one-second sleeps, removes repeated package dumps and
+  storage probes from pre-dispatch, bounds provider queries, dispatches HOME
+  before noncritical policy, and publishes the complete title only at the final
+  pre-root point. Its destination haptic is one-shot per boot.
+- Two builds reproduced the exact package SHA-256
+  `BE729DD4F70030A114CC0FD9BDEBDB8B5648B71FA750F35500381D027F4A8286`
+  and APK SHA-256
+  `D5D3410602ADC3067ED8443779B1B4ADAF2759276AA45F2677EE7788860CA7F0`.
+  Focused validation passes `26/26`; the guarded writer passes `7/7`; no device
+  was accessed. P14 V3 is ready for physical test, not passed.
+
+# 2026-08-27 — P14 V2 Corrected Candidate Ready
+
+- Replaced V1's known-broken app-private title file with a boot-ID-bound
+  `title_ready` endpoint in the existing isolated Binder provider.
+- Restored registered-component, writable-primary-storage, acknowledged launch,
+  and dispatch-retry correctness while leaving P12 feature/runtime work intact.
+- Removed the timer-only presentation release that exposed the blank Android
+  surface in `IMG_3119.MOV`.
+- Retained post-foreground Stock isolation and the two-haptic route contract.
+- Complete package reproduced byte-for-byte twice at
+  `65DA82FA...9DDE09`; focused validation passes `22/22`; guarded writer
+  validation passes `7/7`; no device access occurred.
+
+# 2026-08-27 — P14 V1 Physical Failure and V2 Root Cause
+
+- Exact P14 V1 was rejected physically. Video `IMG_3119.MOV` shows animation
+  until about 60 seconds, lit black by about 65 seconds, vendor status icons
+  over the blank surface by about 75 seconds, and no Rockbox title/root through
+  the 91.528-second recording.
+- The SD card has no P14 export or fresh Rockbox completion marker.
+- Root cause 1: the V1 fast route removed P12's package-component, writable
+  storage, acknowledged-dispatch, and retry correctness gates.
+- Root cause 2: the V1 title signal crossed directly from app-private storage
+  to `init_shell`, the same transport already proved broken by V81/V82 and
+  replaced with Binder IPC in V83.
+- V2 work is limited to a boot-ID-authenticated provider title signal, proven
+  component/storage readiness, acknowledged route dispatch, and removal of the
+  timer-only blank-surface release.
+
+# 2026-08-27 — P14 V1 Deterministic Candidate Ready
+
+Status: **Ready for test**; physical execution not started
+
+- Built P14 V1 from current local `main` `4a6e436` and the exact accepted P12
+  package `1127A6E7...BC491`; no rejected P13 FM work is present.
+- The visible contract is now native animation, complete Rockbox title for one
+  second, then Rockbox root. A boot-ID-authenticated title marker owns the
+  animation release; presentation fails open at 35 seconds and cannot own the
+  Rockbox launch gate.
+- The authenticated Rockbox HOME path no longer blocks on package dumps,
+  synchronous `am -W`, storage evidence copies, or sync. The native animation
+  was reduced from three identical 39-frame cycles to one continuously looped
+  cycle without changing its pixels or frame rate.
+- Two full assemblies reproduced the exact 362,405,972-byte candidate at
+  SHA-256 `EC9C96EB...6D7CFC`; APK SHA-256 is `EFCDCB2A...2FF16`.
+- Focused validation passes `29/29`; the hash-bound guarded writer passes
+  `7/7`, preserves the accepted 12-write/protected-range-safe contract, and
+  did not access the device. The signed updater seal re-verifies cleanly.
+- Required physical gate: under-30-second responsive no-button root, one-second
+  title, no black/dim/freeze/artifact, exactly two haptics, clean sleep/wake,
+  and clean Stock plus Boot Settings route boots.
+
 # 2026-08-23 — P12 V5 Screen-Off Track Skipping Passed
 
 Status: complete physical pass; merge authorized

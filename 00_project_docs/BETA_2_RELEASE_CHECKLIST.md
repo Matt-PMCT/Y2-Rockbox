@@ -22,12 +22,18 @@ test builds, not Beta V2 releases.
 
 ## Release-blocking work
 
-1. [ ] **Boot feedback, presentation, and startup duration**
+1. [x] **Boot feedback, presentation, and startup duration**
    - Active work record: `BETA_2_01_BOOT_FEEDBACK_PRESENTATION.md`.
-   - Backlight, first haptic, and normal-brightness animation must begin together
-     without an apparently dead or backlight-only interval.
-   - Animation must run continuously into the selected UI without a static or
-     dim logo, black gap, restart, title glitch, or menu artifact.
+   - Full-bright visible SPYCE feedback and the first haptic should appear
+     within approximately two seconds. The revised target permits a stable
+     initial logo before animation begins.
+   - Once animation begins, it must run continuously into the selected UI
+     without a freeze, dim logo, black gap, restart, title glitch, or menu
+     artifact.
+   - The no-button visible order must be `SPYCE animation -> Rockbox title ->
+     Rockbox root`. The animation may stop only after a complete title frame is
+     ready; the title remains visible for one second, and no black frame may
+     separate any of those stages.
    - Verify no-button Rockbox, Volume-Up Stock, and Volume-Down Boot Settings.
    - V99 fails: the backlight appears about four seconds before the haptic and
      animation.
@@ -59,10 +65,89 @@ test builds, not Beta V2 releases.
      including Android reconciliation of 81 changed system packages and 79
      pre-dex operations. A second cold boot without reflashing still required
      about 38 seconds, confirming that ordinary startup also fails this gate.
-   - Target: usable Rockbox root UI in under 10 seconds from Power. Hard
-     acceptance ceiling: 15 seconds. The deep-dive starts immediately after
-     item 4 passes and must profile the complete preloader, LK, init, Android,
-     route, Rockbox-service, native-main, and first-root-frame critical path.
+   - Superseding target: a responsive Rockbox root UI in under 30 seconds from
+     Power. Presentation must remain fail-open and must not block launch,
+     sleep/wake, input, or route selection. Exactly two startup haptics are
+     expected: first visible life and selected-UI readiness.
+   - Final-gate P14 V2 is rejected: its physical video ran SPYCE for more than
+     110 seconds without reaching Rockbox. Its route log exposed an unsupported
+     Android 4.4 `toolbox usleep` call, which made intended half-second retries
+     execute as a tight startup loop. It also signalled title readiness before
+     Rockbox initialization was complete and could repeat the ready haptic.
+   - P14 V3 fixed the unsupported retry loop and produced a complete, stable
+     Rockbox title, but `IMG_3124.MOV` shows the title only at about 66.5
+     seconds followed by a lit black screen through the 92.4-second end. SD
+     evidence records two rapid Rockbox process losses and the relaunch safety
+     block. V3 is rejected.
+   - P14 V4 preserves the approved title path and moves all `org.rockbox`
+     component repairs before HOME launch. This avoids Android 4.4 Package
+     Manager killing the running app after dispatch. Its exact candidate is
+     reproduced twice at SHA-256 `ADFE9551...B2C345`; focused validation passes
+     `26/26` and its hash-bound guarded writer passes `7/7`.
+   - P14 V4 is physically rejected. `IMG_3125.MOV` reaches a visually corrupt
+     root only at about 68.5 seconds, after dimming and a glitched handoff; the
+     first sleep/wake test then failed. The route log proves synchronous
+     `am start -W` blocked for 33.834 seconds, while the presentation guard
+     missed the valid title/root provider signals and released only through a
+     diagnostic foreground fail-open. The full 12-partition writer also
+     rewrote `CACHE` and `USRDATA`, causing first-boot reconciliation and
+     resetting the saved clock.
+   - P14 V5 implemented that required architecture: a five-partition
+     state-preserving update, real package-command readiness, one nonblocking
+     authenticated HOME dispatch, bounded authenticated title/root observation,
+     a boot-only brightness wake lock, a clean native framebuffer before root
+     draw, and explicit post-root sleep/wake handling. The APK rebuilt to the
+     same SHA-256, the complete package rebuilt byte-identically twice, focused
+     validation passed `22/22`, and the state-preserving guarded writer passed
+     `7/7`. It nevertheless failed physically: the animation ran for more than
+     two minutes and Rockbox never launched.
+   - V5 SD evidence proves the route script dispatched HOME at uptime 18.65,
+     but the isolated `:route` process had cached `route=unset` from an earlier
+     storage broadcast. It silently rejected the service start at uptime
+     18.715. No Rockbox authorization, activity, native-core, title, or root
+     marker followed. This is an Android 4.4 cross-process preference race,
+     not an SD-card or animation-decoding failure.
+   - P14 V6 carries the already-authenticated route and current boot ID in the
+     in-package service intent, establishes that session inside `:route` before
+     validation, records any rejection explicitly, and adds one two-second
+     Firmware Home fallback if service authorization is absent. The final title
+     dwell is approximately one second. The package remains a five-target,
+     state-preserving update. Focused validation passes `24/24`; its hash-bound
+     guarded writer passes `7/7`.
+   - P14 V6 is physically rejected overall. `IMG_3126.MOV` reaches responsive
+     Rockbox root around 58 seconds and sleep/wake works, but the title is not
+     shown, brightness changes during animation, and three haptics are felt.
+     SD logs prove Rockbox dispatch succeeded around uptime 18.75; the init
+     guard missed the valid provider signal and held presentation until its
+     foreground fail-open at uptime 53.10.
+   - P14 V7 gives the init `content` client Android 4.4's canonical runtime
+     environment, preserves a single native-animation brightness owner with a
+     CPU-only wake lock, and retains one Android-side Rockbox destination
+     haptic. The APK/package rebuilt byte-identically twice. Focused validation
+     passes `26/26`; its hash-bound state-preserving writer passes `7/7`.
+   - P14 V7 is the accepted stability/timing benchmark but does not close the
+     gate. `IMG_3127.MOV` reaches first visible SPYCE around 2.73 seconds,
+     motion around 10.4 seconds, and a clean responsive root around 26.48
+     seconds with no dimming, black gap, glitch, or artifact. Sleep/wake works.
+     The Rockbox title is not visibly exposed because the guard releases about
+     1.235 seconds after publication, leaving only about 85 ms before root.
+   - P14 V8 retains the complete V7 path and changes only the native title hold
+     from 1.25 to 2.5 seconds. The measured path predicts about 1.265 visible
+     title seconds and root around 27.73 seconds. Its package reproduced twice
+     at SHA-256 `3FEB37A...91E689`; focused validation passes `27/27` and the
+     hash-bound state-preserving writer passes `7/7`. V8 is ready for physical
+     testing and is not accepted until the under-30-second title/root,
+     two-haptic, responsiveness, and sleep/wake gates pass.
+   - P14 V8 physically passes on the exact hash-bound candidate. Frame review
+     of `IMG_3128.MOV` measures first visible SPYCE at 2.9 seconds, animation
+     at 10.8 seconds, complete title at 25.8–27.9 seconds, and clean responsive
+     root at 28.0 seconds. The approximately 2.1-second readable title is longer
+     than the one-second target but was accepted by the project owner and stays
+     within the hard under-30-second root gate. There is no dimming, black gap,
+     freeze, restart, artifact, or root contamination; navigation and repeated
+     short-Power sleep/wake pass. SD evidence authenticates the title release,
+     one-shot final haptic, healthy root, and preserved user state. P14 is
+     passed and merged.
 
 2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold
