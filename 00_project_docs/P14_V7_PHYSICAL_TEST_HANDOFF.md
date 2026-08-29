@@ -5,7 +5,7 @@ Status: **hash-bound candidate ready; physical gate not yet passed**
 Branch: `beta2/01-boot-feedback-presentation-final`
 
 Candidate SHA-256:
-`42B88E8AA64691B9BAA478D3C41D9DF5636AB70C4D299D992A0B578061DCB1F0`
+`6D498BABA0AE5A80229C0772AE5EC586553BB02DFBB80228EAE4376F718A999A`
 
 Offline evidence:
 

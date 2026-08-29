@@ -19,7 +19,7 @@ Newest updates go at the top of this file.
   still posted for 1.25 seconds before the clean root draw.
 - APK and complete package were rebuilt twice byte-identically. Exact package
   SHA-256 is
-  `42B88E8AA64691B9BAA478D3C41D9DF5636AB70C4D299D992A0B578061DCB1F0`;
+  `6D498BABA0AE5A80229C0772AE5EC586553BB02DFBB80228EAE4376F718A999A`;
   focused validation passes `26/26`, guarded-writer validation passes `7/7`,
   and no device was accessed. V7 is ready for the complete P14 physical gate.
 

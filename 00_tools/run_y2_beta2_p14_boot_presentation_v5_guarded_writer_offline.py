@@ -30,14 +30,14 @@ LOCKED_PACKAGE = ROOT / (
 LOCKED_PACKAGE_SHA256 = {
     "v5": "48efd12d0afe50f22a900878cd99a7967c371ebbb61eee3e87905a9014655147",
     "v6": "59449b90b05de4b99344c9f0522c781eb23ef6a9180b549300b700b3a057960f",
-    "v7": "42b88e8aa64691b9baa478d3c41d9df5636ab70c4d299d992a0b578061dcb1f0",
+    "v7": "6d498baba0ae5a80229c0772ae5ec586553bb02dfbb80228eae4376f718a999a",
 }[VARIANT]
 LOCKED_MANIFEST = ROOT / (
     f"config/y2-beta2-p14-boot-presentation-{VARIANT}-guarded-writer-package-manifest.json")
 LOCKED_MANIFEST_SHA256 = {
     "v5": "baef4a7812b58ba345fad2b1c59e6141312943da994189cdc1b6ea2389afab8c",
     "v6": "cbaa6d518479a17da87bae1427277a51d8398a71cab44a243ba3e1364f04b6a0",
-    "v7": "1d8d956df0fecf2614d9472c4a882ed2d6567fb5a5cd2ecf10dbe128ecb45591",
+    "v7": "9922ddc1e60ca3bd71d315173da4a724de5679ffef0a33c2c56ff2682a3972d4",
 }[VARIANT]
 LOCKED_SCATTER_SHA256 = "dc2f0769ed4697fe16846fab092a2d7fd91f6ea117957c9ec4b8ef5eca83e658"
 SYSTEM_RAW = (ROOT / "build-intermediates"

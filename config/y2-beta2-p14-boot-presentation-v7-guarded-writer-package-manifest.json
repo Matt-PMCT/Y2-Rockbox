@@ -1,6 +1,6 @@
 {
   "output": {
-    "sha256": "42b88e8aa64691b9baa478d3c41d9df5636ab70c4d299d992a0b578061dcb1f0",
+    "sha256": "6d498baba0ae5a80229c0772ae5ec586553bb02dfbb80228eae4376f718a999a",
     "member_count": 49
   },
   "members": [
@@ -202,7 +202,7 @@
     {
       "name": "beta2-p14-boot-presentation-v7-p12-base-test.json",
       "size": 6918,
-      "sha256": "e515c5024be319073211b688e8c44d3dbaba896503831d2ab769df70e5ddb369"
+      "sha256": "19af0dd74a7ae052ba91af046855a98e5b26fcdcc8654eb56bf72c0b67af6a22"
     },
     {
       "name": "boot.img",
