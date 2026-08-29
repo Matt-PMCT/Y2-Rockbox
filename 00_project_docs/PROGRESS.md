@@ -2,6 +2,27 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-29 — P14 V6 Transport Failure Proven; V7 Ready
+
+- `IMG_3126.MOV` measures first visible SPYCE around 4 seconds, motion around
+  10 seconds, and responsive Rockbox root around 58 seconds. Sleep/wake passes,
+  but V6 fails duration, title, constant-brightness, and two-haptic gates.
+- Current-boot SD evidence proves package readiness at uptime 14.01,
+  authenticated Rockbox dispatch around 18.75, and no authenticated title
+  release. Presentation remains hidden until the 45-cycle foreground fail-open
+  at uptime 53.10.
+- V7 supplies the canonical KitKat runtime environment to the init `content`
+  client so it can read the boot-ID-authenticated provider mailbox. It also
+  replaces the brightness-changing screen wake lock with a CPU-only wake lock;
+  the native animation is the sole panel-brightness owner.
+- The existing final Rockbox haptic remains one-shot and the complete title is
+  still posted for 1.25 seconds before the clean root draw.
+- APK and complete package were rebuilt twice byte-identically. Exact package
+  SHA-256 is
+  `42B88E8AA64691B9BAA478D3C41D9DF5636AB70C4D299D992A0B578061DCB1F0`;
+  focused validation passes `26/26`, guarded-writer validation passes `7/7`,
+  and no device was accessed. V7 is ready for the complete P14 physical gate.
+
 # 2026-08-29 — P14 V5 Route Race Proven; State-Preserving V6 Ready
 
 - V5 physically failed with more than two minutes of animation and no Rockbox;

@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIANT = os.environ.get("Y2_P14_WRITER_VARIANT", "v5")
-if VARIANT not in ("v5", "v6"):
+if VARIANT not in ("v5", "v6", "v7"):
     raise RuntimeError(f"unsupported P14 writer variant: {VARIANT}")
 VARIANT_LABEL = VARIANT.upper()
 TOOLS = next((path for path in (
@@ -23,9 +23,11 @@ TOOLS = next((path for path in (
 PYTHON = TOOLS / "innioasis-readback-venv/bin/python"
 BINDING = (ROOT / "00_tools"
            / "run_y2_beta2_p14_boot_presentation_v5_guarded_writer_offline.py")
-FLASH = ROOT / ("00_tools/run_y2_beta2_p14_boot_presentation_v5_guarded_flash.py"
-                if VARIANT == "v5" else
-                "00_tools/run_y2_beta2_p14_boot_presentation_v6_guarded_flash.py")
+FLASH = ROOT / {
+    "v5": "00_tools/run_y2_beta2_p14_boot_presentation_v5_guarded_flash.py",
+    "v6": "00_tools/run_y2_beta2_p14_boot_presentation_v6_guarded_flash.py",
+    "v7": "00_tools/run_y2_beta2_p14_boot_presentation_v7_guarded_flash.py",
+}[VARIANT]
 PACKAGE = (ROOT / "build-intermediates"
            / f"beta2-p14-boot-presentation-{VARIANT}-p12-base-test.zip")
 MANIFEST = (ROOT / "config"
@@ -39,14 +41,17 @@ REPORT = (ROOT / "build-intermediates"
 PACKAGE_SHA = {
     "v5": "48efd12d0afe50f22a900878cd99a7967c371ebbb61eee3e87905a9014655147",
     "v6": "59449b90b05de4b99344c9f0522c781eb23ef6a9180b549300b700b3a057960f",
+    "v7": "42b88e8aa64691b9baa478d3c41d9df5636ab70c4d299d992a0b578061dcb1f0",
 }[VARIANT]
 MANIFEST_SHA = {
     "v5": "baef4a7812b58ba345fad2b1c59e6141312943da994189cdc1b6ea2389afab8c",
     "v6": "cbaa6d518479a17da87bae1427277a51d8398a71cab44a243ba3e1364f04b6a0",
+    "v7": "1d8d956df0fecf2614d9472c4a882ed2d6567fb5a5cd2ecf10dbe128ecb45591",
 }[VARIANT]
 RAW_SHA = {
     "v5": "4c43651a837d3c5fd37924c7b38a3b2dc2fa7a6405983ce623e5c970d41695c2",
     "v6": "efdd346f4d2bd1e64efa875a3a7619d49c58a88ff05b33b42cc19c579d1702dc",
+    "v7": "b651b0ce0196e42bb062302fcb971b52a6a0627fcf968319f524c3f84ab2850f",
 }[VARIANT]
 ORDER = ["UBOOT", "BOOTIMG", "RECOVERY", "LOGO", "ANDROID"]
 
@@ -67,8 +72,8 @@ def main() -> None:
 
     focused = json.loads(FOCUSED.read_text(encoding="utf-8"))
     check("focused_candidate", focused.get("status") == "PASS"
-          and focused.get("passed") == (22 if VARIANT == "v5" else 24)
-          and focused.get("total") == (22 if VARIANT == "v5" else 24)
+          and focused.get("passed") == {"v5": 22, "v6": 24, "v7": 26}[VARIANT]
+          and focused.get("total") == {"v5": 22, "v6": 24, "v7": 26}[VARIANT]
           and focused.get("candidate_sha256", "").lower() == PACKAGE_SHA,
           {"result": f"{focused.get('passed')}/{focused.get('total')}",
            "package": focused.get("candidate_sha256")})

@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
 VARIANT = os.environ.get("Y2_P14_VALIDATION_VARIANT", "v5")
-if VARIANT not in ("v5", "v6"):
+if VARIANT not in ("v5", "v6", "v7"):
     raise RuntimeError(f"unsupported P14 validation variant: {VARIANT}")
 BUILD_ID = f"beta2-p14-boot-presentation-{VARIANT}"
 P12_ROOT = ROOT.parent / "P05-volume-long-press-skip" / "build-intermediates"
@@ -92,10 +92,18 @@ def parse_downloads(scatter: bytes) -> tuple[str, ...]:
 
 def expected_script(path: Path) -> bytes:
     payload = path.read_bytes()
-    if VARIANT == "v6":
-        payload = payload.replace(b"p14-v5", b"p14-v6").replace(
-            b"p14_v5", b"p14_v6").replace(
-            b"presentation-v5", b"presentation-v6")
+    if VARIANT in ("v6", "v7"):
+        variant = VARIANT.encode("ascii")
+        payload = payload.replace(b"p14-v5", b"p14-" + variant).replace(
+            b"p14_v5", b"p14_" + variant).replace(
+            b"presentation-v5", b"presentation-" + variant)
+    if VARIANT == "v7" and path.name == "y2_p14_presentation_guard_v5.sh":
+        environment_anchor = b'ROCKBOX_MEDIA_RECEIVER=\'org.rockbox/org.rockbox.Helper.MediaButtonReceiver$MediaReceiver\'\n'
+        environment = b'''ROCKBOX_MEDIA_RECEIVER='org.rockbox/org.rockbox.Helper.MediaButtonReceiver$MediaReceiver'\nCANONICAL_BOOTCLASSPATH="/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar"\n\nBOOTCLASSPATH="$CANONICAL_BOOTCLASSPATH"\nBOOTCLASSPATH_EX="/system/framework/mediatek-op.jar"\nANDROID_ROOT="/system"\nANDROID_DATA="/data"\nANDROID_STORAGE="/storage"\nexport BOOTCLASSPATH BOOTCLASSPATH_EX ANDROID_ROOT ANDROID_DATA ANDROID_STORAGE\n'''
+        payload = payload.replace(environment_anchor, environment, 1)
+        query_anchor = b'''    else\n        wait "$QUERY_PID" 2>/dev/null\n        QUERY=$(cat "$QUERY_FILE" 2>/dev/null)\n    fi\n'''
+        query_diagnostic = b'''    else\n        wait "$QUERY_PID" 2>/dev/null\n        QUERY_EXIT=$?\n        QUERY=$(cat "$QUERY_FILE" 2>/dev/null)\n        echo "event=title-query-result exit=$QUERY_EXIT cycle=$CYCLE bytes=$(wc -c < \"$QUERY_FILE\" 2>/dev/null) uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"\n        echo "$QUERY" >> "$LOG"\n    fi\n'''
+        payload = payload.replace(query_anchor, query_diagnostic, 1)
     return payload
 
 
@@ -145,9 +153,11 @@ def main() -> None:
     manifest = json.loads(new[f"{STEM}-test.json"])
     writer = manifest.get("writer", {})
     check("state_preserving_manifest",
-          manifest.get("iteration") == (
-              "v5-state-preserving-async-route" if VARIANT == "v5"
-              else "v6-cross-process-route-race-repair")
+          manifest.get("iteration") == {
+              "v5": "v5-state-preserving-async-route",
+              "v6": "v6-cross-process-route-race-repair",
+              "v7": "v7-runtime-authenticated-title-release",
+          }[VARIANT]
           and manifest.get("base", {}).get("sha256") == BASE_SHA
           and manifest.get("changed_from_p12")
               == ["boot.img", "recovery.img", "system.img"]
@@ -222,6 +232,18 @@ def main() -> None:
           and "presentation-timeout" not in guard_text,
           {"queries": guard_text.count('$CONTENT" query'),
            "failOpen": "rockbox-foreground-transport-fail-open" in guard_text})
+    if VARIANT == "v7":
+        check("android_runtime_authenticated_title_query",
+              'CANONICAL_BOOTCLASSPATH="/system/framework/core.jar:'
+                  in guard_text
+              and 'BOOTCLASSPATH="$CANONICAL_BOOTCLASSPATH"' in guard_text
+              and 'BOOTCLASSPATH_EX="/system/framework/mediatek-op.jar"'
+                  in guard_text
+              and 'ANDROID_ROOT="/system"' in guard_text
+              and 'ANDROID_DATA="/data"' in guard_text
+              and 'ANDROID_STORAGE="/storage"' in guard_text
+              and "event=title-query-result" in guard_text,
+              "content client receives the canonical KitKat runtime environment")
     with tempfile.TemporaryDirectory(prefix=f"y2-p14-{VARIANT}-shell-") as name:
         shell_results = {}
         for filename, payload in (("route.sh", route), ("guard.sh", guard)):
@@ -251,12 +273,23 @@ def main() -> None:
               < final_block.index("lcd_clear_display();")
           and "lcd_update" not in final_block[final_block.index(
               "lcd_clear_display();"):], final_block)
-    check("bounded_brightness_owner",
-          "PowerManager.SCREEN_BRIGHT_WAKE_LOCK" in shield
-          and "BOOT_WAKE_LOCK_TIMEOUT_MS = 45000L" in shield
-          and "bootPresentationWakeLock.acquire(BOOT_WAKE_LOCK_TIMEOUT_MS)" in shield
-          and "releaseBootPresentationWakeLock(reason)" in shield,
-          "wake lock is boot-only, bounded, and released by handoff cleanup")
+    if VARIANT == "v7":
+        check("native_animation_brightness_owner",
+              "PowerManager.PARTIAL_WAKE_LOCK" in shield
+              and "PowerManager.SCREEN_BRIGHT_WAKE_LOCK" not in shield
+              and "PowerManager.ACQUIRE_CAUSES_WAKEUP" not in shield
+              and "brightnessOwner=native-animation" in shield
+              and "bootPresentationWakeLock.acquire(BOOT_WAKE_LOCK_TIMEOUT_MS)"
+                  in shield
+              and "releaseBootPresentationWakeLock(reason)" in shield,
+              "CPU continuity cannot change the panel brightness")
+    else:
+        check("bounded_brightness_owner",
+              "PowerManager.SCREEN_BRIGHT_WAKE_LOCK" in shield
+              and "BOOT_WAKE_LOCK_TIMEOUT_MS = 45000L" in shield
+              and "bootPresentationWakeLock.acquire(BOOT_WAKE_LOCK_TIMEOUT_MS)" in shield
+              and "releaseBootPresentationWakeLock(reason)" in shield,
+              "wake lock is boot-only, bounded, and released by handoff cleanup")
     check("post_root_sleep_wake_contract",
           "markRockboxRootReady" in service
           and "KEY_ROCKBOX_ROOT_READY_BOOT_ID" in state
@@ -265,7 +298,7 @@ def main() -> None:
           and "owner=SCREEN_ON-receiver" in home
           and "screen-on reasserted existing Rockbox task ownership" in receiver,
           "HOME cannot turn the panel back on after root; SCREEN_ON restores singleTask")
-    if VARIANT == "v6":
+    if VARIANT in ("v6", "v7"):
         check("cross_process_route_race_closed",
               "EXTRA_AUTHENTICATED_ROUTE" in shield
               and "EXTRA_AUTHENTICATED_BOOT_ID" in shield
@@ -281,6 +314,18 @@ def main() -> None:
               and "fallback launched Rockbox" in home
               and "reject route start" in shield,
               "missing service authorization gets one bounded fallback launch")
+    if VARIANT == "v7":
+        framebuffer = (source / "android/src/org/rockbox/RockboxFramebuffer.java").read_text()
+        guard_haptic_block = guard_text[guard_text.index('if [ -n "$RELEASE" ]'):]
+        check("exactly_one_rockbox_destination_haptic",
+              service.count("vibrator.vibrate(45L);") == 1
+              and service.count("bootRootHapticPublished = true;") == 1
+              and 'if { [ "$ROUTE" = "stock" ] || [ "$ROUTE" = "settings" ]; }'
+                  in guard_haptic_block
+              and 'echo 65 > /sys/class/timed_output/vibrator/enable'
+                  in guard_haptic_block
+              and "vibrate(total_ms)" in framebuffer,
+              "boot haptic is one-shot; wheel haptics remain user-input-only")
 
     simg2img = command("simg2img", "/opt/homebrew/bin/simg2img")
     debugfs = command("debugfs", "/opt/homebrew/opt/e2fsprogs/sbin/debugfs")
@@ -316,7 +361,9 @@ def main() -> None:
         compiled_tokens = (
             BUILD_ID.encode(), b"rockbox_root_ready_boot_id",
             b"SCREEN_ON-receiver", b"boot presentation wake lock acquired",
-            b"screen-on reasserted existing Rockbox task ownership")
+            b"screen-on reasserted existing Rockbox task ownership",
+            *((b"brightnessOwner=native-animation",)
+              if VARIANT == "v7" else ()))
         check("compiled_variant_contract",
               all(token in dex for token in compiled_tokens),
               {token.decode(): dex.count(token) for token in compiled_tokens})

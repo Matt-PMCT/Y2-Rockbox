@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
 P14_VARIANT = os.environ.get("Y2_P14_VARIANT", "v1")
-if P14_VARIANT not in ("v1", "v2", "v3", "v4", "v5", "v6"):
+if P14_VARIANT not in ("v1", "v2", "v3", "v4", "v5", "v6", "v7"):
     raise RuntimeError(f"unsupported P14 variant: {P14_VARIANT}")
 BUILD_ID = f"beta2-p14-boot-presentation-{P14_VARIANT}"
 P12_ROOT = (ROOT.parent / "P05-volume-long-press-skip" / "build-intermediates")
@@ -38,7 +38,7 @@ REPORT = WORK / f"{STEM}-build.json"
 ROUTE_SOURCE = ROOT / f"00_tools/y2_p14_boot_route_{P14_VARIANT}.sh"
 GUARD_SOURCE = ROOT / (
     "00_tools/y2_p14_presentation_guard_v5.sh"
-    if P14_VARIANT in ("v5", "v6")
+    if P14_VARIANT in ("v5", "v6", "v7")
     else "00_tools/y2_p14_presentation_guard_v3.sh"
     if P14_VARIANT == "v4"
     else f"00_tools/y2_p14_presentation_guard_{P14_VARIANT}.sh")
@@ -202,16 +202,28 @@ def patch_boot_images(members: dict[str, bytes]) -> dict[str, object]:
     PATCHER.OUT = IMAGE_WORK
     PATCHER.CPIO_MTIME = CPIO_MTIME
     route_source = (ROOT / "00_tools/y2_p14_boot_route_v5.sh"
-                    if P14_VARIANT == "v6" else ROUTE_SOURCE)
+                    if P14_VARIANT in ("v6", "v7") else ROUTE_SOURCE)
     route = route_source.read_bytes()
     guard = GUARD_SOURCE.read_bytes()
-    if P14_VARIANT == "v6":
-        route = route.replace(b"p14-v5", b"p14-v6").replace(
-                b"p14_v5", b"p14_v6").replace(
-                b"presentation-v5", b"presentation-v6")
-        guard = guard.replace(b"p14-v5", b"p14-v6").replace(
-                b"p14_v5", b"p14_v6").replace(
-                b"presentation-v5", b"presentation-v6")
+    if P14_VARIANT in ("v6", "v7"):
+        variant = P14_VARIANT.encode("ascii")
+        route = route.replace(b"p14-v5", b"p14-" + variant).replace(
+                b"p14_v5", b"p14_" + variant).replace(
+                b"presentation-v5", b"presentation-" + variant)
+        guard = guard.replace(b"p14-v5", b"p14-" + variant).replace(
+                b"p14_v5", b"p14_" + variant).replace(
+                b"presentation-v5", b"presentation-" + variant)
+    if P14_VARIANT == "v7":
+        environment_anchor = b'ROCKBOX_MEDIA_RECEIVER=\'org.rockbox/org.rockbox.Helper.MediaButtonReceiver$MediaReceiver\'\n'
+        environment = b'''ROCKBOX_MEDIA_RECEIVER='org.rockbox/org.rockbox.Helper.MediaButtonReceiver$MediaReceiver'\nCANONICAL_BOOTCLASSPATH="/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar"\n\nBOOTCLASSPATH="$CANONICAL_BOOTCLASSPATH"\nBOOTCLASSPATH_EX="/system/framework/mediatek-op.jar"\nANDROID_ROOT="/system"\nANDROID_DATA="/data"\nANDROID_STORAGE="/storage"\nexport BOOTCLASSPATH BOOTCLASSPATH_EX ANDROID_ROOT ANDROID_DATA ANDROID_STORAGE\n'''
+        if guard.count(environment_anchor) != 1:
+            raise RuntimeError("P14 V7 guard environment anchor drifted")
+        guard = guard.replace(environment_anchor, environment, 1)
+        query_anchor = b'''    else\n        wait "$QUERY_PID" 2>/dev/null\n        QUERY=$(cat "$QUERY_FILE" 2>/dev/null)\n    fi\n'''
+        query_diagnostic = b'''    else\n        wait "$QUERY_PID" 2>/dev/null\n        QUERY_EXIT=$?\n        QUERY=$(cat "$QUERY_FILE" 2>/dev/null)\n        echo "event=title-query-result exit=$QUERY_EXIT cycle=$CYCLE bytes=$(wc -c < \"$QUERY_FILE\" 2>/dev/null) uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"\n        echo "$QUERY" >> "$LOG"\n    fi\n'''
+        if guard.count(query_anchor) != 1:
+            raise RuntimeError("P14 V7 guard query anchor drifted")
+        guard = guard.replace(query_anchor, query_diagnostic, 1)
     if not route.startswith(b"#!/system/bin/sh\n") \
             or not guard.startswith(b"#!/system/bin/sh\n"):
         raise RuntimeError("P14 init scripts have invalid shebangs")
@@ -405,35 +417,34 @@ def main() -> None:
     image_reports = patch_boot_images(members)
     system_report = build_system(base_firmware["system.img"])
     members["system.img"] = Path(system_report["system_img"]).read_bytes()
-    if P14_VARIANT in ("v5", "v6"):
+    if P14_VARIANT in ("v5", "v6", "v7"):
         members["MT6582_Android_scatter.txt"] = focused_five_target_scatter(
             base_firmware["MT6582_Android_scatter.txt"])
     changed = [name for name in FIRMWARE_FILES
                if members[name] != base_firmware[name]]
     expected_changed = (["MT6582_Android_scatter.txt", "boot.img",
                          "recovery.img", "system.img"]
-                        if P14_VARIANT in ("v5", "v6")
+                        if P14_VARIANT in ("v5", "v6", "v7")
                         else ["boot.img", "recovery.img", "system.img"])
     if changed != expected_changed:
         raise RuntimeError(f"unexpected P14 partition delta: {changed}")
 
+    iteration = {
+        "v1": "v1-fast-authenticated-title-handoff",
+        "v2": "v2-verified-route-provider-title-handoff",
+        "v3": "v3-direct-route-late-title-handoff",
+        "v4": "v4-prelaunch-package-settle",
+        "v5": "v5-state-preserving-async-route",
+        "v6": "v6-cross-process-route-race-repair",
+        "v7": "v7-runtime-authenticated-title-release",
+    }[P14_VARIANT]
     manifest = {
         "package": f"{STEM}-test",
         "release": "Beta v1.2.0",
         "priority": "P14",
         "original_gate": 1,
         "branch": "beta2/01-boot-feedback-presentation-final",
-        "iteration": ("v1-fast-authenticated-title-handoff"
-                      if P14_VARIANT == "v1"
-                      else ("v2-verified-route-provider-title-handoff"
-                            if P14_VARIANT == "v2"
-                            else ("v3-direct-route-late-title-handoff"
-                                  if P14_VARIANT == "v3"
-                                  else ("v4-prelaunch-package-settle"
-                                        if P14_VARIANT == "v4"
-                                        else ("v5-state-preserving-async-route"
-                                              if P14_VARIANT == "v5"
-                                              else "v6-cross-process-route-race-repair"))))),
+        "iteration": iteration,
         "status": "physical-test candidate; not a Beta release",
         "build_parent_commit": head_commit,
         "accepted_main": main_commit,
@@ -453,7 +464,7 @@ def main() -> None:
                           "CACHE", "USRDATA"],
             "scatter_sha256": sha256_bytes(
                 members["MT6582_Android_scatter.txt"]),
-        } if P14_VARIANT in ("v5", "v6") else {"mode": "legacy full package"}),
+        } if P14_VARIANT in ("v5", "v6", "v7") else {"mode": "legacy full package"}),
         "release_goals": {
             "responsive_rockbox_root_seconds": "under 30.000",
             "visible_order": "SPYCE animation -> Rockbox title -> Rockbox root",
@@ -504,13 +515,19 @@ def main() -> None:
                 "native backing framebuffer is cleared without posting before root draw",
                 "post-root HOME holds for the SCREEN_ON receiver to restore the existing Rockbox task",
                 "focused writer preserves CACHE and USRDATA",
-            ] if P14_VARIANT in ("v5", "v6") else [] ),
+            ] if P14_VARIANT in ("v5", "v6", "v7") else [] ),
             *( [
                 "boot-ID-authenticated route is copied into the isolated route process",
                 "two-second Firmware Home watchdog prevents an endless animation if service authorization is absent",
                 "route rejection is explicit in the runtime marker instead of silent",
                 "final Rockbox title dwell is approximately one second",
             ] if P14_VARIANT == "v6" else [] ),
+            *( [
+                "presentation guard runs content client with the canonical Android 4.4 runtime environment",
+                "native animation release is authenticated by the current boot ID instead of the 45-second foreground fail-open",
+                "boot continuity uses a CPU-only wake lock so Android cannot change panel brightness",
+                "Rockbox root haptic remains the only Android-side Rockbox startup haptic",
+            ] if P14_VARIANT == "v7" else [] ),
             "accepted P12 USB guard and broker retained byte-for-byte",
         ],
         "boot_image_patches": image_reports,

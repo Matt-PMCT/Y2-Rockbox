@@ -14,23 +14,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIANT = os.environ.get("Y2_P14_WRITER_VARIANT", "v5")
-if VARIANT not in ("v5", "v6"):
+if VARIANT not in ("v5", "v6", "v7"):
     raise RuntimeError(f"unsupported P14 writer variant: {VARIANT}")
 VARIANT_LABEL = VARIANT.upper()
 BINDING_PATH = (ROOT / "00_tools"
                 / "run_y2_beta2_p14_boot_presentation_v5_guarded_writer_offline.py")
-BINDING_SHA256 = "95bc1148c874d8fffa5cd2b2852bfec885aa41da59d4e64039eb8ec100a708d6"
+BINDING_SHA256 = "ac92eee2d31cf346d9ec5ddb1db262d2747d9588761e909cf70d5d7f8847da92"
 PACKAGE_SHA256 = {
     "v5": "48efd12d0afe50f22a900878cd99a7967c371ebbb61eee3e87905a9014655147",
     "v6": "59449b90b05de4b99344c9f0522c781eb23ef6a9180b549300b700b3a057960f",
+    "v7": "42b88e8aa64691b9baa478d3c41d9df5636ab70c4d299d992a0b578061dcb1f0",
 }[VARIANT]
 MANIFEST_SHA256 = {
     "v5": "baef4a7812b58ba345fad2b1c59e6141312943da994189cdc1b6ea2389afab8c",
     "v6": "cbaa6d518479a17da87bae1427277a51d8398a71cab44a243ba3e1364f04b6a0",
+    "v7": "1d8d956df0fecf2614d9472c4a882ed2d6567fb5a5cd2ecf10dbe128ecb45591",
 }[VARIANT]
 SYSTEM_RAW_SHA256 = {
     "v5": "4c43651a837d3c5fd37924c7b38a3b2dc2fa7a6405983ce623e5c970d41695c2",
     "v6": "efdd346f4d2bd1e64efa875a3a7619d49c58a88ff05b33b42cc19c579d1702dc",
+    "v7": "b651b0ce0196e42bb062302fcb971b52a6a0627fcf968319f524c3f84ab2850f",
 }[VARIANT]
 
 

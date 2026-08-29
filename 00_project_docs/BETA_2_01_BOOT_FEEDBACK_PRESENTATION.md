@@ -2,6 +2,62 @@
 
 Active branch: `beta2/01-boot-feedback-presentation-final`
 
+## 2026-08-29 P14 V6 rejected; V7 ready for physical test
+
+The 73.872-second physical video `/Users/bryce/Downloads/IMG_3126.MOV`
+rejects V6 overall. Its first visible SPYCE frame appears at about 4 seconds,
+motion begins around 10 seconds, and the responsive Rockbox root appears around
+58 seconds. Rockbox itself is functional and short-Power sleep/wake passes, but
+the boot exceeds the 30-second gate, changes brightness during the animation,
+emits three haptics instead of two, and never exposes the complete Rockbox title.
+
+The current-boot SD chronology isolates the delay:
+
+- package readiness succeeds at uptime 14.01 seconds;
+- authenticated nonblocking Rockbox dispatch succeeds at 18.74–18.76 seconds;
+- native title readiness is never recognized by the init presentation guard;
+- the guard releases only through `rockbox-foreground-transport-fail-open` at
+  uptime 53.10 seconds, matching the root transition in the video.
+
+The app/provider path was alive, but the init-shell `/system/bin/content`
+client did not receive Android 4.4's canonical runtime environment. It could
+therefore launch without the framework context required to read the exported,
+boot-ID-authenticated title mailbox. V7 corrects that exact boundary:
+
+- the presentation guard exports the same canonical `BOOTCLASSPATH`,
+  `BOOTCLASSPATH_EX`, `ANDROID_ROOT`, `ANDROID_DATA`, and `ANDROID_STORAGE`
+  used by the proven route launcher before querying the provider;
+- the guard records the query exit/result so a future transport miss is
+  explicit rather than inferred from a late foreground fallback;
+- the native animation is released by the current-boot title signal, allowing
+  the already-posted title to remain visible for about one second before the
+  clean root draw;
+- the boot coordinator now uses `PARTIAL_WAKE_LOCK` only. The native animation
+  remains the single brightness owner; Android can no longer raise the panel
+  level when Rockbox launch begins;
+- the only Android-side Rockbox boot vibration remains the existing one-shot
+  root-ready haptic. Stock and Boot Settings retain their separate destination
+  haptic without adding one to the Rockbox route.
+
+The V7 APK and complete package were independently built twice and were
+byte-identical. Focused candidate validation passes `26/26`; the exact
+state-preserving writer passes `7/7`. The writer targets only `UBOOT`,
+`BOOTIMG`, `RECOVERY`, `LOGO`, and `ANDROID`, preserving preloader, partition
+tables, protected regions, cache, userdata, and the accepted P12 USB path. No
+device was accessed during build or validation.
+
+Exact V7 candidate SHA-256:
+`42B88E8AA64691B9BAA478D3C41D9DF5636AB70C4D299D992A0B578061DCB1F0`.
+
+APK SHA-256:
+`DFA0AAAB9F9AD9272CAE2900F3DE825221D431E6B2506418EAC9E0667630AE1A`.
+
+Raw Android image SHA-256:
+`B651B0CE0196E42BB062302FCB971B52A6A0627FCF968319F524C3F84AB2850F`.
+
+Package-member manifest SHA-256:
+`1D8D956DF0FECF2614D9472C4A882ED2D6567FB5A5CD2ECF10DBE128ECB45591`.
+
 ## 2026-08-29 P14 V5 rejected; V6 closes the isolated-route race
 
 V5 is physically rejected. Its animation ran for more than two minutes without

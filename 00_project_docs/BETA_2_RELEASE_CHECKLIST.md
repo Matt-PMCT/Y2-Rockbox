@@ -113,9 +113,20 @@ test builds, not Beta V2 releases.
      Firmware Home fallback if service authorization is absent. The final title
      dwell is approximately one second. The package remains a five-target,
      state-preserving update. Focused validation passes `24/24`; its hash-bound
-     guarded writer passes `7/7`. V6 is ready for physical testing and is not
-     accepted until all under-30-second, clean-title/root, responsiveness, and
-     sleep/wake gates pass on hardware.
+     guarded writer passes `7/7`.
+   - P14 V6 is physically rejected overall. `IMG_3126.MOV` reaches responsive
+     Rockbox root around 58 seconds and sleep/wake works, but the title is not
+     shown, brightness changes during animation, and three haptics are felt.
+     SD logs prove Rockbox dispatch succeeded around uptime 18.75; the init
+     guard missed the valid provider signal and held presentation until its
+     foreground fail-open at uptime 53.10.
+   - P14 V7 gives the init `content` client Android 4.4's canonical runtime
+     environment, preserves a single native-animation brightness owner with a
+     CPU-only wake lock, and retains one Android-side Rockbox destination
+     haptic. The APK/package rebuilt byte-identically twice. Focused validation
+     passes `26/26`; its hash-bound state-preserving writer passes `7/7`. V7 is
+     ready for physical testing and is not accepted until all under-30-second,
+     clean-title/root, two-haptic, responsiveness, and sleep/wake gates pass.
 
 2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold

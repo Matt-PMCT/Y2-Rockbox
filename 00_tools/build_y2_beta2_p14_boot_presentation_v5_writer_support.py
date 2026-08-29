@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIANT = os.environ.get("Y2_P14_WRITER_VARIANT", "v5")
-if VARIANT not in ("v5", "v6"):
+if VARIANT not in ("v5", "v6", "v7"):
     raise RuntimeError(f"unsupported P14 writer variant: {VARIANT}")
 PACKAGE = (ROOT / "build-intermediates"
            / f"beta2-p14-boot-presentation-{VARIANT}-p12-base-test.zip")
