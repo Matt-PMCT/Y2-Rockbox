@@ -28,7 +28,7 @@ integration priority.
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Merged** |
 | P13 | FM radio | `beta2/14-fm-radio-clean-v15` | **Deferred to Beta V3** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged** |
-| P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Not yet started** |
+| P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Ready for physical test — V1** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
 | P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
 
@@ -138,6 +138,17 @@ records the one-shot final haptic and no rapid Rockbox failure, and confirms
 preserved configuration/database/resources. The project owner accepted the
 roughly 2.1-second readable title dwell inside the hard under-30-second gate.
 P14 is passed and merged; P15 is next.
+
+P15 V1 is a deliberate no-runtime-delta regression candidate built from current
+local `main` `2ce18f46ff99315360d57ab5fcc2fafd6d0a0d33`. Every firmware payload is
+byte-identical to the physically accepted P14 V8 runtime already installed on
+the Y2. The package rebuilt identically twice at SHA-256
+`94076154e3ce383323dd3ea115fe4296e4b1b25ef0ea6ae86cb51325b2d0e467` and
+passes its focused validation `16/16`. No reflash is required before the P15
+physical matrix. P15 is not passed until Rockbox, its complete USB lifecycle,
+Volume-Up Stock, Volume-Down Boot Settings, saved-route dispatch, sleep/wake,
+and cross-route isolation all pass without an upper-right artifact, Stock
+overlay, black stranding, or Y1 crash popup.
 
 P13 FM did not pass. Its later isolated driver, firmware, antenna-mode and
 headphone tests remained on `beta2/14-fm-radio-clean-v15`; none of that rejected

@@ -1,8 +1,39 @@
 # Beta V2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS; RETAINED IN INTEGRITY V3**
+Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS; P15 V1 FINAL REGRESSION READY**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
+
+## P15 V1 final integrated regression
+
+P15 reopens no implementation. It audits the accepted overlay V7 behavior after
+all later Beta V2 work, including the physically passed P14 boot presentation,
+has been combined. A fresh current-main build reproduced the accepted P14 APK
+and every firmware payload byte-for-byte. The P15 package adds only its own
+manifest and read-me metadata; the runtime delta from accepted P14 is empty.
+
+- Candidate:
+  `build-intermediates/beta2-p15-stock-overlay-regression-v1-p14-base-test.zip`
+- Size: `362412840` bytes.
+- SHA-256:
+  `94076154E3CE383323DD3EA115FE4296E4B1B25EF0EA6AE86CB51325B2D0E467`
+- Current local `main`:
+  `2ce18f46ff99315360d57ab5fcc2fafd6d0a0d33`
+- Build source commit:
+  `58c2f436e5397d1d772cf21d580e7bfab74e4e27`
+- Rockbox submodule:
+  `4a9ee5f83bbf6467eed818ce48ccbedb98a5f3ab`
+- Reproducibility: two complete assemblies byte-identical.
+- Focused validation: `16/16` passed.
+- Device action during build and validation: none.
+
+Because the exact accepted P14 runtime is already installed, flashing the
+metadata-only P15 repack would write identical bytes and is unnecessary. The
+physical pass must instead exercise no-button Rockbox, the complete Rockbox USB
+session latch and rearm path, Volume-Up Stock, Volume-Down Boot Settings and
+saved-route dispatch. Every return must be responsive and free of Stock
+overlays, upper-right artifacts, black stranding, and `Unfortunately, Y1 has
+stopped` popups. P15 remains open until that combined matrix passes.
 
 ## Integrity V3 combined regression
 

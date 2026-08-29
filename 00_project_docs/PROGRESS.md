@@ -2,6 +2,25 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-29 — P15 V1 Final Cross-Route Regression Ready
+
+- Started fresh branch `beta2/04-rockbox-stock-overlay-suppression` from current
+  local `main` `2ce18f46ff99315360d57ab5fcc2fafd6d0a0d33` with Rockbox submodule
+  `4a9ee5f83bbf6467eed818ce48ccbedb98a5f3ab`.
+- Rebuilt the complete P14 V8 runtime. Its APK remains exact at
+  `E76B3DB371F73B1AABAE57F1CE10C12065AE2E9055B13910AC1D9D7704352F88`;
+  every firmware payload is byte-identical to physically accepted P14 V8.
+- P15 adds only regression metadata. Its runtime delta from accepted P14 is
+  empty, so the accepted runtime already installed on the Y2 is the exact P15
+  test runtime and no flash is required.
+- Two complete assemblies reproduced candidate SHA-256
+  `94076154E3CE383323DD3EA115FE4296E4B1B25EF0EA6AE86CB51325B2D0E467`.
+  Focused P15 validation passes `16/16`; no device was accessed.
+- The remaining physical matrix covers clean Rockbox fullscreen ownership, the
+  Rockbox USB session latch/rearm lifecycle, Stock boot/media scan/USB, Boot
+  Settings and saved-route dispatch, sleep/wake, and absence of artifacts,
+  black stranding, Stock overlays, or Y1 crash popups. P15 is ready, not passed.
+
 # 2026-08-29 — P14 V8 Physically Passed
 
 - Exact candidate SHA-256
