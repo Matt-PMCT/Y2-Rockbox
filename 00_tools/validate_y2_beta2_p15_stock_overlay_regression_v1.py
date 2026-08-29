@@ -180,8 +180,10 @@ def main() -> None:
         "SYSTEM_UI_FLAG_IMMERSIVE_STICKY", "ColorDrawable(Color.BLACK)",
     )
     cleanup_tokens = (
-        "USB root menu ready; awaiting hidden Stock cleanup",
-        "hidden Stock cleanup confirmed before USB",
+        "Y2RouteShieldService:USB root menu ready;",
+        " awaiting hidden Stock cleanup",
+        "Y2RouteShieldService:hidden Stock",
+        " cleanup confirmed before USB",
         'hideShield("rockbox-root-and-stock-clean")',
     )
     check("fullscreen_and_hidden_stock_cleanup_contract",
