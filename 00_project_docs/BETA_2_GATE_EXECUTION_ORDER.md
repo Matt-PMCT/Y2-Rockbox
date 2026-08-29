@@ -1,6 +1,6 @@
 # Beta V2 Gate Priority Table
 
-Date: 2026-08-26
+Date: 2026-08-29
 
 Status: **RELEASE BLOCKED**
 
@@ -26,8 +26,8 @@ integration priority.
 | P10 | Track seeking: hold Previous/Next | `main` (V90–V93 lineage) | **Merged** |
 | P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **Merged** |
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Merged** |
-| P13 | FM radio | `beta2/14-fm-radio-clean-v15` | **Deferred to Beta V3 — in progress; awaiting working Innioasis FM software** |
-| P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged — P14 V8 physically passed; V7 retained as rollback benchmark** |
+| P13 | FM radio | `beta2/14-fm-radio-clean-v15` | **Deferred to Beta V3** |
+| P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged** |
 | P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Not yet started** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
 | P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
