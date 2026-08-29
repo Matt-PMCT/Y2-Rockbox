@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Focused offline validation for state-preserving P14 V5/V6 candidates."""
+"""Focused offline validation for state-preserving P14 V5-V8 candidates."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
 VARIANT = os.environ.get("Y2_P14_VALIDATION_VARIANT", "v5")
-if VARIANT not in ("v5", "v6", "v7"):
+if VARIANT not in ("v5", "v6", "v7", "v8"):
     raise RuntimeError(f"unsupported P14 validation variant: {VARIANT}")
 BUILD_ID = f"beta2-p14-boot-presentation-{VARIANT}"
 P12_ROOT = ROOT.parent / "P05-volume-long-press-skip" / "build-intermediates"
@@ -92,12 +92,12 @@ def parse_downloads(scatter: bytes) -> tuple[str, ...]:
 
 def expected_script(path: Path) -> bytes:
     payload = path.read_bytes()
-    if VARIANT in ("v6", "v7"):
+    if VARIANT in ("v6", "v7", "v8"):
         variant = VARIANT.encode("ascii")
         payload = payload.replace(b"p14-v5", b"p14-" + variant).replace(
             b"p14_v5", b"p14_" + variant).replace(
             b"presentation-v5", b"presentation-" + variant)
-    if VARIANT == "v7" and path.name == "y2_p14_presentation_guard_v5.sh":
+    if VARIANT in ("v7", "v8") and path.name == "y2_p14_presentation_guard_v5.sh":
         environment_anchor = b'ROCKBOX_MEDIA_RECEIVER=\'org.rockbox/org.rockbox.Helper.MediaButtonReceiver$MediaReceiver\'\n'
         environment = b'''ROCKBOX_MEDIA_RECEIVER='org.rockbox/org.rockbox.Helper.MediaButtonReceiver$MediaReceiver'\nCANONICAL_BOOTCLASSPATH="/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar"\n\nBOOTCLASSPATH="$CANONICAL_BOOTCLASSPATH"\nBOOTCLASSPATH_EX="/system/framework/mediatek-op.jar"\nANDROID_ROOT="/system"\nANDROID_DATA="/data"\nANDROID_STORAGE="/storage"\nexport BOOTCLASSPATH BOOTCLASSPATH_EX ANDROID_ROOT ANDROID_DATA ANDROID_STORAGE\n'''
         payload = payload.replace(environment_anchor, environment, 1)
@@ -157,6 +157,7 @@ def main() -> None:
               "v5": "v5-state-preserving-async-route",
               "v6": "v6-cross-process-route-race-repair",
               "v7": "v7-runtime-authenticated-title-release",
+              "v8": "v8-benchmark-stable-visible-title-dwell",
           }[VARIANT]
           and manifest.get("base", {}).get("sha256") == BASE_SHA
           and manifest.get("changed_from_p12")
@@ -232,7 +233,7 @@ def main() -> None:
           and "presentation-timeout" not in guard_text,
           {"queries": guard_text.count('$CONTENT" query'),
            "failOpen": "rockbox-foreground-transport-fail-open" in guard_text})
-    if VARIANT == "v7":
+    if VARIANT in ("v7", "v8"):
         check("android_runtime_authenticated_title_query",
               'CANONICAL_BOOTCLASSPATH="/system/framework/core.jar:'
                   in guard_text
@@ -264,8 +265,12 @@ def main() -> None:
     final_start = main_source.index("global_status.last_volume_change = 0;")
     final_end = main_source.index("root_menu();", final_start)
     final_block = main_source[final_start:final_end]
-    title_sleep = ("sleep(2 * HZ + HZ / 4);" if VARIANT == "v5"
-                   else "sleep(HZ + HZ / 4);")
+    title_sleep = ({
+        "v5": "sleep(2 * HZ + HZ / 4);",
+        "v6": "sleep(HZ + HZ / 4);",
+        "v7": "sleep(HZ + HZ / 4);",
+        "v8": "sleep(2 * HZ + HZ / 2);",
+    }[VARIANT])
     check("clean_title_to_root_backing_store",
           final_block.index("show_logo_boot();")
               < final_block.index("android_rockbox_title_ready();")
@@ -273,7 +278,7 @@ def main() -> None:
               < final_block.index("lcd_clear_display();")
           and "lcd_update" not in final_block[final_block.index(
               "lcd_clear_display();"):], final_block)
-    if VARIANT == "v7":
+    if VARIANT in ("v7", "v8"):
         check("native_animation_brightness_owner",
               "PowerManager.PARTIAL_WAKE_LOCK" in shield
               and "PowerManager.SCREEN_BRIGHT_WAKE_LOCK" not in shield
@@ -298,7 +303,7 @@ def main() -> None:
           and "owner=SCREEN_ON-receiver" in home
           and "screen-on reasserted existing Rockbox task ownership" in receiver,
           "HOME cannot turn the panel back on after root; SCREEN_ON restores singleTask")
-    if VARIANT in ("v6", "v7"):
+    if VARIANT in ("v6", "v7", "v8"):
         check("cross_process_route_race_closed",
               "EXTRA_AUTHENTICATED_ROUTE" in shield
               and "EXTRA_AUTHENTICATED_BOOT_ID" in shield
@@ -314,7 +319,7 @@ def main() -> None:
               and "fallback launched Rockbox" in home
               and "reject route start" in shield,
               "missing service authorization gets one bounded fallback launch")
-    if VARIANT == "v7":
+    if VARIANT in ("v7", "v8"):
         framebuffer = (source / "android/src/org/rockbox/RockboxFramebuffer.java").read_text()
         guard_haptic_block = guard_text[guard_text.index('if [ -n "$RELEASE" ]'):]
         check("exactly_one_rockbox_destination_haptic",
@@ -363,7 +368,7 @@ def main() -> None:
             b"SCREEN_ON-receiver", b"boot presentation wake lock acquired",
             b"screen-on reasserted existing Rockbox task ownership",
             *((b"brightnessOwner=native-animation",)
-              if VARIANT == "v7" else ()))
+              if VARIANT in ("v7", "v8") else ()))
         check("compiled_variant_contract",
               all(token in dex for token in compiled_tokens),
               {token.decode(): dex.count(token) for token in compiled_tokens})
@@ -388,6 +393,20 @@ def main() -> None:
 
     check("no_device_action", manifest.get("device_action") == "none",
           manifest.get("device_action"))
+    if VARIANT == "v8":
+        android_manifest = (source / "android/AndroidManifest.xml").read_text()
+        check("v8_benchmark_visible_title_budget",
+              title_sleep in final_block
+              and "android:versionCode=\"126\"" in android_manifest
+              and "1.0-beta2-p14-boot-presentation-v8" in android_manifest
+              and service.count(
+                  "build=beta2-p14-boot-presentation-v8 versionCode=126") == 2
+              and "build=beta2-p14-boot-presentation-v6 versionCode=124"
+                  not in service,
+              {"native_title_hold_seconds": 2.5,
+               "measured_v7_guard_latency_seconds": 1.235,
+               "predicted_visible_title_seconds": 1.265,
+               "predicted_root_seconds": 27.73})
     passed = sum(1 for item in checks if item["passed"])
     report = {"status": "PASS" if passed == len(checks) else "FAIL",
               "passed": passed, "total": len(checks), "checks": checks,

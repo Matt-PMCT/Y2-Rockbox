@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the exact P14 V5 guarded-writer package-member manifest."""
+"""Generate an exact P14 V5-V8 guarded-writer package-member manifest."""
 
 import hashlib
 import json
@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIANT = os.environ.get("Y2_P14_WRITER_VARIANT", "v5")
-if VARIANT not in ("v5", "v6", "v7"):
+if VARIANT not in ("v5", "v6", "v7", "v8"):
     raise RuntimeError(f"unsupported P14 writer variant: {VARIANT}")
 PACKAGE = (ROOT / "build-intermediates"
            / f"beta2-p14-boot-presentation-{VARIANT}-p12-base-test.zip")

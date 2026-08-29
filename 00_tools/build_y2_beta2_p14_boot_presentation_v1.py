@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
 P14_VARIANT = os.environ.get("Y2_P14_VARIANT", "v1")
-if P14_VARIANT not in ("v1", "v2", "v3", "v4", "v5", "v6", "v7"):
+if P14_VARIANT not in ("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"):
     raise RuntimeError(f"unsupported P14 variant: {P14_VARIANT}")
 BUILD_ID = f"beta2-p14-boot-presentation-{P14_VARIANT}"
 P12_ROOT = (ROOT.parent / "P05-volume-long-press-skip" / "build-intermediates")
@@ -38,7 +38,7 @@ REPORT = WORK / f"{STEM}-build.json"
 ROUTE_SOURCE = ROOT / f"00_tools/y2_p14_boot_route_{P14_VARIANT}.sh"
 GUARD_SOURCE = ROOT / (
     "00_tools/y2_p14_presentation_guard_v5.sh"
-    if P14_VARIANT in ("v5", "v6", "v7")
+    if P14_VARIANT in ("v5", "v6", "v7", "v8")
     else "00_tools/y2_p14_presentation_guard_v3.sh"
     if P14_VARIANT == "v4"
     else f"00_tools/y2_p14_presentation_guard_{P14_VARIANT}.sh")
@@ -202,10 +202,10 @@ def patch_boot_images(members: dict[str, bytes]) -> dict[str, object]:
     PATCHER.OUT = IMAGE_WORK
     PATCHER.CPIO_MTIME = CPIO_MTIME
     route_source = (ROOT / "00_tools/y2_p14_boot_route_v5.sh"
-                    if P14_VARIANT in ("v6", "v7") else ROUTE_SOURCE)
+                    if P14_VARIANT in ("v6", "v7", "v8") else ROUTE_SOURCE)
     route = route_source.read_bytes()
     guard = GUARD_SOURCE.read_bytes()
-    if P14_VARIANT in ("v6", "v7"):
+    if P14_VARIANT in ("v6", "v7", "v8"):
         variant = P14_VARIANT.encode("ascii")
         route = route.replace(b"p14-v5", b"p14-" + variant).replace(
                 b"p14_v5", b"p14_" + variant).replace(
@@ -213,16 +213,16 @@ def patch_boot_images(members: dict[str, bytes]) -> dict[str, object]:
         guard = guard.replace(b"p14-v5", b"p14-" + variant).replace(
                 b"p14_v5", b"p14_" + variant).replace(
                 b"presentation-v5", b"presentation-" + variant)
-    if P14_VARIANT == "v7":
+    if P14_VARIANT in ("v7", "v8"):
         environment_anchor = b'ROCKBOX_MEDIA_RECEIVER=\'org.rockbox/org.rockbox.Helper.MediaButtonReceiver$MediaReceiver\'\n'
         environment = b'''ROCKBOX_MEDIA_RECEIVER='org.rockbox/org.rockbox.Helper.MediaButtonReceiver$MediaReceiver'\nCANONICAL_BOOTCLASSPATH="/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar"\n\nBOOTCLASSPATH="$CANONICAL_BOOTCLASSPATH"\nBOOTCLASSPATH_EX="/system/framework/mediatek-op.jar"\nANDROID_ROOT="/system"\nANDROID_DATA="/data"\nANDROID_STORAGE="/storage"\nexport BOOTCLASSPATH BOOTCLASSPATH_EX ANDROID_ROOT ANDROID_DATA ANDROID_STORAGE\n'''
         if guard.count(environment_anchor) != 1:
-            raise RuntimeError("P14 V7 guard environment anchor drifted")
+            raise RuntimeError("P14 V7/V8 guard environment anchor drifted")
         guard = guard.replace(environment_anchor, environment, 1)
         query_anchor = b'''    else\n        wait "$QUERY_PID" 2>/dev/null\n        QUERY=$(cat "$QUERY_FILE" 2>/dev/null)\n    fi\n'''
         query_diagnostic = b'''    else\n        wait "$QUERY_PID" 2>/dev/null\n        QUERY_EXIT=$?\n        QUERY=$(cat "$QUERY_FILE" 2>/dev/null)\n        echo "event=title-query-result exit=$QUERY_EXIT cycle=$CYCLE bytes=$(wc -c < \"$QUERY_FILE\" 2>/dev/null) uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"\n        echo "$QUERY" >> "$LOG"\n    fi\n'''
         if guard.count(query_anchor) != 1:
-            raise RuntimeError("P14 V7 guard query anchor drifted")
+            raise RuntimeError("P14 V7/V8 guard query anchor drifted")
         guard = guard.replace(query_anchor, query_diagnostic, 1)
     if not route.startswith(b"#!/system/bin/sh\n") \
             or not guard.startswith(b"#!/system/bin/sh\n"):
@@ -417,14 +417,14 @@ def main() -> None:
     image_reports = patch_boot_images(members)
     system_report = build_system(base_firmware["system.img"])
     members["system.img"] = Path(system_report["system_img"]).read_bytes()
-    if P14_VARIANT in ("v5", "v6", "v7"):
+    if P14_VARIANT in ("v5", "v6", "v7", "v8"):
         members["MT6582_Android_scatter.txt"] = focused_five_target_scatter(
             base_firmware["MT6582_Android_scatter.txt"])
     changed = [name for name in FIRMWARE_FILES
                if members[name] != base_firmware[name]]
     expected_changed = (["MT6582_Android_scatter.txt", "boot.img",
                          "recovery.img", "system.img"]
-                        if P14_VARIANT in ("v5", "v6", "v7")
+                        if P14_VARIANT in ("v5", "v6", "v7", "v8")
                         else ["boot.img", "recovery.img", "system.img"])
     if changed != expected_changed:
         raise RuntimeError(f"unexpected P14 partition delta: {changed}")
@@ -437,6 +437,7 @@ def main() -> None:
         "v5": "v5-state-preserving-async-route",
         "v6": "v6-cross-process-route-race-repair",
         "v7": "v7-runtime-authenticated-title-release",
+        "v8": "v8-benchmark-stable-visible-title-dwell",
     }[P14_VARIANT]
     manifest = {
         "package": f"{STEM}-test",
@@ -464,7 +465,7 @@ def main() -> None:
                           "CACHE", "USRDATA"],
             "scatter_sha256": sha256_bytes(
                 members["MT6582_Android_scatter.txt"]),
-        } if P14_VARIANT in ("v5", "v6", "v7") else {"mode": "legacy full package"}),
+        } if P14_VARIANT in ("v5", "v6", "v7", "v8") else {"mode": "legacy full package"}),
         "release_goals": {
             "responsive_rockbox_root_seconds": "under 30.000",
             "visible_order": "SPYCE animation -> Rockbox title -> Rockbox root",
@@ -479,7 +480,9 @@ def main() -> None:
              else ("boot-ID-bound Binder title-ready signal published after lcd_update"
                    if P14_VARIANT == "v2"
                    else "boot-ID-bound Binder title-ready signal published only at the final pre-root framebuffer")),
-            "one-second one-shot title dwell before root-menu drawing",
+            ("2.5-second bounded title hold providing at least one visible second after the measured guard release"
+             if P14_VARIANT == "v8"
+             else "one-second one-shot title dwell before root-menu drawing"),
             "native bootanimation exits only through y2.bootanim.titlegate",
             "117 source frames deduplicated to one exact 39-frame motion cycle",
             ("route-critical path reduced to service readiness, component policy and asynchronous authenticated HOME dispatch"
@@ -515,7 +518,7 @@ def main() -> None:
                 "native backing framebuffer is cleared without posting before root draw",
                 "post-root HOME holds for the SCREEN_ON receiver to restore the existing Rockbox task",
                 "focused writer preserves CACHE and USRDATA",
-            ] if P14_VARIANT in ("v5", "v6", "v7") else [] ),
+            ] if P14_VARIANT in ("v5", "v6", "v7", "v8") else [] ),
             *( [
                 "boot-ID-authenticated route is copied into the isolated route process",
                 "two-second Firmware Home watchdog prevents an endless animation if service authorization is absent",
@@ -527,7 +530,13 @@ def main() -> None:
                 "native animation release is authenticated by the current boot ID instead of the 45-second foreground fail-open",
                 "boot continuity uses a CPU-only wake lock so Android cannot change panel brightness",
                 "Rockbox root haptic remains the only Android-side Rockbox startup haptic",
-            ] if P14_VARIANT == "v7" else [] ),
+            ] if P14_VARIANT in ("v7", "v8") else [] ),
+            *( [
+                "V7 physical benchmark route, brightness, haptic and clean-root behavior retained",
+                "measured 1.235-second guard latency is covered without adding another launch dependency",
+                "predicted visible root remains below 30 seconds with bounded title dwell",
+                "stale native diagnostic identity updated to V8/version 126",
+            ] if P14_VARIANT == "v8" else [] ),
             "accepted P12 USB guard and broker retained byte-for-byte",
         ],
         "boot_image_patches": image_reports,
