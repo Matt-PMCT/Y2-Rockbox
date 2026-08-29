@@ -92,19 +92,31 @@ def main() -> None:
 
     manifest_name = f"{STEM}-test.json"
     manifest = json.loads(candidate[manifest_name])
+    build_parent = manifest.get("build_parent_commit", "")
+    parent_ancestry = subprocess.run(
+        ["git", "-C", str(ROOT), "merge-base", "--is-ancestor",
+         build_parent, "HEAD"]
+    ).returncode if build_parent else 1
+    post_build_paths = (git("diff", "--name-only", f"{build_parent}..HEAD").splitlines()
+                        if parent_ancestry == 0 else [])
+    post_build_docs_only = all(path.startswith("00_project_docs/")
+                               for path in post_build_paths)
     check("candidate_identity_and_pending_status",
           manifest.get("priority") == "P15"
           and manifest.get("branch") == BRANCH
-          and manifest.get("build_parent_commit") == head
+          and parent_ancestry == 0
+          and post_build_docs_only
           and manifest.get("accepted_main") == main_commit
           and manifest.get("rockbox_submodule_commit") == submodule
           and manifest.get("runtime_delta_from_accepted_p14") == []
           and manifest.get("physical_status") == "not yet physically tested"
           and manifest.get("device_action") == "none",
-          {key: manifest.get(key) for key in (
+          {**{key: manifest.get(key) for key in (
               "priority", "branch", "build_parent_commit", "accepted_main",
               "rockbox_submodule_commit", "runtime_delta_from_accepted_p14",
-              "physical_status", "device_action")})
+              "physical_status", "device_action")},
+           "build_parent_is_ancestor": parent_ancestry == 0,
+           "post_build_paths": post_build_paths})
 
     additions = sorted(set(candidate) - set(base))
     removed = sorted(set(base) - set(candidate))
