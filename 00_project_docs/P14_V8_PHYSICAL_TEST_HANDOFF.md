@@ -1,6 +1,6 @@
 # P14 V8 Physical Test Handoff
 
-Status: **hash-bound candidate ready; physical gate not yet passed**
+Status: **physically passed; approved and merged**
 
 Branch: `beta2/01-boot-feedback-presentation-final`
 
@@ -43,3 +43,20 @@ Pass only if all of these are true:
 
 After the run, return the SD card for the V8 route and presentation logs before
 accepting or rejecting the gate.
+
+## Physical result
+
+Passed on 2026-08-29 using the exact candidate above.
+
+- First visible SPYCE: 2.9 seconds.
+- Animation begins: 10.8 seconds.
+- Complete Rockbox title: 25.8–27.9 seconds.
+- Clean responsive Rockbox root: 28.0 seconds.
+- No dim, black gap, freeze, restart, artifact, or title contamination.
+- Root navigation and two short-Power sleep/wake cycles pass.
+- SD logs authenticate the title-to-root path, record the one-shot final
+  haptic and no rapid failure, and confirm preserved user state.
+
+The title remains visible for about 2.1 seconds rather than exactly one second.
+The project owner accepted that readable dwell because the presentation is
+clean and the root remains inside the hard 30-second limit.

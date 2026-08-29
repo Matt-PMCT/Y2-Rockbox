@@ -2,6 +2,47 @@
 
 Active branch: `beta2/01-boot-feedback-presentation-final`
 
+## 2026-08-29 P14 V8 physical pass
+
+The project owner accepted the exact P14 V8 candidate after reviewing
+`/Users/bryce/Downloads/IMG_3128.MOV`. Frame-by-frame review records:
+
+- first visible SPYCE frame at 2.9 seconds;
+- continuous motion beginning at 10.8 seconds;
+- the complete Rockbox title from 25.8 through 27.9 seconds;
+- a clean, responsive Rockbox root at 28.0 seconds.
+
+The roughly 2.1-second visible title is longer than the one-second presentation
+target, but it fulfils the readability intent and still preserves the hard
+under-30-second root requirement. There is no panel-lit black gap after first
+visible life, brightness change, animation freeze, restart, upper-right
+artifact, or title contamination. The recording also proves immediate wheel
+response at root and two successful short-Power sleep/wake cycles.
+
+The returned SD evidence is bound to build
+`beta2-p14-boot-presentation-v8` and boot ID
+`0bbd0066-c54f-4921-8d44-7ba3bf6f25ad`. It records authenticated title
+publication, an authenticated `rockbox-complete-final-title` presentation
+release rather than a timeout/fail-open, native root readiness, and exactly one
+Android-side one-shot destination haptic. The first-life haptic remains the
+unchanged LK event. It also proves `rapidRockboxFailures=0`, an intact
+MacClassic-Dark configuration, a complete ten-file database with no temporary
+database, and preserved media/resources.
+
+Evidence identities:
+
+- video SHA-256:
+  `2EF07F47F38CEF528CAFD17B8B925A24B3BBA27EC2007BD42B08FBFBCBD91439`;
+- presentation log SHA-256:
+  `7ADA6CEA10B05DCFF175823B6F3968ED4A88ED4FE1D1CD3E882C7CFA2B5560D1`;
+- route log SHA-256:
+  `77cea10b435d6d744c21bfbdfaaee05640a1b857a8ff359e26d06be6c265f925`;
+- runtime marker SHA-256:
+  `232B5254D00366655136B8762D419EA051AB7B79EC3E5A1891CF48BB5D930331`.
+
+P14 is passed and approved for merge. V7 remains the documented rollback
+benchmark; V8 is the accepted P14 result.
+
 ## 2026-08-29 P14 V7 benchmark accepted; V8 ready for physical test
 
 The project owner accepted V7 as the rollback benchmark for stability and

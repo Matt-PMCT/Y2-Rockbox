@@ -22,7 +22,7 @@ test builds, not Beta V2 releases.
 
 ## Release-blocking work
 
-1. [ ] **Boot feedback, presentation, and startup duration**
+1. [x] **Boot feedback, presentation, and startup duration**
    - Active work record: `BETA_2_01_BOOT_FEEDBACK_PRESENTATION.md`.
    - Full-bright visible SPYCE feedback and the first haptic should appear
      within approximately two seconds. The revised target permits a stable
@@ -138,6 +138,16 @@ test builds, not Beta V2 releases.
      hash-bound state-preserving writer passes `7/7`. V8 is ready for physical
      testing and is not accepted until the under-30-second title/root,
      two-haptic, responsiveness, and sleep/wake gates pass.
+   - P14 V8 physically passes on the exact hash-bound candidate. Frame review
+     of `IMG_3128.MOV` measures first visible SPYCE at 2.9 seconds, animation
+     at 10.8 seconds, complete title at 25.8–27.9 seconds, and clean responsive
+     root at 28.0 seconds. The approximately 2.1-second readable title is longer
+     than the one-second target but was accepted by the project owner and stays
+     within the hard under-30-second root gate. There is no dimming, black gap,
+     freeze, restart, artifact, or root contamination; navigation and repeated
+     short-Power sleep/wake pass. SD evidence authenticates the title release,
+     one-shot final haptic, healthy root, and preserved user state. P14 is
+     passed and merged.
 
 2. [x] **USB Storage screen on the first cable connection**
    - Verify first insertion from both Rockbox and Stock, including after a cold

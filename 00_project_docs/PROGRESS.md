@@ -2,6 +2,24 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-29 — P14 V8 Physically Passed
+
+- Exact candidate SHA-256
+  `3FEB37A830A10B9677145B4282415F46A5017F475D69A6629E7848D0BE91E689`
+  flashed with `STEP:DONE` / `PROGRESS:100` and full readback of all five
+  state-preserving targets.
+- Frame review of `IMG_3128.MOV` records first visible SPYCE at 2.9 seconds,
+  motion at 10.8 seconds, complete Rockbox title at 25.8–27.9 seconds, and a
+  clean responsive root at 28.0 seconds.
+- The sequence has no dimming, black gap, freeze, restart, upper-right artifact,
+  or title contamination. Root navigation responds immediately and two
+  short-Power sleep/wake cycles succeed.
+- Current-boot SD evidence records authenticated title release, native root
+  readiness, one one-shot Android destination haptic, no rapid Rockbox failure,
+  and preserved theme, database, media, and resources.
+- The project owner accepted the physical result. P14 is passed and merged;
+  P15 is the next Beta V2 gate.
+
 # 2026-08-29 — P14 V7 Stable Benchmark; V8 Title Candidate Ready
 
 - `IMG_3127.MOV` establishes the V7 rollback benchmark: first visible SPYCE at

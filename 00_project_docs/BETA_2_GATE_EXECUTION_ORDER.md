@@ -27,7 +27,7 @@ integration priority.
 | P11 | PictureFlow artwork interoperability and cache | `beta2/08-pictureflow-cache-artwork` | **Merged** |
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Merged** |
 | P13 | FM radio | `beta2/14-fm-radio-clean-v15` | **Deferred to Beta V3 — in progress; awaiting working Innioasis FM software** |
-| P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Ready for physical test — P14 V8; V7 is the benchmark, V1–V6 rejected** |
+| P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged — P14 V8 physically passed; V7 retained as rollback benchmark** |
 | P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Not yet started** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
 | P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
@@ -127,6 +127,17 @@ complete package rebuilt byte-identically twice at SHA-256
 `3feb37a830a10b9677145b4282415f46a5017f475d69a6629e7848d0be91e689`.
 Focused validation passes `27/27`; its hash-bound five-target writer passes
 `7/7`. V8 is ready for physical testing and is not yet accepted.
+
+P14 V8 then physically passed on that exact candidate. `IMG_3128.MOV` records
+first visible SPYCE at 2.9 seconds, continuous motion from 10.8 seconds, the
+complete title from 25.8 through 27.9 seconds, and clean responsive root at
+28.0 seconds. No dimming, black gap, freeze, restart, artifact, or title pixel
+contamination is visible; navigation and repeated short-Power sleep/wake work.
+Returned SD evidence authenticates the title release and native root signal,
+records the one-shot final haptic and no rapid Rockbox failure, and confirms
+preserved configuration/database/resources. The project owner accepted the
+roughly 2.1-second readable title dwell inside the hard under-30-second gate.
+P14 is passed and merged; P15 is next.
 
 P13 FM did not pass. Its later isolated driver, firmware, antenna-mode and
 headphone tests remained on `beta2/14-fm-radio-clean-v15`; none of that rejected
