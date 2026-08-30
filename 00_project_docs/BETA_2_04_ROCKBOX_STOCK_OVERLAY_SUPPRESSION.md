@@ -1,8 +1,27 @@
 # Beta V2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS; P15 V1 FINAL REGRESSION READY**
+Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS; P15 V1 PHYSICAL FAIL — V2 IN DEVELOPMENT**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
+
+## P15 V1 integrated failure and V2 correction
+
+P15 V1 retained P14's clean under-30-second Rockbox boot and working
+sleep/wake, but failed the full USB return: upper-right vendor artifacts
+remained after macOS eject/device return, and unplug produced
+`Unfortunately, Y1 has stopped` before both faults cleared.
+
+The accepted Overlay V7 USB guard is byte-identical in P14, and P12/P14 carry
+the same privileged cleanup broker. The actual regression is P14's rewritten
+`sbin/y2v40routeguard.sh`: unlike the accepted P12 guard, it no longer invokes
+the system broker and exits at presentation release. SD request `56433856`
+timed out because no privileged poller read its mailbox.
+
+P15 V2 keeps P14's physically accepted title/animation/root path untouched
+until presentation release. Rockbox and Boot Settings then remain in the same
+guard process and run the current-boot-bound system broker continuously. Stock
+retains its existing foreground isolation and exits. Only this guard member in
+`boot.img` and `recovery.img` may change.
 
 ## P15 V1 final integrated regression
 

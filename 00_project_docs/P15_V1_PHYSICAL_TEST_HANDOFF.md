@@ -1,6 +1,6 @@
 # P15 V1 Physical Test Handoff
 
-Status: **ready for physical test; not passed**
+Status: **physically failed; superseded by P15 V2 development**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 
@@ -12,6 +12,11 @@ Rockbox submodule: `4a9ee5f83bbf6467eed818ce48ccbedb98a5f3ab`
 
 Candidate SHA-256:
 `94076154E3CE383323DD3EA115FE4296E4B1B25EF0EA6AE86CB51325B2D0E467`
+
+Physical result: no-button boot and sleep/wake passed, but USB return retained
+upper-right artifacts and unplug produced `Unfortunately, Y1 has stopped`.
+The V1 candidate is rejected and must not be reused. Root-cause evidence is in
+`Progress logs/p15-v1-physical-failure/evidence-summary.md`.
 
 Offline evidence:
 

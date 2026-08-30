@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-30 — P15 V1 USB Failure Isolated; V2 Repair In Development
+
+Status: P15 V1 rejected physically; no V2 device action
+
+- P14's no-button boot, responsive root, and sleep/wake passed the P15 V1
+  regression, but USB return exposed upper-right vendor artifacts and unplug
+  produced `Unfortunately, Y1 has stopped`.
+- SD evidence records hidden-Stock cleanup request `56433856`, no privileged
+  acknowledgement, a six-second fail-open, and the later vendor popup path.
+- The accepted Overlay V7 USB guard is unchanged. The privileged system broker
+  is also byte-identical between P12 and P14. P14's replacement presentation
+  guard removed the persistent broker `ready|poll` calls and exited at title
+  release, leaving the cleanup mailbox unserviced.
+- P15 V2 restores the broker only after P14 presentation has completed, so the
+  accepted under-30-second animation/title/root path is not put back on the
+  slower P12 boot guard. Stock keeps its existing isolation-and-exit path.
+- V2 is restricted to `sbin/y2v40routeguard.sh` in `boot.img` and
+  `recovery.img`; system, USB guard, route script, Stock, cache and userdata
+  must remain exact P14 V8.
+
 # 2026-08-29 — P15 V1 Final Cross-Route Regression Ready
 
 - Started fresh branch `beta2/04-rockbox-stock-overlay-suppression` from current
