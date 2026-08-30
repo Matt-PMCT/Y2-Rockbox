@@ -28,7 +28,7 @@ integration priority.
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Merged** |
 | P13 | FM radio | `beta2/14-fm-radio-clean-v15` | **Deferred to Beta V3** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged** |
-| P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **V1 physical fail — V2 ready for test** |
+| P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **V2 physical fail — V3 required** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
 | P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
 
@@ -170,6 +170,20 @@ source commit `77ccfc06182e1e3770a9b3d5e5942009a31ea3ba` at SHA-256
 passes focused validation `20/20`, and its hash-bound state-preserving writer
 passes `5/5`. No device was accessed. V2 is ready for the full P15 physical
 matrix and is not yet accepted.
+
+P15 V2 then passed the accepted P14 boot, sleep/wake, USB return/unplug,
+Stock-route and saved-route checks, but failed while Rockbox USB Storage was
+actively enabled: the vendor upper-right status artifacts appeared and stayed
+visible. The equivalent active Stock USB screen was clean, so this is not an
+unavoidable SystemUI limitation. Returned SD evidence confirms V2 eliminated
+the V1 cleanup timeout and crash popup; the remaining gap is that hidden-Stock
+cleanup is requested only after USB return, never at active Rockbox USB entry.
+One Volume-Down cold boot also looped before Android logging and needed a
+pinhole reset, although the immediate retry passed. P15 V3 must add narrowly
+scoped active-Rockbox-USB vendor suppression, preserve Stock and the accepted
+return/session-latch behavior, and repeat the Boot Settings cold-boot check.
+Evidence is preserved in
+`Progress logs/p15-v2-physical-failure/evidence-summary.md`.
 
 P13 FM did not pass. Its later isolated driver, firmware, antenna-mode and
 headphone tests remained on `beta2/14-fm-radio-clean-v15`; none of that rejected

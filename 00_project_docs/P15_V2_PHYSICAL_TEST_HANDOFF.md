@@ -1,6 +1,6 @@
 # P15 V2 Physical Test Handoff
 
-Status: **ready for physical test; not yet accepted**
+Status: **physically rejected; superseded by required P15 V3**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 
@@ -82,3 +82,16 @@ Run one operator-confirmed step at a time.
 4. Confirm sleep/wake and leave Rockbox selected.
 
 P15 passes only when all four sections pass and returned SD evidence is clean.
+
+## Physical disposition
+
+V2 is rejected. It repaired V1's USB return/unplug artifacts and crash popup,
+and the no-button, Stock, saved-route and sleep/wake checks otherwise passed.
+However, the upper-right vendor strip remained visible for the entire active
+Rockbox USB Storage window. Active Stock USB was clean, proving this can be
+suppressed without changing the SystemUI USB screen. One intermediate
+Volume-Down cold boot also looped before Android logging and required a pinhole
+reset; its immediate retry passed.
+
+Full evidence and the V3 correction boundary are recorded in
+`Progress logs/p15-v2-physical-failure/evidence-summary.md`.

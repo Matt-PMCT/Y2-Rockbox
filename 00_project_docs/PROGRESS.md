@@ -2,6 +2,31 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-30 — P15 V2 Rejected; Active USB Overlay Root Cause Isolated
+
+Status: P15 V2 physical fail; V3 required
+
+- The exact V2 candidate flashed with `STEP:DONE` / `PROGRESS:100` and full
+  readback. No-button P14 presentation, responsive root and sleep/wake passed.
+- V2 fixed V1's USB return/unplug failure: disabling storage returned cleanly,
+  the cable could remain connected and then be removed without artifacts,
+  foreground regression or `Unfortunately, Y1 has stopped`, and reconnect
+  opened USB Storage exactly once.
+- V2 still failed while Rockbox USB Storage was actively enabled: the
+  upper-right vendor strip appeared and persisted. Active Stock USB remained
+  clean, proving the shared SystemUI activity is not the limitation.
+- Source and SD evidence isolate the remaining gap. The privileged hidden-Stock
+  force-stop is requested only after Rockbox USB return; it is never requested
+  at active Rockbox USB entry, so `Y1Application` can keep its always-on
+  `StateBarService` above the USB screen.
+- Stock boot/USB and saved Stock/Rockbox dispatch otherwise passed. One
+  Volume-Down cold boot looped before Android logging and required a pinhole
+  reset; the immediate retry passed, so V3 must repeat this check.
+- V3 must add route-scoped hidden-Stock suppression at active Rockbox USB entry
+  without modifying Stock behavior, SystemUI USB ownership, the accepted V7
+  session latch or V2's now-clean return/unplug path.
+- Evidence: `Progress logs/p15-v2-physical-failure/evidence-summary.md`.
+
 # 2026-08-30 — P15 V2 Repair Built and Hash-Bound
 
 Status: P15 V2 ready for physical test; no device action
