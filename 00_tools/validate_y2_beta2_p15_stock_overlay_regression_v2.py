@@ -179,7 +179,14 @@ def main() -> None:
             "kernel_equal": base_header["kernel"] == new_header["kernel"],
             "second_equal": base_header["second"] == new_header["second"],
             "dt_equal": base_header["dt"] == new_header["dt"],
-            "tail_equal": base_tail == new_tail,
+            # MediaTek's 512-byte ramdisk footer stores the compressed length
+            # at bytes 4..7. The guard grows the ramdisk, so only that encoded
+            # length may change; the footer identity and remaining bytes must
+            # stay exact.
+            "tail_metadata_preserved": (
+                base_tail[:4] == new_tail[:4]
+                and base_tail[8:] == new_tail[8:]
+            ),
             "compression_equal": base_compression == new_compression,
         }
     check("ramdisk_delta_is_guard_only",
@@ -188,11 +195,12 @@ def main() -> None:
           {name: item["entry_delta"] for name, item in parsed.items()})
     check("boot_kernels_and_trailers_preserved",
           all(item["kernel_equal"] and item["second_equal"]
-                  and item["dt_equal"] and item["tail_equal"]
+                  and item["dt_equal"] and item["tail_metadata_preserved"]
                   and item["compression_equal"]
               for item in parsed.values()),
           {name: {key: item[key] for key in (
-              "kernel_equal", "second_equal", "dt_equal", "tail_equal",
+              "kernel_equal", "second_equal", "dt_equal",
+              "tail_metadata_preserved",
               "compression_equal")}
            for name, item in parsed.items()})
 
