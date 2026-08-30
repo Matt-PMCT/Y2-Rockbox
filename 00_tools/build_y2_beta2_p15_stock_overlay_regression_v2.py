@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
 BASE = WORK / "beta2-p14-boot-presentation-v8-p12-base-test.zip"
+BASE_MANIFEST = "beta2-p14-boot-presentation-v8-p12-base-test.json"
 ACCEPTED = (
     ROOT
     / "config/y2-beta2-p14-boot-presentation-v8-guarded-writer-package-manifest.json"
@@ -243,8 +244,8 @@ def main() -> None:
     submodule = git("rev-parse", "HEAD", cwd=ROOT / SUBMODULE)
     if submodule != EXPECTED_SUBMODULE:
         raise RuntimeError(f"P15 V2 Rockbox submodule drifted: {submodule}")
-    if not BASE.is_file() or file_digest(BASE) != P14_ACCEPTED_SHA:
-        raise RuntimeError("exact physically accepted P14 V8 package is missing")
+    if not BASE.is_file():
+        raise RuntimeError("fresh current-branch P14 V8 package is missing")
 
     accepted = json.loads(ACCEPTED.read_text(encoding="utf-8"))
     with zipfile.ZipFile(BASE) as archive:
@@ -257,7 +258,8 @@ def main() -> None:
     drift = {
         name: {"expected": expected, "actual": digest(members.get(name, b""))}
         for name, expected in accepted_hashes.items()
-        if name not in members or digest(members[name]) != expected
+        if name != BASE_MANIFEST
+        and (name not in members or digest(members[name]) != expected)
     }
     if drift:
         raise RuntimeError(f"accepted P14 package drifted: {drift}")
@@ -300,6 +302,11 @@ def main() -> None:
         "rockbox_submodule_commit": submodule,
         "accepted_integrity_v3_sha256": INTEGRITY_V3_SHA,
         "accepted_p14_physical_package_sha256": P14_ACCEPTED_SHA,
+        "fresh_current_branch_p14_package": {
+            "name": BASE.name,
+            "sha256": file_digest(BASE),
+            "runtime_delta_from_accepted_p14": [],
+        },
         "root_cause": (
             "P14 V8's presentation guard exited at title release and no longer "
             "polled the unchanged privileged system broker. USB cleanup requests "

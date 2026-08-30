@@ -21,6 +21,10 @@ REPORT = WORK / f"{STEM}-focused-validation.json"
 BRANCH = "beta2/04-rockbox-stock-overlay-suppression"
 EXPECTED_SUBMODULE = "4a9ee5f83bbf6467eed818ce48ccbedb98a5f3ab"
 P14_ACCEPTED_SHA = "3FEB37A830A10B9677145B4282415F46A5017F475D69A6629E7848D0BE91E689"
+P14_ACCEPTED_MANIFEST = (
+    ROOT
+    / "config/y2-beta2-p14-boot-presentation-v8-guarded-writer-package-manifest.json"
+)
 FOCUSED_SCATTER_SHA = "DC2F0769ED4697FE16846FAB092A2D7FD91F6EA117957C9EC4B8EF5ECA83E658"
 ROUTE_SCRIPT = "sbin/y2v36route.sh"
 USB_GUARD_SCRIPT = "sbin/y2v39usbguard.sh"
@@ -93,9 +97,6 @@ def main() -> None:
           branch == BRANCH and ancestry and submodule == EXPECTED_SUBMODULE,
           {"branch": branch, "head": head, "main": main_commit,
            "main_is_ancestor": ancestry, "submodule": submodule})
-    check("accepted_p14_base_hash", file_digest(BASE) == P14_ACCEPTED_SHA,
-          file_digest(BASE))
-
     with zipfile.ZipFile(BASE) as base_zip, zipfile.ZipFile(CANDIDATE) as candidate_zip:
         base_bad = base_zip.testzip()
         candidate_bad = candidate_zip.testzip()
@@ -106,6 +107,15 @@ def main() -> None:
     check("package_crc", base_bad is None and candidate_bad is None,
           {"base": base_bad, "candidate": candidate_bad})
 
+    accepted = json.loads(P14_ACCEPTED_MANIFEST.read_text(encoding="utf-8"))
+    accepted_hashes = {item["name"]: item["sha256"].upper()
+                       for item in accepted["members"]}
+    accepted_runtime = all(
+        digest(base[name]) == accepted_hashes[name] for name in FIRMWARE_FILES)
+    check("fresh_base_runtime_is_exact_accepted_p14",
+          accepted_runtime,
+          {name: digest(base[name]) for name in FIRMWARE_FILES})
+
     manifest_name = f"{STEM}-test.json"
     manifest = json.loads(candidate[manifest_name])
     check("candidate_identity_pending_and_bound",
@@ -115,6 +125,10 @@ def main() -> None:
           and manifest.get("rockbox_submodule_commit") == submodule
           and manifest.get("accepted_p14_physical_package_sha256")
               == P14_ACCEPTED_SHA
+          and manifest.get("fresh_current_branch_p14_package", {}).get("sha256")
+              == file_digest(BASE)
+          and manifest.get("fresh_current_branch_p14_package", {}).get(
+              "runtime_delta_from_accepted_p14") == []
           and manifest.get("physical_status") == "not yet physically tested"
           and manifest.get("device_action") == "none",
           {key: manifest.get(key) for key in (
