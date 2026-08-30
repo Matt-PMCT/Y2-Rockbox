@@ -28,7 +28,7 @@ integration priority.
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Merged** |
 | P13 | FM radio | `beta2/14-fm-radio-clean-v15` | **Deferred to Beta V3** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged** |
-| P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **V2 physical fail — V3 required** |
+| P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **V3 ready for physical test** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
 | P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
 
@@ -184,6 +184,18 @@ scoped active-Rockbox-USB vendor suppression, preserve Stock and the accepted
 return/session-latch behavior, and repeat the Boot Settings cold-boot check.
 Evidence is preserved in
 `Progress logs/p15-v2-physical-failure/evidence-summary.md`.
+
+P15 V3 closes that active-session gap in the existing root USB guard. Relative
+to rejected V2, only `sbin/y2v39usbguard.sh` changes in `boot.img` and
+`recovery.img`: Rockbox now suppresses the vendor process before SystemUI USB
+Storage is exposed and whenever it reappears throughout the latched cable
+session and five-poll rearm window. Stock cannot enter the new path; V2's P14
+presentation, persistent return broker, system image, Stock payload, cache and
+userdata remain exact. The candidate reproduced twice at SHA-256
+`d6c9319550b681db007ca0bd86f0ae4fa998b8b54e57db0d66796deb87983ba5`,
+passes focused validation `19/19`, and its hash-bound state-preserving writer
+passes `5/5`. P15 remains open pending the complete physical matrix in
+`P15_V3_PHYSICAL_TEST_HANDOFF.md`.
 
 P13 FM did not pass. Its later isolated driver, firmware, antenna-mode and
 headphone tests remained on `beta2/14-fm-radio-clean-v15`; none of that rejected

@@ -540,3 +540,21 @@ Preserved evidence:
 
 Beta V2 checklist item 4 is accepted. Further boot-duration work belongs
 to checklist item 1, not this completed branch.
+
+## P15 V3 final integrated regression candidate
+
+The final integrated P15 V2 regression proved Overlay V7's USB return and
+session latch still worked after P14, but exposed one narrower presentation
+gap: upper-right vendor artifacts remained visible while Rockbox USB Storage
+was actively enabled. Active Stock USB was clean. Returned evidence confirmed
+the privileged post-return cleanup completed and the old Y1 crash popup was
+gone.
+
+V3 keeps that accepted return path and changes only the existing root USB guard
+in boot/recovery. The guard now suppresses `com.innioasis.y2` before exposing
+the SystemUI USB activity and whenever the package restarts during the complete
+Rockbox-only latched cable session. Stock route behavior is untouched. The
+twice-reproduced candidate SHA-256 is
+`D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5`;
+focused validation passes `19/19` and the guarded writer passes `5/5`. P15 V3
+is ready for the physical matrix and is not yet accepted.

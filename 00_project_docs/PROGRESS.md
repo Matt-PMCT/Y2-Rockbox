@@ -2,6 +2,30 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-30 — P15 V3 Active USB Suppression Ready
+
+Status: exact V3 candidate ready for physical test; no device action
+
+- Root cause was narrowed to Overlay V7's one-shot disconnect cleanup. Media
+  broadcasts could restart the vendor `Y1Application`/`StateBarService` after
+  that edge while the Rockbox cable-session latch remained active.
+- V3 changes only `sbin/y2v39usbguard.sh` in boot and recovery relative to V2.
+  It suppresses a running vendor process before SystemUI USB Storage is shown
+  and whenever it reappears throughout the complete Rockbox-only latched
+  session and five-poll physical-unplug rearm window.
+- Stock route cannot enter the new suppression path. V2's P14 presentation,
+  persistent return broker, accepted Overlay V7 latch, system/Stock/Rockbox,
+  cache and userdata remain unchanged.
+- Candidate SHA-256:
+  `D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5`.
+  Two assemblies were byte-identical; focused validation passes `19/19`.
+- The hash-bound state-preserving writer passes `5/5` with identical offline
+  preflights, exact Y2 identity/range guards and full five-target readback.
+- The physical matrix requires artifact-free active Rockbox USB, clean V2
+  return/reconnect behavior, unchanged Stock USB, and three consecutive cold
+  Boot Settings entries because V2 produced one intermittent pre-Android loop.
+- Handoff: `P15_V3_PHYSICAL_TEST_HANDOFF.md`.
+
 # 2026-08-30 — P15 V2 Rejected; Active USB Overlay Root Cause Isolated
 
 Status: P15 V2 physical fail; V3 required
