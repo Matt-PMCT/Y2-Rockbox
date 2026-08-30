@@ -1,6 +1,6 @@
 # Beta V2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS; P15 V1 PHYSICAL FAIL — V2 IN DEVELOPMENT**
+Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS; P15 V1 PHYSICAL FAIL — V2 READY FOR TEST**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 
@@ -22,6 +22,26 @@ until presentation release. Rockbox and Boot Settings then remain in the same
 guard process and run the current-boot-bound system broker continuously. Stock
 retains its existing foreground isolation and exits. Only this guard member in
 `boot.img` and `recovery.img` may change.
+
+### P15 V2 locked candidate
+
+- Package:
+  `build-intermediates/beta2-p15-stock-overlay-regression-v2-p14-base-test.zip`
+- Size: `362413946` bytes.
+- SHA-256:
+  `ABCC0FE6BD61BD7CCFA805E76718CACF852D867F8D85C69AFA493B405E36BAD5`
+- Build source commit: `77ccfc06182e1e3770a9b3d5e5942009a31ea3ba`.
+- Current local `main`: `2ce18f46ff99315360d57ab5fcc2fafd6d0a0d33`.
+- Rockbox submodule: `4a9ee5f83bbf6467eed818ce48ccbedb98a5f3ab`.
+- Focused validation: `20/20` passed.
+- Guarded writer: `5/5` passed, twice-identical preflight.
+- Manifest SHA-256:
+  `3490DECD90795EB252A3FA76C21DBFE2F43F3E3FB1F8B0349B43B7C8EFA31A79`.
+- Device action during build/validation: none.
+
+The writer retains the accepted P14 five-target Download Only contract, exact
+Y2 CID/geometry gate, prewrite MBR/EBR probes, and full readback verification.
+It does not write the preloader, partition tables, cache, or userdata.
 
 ## P15 V1 final integrated regression
 

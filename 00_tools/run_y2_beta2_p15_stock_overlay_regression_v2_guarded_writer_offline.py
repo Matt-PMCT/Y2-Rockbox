@@ -19,10 +19,10 @@ P14_BINDING = (ROOT / "00_tools"
 P14_BINDING_SHA256 = "ade8bf32e70d8886ad012b44bef85aeb133a430339f6ae6d33946e25552c5a78"
 LOCKED_PACKAGE = (ROOT / "build-intermediates"
                   / "beta2-p15-stock-overlay-regression-v2-p14-base-test.zip")
-LOCKED_PACKAGE_SHA256 = "__PACKAGE_SHA256__"
+LOCKED_PACKAGE_SHA256 = "abcc0fe6bd61bd7ccfa805e76718cacf852d867f8d85c69afa493b405e36bad5"
 LOCKED_MANIFEST = (ROOT / "config"
                    / "y2-beta2-p15-stock-overlay-regression-v2-guarded-writer-package-manifest.json")
-LOCKED_MANIFEST_SHA256 = "__MANIFEST_SHA256__"
+LOCKED_MANIFEST_SHA256 = "3490decd90795eb252a3fa76c21dbfe2f43f3e3fb1f8b0349b43b7c8efa31a79"
 SYSTEM_RAW = (ROOT / "build-intermediates"
               / "beta2-p14-boot-presentation-v8-system/system.raw.img")
 SYSTEM_RAW_SHA256 = "d539b740039d5da938098787a60fef28b3609788a7ef60e1cac4749bbdea5deb"

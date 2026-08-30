@@ -28,7 +28,7 @@ integration priority.
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Merged** |
 | P13 | FM radio | `beta2/14-fm-radio-clean-v15` | **Deferred to Beta V3** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged** |
-| P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **V1 physical fail — V2 in development** |
+| P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **V1 physical fail — V2 ready for test** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
 | P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
 
@@ -160,6 +160,16 @@ request `56433856` therefore timed out. P15 V2 is restricted to restoring that
 post-presentation broker loop in the identical boot/recovery guard; the passed
 P14 presentation, Overlay V7 USB latch, system image, Stock payload, cache and
 userdata remain unchanged.
+
+P15 V2 restores that post-presentation broker lifecycle without changing the
+accepted P14 presentation or Overlay V7 USB guard. Only
+`sbin/y2v40routeguard.sh` differs inside `boot.img` and `recovery.img`; all
+other firmware runtime members are exact P14 V8. The candidate rebuilt from
+source commit `77ccfc06182e1e3770a9b3d5e5942009a31ea3ba` at SHA-256
+`abcc0fe6bd61bd7ccfa805e76718cacf852d867f8d85c69afa493b405e36bad5`,
+passes focused validation `20/20`, and its hash-bound state-preserving writer
+passes `5/5`. No device was accessed. V2 is ready for the full P15 physical
+matrix and is not yet accepted.
 
 P13 FM did not pass. Its later isolated driver, firmware, antenna-mode and
 headphone tests remained on `beta2/14-fm-radio-clean-v15`; none of that rejected

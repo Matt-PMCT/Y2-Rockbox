@@ -2,6 +2,27 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-30 — P15 V2 Repair Built and Hash-Bound
+
+Status: P15 V2 ready for physical test; no device action
+
+- Restored the privileged system-broker `ready|poll` lifecycle only after P14
+  presentation release on Rockbox and Boot Settings routes. Stock retains its
+  accepted isolation-and-exit behavior.
+- Only `sbin/y2v40routeguard.sh` changes inside `boot.img` and `recovery.img`.
+  P14 presentation logic, Overlay V7 USB guard, route script, system/Stock,
+  LK/logo, cache and userdata remain exact accepted P14 V8 runtime bytes.
+- Candidate SHA-256:
+  `ABCC0FE6BD61BD7CCFA805E76718CACF852D867F8D85C69AFA493B405E36BAD5`.
+- Two source assemblies were reproducible at each locked source revision; the
+  final candidate is bound to source commit
+  `77ccfc06182e1e3770a9b3d5e5942009a31ea3ba`.
+- Focused validation passes `20/20`. The hash-bound, state-preserving writer
+  passes `5/5` with two identical offline preflights, exact Y2 identity/range
+  guards, and full readback of all five written targets.
+- The writer preserves preloader, MBR/EBR, SEC_RO, cache and userdata. No Y2
+  was accessed during build or validation.
+
 # 2026-08-30 — P15 V1 USB Failure Isolated; V2 Repair In Development
 
 Status: P15 V1 rejected physically; no V2 device action

@@ -14,9 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BINDING_PATH = (ROOT / "00_tools"
                 / "run_y2_beta2_p15_stock_overlay_regression_v2_guarded_writer_offline.py")
-BINDING_SHA256 = "__BINDING_SHA256__"
-PACKAGE_SHA256 = "__PACKAGE_SHA256__"
-MANIFEST_SHA256 = "__MANIFEST_SHA256__"
+BINDING_SHA256 = "1e704289ce2c7b5e212342267d4db384f03c49271103fcdef40d0733d682dcb9"
+PACKAGE_SHA256 = "abcc0fe6bd61bd7ccfa805e76718cacf852d867f8d85c69afa493b405e36bad5"
+MANIFEST_SHA256 = "3490decd90795eb252a3fa76c21dbfe2f43f3e3fb1f8b0349b43b7c8efa31a79"
 SYSTEM_RAW_SHA256 = "d539b740039d5da938098787a60fef28b3609788a7ef60e1cac4749bbdea5deb"
 
 

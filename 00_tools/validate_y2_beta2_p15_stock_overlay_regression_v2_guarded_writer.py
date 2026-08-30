@@ -25,8 +25,8 @@ FOCUSED = (ROOT / "build-intermediates"
            / "beta2-p15-stock-overlay-regression-v2-p14-base-focused-validation.json")
 REPORT = (ROOT / "build-intermediates"
           / "beta2-p15-stock-overlay-regression-v2-guarded-writer.json")
-PACKAGE_SHA = "__PACKAGE_SHA256__"
-MANIFEST_SHA = "__MANIFEST_SHA256__"
+PACKAGE_SHA = "abcc0fe6bd61bd7ccfa805e76718cacf852d867f8d85c69afa493b405e36bad5"
+MANIFEST_SHA = "3490decd90795eb252a3fa76c21dbfe2f43f3e3fb1f8b0349b43b7c8efa31a79"
 ORDER = ["UBOOT", "BOOTIMG", "RECOVERY", "LOGO", "ANDROID"]
 
 
