@@ -105,7 +105,7 @@ def main() -> None:
         ["git", "-C", str(ROOT), "merge-base", "--is-ancestor", "main", "HEAD"],
         check=True,
     )
-    submodule = git("rev-parse", "HEAD", cwd=ROOT / "11_rockbox_android/rockbox-y1")
+    submodule = git("rev-parse", "HEAD:11_rockbox_android/rockbox-y1")
     if submodule != EXPECTED_SUBMODULE:
         raise RuntimeError(f"P16 Rockbox submodule drifted: {submodule}")
 

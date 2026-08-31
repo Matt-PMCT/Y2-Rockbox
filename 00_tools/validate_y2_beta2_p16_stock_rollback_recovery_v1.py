@@ -96,7 +96,7 @@ def main() -> None:
     ancestry = subprocess.run(
         ["git", "-C", str(ROOT), "merge-base", "--is-ancestor", "main", "HEAD"]
     ).returncode == 0
-    submodule = git("rev-parse", "HEAD", cwd=ROOT / "11_rockbox_android/rockbox-y1")
+    submodule = git("rev-parse", "HEAD:11_rockbox_android/rockbox-y1")
     check("branch_main_and_submodule",
           branch == BRANCH and ancestry and submodule == EXPECTED_SUBMODULE,
           {"branch": branch, "main_is_ancestor": ancestry, "submodule": submodule})
