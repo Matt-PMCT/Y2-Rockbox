@@ -1,6 +1,6 @@
 # P15 V3 Physical Test Handoff
 
-Status: **ready for physical test; not yet accepted**
+Status: **physical pass; accepted for Beta V2 and ready to merge**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 
@@ -92,5 +92,23 @@ Run one operator-confirmed step at a time.
 3. Re-enter Boot Settings, save Rockbox and require clean responsive Rockbox.
 4. Confirm sleep/wake and leave Rockbox selected.
 
-P15 passes only if every section passes and returned SD evidence confirms the
-V3 guard identity and active-session suppression without a Stock-route event.
+## Physical disposition
+
+Every section passed on the exact candidate above:
+
+- clean responsive no-button Rockbox under 30 seconds and complete sleep/wake;
+- artifact-free active Rockbox USB for more than ten seconds;
+- clean disable, cable-attached wait, unplug, reconnect and second unplug;
+- unchanged clean Stock boot and USB lifecycle;
+- three consecutive Boot Settings cold boots with no loop or pinhole reset;
+- clean saved Stock and saved Rockbox dispatch.
+
+The guarded flash completed with `STEP:DONE` / `PROGRESS:100` and full
+readback of all five written targets. Returned SD evidence was readable and
+contained no fatal Rockbox, USB or Stock-route event contradicting the physical
+matrix. Full evidence is preserved in
+`Progress logs/p15-v3-physical-pass/evidence-summary.md`.
+
+The final power-down animation was visually imperfect but the device powered
+off. The project owner accepted that presentation issue for Beta V2 and moved
+its repeat verification and cleanup to Beta V3. It does not reopen P15.

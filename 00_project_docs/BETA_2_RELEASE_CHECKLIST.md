@@ -564,6 +564,8 @@ test builds, not Beta V2 releases.
   tied to the Beta V3 gate.
 - Boot presentation and startup duration remain owned by Beta V2 P14; do not
   duplicate that work in Beta V3.
+- The separately observed power-down-animation glitch is accepted for Beta V2
+  and is explicitly retained under Beta V3 baseline/non-regression gate 1.
 
 ## Completed evidence retained for Beta V2
 

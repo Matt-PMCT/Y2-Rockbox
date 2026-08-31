@@ -2,6 +2,28 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-31 — P15 V3 Physically Passed
+
+Status: P15 accepted for Beta V2; ready to merge
+
+- The exact V3 candidate flashed with `STEP:DONE` / `PROGRESS:100`, exact Y2
+  identity and partition-table probes, and full UBOOT/boot/recovery/logo/Android
+  readback.
+- No-button Rockbox retained the accepted clean under-30-second P14 launch and
+  complete sleep/wake behavior.
+- Active Rockbox USB remained artifact-free beyond ten seconds. Disable,
+  cable-attached wait, unplug, reconnect and the second unplug were clean, with
+  no crash popup or foreground regression.
+- Stock boot and its full USB lifecycle remained clean and independent.
+- Three consecutive powered-off Boot Settings entries passed without a loop or
+  pinhole reset. Saved Stock and saved Rockbox dispatch both passed.
+- Returned SD evidence was readable and contained no fatal route, USB or Stock
+  event contradicting the physical result.
+- The final power-down animation was visually imperfect, but shutdown
+  completed. The project owner accepted this for Beta V2 and explicitly moved
+  repeated power-down-animation verification and polish to Beta V3.
+- Evidence: `Progress logs/p15-v3-physical-pass/evidence-summary.md`.
+
 # 2026-08-30 — P15 V3 Active USB Suppression Ready
 
 Status: exact V3 candidate ready for physical test; no device action

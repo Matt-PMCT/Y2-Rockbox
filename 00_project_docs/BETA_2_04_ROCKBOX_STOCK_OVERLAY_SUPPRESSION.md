@@ -1,6 +1,6 @@
 # Beta V2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS; P15 V1 PHYSICAL FAIL — V2 READY FOR TEST**
+Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS; P15 V1/V2 PHYSICAL FAIL — P15 V3 PHYSICAL PASS**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 
@@ -557,4 +557,13 @@ Rockbox-only latched cable session. Stock route behavior is untouched. The
 twice-reproduced candidate SHA-256 is
 `D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5`;
 focused validation passes `19/19` and the guarded writer passes `5/5`. P15 V3
-is ready for the physical matrix and is not yet accepted.
+then passed the complete integrated physical matrix. Active Rockbox USB stayed
+artifact-free beyond ten seconds; disable, cable-attached wait, unplug,
+reconnect and the second unplug remained clean; Stock USB remained unchanged;
+three consecutive cold Boot Settings entries passed; saved Stock and Rockbox
+dispatch and final sleep/wake passed. Full evidence is preserved in
+`Progress logs/p15-v3-physical-pass/evidence-summary.md`.
+
+The final power-down animation was visually imperfect but shutdown completed.
+The project owner accepted it for Beta V2 and explicitly assigned repeated
+power-down presentation verification to Beta V3. P15 is physically passed.
