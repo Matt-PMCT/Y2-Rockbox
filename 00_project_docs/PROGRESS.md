@@ -4,7 +4,7 @@ Newest updates go at the top of this file.
 
 # 2026-08-31 — P15 V3 Physically Passed
 
-Status: P15 accepted for Beta V2; ready to merge
+Status: P15 accepted for Beta V2 and merged into `main`
 
 - The exact V3 candidate flashed with `STEP:DONE` / `PROGRESS:100`, exact Y2
   identity and partition-table probes, and full UBOOT/boot/recovery/logo/Android

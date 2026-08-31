@@ -1,6 +1,6 @@
 # P15 V3 Physical Test Handoff
 
-Status: **physical pass; accepted for Beta V2 and ready to merge**
+Status: **physical pass; accepted for Beta V2 and merged into `main`**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
 

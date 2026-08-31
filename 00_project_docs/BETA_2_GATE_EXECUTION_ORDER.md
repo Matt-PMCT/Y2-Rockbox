@@ -28,7 +28,7 @@ integration priority.
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Merged** |
 | P13 | FM radio | `beta2/14-fm-radio-clean-v15` | **Deferred to Beta V3** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged** |
-| P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Passed — ready to merge** |
+| P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Merged** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
 | P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
 
@@ -137,7 +137,7 @@ Returned SD evidence authenticates the title release and native root signal,
 records the one-shot final haptic and no rapid Rockbox failure, and confirms
 preserved configuration/database/resources. The project owner accepted the
 roughly 2.1-second readable title dwell inside the hard under-30-second gate.
-P14 is passed and merged; P15 is next.
+P14 and P15 are passed and merged; P16 is next.
 
 P15 V1 is a deliberate no-runtime-delta regression candidate built from current
 local `main` `2ce18f46ff99315360d57ab5fcc2fafd6d0a0d33`. Every firmware payload is
@@ -200,7 +200,7 @@ reconnect stayed clean, Stock remained isolated, three consecutive cold Boot
 Settings entries passed, saved Stock/Rockbox dispatch passed, and final
 sleep/wake passed. Evidence is preserved in
 `Progress logs/p15-v3-physical-pass/evidence-summary.md`. P15 is accepted and
-ready to merge. The visually imperfect final power-down animation is explicitly
+merged into `main`. The visually imperfect final power-down animation is explicitly
 deferred to Beta V3 and does not reopen this Beta V2 overlay gate.
 
 P13 FM did not pass. Its later isolated driver, firmware, antenna-mode and
