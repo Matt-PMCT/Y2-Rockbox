@@ -1,8 +1,78 @@
 # Beta V2 Item 4 — Rockbox Stock-Overlay Suppression
 
-Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS; RETAINED IN INTEGRITY V3**
+Status: **V1/V2 PHYSICAL FAIL — V3 PARTIAL — V4 PHYSICAL FAIL — V5/V6 PARTIAL — V7 PHYSICAL PASS; P15 V1/V2 PHYSICAL FAIL — P15 V3 PHYSICAL PASS**
 
 Branch: `beta2/04-rockbox-stock-overlay-suppression`
+
+## P15 V1 integrated failure and V2 correction
+
+P15 V1 retained P14's clean under-30-second Rockbox boot and working
+sleep/wake, but failed the full USB return: upper-right vendor artifacts
+remained after macOS eject/device return, and unplug produced
+`Unfortunately, Y1 has stopped` before both faults cleared.
+
+The accepted Overlay V7 USB guard is byte-identical in P14, and P12/P14 carry
+the same privileged cleanup broker. The actual regression is P14's rewritten
+`sbin/y2v40routeguard.sh`: unlike the accepted P12 guard, it no longer invokes
+the system broker and exits at presentation release. SD request `56433856`
+timed out because no privileged poller read its mailbox.
+
+P15 V2 keeps P14's physically accepted title/animation/root path untouched
+until presentation release. Rockbox and Boot Settings then remain in the same
+guard process and run the current-boot-bound system broker continuously. Stock
+retains its existing foreground isolation and exits. Only this guard member in
+`boot.img` and `recovery.img` may change.
+
+### P15 V2 locked candidate
+
+- Package:
+  `build-intermediates/beta2-p15-stock-overlay-regression-v2-p14-base-test.zip`
+- Size: `362413946` bytes.
+- SHA-256:
+  `ABCC0FE6BD61BD7CCFA805E76718CACF852D867F8D85C69AFA493B405E36BAD5`
+- Build source commit: `77ccfc06182e1e3770a9b3d5e5942009a31ea3ba`.
+- Current local `main`: `2ce18f46ff99315360d57ab5fcc2fafd6d0a0d33`.
+- Rockbox submodule: `4a9ee5f83bbf6467eed818ce48ccbedb98a5f3ab`.
+- Focused validation: `20/20` passed.
+- Guarded writer: `5/5` passed, twice-identical preflight.
+- Manifest SHA-256:
+  `3490DECD90795EB252A3FA76C21DBFE2F43F3E3FB1F8B0349B43B7C8EFA31A79`.
+- Device action during build/validation: none.
+
+The writer retains the accepted P14 five-target Download Only contract, exact
+Y2 CID/geometry gate, prewrite MBR/EBR probes, and full readback verification.
+It does not write the preloader, partition tables, cache, or userdata.
+
+## P15 V1 final integrated regression
+
+P15 reopens no implementation. It audits the accepted overlay V7 behavior after
+all later Beta V2 work, including the physically passed P14 boot presentation,
+has been combined. A fresh current-main build reproduced the accepted P14 APK
+and every firmware payload byte-for-byte. The P15 package adds only its own
+manifest and read-me metadata; the runtime delta from accepted P14 is empty.
+
+- Candidate:
+  `build-intermediates/beta2-p15-stock-overlay-regression-v1-p14-base-test.zip`
+- Size: `362412840` bytes.
+- SHA-256:
+  `94076154E3CE383323DD3EA115FE4296E4B1B25EF0EA6AE86CB51325B2D0E467`
+- Current local `main`:
+  `2ce18f46ff99315360d57ab5fcc2fafd6d0a0d33`
+- Build source commit:
+  `58c2f436e5397d1d772cf21d580e7bfab74e4e27`
+- Rockbox submodule:
+  `4a9ee5f83bbf6467eed818ce48ccbedb98a5f3ab`
+- Reproducibility: two complete assemblies byte-identical.
+- Focused validation: `16/16` passed.
+- Device action during build and validation: none.
+
+Because the exact accepted P14 runtime is already installed, flashing the
+metadata-only P15 repack would write identical bytes and is unnecessary. The
+physical pass must instead exercise no-button Rockbox, the complete Rockbox USB
+session latch and rearm path, Volume-Up Stock, Volume-Down Boot Settings and
+saved-route dispatch. Every return must be responsive and free of Stock
+overlays, upper-right artifacts, black stranding, and `Unfortunately, Y1 has
+stopped` popups. P15 remains open until that combined matrix passes.
 
 ## Integrity V3 combined regression
 
@@ -470,3 +540,30 @@ Preserved evidence:
 
 Beta V2 checklist item 4 is accepted. Further boot-duration work belongs
 to checklist item 1, not this completed branch.
+
+## P15 V3 final integrated regression candidate
+
+The final integrated P15 V2 regression proved Overlay V7's USB return and
+session latch still worked after P14, but exposed one narrower presentation
+gap: upper-right vendor artifacts remained visible while Rockbox USB Storage
+was actively enabled. Active Stock USB was clean. Returned evidence confirmed
+the privileged post-return cleanup completed and the old Y1 crash popup was
+gone.
+
+V3 keeps that accepted return path and changes only the existing root USB guard
+in boot/recovery. The guard now suppresses `com.innioasis.y2` before exposing
+the SystemUI USB activity and whenever the package restarts during the complete
+Rockbox-only latched cable session. Stock route behavior is untouched. The
+twice-reproduced candidate SHA-256 is
+`D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5`;
+focused validation passes `19/19` and the guarded writer passes `5/5`. P15 V3
+then passed the complete integrated physical matrix. Active Rockbox USB stayed
+artifact-free beyond ten seconds; disable, cable-attached wait, unplug,
+reconnect and the second unplug remained clean; Stock USB remained unchanged;
+three consecutive cold Boot Settings entries passed; saved Stock and Rockbox
+dispatch and final sleep/wake passed. Full evidence is preserved in
+`Progress logs/p15-v3-physical-pass/evidence-summary.md`.
+
+The final power-down animation was visually imperfect but shutdown completed.
+The project owner accepted it for Beta V2 and explicitly assigned repeated
+power-down presentation verification to Beta V3. P15 is physically passed.

@@ -2,6 +2,137 @@
 
 Newest updates go at the top of this file.
 
+# 2026-08-31 — P15 V3 Physically Passed
+
+Status: P15 accepted for Beta V2; ready to merge
+
+- The exact V3 candidate flashed with `STEP:DONE` / `PROGRESS:100`, exact Y2
+  identity and partition-table probes, and full UBOOT/boot/recovery/logo/Android
+  readback.
+- No-button Rockbox retained the accepted clean under-30-second P14 launch and
+  complete sleep/wake behavior.
+- Active Rockbox USB remained artifact-free beyond ten seconds. Disable,
+  cable-attached wait, unplug, reconnect and the second unplug were clean, with
+  no crash popup or foreground regression.
+- Stock boot and its full USB lifecycle remained clean and independent.
+- Three consecutive powered-off Boot Settings entries passed without a loop or
+  pinhole reset. Saved Stock and saved Rockbox dispatch both passed.
+- Returned SD evidence was readable and contained no fatal route, USB or Stock
+  event contradicting the physical result.
+- The final power-down animation was visually imperfect, but shutdown
+  completed. The project owner accepted this for Beta V2 and explicitly moved
+  repeated power-down-animation verification and polish to Beta V3.
+- Evidence: `Progress logs/p15-v3-physical-pass/evidence-summary.md`.
+
+# 2026-08-30 — P15 V3 Active USB Suppression Ready
+
+Status: exact V3 candidate ready for physical test; no device action
+
+- Root cause was narrowed to Overlay V7's one-shot disconnect cleanup. Media
+  broadcasts could restart the vendor `Y1Application`/`StateBarService` after
+  that edge while the Rockbox cable-session latch remained active.
+- V3 changes only `sbin/y2v39usbguard.sh` in boot and recovery relative to V2.
+  It suppresses a running vendor process before SystemUI USB Storage is shown
+  and whenever it reappears throughout the complete Rockbox-only latched
+  session and five-poll physical-unplug rearm window.
+- Stock route cannot enter the new suppression path. V2's P14 presentation,
+  persistent return broker, accepted Overlay V7 latch, system/Stock/Rockbox,
+  cache and userdata remain unchanged.
+- Candidate SHA-256:
+  `D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5`.
+  Two assemblies were byte-identical; focused validation passes `19/19`.
+- The hash-bound state-preserving writer passes `5/5` with identical offline
+  preflights, exact Y2 identity/range guards and full five-target readback.
+- The physical matrix requires artifact-free active Rockbox USB, clean V2
+  return/reconnect behavior, unchanged Stock USB, and three consecutive cold
+  Boot Settings entries because V2 produced one intermittent pre-Android loop.
+- Handoff: `P15_V3_PHYSICAL_TEST_HANDOFF.md`.
+
+# 2026-08-30 — P15 V2 Rejected; Active USB Overlay Root Cause Isolated
+
+Status: P15 V2 physical fail; V3 required
+
+- The exact V2 candidate flashed with `STEP:DONE` / `PROGRESS:100` and full
+  readback. No-button P14 presentation, responsive root and sleep/wake passed.
+- V2 fixed V1's USB return/unplug failure: disabling storage returned cleanly,
+  the cable could remain connected and then be removed without artifacts,
+  foreground regression or `Unfortunately, Y1 has stopped`, and reconnect
+  opened USB Storage exactly once.
+- V2 still failed while Rockbox USB Storage was actively enabled: the
+  upper-right vendor strip appeared and persisted. Active Stock USB remained
+  clean, proving the shared SystemUI activity is not the limitation.
+- Source and SD evidence isolate the remaining gap. The privileged hidden-Stock
+  force-stop is requested only after Rockbox USB return; it is never requested
+  at active Rockbox USB entry, so `Y1Application` can keep its always-on
+  `StateBarService` above the USB screen.
+- Stock boot/USB and saved Stock/Rockbox dispatch otherwise passed. One
+  Volume-Down cold boot looped before Android logging and required a pinhole
+  reset; the immediate retry passed, so V3 must repeat this check.
+- V3 must add route-scoped hidden-Stock suppression at active Rockbox USB entry
+  without modifying Stock behavior, SystemUI USB ownership, the accepted V7
+  session latch or V2's now-clean return/unplug path.
+- Evidence: `Progress logs/p15-v2-physical-failure/evidence-summary.md`.
+
+# 2026-08-30 — P15 V2 Repair Built and Hash-Bound
+
+Status: P15 V2 ready for physical test; no device action
+
+- Restored the privileged system-broker `ready|poll` lifecycle only after P14
+  presentation release on Rockbox and Boot Settings routes. Stock retains its
+  accepted isolation-and-exit behavior.
+- Only `sbin/y2v40routeguard.sh` changes inside `boot.img` and `recovery.img`.
+  P14 presentation logic, Overlay V7 USB guard, route script, system/Stock,
+  LK/logo, cache and userdata remain exact accepted P14 V8 runtime bytes.
+- Candidate SHA-256:
+  `ABCC0FE6BD61BD7CCFA805E76718CACF852D867F8D85C69AFA493B405E36BAD5`.
+- Two source assemblies were reproducible at each locked source revision; the
+  final candidate is bound to source commit
+  `77ccfc06182e1e3770a9b3d5e5942009a31ea3ba`.
+- Focused validation passes `20/20`. The hash-bound, state-preserving writer
+  passes `5/5` with two identical offline preflights, exact Y2 identity/range
+  guards, and full readback of all five written targets.
+- The writer preserves preloader, MBR/EBR, SEC_RO, cache and userdata. No Y2
+  was accessed during build or validation.
+
+# 2026-08-30 — P15 V1 USB Failure Isolated; V2 Repair In Development
+
+Status: P15 V1 rejected physically; no V2 device action
+
+- P14's no-button boot, responsive root, and sleep/wake passed the P15 V1
+  regression, but USB return exposed upper-right vendor artifacts and unplug
+  produced `Unfortunately, Y1 has stopped`.
+- SD evidence records hidden-Stock cleanup request `56433856`, no privileged
+  acknowledgement, a six-second fail-open, and the later vendor popup path.
+- The accepted Overlay V7 USB guard is unchanged. The privileged system broker
+  is also byte-identical between P12 and P14. P14's replacement presentation
+  guard removed the persistent broker `ready|poll` calls and exited at title
+  release, leaving the cleanup mailbox unserviced.
+- P15 V2 restores the broker only after P14 presentation has completed, so the
+  accepted under-30-second animation/title/root path is not put back on the
+  slower P12 boot guard. Stock keeps its existing isolation-and-exit path.
+- V2 is restricted to `sbin/y2v40routeguard.sh` in `boot.img` and
+  `recovery.img`; system, USB guard, route script, Stock, cache and userdata
+  must remain exact P14 V8.
+
+# 2026-08-29 — P15 V1 Final Cross-Route Regression Ready
+
+- Started fresh branch `beta2/04-rockbox-stock-overlay-suppression` from current
+  local `main` `2ce18f46ff99315360d57ab5fcc2fafd6d0a0d33` with Rockbox submodule
+  `4a9ee5f83bbf6467eed818ce48ccbedb98a5f3ab`.
+- Rebuilt the complete P14 V8 runtime. Its APK remains exact at
+  `E76B3DB371F73B1AABAE57F1CE10C12065AE2E9055B13910AC1D9D7704352F88`;
+  every firmware payload is byte-identical to physically accepted P14 V8.
+- P15 adds only regression metadata. Its runtime delta from accepted P14 is
+  empty, so the accepted runtime already installed on the Y2 is the exact P15
+  test runtime and no flash is required.
+- Two complete assemblies reproduced candidate SHA-256
+  `94076154E3CE383323DD3EA115FE4296E4B1B25EF0EA6AE86CB51325B2D0E467`.
+  Focused P15 validation passes `16/16`; no device was accessed.
+- The remaining physical matrix covers clean Rockbox fullscreen ownership, the
+  Rockbox USB session latch/rearm lifecycle, Stock boot/media scan/USB, Boot
+  Settings and saved-route dispatch, sleep/wake, and absence of artifacts,
+  black stranding, Stock overlays, or Y1 crash popups. P15 is ready, not passed.
+
 # 2026-08-29 — P14 V8 Physically Passed
 
 - Exact candidate SHA-256

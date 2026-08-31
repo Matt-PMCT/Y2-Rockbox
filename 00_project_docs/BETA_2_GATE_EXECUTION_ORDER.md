@@ -28,7 +28,7 @@ integration priority.
 | P12 | Volume long-press track skipping | `beta2/12-volume-long-press-skip` | **Merged** |
 | P13 | FM radio | `beta2/14-fm-radio-clean-v15` | **Deferred to Beta V3** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged** |
-| P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Not yet started** |
+| P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Passed — ready to merge** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
 | P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
 
@@ -138,6 +138,70 @@ records the one-shot final haptic and no rapid Rockbox failure, and confirms
 preserved configuration/database/resources. The project owner accepted the
 roughly 2.1-second readable title dwell inside the hard under-30-second gate.
 P14 is passed and merged; P15 is next.
+
+P15 V1 is a deliberate no-runtime-delta regression candidate built from current
+local `main` `2ce18f46ff99315360d57ab5fcc2fafd6d0a0d33`. Every firmware payload is
+byte-identical to the physically accepted P14 V8 runtime already installed on
+the Y2. The package rebuilt identically twice at SHA-256
+`94076154e3ce383323dd3ea115fe4296e4b1b25ef0ea6ae86cb51325b2d0e467` and
+passes its focused validation `16/16`. No reflash is required before the P15
+physical matrix. P15 is not passed until Rockbox, its complete USB lifecycle,
+Volume-Up Stock, Volume-Down Boot Settings, saved-route dispatch, sleep/wake,
+and cross-route isolation all pass without an upper-right artifact, Stock
+overlay, black stranding, or Y1 crash popup.
+
+P15 V1 then failed the integrated USB return. Rockbox boot and sleep/wake
+passed, but macOS eject/device return exposed upper-right vendor artifacts and
+physical unplug produced `Unfortunately, Y1 has stopped`. SD evidence isolates
+the regression: P14 retained the accepted V6 cleanup mailbox and unchanged
+privileged broker, but its replacement presentation guard removed the
+long-running broker `ready|poll` loop and exited at title release. Cleanup
+request `56433856` therefore timed out. P15 V2 is restricted to restoring that
+post-presentation broker loop in the identical boot/recovery guard; the passed
+P14 presentation, Overlay V7 USB latch, system image, Stock payload, cache and
+userdata remain unchanged.
+
+P15 V2 restores that post-presentation broker lifecycle without changing the
+accepted P14 presentation or Overlay V7 USB guard. Only
+`sbin/y2v40routeguard.sh` differs inside `boot.img` and `recovery.img`; all
+other firmware runtime members are exact P14 V8. The candidate rebuilt from
+source commit `77ccfc06182e1e3770a9b3d5e5942009a31ea3ba` at SHA-256
+`abcc0fe6bd61bd7ccfa805e76718cacf852d867f8d85c69afa493b405e36bad5`,
+passes focused validation `20/20`, and its hash-bound state-preserving writer
+passes `5/5`. No device was accessed. V2 is ready for the full P15 physical
+matrix and is not yet accepted.
+
+P15 V2 then passed the accepted P14 boot, sleep/wake, USB return/unplug,
+Stock-route and saved-route checks, but failed while Rockbox USB Storage was
+actively enabled: the vendor upper-right status artifacts appeared and stayed
+visible. The equivalent active Stock USB screen was clean, so this is not an
+unavoidable SystemUI limitation. Returned SD evidence confirms V2 eliminated
+the V1 cleanup timeout and crash popup; the remaining gap is that hidden-Stock
+cleanup is requested only after USB return, never at active Rockbox USB entry.
+One Volume-Down cold boot also looped before Android logging and needed a
+pinhole reset, although the immediate retry passed. P15 V3 must add narrowly
+scoped active-Rockbox-USB vendor suppression, preserve Stock and the accepted
+return/session-latch behavior, and repeat the Boot Settings cold-boot check.
+Evidence is preserved in
+`Progress logs/p15-v2-physical-failure/evidence-summary.md`.
+
+P15 V3 closes that active-session gap in the existing root USB guard. Relative
+to rejected V2, only `sbin/y2v39usbguard.sh` changes in `boot.img` and
+`recovery.img`: Rockbox now suppresses the vendor process before SystemUI USB
+Storage is exposed and whenever it reappears throughout the latched cable
+session and five-poll rearm window. Stock cannot enter the new path; V2's P14
+presentation, persistent return broker, system image, Stock payload, cache and
+userdata remain exact. The candidate reproduced twice at SHA-256
+`d6c9319550b681db007ca0bd86f0ae4fa998b8b54e57db0d66796deb87983ba5`,
+passes focused validation `19/19`, and its hash-bound state-preserving writer
+passes `5/5`. The exact candidate then passed the complete physical matrix:
+active Rockbox USB remained artifact-free beyond ten seconds, disable/unplug/
+reconnect stayed clean, Stock remained isolated, three consecutive cold Boot
+Settings entries passed, saved Stock/Rockbox dispatch passed, and final
+sleep/wake passed. Evidence is preserved in
+`Progress logs/p15-v3-physical-pass/evidence-summary.md`. P15 is accepted and
+ready to merge. The visually imperfect final power-down animation is explicitly
+deferred to Beta V3 and does not reopen this Beta V2 overlay gate.
 
 P13 FM did not pass. Its later isolated driver, firmware, antenna-mode and
 headphone tests remained on `beta2/14-fm-radio-clean-v15`; none of that rejected

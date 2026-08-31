@@ -27,6 +27,11 @@ complete.
   choice without treating the behavior as a theme defect.
 - Broader artwork handling and Stock/PictureFlow interoperability now belong to
   Beta V2 P11. They are not duplicated in Beta V3.
+- Startup presentation and duration remain owned by Beta V2 P14. A separate
+  power-down presentation regression was observed after the passing P15 matrix:
+  shutdown completed, but the expected animation did not render cleanly. Beta
+  V3 gate 1 therefore repeats the cross-route shutdown checks and qualifies the
+  power-down animation without reopening P14 or P15.
 - Wider Bluetooth-device compatibility, including AirPods, may be investigated
   after Beta V2. It carries no compatibility promise and is not a Beta V3
   release blocker.
@@ -47,6 +52,11 @@ complete.
    - Every Beta V2 release-blocking and approval checkbox is complete.
    - Start Beta V3 from the exact accepted Beta V2 source and artifact hashes.
    - Retain the complete accepted Beta V2 behavior and safety contracts.
+   - Repeat the final P15 Rockbox, Stock and Boot Settings route matrix and
+     explicitly verify every operator-requested shutdown. The power-down
+     animation must render cleanly and consistently before the screen turns
+     off, without a missing animation, glitch, stale UI frame, unintended wake
+     or route-specific difference.
 
 2. [ ] **Lyrics plus 480x360 theme compatibility and diagnostics**
    - Support and document selected synchronized/plain-text lyric formats,
