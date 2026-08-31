@@ -29,6 +29,7 @@ ensure_updater_python()
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build-intermediates"
 STEM = "beta2-p16-stock-rollback-recovery-v1-control"
+ITERATION = "v1-initial-protected-comparison"
 OUT = WORK / f"{STEM}-test.zip"
 OUT_SHA = WORK / f"{STEM}-test.zip.sha256.txt"
 REPORT = WORK / f"{STEM}-build.json"
@@ -169,6 +170,7 @@ def main() -> None:
         "release": "Beta V2",
         "priority": "P16",
         "branch": BRANCH,
+        "iteration": ITERATION,
         "status": "physical-test candidate; not a Beta release",
         "build_parent_commit": git("rev-parse", "HEAD"),
         "accepted_main": git("rev-parse", "main"),

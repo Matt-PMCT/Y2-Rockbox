@@ -9,6 +9,8 @@ from pathlib import Path
 
 
 RANGE_NAMES = ("PROTECT_F", "PROTECT_S", "EXPDB")
+IMMUTABLE_SENTINELS = ("BEFORE_PROTECT_F", "MBR", "EBR1", "EBR2", "SECCFG")
+RUNTIME_DEPENDENT_SENTINELS = ("ANDROID_HEAD",)
 
 
 def load_report(path: Path) -> dict[str, object]:
@@ -33,10 +35,14 @@ def compare(before_path: Path, after_path: Path) -> dict[str, object]:
     }
     before_sentinels = before.get("sentinels", {})
     after_sentinels = after.get("sentinels", {})
+    required_sentinels = set(IMMUTABLE_SENTINELS + RUNTIME_DEPENDENT_SENTINELS)
+    if not required_sentinels.issubset(before_sentinels) \
+            or not required_sentinels.issubset(after_sentinels):
+        raise RuntimeError("protected snapshot sentinel set drifted")
     sentinel_differences = {
-        name: {"before": value, "after": after_sentinels.get(name)}
-        for name, value in before_sentinels.items()
-        if after_sentinels.get(name) != value
+        name: {"before": before_sentinels[name], "after": after_sentinels[name]}
+        for name in IMMUTABLE_SENTINELS
+        if after_sentinels[name] != before_sentinels[name]
     }
     if differences or sentinel_differences:
         raise RuntimeError(
@@ -47,7 +53,11 @@ def compare(before_path: Path, after_path: Path) -> dict[str, object]:
         "before": str(before_path.resolve()),
         "after": str(after_path.resolve()),
         "range_sha256": {name: before_ranges[name]["sha256"] for name in RANGE_NAMES},
-        "sentinels": before_sentinels,
+        "immutable_sentinels": {
+            name: before_sentinels[name] for name in IMMUTABLE_SENTINELS
+        },
+        "runtime_dependent_sentinels_compared": False,
+        "runtime_dependent_sentinels": list(RUNTIME_DEPENDENT_SENTINELS),
     }
 
 

@@ -210,27 +210,50 @@ def main() -> None:
             {"name": name, "sha256": hashlib.sha256(name.encode()).hexdigest()}
             for name in comparison.RANGE_NAMES
         ],
-        "sentinels": {"PRELOADER_HEAD": "a", "ANDROID_HEAD": "b"},
+        "sentinels": {
+            **{name: hashlib.sha256(name.encode()).hexdigest()
+               for name in comparison.IMMUTABLE_SENTINELS},
+            "ANDROID_HEAD": "runtime-a",
+        },
     }
     with tempfile.TemporaryDirectory(prefix="p16-comparison-selftest-") as temporary:
         before = Path(temporary) / "before.json"
         same = Path(temporary) / "same.json"
-        changed = Path(temporary) / "changed.json"
+        runtime_changed = Path(temporary) / "runtime-changed.json"
+        protected_changed = Path(temporary) / "protected-changed.json"
+        immutable_changed = Path(temporary) / "immutable-changed.json"
         before.write_text(json.dumps(sample), encoding="utf-8")
         same.write_text(json.dumps(sample), encoding="utf-8")
         altered = json.loads(json.dumps(sample))
         altered["ranges"][0]["sha256"] = "0" * 64
-        changed.write_text(json.dumps(altered), encoding="utf-8")
+        protected_changed.write_text(json.dumps(altered), encoding="utf-8")
+        runtime = json.loads(json.dumps(sample))
+        runtime["sentinels"]["ANDROID_HEAD"] = "runtime-b"
+        runtime_changed.write_text(json.dumps(runtime), encoding="utf-8")
+        immutable = json.loads(json.dumps(sample))
+        immutable["sentinels"][comparison.IMMUTABLE_SENTINELS[0]] = "0" * 64
+        immutable_changed.write_text(json.dumps(immutable), encoding="utf-8")
         identical_passed = comparison.compare(before, same)["status"] \
             == "pass-byte-identical-protected-ranges"
+        runtime_change_accepted = comparison.compare(before, runtime_changed)["status"] \
+            == "pass-byte-identical-protected-ranges"
         try:
-            comparison.compare(before, changed)
-            mismatch_rejected = False
+            comparison.compare(before, protected_changed)
+            protected_mismatch_rejected = False
         except RuntimeError:
-            mismatch_rejected = True
+            protected_mismatch_rejected = True
+        try:
+            comparison.compare(before, immutable_changed)
+            immutable_mismatch_rejected = False
+        except RuntimeError:
+            immutable_mismatch_rejected = True
     check("protected_comparator_positive_and_negative_selftest",
-          identical_passed and mismatch_rejected,
-          {"identical_passed": identical_passed, "mismatch_rejected": mismatch_rejected})
+          identical_passed and runtime_change_accepted
+          and protected_mismatch_rejected and immutable_mismatch_rejected,
+          {"identical_passed": identical_passed,
+           "runtime_change_accepted": runtime_change_accepted,
+           "protected_mismatch_rejected": protected_mismatch_rejected,
+           "immutable_mismatch_rejected": immutable_mismatch_rejected})
     check("pending_physical_and_no_device_action",
           manifest.get("physical_status") == "not yet physically tested"
           and manifest.get("device_action") == "none",
