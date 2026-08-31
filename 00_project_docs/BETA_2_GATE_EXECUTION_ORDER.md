@@ -1,6 +1,6 @@
 # Beta V2 Gate Priority Table
 
-Date: 2026-08-29
+Date: 2026-08-31
 
 Status: **RELEASE BLOCKED**
 
@@ -29,7 +29,7 @@ integration priority.
 | P13 | FM radio | `beta2/14-fm-radio-clean-v15` | **Deferred to Beta V3** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged** |
 | P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Merged** |
-| P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Not yet started** |
+| P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Ready for test** |
 | P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
 
 `Merged` records an accepted focused result whose branch work is contained in
@@ -210,6 +210,20 @@ long/short antenna commands but never received a valid RF signal, and two wired
 headphone pairs made no measurable difference. Investigation is preserved at
 P13 commit `d8ae1e8` and deferred in progress to Beta V3. It resumes when
 Innioasis releases a Y2 software version with demonstrably working FM radio.
+
+P16 V1 is a deterministic recovery-control candidate built on accepted `main`
+`f24999288f5d6968a2d49747a7395258fe54afdd`. It does not introduce another
+runtime delta or a one-click chained flash. Instead, it hash-locks the official
+Stock 3.1.7 package, the exact physically accepted P15 V3 package, the proven
+single-process guarded writer, and a separate read-only protected-range reader.
+The control package reproduced byte-identically twice at SHA-256
+`678c815e720f746c3329d13a292fcbbefd5864a0fabaf105903330df57ccf12b`
+and passes focused offline validation `16/16` with no device access. Its
+physical sequence is deliberately gated: capture protected ranges; guarded
+Stock rollback; capture and compare; pass Stock regression; reinstall accepted
+P15; capture and compare again; then pass the complete route/USB regression.
+P16 remains open until that matrix passes. Private device-unique protected
+snapshots must never be committed or published.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and

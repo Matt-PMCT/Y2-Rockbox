@@ -548,6 +548,15 @@ test builds, not Beta V2 releases.
 15. [ ] **Stock rollback and recovery**
     - Complete and document a guarded Stock rollback and recovery test without
       damaging protected ranges or losing the known recovery path.
+    - P16 V1 control package SHA-256:
+      `678c815e720f746c3329d13a292fcbbefd5864a0fabaf105903330df57ccf12b`.
+      It rebuilt identically twice and passes `16/16` offline checks with no
+      device access. Physical rollback/recovery testing remains open.
+    - The first physical action is a read-only capture of `PROTECT_F`,
+      `PROTECT_S`, and `EXPDB`. Stock rollback, the second capture, accepted
+      P15 reinstall, and the final capture are separate gated operations.
+    - P16 cannot pass unless both post-write comparisons are byte-identical and
+      the Stock and accepted P15 physical regressions pass.
 
 16. [ ] **Final reproducibility, safety, and release evidence**
     - Rebuild the exact final candidate deterministically.

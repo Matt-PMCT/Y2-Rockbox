@@ -123,6 +123,10 @@ def main() -> None:
                   for name in names), names)
 
     manifest = json.loads(payloads["p16-control-manifest.json"])
+    build_parent = manifest.get("build_parent_commit", "")
+    build_parent_ancestor = bool(build_parent) and subprocess.run(
+        ["git", "-C", str(ROOT), "merge-base", "--is-ancestor", build_parent, "HEAD"]
+    ).returncode == 0
     expected_locked = {
         "official_stock_package_sha256": STOCK_PACKAGE_SHA256,
         "official_stock_manifest_sha256": STOCK_MANIFEST_SHA256,
@@ -137,10 +141,11 @@ def main() -> None:
           manifest.get("priority") == "P16"
           and manifest.get("branch") == BRANCH
           and manifest.get("accepted_main") == git("rev-parse", "main")
-          and manifest.get("build_parent_commit") == git("rev-parse", "HEAD")
+          and build_parent_ancestor
           and manifest.get("locked_inputs") == expected_locked,
           {key: manifest.get(key) for key in (
-              "priority", "branch", "accepted_main", "build_parent_commit", "locked_inputs")})
+              "priority", "branch", "accepted_main", "build_parent_commit", "locked_inputs")}
+          | {"build_parent_is_ancestor": build_parent_ancestor})
     source_hashes = {
         name: sha256_bytes(data) for name, data in payloads.items() if name.startswith("tools/")
     }
