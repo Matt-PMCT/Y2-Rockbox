@@ -150,17 +150,17 @@ def build_system(base_sparse: bytes) -> tuple[bytes, dict[str, object]]:
         native = archive.read("lib/armeabi/librockbox.so")
         dex = archive.read("classes.dex")
     apk_payload = SYSTEM_WORK / "Rockbox.p17.apk"
-    native_payload = SYSTEM_WORK / "librockbox.p17.so"
     apk_payload.write_bytes(APK.read_bytes())
-    native_payload.write_bytes(native)
+    accepted_native = SYSTEM_WORK / "librockbox.accepted.so"
+    debugfs(debugfs_tool, old_raw,
+            "dump /lib/librockbox.so librockbox.accepted.so", SYSTEM_WORK)
+    if accepted_native.read_bytes() != native:
+        raise RuntimeError("rebuilt native core differs from accepted system library")
     system_context = SYSTEM_WORK / "system-file.selinux"
     system_context.write_bytes(b"u:object_r:system_file:s0\0")
     environment = dict(os.environ, E2FSPROGS_FAKE_TIME=FS_TIMESTAMP)
 
-    replacements = (
-        ("/app/Rockbox.apk", apk_payload),
-        ("/lib/librockbox.so", native_payload),
-    )
+    replacements = (("/app/Rockbox.apk", apk_payload),)
     for target, source in replacements:
         mutate(debugfs_tool, new_raw, f"rm {target}", SYSTEM_WORK, environment)
         mutate(debugfs_tool, new_raw, f"write {source.name} {target}",
@@ -200,7 +200,7 @@ def build_system(base_sparse: bytes) -> tuple[bytes, dict[str, object]]:
             name for name in set(old_manifest) | set(new_manifest)
             if old_manifest.get(name) != new_manifest.get(name)
         )
-    expected_delta = ["app/Rockbox.apk", "lib/librockbox.so"]
+    expected_delta = ["app/Rockbox.apk"]
     if file_delta != expected_delta:
         raise RuntimeError(f"unexpected system filesystem delta: {file_delta}")
 
@@ -229,6 +229,7 @@ def build_system(base_sparse: bytes) -> tuple[bytes, dict[str, object]]:
         "system_raw_sha256": file_digest(new_raw),
         "apk_sha256": file_digest(APK),
         "native_sha256": digest(native),
+        "native_matches_accepted_system": True,
         "resources_sha256": file_digest(FULL),
         "filesystem_delta": file_delta,
         "version_code": 127,
