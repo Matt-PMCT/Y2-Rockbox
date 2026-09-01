@@ -7,8 +7,8 @@ retaining the stock Y2 interface and its guarded updater/recovery path.
 
 > [!WARNING]
 > Firmware flashing can erase user data or make the player unbootable. This
-> project is preparing Beta V2 from the exact physically accepted corrected
-> P17 runtime. Verify the exact SHA-256 in the release notes before flashing.
+> Beta V2 uses the exact physically accepted corrected P17 runtime. Verify the
+> exact SHA-256 in the release notes before flashing.
 > Innioasis Updater 1.1.2 has been proven to
 > hardcode SP Flash Tool `format-download`; it is not a Download Only frontend.
 > It erases the complete player. Do not use the rejected V84 three-partition
@@ -32,8 +32,8 @@ from a different MediaTek device.
 ## Current release status
 
 Public beta releases use simple ordinal labels: **Beta V1** is the original V88
-release, **Beta V2** is the current release candidate, and **Beta V3** is the
-next planned beta. Existing branches and internal artifact names retain their
+release, **Beta V2** is the current public release, and **Beta V3** is the next
+planned beta. Existing branches and internal artifact names retain their
 historical identifiers so recorded commands and hashes remain valid.
 
 Beta V2's exact Innioasis-format package is 362,410,130 bytes at SHA-256
@@ -279,7 +279,7 @@ the engineering and distribution rules. The concrete pre-publication findings
 are in
 [PUBLIC_REPOSITORY_CLEANUP_20260726.md](00_project_docs/PUBLIC_REPOSITORY_CLEANUP_20260726.md).
 The current release record is
-[Y2_ROCKBOX_BETA_V0.1.0_RELEASE.md](00_project_docs/Y2_ROCKBOX_BETA_V0.1.0_RELEASE.md).
+[Y2_ROCKBOX_BETA_V2_RELEASE.md](00_project_docs/Y2_ROCKBOX_BETA_V2_RELEASE.md).
 
 ## Repository and licensing status
 

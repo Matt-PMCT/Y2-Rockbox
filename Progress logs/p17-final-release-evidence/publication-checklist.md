@@ -4,10 +4,11 @@ Date: 2026-09-01
 
 ## GitHub release
 
-- [ ] Final Centre-wake and Now Playing input regression recorded.
-- [ ] P17 accepted, source/docs committed, and branch merged to `main`.
+- [x] Final Centre-wake and Now Playing input regression recorded.
+- [x] P17 accepted, source/docs committed, and branch merged to `main`.
 - [ ] Final source archive rebuilt from the exact release commit.
-- [ ] Release directory validator passes `12/12`.
+- [x] Release directory validator passes `12/12` on the merged-source
+  prepublication assembly; repeat after the immutable release commit.
 - [ ] Draft tag/release `v0.2.0-beta` created as a prerelease.
 - [ ] Upload both firmware formats, source, installer, checksums, license,
   notice, install guide, release notes, public packaging manifest, and social
@@ -43,7 +44,7 @@ Date: 2026-09-01
 
 - [ ] Update discussion #8 from “getting close” to the public release, with the
   release URL, exact highlights and new artwork.
-- [ ] Preserve Reddit copy and square PNG under the local release folder.
-- [ ] Preserve Ko-fi copy and portrait PNG under the local release folder.
+- [x] Preserve Reddit copy and square PNG under the local release folder.
+- [x] Preserve Ko-fi copy and portrait PNG under the local release folder.
 - [ ] Publish Reddit and Ko-fi posts when authenticated access is available,
   then record the final URLs.

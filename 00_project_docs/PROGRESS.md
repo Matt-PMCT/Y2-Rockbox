@@ -2,6 +2,22 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-01 — Beta V2 Release Gates Complete
+
+Status: physically accepted and approved for publication
+
+- P17 is merged into local `main`. The accepted Rockbox commit
+  `5073CC9D380F8D01016ACE6DCEEA89E0684038C1` is now published in the new
+  `SPYCEMAGIC/rockbox-y1` fork referenced by `.gitmodules`.
+- The merged-source release directory contains the physically accepted sparse
+  package, byte-identical repeat-built Updater CE package, complete source
+  snapshot, legacy updater, checksums, guide, notes, license and public
+  packaging manifest.
+- The release-directory validator passes `12/12` with no device access.
+- Repository release gates and owner shipment approval are complete. The
+  immutable release commit/source rebuild, GitHub publication, issue and
+  discussion updates, Updater CE PR and social publication are next.
+
 # 2026-09-01 — P17 Centre Context V1 Physically Passed
 
 Status: corrected Beta V2 runtime accepted; final release assembly in progress

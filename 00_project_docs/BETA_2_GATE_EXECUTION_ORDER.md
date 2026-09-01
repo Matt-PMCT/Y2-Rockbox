@@ -2,7 +2,7 @@
 
 Date: 2026-08-31
 
-Status: **RELEASE BLOCKED**
+Status: **BETA V2 RELEASE APPROVED**
 
 Fastboot and the simultaneous-volume chord are outside Beta V2 scope. They
 are not features or test gates and do not block progression. The supported
@@ -30,7 +30,7 @@ integration priority.
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged** |
 | P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Merged** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Merged** |
-| P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Passed; release integration in progress** |
+| P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Passed and merged** |
 
 `Merged` records an accepted focused result whose branch work is contained in
 `main`. A final integrated regression may still remain before release.

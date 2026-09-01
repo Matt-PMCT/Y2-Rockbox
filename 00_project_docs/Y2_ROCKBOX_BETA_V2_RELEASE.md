@@ -4,8 +4,7 @@ Date: 2026-09-01
 
 Tag: `v0.2.0-beta`
 
-Status: **physically accepted release candidate; final repository integration
-and publication verification in progress**
+Status: **physically accepted and approved for publication**
 
 ## Release identity
 

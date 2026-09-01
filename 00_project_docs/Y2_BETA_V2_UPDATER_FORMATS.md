@@ -2,8 +2,8 @@
 
 Date: 2026-09-01
 
-Status: **researched, built, reproducible and physically bound; ready for
-release assembly**
+Status: **researched, built, reproducible, physically bound and approved for
+publication**
 
 ## Decision
 

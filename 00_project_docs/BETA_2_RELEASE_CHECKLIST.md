@@ -5,7 +5,7 @@ Canonical public release labels are **Beta V1** (released), **Beta V2**
 only inside technical identifiers such as filenames, branches, artifact names,
 and old links; they are not the public release labels.
 
-Status: **RELEASE BLOCKED**
+Status: **BETA V2 RELEASE APPROVED**
 
 This is the authoritative checklist for the next Y2 Rockbox beta release.
 Reference this document when selecting, developing, testing, or closing work.
@@ -583,7 +583,7 @@ test builds, not Beta V2 releases.
     - Evidence:
       `Progress logs/p16-v2-physical-pass/evidence-summary.md`.
 
-16. [ ] **Final reproducibility, safety, and release evidence**
+16. [x] **Final reproducibility, safety, and release evidence**
     - Rebuild the exact final candidate deterministically.
     - Pass all offline validators, guarded-writer checks, full physical
       regression, safety/recovery checks, and final documentation review.
@@ -604,8 +604,9 @@ test builds, not Beta V2 releases.
     - Its corrected Updater CE `rom_y2.zip` reproduced byte-identically twice
       at SHA-256
       `22195AB5EF775585D73929C05B2FED28BB497C150705A91CC484A02308EB2A46`.
-      Final source/release-directory assembly and publication verification
-      remain before this checkbox closes.
+      The exact merged-source release directory then passed `12/12`, including
+      complete asset hashes, ZIP CRCs, sparse/raw format separation, checksum
+      coverage, sanitized public metadata and source packaging. P17 is closed.
 
 ## Outside the Beta V2 and Beta V3 release gates
 
@@ -650,11 +651,12 @@ test builds, not Beta V2 releases.
 
 ## Beta V2 approval
 
-- [ ] Every release-blocking checkbox above is complete with recorded physical
+- [x] Every release-blocking checkbox above is complete with recorded physical
   evidence.
-- [ ] No unresolved regression or release-safety exception remains.
-- [ ] Final candidate hashes match the physically accepted build.
-- [ ] Project owner explicitly approves Beta V2 shipment.
+- [x] No unresolved regression or release-safety exception remains. Explicitly
+  accepted Beta V3 deferrals are not Beta V2 blockers.
+- [x] Final candidate hashes match the physically accepted build.
+- [x] Project owner explicitly approves Beta V2 shipment and instructed the
+  release process to continue through public posting.
 
-Until all four approval boxes are checked, the release status remains
-**RELEASE BLOCKED**.
+All four approval boxes are complete. Beta V2 is approved for publication.
