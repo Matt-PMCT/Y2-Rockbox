@@ -44,8 +44,9 @@ physical public-updater validation pending
   labelled test-only prerelease for the original Windows tester. GitHub's
   server digest matches `6ACCB71D...8D46`; the normal release remains without
   either flashable ZIP and no updater catalogue points at the test asset.
-- Complete local incident record:
-  `local-inputs/public-updater-hotfix/INCIDENT_AND_REMEDIATION.md`.
+- This initial correction was later physically rejected. The complete retained
+  incident and prevention record is now
+  `BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md`.
 
 # 2026-09-01 — Beta V2 Published on GitHub
 
