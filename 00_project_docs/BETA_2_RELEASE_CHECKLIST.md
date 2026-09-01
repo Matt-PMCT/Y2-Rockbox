@@ -472,8 +472,12 @@ test builds, not Beta V2 releases.
      and known SD-card playback, the saved silent `0 ms` wheel setting, and all
      seven installed themes. iClassic-MOD loaded correctly and MacClassic-Dark
      restored cleanly.
-   - P17 must repeat the same immutable preservation proof around the final
-     Beta V2 installation.
+   - P17's final writer preserved CACHE, USRDATA, PRELOADER, partition tables
+     and protected ranges. The only system-filesystem delta was Rockbox.apk;
+     known SD playback and Database navigation passed after installation.
+     Combined with P16's immediate protected-range comparisons and complete
+     route/storage regression, the final installation preservation proof
+     passes.
 
 10. [x] **Centre-button screen wake — final integrated pass**
     - Active work record: `BETA_2_10_CENTRE_BUTTON_WAKE.md`.
@@ -490,8 +494,7 @@ test builds, not Beta V2 releases.
       continued through Power sleep and a single short Centre press returned
       directly to Now Playing without select-through.
 
-11. [ ] **Back/Menu navigation from Now Playing — branch passed and merged;
-    final integrated regression open**
+11. [x] **Back/Menu navigation from Now Playing — final integrated pass**
     - Short press returns directly to the Rockbox root.
     - Long press deliberately returns to the previous browsing context.
     - P03 confirms the inherited Back/Menu mappings and accepted prior physical
@@ -508,12 +511,16 @@ test builds, not Beta V2 releases.
       one-second hold while preserving short Centre and wake-only suppression;
       its updated navigation contract passes `13/13` and Centre-wake regression
       passes `12/12` offline. A newly hashed physical candidate is required.
-    - P17 Centre Context V1 is now hash-bound for that retest at SHA-256
+    - P17 Centre Context V1 was hash-bound for that retest at SHA-256
       `B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E`.
       Its two APK and package builds are byte-identical, complete filesystem
       delta is only `/system/app/Rockbox.apk`, focused checks pass `18/18`, and
-      the state-preserving guarded writer passes `5/5`. Physical acceptance
-      remains open.
+      the state-preserving guarded writer passes `5/5`.
+    - The exact candidate then passed physically. Short Centre paused/resumed
+      once; a one-second Centre hold opened the standard context menu once with
+      Bookmarks and no release select-through; Centre sleep/wake and both
+      short/long Back behaviors passed. The clean final cold boot reached
+      responsive Rockbox root in 28 seconds with no artifacts.
 
 12. [x] **Volume-button long-press track skipping**
     - The option must remain under Playback Settings.
@@ -590,6 +597,15 @@ test builds, not Beta V2 releases.
       `C75168837BC64BA13BCE18C5D985B94411966AE583E57D41CC02977783B3AA90`;
       it is also superseded. New deterministic hashes and physical acceptance
       are required before the release gate can pass.
+    - The corrected final sparse candidate reproduced twice at SHA-256
+      `B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E`
+      and physically passed its guarded five-target flash, all five complete
+      readbacks, 28-second clean boot and focused input regression.
+    - Its corrected Updater CE `rom_y2.zip` reproduced byte-identically twice
+      at SHA-256
+      `22195AB5EF775585D73929C05B2FED28BB497C150705A91CC484A02308EB2A46`.
+      Final source/release-directory assembly and publication verification
+      remain before this checkbox closes.
 
 ## Outside the Beta V2 and Beta V3 release gates
 

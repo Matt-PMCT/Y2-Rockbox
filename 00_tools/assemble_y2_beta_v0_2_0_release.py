@@ -19,8 +19,8 @@ FIRMWARE_NAME = "Y2-Rockbox-Beta-v0.2.0-InnioasisUpdater.zip"
 CE_NAME = "rom_y2.zip"
 SOURCE_NAME = "Y2-Rockbox-Beta-v0.2.0-Source.zip"
 FLASHER_NAME = "InnioasisUpdater_Setup_1.1.2.exe"
-FIRMWARE_SHA256 = "d6c9319550b681db007ca0bd86f0ae4fa998b8b54e57db0d66796deb87983ba5"
-CE_SHA256 = "c75168837bc64ba13bce18c5d985b94411966ae583e57d41cc02977783b3aa90"
+FIRMWARE_SHA256 = "b9f0a4459b3c3de0e9f5a6c99ec2f3246492ea065e43ff5996a5beb0777d026e"
+CE_SHA256 = "22195ab5ef775585d73929c05b2fed28bb497c150705a91cc484a02308eb2a46"
 FLASHER_SHA256 = "7fa6ff6677b74e7a1d4068fa309dbe5128ab37764c46de930215471d7418c46f"
 ARCHIVE_TIME = (2026, 9, 1, 0, 0, 0)
 
@@ -133,7 +133,8 @@ WHAT IS NEW
 - Persistent time/date and adjustable wheel vibration, including true-off.
 - Clean first-connect and complete USB storage lifecycle on both routes.
 - Clean approximately 28-second SPYCE/title/Rockbox launch.
-- Improved Centre wake, Now Playing controls, PictureFlow and route stability.
+- Centre wake and a standard held-Centre Now Playing context menu.
+- Improved Now Playing navigation, PictureFlow and route stability.
 - Physically proven official Stock rollback and protected-state recovery.
 
 KNOWN LIMITATIONS / BETA V3

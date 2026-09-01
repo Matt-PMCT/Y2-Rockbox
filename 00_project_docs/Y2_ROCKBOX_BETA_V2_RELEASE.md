@@ -4,21 +4,24 @@ Date: 2026-09-01
 
 Tag: `v0.2.0-beta`
 
-Status: **release candidate; final P17 Now Playing navigation and owner
-approval remain before publication**
+Status: **physically accepted release candidate; final repository integration
+and publication verification in progress**
 
 ## Release identity
 
-Beta V2 is the exact physically accepted P15 V3 runtime reinstalled and
-regressed during P16. P17 reconstructed those bytes twice from locked inputs
-and passed the final offline validator `8/8` without device access.
+Beta V2 is the corrected P17 Centre Context V1 runtime. It retains the complete
+physically accepted P15/P16 baseline and changes only
+`/system/app/Rockbox.apk`; the native core and full Rockbox resources remain
+byte-identical. The APK and firmware package each reproduced twice, and the
+exact candidate passed guarded installation, five complete readbacks and the
+final focused physical regression.
 
 Release ZIPs:
 
 | Asset | Purpose | Size | SHA-256 |
 |---|---|---:|---|
-| `Y2-Rockbox-Beta-v0.2.0-InnioasisUpdater.zip` | Same sparse-image package type as Beta V1 | 362,416,571 | `D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5` |
-| `rom_y2.zip` | Canonical Updater CE Y2 package with raw Android images | 370,918,897 | `C75168837BC64BA13BCE18C5D985B94411966AE583E57D41CC02977783B3AA90` |
+| `Y2-Rockbox-Beta-v0.2.0-InnioasisUpdater.zip` | Same sparse-image package type as Beta V1 | 362,410,130 | `B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E` |
+| `rom_y2.zip` | Canonical Updater CE Y2 package with raw Android images | 370,911,657 | `22195AB5EF775585D73929C05B2FED28BB497C150705A91CC484A02308EB2A46` |
 
 The second ZIP is a deterministic packaging transform of the first. It does
 not contain a different Rockbox build.
@@ -80,6 +83,9 @@ the player:
   complete final Rockbox/Stock/USB/route matrix.
 - Final no-button boot reached a clean responsive Rockbox root in 28 seconds
   with no artifacts.
+- Short Centre, the one-second long-Centre context menu with Bookmarks,
+  no-release select-through, Centre sleep/wake, short Back to root and long
+  Back to Database all passed on the exact corrected P17 runtime.
 - Private device-unique protected hashes remain unpublished.
 
 Evidence summaries:

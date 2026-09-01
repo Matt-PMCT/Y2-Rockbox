@@ -30,7 +30,7 @@ integration priority.
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged** |
 | P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Merged** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Merged** |
-| P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **In progress** |
+| P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Passed; release integration in progress** |
 
 `Merged` records an accepted focused result whose branch work is contained in
 `main`. A final integrated regression may still remain before release.

@@ -2,8 +2,8 @@
 
 Date: 2026-09-01
 
-Status: **researched, built and reproducible; publication follows final P17
-acceptance**
+Status: **researched, built, reproducible and physically bound; ready for
+release assembly**
 
 ## Decision
 
@@ -53,29 +53,34 @@ Primary references:
 
 ### Previous-release/Innioasis format
 
-- Size: 362,416,571 bytes
+- Size: 362,410,130 bytes
 - SHA-256:
-  `D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5`
+  `B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E`
 
 ### Updater CE format
 
-- Size: 370,918,897 bytes
+- Size: 370,911,657 bytes
 - SHA-256:
-  `C75168837BC64BA13BCE18C5D985B94411966AE583E57D41CC02977783B3AA90`
-- Member count: 55
+  `22195AB5EF775585D73929C05B2FED28BB497C150705A91CC484A02308EB2A46`
+- Member count: 57
 - Repeat build: byte-identical
 
 Raw-image identities:
 
 | Image | Raw size | SHA-256 |
 |---|---:|---|
-| `system.img` | 859,832,320 | `D539B740039D5DA938098787A60FEF28B3609788A7EF60E1CAC4749BBDEA5DEB` |
+| `system.img` | 859,832,320 | `805ED8A23E1DF13867C5EE789117CA90C6680779D20DD8884AD413DDD98FB00C` |
 | `cache.img` | 132,120,576 | `E421AC0902F9C90DA56B0D078E8486F828AE4931358824E9F20839BBAFE9131B` |
 | `userdata.img` | 837,812,224 | `B33B00B75643C5AD2FB0D62F493452CDAEF8C5A1AC16240CBFE9EE39AE4BCA7D` |
 
-The raw `system.img` hash exactly matches P16's complete ANDROID physical
-readback. Every non-transformed firmware member is byte-identical to the
-accepted Innioasis-format package.
+The raw `system.img` hash exactly matches P17's complete ANDROID physical
+readback. Every non-transformed firmware member is byte-identical to the exact
+physically accepted Innioasis-format package.
+
+As of the final research check, Updater CE's catalogue still points the Y2
+Rockbox entry at `y1-community/rockbox-y2-rom`. Upstream pull request #42
+changes only that entry to `SPYCEMAGIC/Y2-Rockbox`; it should be marked ready
+after the public release exposes the exact `rom_y2.zip` asset.
 
 ## Safety boundary
 

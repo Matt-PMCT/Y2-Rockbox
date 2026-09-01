@@ -2,7 +2,7 @@
 
 Date: 2026-09-01
 
-Status: **READY FOR EXACT PHYSICAL FLASH APPROVAL**
+Status: **PHYSICALLY PASSED AND ACCEPTED**
 
 ## Exact candidate
 
@@ -42,7 +42,10 @@ emits the matching release.
 - Navigation source contract: `13/13`.
 - Centre-wake source regression: `12/12`.
 - APK and package independent repeat builds: byte-identical.
-- Device accessed: no.
+- Preparation device access: none.
+- Physical flash: passed all five full readbacks, `STEP:DONE`,
+  `PROGRESS:100`, exit code `0`.
+- Focused physical gate: passed completely.
 
 The audited writer remains the proven five-target state-preserving path:
 `UBOOT`, `BOOTIMG`, `RECOVERY`, `LOGO`, `ANDROID`. The first four payloads are
@@ -50,7 +53,7 @@ byte-identical to accepted P15/P16. It excludes PRELOADER, partition tables,
 SEC_RO, CACHE, USRDATA and protected ranges, performs full readback of every
 written target, and compares ANDROID to the pinned raw hash above.
 
-## Exact physical sequence
+## Completed physical sequence
 
 1. Project owner explicitly approves flashing the exact package hash above.
 2. Power the Y2 fully off and leave it unplugged.
@@ -72,4 +75,6 @@ written target, and compares ANDROID to the pinned raw hash above.
 6. Short Back/Menu returns to root; long Back/Menu returns to the previous
    Database browsing context.
 
-Any failure rejects this candidate and blocks publication.
+All six focused checks passed on 2026-09-01. The final no-button cold boot
+reached clean responsive Rockbox root in 28 seconds with no artifacts. This
+candidate is accepted as the Beta V2 runtime.

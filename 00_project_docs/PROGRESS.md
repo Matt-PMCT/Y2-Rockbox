@@ -2,6 +2,30 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-01 — P17 Centre Context V1 Physically Passed
+
+Status: corrected Beta V2 runtime accepted; final release assembly in progress
+
+- The exact candidate flashed through the hash-bound five-target writer.
+  Exact device/table probes passed; UBOOT, BOOTIMG, RECOVERY, LOGO and ANDROID
+  all passed complete readback; `STEP:DONE`, `PROGRESS:100` and exit code `0`
+  were recorded.
+- ANDROID readback SHA-256 was
+  `805ED8A23E1DF13867C5EE789117CA90C6680779D20DD8884AD413DDD98FB00C`.
+  Flash log SHA-256 was
+  `988878D232894558A84FE471E711F3547F79D81FCBF081DFB857DFEAA4333247`.
+- Short Centre pause/resume, the standard long-Centre context menu with
+  Bookmarks and no release select-through, Power sleep with uninterrupted
+  audio, direct Centre wake, short Back to root and long Back to Database all
+  passed.
+- A final no-button cold boot reached clean responsive Rockbox root in 28
+  seconds with no artifacts. P17 Centre Context V1 is physically accepted.
+- The canonical Updater CE package was independently derived twice and
+  compared byte-for-byte at SHA-256
+  `22195AB5EF775585D73929C05B2FED28BB497C150705A91CC484A02308EB2A46`.
+  Its raw `system.img` exactly matches the physical ANDROID readback.
+- Evidence: `Progress logs/p17-final-release-evidence/evidence-summary.md`.
+
 # 2026-09-01 — P17 Centre Context V1 Ready for Exact Physical Test
 
 Status: exact corrected candidate hash-bound; physical approval required

@@ -7,8 +7,8 @@ retaining the stock Y2 interface and its guarded updater/recovery path.
 
 > [!WARNING]
 > Firmware flashing can erase user data or make the player unbootable. This
-> project is preparing Beta V2 from the exact physically accepted P15/P16
-> runtime. Verify the exact SHA-256 in the release notes before flashing.
+> project is preparing Beta V2 from the exact physically accepted corrected
+> P17 runtime. Verify the exact SHA-256 in the release notes before flashing.
 > Innioasis Updater 1.1.2 has been proven to
 > hardcode SP Flash Tool `format-download`; it is not a Download Only frontend.
 > It erases the complete player. Do not use the rejected V84 three-partition
@@ -36,14 +36,14 @@ release, **Beta V2** is the current release candidate, and **Beta V3** is the
 next planned beta. Existing branches and internal artifact names retain their
 historical identifiers so recorded commands and hashes remain valid.
 
-Beta V2's exact Innioasis-format package is 362,416,571 bytes at SHA-256
-`D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5`.
-It was reconstructed byte-identically twice, reinstalled during the P16
-rollback/recovery gate, and passed the complete Rockbox, Stock, Boot Settings,
+Beta V2's exact Innioasis-format package is 362,410,130 bytes at SHA-256
+`B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E`.
+It was reconstructed byte-identically twice, installed through the guarded
+P17 writer, and passed the complete cumulative Rockbox, Stock, Boot Settings,
 USB, playback, sleep/wake and protected-state regression. The separate
 Updater CE asset `rom_y2.zip` is deterministically derived from those same
 payloads at SHA-256
-`C75168837BC64BA13BCE18C5D985B94411966AE583E57D41CC02977783B3AA90`.
+`22195AB5EF775585D73929C05B2FED28BB497C150705A91CC484A02308EB2A46`.
 
 ## What is new in Beta V2
 

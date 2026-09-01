@@ -14,8 +14,8 @@ import zipfile
 FIRMWARE = "Y2-Rockbox-Beta-v0.2.0-InnioasisUpdater.zip"
 SOURCE = "Y2-Rockbox-Beta-v0.2.0-Source.zip"
 EXPECTED = {
-    FIRMWARE: "d6c9319550b681db007ca0bd86f0ae4fa998b8b54e57db0d66796deb87983ba5",
-    "rom_y2.zip": "c75168837bc64ba13bce18c5d985b94411966ae583e57d41cc02977783b3aa90",
+    FIRMWARE: "b9f0a4459b3c3de0e9f5a6c99ec2f3246492ea065e43ff5996a5beb0777d026e",
+    "rom_y2.zip": "22195ab5ef775585d73929c05b2fed28bb497c150705a91cc484a02308eb2a46",
     "InnioasisUpdater_Setup_1.1.2.exe": "7fa6ff6677b74e7a1d4068fa309dbe5128ab37764c46de930215471d7418c46f",
 }
 REQUIRED = set(EXPECTED) | {
