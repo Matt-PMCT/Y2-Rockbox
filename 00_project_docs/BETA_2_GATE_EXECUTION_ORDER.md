@@ -211,7 +211,7 @@ headphone pairs made no measurable difference. Investigation is preserved at
 P13 commit `d8ae1e8` and deferred in progress to Beta V3. It resumes when
 Innioasis releases a Y2 software version with demonstrably working FM radio.
 
-P16 V1 is a deterministic recovery-control candidate built on accepted `main`
+P16 V1 established the deterministic recovery-control design on accepted `main`
 `f24999288f5d6968a2d49747a7395258fe54afdd`. It does not introduce another
 runtime delta or a one-click chained flash. Instead, it hash-locks the official
 Stock 3.1.7 package, the exact physically accepted P15 V3 package, the proven
@@ -222,8 +222,15 @@ and passes focused offline validation `16/16` with no device access. Its
 physical sequence is deliberately gated: capture protected ranges; guarded
 Stock rollback; capture and compare; pass Stock regression; reinstall accepted
 P15; capture and compare again; then pass the complete route/USB regression.
-P16 remains open until that matrix passes. Private device-unique protected
-snapshots must never be committed or published.
+The corrected V2 control package reproduced byte-identically twice at SHA-256
+`52c3b0a6c18f64505266a91340f3dacc08140c801ad69c33575996be7fb2d6bc`
+and retained the `16/16` offline pass. Its complete physical sequence passed:
+both isolated installer comparisons were byte-identical, official Stock and
+accepted Rockbox regressions passed, no-button Rockbox reached clean root in 28
+seconds, both USB lifecycles passed, and three Boot Settings cold boots plus
+saved Stock/Rockbox dispatch passed. P16 is accepted; evidence is preserved in
+`Progress logs/p16-v2-physical-pass/evidence-summary.md`. Private device-unique
+protected snapshots remain uncommitted and unpublished. P17 may now begin.
 
 Later branches may be integrated before earlier priorities when they add no
 conflicting runtime delta and the project owner accepts existing physical and

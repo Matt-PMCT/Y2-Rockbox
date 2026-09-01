@@ -2,16 +2,19 @@
 
 Date: 2026-08-31 (Australia/Brisbane)
 
-Status: **physical test in progress; do not merge or mark P16 passed**
+Completion date: 2026-09-01
 
-Device state at handoff: **Y2 powered off and unplugged, SD card installed**
+Status: **physical pass; P16 accepted for Beta V2**
+
+Final device state: **Rockbox root, unplugged, Rockbox saved as normal boot**
 
 ## Identity
 
 - Worktree:
   `/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P15-stock-rollback-recovery`
 - Branch: `beta2/15-stock-rollback-recovery`
-- Current branch HEAD: `330e45c` (`Correct P16 cross-runtime protected comparison`)
+- Physical-test source HEAD: `7720cab1ce9e478a424ad75b5625bd19e69640ad`
+  (`Add P16 end-of-day recovery handoff`)
 - Accepted `main` baseline: `f24999288f5d6968a2d49747a7395258fe54afdd`
 - Rockbox submodule: `4a9ee5f83bbf6467eed818ce48ccbedb98a5f3ab`
 - Exact accepted P15 runtime package:
@@ -163,6 +166,37 @@ Do not boot the Y2 before resuming the isolated proof.
 Run the physical sequence one operator-confirmed step at a time. Do not merge,
 mark P16 passed, or start P17 until every remaining item passes.
 
+## 2026-09-01 completion result
+
+Every remaining item passed.
+
+- The exact accepted-runtime writer completed all five writes and all five full
+  readbacks with exact Y2/eMMC identity, `STEP:DONE`, `PROGRESS:100`, and exit
+  code 0. The full ANDROID readback matched the accepted image.
+- The immediate post-writer read-only snapshot compared directly with the
+  `20260831-210137` immediate pre-writer baseline. The comparator exited 0 with
+  `pass-byte-identical-protected-ranges`; all three protected ranges and every
+  immutable sentinel were byte-identical.
+- The protected reader intentionally performs no reset and leaves the device
+  in a DA/loader session. A Power boot attempted directly from that state was
+  not treated as a cold-boot gate. After cable removal and one physical pinhole
+  reset, the valid runtime regression began and passed.
+- No-button Rockbox reached clean responsive root in 28 seconds. Animation,
+  title, sleep/wake, timeout sleep, playback, volume, track skip and the full
+  Rockbox USB lifecycle passed.
+- Volume-Up Stock and its complete USB enable/eject/disable/unplug lifecycle
+  passed cleanly.
+- Three consecutive Volume-Down Boot Settings cold boots passed. Saved Stock
+  and saved Rockbox dispatch passed, final sleep/wake passed, and Rockbox was
+  left selected.
+- The known imperfect power-down animation was observed and remains explicitly
+  deferred to Beta V3.
+
+Public evidence is recorded in
+`Progress logs/p16-v2-physical-pass/evidence-summary.md`. Device-unique reports
+remain private under ignored `local-inputs`. P16 may now be merged and P17 may
+begin.
+
 ## Tooling notes
 
 - Protected snapshot:
@@ -175,4 +209,3 @@ mark P16 passed, or start P17 until every remaining item passes.
   `00_tools/run_y2_beta2_p16_accepted_runtime_v1_guarded_flash.py`
 - Private protected evidence stays under ignored `local-inputs` and must never
   be committed or published.
-

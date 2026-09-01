@@ -518,8 +518,7 @@ test builds, not Beta V2 releases.
       awake and asleep, restart persistence passed, and Stock retained normal
       short/held volume-only controls.
 
-13. [ ] **Boot Settings and route persistence — focused pass; final integrated
-    regression open**
+13. [x] **Boot Settings and route persistence — final integrated pass**
     - Fixed Volume-Down Boot Settings and the derived opposite-player Volume-Up
       route must remain reliable and non-editable.
     - Save each Normal Boot choice and prove it survives restart and cold boot
@@ -532,8 +531,11 @@ test builds, not Beta V2 releases.
       Rockbox regression. The exact current-boot map authenticated, the real
       Rockbox activity became foreground, and the project owner observed no
       upper-right artifact, black stranding, or timeout. V3 is the accepted
-      development baseline; this item remains open only for the final integrated
-      release candidate.
+      development baseline.
+    - P16 completed the final integrated regression: three consecutive
+      Volume-Down cold boots reached Boot Settings, selection movement passed,
+      saved Stock dispatched cleanly, saved Rockbox dispatched cleanly, and the
+      final sleep/wake matrix passed with Rockbox left selected.
     - Fastboot and the simultaneous-volume chord are outside Beta V2 scope;
       they are neither a release feature nor a required physical check.
 
@@ -545,18 +547,21 @@ test builds, not Beta V2 releases.
     - Open the actual FM application, tune and seek stations, verify antenna and
       audio routing, control volume, and return cleanly to Rockbox.
 
-15. [ ] **Stock rollback and recovery**
+15. [x] **Stock rollback and recovery**
     - Complete and document a guarded Stock rollback and recovery test without
       damaging protected ranges or losing the known recovery path.
-    - P16 V1 control package SHA-256:
-      `678c815e720f746c3329d13a292fcbbefd5864a0fabaf105903330df57ccf12b`.
+    - Final P16 V2 control package SHA-256:
+      `52c3b0a6c18f64505266a91340f3dacc08140c801ad69c33575996be7fb2d6bc`.
       It rebuilt identically twice and passes `16/16` offline checks with no
-      device access. Physical rollback/recovery testing remains open.
+      device access.
     - The first physical action is a read-only capture of `PROTECT_F`,
       `PROTECT_S`, and `EXPDB`. Stock rollback, the second capture, accepted
       P15 reinstall, and the final capture are separate gated operations.
-    - P16 cannot pass unless both post-write comparisons are byte-identical and
-      the Stock and accepted P15 physical regressions pass.
+    - Both isolated post-write comparisons passed byte-identically. Official
+      Stock regression and the exact accepted P15 Rockbox/Stock/Boot Settings,
+      playback, sleep/wake and USB regression all passed.
+    - Evidence:
+      `Progress logs/p16-v2-physical-pass/evidence-summary.md`.
 
 16. [ ] **Final reproducibility, safety, and release evidence**
     - Rebuild the exact final candidate deterministically.

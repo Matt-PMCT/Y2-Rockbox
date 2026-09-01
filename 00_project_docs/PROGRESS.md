@@ -2,6 +2,30 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-01 — P16 V2 Stock Rollback and Recovery Physically Passed
+
+Status: P16 accepted for Beta V2; P17 may begin
+
+- Guarded official Stock rollback and the isolated exact accepted-runtime
+  reinstall both preserved protected device state. The final comparator exited
+  0 with `pass-byte-identical-protected-ranges`; private device-unique reports
+  remain under ignored `local-inputs`.
+- The accepted-runtime writer passed exact Y2/eMMC identity, all five writes,
+  full readback of all five targets, `STEP:DONE`, `PROGRESS:100`, and exit code
+  0. The full ANDROID readback matched the accepted image.
+- The read-only BROM capture leaves the Y2 in DA state because it performs zero
+  resets. One physical pinhole reset is now recorded as the required hardware
+  boundary before runtime testing.
+- The valid no-button run reached clean responsive Rockbox root in 28 seconds.
+  Sleep/wake, timeout sleep, SD playback, volume, track skip and the complete
+  Rockbox USB lifecycle passed.
+- Volume-Up Stock and its complete USB lifecycle passed. Three consecutive
+  Volume-Down Boot Settings cold boots, saved Stock, saved Rockbox and final
+  sleep/wake passed; Rockbox remains selected.
+- The known imperfect power-down animation remains accepted for Beta V2 and
+  deferred to Beta V3.
+- Evidence: `Progress logs/p16-v2-physical-pass/evidence-summary.md`.
+
 # 2026-08-31 — P15 V3 Physically Passed
 
 Status: P15 accepted for Beta V2 and merged into `main`
