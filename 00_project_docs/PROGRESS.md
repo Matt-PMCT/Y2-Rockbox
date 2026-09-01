@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-01 — P17 Centre Context V1 Ready for Exact Physical Test
+
+Status: exact corrected candidate hash-bound; physical approval required
+
+- The corrected APK uses version code 127 so Android 4.4 cannot retain the
+  accepted build's version-126 compiled classes. APK SHA-256 is
+  `B4A1F9D6...E3315B08`; the accepted native core and complete resource archive
+  remain byte-identical.
+- Complete extracted-system comparison proves only
+  `/system/app/Rockbox.apk` changes. The complete firmware delta is ANDROID
+  only; UBOOT, boot, recovery, logo, partition tables, cache and userdata are
+  exact accepted P15/P16 bytes.
+- Two independent APK builds and two complete package assemblies compared
+  byte-identically. Exact candidate SHA-256 is
+  `B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E`.
+- Focused offline validation passes `18/18`; the hash-bound five-target
+  state-preserving writer passes `5/5` and pins the complete ANDROID readback
+  to `805ED8A2...98FB00C`. No device was accessed.
+- Handoff: `P17_CENTRE_CONTEXT_V1_PHYSICAL_TEST_HANDOFF.md`.
+
 # 2026-09-01 — P17 Long-Centre Physical Failure Isolated and Repaired in Source
 
 Status: prior exact final candidate superseded; corrected candidate build required

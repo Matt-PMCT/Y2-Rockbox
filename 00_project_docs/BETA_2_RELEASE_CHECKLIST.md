@@ -508,6 +508,12 @@ test builds, not Beta V2 releases.
       one-second hold while preserving short Centre and wake-only suppression;
       its updated navigation contract passes `13/13` and Centre-wake regression
       passes `12/12` offline. A newly hashed physical candidate is required.
+    - P17 Centre Context V1 is now hash-bound for that retest at SHA-256
+      `B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E`.
+      Its two APK and package builds are byte-identical, complete filesystem
+      delta is only `/system/app/Rockbox.apk`, focused checks pass `18/18`, and
+      the state-preserving guarded writer passes `5/5`. Physical acceptance
+      remains open.
 
 12. [x] **Volume-button long-press track skipping**
     - The option must remain under Playback Settings.

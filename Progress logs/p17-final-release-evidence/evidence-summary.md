@@ -5,6 +5,14 @@ Date: 2026-09-01
 Result: **long-Centre physical failure; prior exact candidate superseded and
 focused runtime repair in progress**
 
+P17 Centre Context V1 is ready for exact physical testing at package SHA-256
+`B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E`.
+Its APK and complete package each reproduced byte-identically twice. Complete
+system comparison limits the runtime delta to `/system/app/Rockbox.apk`; the
+native core and Rockbox resources remain exact accepted bytes. Focused checks
+pass `18/18` and the hash-bound state-preserving writer passes `5/5`. No device
+was accessed while preparing it.
+
 ## Exact final candidate
 
 - Candidate: `beta2-p17-final-release-candidate.zip`
