@@ -1,0 +1,116 @@
+{
+  "candidate": "build-intermediates/beta2-p17-final-release-candidate.zip",
+  "candidate_sha256": "d6c9319550b681db007ca0bd86f0ae4fa998b8b54e57db0d66796deb87983ba5",
+  "status": "PASS",
+  "passed": 8,
+  "total": 8,
+  "device_accessed": false,
+  "physical_execution_started": false,
+  "source": {
+    "branch": "beta2/16-final-release-evidence",
+    "head": "05fbae2e84f4b5bb0b87b0fe353b9d6a9bb945d8",
+    "main": "05fbae2e84f4b5bb0b87b0fe353b9d6a9bb945d8",
+    "rockbox_submodule": "4a9ee5f83bbf6467eed818ce48ccbedb98a5f3ab"
+  },
+  "checks": {
+    "accepted_source_boundary": {
+      "passed": true,
+      "detail": {
+        "branch": "beta2/16-final-release-evidence",
+        "head": "05fbae2e84f4b5bb0b87b0fe353b9d6a9bb945d8",
+        "main": "05fbae2e84f4b5bb0b87b0fe353b9d6a9bb945d8",
+        "main_is_ancestor": true,
+        "submodule": "4a9ee5f83bbf6467eed818ce48ccbedb98a5f3ab"
+      }
+    },
+    "required_inputs_present": {
+      "passed": true,
+      "detail": {
+        "candidate": "build-intermediates/beta2-p17-final-release-candidate.zip",
+        "manifest": "config/y2-beta2-p15-stock-overlay-regression-v3-guarded-writer-package-manifest.json"
+      }
+    },
+    "candidate_exact_physically_accepted_bytes": {
+      "passed": true,
+      "detail": {
+        "sha256": "d6c9319550b681db007ca0bd86f0ae4fa998b8b54e57db0d66796deb87983ba5",
+        "bytes": 362416571
+      }
+    },
+    "package_crc_and_hash_manifest": {
+      "passed": true,
+      "detail": {
+        "crc_error": null,
+        "members": 53,
+        "manifest_sha256": "d5520f8b27a7a7eaed91d3603f6da7039eaf603c6d0f113208aceb9f4ecb7519"
+      }
+    },
+    "repeatable_guarded_writer_preflight": {
+      "passed": true,
+      "detail": {
+        "returncodes": [
+          0,
+          0
+        ],
+        "identical": true,
+        "stderr": [
+          "",
+          ""
+        ]
+      }
+    },
+    "state_preserving_full_readback_contract": {
+      "passed": true,
+      "detail": {
+        "package_sha256": "d6c9319550b681db007ca0bd86f0ae4fa998b8b54e57db0d66796deb87983ba5",
+        "write_order": [
+          "UBOOT",
+          "BOOTIMG",
+          "RECOVERY",
+          "LOGO",
+          "ANDROID"
+        ],
+        "write_count": 5,
+        "postwrite_full_readbacks": [
+          "UBOOT",
+          "BOOTIMG",
+          "RECOVERY",
+          "LOGO",
+          "ANDROID"
+        ],
+        "protected_range_overlaps": 0,
+        "whole_user_erase": false,
+        "format_user_before_flash": false,
+        "preloader_target": "not-written",
+        "preserved_partitions": [
+          "PRELOADER",
+          "MBR",
+          "EBR1",
+          "SEC_RO",
+          "EBR2",
+          "CACHE",
+          "USRDATA"
+        ]
+      }
+    },
+    "recovery_control_hash_and_recorded_16_of_16": {
+      "passed": true,
+      "detail": {
+        "control": "beta2-p16-stock-rollback-recovery-v2-control-test.zip",
+        "sha256": "52c3b0a6c18f64505266a91340f3dacc08140c801ad69c33575996be7fb2d6bc",
+        "expected": "52c3b0a6c18f64505266a91340f3dacc08140c801ad69c33575996be7fb2d6bc",
+        "recorded_16_of_16": true
+      }
+    },
+    "exact_hash_physical_and_recovery_evidence": {
+      "passed": true,
+      "detail": {
+        "physical pass; P16 accepted for Beta V2": 1,
+        "pass-byte-identical-protected-ranges": 1,
+        "No-button cold boot reached a clean, responsive Rockbox root in 28 seconds.": 1,
+        "Three consecutive powered-off Volume-Down boots reached Boot Settings": 1,
+        "P16 is passed and may be merged.": 1
+      }
+    }
+  }
+}

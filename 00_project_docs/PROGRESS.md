@@ -2,6 +2,28 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-01 — P17 Exact Final Candidate Reproduced and Validated
+
+Status: exact final candidate proven; final integrated input regression in progress
+
+- Reconstructed the exact physically accepted P15/P16 runtime twice from its
+  locked predecessor and deterministic guard delta. Both builds were
+  byte-identical at 362,416,571 bytes and SHA-256
+  `D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5`.
+- The P17 offline release validator passes `8/8` with
+  `device_accessed: false` and `physical_execution_started: false`. It confirms
+  package integrity, reproducibility, guarded writer identity/range controls,
+  five-target full readback, protected-partition exclusions, and the exact-hash
+  P16 physical/recovery evidence.
+- P16 was the final installation of these exact bytes. Its writer excluded
+  USERDATA and CACHE, protected ranges compared byte-identically, and the
+  retained settings, SD playback, database/media behavior and route state all
+  passed after installation.
+- A final no-button cold boot again reached clean Rockbox root in 28 seconds
+  with no artifacts. The remaining P17 physical work is the focused final
+  Centre-wake and Now Playing Back/Menu navigation regression.
+- Evidence: `Progress logs/p17-final-release-evidence/evidence-summary.md`.
+
 # 2026-09-01 — P16 V2 Stock Rollback and Recovery Physically Passed
 
 Status: P16 accepted for Beta V2; P17 may begin

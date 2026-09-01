@@ -29,8 +29,8 @@ integration priority.
 | P13 | FM radio | `beta2/14-fm-radio-clean-v15` | **Deferred to Beta V3** |
 | P14 | Boot sequence, feedback, and presentation | `beta2/01-boot-feedback-presentation-final` | **Merged** |
 | P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Merged** |
-| P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Ready for test** |
-| P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Not yet started** |
+| P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Merged** |
+| P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **In progress** |
 
 `Merged` records an accepted focused result whose branch work is contained in
 `main`. A final integrated regression may still remain before release.
@@ -137,7 +137,7 @@ Returned SD evidence authenticates the title release and native root signal,
 records the one-shot final haptic and no rapid Rockbox failure, and confirms
 preserved configuration/database/resources. The project owner accepted the
 roughly 2.1-second readable title dwell inside the hard under-30-second gate.
-P14 and P15 are passed and merged; P16 is next.
+P14 and P15 are passed and merged; P16 subsequently passed and merged.
 
 P15 V1 is a deliberate no-runtime-delta regression candidate built from current
 local `main` `2ce18f46ff99315360d57ab5fcc2fafd6d0a0d33`. Every firmware payload is

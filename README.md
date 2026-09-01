@@ -7,9 +7,9 @@ retaining the stock Y2 interface and its guarded updater/recovery path.
 
 > [!WARNING]
 > Firmware flashing can erase user data or make the player unbootable. This
-> project is releasing Beta V1 from the physically tested V88 base. Verify
-> the exact SHA-256 in the release notes before flashing. Innioasis Updater
-> 1.1.2 has been proven to
+> project is preparing Beta V2 from the exact physically accepted P15/P16
+> runtime. Verify the exact SHA-256 in the release notes before flashing.
+> Innioasis Updater 1.1.2 has been proven to
 > hardcode SP Flash Tool `format-download`; it is not a Download Only frontend.
 > It erases the complete player. Do not use the rejected V84 three-partition
 > ZIP with it.
@@ -31,18 +31,49 @@ from a different MediaTek device.
 
 ## Current release status
 
-Public beta releases now use simple ordinal labels: **Beta V1** is the released
-V88 build, **Beta V2** is the current release under development, and **Beta
-V3** is the next planned beta. Existing branches, filenames, URLs, and artifact
-names retain their legacy identifiers so documented commands and hashes remain
-valid.
+Public beta releases use simple ordinal labels: **Beta V1** is the original V88
+release, **Beta V2** is the current release candidate, and **Beta V3** is the
+next planned beta. Existing branches and internal artifact names retain their
+historical identifiers so recorded commands and hashes remain valid.
 
-Development note: Beta V2 work now uses physically accepted Integrity
-Baseline V3 for P11 onward. Its exact internal package SHA-256 is
-`0E800FDBC28231DBF3DEA3B64580CD3799B03CE290396EB7B8098D21F3E9F35C`.
-This does not replace or publish the Beta V1 release below. The baseline
-lock and historical PictureFlow integration handoff are documented in
-[INTEGRITY_BASELINE_V3_PHYSICAL_PASS_AND_P10_HANDOFF.md](00_project_docs/INTEGRITY_BASELINE_V3_PHYSICAL_PASS_AND_P10_HANDOFF.md).
+Beta V2's exact Innioasis-format package is 362,416,571 bytes at SHA-256
+`D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5`.
+It was reconstructed byte-identically twice, reinstalled during the P16
+rollback/recovery gate, and passed the complete Rockbox, Stock, Boot Settings,
+USB, playback, sleep/wake and protected-state regression. The separate
+Updater CE asset `rom_y2.zip` is deterministically derived from those same
+payloads at SHA-256
+`C75168837BC64BA13BCE18C5D985B94411966AE583E57D41CC02977783B3AA90`.
+
+## What is new in Beta V2
+
+- Bluetooth Settings, pairing, A2DP playback, media controls, disconnect and
+  reconnect work from both Rockbox and Stock.
+- Holding Previous/Next seeks within a track. An optional setting lets held
+  Volume buttons skip tracks while short presses continue to change volume.
+- Time/date changes now write and read back the Y2 RTC without freezing the
+  Rockbox UI.
+- Rockbox wheel vibration is adjustable from true-off through multiple
+  strengths while Stock keeps its independent haptic setting.
+- First-connect USB Storage, active USB, safe eject, return, unplug and
+  reconnect are stable on both routes without Stock overlays covering Rockbox.
+- Clean SPYCE animation, a readable Rockbox title and responsive root complete
+  in approximately 28 seconds on the accepted unit.
+- Centre wake, improved Now Playing navigation, PictureFlow cache recovery,
+  persistent Rockbox/Stock routing and Volume-Down Boot Settings are retained.
+- Official Stock rollback, exact runtime recovery and protected-range
+  preservation were physically proven before release.
+
+Beta V3 is expected to concentrate on power-down presentation polish, lyrics
+and broader 480x360 theme diagnostics, high-resolution FLAC stability, DAC and
+wired-audio qualification, the Restart Rockbox/settings audit, database and
+playlist line presentation, and the deferred PictureFlow loading polish. FM
+work remains dependent on a demonstrably working Y2 vendor firmware baseline.
+
+The complete Beta V2 release record and installer-format explanation are in
+[Y2_ROCKBOX_BETA_V2_RELEASE.md](00_project_docs/Y2_ROCKBOX_BETA_V2_RELEASE.md)
+and
+[Y2_BETA_V2_UPDATER_FORMATS.md](00_project_docs/Y2_BETA_V2_UPDATER_FORMATS.md).
 
 Beta V1 uses V88, the latest physically tested firmware. Saved-route
 readback, playback, controls, sleep/wake, theme persistence, internal and
