@@ -2,6 +2,99 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-01 — P17 Centre Context V1 Physically Passed
+
+Status: corrected Beta V2 runtime accepted; final release assembly in progress
+
+- The exact candidate flashed through the hash-bound five-target writer.
+  Exact device/table probes passed; UBOOT, BOOTIMG, RECOVERY, LOGO and ANDROID
+  all passed complete readback; `STEP:DONE`, `PROGRESS:100` and exit code `0`
+  were recorded.
+- ANDROID readback SHA-256 was
+  `805ED8A23E1DF13867C5EE789117CA90C6680779D20DD8884AD413DDD98FB00C`.
+  Flash log SHA-256 was
+  `988878D232894558A84FE471E711F3547F79D81FCBF081DFB857DFEAA4333247`.
+- Short Centre pause/resume, the standard long-Centre context menu with
+  Bookmarks and no release select-through, Power sleep with uninterrupted
+  audio, direct Centre wake, short Back to root and long Back to Database all
+  passed.
+- A final no-button cold boot reached clean responsive Rockbox root in 28
+  seconds with no artifacts. P17 Centre Context V1 is physically accepted.
+- The canonical Updater CE package was independently derived twice and
+  compared byte-for-byte at SHA-256
+  `22195AB5EF775585D73929C05B2FED28BB497C150705A91CC484A02308EB2A46`.
+  Its raw `system.img` exactly matches the physical ANDROID readback.
+- Evidence: `Progress logs/p17-final-release-evidence/evidence-summary.md`.
+
+# 2026-09-01 — P17 Centre Context V1 Ready for Exact Physical Test
+
+Status: exact corrected candidate hash-bound; physical approval required
+
+- The corrected APK uses version code 127 so Android 4.4 cannot retain the
+  accepted build's version-126 compiled classes. APK SHA-256 is
+  `B4A1F9D6...E3315B08`; the accepted native core and complete resource archive
+  remain byte-identical.
+- Complete extracted-system comparison proves only
+  `/system/app/Rockbox.apk` changes. The complete firmware delta is ANDROID
+  only; UBOOT, boot, recovery, logo, partition tables, cache and userdata are
+  exact accepted P15/P16 bytes.
+- Two independent APK builds and two complete package assemblies compared
+  byte-identically. Exact candidate SHA-256 is
+  `B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E`.
+- Focused offline validation passes `18/18`; the hash-bound five-target
+  state-preserving writer passes `5/5` and pins the complete ANDROID readback
+  to `805ED8A2...98FB00C`. No device was accessed.
+- Handoff: `P17_CENTRE_CONTEXT_V1_PHYSICAL_TEST_HANDOFF.md`.
+
+# 2026-09-01 — P17 Long-Centre Physical Failure Isolated and Repaired in Source
+
+Status: prior exact final candidate superseded; corrected candidate build required
+
+- The exact P15/P16 runtime failed the remaining P17 input gate: holding Centre
+  from Now Playing did not open the standard context menu. Short Centre,
+  Centre wake, short Back/Menu and long Back/Menu had already passed.
+- The feature was intended for Beta V2 and entered the parent repository on
+  2026-08-22 at `6168F11`, backed by Rockbox commit `1DC8D4B`. The WPS keymap
+  was present in the installed source lineage, but its Android transport had
+  never received physical acceptance.
+- Root cause: the framebuffer withheld the initial Centre down for wake-only
+  safety, then emitted only `BUTTON_DPAD_CENTER|BUTTON_REPEAT`. Rockbox's WPS
+  context mapping requires the immediately preceding plain Centre down, so the
+  repeat could not match.
+- The focused repair preserves the accepted short-Centre and orphan-wake paths,
+  emits a deterministic down/repeat pair at the one-second timer, consumes
+  Android's device-dependent Centre repeats, and emits the matching release.
+  Now Playing navigation passes `13/13`; Centre-wake source regression passes
+  `12/12`. No device was accessed.
+- Because this is a runtime source change, the earlier P17 package and both
+  release-format hashes are superseded for shipment. A fresh deterministic APK,
+  system image and five-target package must be built and physically tested.
+
+# 2026-09-01 — P17 Exact Final Candidate Reproduced and Validated
+
+Status: superseded by the P17 long-Centre runtime repair
+
+- Reconstructed the exact physically accepted P15/P16 runtime twice from its
+  locked predecessor and deterministic guard delta. Both builds were
+  byte-identical at 362,416,571 bytes and SHA-256
+  `D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5`.
+- The P17 offline release validator passes `8/8` with
+  `device_accessed: false` and `physical_execution_started: false`. It confirms
+  package integrity, reproducibility, guarded writer identity/range controls,
+  five-target full readback, protected-partition exclusions, and the exact-hash
+  P16 physical/recovery evidence.
+- P16 was the final installation of these exact bytes. Its writer excluded
+  USERDATA and CACHE, protected ranges compared byte-identically, and the
+  retained settings, SD playback, database/media behavior and route state all
+  passed after installation.
+- A final no-button cold boot again reached clean Rockbox root in 28 seconds
+  with no artifacts. Final Centre wake passed with uninterrupted audio, direct
+  return to Now Playing and no select-through. Short Back/Menu returned
+  directly to the Rockbox root and long Back/Menu returned to the previous
+  Database context. The remaining P17 physical work is the long-Centre Now
+  Playing context-menu regression.
+- Evidence: `Progress logs/p17-final-release-evidence/evidence-summary.md`.
+
 # 2026-09-01 — P16 V2 Stock Rollback and Recovery Physically Passed
 
 Status: P16 accepted for Beta V2; P17 may begin

@@ -204,7 +204,8 @@ def main() -> None:
         ),
         (
             "diagnostic_evidence_points",
-            "FirmwareRoute:screen-on reasserted Rockbox task ownership" in wake_route
+            "FirmwareRoute:screen-on reasserted existing Rockbox task ownership"
+            in wake_route
             and "RockboxFramebuffer:consumed orphan center key-up after WAKE_DROPPED wake"
             in key_up,
             "physical testing can identify both foreground reassert and release suppression",

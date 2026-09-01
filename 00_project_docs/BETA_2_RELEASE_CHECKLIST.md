@@ -472,11 +472,14 @@ test builds, not Beta V2 releases.
      and known SD-card playback, the saved silent `0 ms` wheel setting, and all
      seven installed themes. iClassic-MOD loaded correctly and MacClassic-Dark
      restored cleanly.
-   - P17 must repeat the same immutable preservation proof around the final
-     Beta V2 installation.
+   - P17's final writer preserved CACHE, USRDATA, PRELOADER, partition tables
+     and protected ranges. The only system-filesystem delta was Rockbox.apk;
+     known SD playback and Database navigation passed after installation.
+     Combined with P16's immediate protected-range comparisons and complete
+     route/storage regression, the final installation preservation proof
+     passes.
 
-10. [ ] **Centre-button screen wake — branch passed and merged; final integrated
-    regression open**
+10. [x] **Centre-button screen wake — final integrated pass**
     - Active work record: `BETA_2_10_CENTRE_BUTTON_WAKE.md`.
     - Wake must be responsive, return to the previous screen, cause no
       select-through, and never interrupt playing audio.
@@ -487,11 +490,11 @@ test builds, not Beta V2 releases.
       runtime delta. Its dedicated deterministic source contract passes
       `12/12`; the project owner accepted the evidence-only branch and it is
       merged into local `main`.
-    - The checkbox remains open until the behavior passes on the exact
-      final integrated candidate.
+    - Final P17 regression passed on the exact integrated candidate: audio
+      continued through Power sleep and a single short Centre press returned
+      directly to Now Playing without select-through.
 
-11. [ ] **Back/Menu navigation from Now Playing — branch passed and merged;
-    final integrated regression open**
+11. [x] **Back/Menu navigation from Now Playing — final integrated pass**
     - Short press returns directly to the Rockbox root.
     - Long press deliberately returns to the previous browsing context.
     - P03 confirms the inherited Back/Menu mappings and accepted prior physical
@@ -501,6 +504,23 @@ test builds, not Beta V2 releases.
       including Bookmarks. Its expanded deterministic contract passes `12/12`;
       physical regression remains open on the next integrated P11 candidate
       and the exact final candidate.
+    - Final P17 physical testing passed short Back/Menu and long Back/Menu but
+      failed long Centre: no context menu opened. The source-integrated keymap
+      was correct, but Android emitted the repeat without the prerequisite
+      Centre down. The focused repair now emits down/repeat/release around the
+      one-second hold while preserving short Centre and wake-only suppression;
+      its updated navigation contract passes `13/13` and Centre-wake regression
+      passes `12/12` offline. A newly hashed physical candidate is required.
+    - P17 Centre Context V1 was hash-bound for that retest at SHA-256
+      `B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E`.
+      Its two APK and package builds are byte-identical, complete filesystem
+      delta is only `/system/app/Rockbox.apk`, focused checks pass `18/18`, and
+      the state-preserving guarded writer passes `5/5`.
+    - The exact candidate then passed physically. Short Centre paused/resumed
+      once; a one-second Centre hold opened the standard context menu once with
+      Bookmarks and no release select-through; Centre sleep/wake and both
+      short/long Back behaviors passed. The clean final cold boot reached
+      responsive Rockbox root in 28 seconds with no artifacts.
 
 12. [x] **Volume-button long-press track skipping**
     - The option must remain under Playback Settings.
@@ -568,14 +588,34 @@ test builds, not Beta V2 releases.
     - Pass all offline validators, guarded-writer checks, full physical
       regression, safety/recovery checks, and final documentation review.
     - Record immutable hashes and physical results before approving Beta V2.
+    - P17 initially reconstructed the physically accepted candidate twice at
+      SHA-256
+      `D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5`,
+      but the final long-Centre physical failure supersedes it for release.
+    - The former Updater CE `rom_y2.zip` rebuilt byte-identically at
+      SHA-256
+      `C75168837BC64BA13BCE18C5D985B94411966AE583E57D41CC02977783B3AA90`;
+      it is also superseded. New deterministic hashes and physical acceptance
+      are required before the release gate can pass.
+    - The corrected final sparse candidate reproduced twice at SHA-256
+      `B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E`
+      and physically passed its guarded five-target flash, all five complete
+      readbacks, 28-second clean boot and focused input regression.
+    - Its corrected Updater CE `rom_y2.zip` reproduced byte-identically twice
+      at SHA-256
+      `22195AB5EF775585D73929C05B2FED28BB497C150705A91CC484A02308EB2A46`.
+      Final source/release-directory assembly and publication verification
+      remain before this checkbox closes.
 
 ## Outside the Beta V2 and Beta V3 release gates
 
 - Power-button Rockbox hold/lock and full-wheel unlock work is cancelled.
 - Wi-Fi research is retained but implementation is parked indefinitely until
   community demand justifies it.
-- Updater CE packaging is tracked independently in GitHub issue #6 and is not
-  tied to the Beta V3 gate.
+- Updater CE packaging is implemented for this release as a deterministic
+  canonical `rom_y2.zip` alongside the previous-release Innioasis package
+  type. Direct catalogue follow-up remains tracked in GitHub issue #6 and is
+  not a Beta V3 gate.
 - Boot presentation and startup duration remain owned by Beta V2 P14; do not
   duplicate that work in Beta V3.
 - The separately observed power-down-animation glitch is accepted for Beta V2

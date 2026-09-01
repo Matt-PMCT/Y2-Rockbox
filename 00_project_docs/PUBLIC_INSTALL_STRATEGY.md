@@ -40,6 +40,29 @@ provenance, but it does not amend the third-party rights statement in
 `NOTICE.md`. The project owner remains responsible for confirming the terms of
 the selected release host before uploading third-party binaries.
 
+## 2026-09-01 Beta V2 Addendum
+
+Beta V2 completed the former physical, rollback and recovery requirements on
+the exact accepted runtime. Its project-owned release process now emits two
+formats from one locked source:
+
+- the same sparse-image Innioasis package type published for Beta V1; and
+- canonical `rom_y2.zip` packaging for Updater CE, with the three Android
+  sparse images converted to raw and Y2 updater support files added.
+
+The Updater CE output rebuilds byte-identically. Its complete raw `system.img`
+hash matches the P16 physical ANDROID readback. A public manifest records the
+transform without local paths or private device evidence. Both install paths
+remain clearly labelled as potentially destructive full firmware installs;
+the controlled state-preserving engineering writer is not claimed as a public
+updater behavior.
+
+The project owner has directed publication using the established Beta V1 asset
+model with full checksums, corresponding source, notices, install/recovery
+warnings and a second Updater CE asset. The older patcher-first recommendation
+below remains useful future distribution guidance, but is not the selected
+Beta V2 release model.
+
 ## Current Position
 
 The current install path remains a firmware-package method for the Innioasis Y2. It

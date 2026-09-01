@@ -1,0 +1,131 @@
+{
+  "candidate": "build-intermediates/beta2-p17-centre-context-v1-test.zip",
+  "candidate_sha256": "b9f0a4459b3c3de0e9f5a6c99ec2f3246492ea065e43ff5996a5beb0777d026e",
+  "updater_ce_sha256": "22195ab5ef775585d73929c05b2fed28bb497c150705a91cc484a02308eb2a46",
+  "status": "PASS",
+  "passed": 10,
+  "total": 10,
+  "validator_device_accessed": false,
+  "validator_physical_execution_started": false,
+  "source": {
+    "branch": "beta2/16-final-release-evidence",
+    "head": "748f2dfd5bd45063b6bb09cb0763101e3b4099e5",
+    "main": "05fbae2e84f4b5bb0b87b0fe353b9d6a9bb945d8",
+    "rockbox_submodule": "5073cc9d380f8d01016ace6dceea89e0684038c1"
+  },
+  "checks": {
+    "accepted_source_boundary": {
+      "passed": true,
+      "detail": {
+        "branch": "beta2/16-final-release-evidence",
+        "head": "748f2dfd5bd45063b6bb09cb0763101e3b4099e5",
+        "main": "05fbae2e84f4b5bb0b87b0fe353b9d6a9bb945d8",
+        "main_is_ancestor": true,
+        "submodule": "5073cc9d380f8d01016ace6dceea89e0684038c1"
+      }
+    },
+    "accepted_baseline_lock": {
+      "passed": true,
+      "detail": {
+        "baseline_id": "y2-beta2-p17-centre-context-v1",
+        "status": "physically-accepted-release-candidate",
+        "package": "b9f0a4459b3c3de0e9f5a6c99ec2f3246492ea065e43ff5996a5beb0777d026e",
+        "updater_ce": "22195ab5ef775585d73929c05b2fed28bb497c150705a91cc484a02308eb2a46"
+      }
+    },
+    "candidate_exact_bytes": {
+      "passed": true,
+      "detail": {
+        "path": "build-intermediates/beta2-p17-centre-context-v1-test.zip",
+        "bytes": 362410130,
+        "sha256": "b9f0a4459b3c3de0e9f5a6c99ec2f3246492ea065e43ff5996a5beb0777d026e"
+      }
+    },
+    "candidate_crc_and_embedded_identity": {
+      "passed": true,
+      "detail": {
+        "crc_error": null,
+        "member_count": 55,
+        "changed_partitions": [
+          "system.img"
+        ]
+      }
+    },
+    "focused_offline_18_of_18": {
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "summary": {
+          "candidate": "/Users/bryce/Developer/GitHub/RockBox Y2/agent-worktrees/P16-final-release-evidence/build-intermediates/beta2-p17-centre-context-v1-test.zip",
+          "candidate_sha256": "B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E",
+          "status": "PASS",
+          "passed": 18,
+          "total": 18,
+          "repeat_build_byte_exact": true,
+          "physical_execution_started": false,
+          "device_accessed": false
+        },
+        "stderr": ""
+      }
+    },
+    "repeatable_guarded_writer_5_of_5": {
+      "passed": true,
+      "detail": {
+        "returncodes": [
+          0,
+          0
+        ],
+        "identical": true,
+        "write_order": [
+          "UBOOT",
+          "BOOTIMG",
+          "RECOVERY",
+          "LOGO",
+          "ANDROID"
+        ],
+        "readbacks": [
+          "UBOOT",
+          "BOOTIMG",
+          "RECOVERY",
+          "LOGO",
+          "ANDROID"
+        ],
+        "protected_range_overlaps": 0
+      }
+    },
+    "recorded_physical_acceptance": {
+      "passed": true,
+      "detail": {
+        "physical pass; corrected P17 candidate accepted for Beta V2": 1,
+        "STEP:DONE": 1,
+        "PROGRESS:100": 1,
+        "805ED8A23E1DF13867C5EE789117CA90C6680779D20DD8884AD413DDD98FB00C": 3,
+        "standard context menu once": 1,
+        "clean responsive Rockbox root in 28 seconds": 2
+      }
+    },
+    "hash_bound_flash_log": {
+      "passed": true,
+      "detail": {
+        "private_log_present": true,
+        "sha256": "988878d232894558a84fe471e711f3547f79d81fcbf081dfb857dfeaa4333247",
+        "published_hash": "988878d232894558a84fe471e711f3547f79d81fcbf081dfb857dfeaa4333247"
+      }
+    },
+    "recovery_and_protected_state_evidence": {
+      "passed": true,
+      "detail": {
+        "p16_evidence_present": true
+      }
+    },
+    "updater_ce_repeat_build_and_physical_binding": {
+      "passed": true,
+      "detail": {
+        "repeat_a": "22195ab5ef775585d73929c05b2fed28bb497c150705a91cc484a02308eb2a46",
+        "repeat_b": "22195ab5ef775585d73929c05b2fed28bb497c150705a91cc484a02308eb2a46",
+        "bytes": 370911657,
+        "raw_system": "805ed8a23e1df13867c5ee789117ca90c6680779d20dd8884ad413ddd98fb00c"
+      }
+    }
+  }
+}

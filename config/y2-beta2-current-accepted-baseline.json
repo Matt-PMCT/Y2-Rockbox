@@ -1,45 +1,75 @@
 {
   "schema_version": 1,
-  "baseline_id": "y2-beta2-integrity-v3",
-  "status": "physically-accepted-development-baseline",
-  "accepted_date": "2026-08-21",
-  "implementation_commit": "66175e47de63d2ed047629e3ddc92976bb17a1eb",
-  "rockbox_android_submodule_commit": "fc7e0796b52a850b0672b15185dfed9980375c85",
+  "baseline_id": "y2-beta2-p17-centre-context-v1",
+  "status": "physically-accepted-release-candidate",
+  "accepted_date": "2026-09-01",
+  "implementation_commit": "7e50b1a8faabc810669b0753282a89206371d20b",
+  "validation_commit": "b232bbe368866690b8ae5fe3ca7b97f6cf8d955a",
+  "rockbox_android_submodule_commit": "5073cc9d380f8d01016ace6dceea89e0684038c1",
   "package": {
-    "name": "beta2-integrity-v3-test.zip",
-    "bytes": 362404707,
-    "sha256": "0e800fdbc28231dbf3dea3b64580cd3799b03ce290396eb7b8098d21f3e9f35c"
+    "name": "beta2-p17-centre-context-v1-test.zip",
+    "bytes": 362410130,
+    "sha256": "b9f0a4459b3c3de0e9f5a6c99ec2f3246492ea065e43ff5996a5beb0777d026e"
   },
   "rockbox_apk": {
-    "sha256": "7d566e1a13f33f0586f6f621b0ae6df15ff35fdff6561e184cef7333bb684237"
+    "sha256": "b4a1f9d63436c716dfbb11338bfe427acbc4a4317afb7241c1f30dd0e3315b08"
+  },
+  "system": {
+    "sparse_sha256": "3c2370134a533389dba76b6e26eda1d6296a695e73969492a2fc0530014983de",
+    "raw_sha256": "805ed8a23e1df13867c5ee789117ca90c6680779d20dd8884ad413ddd98fb00c"
+  },
+  "updater_ce": {
+    "name": "rom_y2.zip",
+    "bytes": 370911657,
+    "sha256": "22195ab5ef775585d73929c05b2fed28bb497c150705a91cc484a02308eb2a46",
+    "repeat_build_byte_exact": true
   },
   "offline_validation": {
-    "passed": 20,
-    "total": 20,
+    "focused_passed": 18,
+    "focused_total": 18,
+    "final_evidence_passed": 10,
+    "final_evidence_total": 10,
+    "writer_passed": 5,
+    "writer_total": 5,
     "repeat_build_byte_exact": true
   },
   "physical_validation": {
     "result": "passed",
-    "flash_log_sha256": "cde795162afa3a54008eda798cd66652c76f9093b4ae52f6126441f43bc5a07a",
-    "runtime_marker_sha256": "6cfbd4f9e5853ea6f4786a12da22d48c94fc3caa0fc0a212e111c87d432e72dc",
-    "session_manifest_sha256": {
-      "20260821-203853-rockbox-route-18d7148a-7f2a-4bec-9f0d-d14002e7190e-116": "a4d99601689b1b99060fa53ff669905ce9897e425cc096a995456df6bae56bf6",
-      "20260821-204256-rockbox-route-42bca802-062a-43e3-9a16-95324866e8b8-116": "96af5fa656509821f2dcb9224f28e53288f862675c66ad6f0261669cac02d7b5",
-      "20260821-204424-settings-route-b7ee1e17-5dbd-49d4-a062-2aaaafb7aaa6-108": "5c2989646929e3f2c75c1e78f965fca3334b127c712a284e51877a66cd846456",
-      "20260821-204503-stock-route-99a2b86f-6345-4fad-9a5a-7c514bfe10ff-116": "e8f3d85634a06b4a287201e23606e49fc81d823a60ee9e0d7bb23d10757ce0be",
-      "20260821-204608-rockbox-route-46e82c52-4eb0-444f-b958-594cb210d0d9-116": "cbb9b3f725001c7437d48432bab3c0ab60b799fb79745566c0a2b31bbd6d739c"
-    }
+    "flash_log_sha256": "988878d232894558a84fe471e711f3547f79d81fcbf081dfb857dfeaa4333247",
+    "full_readback_targets": [
+      "UBOOT",
+      "BOOTIMG",
+      "RECOVERY",
+      "LOGO",
+      "ANDROID"
+    ],
+    "android_readback_sha256": "805ed8a23e1df13867c5ee789117ca90c6680779d20dd8884ad413ddd98fb00c",
+    "cold_boot_seconds": 28,
+    "boot_artifacts": false,
+    "focused_centre_and_navigation_gate": "passed"
+  },
+  "preservation_and_recovery": {
+    "p16_protected_ranges": "pass-byte-identical-protected-ranges",
+    "p17_preserved_partitions": [
+      "PRELOADER",
+      "MBR",
+      "EBR1",
+      "EBR2",
+      "SEC_RO",
+      "CACHE",
+      "USRDATA"
+    ],
+    "private_device_unique_evidence_published": false
   },
   "required_next_candidate_rules": [
-    "latest local main must be an ancestor of the candidate branch",
-    "this exact package SHA-256 must be the firmware input baseline",
-    "submodule integration must retain fc7e079 current-boot route and feedback fixes",
-    "candidate must pass the Integrity V3 20/20 regression validator",
-    "candidate must be rebuilt twice byte-for-byte before physical testing"
+    "this exact package SHA-256 is the Beta V2 release runtime",
+    "future runtime candidates must retain the accepted P17 Centre transport and all earlier accepted fixes",
+    "future candidates must rebuild deterministically and pass affected offline and physical regressions",
+    "protected device-unique evidence remains private and must not be published"
   ],
   "superseded_package_sha256": [
-    "c292903fe4da480e956062927bf5dc45ae7f84ef617ed8a1a55f909742b97e0e",
-    "98c09f61598c1e4d39009d28f0b3cfee7fec80ce6928a4a84af1e59774a9504f",
-    "55b99d276a81ad2eb8fc51a2e40e2f5b7a65f78fa29220d738094a8d673e159"
+    "d6c9319550b681db007ca0bd86f0ae4fa998b8b54e57db0d66796deb87983ba5",
+    "c75168837bc64ba13bce18c5d985b94411966ae583e57d41cc02977783b3aa90",
+    "0e800fdbc28231dbf3dea3b64580cd3799b03ce290396eb7b8098d21f3e9f35c"
   ]
 }
