@@ -3,9 +3,12 @@
 This project is a safety-first Android-hosted Rockbox port for the Innioasis Y2.
 
 Before any Beta v1.2.0 branch work, read and follow `AGENTS.md` and
+`00_project_docs/BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md`, followed by
 `00_project_docs/BETA_2_GATE_EXECUTION_ORDER.md`. Every writing agent must use
 its own branch and worktree; final integration and physical acceptance remain
-sequential.
+sequential. The updater/package gate applies to every future beta and must be
+acknowledged before any public/tester release candidate is compiled or
+packaged.
 
 Current restart handoff:
 `00_project_docs/Y2_V99_RUNTIME_COMPLETION_BUILD_AND_TEST.md`. Read it plus the
@@ -65,7 +68,7 @@ Integrity V3 result: deterministic build and 20/20 offline validation passed; gu
 Protected-range status: complete 2026-08-06 readback proved PROTECT_F/PROTECT_S/EXPDB contain intact coherently evolved live data; no restore write was performed and the older backup must not overwrite them.
 Baseline lock: config/y2-beta2-current-accepted-baseline.json
 Next scope: P11 must incorporate current local `main`, including the 2026-08-22 Now Playing Centre-context mapping, and create a newly hashed PictureFlow candidate before physical qualification. SHA-256 6BDEA5A57E7AD5A598ABFFFC562FE56EB6B5F30FC85CE406B64E5ED80940E9AA and all earlier PictureFlow/integrity packages are superseded as future test inputs.
-Release state: Integrity V3 is a development baseline, not a Beta V2 release. P11-P17 and final release approval remain open; P10 Track Seeking is merged.
+Release state: the Beta V2 runtime passed P17 through the guarded five-target writer, but public installer qualification P18 is blocked after two Windows updater failures. All project-owned Beta V2 flash assets are withdrawn; do not rebuild, flash, publish, catalogue, or mirror a beta package until `BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md` is satisfied.
 ```
 
 Keycodes to target:

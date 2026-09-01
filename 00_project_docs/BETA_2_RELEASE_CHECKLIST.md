@@ -5,7 +5,14 @@ Canonical public release labels are **Beta V1** (released), **Beta V2**
 only inside technical identifiers such as filenames, branches, artifact names,
 and old links; they are not the public release labels.
 
-Status: **BETA V2 RELEASE APPROVED**
+Status: **RUNTIME ACCEPTED; PUBLIC INSTALLER RELEASE BLOCKED**
+
+Post-publication safety override, 2026-09-01: the Beta V2 runtime passed its
+guarded five-target physical gates, but both public updater package attempts
+failed on Windows and all project-owned flash assets were withdrawn. Runtime
+acceptance does not approve public installation. The mandatory cross-beta gate
+is `BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md`; its acknowledgement and exact
+distribution-path qualification are required before any flash asset returns.
 
 This is the authoritative checklist for the next Y2 Rockbox beta release.
 Reference this document when selecting, developing, testing, or closing work.
@@ -608,15 +615,30 @@ test builds, not Beta V2 releases.
       complete asset hashes, ZIP CRCs, sparse/raw format separation, checksum
       coverage, sanitized public metadata and source packaging. P17 is closed.
 
+17. [ ] **Public updater and distribution-path safety qualification**
+    - This gate was added after the two 2026-09-01 Windows field failures.
+    - Complete every requirement in
+      `BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md`.
+    - Acknowledge the exact safety-gate document commit and SHA-256 before the
+      next public/tester release candidate is compiled or packaged.
+    - Replace the destructive full-format custom-beta path with a guarded,
+      state-preserving update path, while keeping exact official Stock recovery
+      separate.
+    - Physically qualify the exact distributed archive through Windows and
+      macOS independently. CLI runtime testing is not a substitute.
+    - Keep every project-owned flash asset, catalogue entry, and mirror input
+      offline until exact-path physical qualification passes.
+    - Current status: release-blocking; no Beta V2 flash artifact is approved
+      for publication.
+
 ## Outside the Beta V2 and Beta V3 release gates
 
 - Power-button Rockbox hold/lock and full-wheel unlock work is cancelled.
 - Wi-Fi research is retained but implementation is parked indefinitely until
   community demand justifies it.
-- Updater CE packaging is implemented for this release as a deterministic
-  canonical `rom_y2.zip` alongside the previous-release Innioasis package
-  type. Direct catalogue follow-up remains tracked in GitHub issue #6 and is
-  not a Beta V3 gate.
+- The previous Updater CE packaging decision is rejected after two physical
+  Windows failures. Public installer qualification is now release-blocking
+  item 17 and may not be deferred to a later beta.
 - Boot presentation and startup duration remain owned by Beta V2 P14; do not
   duplicate that work in Beta V3.
 - The separately observed power-down-animation glitch is accepted for Beta V2

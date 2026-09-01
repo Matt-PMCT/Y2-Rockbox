@@ -8,10 +8,17 @@ They supplement `CODEX.md`; safety rules in either file remain mandatory.
 Before inspecting, editing, building, or testing a Beta V2 branch, read:
 
 1. `CODEX.md`
-2. `00_project_docs/BETA_2_GATE_EXECUTION_ORDER.md`
-3. `00_project_docs/BETA_2_RELEASE_CHECKLIST.md`
-4. The work record for the assigned original gate, when one exists
-5. The latest relevant entries in `00_project_docs/PROGRESS.md`
+2. `00_project_docs/BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md`
+3. `00_project_docs/BETA_2_GATE_EXECUTION_ORDER.md`
+4. `00_project_docs/BETA_2_RELEASE_CHECKLIST.md`
+5. The work record for the assigned original gate, when one exists
+6. The latest relevant entries in `00_project_docs/PROGRESS.md`
+
+The updater/package safety gate applies to every present and future beta, not
+only Beta V2. Before compiling or packaging any artifact intended for a public
+release, public tester, updater catalogue, or mirror, record the gate
+document's commit and SHA-256 using its acknowledgement template. An absent
+acknowledgement is release-blocking.
 
 Do not infer acceptance from a branch name, old checked box, artifact filename,
 or successful offline build. The execution-order document defines current
@@ -77,7 +84,7 @@ offline validation, and documentation in parallel. They must label resulting
 packages as provisional when an earlier priority is not yet accepted.
 
 Only the integration owner may advance the accepted baseline. Physical
-acceptance remains sequential in P01–P17 order. Before physical acceptance, a
+acceptance remains sequential in P01–P18 order. Before physical acceptance, a
 later branch must incorporate the latest accepted baseline, rebuild its exact
 candidate, and rerun all affected validators.
 

@@ -2,29 +2,39 @@
 
 Date: 2026-09-01
 
-Status: **researched, built, reproducible, physically bound and approved for
-publication**
+Status: **SUPERSEDED AND WITHDRAWN — DO NOT USE FOR RELEASE APPROVAL**
 
-## Decision
+> Post-incident correction, 2026-09-01: this document's original conclusion
+> was unsafe. It proved payload lineage and deterministic package conversion,
+> but it did not prove the destructive behavior of the Windows or macOS public
+> updater paths. Both Beta V2 flash archives were withdrawn after two Windows
+> failures. Read
+> `BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md` before any new beta build,
+> packaging, updater, mirror, or publication work. Every firmware hash below is
+> historical evidence, not flash authorization.
 
-Beta V2 ships two Y2 firmware ZIPs:
+## Historical decision — rejected after physical updater failures
+
+Beta V2 was intended to ship two Y2 firmware ZIPs. Neither is currently
+approved for public distribution:
 
 1. `Y2-Rockbox-Beta-v0.2.0-InnioasisUpdater.zip`
-   - Preserves the same top-level sparse-image package type as the previous
+   - Preserved the same top-level sparse-image package type as the previous
      Beta V1 release.
-   - It is an outer rename of the exact physically accepted package; its bytes
-     and SHA-256 are unchanged.
+   - It was an outer rename of the exact physically accepted development
+     package, but that physical acceptance applied only to the guarded
+     five-target writer.
 2. `rom_y2.zip`
-   - Uses the canonical Y2 filename detected by Innioasis Updater CE and its
+   - Used the canonical Y2 filename detected by Innioasis Updater CE and its
      GitHub release catalogue.
-   - Contains the same accepted firmware payloads, with `system.img`,
+   - Contained the same accepted firmware payloads, with `system.img`,
      `cache.img` and `userdata.img` converted from Android sparse images to raw
      images for the cross-platform MTKClient path.
-   - Adds the Y2 Download Agent and deterministic `history.ini` expected by the
+   - Added the Y2 Download Agent and deterministic `history.ini` expected by the
      Updater CE packaging contract.
 
-Both packages target only Innioasis Y2 hardware running the 3.1.7 lineage.
-Neither is a Y1 package.
+Correct device targeting and matching runtime bytes did not make either
+archive safe under a full-format installer.
 
 ## Research basis
 
@@ -82,13 +92,15 @@ Rockbox entry at `y1-community/rockbox-y2-rom`. Upstream pull request #42
 changes only that entry to `SPYCEMAGIC/Y2-Rockbox`; it should be marked ready
 after the public release exposes the exact `rom_y2.zip` asset.
 
-## Safety boundary
+## Original safety boundary — insufficient and superseded
 
-The public updater paths must be treated as full firmware installation paths
-that can erase user data. Users must back up both storage volumes, the complete
-`.rockbox` directory, themes, playlists, settings and databases before use.
-They must verify checksums and retain the official Y2 3.1.7 recovery package.
+Backups and recovery instructions do not make an unsafe erase/write plan
+acceptable. The Windows updater combined `FormatAll` with a development
+scatter that enabled only five targets, producing a no-boot report. The later
+twelve-target correction still ran after a whole-device format and produced a
+permanent boot-animation surface above a functioning OS.
 
-The state-preserving five-target writer used during development remains a
-controlled engineering tool. It is not represented as the behavior of every
-public Updater CE or manufacturer-updater version.
+The state-preserving five-target writer remains a controlled engineering tool.
+Its successful physical result must never again be represented as approval of
+Updater CE, the manufacturer updater, `rom_y2.zip`, a legacy firmware ZIP, or a
+community-mirror transformation.

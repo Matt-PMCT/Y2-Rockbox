@@ -2,6 +2,51 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-01 — Mandatory Cross-Beta Updater Safety Gate Added
+
+Status: Beta V2 runtime retained; every public flash installer remains blocked
+
+- Added `BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md` as mandatory reading for
+  every current and future beta release/tester compile and packaging cycle.
+- The gate records both Windows failures, rejected artifact hashes, file/image
+  types, update-versus-recovery boundaries, prohibited format/cleanup behavior,
+  exact-path physical qualification, atomic publication order, stop conditions,
+  and a mandatory release acknowledgement template.
+- `AGENTS.md` and `CODEX.md` now require the gate before beta work. The Beta V2
+  checklist adds a new release-blocking public-installer gate.
+- The former updater-format approval is explicitly superseded. Deterministic
+  bytes and a physically accepted runtime no longer count as public-installer
+  acceptance.
+- Project-owned flash assets remain withdrawn. Community mirror removal request
+  `y1-community/rockbox-y2-rom#1` and emergency catalogue-removal PR
+  `y1-community/Innioasis-Updater#44` remain open.
+
+# 2026-09-01 — Public Updater Packaging Hotfix Contained and Built
+
+Status: unsafe assets withdrawn; corrected packages repeat-verified offline;
+physical public-updater validation pending
+
+- A public Updater CE Windows install reported a non-bootable result and
+  recovered through another complete firmware image.
+- Root cause is the mismatch between Updater CE's `FormatAll` workflow and the
+  published package's five-target state-preserving development scatter.
+- Both flashable Beta V2 ZIPs were immediately removed from GitHub release
+  `v0.2.0-beta`. Updater CE PR #42 was closed with a safety warning and its
+  fork branch was deleted. No public release notes or documentation changed.
+- Corrected packages enable the complete twelve supplied full-install
+  partitions while retaining every accepted firmware payload byte-for-byte.
+- Two builds reproduce sparse package SHA-256 `0B75B269...6F1CA` and CE
+  package SHA-256 `6ACCB71D...8D46`; dedicated validation passes `16/16` with
+  no device access.
+- Re-upload and a fresh catalogue PR remain blocked until exact-package
+  physical validation through the actual public updater workflow.
+- The corrected CE candidate and checksum are isolated in a conspicuously
+  labelled test-only prerelease for the original Windows tester. GitHub's
+  server digest matches `6ACCB71D...8D46`; the normal release remains without
+  either flashable ZIP and no updater catalogue points at the test asset.
+- Complete local incident record:
+  `local-inputs/public-updater-hotfix/INCIDENT_AND_REMEDIATION.md`.
+
 # 2026-09-01 — Beta V2 Published on GitHub
 
 Status: GitHub release, source, tracker, discussion and Updater CE PR public;

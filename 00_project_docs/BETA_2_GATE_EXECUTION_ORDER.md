@@ -1,15 +1,21 @@
 # Beta V2 Gate Priority Table
 
-Date: 2026-08-31
+Date: 2026-09-01
 
-Status: **BETA V2 RELEASE APPROVED**
+Status: **RUNTIME ACCEPTED; PUBLIC INSTALLER RELEASE BLOCKED**
+
+The 2026-09-01 public-updater failures add P18 as a mandatory post-runtime
+release gate. P17 proves the runtime only through the guarded five-target
+writer. It does not approve a public firmware ZIP, Updater CE, manufacturer
+updater, or community mirror. Read
+`BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md` before any further release build.
 
 Fastboot and the simultaneous-volume chord are outside Beta V2 scope. They
 are not features or test gates and do not block progression. The supported
 installation/recovery lane remains the guarded updater and powered-off pinhole
 procedure.
 
-Original gate numbers remain stable in branch names. `P01`–`P17` define current
+Original gate numbers remain stable in branch names. `P01`–`P18` define current
 integration priority.
 
 | Priority | Gate label | Branch | Status |
@@ -31,6 +37,7 @@ integration priority.
 | P15 | Final Stock-overlay and cross-route regression | `beta2/04-rockbox-stock-overlay-suppression` | **Merged** |
 | P16 | Stock rollback and recovery | `beta2/15-stock-rollback-recovery` | **Merged** |
 | P17 | Final full-build and release evidence | `beta2/16-final-release-evidence` | **Passed and merged** |
+| P18 | Public updater and distribution-path safety | `hotfix/beta-v2-public-updater-full-install` | **Release blocked; incident contained, safe update path not built** |
 
 `Merged` records an accepted focused result whose branch work is contained in
 `main`. A final integrated regression may still remain before release.
@@ -249,7 +256,9 @@ and exact combined-candidate validation.
   process, system-image, and presentation boundaries.
 - P15 is the final combined Rockbox/Stock overlay regression after boot work.
 - P16 proves rollback/recovery on the integrated candidate, then P17 performs
-  the deterministic full build and collects final release evidence.
+  the deterministic runtime build and collects guarded-writer evidence.
+- P18 separately proves package and installer safety through every exact public
+  distribution path. P17 cannot waive or substitute for P18.
 
 ## Test-build baseline rule
 
