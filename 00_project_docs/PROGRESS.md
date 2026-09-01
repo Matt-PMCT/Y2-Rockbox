@@ -2,9 +2,42 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-01 — Beta V2 Published on GitHub
+
+Status: GitHub release, source, tracker, discussion and Updater CE PR public;
+Reddit and Ko-fi account posting awaiting an authenticated browser session
+
+- Public prerelease:
+  <https://github.com/SPYCEMAGIC/Y2-Rockbox/releases/tag/v0.2.0-beta>.
+- The clean public source snapshot is commit
+  `A2FDF49DD89BC17EE59E0009374DD775624363A4`; tag
+  `v0.2.0-beta` points to that reviewed history without exposing the private
+  development graph.
+- All 14 GitHub release assets report state `uploaded`. GitHub's
+  server-computed SHA-256 digests match every local artifact, including sparse
+  firmware `B9F0A445...7D026E`, `rom_y2.zip`
+  `22195AB5...EB2A46`, and source archive
+  `E5958749...8729BC`.
+- The exact Rockbox source commit
+  `5073CC9D380F8D01016ACE6DCEEA89E0684038C1` is public in
+  `SPYCEMAGIC/rockbox-y1` and referenced by the public parent submodule.
+- Beta V2 feedback is consolidated in issue #9. Superseded Beta V1 trackers
+  #1, #2, #4 and #5 were updated and closed. Issue #6 remains open until the
+  updater catalogue change lands; reporter retest issue #7 remains open.
+- Discussion #8 is now titled `Beta V2 is live` and contains the release
+  link, highlights, tracker and announcement image.
+- `y1-community/Innioasis-Updater#42` contains the corrected final
+  `rom_y2.zip` identity and is ready for review.
+- Reddit and Ko-fi drafts plus PNG artwork are complete under the final local
+  release directory. This runtime had neither an authenticated social tab nor
+  its required browser-control component, so those two account-backed posts
+  were not falsely recorded as published.
+- Detailed public-state record:
+  `BETA_V2_PUBLICATION_RECORD_20260901.md`.
+
 # 2026-09-01 — Beta V2 Release Gates Complete
 
-Status: physically accepted and approved for publication
+Status: physically accepted; superseded by the published-release entry above
 
 - P17 is merged into local `main`. The accepted Rockbox commit
   `5073CC9D380F8D01016ACE6DCEEA89E0684038C1` is now published in the new
@@ -15,8 +48,8 @@ Status: physically accepted and approved for publication
   packaging manifest.
 - The release-directory validator passes `12/12` with no device access.
 - Repository release gates and owner shipment approval are complete. The
-  immutable release commit/source rebuild, GitHub publication, issue and
-  discussion updates, Updater CE PR and social publication are next.
+  immutable source snapshot, GitHub prerelease, issue/discussion updates and
+  Updater CE PR were subsequently published as recorded above.
 
 # 2026-09-01 — P17 Centre Context V1 Physically Passed
 

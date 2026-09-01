@@ -2,6 +2,24 @@
 
 Newest updates go at the top of this file.
 
+## 2026-09-01 - Beta V2 GitHub Publication Complete
+
+The reviewed public source snapshot, `v0.2.0-beta` prerelease, both updater
+formats, source archive, checksums, manifest, documentation and announcement
+art are online at
+<https://github.com/SPYCEMAGIC/Y2-Rockbox/releases/tag/v0.2.0-beta>.
+Server-computed digests match the local release set.
+
+Issue #9 is the current compatibility tracker. Discussion #8 announces the
+release. Updater CE pull request
+<https://github.com/y1-community/Innioasis-Updater/pull/42> is ready for
+review with the corrected canonical `rom_y2.zip` hash.
+
+Next public actions are limited to the prepared Reddit and Ko-fi posts once an
+authenticated browser session is available, community retest intake, and
+upstream catalogue review. Beta V3 implementation must not begin by changing
+the accepted Beta V2 release assets or tag.
+
 ## 2026-09-01 - Beta V2 Final Runtime Accepted and Dual Updater Packaging
 
 P16 passed official Stock rollback, exact accepted-runtime recovery, protected
@@ -19,10 +37,9 @@ Android images at SHA-256
 That pre-fix CE hash is superseded. The corrected `rom_y2.zip` reproduced
 byte-identically twice at SHA-256
 `22195AB5EF775585D73929C05B2FED28BB497C150705A91CC484A02308EB2A46`,
-and its raw system image matches the physical ANDROID readback. Complete the
-release-directory validator, merge P17, rebuild the source archive from the
-release commit, then publish the prerelease and direct Updater CE catalogue
-update.
+and its raw system image matches the physical ANDROID readback. The
+release-directory validator, merge, source archive, public prerelease and
+direct Updater CE catalogue pull request were subsequently completed.
 
 ## 2026-08-21 - Integrity V3 Accepted as the Forward Development Baseline
 

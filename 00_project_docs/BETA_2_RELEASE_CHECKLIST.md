@@ -659,4 +659,9 @@ test builds, not Beta V2 releases.
 - [x] Project owner explicitly approves Beta V2 shipment and instructed the
   release process to continue through public posting.
 
-All four approval boxes are complete. Beta V2 is approved for publication.
+All four approval boxes are complete. Beta V2 was published as the
+`v0.2.0-beta` GitHub prerelease on 2026-09-01. All 14 uploaded asset states
+and server-computed SHA-256 digests were verified against the local release
+set. Current feedback is tracked in GitHub issue #9; the direct Updater CE
+catalogue change is ready for review in
+`y1-community/Innioasis-Updater#42`.
