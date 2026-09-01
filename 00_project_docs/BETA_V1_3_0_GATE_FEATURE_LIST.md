@@ -36,8 +36,10 @@ complete.
   after Beta V2. It carries no compatibility promise and is not a Beta V3
   release blocker.
 - Output-volume-range calibration is not planned as a Beta V3 gate.
-- Updater CE packaging remains tracked in GitHub issue #6 and is not tied to
-  the Beta V3 release gate.
+- Updater CE packaging was implemented during Beta V2 release preparation as a
+  deterministic `rom_y2.zip` alongside the previous-release package type.
+  Catalogue follow-up remains in GitHub issue #6 and does not become a Beta V3
+  feature gate.
 - Power-button hold/lock and wheel-unlock work is cancelled.
 - Wi-Fi work is parked indefinitely. Retain the research, but do not schedule
   implementation until community demand justifies it.

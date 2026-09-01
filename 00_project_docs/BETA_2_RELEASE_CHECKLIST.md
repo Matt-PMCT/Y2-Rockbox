@@ -475,8 +475,7 @@ test builds, not Beta V2 releases.
    - P17 must repeat the same immutable preservation proof around the final
      Beta V2 installation.
 
-10. [ ] **Centre-button screen wake — branch passed and merged; final integrated
-    regression open**
+10. [x] **Centre-button screen wake — final integrated pass**
     - Active work record: `BETA_2_10_CENTRE_BUTTON_WAKE.md`.
     - Wake must be responsive, return to the previous screen, cause no
       select-through, and never interrupt playing audio.
@@ -487,8 +486,9 @@ test builds, not Beta V2 releases.
       runtime delta. Its dedicated deterministic source contract passes
       `12/12`; the project owner accepted the evidence-only branch and it is
       merged into local `main`.
-    - The checkbox remains open until the behavior passes on the exact
-      final integrated candidate.
+    - Final P17 regression passed on the exact integrated candidate: audio
+      continued through Power sleep and a single short Centre press returned
+      directly to Now Playing without select-through.
 
 11. [ ] **Back/Menu navigation from Now Playing — branch passed and merged;
     final integrated regression open**
@@ -501,6 +501,13 @@ test builds, not Beta V2 releases.
       including Bookmarks. Its expanded deterministic contract passes `12/12`;
       physical regression remains open on the next integrated P11 candidate
       and the exact final candidate.
+    - Final P17 physical testing passed short Back/Menu and long Back/Menu but
+      failed long Centre: no context menu opened. The source-integrated keymap
+      was correct, but Android emitted the repeat without the prerequisite
+      Centre down. The focused repair now emits down/repeat/release around the
+      one-second hold while preserving short Centre and wake-only suppression;
+      its updated navigation contract passes `13/13` and Centre-wake regression
+      passes `12/12` offline. A newly hashed physical candidate is required.
 
 12. [x] **Volume-button long-press track skipping**
     - The option must remain under Playback Settings.
@@ -568,14 +575,25 @@ test builds, not Beta V2 releases.
     - Pass all offline validators, guarded-writer checks, full physical
       regression, safety/recovery checks, and final documentation review.
     - Record immutable hashes and physical results before approving Beta V2.
+    - P17 initially reconstructed the physically accepted candidate twice at
+      SHA-256
+      `D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5`,
+      but the final long-Centre physical failure supersedes it for release.
+    - The former Updater CE `rom_y2.zip` rebuilt byte-identically at
+      SHA-256
+      `C75168837BC64BA13BCE18C5D985B94411966AE583E57D41CC02977783B3AA90`;
+      it is also superseded. New deterministic hashes and physical acceptance
+      are required before the release gate can pass.
 
 ## Outside the Beta V2 and Beta V3 release gates
 
 - Power-button Rockbox hold/lock and full-wheel unlock work is cancelled.
 - Wi-Fi research is retained but implementation is parked indefinitely until
   community demand justifies it.
-- Updater CE packaging is tracked independently in GitHub issue #6 and is not
-  tied to the Beta V3 gate.
+- Updater CE packaging is implemented for this release as a deterministic
+  canonical `rom_y2.zip` alongside the previous-release Innioasis package
+  type. Direct catalogue follow-up remains tracked in GitHub issue #6 and is
+  not a Beta V3 gate.
 - Boot presentation and startup duration remain owned by Beta V2 P14; do not
   duplicate that work in Beta V3.
 - The separately observed power-down-animation glitch is accepted for Beta V2

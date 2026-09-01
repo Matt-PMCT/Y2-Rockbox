@@ -4,8 +4,8 @@ Date: 2026-09-01
 
 Tag: `v0.2.0-beta`
 
-Status: **release candidate; final P17 input regression and owner approval
-remain before publication**
+Status: **release candidate; final P17 Now Playing navigation and owner
+approval remain before publication**
 
 ## Release identity
 

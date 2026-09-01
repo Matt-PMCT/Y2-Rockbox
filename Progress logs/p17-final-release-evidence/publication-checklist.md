@@ -32,11 +32,12 @@ Date: 2026-09-01
 
 ## Updater CE catalogue
 
-- [ ] Fork `y1-community/Innioasis-Updater` if required.
-- [ ] Change only the Y2 Rockbox manifest entry from the mirror repository to
+- [x] Fork `y1-community/Innioasis-Updater` if required.
+- [x] Change only the Y2 Rockbox manifest entry from the mirror repository to
   `SPYCEMAGIC/Y2-Rockbox`.
-- [ ] Validate the XML and submit an upstream pull request linking issue #6 and
-  the exact `rom_y2.zip` release asset.
+- [x] Validate the XML and submit draft upstream pull request #42 linking issue
+  #6 and the exact `rom_y2.zip` identity. Mark it ready after publication:
+  <https://github.com/y1-community/Innioasis-Updater/pull/42>.
 
 ## Discussions and social
 

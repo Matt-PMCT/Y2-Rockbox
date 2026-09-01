@@ -2,9 +2,33 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-01 — P17 Long-Centre Physical Failure Isolated and Repaired in Source
+
+Status: prior exact final candidate superseded; corrected candidate build required
+
+- The exact P15/P16 runtime failed the remaining P17 input gate: holding Centre
+  from Now Playing did not open the standard context menu. Short Centre,
+  Centre wake, short Back/Menu and long Back/Menu had already passed.
+- The feature was intended for Beta V2 and entered the parent repository on
+  2026-08-22 at `6168F11`, backed by Rockbox commit `1DC8D4B`. The WPS keymap
+  was present in the installed source lineage, but its Android transport had
+  never received physical acceptance.
+- Root cause: the framebuffer withheld the initial Centre down for wake-only
+  safety, then emitted only `BUTTON_DPAD_CENTER|BUTTON_REPEAT`. Rockbox's WPS
+  context mapping requires the immediately preceding plain Centre down, so the
+  repeat could not match.
+- The focused repair preserves the accepted short-Centre and orphan-wake paths,
+  emits a deterministic down/repeat pair at the one-second timer, consumes
+  Android's device-dependent Centre repeats, and emits the matching release.
+  Now Playing navigation passes `13/13`; Centre-wake source regression passes
+  `12/12`. No device was accessed.
+- Because this is a runtime source change, the earlier P17 package and both
+  release-format hashes are superseded for shipment. A fresh deterministic APK,
+  system image and five-target package must be built and physically tested.
+
 # 2026-09-01 — P17 Exact Final Candidate Reproduced and Validated
 
-Status: exact final candidate proven; final integrated input regression in progress
+Status: superseded by the P17 long-Centre runtime repair
 
 - Reconstructed the exact physically accepted P15/P16 runtime twice from its
   locked predecessor and deterministic guard delta. Both builds were
@@ -20,8 +44,11 @@ Status: exact final candidate proven; final integrated input regression in progr
   retained settings, SD playback, database/media behavior and route state all
   passed after installation.
 - A final no-button cold boot again reached clean Rockbox root in 28 seconds
-  with no artifacts. The remaining P17 physical work is the focused final
-  Centre-wake and Now Playing Back/Menu navigation regression.
+  with no artifacts. Final Centre wake passed with uninterrupted audio, direct
+  return to Now Playing and no select-through. Short Back/Menu returned
+  directly to the Rockbox root and long Back/Menu returned to the previous
+  Database context. The remaining P17 physical work is the long-Centre Now
+  Playing context-menu regression.
 - Evidence: `Progress logs/p17-final-release-evidence/evidence-summary.md`.
 
 # 2026-09-01 — P16 V2 Stock Rollback and Recovery Physically Passed

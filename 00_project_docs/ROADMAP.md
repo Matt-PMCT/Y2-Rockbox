@@ -2,6 +2,23 @@
 
 Newest updates go at the top of this file.
 
+## 2026-09-01 - Beta V2 Final Release and Dual Updater Packaging
+
+P16 passed official Stock rollback, exact accepted-runtime recovery, protected
+range preservation and the complete Rockbox/Stock/USB/Boot Settings regression.
+P17 reconstructed the exact accepted runtime twice at SHA-256
+`D6C9319550B681DB007CA0BD86F0AE4FA998B8B54E57DB0D66796DEB87983BA5`
+and passes its final offline gate `8/8`.
+
+The release now has two deterministic install formats: the previous-release
+Innioasis sparse-image package and a canonical Updater CE `rom_y2.zip` with raw
+Android images at SHA-256
+`C75168837BC64BA13BCE18C5D985B94411966AE583E57D41CC02977783B3AA90`.
+The complete assembled-release smoke test passes `12/12`. Finish the focused
+Centre-wake and Now Playing input regression, record owner approval, merge P17,
+rebuild the source archive from the release commit, then publish the prerelease
+and direct Updater CE catalogue update.
+
 ## 2026-08-21 - Integrity V3 Accepted as the Forward Development Baseline
 
 Integrity V3 passed the focused physical route, clock, USB-return, feedback,

@@ -132,15 +132,28 @@ copy of music or settings.
 
 ## Flashing
 
-Beta V1 is the exact complete 12-partition V88 package under the public
-filename `Y2-Rockbox-Beta-v0.1.0-V88-InnioasisUpdater.zip`. The outer rename
-does not alter its bytes or validated SHA-256. Do not convert it into a
-selective update and do not use the rejected three-partition package.
+Beta V2 provides two installable ZIPs containing the same accepted runtime:
+
+- `Y2-Rockbox-Beta-v0.2.0-InnioasisUpdater.zip` retains the same sparse-image
+  package type as Beta V1.
+- `rom_y2.zip` is the canonical Updater CE package, with the Android images
+  converted to raw form for the cross-platform path.
+
+Use only one route and verify its published SHA-256. Full instructions are in
+[Y2_ROCKBOX_BETA_V2_INSTALL_GUIDE.md](00_project_docs/Y2_ROCKBOX_BETA_V2_INSTALL_GUIDE.md).
 
 Flashing is a real device write. Back up first, verify the exact SHA-256 above,
-and follow the illustrated beta guide without improvising retries.
+and follow the release guide without improvising retries.
 
-## Beta V1 release assets
+## Beta V2 release assets
+
+The release folder contains both firmware formats, `README-FIRST.txt`, the
+Markdown install guide, the complete corresponding source archive, a sanitized
+Updater CE packaging manifest, SHA-256 checksums, the legacy Windows updater,
+and license/notice files. Updater CE itself remains available from its upstream
+project and is not copied into this repository's source history.
+
+## Historical Beta V1 release assets
 
 The assembled beta folder is self-contained for installation. Users do not
 need a separate scatter file, Download Agent, partition image or USB driver

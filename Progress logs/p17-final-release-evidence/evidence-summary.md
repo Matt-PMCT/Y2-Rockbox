@@ -2,8 +2,8 @@
 
 Date: 2026-09-01
 
-Result: **exact final candidate reproduced and validated; focused final input
-regression in progress**
+Result: **long-Centre physical failure; prior exact candidate superseded and
+focused runtime repair in progress**
 
 ## Exact final candidate
 
@@ -17,9 +17,10 @@ regression in progress**
   the accepted deterministic guard delta. Both outputs were byte-identical to
   each other and to the physically accepted package.
 
-The release-facing filename is an outer rename only. The package bytes remain
-exactly those physically accepted, so the immutable hash and all physical
-evidence stay valid.
+The release-facing filename was an outer rename only, but this candidate is no
+longer releasable: the final long-Centre regression failed and requires an APK
+runtime change. Its earlier physical evidence remains valid historical evidence
+for unchanged behavior, not acceptance of the corrected release candidate.
 
 ## Offline validation
 
@@ -59,13 +60,21 @@ Settings cold boots, and saved Stock/Rockbox dispatch. A final P17 no-button
 cold boot again reached clean responsive Rockbox root in 28 seconds with no
 artifacts.
 
-Focused final checks still to record:
+Long Centre from Now Playing failed: no context menu opened. Source diagnosis
+found that the Android framebuffer emitted Centre repeat without the plain
+Centre-down event required by the WPS mapping. The focused repair emits a
+complete down/repeat/release sequence at the one-second hold while preserving
+the accepted short-Centre and wake-only paths. Offline Now Playing navigation
+passes `13/13`; Centre-wake source regression passes `12/12`. A newly hashed
+package and physical retest remain required.
 
-- Centre wake during playback, with uninterrupted audio and no select-through;
-- short Back/Menu from Now Playing to Rockbox root;
-- long Back/Menu from Now Playing to the previous browsing context; and
-- long Centre from Now Playing to the standard context menu including
-  Bookmarks, while short Centre remains play/pause.
+Final Centre-wake regression passed: audio continued through Power sleep and a
+single short Centre press returned directly to Now Playing without activating
+the highlighted control.
+
+Final Back/Menu navigation passed: a short press from Now Playing returned
+directly to the Rockbox root, and a long press returned to the previous
+Database browsing context.
 
 The known imperfect power-down animation remains explicitly deferred to Beta
 V3. FM, branded PictureFlow missing-art artwork and adjacent-cover preload

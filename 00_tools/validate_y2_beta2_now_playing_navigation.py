@@ -235,7 +235,7 @@ def main() -> None:
     )
 
     check(
-        "android_centre_translation_and_repeat",
+        "android_centre_translation_and_complete_hold",
         re.search(
             r"case\s+KEYCODE_ENTER\s*:\s*return\s+BUTTON_DPAD_CENTER\s*;",
             android_buttons,
@@ -243,8 +243,34 @@ def main() -> None:
         is not None
         and "CENTER_KEYCODE = KeyEvent.KEYCODE_ENTER" in framebuffer
         and "LONG_PRESS_DURATION_MS = 1000" in framebuffer
-        and "buttonHandlerRepeat(CENTER_KEYCODE);" in framebuffer,
-        "Y2 Centre keycode 66 emits one Rockbox repeat after the one-second hold",
+        and re.search(
+            r"centerLongPressRunnable\s*=.*?"
+            r"buttonHandler\(CENTER_KEYCODE,\s*true\);\s*"
+            r"buttonHandlerRepeat\(CENTER_KEYCODE\);",
+            framebuffer,
+            re.DOTALL,
+        )
+        is not None
+        and re.search(
+            r"if\s*\(centerLongPressDetected\).*?"
+            r"buttonHandler\(keyCode,\s*false\)",
+            framebuffer,
+            re.DOTALL,
+        )
+        is not None,
+        "Y2 Centre keycode 66 emits down/repeat/release around the one-second hold",
+    )
+
+    check(
+        "android_centre_repeat_is_timer_owned",
+        re.search(
+            r"else\s+if\s*\(keyCode\s*==\s*CENTER_KEYCODE\)\s*\{.*?"
+            r"return\s+true\s*;",
+            framebuffer,
+            re.DOTALL,
+        )
+        is not None,
+        "Android repeat cadence is consumed so the timer emits one deterministic hold",
     )
 
     check(
