@@ -41,6 +41,10 @@ case "$P14_VARIANT" in
         BUILD_ID="beta2-p17-centre-context-v1"
         VERSION_CODE="127"
         ;;
+    v25fm)
+        BUILD_ID="beta-v2.5-fm-stock-3.2.0-v1"
+        VERSION_CODE="128"
+        ;;
     *) echo "Unsupported P14 Android variant: $P14_VARIANT" >&2; exit 2 ;;
 esac
 OUT="$ROOT/build-intermediates/rockbox-android-y2-$BUILD_ID"
@@ -65,7 +69,8 @@ case "$OUT" in
     "$ROOT/build-intermediates/rockbox-android-y2-beta2-p14-boot-presentation-v6"|\
     "$ROOT/build-intermediates/rockbox-android-y2-beta2-p14-boot-presentation-v7"|\
     "$ROOT/build-intermediates/rockbox-android-y2-beta2-p14-boot-presentation-v8"|\
-    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p17-centre-context-v1") ;;
+    "$ROOT/build-intermediates/rockbox-android-y2-beta2-p17-centre-context-v1"|\
+    "$ROOT/build-intermediates/rockbox-android-y2-beta-v2.5-fm-stock-3.2.0-v1") ;;
     *) echo "Refusing unsafe P14 Android output path: $OUT" >&2; exit 2 ;;
 esac
 rm -rf "$OUT"

@@ -4,8 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 IMAGE="${Y2_DOCKER_IMAGE:-y2-legacy-android:20260804}"
 ENTRYPOINT="$ROOT/00_tools/docker/y2-legacy-android/container-entrypoint.sh"
-P12_ANDROID="$ROOT/../P05-volume-long-press-skip/build-intermediates/rockbox-android-y2-beta2-p12-volume-longpress-v5"
-LOCKED_INPUTS="$ROOT/../integration-main/local-inputs"
+P12_ANDROID="${Y2_ACCEPTED_P12_DIR:-$ROOT/build-intermediates/accepted-p12-resource}"
+LOCKED_INPUTS="${Y2_LOCKED_INPUTS:-$ROOT/../../y2-rbox/local-inputs}"
 
 docker image inspect "$IMAGE" >/dev/null 2>&1 || {
     echo "Missing Docker image $IMAGE" >&2

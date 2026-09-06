@@ -1,0 +1,48 @@
+{
+  "members": [
+    {
+      "name": "MT6582_Android_scatter.txt",
+      "sha256": "dc2f0769ed4697fe16846fab092a2d7fd91f6ea117957c9ec4b8ef5eca83e658",
+      "size": 7673
+    },
+    {
+      "name": "lk.bin",
+      "sha256": "bb1a93b4c1f02eab09ebad1314a8fdc25d94d3ca99771fc14e21cb18a289964a",
+      "size": 242440
+    },
+    {
+      "name": "boot.img",
+      "sha256": "dee8298a13a86b135dfafbbe0e404b42bb564a23b353db30887973cd850540d5",
+      "size": 5806080
+    },
+    {
+      "name": "recovery.img",
+      "sha256": "ada0a513ba096cceb3e507137e088b80dc23c449a701dae742376dd2192e192e",
+      "size": 5797888
+    },
+    {
+      "name": "logo.bin",
+      "sha256": "028d12afefef0a9b3b24879bbc95a6dfb179e55955625474d9528fd5263b105d",
+      "size": 102593
+    },
+    {
+      "name": "system.img",
+      "sha256": "d24433a471222d164892bc20b528a2cc6f5e83a58330a0c263876035567f7c63",
+      "size": 521759076
+    },
+    {
+      "name": "UPDATE-MANIFEST.json",
+      "sha256": "5d436406d8fb3f4e04b93a3bfda3c8aad071b769d76645d20c2d70fd622d18c8",
+      "size": 9243
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "sha256": "4ba4e5e34b4ef23e5b54238997dd92182d17e7c482e598a3cf183a9d63b4c1f9",
+      "size": 472
+    }
+  ],
+  "output": {
+    "member_count": 8,
+    "sha256": "96a00e71de75048f3781e1ca3561d93ee63f70f1c268cad9a9dabcdccaa2b4b4"
+  }
+}
