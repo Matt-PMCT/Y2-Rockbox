@@ -61,6 +61,7 @@ BETA_V2_RAW_SHA256 = (
     "805ED8A23E1DF13867C5EE789117CA90C6680779D20DD8884AD413DDD98FB00C"
 )
 BUILD_ID = "beta-v2.5-fm-stock-3.2.0-v1"
+VERSION_CODE = 128
 APK = (
     ROOT / f"build-intermediates/rockbox-android-y2-{BUILD_ID}/"
     f"rockbox-y2-{BUILD_ID}.apk"
@@ -245,12 +246,92 @@ def patch_system_broker(source: bytes) -> bytes:
     "$CONTENT" delete --uri "$FM_REQUEST_URI" >/dev/null 2>&1
 }
 
-kill_stock_processes() {
-    ps 2>/dev/null | while read USER PID PPID VSIZE RSS WCHAN PC STATE NAME REST; do
-        case "$NAME" in
-            "$FM_PACKAGE"|"$FM_PACKAGE":*) kill -9 "$PID" 2>/dev/null ;;
+stock_process_pids() {
+    [ -x /system/bin/ps ] || return 2
+    FM_PS_OUTPUT=$(/system/bin/ps 2>&1)
+    [ "$?" -eq 0 ] || return 2
+    FM_PS_HEADER=${FM_PS_OUTPUT%%
+*}
+    set -- $FM_PS_HEADER
+    if [ "$#" -eq 8 ] && [ "$1" = USER ] && [ "$2" = PID ] \
+            && [ "$3" = PPID ] && [ "$4" = VSIZE ] && [ "$5" = RSS ] \
+            && [ "$6" = WCHAN ] && [ "$7" = PC ] && [ "$8" = NAME ]; then
+        FM_PS_COLUMNS=8
+    elif [ "$#" -eq 9 ] && [ "$1" = USER ] && [ "$2" = PID ] \
+            && [ "$3" = PPID ] && [ "$4" = VSIZE ] && [ "$5" = RSS ] \
+            && [ "$6" = WCHAN ] && [ "$7" = PC ] && [ "$8" = S ] \
+            && [ "$9" = NAME ]; then
+        FM_PS_COLUMNS=9
+    else
+        return 2
+    fi
+    echo "$FM_PS_OUTPUT" | {
+      FM_PS_FIRST=1
+      while IFS= read -r FM_PS_LINE; do
+        if [ "$FM_PS_FIRST" -eq 1 ]; then FM_PS_FIRST=0; continue; fi
+        set -- $FM_PS_LINE
+        [ "$#" -eq "$FM_PS_COLUMNS" ] || exit 2
+        FM_PS_PID="$2"
+        FM_PS_NAME=""
+        for FM_PS_FIELD in "$@"; do FM_PS_NAME="$FM_PS_FIELD"; done
+        case "$FM_PS_PID" in ""|*[!0-9]*) exit 2 ;; esac
+        case "$3" in ""|*[!0-9]*) exit 2 ;; esac
+        case "$4" in ""|*[!0-9]*) exit 2 ;; esac
+        case "$5" in ""|*[!0-9]*) exit 2 ;; esac
+        case "$FM_PS_NAME" in
+            "$FM_PACKAGE"|"$FM_PACKAGE":*)
+                [ "$FM_PS_PID" -gt 1 ] 2>/dev/null || exit 2
+                echo "$FM_PS_PID"
+                ;;
         esac
+      done
+    }
+}
+
+kill_stock_processes() {
+    FM_STOCK_PIDS=$(stock_process_pids)
+    [ "$?" -eq 0 ] || return 2
+    for FM_STOCK_PID in $FM_STOCK_PIDS; do
+        kill -9 "$FM_STOCK_PID" 2>/dev/null || return 2
     done
+    return 0
+}
+
+stock_process_running() {
+    FM_STOCK_PIDS=$(stock_process_pids)
+    [ "$?" -eq 0 ] || return 2
+    [ -n "$FM_STOCK_PIDS" ] && return 0
+    return 1
+}
+
+fm_antenna_connected() {
+    [ -r /sys/class/switch/h2w/state ] || return 1
+    FM_ANTENNA_STATE=$(cat /sys/class/switch/h2w/state 2>/dev/null)
+    case "$FM_ANTENNA_STATE" in 1|2) return 0 ;; *) return 1 ;; esac
+}
+
+fm_request_fresh() {
+    FM_UPTIME=$(cat /proc/uptime 2>/dev/null)
+    FM_UPTIME_SECONDS=${FM_UPTIME%%.*}
+    case "$FM_UPTIME_SECONDS" in ""|*[!0-9]*) return 1 ;; esac
+    FM_NOW_UPPER_MS=$(((FM_UPTIME_SECONDS + 1) * 1000 - 1))
+    FM_REQUEST_AGE_UPPER_MS=$((FM_NOW_UPPER_MS - FM_REQUEST_ID))
+    [ "$FM_REQUEST_AGE_UPPER_MS" -ge 0 ] \
+        && [ "$FM_REQUEST_AGE_UPPER_MS" -le 10000 ]
+}
+
+write_fm_session() {
+    FM_SESSION_STATE="$1"
+    umask 077
+    {
+        echo "version=1"
+        echo "boot_id=$EXPECTED_BOOT_ID"
+        echo "request_id=$FM_REQUEST_ID"
+        echo "state=$FM_SESSION_STATE"
+        echo "component=$FM_ACTIVITY"
+    } > "$FM_SESSION_FILE.tmp" || return 1
+    mv "$FM_SESSION_FILE.tmp" "$FM_SESSION_FILE" || return 1
+    chmod 0600 "$FM_SESSION_FILE"
 }
 
 process_fm_request() {
@@ -277,33 +358,114 @@ process_fm_request() {
     FM_SESSION_FILE="${LOG%/*}/fm-session-$EXPECTED_BOOT_ID.txt"
     case "$FM_OPERATION" in
         launch)
-            umask 077
-            echo "version=1 boot_id=$EXPECTED_BOOT_ID request_id=$FM_REQUEST_ID component=$FM_ACTIVITY" > "$FM_SESSION_FILE" || return 1
-            chmod 0600 "$FM_SESSION_FILE"
+            if [ -f "$FM_SESSION_FILE" ]; then
+                FM_SESSION_BOOT=$(read_kv "$FM_SESSION_FILE" boot_id)
+                FM_SESSION_REQUEST=$(read_kv "$FM_SESSION_FILE" request_id)
+                FM_SESSION_STATE=$(read_kv "$FM_SESSION_FILE" state)
+                if [ "$FM_SESSION_BOOT" = "$EXPECTED_BOOT_ID" ] \
+                        && [ "$FM_SESSION_REQUEST" = "$FM_REQUEST_ID" ]; then
+                    if [ "$FM_SESSION_STATE" = cleaned ]; then
+                        write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-launch-cleaned
+                        return $?
+                    fi
+                    if [ "$FM_SESSION_STATE" = launch-intent ]; then
+                        kill_stock_processes
+                        FM_KILL_STATUS=$?
+                        sleep 1
+                        stock_process_running
+                        FM_PROCESS_STATUS=$?
+                        if [ "$FM_KILL_STATUS" -eq 0 ] \
+                                && [ "$FM_PROCESS_STATUS" -eq 1 ]; then
+                            write_fm_session cleaned || return 1
+                            write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-launch-cleaned
+                            return $?
+                        fi
+                        write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-process-state-unknown
+                        return 1
+                    fi
+                    if [ "$FM_SESSION_STATE" != launched ]; then
+                        write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-process-state-unknown
+                        return 1
+                    fi
+                    stock_process_running
+                    FM_PROCESS_STATUS=$?
+                    if [ "$FM_PROCESS_STATUS" -eq 0 ]; then
+                        write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" ok
+                        return $?
+                    fi
+                    if [ "$FM_PROCESS_STATUS" -eq 1 ]; then
+                        write_fm_session cleaned || return 1
+                        write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-launch-cleaned
+                        return $?
+                    fi
+                    write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-process-state-unknown
+                    return 1
+                fi
+                if [ "$FM_SESSION_STATE" = cleaned ]; then
+                    rm -f "$FM_SESSION_FILE"
+                else
+                    write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-session-active || consume_fm_request
+                    return 1
+                fi
+            fi
+            if ! fm_request_fresh; then
+                write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-invalid-request || consume_fm_request
+                return 1
+            fi
+            if ! fm_antenna_connected; then
+                write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-no-antenna || consume_fm_request
+                log_event "fm_broker=launch-rejected request_id=$FM_REQUEST_ID reason=no-wired-antenna state=$FM_ANTENNA_STATE"
+                return 1
+            fi
+            if ! write_fm_session launch-intent; then
+                write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-launch-cleaned || consume_fm_request
+                return 1
+            fi
             FM_OUTPUT=$(am start -f 0x34000000 -n "$FM_ACTIVITY" 2>&1)
             FM_EXIT=$?
             case "$FM_OUTPUT" in *"Error:"*|*"Exception"*|*"Permission Denial"*) FM_OK=0 ;; *) [ "$FM_EXIT" -eq 0 ] && FM_OK=1 || FM_OK=0 ;; esac
+            if [ "$FM_OK" -eq 1 ]; then
+                write_fm_session launched || FM_OK=0
+            fi
             if [ "$FM_OK" -eq 1 ] && write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" ok; then
                 log_event "fm_broker=launched request_id=$FM_REQUEST_ID output=$FM_OUTPUT"
                 return 0
             fi
-            rm -f "$FM_SESSION_FILE"
-            write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-launch-failed || consume_fm_request
+            kill_stock_processes
+            FM_KILL_STATUS=$?
+            sleep 1
+            stock_process_running
+            FM_PROCESS_STATUS=$?
+            if [ "$FM_KILL_STATUS" -eq 0 ] && [ "$FM_PROCESS_STATUS" -eq 1 ]; then
+                write_fm_session cleaned || return 1
+                write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-launch-cleaned || consume_fm_request
+            else
+                write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-process-state-unknown || consume_fm_request
+            fi
             log_event "fm_broker=launch-failed request_id=$FM_REQUEST_ID exit=$FM_EXIT output=$FM_OUTPUT"
             return 1
             ;;
         stop)
-            FM_OUTPUT=$(am broadcast --user 0 -a "$FM_STOP_ACTION" 2>&1)
+            if ! fm_request_fresh; then
+                write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-invalid-request || consume_fm_request
+                return 1
+            fi
+            FM_OUTPUT=$(am broadcast --user 0 -a "$FM_STOP_ACTION" -p "$FM_PACKAGE" 2>&1)
             FM_EXIT=$?
-            case "$FM_OUTPUT" in *"Error:"*|*"Exception"*|*"Broadcasting: null"*) FM_OK=0 ;; *) [ "$FM_EXIT" -eq 0 ] && FM_OK=1 || FM_OK=0 ;; esac
-            rm -f "$FM_SESSION_FILE"
+            sleep 1
+            kill_stock_processes
+            FM_KILL_STATUS=$?
+            sleep 1
+            stock_process_running
+            FM_PROCESS_STATUS=$?
+            [ "$FM_KILL_STATUS" -eq 0 ] && [ "$FM_PROCESS_STATUS" -eq 1 ] && FM_OK=1 || FM_OK=0
             if [ "$FM_OK" -eq 1 ] && write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" ok; then
-                log_event "fm_broker=stopped request_id=$FM_REQUEST_ID output=$FM_OUTPUT"
+                rm -f "$FM_SESSION_FILE"
+                log_event "fm_broker=stopped request_id=$FM_REQUEST_ID broadcast_exit=$FM_EXIT output=$FM_OUTPUT"
                 return 0
             fi
-            kill_stock_processes
             write_response "$FM_RESPONSE_URI" "$FM_REQUEST_ID" error-stop-fallback || consume_fm_request
-            log_event "fm_broker=stop-fallback request_id=$FM_REQUEST_ID exit=$FM_EXIT output=$FM_OUTPUT"
+            log_event "fm_broker=stop-failed request_id=$FM_REQUEST_ID broadcast_exit=$FM_EXIT kill_status=$FM_KILL_STATUS process_status=$FM_PROCESS_STATUS output=$FM_OUTPUT"
             return 1
             ;;
     esac
@@ -313,16 +475,11 @@ process_fm_request() {
     if text.count(before_boot) != 1:
         raise RuntimeError("system broker boot-ID anchor drifted")
     text = text.replace(before_boot, fm_functions + before_boot, 1)
-    ready = '        query_mailbox "$USB_CLEANUP_REQUEST_URI" usb-cleanup || exit 4\n'
-    if text.count(ready) != 1:
-        raise RuntimeError("system broker ready anchor drifted")
-    text = text.replace(ready, ready +
-                        '        query_mailbox "$FM_REQUEST_URI" fm || exit 4\n', 1)
     poll = '    poll)\n        process_usb_cleanup_request\n'
     if text.count(poll) != 1:
         raise RuntimeError("system broker poll anchor drifted")
-    text = text.replace(poll, '    poll)\n        process_fm_request\n'
-                        '        process_usb_cleanup_request\n', 1)
+    text = text.replace(poll, '    poll)\n        process_usb_cleanup_request\n'
+                        '        process_fm_request\n', 1)
     forbidden = ("switchAntenna", "FM_ANA", "STREAM_FM", "mmkv",
                  "Y2FMAudioBridge", "input grab")
     if any(token in text for token in forbidden):
@@ -516,7 +673,7 @@ def main() -> None:
             "rockbox_candidate_commit": subprocess.run(
                 ["git", "-C", str(SUBMODULE), "rev-parse", "HEAD"], check=True,
                 capture_output=True, text=True).stdout.strip(),
-            "version_code": 128,
+            "version_code": VERSION_CODE,
         },
         "source": {
             "accepted_beta_v2_update_only_sha256": BETA_V2_SHA256.lower(),

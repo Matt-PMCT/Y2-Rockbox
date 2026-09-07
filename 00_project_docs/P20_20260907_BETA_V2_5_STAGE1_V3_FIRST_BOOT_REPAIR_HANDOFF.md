@@ -2,13 +2,29 @@
 
 Date: 2026-09-07 (Australia/Sydney)
 
-Status: **MAC OFFLINE PASS; WINDOWS R2 PASS FOR MAC PHYSICAL TEST**
+Status: **PHYSICAL PASS — STAGE 1 CLOSED**
 
 Publication: **BLOCKED**
 
-FM integration: **BLOCKED until Stage 1 passes physically**
+FM integration: **AUTHORIZED OFFLINE; physical qualification remains separate**
 
-## Outcome so far
+## Final outcome
+
+Stage 1 V3 R2 passed the guarded five-target write and complete readback, then
+passed two clean cold boots to Rockbox in 28 seconds without upper artifacts.
+Screen timeout, Centre wake, Power sleep/wake, playback, navigation, seeking,
+volume long-hold, Centre context menu, USB storage on/off and return, Stock
+routing and return to Rockbox all passed. SD evidence was recovered and the
+independent Windows evidence review reported:
+
+`PASS — STAGE 1 CLOSED; FM STAGE 2 MAY PROCEED OFFLINE`
+
+Windows report:
+
+`build-intermediates/beta-v2.5-stock-3.2.0-baseline-v3/physical-pass-20260907-sd-evidence/WINDOWS_V3_R2_PHYSICAL_RESULT_REVIEW.md`
+
+The Y2 was left normally powered off and unplugged. The SD card was removed,
+copied on Mac and safely unmounted.
 
 Stage 1 V2 proved that accepted Beta V2 can run on the official Stock 3.2.0
 filesystem. Its guarded write and complete readback passed for all five target
@@ -218,11 +234,12 @@ Do not test or add Rockbox FM until this entire Stage 1 baseline is accepted.
 
 ## Current physical state
 
-Last observed: Stage 1 V2 running at Rockbox root, SD inserted, Y2 unplugged.
-Confirm a normal power-off before starting V3. No firmware operation is active.
+Last observed: Stage 1 V3 R2 passed and the Y2 was shut down normally. It is
+powered off and unplugged. The SD card is physically in the Mac but safely
+unmounted. No firmware operation is active.
 
 ## Release boundary
 
-V3 is local test material only. Do not upload, rename as a release, catalogue,
-announce, or publish it. A Stage 1 pass only authorizes resuming isolated FM
-Stage 2 development.
+V3 remains local qualification material. Do not upload, rename as a release,
+catalogue, announce, or publish it. Its pass authorized isolated FM Stage 2
+development only.

@@ -1,0 +1,296 @@
+{
+  "build_identity": {
+    "build_id": "beta-v2.5-fm-stock-3.2.0-v4",
+    "rockbox_candidate_commit": "f8e08c7fcc2023057acaa8d25037ba97696b9a6c",
+    "rockbox_parent_commit": "5073cc9d380f8d01016ace6dceea89e0684038c1",
+    "version_code": 131
+  },
+  "development_contract": {
+    "boot": {
+      "beta_v2_ramdisk_delta": [
+        "default.prop",
+        "factory_init.project.rc",
+        "factory_init.rc",
+        "init.rc",
+        "sbin/adbd",
+        "sbin/y2v36route.sh",
+        "sbin/y2v39usbguard.sh",
+        "sbin/y2v40routeguard.sh",
+        "sbin/y2v54earlydiag.sh"
+      ],
+      "fm_kernel_sha256": "8F250F5CE97FFD2D2A59455C0FB9ECEFF7E32B0E1BA34DE84AE0D551A9F9E48E",
+      "fm_only_ramdisk_entries_preserved": [
+        "init.project.rc"
+      ],
+      "output_kernel_sha256": "8F250F5CE97FFD2D2A59455C0FB9ECEFF7E32B0E1BA34DE84AE0D551A9F9E48E",
+      "stage1_v3_presentation_guard": {
+        "after_guard_sha256": "bf512399d2c2b29915963a2992c6e45327b2f34238cf8605637c16b0c1acca15",
+        "after_sha256": "77af8734a510b5f49c562e4b19740c37a58ff85815401d359639dccd8ff815ba",
+        "before_guard_sha256": "cb8b01169cf86f8ced7b99ffbcf72e3917c56b56140a8d60c4c1a39bb36f7d3d",
+        "before_sha256": "dee8298a13a86b135dfafbbe0e404b42bb564a23b353db30887973cd850540d5",
+        "changed_ramdisk_payloads": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel_unchanged": true
+      }
+    },
+    "only_feature_gate": "FM radio through signed Stock 3.2.0 frontend",
+    "preserved_targets": [
+      "PRELOADER",
+      "MBR",
+      "EBR1",
+      "SEC_RO",
+      "EBR2",
+      "CACHE",
+      "USRDATA"
+    ],
+    "recovery": {
+      "beta_v2_ramdisk_delta": [
+        "default.prop",
+        "etc",
+        "etc/recovery.fstab",
+        "factory_init.rc",
+        "init.aee.customer.rc",
+        "init.charging.rc",
+        "init.environ.rc",
+        "init.modem.rc",
+        "init.no_ssd.rc",
+        "init.project.rc",
+        "init.protect.rc",
+        "init.rc",
+        "init.trace.rc",
+        "init.usb.rc",
+        "init.xlog.rc",
+        "res",
+        "res/images",
+        "res/images/erasing_text.png",
+        "res/images/error_text.png",
+        "res/images/font.png",
+        "res/images/icon_error.png",
+        "res/images/icon_installing.png",
+        "res/images/icon_installing_overlay01.png",
+        "res/images/icon_installing_overlay02.png",
+        "res/images/icon_installing_overlay03.png",
+        "res/images/icon_installing_overlay04.png",
+        "res/images/icon_installing_overlay05.png",
+        "res/images/icon_installing_overlay06.png",
+        "res/images/icon_installing_overlay07.png",
+        "res/images/indeterminate01.png",
+        "res/images/indeterminate02.png",
+        "res/images/indeterminate03.png",
+        "res/images/indeterminate04.png",
+        "res/images/indeterminate05.png",
+        "res/images/indeterminate06.png",
+        "res/images/installing_text.png",
+        "res/images/no_command_text.png",
+        "res/images/progress_empty.png",
+        "res/images/progress_fill.png",
+        "res/keys",
+        "sbin/adbd",
+        "sbin/e2fsck",
+        "sbin/gzip",
+        "sbin/meta_tst",
+        "sbin/recovery",
+        "sbin/tune2fs",
+        "sbin/y2v36route.sh",
+        "sbin/y2v39usbguard.sh",
+        "sbin/y2v40routeguard.sh",
+        "sbin/y2v54earlydiag.sh",
+        "tmp"
+      ],
+      "fm_kernel_sha256": "8F250F5CE97FFD2D2A59455C0FB9ECEFF7E32B0E1BA34DE84AE0D551A9F9E48E",
+      "fm_only_ramdisk_entries_preserved": [],
+      "output_kernel_sha256": "8F250F5CE97FFD2D2A59455C0FB9ECEFF7E32B0E1BA34DE84AE0D551A9F9E48E",
+      "stage1_v3_presentation_guard": {
+        "after_guard_sha256": "bf512399d2c2b29915963a2992c6e45327b2f34238cf8605637c16b0c1acca15",
+        "after_sha256": "343f1d254656c6805ebcb6fa51cdafed65d180acf61a68f4b10914bb0ea8b277",
+        "before_guard_sha256": "cb8b01169cf86f8ced7b99ffbcf72e3917c56b56140a8d60c4c1a39bb36f7d3d",
+        "before_sha256": "ada0a513ba096cceb3e507137e088b80dc23c449a701dae742376dd2192e192e",
+        "changed_ramdisk_payloads": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel_unchanged": true
+      }
+    },
+    "removed_failed_experiments": [
+      "manual antenna forcing",
+      "manual FM stream/device gain writes",
+      "custom FM frontend",
+      "FM side-key input grab",
+      "theme/MMKV edits",
+      "seeded FM preferences",
+      "generic FM application fallback"
+    ],
+    "system": {
+      "apk_sha256": "3F82D2C45889CC7F74A49AC2E5B568C26981CB3558DA5CE6454B0E4E8C0B07D1",
+      "fsck": "all five phases passed read-only",
+      "overlay_paths": [
+        "/app/Rockbox.apk",
+        "/bin/bootanimation",
+        "/bin/y2_clock_set",
+        "/bin/y2_volume_hold",
+        "/etc/y2_boot_route_broker.sh",
+        "/media/bootanimation.zip",
+        "/usr/keylayout/mtk-tpd-kpd.kl",
+        "/usr/keylayout/mtk-tpd.kl",
+        "/lib/liba52.so",
+        "/lib/liba52_rm.so",
+        "/lib/libaac.so",
+        "/lib/libaac_bsf.so",
+        "/lib/libadx.so",
+        "/lib/libaiff.so",
+        "/lib/libalac.so",
+        "/lib/libape.so",
+        "/lib/libasap.so",
+        "/lib/libatrac3_oma.so",
+        "/lib/libatrac3_rm.so",
+        "/lib/libau.so",
+        "/lib/libay.so",
+        "/lib/libcook.so",
+        "/lib/libflac.so",
+        "/lib/libgbs.so",
+        "/lib/libhes.so",
+        "/lib/libkss.so",
+        "/lib/libmisc.so",
+        "/lib/libmod.so",
+        "/lib/libmpa.so",
+        "/lib/libmpc.so",
+        "/lib/libnsf.so",
+        "/lib/libopus.so",
+        "/lib/libraac.so",
+        "/lib/librockbox.so",
+        "/lib/libsgc.so",
+        "/lib/libshorten.so",
+        "/lib/libsid.so",
+        "/lib/libsmaf.so",
+        "/lib/libspc.so",
+        "/lib/libspeex.so",
+        "/lib/libtta.so",
+        "/lib/libvgm.so",
+        "/lib/libvorbis.so",
+        "/lib/libvox.so",
+        "/lib/libvtx.so",
+        "/lib/libwav.so",
+        "/lib/libwav64.so",
+        "/lib/libwavpack.so",
+        "/lib/libwma.so",
+        "/lib/libwmapro.so"
+      ],
+      "raw_sha256": "6AA415EF1C1A7BA130EC6E7B1DD8C4C4D4FBD9A3453B405DFB2D8A385161B27C",
+      "sparse_sha256": "AC206B8CA03FCBD98E105367AFB1F7BC42B669877787F916270E9C9ADF05C8D8",
+      "vendor_fm_files_preserved": {
+        "/app/FMRadio.apk": "3FEB966733835D74AE76DC5C15776F25F040DD9AB0C2A4FC34A2DE3A10C5E9A5",
+        "/lib/hw/audio.primary.default.so": "5F002C6A779EB299FE6295973C660872B63639D3367E4369106DFECD50FEB1CB",
+        "/lib/libfmcust.so": "890CBDA18095086E8E59AF456DC1A9EE37DC165D3DC84EAFF58CE259F9F5E8DB",
+        "/lib/libfmjni.so": "00813D390507050EDAF70E40ACB11391CEF2EE304E19A6125143C1D38D46E3D4",
+        "/priv-app/MyLauncher.apk": "088B0D728D2EB4220A5E2B43C7D335AD9840DD0A3E1FE054A63087DA5DFC9A1B"
+      }
+    }
+  },
+  "enabled_partitions": {
+    "ANDROID": {
+      "file_name": "system.img",
+      "linear_start_addr": "0x6580000",
+      "partition_size": "0x33400000",
+      "physical_start_addr": "0x5180000",
+      "region": "EMMC_USER"
+    },
+    "BOOTIMG": {
+      "file_name": "boot.img",
+      "linear_start_addr": "0x3180000",
+      "partition_size": "0x1000000",
+      "physical_start_addr": "0x1d80000",
+      "region": "EMMC_USER"
+    },
+    "LOGO": {
+      "file_name": "logo.bin",
+      "linear_start_addr": "0x5800000",
+      "partition_size": "0x300000",
+      "physical_start_addr": "0x4400000",
+      "region": "EMMC_USER"
+    },
+    "RECOVERY": {
+      "file_name": "recovery.img",
+      "linear_start_addr": "0x4180000",
+      "partition_size": "0x1000000",
+      "physical_start_addr": "0x2d80000",
+      "region": "EMMC_USER"
+    },
+    "UBOOT": {
+      "file_name": "lk.bin",
+      "linear_start_addr": "0x3120000",
+      "partition_size": "0x60000",
+      "physical_start_addr": "0x1d20000",
+      "region": "EMMC_USER"
+    }
+  },
+  "files": {
+    "MT6582_Android_scatter.txt": {
+      "sha256": "dc2f0769ed4697fe16846fab092a2d7fd91f6ea117957c9ec4b8ef5eca83e658",
+      "size": 7673
+    },
+    "boot.img": {
+      "sha256": "77af8734a510b5f49c562e4b19740c37a58ff85815401d359639dccd8ff815ba",
+      "size": 5806080
+    },
+    "lk.bin": {
+      "sha256": "bb1a93b4c1f02eab09ebad1314a8fdc25d94d3ca99771fc14e21cb18a289964a",
+      "size": 242440
+    },
+    "logo.bin": {
+      "sha256": "028d12afefef0a9b3b24879bbc95a6dfb179e55955625474d9528fd5263b105d",
+      "size": 102593
+    },
+    "recovery.img": {
+      "sha256": "343f1d254656c6805ebcb6fa51cdafed65d180acf61a68f4b10914bb0ea8b277",
+      "size": 5797888
+    },
+    "system.img": {
+      "sha256": "ac206b8ca03fcbd98e105367afb1f7bc42b669877787f916270e9c9adf05c8d8",
+      "size": 521763172
+    }
+  },
+  "image_contract": {
+    "system_decoded_sha256": "6aa415ef1c1a7ba130ec6e7b1dd8c4c4d4fbd9a3453b405dfb2d8a385161b27c",
+    "system_decoded_size": 859832320,
+    "system_format": "Android sparse",
+    "system_sparse_sha256": "ac206b8ca03fcbd98e105367afb1f7bc42b669877787f916270e9c9adf05c8d8",
+    "write_lengths": {
+      "ANDROID": "0x33400000",
+      "BOOTIMG": "0x589800",
+      "LOGO": "0x190c1",
+      "RECOVERY": "0x587800",
+      "UBOOT": "0x3b308"
+    }
+  },
+  "installer_contract": {
+    "class": "state-preserving update-only physical test",
+    "erase_omitted_partitions_permitted": false,
+    "format_all_permitted": false,
+    "post_write_verification_required": true
+  },
+  "physical_status": "not tested",
+  "product_identity": {
+    "model": "Y2",
+    "product": "Innioasis Y2",
+    "project": "eastaeon82_wet_kk",
+    "soc": "MT6582"
+  },
+  "publication_authorized": false,
+  "schema": 2,
+  "source": {
+    "accepted_beta_v2_update_only_sha256": "409ddb4d2d18111fb8c3ab619f10f04b916b6b2a3fc04d1d38011324563f326a",
+    "official_fm_stock_3.2.0_archive_sha256": "a9e04111fc8b87c54324e7bc111f1a75d0080de3ea07fa48c82ec30933d833c0",
+    "official_fm_stock_3.2.0_system_raw_sha256": "1dae7a2a47a921243359ec255f0a65a0a7722687d30742fce628929f8432dc84"
+  },
+  "status": "PHYSICAL TEST CANDIDATE - NOT RELEASE APPROVED",
+  "supported_baselines": [
+    "physically accepted Beta V2 P17",
+    "official FM Stock 3.2.0 after separate baseline qualification"
+  ],
+  "verification_contract": {
+    "automatic_retry": false,
+    "postwrite": "five-range readback; sparse-aware ANDROID filesystem/content verification",
+    "prewrite": "logical EMMC_USER MBR at 0x01400000 length 0x200"
+  }
+}

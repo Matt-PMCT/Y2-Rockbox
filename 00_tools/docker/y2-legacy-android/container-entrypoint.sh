@@ -394,6 +394,36 @@ build_beta_v25_fm_stock_v1_apk() {
     bash "$ROOT/00_tools/build_rockbox_y2_beta_v25_fm_stock_v1_wsl.sh"
 }
 
+build_beta_v25_fm_stock_v2_apk() {
+    prepare_v99_build_tree
+    bash "$ROOT/00_tools/build_rockbox_y2_beta_v25_fm_stock_v2_wsl.sh"
+}
+
+build_beta_v25_fm_stock_v3_apk() {
+    prepare_v99_build_tree
+    bash "$ROOT/00_tools/build_rockbox_y2_beta_v25_fm_stock_v3_wsl.sh"
+}
+
+build_beta_v25_fm_stock_v4_apk() {
+    prepare_v99_build_tree
+    bash "$ROOT/00_tools/build_rockbox_y2_beta_v25_fm_stock_v4_wsl.sh"
+}
+
+build_beta_v25_fm_stock_v5_apk() {
+    prepare_v99_build_tree
+    bash "$ROOT/00_tools/build_rockbox_y2_beta_v25_fm_stock_v5_wsl.sh"
+}
+
+build_beta_v25_fm_stock_v6_apk() {
+    prepare_v99_build_tree
+    bash "$ROOT/00_tools/build_rockbox_y2_beta_v25_fm_stock_v6_wsl.sh"
+}
+
+build_beta_v25_fm_stock_v7_apk() {
+    prepare_v99_build_tree
+    bash "$ROOT/00_tools/build_rockbox_y2_beta_v25_fm_stock_v7_wsl.sh"
+}
+
 build_beta2_wheel_v3_apk() {
     prepare_v99_build_tree
     bash "$ROOT/00_tools/build_rockbox_y2_beta2_wheel_v3_wsl.sh"
@@ -560,6 +590,30 @@ case "${1:-preflight}" in
     build-beta-v2-5-fm-stock-v1-apk)
         preflight
         build_beta_v25_fm_stock_v1_apk
+        ;;
+    build-beta-v2-5-fm-stock-v2-apk)
+        preflight
+        build_beta_v25_fm_stock_v2_apk
+        ;;
+    build-beta-v2-5-fm-stock-v3-apk)
+        preflight
+        build_beta_v25_fm_stock_v3_apk
+        ;;
+    build-beta-v2-5-fm-stock-v4-apk)
+        preflight
+        build_beta_v25_fm_stock_v4_apk
+        ;;
+    build-beta-v2-5-fm-stock-v5-apk)
+        preflight
+        build_beta_v25_fm_stock_v5_apk
+        ;;
+    build-beta-v2-5-fm-stock-v6-apk)
+        preflight
+        build_beta_v25_fm_stock_v6_apk
+        ;;
+    build-beta-v2-5-fm-stock-v7-apk)
+        preflight
+        build_beta_v25_fm_stock_v7_apk
         ;;
     build-beta2-wheel-v3-apk)
         preflight
