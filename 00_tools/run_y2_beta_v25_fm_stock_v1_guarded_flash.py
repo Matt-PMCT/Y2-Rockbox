@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BINDING_PATH = ROOT / "00_tools/run_y2_beta_v25_fm_stock_v1_guarded_writer_offline.py"
-BINDING_SHA256 = "9c3264925325ab0ab38f71aac843eba923e36b647d5bfe6e63bba80e5cbc2497"
+BINDING_SHA256 = "9072ec9c74688088d10987d6c893cc847abd6b000533ec3c8dc5db0f1c93b7ca"
 PACKAGE_SHA256 = "96a00e71de75048f3781e1ca3561d93ee63f70f1c268cad9a9dabcdccaa2b4b4"
 MANIFEST_SHA256 = "3f589a8122ee15ea3db588477dfae96b77063193e6e2adad6409d7aef665308e"
 SYSTEM_RAW_SHA256 = "1f8497eea092d968a23622399c95135e9dc6adc74e3a71c1a984759956ac30a9"

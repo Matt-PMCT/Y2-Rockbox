@@ -73,6 +73,11 @@ TABLE_PROBES = {
     "EBR1": (0x00C00000, "0eca0f26847ffd17426ffd7c9e976a7e28017cf6bc454d6478c68d3b2c52a64e"),
     "EBR2": (0x05280000, "699e1e33054e944e7b1776a539cd41551f4a066abc51535ccfc3d50b44c4ffc7"),
 }
+# Focused update packages deliberately omit partition-table payloads.  A
+# candidate binding may supply immutable reference bytes here so the guard can
+# still compare the live, preserved MBR/EBRs without making those tables write
+# targets.  Legacy P14 packages leave this unset and use their bundled tables.
+TABLE_PROBE_REFERENCE_BYTES: dict[str, bytes] | None = None
 PROTECTED_RANGES = (
     ("pro_info", 0x00100000, 0x00300000),
     ("nvram", 0x00400000, 0x00500000),
@@ -108,6 +113,21 @@ writer = base.writer
 
 def ranges_overlap(a_start: int, a_len: int, b_start: int, b_len: int) -> bool:
     return a_start < b_start + b_len and b_start < a_start + a_len
+
+
+def table_probe_reference_bytes() -> dict[str, bytes]:
+    if TABLE_PROBE_REFERENCE_BYTES is None:
+        with zipfile.ZipFile(LOCKED_PACKAGE) as archive:
+            references = {name: archive.read(name) for name in TABLE_PROBES}
+    else:
+        references = dict(TABLE_PROBE_REFERENCE_BYTES)
+    if set(references) != set(TABLE_PROBES):
+        raise writer.GateCGuardError("Pinned partition-table probe set changed")
+    for name, (_start, expected_hash) in TABLE_PROBES.items():
+        data = references[name]
+        if len(data) != 512 or hashlib.sha256(data).hexdigest() != expected_hash:
+            raise writer.GateCGuardError(f"Pinned stock {name} probe changed")
+    return references
 
 
 def validate_locked_package() -> dict[str, Any]:
@@ -154,6 +174,7 @@ def validate_locked_package() -> dict[str, Any]:
     files = {part["partition_name"].upper(): part["file_name"] for part in downloads}
     if files != EXPECTED_FILES:
         raise writer.GateCGuardError(f"P14 V5 image mapping changed: {files}")
+    table_probe_reference_bytes()
 
     ranges: list[dict[str, Any]] = []
     for part in downloads:
@@ -266,17 +287,14 @@ def install_runtime_guards(FlashWorker: type) -> None:
         reconnect_check: bool = False,
     ) -> tuple[dict[str, tuple[int, int]], bool]:
         if not reconnect_check and not getattr(self, "_y2_p14_v5_tables_probed", False):
-            stock_package = LOCKED_PACKAGE
-            with zipfile.ZipFile(stock_package) as archive:
-                for name, (start, expected_hash) in TABLE_PROBES.items():
-                    expected = archive.read(name)
-                    if hashlib.sha256(expected).hexdigest() != expected_hash:
-                        raise writer.GateCGuardError(f"Pinned stock {name} probe changed")
-                    actual = self._read_user_blob(mtk, start, len(expected))
-                    if actual != expected:
-                        raise writer.GateCGuardError(
-                            f"Prewrite {name} probe failed at USER {start:#x}"
-                        )
+            references = table_probe_reference_bytes()
+            for name, (start, _expected_hash) in TABLE_PROBES.items():
+                expected = references[name]
+                actual = self._read_user_blob(mtk, start, len(expected))
+                if actual != expected:
+                    raise writer.GateCGuardError(
+                        f"Prewrite {name} probe failed at USER {start:#x}"
+                    )
             self._y2_p14_v5_tables_probed = True
             self.log_message.emit("P14 V5 guard: prewrite MBR/EBR1/EBR2 probes passed")
         return original_read_partition_cache(self, mtk, image_files, reconnect_check)

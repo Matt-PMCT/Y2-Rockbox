@@ -5,7 +5,7 @@ Date: 2026-09-07 (Australia/Sydney)
 Status: **OFFLINE PASS — READY FOR A CONTROLLED PHYSICAL TEST**
 
 Publication: **BLOCKED** until every required physical gate passes
-Device access during this build: **none**
+Device access during physical attempt 1: **identity only; no partition write began**
 
 ## Purpose
 
@@ -47,6 +47,14 @@ Important component identities:
 - decoded raw system: `1f8497eea092d968a23622399c95135e9dc6adc74e3a71c1a984759956ac30a9`
 - update manifest: `5d436406d8fb3f4e04b93a3bfda3c8aad071b769d76645d20c2d70fd622d18c8`
 - writer manifest: `3f589a8122ee15ea3db588477dfae96b77063193e6e2adad6409d7aef665308e`
+
+Current guarded-test identities:
+
+- execution wrapper: `85c43346ebe33a51ab5bef609182aa4035098e46fa93bf5eea7e0a761d0a4c47`
+- V2.5 binding: `9072ec9c74688088d10987d6c893cc847abd6b000533ec3c8dc5db0f1c93b7ca`
+- focused writer: `d7eb5257c67e983d660494069d18cee6268837e8a3845b53d7eb4e7f6d27b430`
+- Stock 3.2.0 table-reference manifest:
+  `646aab0f9350cbd86c0dabe93233fb3ebef598674a5977d2819f7640e1981a66`
 
 ## What changed
 
@@ -125,7 +133,28 @@ reads back all five written ranges; Android uses the pinned decoded raw image.
 - obsolete FM workarounds absent from Rockbox APK and broker: PASS
 - FM broker launch/stop/rejection simulation: 7/7 PASS
 - guarded writer offline plan repeated byte-identically: PASS
-- device accessed: NO
+- update-only table-reference regression (no lookup for omitted MBR/EBRs): PASS
+
+## Physical attempt 1 — safe prewrite stop
+
+The first connection on 2026-09-07 identified the exact expected Y2 and eMMC,
+uploaded the legacy DA and reached the writer's partition-cache preparation.
+It then stopped before the first partition write with:
+
+`KeyError: "There is no item named 'MBR' in the archive"`
+
+Cause: the inherited P14 guard tried to obtain its read-only MBR/EBR reference
+bytes from the candidate ZIP. That assumption was valid for older full test
+packages but invalid for this deliberately update-only candidate, which must
+not include those payloads. There was no `Writing <partition>` event and no
+partition write call before the exception. Bryce disconnected the Y2 once
+instructed; there was no automatic retry.
+
+Correction: the three 512-byte official Stock 3.2.0 table identities are now
+stored in a separately hash-pinned reference manifest. The guard decodes and
+rehashes those bytes before connection, reads the live MBR/EBR1/EBR2 for
+comparison, and never adds them to the write list. A regression check also
+proved the V2.5 probe path does not consult the update-only ZIP for these files.
 
 Evidence:
 
