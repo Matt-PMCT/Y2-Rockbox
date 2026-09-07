@@ -424,6 +424,11 @@ build_beta_v25_fm_stock_v7_apk() {
     bash "$ROOT/00_tools/build_rockbox_y2_beta_v25_fm_stock_v7_wsl.sh"
 }
 
+build_beta_v25_fm_stock_v8_apk() {
+    prepare_v99_build_tree
+    bash "$ROOT/00_tools/build_rockbox_y2_beta_v25_fm_stock_v8_wsl.sh"
+}
+
 build_beta2_wheel_v3_apk() {
     prepare_v99_build_tree
     bash "$ROOT/00_tools/build_rockbox_y2_beta2_wheel_v3_wsl.sh"
@@ -614,6 +619,10 @@ case "${1:-preflight}" in
     build-beta-v2-5-fm-stock-v7-apk)
         preflight
         build_beta_v25_fm_stock_v7_apk
+        ;;
+    build-beta-v2-5-fm-stock-v8-apk)
+        preflight
+        build_beta_v25_fm_stock_v8_apk
         ;;
     build-beta2-wheel-v3-apk)
         preflight

@@ -11,8 +11,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BROKER = (ROOT / "build-intermediates/beta-v2.5-fm-stock-3.2.0-v7/system/"
-          "payloads/y2_boot_route_broker-v25.sh")
+BROKER = Path(os.environ.get(
+    "Y2_FM_BROKER",
+    ROOT / "build-intermediates/beta-v2.5-fm-stock-3.2.0-v8/system/"
+           "payloads/y2_boot_route_broker-v25.sh",
+))
 BOOT_ID = "12345678-1234-1234-1234-123456789abc"
 
 
@@ -36,6 +39,10 @@ def main() -> None:
         source = BROKER.read_text("ascii")
         source = source.replace('CONTENT="/system/bin/content"',
                                 f'CONTENT="{bindir / "content"}"', 1)
+        source = source.replace('/system/bin/toolbox sleep 0.1', 'sleep 0.01')
+        source = source.replace(
+            'CONTENT_OUTPUT="/data/local/tmp/.y2-content-$$.txt"',
+            f'CONTENT_OUTPUT="{temp}/.y2-content-$$.txt"')
         source = source.replace(
             'CURRENT_BOOT_ID=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)',
             f'CURRENT_BOOT_ID="{BOOT_ID}"', 1)
@@ -208,6 +215,18 @@ exit 0
                         and am_log.read_text() == before
                         and "status:s:error-invalid-request"
                         in responses.read_text()))
+
+        for invalid_id, label in (("0", "zero"), ("08", "leading-zero"),
+                                  ("12oops", "nonnumeric")):
+            response_start = len(responses.read_text())
+            queue(invalid_id, "launch")
+            invalid = run(state="1", uptime="101.50")
+            invalid_response = responses.read_text()[response_start:]
+            results.append((f"{label} request ID rejected canonically",
+                            invalid.returncode == 0
+                            and am_log.read_text() == before
+                            and "status:s:error-invalid-request"
+                            in invalid_response))
 
         ready = subprocess.run(
             ["bash", str(broker), "ready", "rockbox", BOOT_ID, str(log)],

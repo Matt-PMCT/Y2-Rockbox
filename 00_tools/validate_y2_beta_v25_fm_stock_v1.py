@@ -123,10 +123,18 @@ def validate() -> dict:
             "secro.img", "cache.img", "userdata.img")):
         raise RuntimeError("protected or stateful payload entered package")
     checks.append("five-target Download Only scope; protected payloads absent")
-    if (members["lk.bin"] != (FM_STOCK / "lk.bin").read_bytes()
-            or members["logo.bin"] != (FM_STOCK / "logo.bin").read_bytes()):
-        raise RuntimeError("official FM LK/logo bytes drifted")
-    checks.append("official FM Stock LK and logo")
+    if getattr(builder, "USE_ACCEPTED_BETA_V2_BOOT_PRESENTATION", False):
+        with zipfile.ZipFile(builder.BETA_V2) as accepted_beta:
+            expected_lk = accepted_beta.read("lk.bin")
+            expected_logo = accepted_beta.read("logo.bin")
+        presentation_label = "accepted Beta V2 LK and logo"
+    else:
+        expected_lk = (FM_STOCK / "lk.bin").read_bytes()
+        expected_logo = (FM_STOCK / "logo.bin").read_bytes()
+        presentation_label = "official FM Stock LK and logo"
+    if members["lk.bin"] != expected_lk or members["logo.bin"] != expected_logo:
+        raise RuntimeError("selected LK/logo presentation bytes drifted")
+    checks.append(presentation_label)
     expected_boot, _ = builder.merge_beta_ramdisk(
         "boot.img", (builder.STOCK_317 / "boot.img").read_bytes(),
         builder.zipfile.ZipFile(builder.BETA_V2).read("boot.img"),

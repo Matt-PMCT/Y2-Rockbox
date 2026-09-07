@@ -62,6 +62,7 @@ BETA_V2_RAW_SHA256 = (
 )
 BUILD_ID = "beta-v2.5-fm-stock-3.2.0-v1"
 VERSION_CODE = 128
+USE_ACCEPTED_BETA_V2_BOOT_PRESENTATION = False
 APK = (
     ROOT / f"build-intermediates/rockbox-android-y2-{BUILD_ID}/"
     f"rockbox-y2-{BUILD_ID}.apk"
@@ -639,10 +640,12 @@ def main() -> None:
     payloads = {
         "MT6582_Android_scatter.txt": five_target_scatter(
             (FM_STOCK / "MT6582_Android_scatter.txt").read_bytes()),
-        "lk.bin": (FM_STOCK / "lk.bin").read_bytes(),
+        "lk.bin": (beta["lk.bin"] if USE_ACCEPTED_BETA_V2_BOOT_PRESENTATION
+                   else (FM_STOCK / "lk.bin").read_bytes()),
         "boot.img": boot,
         "recovery.img": recovery,
-        "logo.bin": (FM_STOCK / "logo.bin").read_bytes(),
+        "logo.bin": (beta["logo.bin"] if USE_ACCEPTED_BETA_V2_BOOT_PRESENTATION
+                     else (FM_STOCK / "logo.bin").read_bytes()),
         "system.img": system,
     }
     enabled_contract = {
@@ -679,6 +682,11 @@ def main() -> None:
             "accepted_beta_v2_update_only_sha256": BETA_V2_SHA256.lower(),
             "official_fm_stock_3.2.0_archive_sha256": OFFICIAL_ARCHIVE_SHA256.lower(),
             "official_fm_stock_3.2.0_system_raw_sha256": FM_RAW_SHA256.lower(),
+            "boot_presentation_source": (
+                "accepted Beta V2 UBOOT/LOGO"
+                if USE_ACCEPTED_BETA_V2_BOOT_PRESENTATION
+                else "official FM Stock 3.2.0 UBOOT/LOGO"
+            ),
         },
         "enabled_partitions": enabled_contract,
         "files": {name: {"sha256": data_hash(data).lower(), "size": len(data)}
