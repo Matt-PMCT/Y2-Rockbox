@@ -2,9 +2,22 @@
 
 Date: 2026-09-07 (Australia/Sydney)
 
-Status: **OFFLINE PASS — READY FOR ONE GUARDED PHYSICAL TEST**
+Status: **V2 PHYSICALLY WRITTEN/READ BACK; FIRST-BOOT PRESENTATION FAILED**
 
 Publication: **BLOCKED**
+
+> Superseded for the next test by
+> `P20_20260907_BETA_V2_5_STAGE1_V3_FIRST_BOOT_REPAIR_HANDOFF.md`.
+> This V2 document and package remain preserved as physical evidence.
+
+## Physical result
+
+The guarded write, three prewrite table probes and all five complete post-write
+readbacks passed. The first boot then remained behind the SPYCE animation even
+though captured evidence proves native Rockbox reached its title and root UI.
+The second cold boot reached a clean Rockbox root in 28 seconds. Stock 3.2.0 is
+therefore compatible; the failure is isolated to the first-boot presentation
+watcher. Do not repeat V2. Use the focused V3 handoff above.
 
 ## Why Stage 1 exists
 
