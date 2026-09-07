@@ -2,7 +2,7 @@
 
 Date: 2026-09-07 (Australia/Sydney)
 
-Status: **MAC OFFLINE PASS; SOURCE AUDIT PASS; WINDOWS R4 FINAL RECEIPT PENDING**
+Status: **READY FOR GUARDED MAC PHYSICAL TEST**
 
 Publication: **BLOCKED**
 
@@ -102,8 +102,10 @@ candidate except the exact V7 hash above.
 - Windows R3: rejected the over-broad phrase “no format” after identifying the
   expected five bounded target pre-erases; this was an audit-contract wording
   error, not candidate drift
-- Windows corrected R4 final receipt: interrupted when the foreground SSH
-  listener stopped after completing most read-only checks
+- Windows corrected R4 package/guard audit: PASS; the exact candidate is accepted
+  for the guarded Mac physical test
+  (`build-intermediates/windows-fm-stage2-package-v7-r4/WINDOWS_FM_STAGE2_V7_PACKAGE_AUDIT_R4.md`,
+  SHA-256 `aabfa1ae1ec85a4615bec33450cec3dd52089d7e006144528c8122d744b2af34`)
 - physical FM test: not started
 
 No device was accessed during V7 offline or Windows audit work.
@@ -157,6 +159,6 @@ Y2: powered off and unplugged after the accepted Stage 1 test.
 
 SD: physically in the Mac, safely unmounted after evidence recovery.
 
-No updater, writer or device operation is active. Do not insert/connect anything
-until the corrected Windows R4 receipt is recovered and the guarded writer reaches
-its live USB wait.
+No updater, writer or device operation is active. The corrected Windows R4 audit
+passed. Do not insert/connect anything until the guarded writer reaches its live
+USB wait.
