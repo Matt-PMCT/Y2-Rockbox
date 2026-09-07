@@ -2,10 +2,29 @@
 
 Date: 2026-09-07 (Australia/Sydney)
 
-Status: **OFFLINE PASS — READY FOR A CONTROLLED PHYSICAL TEST**
+Status: **V1 REJECTED — DO NOT FLASH OR PUBLISH**
 
-Publication: **BLOCKED** until every required physical gate passes
-Device access during physical attempt 1: **identity only; no partition write began**
+Publication: **BLOCKED**
+Device access: **V1 was written and read back, then failed its first boot gate**
+
+> Superseded by
+> `P20_20260907_BETA_V2_5_STAGE1_STOCK_320_PHYSICAL_HANDOFF.md`.
+> The candidate and commands below are retained only as failure history.
+
+## V1 physical failure
+
+The V1 five-target write and full post-write readback completed, but the first
+cold boot never reached Rockbox. The Y2 showed the Innioasis logo and then
+looped the SPYCE animation beyond 75 seconds. At about 60 seconds the animation
+briefly froze and the display dimmed before animation resumed. Power hold did
+not recover it; one unplugged pinhole reset was used. No SD card was present,
+so no returned runtime log exists.
+
+V1 changed LK, boot, recovery, logo, the Android base and the Rockbox FM stack
+at once. That prevented a clean root-cause attribution. It is therefore a
+rejected experimental image and must not be retried. The replacement Stage 1
+keeps accepted Beta V2 LK, boot, recovery, logo, APK and runtime files exactly,
+and changes only the Android filesystem foundation to Stock 3.2.0.
 
 ## Purpose
 
