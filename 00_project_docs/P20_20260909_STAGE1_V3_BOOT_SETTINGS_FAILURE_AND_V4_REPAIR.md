@@ -1,0 +1,150 @@
+# P20 Stage 1 V3 Boot Settings Failure and V4 Repair
+
+Date: 2026-09-09 (Australia/Sydney)
+
+Status: **V3 FAILED; V4 OFFLINE PASS; PHYSICAL RETEST REQUIRED**
+
+Publication: **BLOCKED**
+
+Rockbox FM work: **BLOCKED until Stock 3.2 Gate 1 and native Stock FM pass**
+
+## Physical V3 result
+
+The exact frozen Stage 1 V3 package was written with the guarded five-target
+writer. UBOOT, BOOTIMG, RECOVERY, LOGO and ANDROID passed full post-write
+readback. PRELOADER, partition tables, SEC_RO, CACHE, USRDATA and protected
+state were not written.
+
+The first cold boot took about 40 seconds because Android performed one-time
+package reconciliation. The second cold boot restored the accepted Beta V2
+presentation: SPYCE first, correct animation timing, Rockbox root in 28
+seconds, no upper artifacts, screen timeout, Centre wake and Power sleep.
+
+Playback, pause/resume, volume, previous/next, seeking, long-volume track skip,
+context navigation and the complete Rockbox USB Storage cycle passed. Stock
+selection in Boot Settings exposed a release-blocking failure:
+
+- `Save & Restart` stayed disabled;
+- the button read `Finishing startup...`;
+- Back displayed the unsaved-change confirmation, but attempting to save
+  returned `Finishing startup. Please wait`;
+- `sys.boot_completed=1`, Rockbox and its provider processes were alive, and
+  the effective route was `settings`;
+- `y2.boot_save.ready` was empty.
+
+V3 must not be published or used as the Stage 1 baseline.
+
+## Exact root cause
+
+Boot ID:
+
+`9a8c3927-1c1f-4281-89eb-374f6e27f569`
+
+The root presentation guard remained alive and repeatedly invoked the accepted
+Beta V2 broker. Its log recorded:
+
+```text
+event=presentation-release route=settings reason=settings-foreground
+guard=presentation-complete persistent_system_broker=armed route=settings
+system_broker=unavailable helper-ready-failed exit=4 output=
+```
+
+Kernel and Android logs showed every broker-owned `content` process failing in
+Dalvik before reaching the provider:
+
+```text
+ERROR: must specify non-'.' bootclasspath
+CreateJavaVM failed: dvmClassStartup failed
+JNI_CreateJavaVM failed
+```
+
+The V3 first-boot repair correctly removed Android's command-line content
+client from the presentation-critical path, but its later init-owned broker
+process did not inherit a usable Stock 3.2 `BOOTCLASSPATH`. Consequently its
+three readiness mailbox queries returned exit 4 forever and the current-boot
+save-ready property was never published.
+
+This explains why the Rockbox runtime and USB tests passed while Boot Settings
+could not save. It is not an eMMC, route-map, provider, APK, Rockbox core or
+Stock 3.2 filesystem failure.
+
+## Live read-only diagnosis and bounded proof
+
+ADB was used only after the failure. No firmware operation was active. The
+provider returned `No result found` normally from an interactive shell, proving
+that the app/provider path was alive. A deliberately invalid classpath
+reproduced the broker failure. Supplying the exact classpath exported by the
+installed Stock 3.2 init environment allowed all three readiness queries and
+the broker's current-boot ready event to complete.
+
+That final diagnostic published `y2.boot_save.ready` for the current boot and
+may have enabled the button temporarily. It does not repair the installed
+firmware and was not used to claim a pass. The device was unplugged without a
+firmware operation. V3 remains failed.
+
+## V4 correction
+
+V4 starts from the exact V3 package:
+
+`38269ad1e8788c3223ffeec2c5375b092335a76cf5b89a5bc4fd6404d887cd36`
+
+It changes only `sbin/y2v40routeguard.sh` inside `boot.img` and
+`recovery.img`. The guard binds the exact Stock 3.2 Android boot classpath only
+to the broker's `ready` and `poll` child processes. The presentation-critical
+path still performs no Android content query, and system.img, the accepted
+Beta V2 APK/native core, LK, logo and scatter remain byte-identical to V3.
+
+V4 package:
+
+`build-intermediates/Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-baseline-v4-TEST.zip`
+
+SHA-256:
+
+`5a2b40a90df7b9888d2abfdd4854ea8c561b174d7471e2f46a65fbad7ab4ff10`
+
+Supporting identities:
+
+- repaired guard: `80a64742d5f55a79d663f60ac542485d5c2a7e9bdb3857aeeee7b1cb72342c4a`
+- boot image: `8506b6e2d4e2f9d085b1686ba08e01ce15e4c1fa7691458ff31effb9ffa43718`
+- recovery image: `bc3cc4e282c58593864fe4dff3b689a13d9a5751ec0ccd3f331979b9dc30f017`
+- writer manifest: `25121e553b8f6a6b3b761bf9b501216c9b309d4f5260a083d0220b1cda310416`
+- guarded writer binding: `ff1b679277aafa95f8d56d4c917bf2ccea850dc15050e34dcdf161e19fb9e0c1`
+- execution wrapper: `8c528d6e78d3124e566591083bf25c6c8d888806d27a9c54ccc2e4b1d9556d81`
+- unchanged decoded Android image: `bab415841cf4e9b1be91b62c098db84794fd0bbd44510ad5a45cf01011dc0bb1`
+
+## Offline qualification
+
+- deterministic rebuild: byte-for-byte PASS;
+- build provenance pinned to clean V3 source commit
+  `74ffcdb71f0145311e692d3347591a906a107368`, never live HEAD;
+- ZIP CRC, inventory, order and checksums: PASS;
+- V4 payload delta from V3: only boot.img and recovery.img;
+- each ramdisk delta: only `sbin/y2v40routeguard.sh`;
+- kernels, second stage, DT and MTK wrapper fields: unchanged;
+- exact Stock 3.2 classpath is applied to broker ready and poll only;
+- shell syntax: PASS;
+- five-target state-preserving writer plan: PASS;
+- read-only MBR, EBR1 and EBR2 prewrite identity probes retained;
+- full UBOOT, BOOTIMG, RECOVERY, LOGO and ANDROID readback retained;
+- entry through generic `python3` re-executes the hash-pinned Python 3.10.20
+  updater runtime before loading updater bytecode;
+- whole-user erase, format, protected writes and automatic retry blocked;
+- publication remains blocked.
+
+## Next physical gate
+
+1. Power the current V3 device off normally while unplugged.
+2. Leave the diagnostic SD inserted.
+3. Run the V4 guarded writer and connect the powered-off Y2 once at its live
+   USB wait.
+4. Require all identity probes, five writes and five complete readbacks to
+   pass naturally.
+5. Unplug, pinhole once, then cold boot normally. Require SPYCE first, no upper
+   artifacts and Rockbox root within 30 seconds.
+6. Verify screen timeout, Centre wake and Power sleep.
+7. Power off, boot while holding Volume Down, and require Boot Settings to
+   leave `Finishing startup...` automatically.
+8. Save Y2 Stock and require automatic restart into responsive Stock 3.2.
+9. Only after that pass, test native Stock 3.2 FM with wired headphones.
+
+Do not resume Rockbox FM integration until these gates pass.
