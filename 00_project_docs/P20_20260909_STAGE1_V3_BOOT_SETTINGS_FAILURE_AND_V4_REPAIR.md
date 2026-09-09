@@ -215,3 +215,14 @@ The control contains the 12 downloadable official payloads byte-for-byte,
 performs no whole-user format or auxiliary protected reset, requires the exact
 known Y2 CID/geometry, and writes the official preloader last. Cache and
 userdata are official Stock payloads, so Stock setup state will be reset.
+
+The earlier FM analysis warned against writing the FM-build preloader to the
+original/non-FM hardware without first reconciling the hardware revision. A
+byte-level comparison completed before physical authorization found that the
+3.2.0 FM, 3.2.1 non-FM and 3.1.7 preloaders differ only in the printed build
+timestamp at `0x17c74..0x17c7d` and the trailing signed/checksum block at
+`0x1d520..0x1d63f`; their remaining bytes are identical. MBR, EBR1, EBR2, LK,
+logo, SEC_RO, cache and userdata are also byte-identical between 3.1.7 and the
+3.2.0 FM package. With the exact Y2 CID/geometry gate, no protected writes,
+preloader-last order and no automatic retry, the 12-target control therefore
+replicates the official clean update while keeping the diagnostic SD removed.

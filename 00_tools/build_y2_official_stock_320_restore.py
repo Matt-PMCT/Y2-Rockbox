@@ -52,11 +52,14 @@ def main() -> None:
     with zipfile.ZipFile(SOURCE) as archive:
         if archive.testzip() is not None:
             raise RuntimeError("official Stock 3.2 source archive failed CRC")
-        source_files = {
-            info.filename.rsplit("/", 1)[-1]: archive.read(info)
-            for info in archive.infolist()
-            if not info.is_dir()
-        }
+        source_files = {}
+        for info in archive.infolist():
+            if info.is_dir():
+                continue
+            name = info.filename.rsplit("/", 1)[-1]
+            if name in source_files:
+                raise RuntimeError(f"duplicate official Stock 3.2 basename: {name}")
+            source_files[name] = archive.read(info)
     missing = sorted(set(MEMBERS) - set(source_files))
     if missing:
         raise RuntimeError(f"official Stock 3.2 source members missing: {missing}")
