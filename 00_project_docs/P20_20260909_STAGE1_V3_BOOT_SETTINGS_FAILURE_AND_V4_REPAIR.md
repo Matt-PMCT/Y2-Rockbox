@@ -148,3 +148,70 @@ Supporting identities:
 9. Only after that pass, test native Stock 3.2 FM with wired headphones.
 
 Do not resume Rockbox FM integration until these gates pass.
+
+## V4 physical write and first two cold boots — 2026-09-10
+
+The guarded five-target write completed with the MBR/EBR identity probes and
+complete UBOOT, BOOTIMG, RECOVERY, LOGO and ANDROID readbacks passing. Two
+subsequent cold boots both reached a responsive Rockbox root with no upper
+artifacts; screen timeout, Centre wake and Power sleep passed. The operator
+measured approximately 33 seconds from pressing Power to Rockbox root on each
+boot, so the external 30-second observation was initially held as a failure
+pending evidence review.
+
+The diagnostic SD record shows that this was not a V4 code-path regression:
+
+- accepted V3 presentation release: uptime `27.24` seconds;
+- V4 presentation release: uptime `27.37` seconds;
+- measured internal delta: `+0.13` seconds.
+
+The remaining difference between the device uptime and the operator's
+approximately 33-second wall-clock observation is the pre-Android power and
+bootloader interval, which the Android uptime clock does not represent. Prior
+28-second operator measurements were approximate. V4 therefore preserves the
+accepted V3 Android presentation timing, but this does not waive the remaining
+functional gate: the repaired Boot Settings broker must still become ready,
+save Y2 Stock and restart successfully.
+
+Archived SD evidence:
+
+`build-intermediates/beta-v2.5-stock-3.2.0-baseline-v4/physical-boot-20260910-sd-evidence`
+
+## V4 Stage 1 route and Stock-version qualification
+
+After the SD evidence was archived, the installed V4 device was cold-booted
+into Boot Settings. The repaired readiness gate completed: `Save & Restart`
+was enabled rather than remaining at `Finishing startup...`. Selecting Y2
+Stock saved successfully and restarted automatically. Stock reached its root
+UI, the expected storage-change popup appeared, screen timeout worked, and
+wheel/button input was responsive. Settings -> About reported `System version
+3.2.0`.
+
+This passes the Stage 1 objective: accepted Beta V2 behavior coexists with an
+operational Stock 3.2.0 route. The exact physically exercised local candidate
+remains SHA-256
+`5a2b40a90df7b9888d2abfdd4854ea8c561b174d7471e2f46a65fbad7ab4ff10`.
+It remains a TEST-labelled, publication-blocked artifact until a production
+package is generated from these exact payloads and that exact production
+artifact receives its required release checks.
+
+The Stock 3.2 FM application opened and could change frequency, but only static
+was heard. That observation is not sufficient to blame the V4 integration or
+the Y2 hardware. The next control is a pristine restore of the complete
+official Stock 3.2 archive, followed by the same wired-headphone FM test. If
+pristine Stock also produces only static, FM must not be claimed for Beta V2.5
+and the receiver/antenna work moves to V3. If pristine Stock receives normally,
+the V4 integration remains the cause and Beta V2.5 publication stays blocked.
+
+Pristine control package (local physical test only):
+
+`build-intermediates/y2-official-stock-v3.2.0-20260813-full-TEST.zip`
+
+SHA-256:
+
+`98773bfcce878bb890d1e3be43508098cda10d6fa566216fb76aa72dab958f72`
+
+The control contains the 12 downloadable official payloads byte-for-byte,
+performs no whole-user format or auxiliary protected reset, requires the exact
+known Y2 CID/geometry, and writes the official preloader last. Cache and
+userdata are official Stock payloads, so Stock setup state will be reset.

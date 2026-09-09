@@ -1,0 +1,79 @@
+{
+  "output": {
+    "sha256": "98773bfcce878bb890d1e3be43508098cda10d6fa566216fb76aa72dab958f72",
+    "member_count": 13
+  },
+  "members": [
+    {
+      "name": "EBR1",
+      "size": 512,
+      "sha256": "0eca0f26847ffd17426ffd7c9e976a7e28017cf6bc454d6478c68d3b2c52a64e"
+    },
+    {
+      "name": "EBR2",
+      "size": 512,
+      "sha256": "699e1e33054e944e7b1776a539cd41551f4a066abc51535ccfc3d50b44c4ffc7"
+    },
+    {
+      "name": "MBR",
+      "size": 512,
+      "sha256": "4be9c92be18ba4169d4b050e18811c6650eab27a487f1c67f4a49efa01cd32a1"
+    },
+    {
+      "name": "MT6582_Android_scatter.txt",
+      "size": 7666,
+      "sha256": "e5fe03e9f3219cc9b5ead27892f2ddb722acc16adce3306d27feb87893cd977e"
+    },
+    {
+      "name": "boot.img",
+      "size": 5656576,
+      "sha256": "5ef1bdf28481ee0bf5f3528c1ddd91cf3f4d2d5f39e4d0ea049a8137a30f6af6"
+    },
+    {
+      "name": "cache.img",
+      "size": 6316180,
+      "sha256": "4aaf54d75eb29fd157c8d796bb8434fef94f8117b9d5c2736bc81ab4a1a6a76a"
+    },
+    {
+      "name": "lk.bin",
+      "size": 242440,
+      "sha256": "bb1a93b4c1f02eab09ebad1314a8fdc25d94d3ca99771fc14e21cb18a289964a"
+    },
+    {
+      "name": "logo.bin",
+      "size": 102593,
+      "sha256": "028d12afefef0a9b3b24879bbc95a6dfb179e55955625474d9528fd5263b105d"
+    },
+    {
+      "name": "preloader_eastaeon82_wet_kk.bin",
+      "size": 120384,
+      "sha256": "1df1b62498754aab0c7ddc80a79d310a92fcf81f29b515730c562aaeeb6a884a"
+    },
+    {
+      "name": "recovery.img",
+      "size": 6041600,
+      "sha256": "319ae8113b7741c13a0ab6254575c9a0e70336c4290fca49dd33abb4f85f29b0"
+    },
+    {
+      "name": "secro.img",
+      "size": 135168,
+      "sha256": "acaf48de55477d23437a81e27241ec4cfb59186369919fdd942eae41bc262fb6"
+    },
+    {
+      "name": "system.img",
+      "size": 518590232,
+      "sha256": "5a7a92f3a95374f31abe8b3ddbd68c5c2ce5677547db3d1cbc21653d24c76989"
+    },
+    {
+      "name": "userdata.img",
+      "size": 15290768,
+      "sha256": "552e325ecf2faffeb9351022147bbfda3b7cebe25df491b2d732e85c5c68f27c"
+    }
+  ],
+  "source": {
+    "label": "official Y2 FM Stock 3.2.0 (2026-08-13)",
+    "archive": "/Users/bryce/Developer/GitHub/RockBox Y2/MAC support/analysis/official-y2-fm-20260813/y2_v3.2.0_FM-20260813.zip",
+    "archive_sha256": "a9e04111fc8b87c54324e7bc111f1a75d0080de3ea07fa48c82ec30933d833c0"
+  },
+  "status": "LOCAL PHYSICAL TEST ONLY - NOT FOR PUBLICATION"
+}
