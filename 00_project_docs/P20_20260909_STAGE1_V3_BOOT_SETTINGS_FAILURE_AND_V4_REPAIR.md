@@ -317,3 +317,50 @@ The decisive physical gate is another clean Stock 3.2 data reset followed by
 the V5 five-target write. The very first V5 cold boot must show SPYCE first,
 have no upper artifacts, and reach a responsive Rockbox root within the Beta
 V2 timing gate. Passing an ordinary subsequent boot alone is insufficient.
+
+## Cross-platform release qualification contract
+
+The final user-path gate must exercise both Windows and macOS before
+publication. Beta V2.5 must never be named `rom_y2.zip`: that name enters the
+legacy generic/full-format route and is not a Class A update.
+
+The two platform inputs are byte-identical copies of one deterministic Class A
+archive:
+
+- `Y2-Rockbox-Beta-v0.2.5-Windows-UPDATE-ONLY.zip`;
+- `Y2-Rockbox-Beta-v0.2.5-UPDATE-ONLY.zip`.
+
+Candidate SHA-256:
+
+`cd9b7f61bb658f8dc598f1d4fef4f5a2d2cf938e3ac36d00058d457c564ff6b4`
+
+Candidate size: `361546976` bytes.
+
+Both assets contain exactly scatter, LK, boot, recovery, logo, sparse system,
+the production-schema manifest and its payload checksum inventory. All six
+firmware payloads are byte-exact to V5. The decoded Android image is
+`859832320` bytes with SHA-256
+`bab415841cf4e9b1be91b62c098db84794fd0bbd44510ad5a45cf01011dc0bb1`.
+The archive rebuild is deterministic and publication remains blocked in its
+manifest.
+
+The T470 received an isolated clone of the previously qualified V28 Community
+Updater stage over pinned local-only SSH. It was rebound to only Stock 3.2.0
+and the exact V2.5 Windows candidate. On Windows Python 3.12, all patched
+sources compiled, all 25 orchestration/readback tests passed, and a fresh
+offline semantic audit generated and re-audited exactly five Download Only
+targets and five readback ranges (`8, 9, 10, 13, 16`) with no format, erase or
+automatic retry. No device was accessed.
+
+Required order:
+
+1. Start from a verified, responsive Stock 3.2.0 baseline.
+2. Use the isolated Windows Community Updater GUI and exact Windows Class A
+   asset. Require the MBR identity probe, five writes and five readbacks.
+3. Pass the first-clean-data boot gate and concise Beta V2 regression, then
+   verify the Stock route still reports 3.2.0.
+4. Restore Stock 3.2.0 again through a separately audited safe full-Stock GUI
+   path; do not assume the generic legacy `rom_y2.zip` path is safe.
+5. Use the exact byte-identical macOS Class A asset through the guarded Mac
+   updater route, then repeat readback, boot, regression and Stock-route gates.
+6. Stop before publication for final evidence and asset audit.
