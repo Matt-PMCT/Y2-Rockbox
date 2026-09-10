@@ -53,8 +53,7 @@ def main() -> None:
     manifest = {
         "schema": 2,
         "status": "PRODUCTION RELEASE - CLASS A UPDATE ONLY",
-        "publication_authorized": False,
-        "qualification_status": "CANDIDATE - WINDOWS AND MAC PHYSICAL GATES PENDING",
+        "release_gate": "publish these exact bytes only after Windows and macOS physical qualification evidence passes",
         "build_timestamp_policy": "fixed ZIP timestamp 2026-09-10T00:00:00",
         "build_identity": {
             "release": "Beta V2.5",

@@ -332,9 +332,9 @@ archive:
 
 Candidate SHA-256:
 
-`cd9b7f61bb658f8dc598f1d4fef4f5a2d2cf938e3ac36d00058d457c564ff6b4`
+`7d2877c6e23ba4afd3a43156ba876c2d8f23811b5656596ef17cf27f79938cfe`
 
-Candidate size: `361546976` bytes.
+Candidate size: `361546978` bytes.
 
 Both assets contain exactly scatter, LK, boot, recovery, logo, sparse system,
 the production-schema manifest and its payload checksum inventory. All six
@@ -364,3 +364,44 @@ Required order:
 5. Use the exact byte-identical macOS Class A asset through the guarded Mac
    updater route, then repeat readback, boot, regression and Stock-route gates.
 6. Stop before publication for final evidence and asset audit.
+
+## Rejected manufacturer-updater attempt — 2026-09-10
+
+The frozen macOS Class A candidate was mistakenly supplied directly to
+`/Applications/InnioasisUpdater.app`, the manufacturer full-ROM installer.
+This was the wrong pairing. The archive itself retained the correct exact
+five-target Class A inventory and SHA-256 above, but the installer ignored its
+update-only contract and entered its generic legacy full-ROM policy.
+
+The preserved log records that the installer:
+
+- parsed and wrote only `UBOOT`, `BOOTIMG`, `RECOVERY`, `LOGO` and `ANDROID`;
+- classified the operation as `safe_full_flash=on`;
+- cleaned `PROTECT_F`, `PROTECT_S`, `SECCFG` and `EXPDB`, despite those ranges
+  being omitted and forbidden by the Class A contract;
+- completed the five image writes, then failed because its generic final
+  verifier demanded writable MBR/EBR payloads that a Class A archive must not
+  contain; and
+- never completed the mandatory five-target full-readback gate.
+
+The first boot therefore failed qualification: the static logo was too long,
+Rockbox root arrived at 33 seconds, and upper-screen artifacts appeared. This
+does not change the candidate payload identity, but it rejects the
+manufacturer updater as its macOS transport. Do not retry that pairing and do
+not rename the candidate to `rom_y2.zip`.
+
+Local evidence:
+
+`build-intermediates/beta-v2.5-mac-updater-physical-20260910/flash_gk5z9l6s.log`
+
+Log SHA-256:
+
+`02a192af90107f2f098217d51536973c17d4aaa2ac1d25d9fac02e10dae69c26`
+
+The corrected macOS route is now hash-bound to the exact frozen candidate and
+inherits the proven V5 focused writer. Its offline plan permits no auxiliary
+reset, whole-USER erase, omitted-partition erase, preloader/table write,
+format, or retry. It performs read-only MBR/EBR identity probes before writing
+and complete readback of all five written targets afterward. Eight offline
+integrity and execution-boundary gates pass; physical qualification remains
+blocked until Stock 3.2 is restored cleanly again.

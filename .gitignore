@@ -195,6 +195,10 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 !00_tools/run_y2_beta2_boot_v2_guarded_writer_offline.py
 !00_tools/validate_y2_beta2_boot_v2_writer_support.py
 !00_tools/validate_y2_beta2_now_playing_navigation.py
+!00_tools/run_y2_beta_v25_mac_class_a_guarded_writer_offline.py
+!00_tools/run_y2_beta_v25_mac_class_a_guarded_flash.py
+!00_tools/Launch Y2 Beta V2.5 Mac Class A Guarded Flash.command
+!00_tools/validate_y2_beta_v25_mac_class_a_guarded_writer.py
 13_external_tools/
 hwparam.json
 

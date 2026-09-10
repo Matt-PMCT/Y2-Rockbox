@@ -100,7 +100,8 @@ def main() -> None:
     manifest = json.loads(candidate["UPDATE-MANIFEST.json"])
     if (manifest.get("schema") != 2
             or manifest.get("status") != "PRODUCTION RELEASE - CLASS A UPDATE ONLY"
-            or manifest.get("publication_authorized") is not False
+            or "publication_authorized" in manifest
+            or "Windows and macOS physical qualification" not in manifest.get("release_gate", "")
             or manifest.get("supported_baselines") != ["Stock 3.2.0"]
             or set(manifest.get("enabled_partitions", {})) != {"UBOOT", "BOOTIMG", "RECOVERY", "LOGO", "ANDROID"}
             or manifest.get("installer_contract", {}).get("format_all_permitted") is not False
