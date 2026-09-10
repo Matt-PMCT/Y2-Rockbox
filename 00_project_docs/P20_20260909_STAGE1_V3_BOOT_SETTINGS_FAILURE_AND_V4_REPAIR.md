@@ -405,3 +405,20 @@ format, or retry. It performs read-only MBR/EBR identity probes before writing
 and complete readback of all five written targets afterward. Eight offline
 integrity and execution-boundary gates pass; physical qualification remains
 blocked until Stock 3.2 is restored cleanly again.
+
+## Beta V2.5 updater release-gate acknowledgement — 2026-09-10
+
+- Mandatory gate read: `BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md`.
+- Gate SHA-256 at review: `70ae0ba0f62e603d4324d9df2a271b2baf9b4263e2c2411436c361bcf742963b`.
+- Reviewer: Codex release agent, Australia/Sydney.
+- Intended installation class: **Class A — state-preserving Rockbox update**.
+- Required starting baseline: exact official Stock 3.2.0.
+- Release platforms: macOS Community Updater and Windows Community Updater.
+- Frozen firmware identity: SHA-256
+  `7d2877c6e23ba4afd3a43156ba876c2d8f23811b5656596ef17cf27f79938cfe`.
+- Required updater behavior: exact five targets only; no whole-device/USER
+  format, no omitted-partition cleanup, no preloader or partition-table write,
+  no automatic retry, and complete post-write readback verification of all five
+  targets.
+- Publication remains blocked until the exact platform-specific Community
+  Updater paths and exact frozen archive pass their physical gates.
