@@ -226,3 +226,94 @@ logo, SEC_RO, cache and userdata are also byte-identical between 3.1.7 and the
 3.2.0 FM package. With the exact Y2 CID/geometry gate, no protected writes,
 preloader-last order and no automatic retry, the 12-target control therefore
 replicates the official clean update while keeping the diagnostic SD removed.
+
+## Pristine official Stock 3.2 FM control result — 2026-09-10
+
+The guarded 12-target control completed naturally against the exact known Y2.
+MBR, EBR1 and EBR2 sample readbacks passed before the final preloader write;
+the official preloader was written to EMMC_BOOT_1 last. The device was then
+unplugged, pinhole-reset and cold-booted with no SD card installed.
+
+The clean first boot showed the Innioasis static logo, Media Scan popup and
+language-selection screen. After English was selected, the Stock root UI was
+responsive and Settings -> About reported `System version 3.2.0`. This
+confirms that the control reproduced a clean official Stock 3.2.0 install,
+including reset Stock userdata, rather than exercising the hybrid V4 Stock
+route.
+
+With wired headphones connected, native Stock FM opened and produced only
+very quiet static. Automatic channel scan completed with `No frequency
+available`. Manual tuning to 104.9 MHz and waiting did not produce programme
+audio; the quiet static remained and was only readily audible near full
+volume.
+
+This control rules out the V4 Rockbox/Stock integration as the cause of the FM
+reception failure. The exact official clean Stock 3.2.0 build exhibits the
+same failure on this physical Y2. The evidence is consistent with the prior
+firmware analysis: the tuner software path opens, but this original Y2 does
+not deliver a usable RF/antenna signal. Beta V2.5 must therefore make no
+Rockbox FM claim. FM receiver/antenna investigation is deferred to V3 and is
+not a Beta V2.5 release gate.
+
+Next, reinstall the exact V4 candidate with the preserved diagnostic SD,
+repeat the concise Beta V2 regression and Stock 3.2 route checks, then derive
+the production Beta V2.5 package from the physically proven payloads. Do not
+publish until that production artifact passes its release-integrity gates.
+
+## Clean-Stock first-boot V4 failure and V5 correction — 2026-09-10
+
+After the pristine Stock 3.2 control, the exact V4 five-target candidate was
+written again. All five complete post-write readbacks matched. Its first cold
+boot did not release the native SPYCE animation after 90 seconds, despite
+multiple haptics. A pinhole reset was required. The immediately following
+cold boot passed at 28 seconds with no upper artifacts.
+
+The diagnostic evidence proves that Rockbox was healthy underneath the stuck
+animation on the failed boot:
+
+- route dispatch: approximately 18.6 seconds uptime;
+- title ready: approximately 21.1 seconds uptime;
+- Rockbox root ready and one-shot haptic: approximately 23.7 seconds uptime;
+- `Y2RouteShieldService` received root-ready and released its wake lock;
+- the init-owned presentation guard log contains only its startup record and
+  never records title release or its 45-second hard fail-open.
+
+The exact cause is an Android init lifecycle race. The guard is explicitly
+started after `post-fs-data`, but it is a `late_start`, `oneshot` service.
+Stock 3.2 first-boot framework reconciliation invokes
+`class_reset late_start`, which kills the guard. Once reaped, a oneshot service
+is disabled, so the later `class_start late_start` cannot bring it back. Normal
+subsequent boots do not take this first-boot reset path, explaining why the
+second boot passed.
+
+V5 is the minimal isolated correction. It remains byte-for-byte V4 except for
+`factory_init.rc` and/or `init.rc` inside boot and recovery. Those files now
+issue `restart y2v40routeguard` after each of the two framework-restart
+triggers. The service class, oneshot behavior, post-filesystem start, guard
+script, Rockbox, Stock 3.2 system, LK and logo are unchanged.
+
+V5 local TEST artifact:
+
+`build-intermediates/Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-baseline-v5-TEST.zip`
+
+SHA-256:
+
+`bec7b97737c3f6ef1e4594540116fb38f41bb5837cfeb34d86a7cc0d153302f8`
+
+Offline gates passed:
+
+- deterministic rebuild produced the same package hash twice;
+- only `boot.img` and `recovery.img` differ from frozen, read-back V4;
+- ramdisk deltas are limited to `boot.img:factory_init.rc`,
+  `boot.img:init.rc` and `recovery.img:init.rc`;
+- each changed rc contains exactly two reviewed restart hooks;
+- presentation-guard bytes, kernels, second stages, device trees and MTK
+  wrappers are unchanged;
+- five-target, no-format, no-whole-user-erase, no-protected-write and
+  no-automatic-retry contracts remain intact;
+- publication remains blocked.
+
+The decisive physical gate is another clean Stock 3.2 data reset followed by
+the V5 five-target write. The very first V5 cold boot must show SPYCE first,
+have no upper artifacts, and reach a responsive Rockbox root within the Beta
+V2 timing gate. Passing an ordinary subsequent boot alone is insufficient.
