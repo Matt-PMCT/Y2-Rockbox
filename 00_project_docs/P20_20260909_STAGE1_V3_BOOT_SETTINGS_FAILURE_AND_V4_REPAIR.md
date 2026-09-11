@@ -422,3 +422,26 @@ blocked until Stock 3.2 is restored cleanly again.
   targets.
 - Publication remains blocked until the exact platform-specific Community
   Updater paths and exact frozen archive pass their physical gates.
+
+## V5/V6 pristine-first-boot failures and V7 correction — 2026-09-11
+
+V5 and V6 each passed the guarded Mac five-target write and complete readback
+but failed the first boot performed directly over restored, never-booted Stock
+3.2 userdata. V5 repeatedly restarted the presentation guard and remained
+behind the animation. V6 removed those restart hooks and kept one presentation
+guard in the `core` class. Its animation released around the 45-second hard
+bound, but Rockbox never appeared and the resulting surface was black.
+
+The changed V6 symptom isolates the second reset victim: the actual
+`y2v36route.sh` dispatcher remained a disabled, oneshot `late_start` service.
+Stock 3.2 pristine Package Manager reconciliation resets that class before the
+dispatcher can resolve and launch Rockbox. V6's surviving guard can therefore
+release presentation, but it cannot replace the terminated launch path.
+
+V7 keeps the already-correct V6 presentation guard and changes only the class
+of the three explicitly started route-dispatch service definitions from
+`late_start` to `core`. Disabled/oneshot behavior, the singular `post-fs-data`
+starts, dispatcher and guard scripts, system image, Rockbox runtime, LK, logo,
+kernels, device trees and MTK wrappers remain unchanged. V5 and V6 are
+rejected and publication remains blocked pending another restored-Stock first
+boot test of V7.
