@@ -2,6 +2,31 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-12 — V7 Clean-State Failure Isolated; V8 Internal Diagnostic Ready
+
+Status: V7 rejected; V8 diagnostic-only image awaits controlled clean-state test
+
+- The exact V7 baseline failed on its first boot from pristine Stock 3.2.0:
+  expected early presentation, about 55 seconds of animation, a glitch, then a
+  black screen with no Rockbox title or root.
+- The failed state exposed no ADB or enumerated USB device to the Mac. This
+  invalidates USB as the sole first-failure evidence path.
+- The current cause hypothesis is a successful route dispatch before Stock
+  finishes pristine-data framework reconciliation, followed by a framework
+  restart after the one-shot dispatcher has exited.
+- V8 waits boundedly for final Android boot completion before routing and adds a
+  120-second logger mirrored to internal shared storage at
+  `/storage/sdcard0/RBOX_TEST_LOGS/<boot-id>/`; it does not require or modify a
+  MicroSD card.
+- The exact test-only package is 361,554,860 bytes with SHA-256
+  `4E48ABBD41A0A20B286E838B9F79DE633FC7B8F4C30BF8A90BCEC7FA7E9EF6BB`.
+  It repeat-builds byte-identically, passes focused validation `30/30`, and its
+  five-target guarded writer passes offline validation.
+- A clean official Stock 3.2.0 restore followed directly by V8, without first
+  booting Stock, is the required next physical test. Publication remains
+  blocked.
+- Handoff: `P20_20260912_V7_FAILURE_AND_V8_INTERNAL_DIAGNOSTIC_HANDOFF.md`.
+
 # 2026-09-01 — Mandatory Cross-Beta Updater Safety Gate Added
 
 Status: Beta V2 runtime retained; every public flash installer remains blocked
