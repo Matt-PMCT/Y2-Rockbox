@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive byte-identical platform Class A candidates from physically exercised V5 payloads."""
+"""Derive byte-identical platform Class A candidates from V6 payloads."""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "build-intermediates/Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-baseline-v5-TEST.zip"
-SOURCE_SHA256 = "bec7b97737c3f6ef1e4594540116fb38f41bb5837cfeb34d86a7cc0d153302f8"
+SOURCE = ROOT / "build-intermediates/Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-baseline-v6-TEST.zip"
+SOURCE_SHA256 = "cbb54ab24c5586ecd403bdefa91afb31aefb458c0085d8465da7741f7bd126ad"
 OUT_DIR = ROOT / "build-intermediates/beta-v2.5-class-a-candidate"
 MAC_NAME = "Y2-Rockbox-Beta-v0.2.5-UPDATE-ONLY.zip"
 WINDOWS_NAME = "Y2-Rockbox-Beta-v0.2.5-Windows-UPDATE-ONLY.zip"
@@ -20,7 +20,7 @@ PAYLOADS = ("MT6582_Android_scatter.txt", "lk.bin", "boot.img", "recovery.img", 
 ORDER = PAYLOADS + ("UPDATE-MANIFEST.json", "SHA256SUMS.txt")
 RAW_SYSTEM_SIZE = 859_832_320
 RAW_SYSTEM_SHA256 = "bab415841cf4e9b1be91b62c098db84794fd0bbd44510ad5a45cf01011dc0bb1"
-FIXED_DATE = (2026, 9, 10, 0, 0, 0)
+FIXED_DATE = (2026, 9, 11, 0, 0, 0)
 
 
 def digest(data: bytes) -> str:
@@ -45,26 +45,26 @@ def zip_info(name: str) -> zipfile.ZipInfo:
 
 def main() -> None:
     if file_hash(SOURCE) != SOURCE_SHA256:
-        raise RuntimeError("V5 source package drifted")
+        raise RuntimeError("V6 source package drifted")
     with zipfile.ZipFile(SOURCE) as archive:
         if archive.testzip() is not None:
-            raise RuntimeError("V5 source CRC failed")
+            raise RuntimeError("V6 source CRC failed")
         members = {name: archive.read(name) for name in PAYLOADS}
     manifest = {
         "schema": 2,
         "status": "PRODUCTION RELEASE - CLASS A UPDATE ONLY",
         "release_gate": "publish these exact bytes only after Windows and macOS physical qualification evidence passes",
-        "build_timestamp_policy": "fixed ZIP timestamp 2026-09-10T00:00:00",
+        "build_timestamp_policy": "fixed ZIP timestamp 2026-09-11T00:00:00",
         "build_identity": {
             "release": "Beta V2.5",
-            "source_commit": "925b0ad",
+            "source_commit": "897cd8f",
             "runtime_baseline": "Beta V2",
             "stock_ui": "3.2.0",
             "rockbox_fm": "not included; deferred to V3",
         },
         "product_identity": {"model": "Y2", "product": "Innioasis Y2",
                              "project": "eastaeon82_wet_kk", "soc": "MT6582"},
-        "source": {"role": "frozen V5 physical-test input", "sha256": SOURCE_SHA256},
+        "source": {"role": "deterministic V6 qualification input", "sha256": SOURCE_SHA256},
         "supported_baselines": ["Stock 3.2.0"],
         "installer_contract": {
             "class": "state-preserving update-only",
