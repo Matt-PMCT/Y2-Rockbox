@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive byte-identical platform Class A candidates from V6 payloads."""
+"""Derive byte-identical platform Class A candidates from V7 payloads."""
 
 from __future__ import annotations
 
@@ -11,9 +11,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "build-intermediates/Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-baseline-v6-TEST.zip"
-SOURCE_SHA256 = "cbb54ab24c5586ecd403bdefa91afb31aefb458c0085d8465da7741f7bd126ad"
-OUT_DIR = ROOT / "build-intermediates/beta-v2.5-class-a-candidate"
+SOURCE = ROOT / "build-intermediates/Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-baseline-v7-TEST.zip"
+SOURCE_SHA256 = "70b58cebee84c0c93badfad2a1be1e7ae7d7cfc3fe4d873a936d45503e4d2e34"
+OUT_DIR = ROOT / "build-intermediates/beta-v2.5-class-a-candidate-v7"
 MAC_NAME = "Y2-Rockbox-Beta-v0.2.5-UPDATE-ONLY.zip"
 WINDOWS_NAME = "Y2-Rockbox-Beta-v0.2.5-Windows-UPDATE-ONLY.zip"
 PAYLOADS = ("MT6582_Android_scatter.txt", "lk.bin", "boot.img", "recovery.img", "logo.bin", "system.img")
@@ -45,10 +45,10 @@ def zip_info(name: str) -> zipfile.ZipInfo:
 
 def main() -> None:
     if file_hash(SOURCE) != SOURCE_SHA256:
-        raise RuntimeError("V6 source package drifted")
+        raise RuntimeError("V7 source package drifted")
     with zipfile.ZipFile(SOURCE) as archive:
         if archive.testzip() is not None:
-            raise RuntimeError("V6 source CRC failed")
+            raise RuntimeError("V7 source CRC failed")
         members = {name: archive.read(name) for name in PAYLOADS}
     manifest = {
         "schema": 2,
@@ -57,14 +57,14 @@ def main() -> None:
         "build_timestamp_policy": "fixed ZIP timestamp 2026-09-11T00:00:00",
         "build_identity": {
             "release": "Beta V2.5",
-            "source_commit": "897cd8f",
+            "source_commit": "0d902c6",
             "runtime_baseline": "Beta V2",
             "stock_ui": "3.2.0",
             "rockbox_fm": "not included; deferred to V3",
         },
         "product_identity": {"model": "Y2", "product": "Innioasis Y2",
                              "project": "eastaeon82_wet_kk", "soc": "MT6582"},
-        "source": {"role": "deterministic V6 qualification input", "sha256": SOURCE_SHA256},
+        "source": {"role": "deterministic V7 qualification input", "sha256": SOURCE_SHA256},
         "supported_baselines": ["Stock 3.2.0"],
         "installer_contract": {
             "class": "state-preserving update-only",
