@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build V9 from frozen V7 with non-killing route supervision."""
+"""Build V10 from frozen V7 with native framework readiness."""
 
 from __future__ import annotations
 
@@ -18,11 +18,11 @@ V7 = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
 SPEC.loader.exec_module(V7)
 
-BUILD_ID = "beta-v2.5-stock-3.2.0-v9-route-supervisor"
+BUILD_ID = "beta-v2.5-stock-3.2.0-v10-native-readiness"
 V7_PACKAGE = V7.OUT
 V7_PACKAGE_SHA256 = "70b58cebee84c0c93badfad2a1be1e7ae7d7cfc3fe4d873a936d45503e4d2e34"
-ROUTE_SOURCE = ROOT / "00_tools/y2_beta_v25_v9_route_supervisor.sh"
-GUARD_SOURCE = ROOT / "00_tools/y2_beta_v25_v9_presentation_guard.sh"
+ROUTE_SOURCE = ROOT / "00_tools/y2_beta_v25_v10_route_supervisor.sh"
+GUARD_SOURCE = ROOT / "00_tools/y2_beta_v25_v10_presentation_guard.sh"
 WORK = ROOT / f"build-intermediates/{BUILD_ID}"
 OUT = ROOT / f"build-intermediates/Y2-Rockbox-Beta-v0.2.5-{BUILD_ID}-TEST-ONLY.zip"
 REPORT = WORK / "build-report.json"
@@ -82,7 +82,7 @@ def main() -> None:
         raise RuntimeError("frozen, read-back V7 package drifted")
     for script in (ROUTE_SOURCE, GUARD_SOURCE):
         if not script.is_file():
-            raise RuntimeError(f"missing V9 source: {script}")
+            raise RuntimeError(f"missing V10 source: {script}")
     if WORK.exists():
         shutil.rmtree(WORK)
     WORK.mkdir(parents=True)
@@ -98,26 +98,25 @@ def main() -> None:
     manifest = json.loads(members["UPDATE-MANIFEST.json"])
     manifest["status"] = "LOCAL PHYSICAL TEST ONLY - NOT FOR PUBLICATION"
     manifest["publication_authorized"] = False
-    manifest["physical_status"] = "V8 diagnosed package self-kill and unsafe timed presentation release; V9 not tested"
+    manifest["physical_status"] = "V9 second cold boot reached responsive Rockbox root in about 27 seconds; V10 not tested"
     manifest["build_identity"].update({
         "build_id": BUILD_ID,
         "frozen_runtime_base_sha256": V7_PACKAGE_SHA256,
-        "stage": "non-killing-early-route-with-bounded-final-framework-reassert",
+        "stage": "native-readiness-non-killing-route-with-authenticated-title-settle",
     })
-    manifest["v8_evidence_correction"] = {
-        "observed": "clean boot reached Rockbox root at about 80 seconds with a 70-second artifact",
-        "proven_cause": (
-            "Android automatically launched org.rockbox HOME, then three pm enable "
-            "commands emitted PACKAGE_CHANGED and force-stopped that running package"
-        ),
+    manifest["v10_evidence_correction"] = {
+        "observed": "V9 clean uninitialized data boot reconciled 79 Dalvik entries; its next cold boot reached root in about 27 seconds",
+        "proven_cause": "captured logcat reports 'No settings file; creating initial state', proving one-time Android data initialization rather than residual Rockbox files",
         "correction": (
-            "never mutate org.rockbox component state on Rockbox/settings startup; "
-            "dispatch early and keep a bounded supervisor alive for one post-boot reassert"
+            "use native Binder service discovery instead of repeated Java pm-path probes; "
+            "delay the single final-framework reassert by a five-second boot-complete grace"
         ),
-        "presentation": "release only on authenticated title or proven foreground; never dispatch-time alone",
+        "presentation": "hold one bounded second after authenticated title publication so SurfaceFlinger can commit it",
         "internal_logs": [
-            "/storage/sdcard0/y2_v25_v9_route_latest.txt",
-            "/storage/sdcard0/y2_v25_v9_presentation_latest.txt",
+            "/storage/sdcard0/y2_v25_v10_route_latest.txt",
+            "/storage/sdcard0/y2_v25_v10_route_<boot-id>.txt",
+            "/storage/sdcard0/y2_v25_v10_presentation_latest.txt",
+            "/storage/sdcard0/y2_v25_v10_presentation_<boot-id>.txt",
         ],
         "changed_entries": image_reports,
     }
@@ -139,14 +138,14 @@ def main() -> None:
     ).encode("ascii")
     changed = sorted(name for name in package_members if members[name] != original[name])
     if changed != ["boot.img", "recovery.img"]:
-        raise RuntimeError(f"unexpected V9 payload delta: {changed}")
+        raise RuntimeError(f"unexpected V10 payload delta: {changed}")
     ordered = package_members + ("UPDATE-MANIFEST.json", "SHA256SUMS.txt")
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name in ordered:
             archive.writestr(V7.V6.V5.V4.V3.V2.BASE.zip_info(name), members[name],
                              compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     if zipfile.ZipFile(OUT).testzip() is not None:
-        raise RuntimeError("V9 package CRC failed")
+        raise RuntimeError("V10 package CRC failed")
     MANIFEST.write_bytes(members["UPDATE-MANIFEST.json"])
     with zipfile.ZipFile(OUT) as archive:
         inventory = [{"name": info.filename, "size": info.file_size,

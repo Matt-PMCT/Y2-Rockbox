@@ -1,9 +1,9 @@
 #!/system/bin/sh
 
-# Beta V2.5 V9: preserve the accepted Beta V2 route without mutating the
-# running Rockbox package.  Android 4.4 kills an application when `pm enable`
-# changes one of its components, even when that application is the active HOME.
-BUILD="y2-beta-v2.5-v9-no-rockbox-mutation-supervisor"
+# Beta V2.5 V10: preserve the accepted Beta V2 route without mutating the
+# running Rockbox package or starting Java package-manager clients while the
+# framework is reconciling a newly initialized data partition.
+BUILD="y2-beta-v2.5-v10-native-readiness-supervisor"
 PHYSICAL_ROUTE="$1"
 DATA_ROOT="/data/local/tmp/Y2_V81_DEBUG"
 ROUTE_MAP_FILE="/data/system/y2_boot_routes.conf"
@@ -17,6 +17,7 @@ STOCK_SD="com.innioasis.y2/com.innioasis.y1.receiver.SDReceiver"
 STOCK_PLAY="com.innioasis.y2/com.innioasis.y1.ui.receiver.PlayControllerReceiver"
 STOCK_HOME="com.innioasis.y2/com.innioasis.y1.activity.SplashActivity"
 STOCK_MAIN="com.innioasis.y2/com.innioasis.y1.activity.MainActivity"
+STOCK_ISOLATION_MARKER="/data/system/y2_v25_stock_isolated"
 TOOLBOX="/system/bin/toolbox"
 CANONICAL_BOOTCLASSPATH="/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar"
 
@@ -41,13 +42,21 @@ is_mounted() {
 export_log() {
     for TARGET in /storage/sdcard0 /storage/sdcard1; do
         if is_mounted "$TARGET" && [ -d "$TARGET" ]; then
-            TMP="$TARGET/.y2_v25_v9_route_latest.txt.$$"
+            TMP="$TARGET/.y2_v25_v10_route_latest.txt.$$"
             if cp "$LOG" "$TMP" 2>/dev/null; then
                 chmod 0644 "$TMP" 2>/dev/null
-                mv "$TMP" "$TARGET/y2_v25_v9_route_latest.txt" 2>/dev/null || \
+                mv "$TMP" "$TARGET/y2_v25_v10_route_latest.txt" 2>/dev/null || \
                     rm -f "$TMP" 2>/dev/null
             else
                 rm -f "$TMP" 2>/dev/null
+            fi
+            BOOT_TMP="$TARGET/.y2_v25_v10_route_${BOOT_ID}.txt.$$"
+            if cp "$LOG" "$BOOT_TMP" 2>/dev/null; then
+                chmod 0644 "$BOOT_TMP" 2>/dev/null
+                mv "$BOOT_TMP" "$TARGET/y2_v25_v10_route_${BOOT_ID}.txt" 2>/dev/null || \
+                    rm -f "$BOOT_TMP" 2>/dev/null
+            else
+                rm -f "$BOOT_TMP" 2>/dev/null
             fi
         fi
     done
@@ -99,7 +108,7 @@ BOOT_ID=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)
 [ -n "$BOOT_ID" ] || BOOT_ID="noid"
 mkdir -p "$DATA_ROOT"
 chmod 0755 "$DATA_ROOT"
-LOG="$DATA_ROOT/v25-v9-route-$BOOT_ID.txt"
+LOG="$DATA_ROOT/v25-v10-route-$BOOT_ID.txt"
 ROUTE_FILE="$DATA_ROOT/effective-route-$BOOT_ID.txt"
 ROUTE_TMP="$ROUTE_FILE.tmp.$$"
 {
@@ -126,31 +135,25 @@ ANDROID_DATA="/data"
 ANDROID_STORAGE="/storage"
 export BOOTCLASSPATH BOOTCLASSPATH_EX ANDROID_ROOT ANDROID_DATA ANDROID_STORAGE
 
-case "$ROUTE" in
-    stock) REQUIRED_PACKAGE="$STOCK_PACKAGE" ;;
-    *) REQUIRED_PACKAGE="org.rockbox" ;;
-esac
-
-# Start as soon as Package Manager accepts a real query.  Do not wait for
-# sys.boot_completed: the accepted Beta V2 reaches its visible root before it.
-PACKAGE_READY=0
-PACKAGE_ATTEMPT=0
-while [ "$PACKAGE_ATTEMPT" -lt 45 ]; do
-    RESULT="$DATA_ROOT/.v25-v9-package-$BOOT_ID-$$.txt"
-    bounded_command "$RESULT" pm path "$REQUIRED_PACKAGE"
-    EXIT_CODE=$?
-    if [ "$EXIT_CODE" -eq 0 ] && grep -F "package:" "$RESULT" >/dev/null 2>&1; then
-        PACKAGE_READY=1
-        echo "package_ready_attempt=$PACKAGE_ATTEMPT uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
-        rm -f "$RESULT"
-        break
-    fi
-    rm -f "$RESULT"
-    PACKAGE_ATTEMPT=$((PACKAGE_ATTEMPT + 1))
+# Wait only on native Binder-service discovery. A Java package-path query here
+# would start app_process while PackageManager may be doing its one-time scan.
+FRAMEWORK_READY=0
+FRAMEWORK_ATTEMPT=0
+while [ "$FRAMEWORK_ATTEMPT" -lt 90 ]; do
+    PACKAGE_SERVICE=$(service check package 2>/dev/null)
+    ACTIVITY_SERVICE=$(service check activity 2>/dev/null)
+    case "$PACKAGE_SERVICE:$ACTIVITY_SERVICE" in
+        *"package: found":"activity: found"*)
+            FRAMEWORK_READY=1
+            echo "framework_ready_attempt=$FRAMEWORK_ATTEMPT uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
+            break
+            ;;
+    esac
+    FRAMEWORK_ATTEMPT=$((FRAMEWORK_ATTEMPT + 1))
     pause_one_second
 done
-if [ "$PACKAGE_READY" -ne 1 ]; then
-    echo "result=package-timeout uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
+if [ "$FRAMEWORK_READY" -ne 1 ]; then
+    echo "result=framework-timeout uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
     chmod 0644 "$LOG"
     export_log
     exit 0
@@ -166,6 +169,7 @@ if [ "$ROUTE" = "stock" ]; then
         pm enable "$STOCK_PLAY"
         pm enable "$STOCK_HOME"
         pm enable "$STOCK_MAIN"
+        rm -f "$STOCK_ISOLATION_MARKER"
         echo "stock_component_policy=end uptime=$(cat /proc/uptime 2>/dev/null)"
     } >> "$LOG" 2>&1
     pause_one_second
@@ -173,7 +177,7 @@ fi
 
 dispatch_route() {
     LABEL="$1"
-    RESULT="$DATA_ROOT/.v25-v9-dispatch-$BOOT_ID-$$.txt"
+    RESULT="$DATA_ROOT/.v25-v10-dispatch-$BOOT_ID-$$.txt"
     bounded_command "$RESULT" am start -n "$ROUTER_HOME" \
         --es physical_route "$PHYSICAL_ROUTE" --es route "$ROUTE" \
         --es boot_id "$BOOT_ID"
@@ -214,10 +218,15 @@ export_log
 # exactly one harmless nonblocking reassert after final boot completion.
 SUPERVISOR_TICKS=0
 REASSERTED=0
+BOOT_COMPLETE_GRACE=0
 while [ "$SUPERVISOR_TICKS" -lt 90 ]; do
     [ "$(getprop "$TITLE_PROPERTY" 2>/dev/null)" = "1" ] && break
-    if [ "$REASSERTED" -eq 0 ] \
-            && [ "$(getprop sys.boot_completed 2>/dev/null)" = "1" ]; then
+    if [ "$(getprop sys.boot_completed 2>/dev/null)" = "1" ]; then
+        BOOT_COMPLETE_GRACE=$((BOOT_COMPLETE_GRACE + 1))
+    else
+        BOOT_COMPLETE_GRACE=0
+    fi
+    if [ "$REASSERTED" -eq 0 ] && [ "$BOOT_COMPLETE_GRACE" -ge 5 ]; then
         dispatch_route final-framework-reassert
         REASSERTED=1
         echo "supervisor_reasserted=1 uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
@@ -228,23 +237,35 @@ while [ "$SUPERVISOR_TICKS" -lt 90 ]; do
     pause_one_second
 done
 
-# After a proven destination owns presentation, isolate only the other app.
+# After the native title hold has ended and Rockbox root can present, isolate
+# only the other app. Persist success so later Rockbox boots do not repeat five
+# package mutations on their title-to-root critical path.
 if [ "$(getprop "$TITLE_PROPERTY" 2>/dev/null)" = "1" ] \
         && { [ "$ROUTE" = "rockbox" ] || [ "$ROUTE" = "settings" ]; }; then
-    pause_one_second
-    pause_one_second
-    {
-        echo "deferred_stock_isolation=begin uptime=$(cat /proc/uptime 2>/dev/null)"
-        pm disable "$STOCK_BOOT"
-        am force-stop "$STOCK_PACKAGE"
-        pm disable "$STOCK_SD"
-        pm disable "$STOCK_PLAY"
-        pm disable "$STOCK_HOME"
-        pm disable "$STOCK_MAIN"
-        echo "deferred_stock_isolation=end uptime=$(cat /proc/uptime 2>/dev/null)"
-    } >> "$LOG" 2>&1
+    ISOLATION_GRACE=0
+    while [ "$ISOLATION_GRACE" -lt 7 ]; do
+        pause_one_second
+        ISOLATION_GRACE=$((ISOLATION_GRACE + 1))
+    done
+    if [ -r "$STOCK_ISOLATION_MARKER" ]; then
+        echo "deferred_stock_isolation=already-complete uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
+    else
+        {
+            echo "deferred_stock_isolation=begin uptime=$(cat /proc/uptime 2>/dev/null)"
+            pm disable "$STOCK_BOOT"
+            am force-stop "$STOCK_PACKAGE"
+            pm disable "$STOCK_SD"
+            pm disable "$STOCK_PLAY"
+            pm disable "$STOCK_HOME"
+            pm disable "$STOCK_MAIN"
+            MARKER_TMP="$STOCK_ISOLATION_MARKER.tmp.$$"
+            echo "boot_id=$BOOT_ID" > "$MARKER_TMP" && chmod 0600 "$MARKER_TMP" \
+                && mv "$MARKER_TMP" "$STOCK_ISOLATION_MARKER"
+            echo "deferred_stock_isolation=end uptime=$(cat /proc/uptime 2>/dev/null)"
+        } >> "$LOG" 2>&1
+    fi
 fi
-echo "supervisor_complete ticks=$SUPERVISOR_TICKS reasserted=$REASSERTED uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
+echo "supervisor_complete ticks=$SUPERVISOR_TICKS reasserted=$REASSERTED boot_complete_grace=$BOOT_COMPLETE_GRACE uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
 chmod 0644 "$LOG"
 export_log
 exit 0

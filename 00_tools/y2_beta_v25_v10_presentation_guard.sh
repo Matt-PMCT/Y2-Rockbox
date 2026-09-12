@@ -1,9 +1,9 @@
 #!/system/bin/sh
 
-# Beta V2.5 V9: release the native animation only for an authenticated title,
+# Beta V2.5 V10: release the native animation only for an authenticated title,
 # a proven foreground destination, or an explicit route change.  A timer plus
 # route dispatch alone is not presentation evidence and caused V8 artifacts.
-BUILD="y2-beta-v2.5-v9-authenticated-presentation"
+BUILD="y2-beta-v2.5-v10-authenticated-presentation"
 DATA_ROOT="/data/local/tmp/Y2_V81_DEBUG"
 ROUTE_PROPERTY="y2.firmware.route"
 EFFECTIVE_ROUTE_PROPERTY="y2.firmware.effective_route"
@@ -32,13 +32,21 @@ is_mounted() {
 export_log() {
     for TARGET in /storage/sdcard0 /storage/sdcard1; do
         if is_mounted "$TARGET" && [ -d "$TARGET" ]; then
-            TMP="$TARGET/.y2_v25_v9_presentation_latest.txt.$$"
+            TMP="$TARGET/.y2_v25_v10_presentation_latest.txt.$$"
             if cp "$LOG" "$TMP" 2>/dev/null; then
                 chmod 0644 "$TMP" 2>/dev/null
-                mv "$TMP" "$TARGET/y2_v25_v9_presentation_latest.txt" 2>/dev/null || \
+                mv "$TMP" "$TARGET/y2_v25_v10_presentation_latest.txt" 2>/dev/null || \
                     rm -f "$TMP" 2>/dev/null
             else
                 rm -f "$TMP" 2>/dev/null
+            fi
+            BOOT_TMP="$TARGET/.y2_v25_v10_presentation_${BOOT_ID}.txt.$$"
+            if cp "$LOG" "$BOOT_TMP" 2>/dev/null; then
+                chmod 0644 "$BOOT_TMP" 2>/dev/null
+                mv "$BOOT_TMP" "$TARGET/y2_v25_v10_presentation_${BOOT_ID}.txt" 2>/dev/null || \
+                    rm -f "$BOOT_TMP" 2>/dev/null
+            else
+                rm -f "$BOOT_TMP" 2>/dev/null
             fi
         fi
     done
@@ -76,7 +84,7 @@ BOOT_ID=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)
 PHYSICAL_ROUTE=$(getprop "$ROUTE_PROPERTY" 2>/dev/null)
 mkdir -p "$DATA_ROOT"
 chmod 0755 "$DATA_ROOT"
-LOG="$DATA_ROOT/v25-v9-presentation-$BOOT_ID.txt"
+LOG="$DATA_ROOT/v25-v10-presentation-$BOOT_ID.txt"
 setprop "$TITLE_PROPERTY" 0
 echo "build=$BUILD boot_id=$BOOT_ID physical_route=$PHYSICAL_ROUTE started_uptime=$(cat /proc/uptime 2>/dev/null)" > "$LOG"
 chmod 0644 "$LOG"
@@ -109,6 +117,19 @@ while [ "$(getprop "$ROUTE_PROPERTY" 2>/dev/null)" = "$PHYSICAL_ROUTE" ]; do
             case "$FOCUS" in
                 *"org.rockbox/.RockboxActivity"*) RELEASE="rockbox-proven-foreground-fallback" ;;
             esac
+        fi
+    fi
+
+    if [ "$RELEASE" = "rockbox-complete-final-title-direct-record" ]; then
+        echo "event=title-authenticated cycle=$CYCLE uptime=$(cat /proc/uptime 2>/dev/null) title_record=$TITLE_READY_PATH" >> "$LOG"
+        chmod 0644 "$LOG"
+        export_log
+        # Give SurfaceFlinger one bounded beat to commit the native title
+        # framebuffer before the animation is removed.
+        pause_one_second
+        if [ "$(getprop "$DISPATCH_PROPERTY" 2>/dev/null)" != "$BOOT_ID" ] \
+                || ! read_title_ready; then
+            RELEASE=""
         fi
     fi
 

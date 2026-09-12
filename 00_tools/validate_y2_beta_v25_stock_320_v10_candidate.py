@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline integrity and safety checks for the V9 physical candidate."""
+"""Offline integrity and safety checks for the V10 physical candidate."""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILD_PATH = ROOT / "00_tools/build_y2_beta_v25_stock_320_v9_candidate.py"
-SPEC = importlib.util.spec_from_file_location("v9_candidate", BUILD_PATH)
+BUILD_PATH = ROOT / "00_tools/build_y2_beta_v25_stock_320_v10_candidate.py"
+SPEC = importlib.util.spec_from_file_location("v10_candidate", BUILD_PATH)
 BUILD = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
 SPEC.loader.exec_module(BUILD)
@@ -84,23 +84,36 @@ def main() -> None:
                   route == BUILD.ROUTE_SOURCE.read_bytes())
             check(results, f"{image_name}-guard-source-exact",
                   guard == BUILD.GUARD_SOURCE.read_bytes())
-            check(results, f"{image_name}-early-not-boot-complete-gated",
-                  b"Start as soon as Package Manager" in route
+            check(results, f"{image_name}-native-framework-readiness",
+                  b"service check package" in route
+                  and b"service check activity" in route
+                  and b"pm path" not in route
                   and route.find(b"dispatch_route initial") < route.find(b"getprop sys.boot_completed"))
             pre_dispatch = route[:route.find(b"dispatch_route()")]
             check(results, f"{image_name}-no-rockbox-pm-before-launch",
                   b'pm enable "$ROCKBOX_' not in pre_dispatch
                   and b'pm disable "$ROCKBOX_' not in pre_dispatch)
-            check(results, f"{image_name}-bounded-single-final-reassert",
+            check(results, f"{image_name}-bounded-delayed-single-final-reassert",
                   route.count(b"dispatch_route final-framework-reassert") == 1
                   and b'SUPERVISOR_TICKS" -lt 90' in route
-                  and b'REASSERTED" -eq 0' in route)
+                  and b'REASSERTED" -eq 0' in route
+                  and b'BOOT_COMPLETE_GRACE" -ge 5' in route)
             check(results, f"{image_name}-no-blind-presentation-release",
                   b"current-boot-dispatch-hard-bound" not in guard
                   and b"rockbox-proven-foreground-fallback" in guard
                   and b"mResumedActivity" in guard)
             check(results, f"{image_name}-internal-log-export",
-                  b"/storage/sdcard0" in route and b"/storage/sdcard0" in guard)
+                  b"/storage/sdcard0" in route and b"/storage/sdcard0" in guard
+                  and b'route_${BOOT_ID}.txt' in route
+                  and b'presentation_${BOOT_ID}.txt' in guard)
+            check(results, f"{image_name}-authenticated-title-settle",
+                  b"event=title-authenticated" in guard
+                  and b"SurfaceFlinger one bounded beat" in guard
+                  and guard.count(b"pause_one_second") >= 3)
+            check(results, f"{image_name}-stock-isolation-off-critical-path",
+                  b'ISOLATION_GRACE" -lt 7' in route
+                  and b"y2_v25_stock_isolated" in route
+                  and b"deferred_stock_isolation=already-complete" in route)
             check(results, f"{image_name}-no-user-media-delete", all(token not in route + guard
                   for token in (b"rm -rf", b"/Music", b"/music", b"format")))
 
