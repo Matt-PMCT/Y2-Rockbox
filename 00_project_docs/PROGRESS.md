@@ -8870,3 +8870,29 @@ Important flashing constraint:
   `SW_REBOOT` route's explicit `MainActivity` handoff versus Stock's older
   natural HOME/Splash/receiver startup. SD diagnostics will determine whether
   the first-use scan or boot receiver was missed before V8 changes that route.
+
+# 2026-09-13 — Beta V2.5 V8 root cause proven; V9 ready for physical test
+
+- V8 reached Rockbox root only at about 80 seconds and exposed a glitched title
+  frame plus upper-right artifacts at about 70 seconds. Screen sleep passed.
+- The complete V8 internal-storage capture was copied and hash-inventoried under
+  `build-intermediates/beta-v2.5-v8-physical-20260913/`.
+- Logcat proves Android had already launched Rockbox HOME before V8 ran three
+  `pm enable` operations on `org.rockbox`. Each emitted `PACKAGE_CHANGED`; the
+  first force-stopped and killed the foreground Rockbox process. The old guard
+  then released presentation at uptime 66.22 on its hard timer without a title
+  record. This, not an unexplained framework restart, caused the failure.
+- Built V9 from frozen V7. It changes only the route and presentation scripts in
+  boot/recovery, never mutates `org.rockbox` during Rockbox startup, dispatches
+  as soon as Package Manager is usable, keeps one bounded post-framework
+  reassert available, and requires an authenticated title or proven foreground
+  activity before releasing the animation.
+- Exact V9 test artifact SHA-256 is
+  `ab76b7a4c4715f768b4ba0669d05d0393a6e9ded419c5a2f250cc15cf1214222`.
+  Consecutive builds are byte-identical and focused validation passes 41/41.
+- The locked writer plan permits only five state-preserving writes/readbacks:
+  UBOOT, BOOTIMG, RECOVERY, LOGO, and ANDROID. It excludes userdata, FAT,
+  preloader, partition tables, cache, and protected device state.
+- V9 remains test-only and unpublished. The next step is one guarded physical
+  in-place update test with no MicroSD card, followed by capture of the two
+  small internal V9 timeline files.
