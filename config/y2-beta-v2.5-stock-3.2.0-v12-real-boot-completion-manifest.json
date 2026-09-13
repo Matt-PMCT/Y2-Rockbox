@@ -1,0 +1,440 @@
+{
+  "automatic_retry": false,
+  "broker_environment_repair": {
+    "bootclasspath": "/system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/CustomProperties.jar:/system/framework/mediatek-telephony-common.jar:/system/framework/mediatek-tablet.jar",
+    "cause": "init-owned broker lacked a usable Stock 3.2 Android BOOTCLASSPATH",
+    "guard_sha256": "80a64742d5f55a79d663f60ac542485d5c2a7e9bdb3857aeeee7b1cb72342c4a",
+    "image_reports": {
+      "boot.img": {
+        "after_guard_sha256": "80a64742d5f55a79d663f60ac542485d5c2a7e9bdb3857aeeee7b1cb72342c4a",
+        "after_sha256": "8506b6e2d4e2f9d085b1686ba08e01ce15e4c1fa7691458ff31effb9ffa43718",
+        "before_guard_sha256": "bf512399d2c2b29915963a2992c6e45327b2f34238cf8605637c16b0c1acca15",
+        "before_sha256": "489d3aee901b7d413e9b3050e5da0f72ebe68943c61ad0fecc7ed6c987db161d",
+        "changed_ramdisk_payloads": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel_unchanged": true
+      },
+      "recovery.img": {
+        "after_guard_sha256": "80a64742d5f55a79d663f60ac542485d5c2a7e9bdb3857aeeee7b1cb72342c4a",
+        "after_sha256": "bc3cc4e282c58593864fe4dff3b689a13d9a5751ec0ccd3f331979b9dc30f017",
+        "before_guard_sha256": "bf512399d2c2b29915963a2992c6e45327b2f34238cf8605637c16b0c1acca15",
+        "before_sha256": "7bdab079ea40525b03b1264bfba975c35539a2dbd83e308b9a0f12fe104154f2",
+        "changed_ramdisk_payloads": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel_unchanged": true
+      }
+    },
+    "scope": "broker ready/poll child processes only"
+  },
+  "build_identity": {
+    "build_id": "beta-v2.5-stock-3.2.0-v12-real-boot-completion",
+    "frozen_runtime_base_sha256": "70b58cebee84c0c93badfad2a1be1e7ae7d7cfc3fe4d873a936d45503e4d2e34",
+    "main_commit": "6753236b7c89b43f09cd43a7d2061e030cff5e82",
+    "parent_commit": "74ffcdb71f0145311e692d3347591a906a107368",
+    "rockbox_commit": "5073cc9d380f8d01016ace6dceea89e0684038c1",
+    "stage": "real-boot-completion-bridge-with-authenticated-immediate-title"
+  },
+  "enabled_partitions": [
+    "UBOOT",
+    "BOOTIMG",
+    "RECOVERY",
+    "LOGO",
+    "ANDROID"
+  ],
+  "files": {
+    "MT6582_Android_scatter.txt": {
+      "sha256": "dc2f0769ed4697fe16846fab092a2d7fd91f6ea117957c9ec4b8ef5eca83e658",
+      "size": 7673
+    },
+    "boot.img": {
+      "sha256": "a7c0e2f04c1770f4ade3901f2ca383cd57d74099bb2dcade836c527e87d46320",
+      "size": 5804032
+    },
+    "lk.bin": {
+      "sha256": "bd001af26174188ab34bb908b5b99e2bc128aa71299905c27353c67bb84d9664",
+      "size": 242440
+    },
+    "logo.bin": {
+      "sha256": "b1d37ff6c4b4868fe62fb97e662fba768699d0c27219e2199ee816bf643a1a2d",
+      "size": 114955
+    },
+    "recovery.img": {
+      "sha256": "1ce9aa22e273a83913eadb068c4700f8f221a07727392518673df1fa09f073e1",
+      "size": 5793792
+    },
+    "system.img": {
+      "sha256": "6dd013b90be3f3ee2c8b5d109f37dbd513c2b68e1ce0fbc72c827c4551bd4098",
+      "size": 521750884
+    }
+  },
+  "first_boot_guard_lifecycle_repair": {
+    "cause": "V5 framework restart hooks created new guard instances that reset the title gate closed",
+    "changed_entries": {
+      "boot.img": {
+        "after_sha256": "0c2dab9a1054713f2398e973b5b69d9cd6b49e985e945c70f7fd2f6ee936961b",
+        "before_sha256": "8506b6e2d4e2f9d085b1686ba08e01ce15e4c1fa7691458ff31effb9ffa43718",
+        "changed_ramdisk_payloads": [
+          "factory_init.rc",
+          "init.rc"
+        ],
+        "entries": [
+          {
+            "after_sha256": "335e63b02437e4a79c9817e826a28555355988dfe4fe6acb127f6b150e5e7c8a",
+            "before_sha256": "0f89eb0dff61aad615cb319af66a8dd2259c7e7f709ac3e89fc4ab7dfd74b9bf",
+            "path": "factory_init.rc"
+          },
+          {
+            "after_sha256": "710beb3e3b3db9424466c3cfbd16e25791cb9669be3fe715afeba4ae09506c33",
+            "before_sha256": "2b2d8cdeeffe086b25dd671a03e07c11c6dffb4ce0df535e28ae5787e3ada51d",
+            "path": "init.rc"
+          }
+        ]
+      },
+      "recovery.img": {
+        "after_sha256": "315e2c563fb4d77a0c70857f953c88cc28270ac54bc97677d0b3a81ffa66995a",
+        "before_sha256": "bc3cc4e282c58593864fe4dff3b689a13d9a5751ec0ccd3f331979b9dc30f017",
+        "changed_ramdisk_payloads": [
+          "init.rc"
+        ],
+        "entries": [
+          {
+            "after_sha256": "97d3a547dea4c6eb4498740d26ddf6eaabf49bdd41eb61b0acc341b54bdeaf52",
+            "before_sha256": "16ff894622b371f49ebc2878b661e53f7cf75aa901bca74093cd10ab6b39062a",
+            "path": "init.rc"
+          }
+        ]
+      }
+    },
+    "correction": "disabled core-class guard started once at post-fs-data; no framework restart hooks",
+    "observed": "V5 repeatedly buzzed and remained in the native animation after 90 seconds"
+  },
+  "first_boot_route_lifecycle_repair": {
+    "cause": "Stock 3.2 pristine Package Manager reconciliation resets late_start, terminating the disabled oneshot route dispatcher",
+    "changed_entries": {
+      "boot.img": {
+        "after_sha256": "2fc5361ce6dfa25c09486c6e5ff7353f923e1a6496b98deff4e85029e8e26d35",
+        "before_sha256": "0c2dab9a1054713f2398e973b5b69d9cd6b49e985e945c70f7fd2f6ee936961b",
+        "changed_ramdisk_payloads": [
+          "factory_init.rc",
+          "init.rc"
+        ],
+        "entries": [
+          {
+            "after_sha256": "8d8563b2c1ce055b03881fd6b567c84053c7f406eaf6ae5941c415e866b4c864",
+            "before_sha256": "335e63b02437e4a79c9817e826a28555355988dfe4fe6acb127f6b150e5e7c8a",
+            "path": "factory_init.rc",
+            "service": "y2v38setroute"
+          },
+          {
+            "after_sha256": "e0c3f27696a798c3785e1ed42d285425d0a59b5ea26fc755e86bcddca442a954",
+            "before_sha256": "710beb3e3b3db9424466c3cfbd16e25791cb9669be3fe715afeba4ae09506c33",
+            "path": "init.rc",
+            "service": "y2v36stockroute"
+          }
+        ]
+      },
+      "recovery.img": {
+        "after_sha256": "b094990c782c8c26ab4baab9f676e0082250e7763e9a39a6fe08e2fd2d18c136",
+        "before_sha256": "315e2c563fb4d77a0c70857f953c88cc28270ac54bc97677d0b3a81ffa66995a",
+        "changed_ramdisk_payloads": [
+          "init.rc"
+        ],
+        "entries": [
+          {
+            "after_sha256": "74d53c327796eb911df0c3a2d5b95b6621e2a7d7c1d208814ce322fadb4c8c0f",
+            "before_sha256": "97d3a547dea4c6eb4498740d26ddf6eaabf49bdd41eb61b0acc341b54bdeaf52",
+            "path": "init.rc",
+            "service": "y2v38rbroute"
+          }
+        ]
+      }
+    },
+    "correction": "move each explicitly started route-dispatch service from late_start to core; retain disabled oneshot behavior and all route-script bytes",
+    "observed": "V6 animation released at its hard bound, then exposed a black surface; Rockbox title/root and first-life haptic never appeared"
+  },
+  "format_all": false,
+  "image_contract": {
+    "system_decoded_sha256": "bab415841cf4e9b1be91b62c098db84794fd0bbd44510ad5a45cf01011dc0bb1",
+    "system_decoded_size": 859832320,
+    "system_format": "Android sparse without FILL chunks",
+    "system_sparse_sha256": "6dd013b90be3f3ee2c8b5d109f37dbd513c2b68e1ce0fbc72c827c4551bd4098"
+  },
+  "isolation_contract": {
+    "changed_foundation": "ANDROID filesystem rebased onto official Stock 3.2.0",
+    "changed_from_stage1_v2": [
+      "boot.img:sbin/y2v40routeguard.sh",
+      "recovery.img:sbin/y2v40routeguard.sh"
+    ],
+    "changed_from_stage1_v3": [
+      "boot.img:sbin/y2v40routeguard.sh",
+      "recovery.img:sbin/y2v40routeguard.sh"
+    ],
+    "changed_from_stage1_v4": [
+      "boot.img:factory_init.rc:single core-class disabled guard",
+      "boot.img:init.rc:single core-class disabled guard",
+      "recovery.img:init.rc:single core-class disabled guard"
+    ],
+    "changed_from_stage1_v6": [
+      "boot.img:factory_init.rc:y2v38setroute class core",
+      "boot.img:init.rc:y2v36stockroute class core",
+      "recovery.img:init.rc:y2v38rbroute class core"
+    ],
+    "changed_from_stage1_v7": [
+      "boot.img:sbin/y2v36route.sh",
+      "boot.img:sbin/y2v40routeguard.sh",
+      "recovery.img:sbin/y2v36route.sh",
+      "recovery.img:sbin/y2v40routeguard.sh"
+    ],
+    "exact_accepted_beta_v2_components": [
+      "lk.bin",
+      "boot.img",
+      "recovery.img",
+      "logo.bin",
+      "Rockbox.apk",
+      "librockbox.so",
+      "boot broker and boot animation"
+    ],
+    "future_stage_2_fm_work": "blocked until this baseline physically passes",
+    "presentation_repair": "validate the same protocol-v3, current-boot title-ready record directly; never launch the first-boot-sensitive Android content client",
+    "rockbox_fm_state": "exact accepted Beta V2 APK, including its dormant legacy probe; no new V2.5 FM broker or mailbox integration",
+    "sd_logging": "atomic temp-file replacement on mounted SD storage",
+    "unchanged_from_stage1_v2": [
+      "lk.bin",
+      "logo.bin",
+      "system.img",
+      "Rockbox.apk",
+      "native Rockbox core",
+      "Stock 3.2.0 filesystem foundation"
+    ]
+  },
+  "physical_status": "V11 reached Rockbox root in 25 seconds but failed presentation, screen-timeout and USB because Android never completed boot; V12 not tested",
+  "presentation_guard": {
+    "foreground_fail_open_seconds": 45,
+    "image_reports": {
+      "boot.img": {
+        "after_guard_sha256": "bf512399d2c2b29915963a2992c6e45327b2f34238cf8605637c16b0c1acca15",
+        "after_sha256": "489d3aee901b7d413e9b3050e5da0f72ebe68943c61ad0fecc7ed6c987db161d",
+        "before_guard_sha256": "cb8b01169cf86f8ced7b99ffbcf72e3917c56b56140a8d60c4c1a39bb36f7d3d",
+        "before_sha256": "9272587463fb05c7076d8c67fac793e579638d5ccb558d19a353e283e664632b",
+        "changed_ramdisk_payloads": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel_unchanged": true
+      },
+      "recovery.img": {
+        "after_guard_sha256": "bf512399d2c2b29915963a2992c6e45327b2f34238cf8605637c16b0c1acca15",
+        "after_sha256": "7bdab079ea40525b03b1264bfba975c35539a2dbd83e308b9a0f12fe104154f2",
+        "before_guard_sha256": "cb8b01169cf86f8ced7b99ffbcf72e3917c56b56140a8d60c4c1a39bb36f7d3d",
+        "before_sha256": "43c3de3d605f00868ff29055f1c3a368c91b2c6c9897c11442775924bebdfed7",
+        "changed_ramdisk_payloads": [
+          "sbin/y2v40routeguard.sh"
+        ],
+        "kernel_unchanged": true
+      }
+    },
+    "provider_process_launched": false,
+    "record_contract": {
+      "boot_id": "current kernel boot ID",
+      "protocol_version": "3",
+      "route": "rockbox",
+      "title_ready": "1"
+    },
+    "sha256": "bf512399d2c2b29915963a2992c6e45327b2f34238cf8605637c16b0c1acca15",
+    "source": "00_tools/y2_beta_v25_stock_320_presentation_guard_v3.sh"
+  },
+  "preserved_targets": [
+    "PRELOADER",
+    "MBR",
+    "EBR1",
+    "SEC_RO",
+    "EBR2",
+    "CACHE",
+    "USRDATA"
+  ],
+  "product_identity": {
+    "model": "Y2",
+    "product": "Innioasis Y2",
+    "project": "eastaeon82_wet_kk",
+    "soc": "MT6582"
+  },
+  "publication_authorized": false,
+  "safety_gate_acknowledgement": {
+    "commit": "eb3af6da5f07e191971e7cd2e2046e0a205cebd5",
+    "document": "00_project_docs/BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md",
+    "installation_class": "Class A state-preserving Rockbox update",
+    "installer_approval": "development guarded writer only; public paths blocked",
+    "package_approval": "pending",
+    "runtime_approval": "pending",
+    "sha256": "70ae0ba0f62e603d4324d9df2a271b2baf9b4263e2c2411436c361bcf742963b"
+  },
+  "schema": 2,
+  "source": {
+    "accepted_beta_v2_raw_system_sha256": "805ed8a23e1df13867c5ee789117ca90c6680779d20dd8884ad413ddd98fb00c",
+    "accepted_beta_v2_update_only_sha256": "409ddb4d2d18111fb8c3ab619f10f04b916b6b2a3fc04d1d38011324563f326a",
+    "official_stock_3.2.0_archive_sha256": "a9e04111fc8b87c54324e7bc111f1a75d0080de3ea07fa48c82ec30933d833c0",
+    "official_stock_3.2.0_raw_system_sha256": "1dae7a2a47a921243359ec255f0a65a0a7722687d30742fce628929f8432dc84"
+  },
+  "status": "LOCAL PHYSICAL TEST ONLY - NOT FOR PUBLICATION",
+  "system": {
+    "base": "official FM Stock 3.2.0 raw system",
+    "fsck": "all five phases passed read-only",
+    "overlay_hashes": {
+      "/app/Rockbox.apk": "b4a1f9d63436c716dfbb11338bfe427acbc4a4317afb7241c1f30dd0e3315b08",
+      "/bin/bootanimation": "f0141910dc49332c1067923dab57add346a96ed9ed966cdd07f3e7098359c805",
+      "/bin/y2_clock_set": "a5ea6c4c60d701ba357b4dbdb353bff5535bb92bf3a6e4bb856c5525bea36318",
+      "/bin/y2_volume_hold": "3cd6c8e22ae5e796eb7afd3cbcb70af90d549b015f3bcfff2c288d982aa4e73a",
+      "/etc/y2_boot_route_broker.sh": "ae81c389b30d3461d21301e37432daca2c048f48411bf9be684580f2b04c4b56",
+      "/lib/liba52.so": "85ff86ec5739cd923e1dbce6e6074a415d5953d5538feb3fabf101a54c9814b9",
+      "/lib/liba52_rm.so": "4a460252025c5904d721d1ce8b0abebe9b5604dc9489a3d7c0474287e24b0253",
+      "/lib/libaac.so": "45e26e36a5aa76e2fd776b16f657b1bf2df0ee3dcfc10cd6daa0f530d83d2199",
+      "/lib/libaac_bsf.so": "eb36cde1944fb5ee21e6650ae44c11fc201c940c7c3c05a16be2c0453a5ceadd",
+      "/lib/libadx.so": "ea6c8fa596aa1eb18960e45eaef46ba797c208b40102573772a8e4d1ef90cf3d",
+      "/lib/libaiff.so": "6c04a4edf0a5f8d8d7150125ed4befb70069e92b3d4b4e5401d18b4c845254bd",
+      "/lib/libalac.so": "5faa0138fcac6078d0454f66ba452abc6c624b081573fda01477bb2a685b0c79",
+      "/lib/libape.so": "1e567889349577476a0f77d006f3f0352e327dbfa3d25e00efe3ba59d4545eb0",
+      "/lib/libasap.so": "e61b3b1d1a1f1cfa42af233f260b309672be08c37f81c5c604821ff6bd5754fe",
+      "/lib/libatrac3_oma.so": "9e84578182f0ab3a71ef8d2211a016c6ac4a7e99f94d9bf86646eacef4c52b2b",
+      "/lib/libatrac3_rm.so": "81ff9a71d3a1f2dd85f52569f6f18e2f6edc6c1948fd5b08d77ef5f199f4ba39",
+      "/lib/libau.so": "23276445595ed9e419a181b2b932a7e31cc0df5e5782c657b1832887b9db3bbc",
+      "/lib/libay.so": "ee8b724a3062c7521a9cdd3d21394940e0ba8d4fd4dea0d1373f7cc083d2d0c6",
+      "/lib/libcook.so": "b28f372509b817796609750c8b64f1561084f57d866b8b9827744d5a0d88be01",
+      "/lib/libflac.so": "b5893b7b5ea62b7acc111bf0ebe211f067a821c05f8955da5f54f10aa23c3e3f",
+      "/lib/libgbs.so": "754560c4160dc22df591591363250c6de5861bcb28e12f9387171a203ed9e6a9",
+      "/lib/libhes.so": "fc9201b89845a82e0b77c711eba26a40632584a2062d1e89e6ba5b49b2fcaf52",
+      "/lib/libkss.so": "c7384021e5a618e06c947b14b91fa3d4b5e4bfdb72bcafe41d6dd1a2a41ed06a",
+      "/lib/libmisc.so": "ad5c3e365c54a60473122ba58b91f670e35fa5bb7d9e28b92f7973389fa14491",
+      "/lib/libmod.so": "62e15c70fa1cfaa47742a0c48d3509aef0e6ae9a49d5860e1cce875f13891d77",
+      "/lib/libmpa.so": "eb2489446723da915e6a8f67339a142f5843fb5ee9169f247b9e940b0fb3ada1",
+      "/lib/libmpc.so": "3152c786dfd334600d8a5161b6ded7693030dff3e8add765f3c89e164f5ae107",
+      "/lib/libnsf.so": "8d4d53ce9132abc15fe8a2d6998ab43d8eaaeb1cb258a073a36463008efaa831",
+      "/lib/libopus.so": "b2825bcbbea29fa7511e1fb2db5a728424b26653b305c4d15157b367f17fce6e",
+      "/lib/libraac.so": "26c4260dca8b42ba53b647e29194e3e93d782be69f61010012dde2caa754123e",
+      "/lib/librockbox.so": "9b449058cf32873f6b0f3ce9269ac0d4c2ff05b3217b945c1b946123710e299c",
+      "/lib/libsgc.so": "9c928d182ee32dc7c1d1bafeff7e122cad464addd8f906828d2a3976cd45dc24",
+      "/lib/libshorten.so": "49faa12c42d750b719a4f5611ab7867871736b14d25f0f2dd66d7032565a3eee",
+      "/lib/libsid.so": "cdeb6d35b57691d28ef0069f82c9a50a7d4ffc5380f6122e555e52ddbd976fbd",
+      "/lib/libsmaf.so": "5cf5f166aaba9667fdfe8bb4526d41532c7cda552d62994c05f074cba804c85c",
+      "/lib/libspc.so": "f04c220cbf129ce4b0d791957e62564b624918a19d1467bf4cf52ad12112a011",
+      "/lib/libspeex.so": "e4dfbb1ca372c734f66c03b7065bab66bf737f1ff50dc233275c521f300175a8",
+      "/lib/libtta.so": "58c6bd2486f07fdb68fb26eba1050e2698a0cb6a655426e1788272477a637fe7",
+      "/lib/libvgm.so": "edefc199dc4c8e14654c7639a670d43ce58bb694a8dd2be52bc6bad339b3cabe",
+      "/lib/libvorbis.so": "294406b3a9864631d3d9f03fd5c5748a597e562119eb9b21304b667d93980623",
+      "/lib/libvox.so": "d4fc5a3f40ef885b618a075f6e549488f245f070fb707821d359ca7a68d506d2",
+      "/lib/libvtx.so": "e42c71193f60faa4e8b47f82a383bd18cd15c97b39dc7d5b1a153b96ac03003b",
+      "/lib/libwav.so": "f0c2172b6fbe8d7f7f40c8afde89b0e21c63a4584e1f34ea8a2704a67278ce65",
+      "/lib/libwav64.so": "8508f35bd452630bcde848d589d139aafb824ef5a9ae7e43e69cdf3429874c33",
+      "/lib/libwavpack.so": "740b9c5254751d8b3e2c0960158fd37910a438f8fab71041a208b3a24e2a6e32",
+      "/lib/libwma.so": "b5eb15d72146492ce6bbc341defecee5ab06771a48f2baabdda977d350af874f",
+      "/lib/libwmapro.so": "591ed096282e57614dbdfc328c308f0467c7414ef83521dca94e252f840de9b6",
+      "/media/bootanimation.zip": "37b338d0511a6d4754f773707987a25e4dcd97668d94c2cb616b24a509634e73",
+      "/usr/keylayout/mtk-tpd-kpd.kl": "4bdd1312fa2e281df22ab35ed1c5860c9d40e597b3fa8567fc4b5e496f1ffbdd",
+      "/usr/keylayout/mtk-tpd.kl": "4bdd1312fa2e281df22ab35ed1c5860c9d40e597b3fa8567fc4b5e496f1ffbdd"
+    },
+    "overlay_paths": [
+      "/app/Rockbox.apk",
+      "/bin/bootanimation",
+      "/bin/y2_clock_set",
+      "/bin/y2_volume_hold",
+      "/etc/y2_boot_route_broker.sh",
+      "/media/bootanimation.zip",
+      "/usr/keylayout/mtk-tpd-kpd.kl",
+      "/usr/keylayout/mtk-tpd.kl",
+      "/lib/liba52.so",
+      "/lib/liba52_rm.so",
+      "/lib/libaac.so",
+      "/lib/libaac_bsf.so",
+      "/lib/libadx.so",
+      "/lib/libaiff.so",
+      "/lib/libalac.so",
+      "/lib/libape.so",
+      "/lib/libasap.so",
+      "/lib/libatrac3_oma.so",
+      "/lib/libatrac3_rm.so",
+      "/lib/libau.so",
+      "/lib/libay.so",
+      "/lib/libcook.so",
+      "/lib/libflac.so",
+      "/lib/libgbs.so",
+      "/lib/libhes.so",
+      "/lib/libkss.so",
+      "/lib/libmisc.so",
+      "/lib/libmod.so",
+      "/lib/libmpa.so",
+      "/lib/libmpc.so",
+      "/lib/libnsf.so",
+      "/lib/libopus.so",
+      "/lib/libraac.so",
+      "/lib/librockbox.so",
+      "/lib/libsgc.so",
+      "/lib/libshorten.so",
+      "/lib/libsid.so",
+      "/lib/libsmaf.so",
+      "/lib/libspc.so",
+      "/lib/libspeex.so",
+      "/lib/libtta.so",
+      "/lib/libvgm.so",
+      "/lib/libvorbis.so",
+      "/lib/libvox.so",
+      "/lib/libvtx.so",
+      "/lib/libwav.so",
+      "/lib/libwav64.so",
+      "/lib/libwavpack.so",
+      "/lib/libwma.so",
+      "/lib/libwmapro.so"
+    ],
+    "raw_bytes": 859832320,
+    "raw_sha256": "bab415841cf4e9b1be91b62c098db84794fd0bbd44510ad5a45cf01011dc0bb1",
+    "rockbox_apk_sha256": "b4a1f9d63436c716dfbb11338bfe427acbc4a4317afb7241c1f30dd0e3315b08",
+    "rockbox_fm_integration": false,
+    "sd_boot_logging": "unchanged accepted Beta V2 /storage/sdcard0|1 exporter",
+    "sparse_sha256": "6dd013b90be3f3ee2c8b5d109f37dbd513c2b68e1ce0fbc72c827c4551bd4098"
+  },
+  "v12_boot_completion_correction": {
+    "changed_entries": {
+      "boot.img": {
+        "after_sha256": "a7c0e2f04c1770f4ade3901f2ca383cd57d74099bb2dcade836c527e87d46320",
+        "before_sha256": "2fc5361ce6dfa25c09486c6e5ff7353f923e1a6496b98deff4e85029e8e26d35",
+        "entries": [
+          {
+            "after_sha256": "d30ae81d95053ceb381063fc3abeb25a1c0de547d9c521a51a8306cc4a5a3a78",
+            "before_sha256": "e248253536cbd80f32b595320e6a8851f2126362db8dceb73b3960ce1fa2bd22",
+            "path": "sbin/y2v36route.sh"
+          },
+          {
+            "after_sha256": "d05411c5d78f58112212069d854147ea0ef921a5cf0b54ba65a49452e13f16d1",
+            "before_sha256": "80a64742d5f55a79d663f60ac542485d5c2a7e9bdb3857aeeee7b1cb72342c4a",
+            "path": "sbin/y2v40routeguard.sh"
+          }
+        ]
+      },
+      "recovery.img": {
+        "after_sha256": "1ce9aa22e273a83913eadb068c4700f8f221a07727392518673df1fa09f073e1",
+        "before_sha256": "b094990c782c8c26ab4baab9f676e0082250e7763e9a39a6fe08e2fd2d18c136",
+        "entries": [
+          {
+            "after_sha256": "d30ae81d95053ceb381063fc3abeb25a1c0de547d9c521a51a8306cc4a5a3a78",
+            "before_sha256": "e248253536cbd80f32b595320e6a8851f2126362db8dceb73b3960ce1fa2bd22",
+            "path": "sbin/y2v36route.sh"
+          },
+          {
+            "after_sha256": "d05411c5d78f58112212069d854147ea0ef921a5cf0b54ba65a49452e13f16d1",
+            "before_sha256": "80a64742d5f55a79d663f60ac542485d5c2a7e9bdb3857aeeee7b1cb72342c4a",
+            "path": "sbin/y2v40routeguard.sh"
+          }
+        ]
+      }
+    },
+    "correction": "never disable or force-stop Stock on Rockbox/settings routes; observe real sys.boot_completed=1 for five seconds and reassert the authenticated route at most once, and only if its destination lost foreground",
+    "internal_logs": [
+      "/data/local/tmp/Y2_V81_DEBUG/v25-v12-route-<boot-id>.txt",
+      "/data/local/tmp/Y2_V81_DEBUG/v25-v12-presentation-<boot-id>.txt"
+    ],
+    "presentation": "release immediately after a twice-validated protocol-v3 current-boot title record; native Rockbox retains the accepted 2.5-second title hold",
+    "usb_policy": "no USB patch; retest the accepted USB path after real boot completion",
+    "v11_evidence": "V11 released presentation at uptime 19.45, then disabled five Stock components and force-stopped Stock at uptime 27.31-32.04; live state remained sys.boot_completed empty, mBootCompleted=false and USB LUN empty",
+    "v11_userdata_repair": "when the exact V11 isolation marker exists, re-enable only its five Stock components before route dispatch and remove the marker"
+  },
+  "whole_user_erase": false
+}
