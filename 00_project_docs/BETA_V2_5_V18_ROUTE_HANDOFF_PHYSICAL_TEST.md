@@ -36,7 +36,7 @@ Focused validation passes 38/38. The offline writer plan permits exactly UBOOT, 
 
 1. Flash the frozen V18 package with the exact guarded wrapper and require all five writes/readbacks.
 2. Leave USB storage off. Boot with the USB cable attached so the host can begin polling ADB immediately.
-3. The host records boot ID, physical/effective route, dispatch, title gate, bootanimation state, focused activity, current-boot route/title files, and focused logcat until Rockbox root or the hard timeout.
+3. Run `00_tools/capture_y2_v18_live_boot.py`. It records boot ID, physical/effective route, dispatch, title gate, bootanimation state, focused activity, current-boot route/title files, and logcat until presentation succeeds or the hard timeout.
 4. The user records static-logo timing, animation start, haptic behavior, visible Rockbox title, root time, dimming, and artifacts.
 5. Require responsive root, screen timeout, Power sleep, Centre wake, and clean USB-mode entry/return.
 
