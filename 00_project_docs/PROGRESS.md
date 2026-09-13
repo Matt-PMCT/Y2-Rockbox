@@ -2,6 +2,33 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-13 — V15 Clean Boot Passed; V16 USB-Overlay Guard Built
+
+Status: V15 rejected for USB artifacts; V16 deterministic/offline-qualified and awaiting guarded physical flash
+
+- V15 reached a clean, responsive Rockbox root in 28 seconds with working
+  screen timeout and power sleep. No root artifacts appeared, but the title
+  was not visibly held and plugging in USB exposed upper artifacts.
+- Current-boot evidence proves the title guard consumed the entire native
+  2.5-second title dwell. USB media broadcasts then repeatedly relaunched
+  Stock 3.2 and its `StateBarService` faster than the inherited one-second
+  package-level guard reacted.
+- V16 retains two pre-reveal absence checks at 500 ms intervals and replaces
+  the USB guard with 100 ms, current-boot-authorized, exact-PID suppression.
+  It makes no persistent package/component changes and does not touch user
+  storage.
+- V16 changes only `sbin/y2v40routeguard.sh` and `sbin/y2v39usbguard.sh` in
+  boot/recovery. Stock 3.2.0 system, Rockbox APK/native runtime, LK, logo, and
+  all other payloads are byte-identical to V15.
+- Exact package SHA-256:
+  `efda0da2e15f0e4e09c6882ac57d08499278dea9d3cd21e98b90a798f348cb13`.
+  Three builds matched and focused validation passes 45/45.
+- The locked plan remains Class A, no-format, state-preserving, exactly five
+  targets/five full readbacks, with zero protected overlaps. Publication is
+  blocked.
+- Physical handoff:
+  `00_project_docs/BETA_V2_5_V16_USB_OVERLAY_GUARD_PHYSICAL_TEST_HANDOFF.md`.
+
 # 2026-09-13 — V14 Overlay Cause Proven; V15 Test Candidate Built
 
 Status: V14 physically rejected; V15 deterministic/offline-qualified and awaiting guarded physical flash
