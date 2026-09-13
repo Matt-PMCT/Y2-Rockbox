@@ -9014,3 +9014,24 @@ Important flashing constraint:
 - V9 remains test-only and unpublished. The next step is one guarded physical
   in-place update test with no MicroSD card, followed by capture of the two
   small internal V9 timeline files.
+
+# 2026-09-13 — V17 live ADB failure captured; V18 route handoff repaired
+
+- V17 is physically rejected. On the failed boot, Rockbox was resumed and
+  focused and had published a valid current-boot protocol-v3 title record, but
+  `y2.firmware.effective_route` was blank. The presentation guard therefore
+  left bootanimation running indefinitely over a healthy Rockbox activity.
+- The V17 dispatcher wrote that volatile property once without verification;
+  the guard did not use the root-owned current-boot route record as fallback.
+- V18 adds bounded set/get verification before route dispatch. Its presentation
+  guard accepts the root-owned route record only when both boot ID and physical
+  route match the current boot, then heals the volatile property.
+- V18 changes only the route and presentation scripts in boot/recovery. The
+  complete Stock 3.2.0 system image and all other V17 payloads remain exact.
+- Package SHA-256 is
+  `8ff86514b8ea12c76c6cc5d42ef7ce51e83c0e859a375905c5780d9304591af1`;
+  focused offline validation passes 38/38. The guarded plan remains five
+  state-preserving writes/readbacks with no preloader, table, cache, userdata,
+  FAT/MicroSD, whole-USER erase, format, or protected-range access.
+- V18 remains test-only and unpublished. Next is a plugged-in live ADB boot
+  test, followed by one unplugged cold-boot presentation gate if it passes.
