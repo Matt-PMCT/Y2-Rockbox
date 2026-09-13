@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline integrity and safety checks for the V10 physical candidate."""
+"""Offline integrity and safety checks for the V11 physical candidate."""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILD_PATH = ROOT / "00_tools/build_y2_beta_v25_stock_320_v10_candidate.py"
-SPEC = importlib.util.spec_from_file_location("v10_candidate", BUILD_PATH)
+BUILD_PATH = ROOT / "00_tools/build_y2_beta_v25_stock_320_v11_candidate.py"
+SPEC = importlib.util.spec_from_file_location("v11_candidate", BUILD_PATH)
 BUILD = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
 SPEC.loader.exec_module(BUILD)
@@ -89,6 +89,11 @@ def main() -> None:
                   and b"service check activity" in route
                   and b"pm path" not in route
                   and route.find(b"dispatch_route initial") < route.find(b"getprop sys.boot_completed"))
+            check(results, f"{image_name}-independent-service-predicates",
+                  b'case "$PACKAGE_SERVICE" in *"package: found"*) PACKAGE_FOUND=1' in route
+                  and b'case "$ACTIVITY_SERVICE" in *"activity: found"*) ACTIVITY_FOUND=1' in route
+                  and b'"$PACKAGE_FOUND" -eq 1 ] && [ "$ACTIVITY_FOUND" -eq 1' in route
+                  and b'case "$PACKAGE_SERVICE:$ACTIVITY_SERVICE"' not in route)
             pre_dispatch = route[:route.find(b"dispatch_route()")]
             check(results, f"{image_name}-no-rockbox-pm-before-launch",
                   b'pm enable "$ROCKBOX_' not in pre_dispatch

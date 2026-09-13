@@ -1,9 +1,9 @@
 #!/system/bin/sh
 
-# Beta V2.5 V10: preserve the accepted Beta V2 route without mutating the
+# Beta V2.5 V11: preserve the accepted Beta V2 route without mutating the
 # running Rockbox package or starting Java package-manager clients while the
 # framework is reconciling a newly initialized data partition.
-BUILD="y2-beta-v2.5-v10-native-readiness-supervisor"
+BUILD="y2-beta-v2.5-v11-corrected-native-readiness-supervisor"
 PHYSICAL_ROUTE="$1"
 DATA_ROOT="/data/local/tmp/Y2_V81_DEBUG"
 ROUTE_MAP_FILE="/data/system/y2_boot_routes.conf"
@@ -42,18 +42,18 @@ is_mounted() {
 export_log() {
     for TARGET in /storage/sdcard0 /storage/sdcard1; do
         if is_mounted "$TARGET" && [ -d "$TARGET" ]; then
-            TMP="$TARGET/.y2_v25_v10_route_latest.txt.$$"
+            TMP="$TARGET/.y2_v25_v11_route_latest.txt.$$"
             if cp "$LOG" "$TMP" 2>/dev/null; then
                 chmod 0644 "$TMP" 2>/dev/null
-                mv "$TMP" "$TARGET/y2_v25_v10_route_latest.txt" 2>/dev/null || \
+                mv "$TMP" "$TARGET/y2_v25_v11_route_latest.txt" 2>/dev/null || \
                     rm -f "$TMP" 2>/dev/null
             else
                 rm -f "$TMP" 2>/dev/null
             fi
-            BOOT_TMP="$TARGET/.y2_v25_v10_route_${BOOT_ID}.txt.$$"
+            BOOT_TMP="$TARGET/.y2_v25_v11_route_${BOOT_ID}.txt.$$"
             if cp "$LOG" "$BOOT_TMP" 2>/dev/null; then
                 chmod 0644 "$BOOT_TMP" 2>/dev/null
-                mv "$BOOT_TMP" "$TARGET/y2_v25_v10_route_${BOOT_ID}.txt" 2>/dev/null || \
+                mv "$BOOT_TMP" "$TARGET/y2_v25_v11_route_${BOOT_ID}.txt" 2>/dev/null || \
                     rm -f "$BOOT_TMP" 2>/dev/null
             else
                 rm -f "$BOOT_TMP" 2>/dev/null
@@ -108,7 +108,7 @@ BOOT_ID=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)
 [ -n "$BOOT_ID" ] || BOOT_ID="noid"
 mkdir -p "$DATA_ROOT"
 chmod 0755 "$DATA_ROOT"
-LOG="$DATA_ROOT/v25-v10-route-$BOOT_ID.txt"
+LOG="$DATA_ROOT/v25-v11-route-$BOOT_ID.txt"
 ROUTE_FILE="$DATA_ROOT/effective-route-$BOOT_ID.txt"
 ROUTE_TMP="$ROUTE_FILE.tmp.$$"
 {
@@ -142,13 +142,15 @@ FRAMEWORK_ATTEMPT=0
 while [ "$FRAMEWORK_ATTEMPT" -lt 90 ]; do
     PACKAGE_SERVICE=$(service check package 2>/dev/null)
     ACTIVITY_SERVICE=$(service check activity 2>/dev/null)
-    case "$PACKAGE_SERVICE:$ACTIVITY_SERVICE" in
-        *"package: found":"activity: found"*)
-            FRAMEWORK_READY=1
-            echo "framework_ready_attempt=$FRAMEWORK_ATTEMPT uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
-            break
-            ;;
-    esac
+    PACKAGE_FOUND=0
+    ACTIVITY_FOUND=0
+    case "$PACKAGE_SERVICE" in *"package: found"*) PACKAGE_FOUND=1 ;; esac
+    case "$ACTIVITY_SERVICE" in *"activity: found"*) ACTIVITY_FOUND=1 ;; esac
+    if [ "$PACKAGE_FOUND" -eq 1 ] && [ "$ACTIVITY_FOUND" -eq 1 ]; then
+        FRAMEWORK_READY=1
+        echo "framework_ready_attempt=$FRAMEWORK_ATTEMPT uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
+        break
+    fi
     FRAMEWORK_ATTEMPT=$((FRAMEWORK_ATTEMPT + 1))
     pause_one_second
 done
@@ -177,7 +179,7 @@ fi
 
 dispatch_route() {
     LABEL="$1"
-    RESULT="$DATA_ROOT/.v25-v10-dispatch-$BOOT_ID-$$.txt"
+    RESULT="$DATA_ROOT/.v25-v11-dispatch-$BOOT_ID-$$.txt"
     bounded_command "$RESULT" am start -n "$ROUTER_HOME" \
         --es physical_route "$PHYSICAL_ROUTE" --es route "$ROUTE" \
         --es boot_id "$BOOT_ID"

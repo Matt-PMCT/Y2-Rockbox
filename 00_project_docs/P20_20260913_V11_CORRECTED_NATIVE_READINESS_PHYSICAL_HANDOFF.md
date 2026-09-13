@@ -1,4 +1,4 @@
-# Beta V2.5 V10 native-readiness physical handoff
+# Beta V2.5 V11 corrected native-readiness physical handoff
 
 Date: 2026-09-13 (Australia/Sydney)
 
@@ -8,7 +8,7 @@ Status: local physical-test candidate only. Publication remains blocked.
 
 Beta V2.5 remains the accepted Beta V2 Rockbox baseline paired with the
 official Innioasis Stock UI 3.2.0 system. FM radio work is deferred to V3.
-The V10 payload delta from frozen Stage1 V7 is limited to the route and
+The V11 payload delta from frozen Stage1 V7 is limited to the route and
 presentation scripts in `boot.img` and `recovery.img`.
 
 ## Proven first-boot diagnosis
@@ -27,7 +27,23 @@ boot authenticated the route at 15.7 seconds, published the title at 19.0
 seconds, completed supervision at 26.7 seconds, and physically reached a
 responsive Rockbox root in about 27 seconds.
 
-## V10 corrections
+## V10 failure and V11 correction
+
+V10 failed closed on the physical Y2: its animation remained foreground past
+70 seconds and neither the title nor Rockbox root appeared. The cause is
+deterministic. V10 concatenated the outputs of two `service check` commands
+and attempted to match `package: found` directly adjacent to `activity:
+found`. The real output contains a second `Service` prefix between those
+fragments, so the combined pattern could never succeed and the presentation
+gate could never open.
+
+V11 tests package and activity readiness independently, requiring both flags
+before dispatch. Its validator explicitly rejects the broken V10 combined
+predicate. The presentation gate remains fail-closed if authenticated title
+evidence never appears; an indefinite animation is therefore diagnostic, not
+a timer-based route release.
+
+## Retained route hardening
 
 - Replace repeated Java `pm path` readiness probes with native Binder
   discovery using `service check package` and `service check activity`.
@@ -48,16 +64,18 @@ responsive Rockbox root in about 27 seconds.
 
 Package:
 
-`build-intermediates/Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-v10-native-readiness-TEST-ONLY.zip`
+`build-intermediates/Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-v11-corrected-native-readiness-TEST-ONLY.zip`
 
 SHA-256:
 
-`e8451bc38a443f4196b407aa5628204411b5e0a1405db04ad0b4cadccdd3f539`
+`21356df3187c0b814ebdf5375f9fcec9557ecb579ec6202248f4874d39159206`
 
 The archive has eight top-level members and exactly five enabled write
 targets: UBOOT, BOOTIMG, RECOVERY, LOGO, ANDROID. It contains no preloader,
 MBR/EBR, cache, userdata, FAT, or formatting payload. Offline validation passes
-45/45 checks. The guarded writer is hash-bound to this exact archive and plans
+47/47 checks. A deterministic rebuild reproduced the archive and writer
+manifest hashes byte-for-byte. The guarded writer is hash-bound to this exact
+archive and plans
 five writes plus full readback without whole-USER erase.
 
 ## Updater CE boundary
@@ -72,7 +90,7 @@ receive full readback verification.
 
 ## Next physical gate
 
-1. Flash the exact V10 candidate with the guarded local writer.
+1. Flash the exact V11 candidate with the guarded local writer.
 2. Cold boot with no MicroSD installed.
 3. Confirm Spyce static logo and first haptic appear promptly.
 4. Confirm animation begins at the accepted Beta V2 timing and shows no upper
@@ -80,7 +98,7 @@ receive full readback verification.
 5. Confirm the Rockbox title is visible and responsive root is reached near
    the established 27-28 second primed-data baseline.
 6. Confirm screen timeout, centre wake, and power sleep.
-7. Enable USB, capture both boot-ID-specific V10 logs, then turn USB off and
+7. Enable USB, capture both boot-ID-specific V11 logs, then turn USB off and
    confirm Rockbox returns cleanly.
 
 An intentionally blank userdata test is a separate recovery qualification:
