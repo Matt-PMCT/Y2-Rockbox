@@ -49,7 +49,7 @@
       "size": 7673
     },
     "boot.img": {
-      "sha256": "e1bee2eff0d5b291e485720e933d8f443f651c690a834ba2889e080b6a2d2377",
+      "sha256": "60bd50111efe8d5fba409ff44dc6d96c49649435efa82e00c9f9088d152287d0",
       "size": 5806080
     },
     "lk.bin": {
@@ -61,7 +61,7 @@
       "size": 114955
     },
     "recovery.img": {
-      "sha256": "72eb03d5159abcd3d3ac0fff085c7132a417636f3c2e2abda7fbd119460ac769",
+      "sha256": "876b2e1cbf31e3cac0a3b368a167e5b454887d8cb77abc37f25de9707e52a29e",
       "size": 5795840
     },
     "system.img": {
@@ -209,8 +209,10 @@
     "changed_from_v17": [
       "boot.img:sbin/y2v36route.sh",
       "boot.img:sbin/y2v40routeguard.sh",
+      "boot.img:sbin/y2v39usbguard.sh",
       "recovery.img:sbin/y2v36route.sh",
-      "recovery.img:sbin/y2v40routeguard.sh"
+      "recovery.img:sbin/y2v40routeguard.sh",
+      "recovery.img:sbin/y2v39usbguard.sh"
     ],
     "exact_accepted_beta_v2_components": [
       "lk.bin",
@@ -606,8 +608,12 @@
           "after_sha256": "b1ab51f7ec7bde3ccf1144b497176f95bf64e0f3435f7e23c988d58666b76be7",
           "before_sha256": "216b922d5a76449cbfae8e27f5d7406e895d9c9ac35d71ba29b83e9622595b38"
         },
+        "sbin/y2v39usbguard.sh": {
+          "after_sha256": "8c4b5f590ab99b1e672c7e5cc0c06aafc7b430c2d3a6f9097b1a13438fdb3b8d",
+          "before_sha256": "e261dfbf31d90e8ae14f1f2e95786c3828fcd241649d8ce245892d39c4e3d261"
+        },
         "sbin/y2v40routeguard.sh": {
-          "after_sha256": "fe88a8e0380e9fd4985940763cafd571422d87d77ac706430306a8539b13ca72",
+          "after_sha256": "9af75122dbaac49617408b1bd4f8c2df0149f9d375ad4fbc2be435a46e01b07e",
           "before_sha256": "7feec7750bde465558e9cbb1234ebd1253d62d8f34354cdc8d97c6fdd10595d5"
         }
       },
@@ -616,17 +622,22 @@
           "after_sha256": "b1ab51f7ec7bde3ccf1144b497176f95bf64e0f3435f7e23c988d58666b76be7",
           "before_sha256": "216b922d5a76449cbfae8e27f5d7406e895d9c9ac35d71ba29b83e9622595b38"
         },
+        "sbin/y2v39usbguard.sh": {
+          "after_sha256": "8c4b5f590ab99b1e672c7e5cc0c06aafc7b430c2d3a6f9097b1a13438fdb3b8d",
+          "before_sha256": "e261dfbf31d90e8ae14f1f2e95786c3828fcd241649d8ce245892d39c4e3d261"
+        },
         "sbin/y2v40routeguard.sh": {
-          "after_sha256": "fe88a8e0380e9fd4985940763cafd571422d87d77ac706430306a8539b13ca72",
+          "after_sha256": "9af75122dbaac49617408b1bd4f8c2df0149f9d375ad4fbc2be435a46e01b07e",
           "before_sha256": "7feec7750bde465558e9cbb1234ebd1253d62d8f34354cdc8d97c6fdd10595d5"
         }
       }
     },
     "component_state_mutation": false,
     "dispatcher": "verified atomic current-boot route record plus bounded property set/get verification before dispatch",
-    "guard": "non-sticky root-owned current-boot route fallback with exact boot-ID and physical-route validation plus session-long volatile-property healing",
+    "guard": "root-owned current-boot route record is authoritative for all route values, with non-sticky session-long volatile-property healing",
     "observed": "Rockbox resumed and published a current-boot protocol-v3 title record, but y2.firmware.effective_route was blank and bootanimation remained running",
     "system_partition_changed": false,
+    "usb_guard": "the same exact current-boot route record remains authoritative throughout USB monitoring",
     "userdata_or_media_mutation": false,
     "v17_boot_id": "cfe393c6-51f2-4f0d-969a-0ee13fbe7fef"
   },

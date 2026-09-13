@@ -18,10 +18,11 @@ BUILD = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
 SPEC.loader.exec_module(BUILD)
 
-PACKAGE_SHA256 = "ea9a70a9110f3aa1bebef92026fc73748d0cc915074e5d5c1622dae8cc550fe2"
-WRITER_MANIFEST_SHA256 = "57730ef9be1707b34d4397c9d49d85a6db3ff75c1cc546163f9b2e9963bd4d16"
+PACKAGE_SHA256 = "387608c01c09db8055040e119da1720f07762d66922ec938357b3e4e90d87f7b"
+WRITER_MANIFEST_SHA256 = "ed2b5d63263204067587c0b657a8f3f5df193fc112a52fc1d3f464594ec43bb9"
 ROUTE_SHA256 = "b1ab51f7ec7bde3ccf1144b497176f95bf64e0f3435f7e23c988d58666b76be7"
-GUARD_SHA256 = "fe88a8e0380e9fd4985940763cafd571422d87d77ac706430306a8539b13ca72"
+GUARD_SHA256 = "9af75122dbaac49617408b1bd4f8c2df0149f9d375ad4fbc2be435a46e01b07e"
+USB_GUARD_SHA256 = "8c4b5f590ab99b1e672c7e5cc0c06aafc7b430c2d3a6f9097b1a13438fdb3b8d"
 
 
 def file_hash(path: Path) -> str:
@@ -44,9 +45,11 @@ def main() -> None:
     check("v18-package-pinned", file_hash(BUILD.OUT) == PACKAGE_SHA256)
     check("writer-manifest-pinned", file_hash(BUILD.WRITER_MANIFEST) == WRITER_MANIFEST_SHA256)
     check("route-and-guard-pinned", file_hash(BUILD.ROUTE_AUDIT) == ROUTE_SHA256
-          and file_hash(BUILD.GUARD_AUDIT) == GUARD_SHA256)
+          and file_hash(BUILD.GUARD_AUDIT) == GUARD_SHA256
+          and file_hash(BUILD.USB_GUARD_AUDIT) == USB_GUARD_SHA256)
     check("route-shell-syntax", subprocess.run(["sh", "-n", str(BUILD.ROUTE_AUDIT)]).returncode == 0)
     check("guard-shell-syntax", subprocess.run(["sh", "-n", str(BUILD.GUARD_AUDIT)]).returncode == 0)
+    check("usb-guard-shell-syntax", subprocess.run(["sh", "-n", str(BUILD.USB_GUARD_AUDIT)]).returncode == 0)
 
     with zipfile.ZipFile(BUILD.OUT) as archive, zipfile.ZipFile(BUILD.V17_PACKAGE) as base:
         check("zip-crc", archive.testzip() is None)
@@ -97,13 +100,16 @@ def main() -> None:
             current_map = {entry["name"]: entry for entry in entries}
             base_map = {entry["name"]: entry for entry in base_entries}
             delta = sorted(name for name in set(current_map) | set(base_map) if current_map.get(name) != base_map.get(name))
-            check(f"{image_name}-ramdisk-delta-exact", delta == ["sbin/y2v36route.sh", "sbin/y2v40routeguard.sh"])
+            check(f"{image_name}-ramdisk-delta-exact", delta ==
+                  ["sbin/y2v36route.sh", "sbin/y2v39usbguard.sh", "sbin/y2v40routeguard.sh"])
             check(f"{image_name}-non-ramdisk-unchanged", parts["kernel"] == base_parts["kernel"]
                   and parts["second"] == base_parts["second"] and parts["dt"] == base_parts["dt"]
                   and header[:4] == base_header[:4] and header[8:] == base_header[8:])
             route = current_map["sbin/y2v36route.sh"]["data"]
             guard = current_map["sbin/y2v40routeguard.sh"]["data"]
-            check(f"{image_name}-scripts-exact", route == route_expected and guard == guard_expected)
+            usb_guard = current_map["sbin/y2v39usbguard.sh"]["data"]
+            check(f"{image_name}-scripts-exact", route == route_expected and guard == guard_expected
+                  and usb_guard == BUILD.USB_GUARD_AUDIT.read_bytes())
             check(f"{image_name}-publish-before-dispatch", route.find(b"EFFECTIVE_ROUTE_PUBLISHED=0")
                   < route.find(b"FRAMEWORK_READY=0") < route.find(b"dispatch_route()"))
             check(f"{image_name}-bounded-set-get-verification", b'[ "$EFFECTIVE_ROUTE_ATTEMPT" -lt 30 ]' in route
@@ -125,6 +131,9 @@ def main() -> None:
                    b'[ "$FILE_PHYSICAL" != "$PHYSICAL_ROUTE" ]')))
             check(f"{image_name}-fallback-heals-property", b'setprop "$EFFECTIVE_ROUTE_PROPERTY" "$RESOLVED_ROUTE"' in guard
                   and b'HEALED_ROUTE=$(getprop "$EFFECTIVE_ROUTE_PROPERTY"' in guard)
+            check(f"{image_name}-durable-file-authoritative", guard.find(b'FILE_PHYSICAL=$(read_kv')
+                  < guard.find(b'OBSERVED_ROUTE=$(getprop "$EFFECTIVE_ROUTE_PROPERTY"')
+                  and b'if [ "$OBSERVED_ROUTE" != "$RESOLVED_ROUTE" ]' in guard)
             check(f"{image_name}-non-sticky-session-healing", guard.count(b'    ROUTE=""\n') >= 2
                   and b'if resolve_effective_route; then ROUTE="$RESOLVED_ROUTE"; fi' in guard
                   and b'never retain an earlier route after resolution fails' in guard)
@@ -133,6 +142,13 @@ def main() -> None:
                    b"stock_process_running", b"pre-reveal-revalidation-passed")))
             check(f"{image_name}-v17-overlay-bounds-retained", b'[ "$SUPPRESS_STABLE" -ge 2 ]' in guard
                   and b'[ "$SUPPRESS_ATTEMPT" -lt 8 ] && sleep 0.5' in guard)
+            check(f"{image_name}-usb-current-boot-route-authority", all(token in usb_guard for token in
+                  (b'ROUTE_FILE="$DATA_ROOT/effective-route-$BOOT_ID.txt"',
+                   b'USB_FILE_PHYSICAL=$(read_kv "$ROUTE_FILE" physical_route)',
+                   b'USB_FILE_BOOT_ID=$(read_kv "$ROUTE_FILE" boot_id)',
+                   b'[ "$USB_FILE_PHYSICAL" != "$PHYSICAL_ROUTE" ]',
+                   b'[ "$USB_FILE_BOOT_ID" != "$BOOT_ID" ]',
+                   b'resolve_current_route && [ "$USB_RESOLVED_ROUTE" = "rockbox" ]')))
 
     failed = [item["name"] for item in results if not item["passed"]]
     output = {"passed": len(results) - len(failed), "total": len(results), "failed": failed, "results": results}

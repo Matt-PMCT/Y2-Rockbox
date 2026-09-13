@@ -12,12 +12,12 @@
     },
     {
       "name": "boot.img",
-      "sha256": "e1bee2eff0d5b291e485720e933d8f443f651c690a834ba2889e080b6a2d2377",
+      "sha256": "60bd50111efe8d5fba409ff44dc6d96c49649435efa82e00c9f9088d152287d0",
       "size": 5806080
     },
     {
       "name": "recovery.img",
-      "sha256": "72eb03d5159abcd3d3ac0fff085c7132a417636f3c2e2abda7fbd119460ac769",
+      "sha256": "876b2e1cbf31e3cac0a3b368a167e5b454887d8cb77abc37f25de9707e52a29e",
       "size": 5795840
     },
     {
@@ -32,17 +32,17 @@
     },
     {
       "name": "UPDATE-MANIFEST.json",
-      "sha256": "6a2ab58684908aeca11446ab2919ea3eadedf0d393b17c0003dbb380fddf7e3f",
-      "size": 31819
+      "sha256": "34e92410f59dfb6414322e14c8be5f94b0ad5d4021053281aab8d8bfb0b8604c",
+      "size": 32468
     },
     {
       "name": "SHA256SUMS.txt",
-      "sha256": "dd799e638eaa44fe2680b5b92555e742371d0219d938be38d0ee8b4aef1b1178",
+      "sha256": "e4cf1484b8512eb330d654601746bdea029da1bddcfd20201bcbd35c87751a6b",
       "size": 472
     }
   ],
   "output": {
     "member_count": 8,
-    "sha256": "ea9a70a9110f3aa1bebef92026fc73748d0cc915074e5d5c1622dae8cc550fe2"
+    "sha256": "387608c01c09db8055040e119da1720f07762d66922ec938357b3e4e90d87f7b"
   }
 }

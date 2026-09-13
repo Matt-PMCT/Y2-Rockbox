@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_BINDING = ROOT / "00_tools/run_y2_beta_v25_stock_320_v17_bounded_overlay_guard_guarded_writer_offline.py"
 BASE_BINDING_SHA256 = "86e3f67165428edc5c82d285f8412af82adcba9afe004deea07596a95fff9b94"
 LOCKED_PACKAGE = ROOT / "build-intermediates/Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-v18-route-handoff-repair-TEST-ONLY.zip"
-LOCKED_PACKAGE_SHA256 = "ea9a70a9110f3aa1bebef92026fc73748d0cc915074e5d5c1622dae8cc550fe2"
+LOCKED_PACKAGE_SHA256 = "387608c01c09db8055040e119da1720f07762d66922ec938357b3e4e90d87f7b"
 LOCKED_MANIFEST = ROOT / "config/y2-beta-v2.5-stock-3.2.0-v18-route-handoff-repair-writer-manifest.json"
-LOCKED_MANIFEST_SHA256 = "57730ef9be1707b34d4397c9d49d85a6db3ff75c1cc546163f9b2e9963bd4d16"
+LOCKED_MANIFEST_SHA256 = "ed2b5d63263204067587c0b657a8f3f5df193fc112a52fc1d3f464594ec43bb9"
 PINNED_PYTHON = ROOT.parents[1] / "y2-rbox-toolchains/innioasis-readback-venv/bin/python"
 PINNED_PYTHON_SHA256 = "abc1d6707b5f79cf5a1c6d9a851837d771096711ae7294f3d48a53c9ab8e551f"
 

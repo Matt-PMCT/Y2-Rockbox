@@ -26,6 +26,7 @@ OUT = ROOT / f"build-intermediates/Y2-Rockbox-Beta-v0.2.5-{BUILD_ID}-TEST-ONLY.z
 REPORT = WORK / "build-report.json"
 ROUTE_AUDIT = WORK / "y2v36route.v18.sh"
 GUARD_AUDIT = WORK / "y2v40routeguard.v18.sh"
+USB_GUARD_AUDIT = WORK / "y2v39usbguard.v18.sh"
 MANIFEST = ROOT / f"config/y2-{BUILD_ID}-manifest.json"
 WRITER_MANIFEST = ROOT / f"config/y2-{BUILD_ID}-writer-manifest.json"
 
@@ -140,8 +141,6 @@ read_kv() {
 }
 
 resolve_effective_route() {
-    RESOLVED_ROUTE=$(getprop "$EFFECTIVE_ROUTE_PROPERTY" 2>/dev/null)
-    case "$RESOLVED_ROUTE" in rockbox|stock|settings) return 0 ;; esac
     FILE_PHYSICAL=$(read_kv "$ROUTE_FILE" physical_route)
     FILE_ROUTE=$(read_kv "$ROUTE_FILE" route)
     FILE_BOOT_ID=$(read_kv "$ROUTE_FILE" boot_id)
@@ -152,9 +151,12 @@ resolve_effective_route() {
     fi
     case "$FILE_ROUTE" in rockbox|stock|settings) ;; *) RESOLVED_ROUTE=""; return 1 ;; esac
     RESOLVED_ROUTE="$FILE_ROUTE"
-    setprop "$EFFECTIVE_ROUTE_PROPERTY" "$RESOLVED_ROUTE"
-    HEALED_ROUTE=$(getprop "$EFFECTIVE_ROUTE_PROPERTY" 2>/dev/null)
-    echo "event=effective-route-file-fallback route=$RESOLVED_ROUTE healed=$HEALED_ROUTE uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
+    OBSERVED_ROUTE=$(getprop "$EFFECTIVE_ROUTE_PROPERTY" 2>/dev/null)
+    if [ "$OBSERVED_ROUTE" != "$RESOLVED_ROUTE" ]; then
+        setprop "$EFFECTIVE_ROUTE_PROPERTY" "$RESOLVED_ROUTE"
+        HEALED_ROUTE=$(getprop "$EFFECTIVE_ROUTE_PROPERTY" 2>/dev/null)
+        echo "event=effective-route-file-authority route=$RESOLVED_ROUTE previous=$OBSERVED_ROUTE healed=$HEALED_ROUTE uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
+    fi
     return 0
 }
 
@@ -216,12 +218,70 @@ resolve_effective_route() {
     return text.encode("ascii")
 
 
-def patch_image(name: str, image: bytes, route: bytes, guard: bytes):
+def v18_usb_guard() -> bytes:
+    text = V17.v17_usb_guard().decode("ascii")
+    text = replace_once(
+        text,
+        'BUILD="y2-beta-v2.5-v17-bounded-exact-pid-usb-overlay-guard"',
+        'BUILD="y2-beta-v2.5-v18-current-boot-route-usb-overlay-guard"',
+        "USB guard identity",
+    )
+    text = replace_once(
+        text,
+        'LOG="$DATA_ROOT/usb-root-broker-$BOOT_ID.txt"\n'
+        'PHYSICAL_ROUTE=$(getprop "$PHYSICAL_ROUTE_PROPERTY" 2>/dev/null)\n',
+        'LOG="$DATA_ROOT/usb-root-broker-$BOOT_ID.txt"\n'
+        'PHYSICAL_ROUTE=$(getprop "$PHYSICAL_ROUTE_PROPERTY" 2>/dev/null)\n'
+        'ROUTE_FILE="$DATA_ROOT/effective-route-$BOOT_ID.txt"\n',
+        "USB current-boot route file",
+    )
+    helper = r'''
+read_kv() {
+    FILE="$1"
+    KEY="$2"
+    [ -r "$FILE" ] || return 1
+    while IFS= read LINE || [ -n "$LINE" ]; do
+        case "$LINE" in "$KEY="*) echo "${LINE#*=}"; return 0 ;; esac
+    done < "$FILE"
+    return 1
+}
+
+resolve_current_route() {
+    USB_FILE_PHYSICAL=$(read_kv "$ROUTE_FILE" physical_route)
+    USB_FILE_ROUTE=$(read_kv "$ROUTE_FILE" route)
+    USB_FILE_BOOT_ID=$(read_kv "$ROUTE_FILE" boot_id)
+    if [ "$USB_FILE_PHYSICAL" != "$PHYSICAL_ROUTE" ] ||
+       [ "$USB_FILE_BOOT_ID" != "$BOOT_ID" ]; then
+        USB_RESOLVED_ROUTE=""
+        return 1
+    fi
+    case "$USB_FILE_ROUTE" in rockbox|stock|settings) ;; *) USB_RESOLVED_ROUTE=""; return 1 ;; esac
+    USB_RESOLVED_ROUTE="$USB_FILE_ROUTE"
+    USB_OBSERVED_ROUTE=$(getprop "$ROUTE_PROPERTY" 2>/dev/null)
+    if [ "$USB_OBSERVED_ROUTE" != "$USB_RESOLVED_ROUTE" ]; then
+        setprop "$ROUTE_PROPERTY" "$USB_RESOLVED_ROUTE"
+    fi
+    return 0
+}
+
+'''
+    text = replace_once(text, "log_event() {\n", helper + "log_event() {\n", "USB route resolver")
+    text = replace_once(
+        text,
+        '        [ "$(getprop "$ROUTE_PROPERTY" 2>/dev/null)" = "rockbox" ] &&\n',
+        '        resolve_current_route && [ "$USB_RESOLVED_ROUTE" = "rockbox" ] &&\n',
+        "USB durable route authority",
+    )
+    return text.encode("ascii")
+
+
+def patch_image(name: str, image: bytes, route: bytes, guard: bytes, usb_guard: bytes):
     tools = V17.V15.V14.V13.V12.V7.V6.V5.V4.V3
     parts, mtk_header, entries = tools.ramdisk(image)
     entry_map = {entry["name"]: entry for entry in entries}
     changes = {}
-    for path, data in (("sbin/y2v36route.sh", route), ("sbin/y2v40routeguard.sh", guard)):
+    for path, data in (("sbin/y2v36route.sh", route), ("sbin/y2v40routeguard.sh", guard),
+                       ("sbin/y2v39usbguard.sh", usb_guard)):
         before = entry_map[path]["data"]
         entry_map[path]["data"] = data
         entry_map[path]["mode"] = 0o100750
@@ -231,7 +291,9 @@ def patch_image(name: str, image: bytes, route: bytes, guard: bytes):
     result = tools.PATCHER.build_boot_image(parts, ramdisk)
     final_parts, final_header, final_entries = tools.ramdisk(result)
     final_map = {entry["name"]: entry for entry in final_entries}
-    if final_map["sbin/y2v36route.sh"]["data"] != route or final_map["sbin/y2v40routeguard.sh"]["data"] != guard:
+    if (final_map["sbin/y2v36route.sh"]["data"] != route
+            or final_map["sbin/y2v40routeguard.sh"]["data"] != guard
+            or final_map["sbin/y2v39usbguard.sh"]["data"] != usb_guard):
         raise RuntimeError(f"{name}: route handoff reconstruction mismatch")
     if (final_parts["kernel"] != parts["kernel"] or final_parts["second"] != parts["second"]
             or final_parts["dt"] != parts["dt"] or final_header[:4] != mtk_header[:4]
@@ -256,11 +318,13 @@ def main() -> None:
     source_map = {entry["name"]: entry for entry in source_entries}
     route = v18_route(source_map["sbin/y2v36route.sh"]["data"])
     guard = v18_guard()
+    usb_guard = v18_usb_guard()
     ROUTE_AUDIT.write_bytes(route)
     GUARD_AUDIT.write_bytes(guard)
+    USB_GUARD_AUDIT.write_bytes(usb_guard)
     reports = {}
     for name in ("boot.img", "recovery.img"):
-        members[name], reports[name] = patch_image(name, members[name], route, guard)
+        members[name], reports[name] = patch_image(name, members[name], route, guard, usb_guard)
 
     manifest = json.loads(members["UPDATE-MANIFEST.json"])
     manifest["physical_status"] = "V17 failed: valid Rockbox title/root existed behind animation while effective route property was blank; V18 not tested"
@@ -270,7 +334,8 @@ def main() -> None:
         "v17_boot_id": "cfe393c6-51f2-4f0d-969a-0ee13fbe7fef",
         "observed": "Rockbox resumed and published a current-boot protocol-v3 title record, but y2.firmware.effective_route was blank and bootanimation remained running",
         "dispatcher": "verified atomic current-boot route record plus bounded property set/get verification before dispatch",
-        "guard": "non-sticky root-owned current-boot route fallback with exact boot-ID and physical-route validation plus session-long volatile-property healing",
+        "guard": "root-owned current-boot route record is authoritative for all route values, with non-sticky session-long volatile-property healing",
+        "usb_guard": "the same exact current-boot route record remains authoritative throughout USB monitoring",
         "system_partition_changed": False,
         "component_state_mutation": False,
         "userdata_or_media_mutation": False,
@@ -284,7 +349,8 @@ def main() -> None:
     }
     manifest["isolation_contract"]["changed_from_v17"] = [
         "boot.img:sbin/y2v36route.sh", "boot.img:sbin/y2v40routeguard.sh",
-        "recovery.img:sbin/y2v36route.sh", "recovery.img:sbin/y2v40routeguard.sh",
+        "boot.img:sbin/y2v39usbguard.sh", "recovery.img:sbin/y2v36route.sh",
+        "recovery.img:sbin/y2v40routeguard.sh", "recovery.img:sbin/y2v39usbguard.sh",
     ]
     package_members = V17.V15.V14.V13.V12.V7.V6.V5.V4.V3.V2.PACKAGE_MEMBERS
     for name, data in members.items():
@@ -312,6 +378,7 @@ def main() -> None:
               "sha256": file_hash(OUT), "base_package_sha256": V17_PACKAGE_SHA256,
               "writer_manifest": str(WRITER_MANIFEST), "writer_manifest_sha256": file_hash(WRITER_MANIFEST),
               "changed_payloads": changed, "route_sha256": digest(route), "guard_sha256": digest(guard),
+              "usb_guard_sha256": digest(usb_guard),
               "system_img_unchanged": members["system.img"] == original["system.img"], "image_reports": reports,
               "device_accessed": False, "physical_tested": False, "publication_authorized": False}
     REPORT.write_text(json.dumps(report, indent=2) + "\n")

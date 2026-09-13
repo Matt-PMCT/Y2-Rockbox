@@ -9031,8 +9031,10 @@ Important flashing constraint:
 - V18 changes only the route and presentation scripts in boot/recovery. The
   complete Stock 3.2.0 system image and all other V17 payloads remain exact.
 - Package SHA-256 is
-  `ea9a70a9110f3aa1bebef92026fc73748d0cc915074e5d5c1622dae8cc550fe2`;
-  focused offline validation passes 43/43. Both current and legacy manifest
+  `387608c01c09db8055040e119da1720f07762d66922ec938357b3e4e90d87f7b`.
+  The current-boot route record now also governs USB monitoring and conflicting
+  nonblank route properties are healed rather than trusted. Focused validation
+  passes 48/48. Both current and legacy manifest
   fields now bind the same decoded/sparse Stock 3.2.0 image identities. The guarded plan remains five
   state-preserving writes/readbacks with no preloader, table, cache, userdata,
   FAT/MicroSD, whole-USER erase, format, or protected-range access.

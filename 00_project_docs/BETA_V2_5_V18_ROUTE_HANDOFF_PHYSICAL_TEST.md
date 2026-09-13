@@ -12,25 +12,26 @@ Evidence is local under `build-intermediates/beta-v2.5-v17-physical-fail-2026091
 
 ## V18 correction
 
-V18 retains the exact V17 Stock 3.2.0 system image, APKs, native Rockbox core, LK, logo, USB guard, and system broker. It changes only `sbin/y2v36route.sh` and `sbin/y2v40routeguard.sh` in boot and recovery.
+V18 retains the exact V17 Stock 3.2.0 system image, APKs, native Rockbox core, LK, logo, and system broker. It changes only `sbin/y2v36route.sh`, `sbin/y2v40routeguard.sh`, and `sbin/y2v39usbguard.sh` in boot and recovery.
 
 - The route dispatcher verifies the completed atomic route record, then performs a bounded set/get loop and refuses to dispatch until both durable and volatile handoffs read back exactly.
-- The presentation guard first uses a valid property. If it is missing, it accepts the root-owned route record only when its boot ID and physical route exactly match the current boot.
-- A validated file fallback heals the volatile property and records the event in the internal presentation log. The guard repeats that validation/healing throughout the Rockbox session and clears its route state before every resolution attempt.
+- The presentation guard always treats the root-owned route record as authoritative only when its boot ID and physical route exactly match the current boot; a nonblank but conflicting property is not trusted.
+- The guard heals a missing, invalid, or conflicting volatile property, repeats validation throughout the Rockbox session, and clears its route state before every resolution attempt. The USB guard uses the same current-boot authority.
 - Current-boot dispatch acknowledgement, protocol-v3 Rockbox title record, Stock-process absence checks, and pre-reveal revalidation remain mandatory.
 - No component enable/disable, package clear, package stopped-state, userdata/media mutation, format, or whole-USER erase is added.
 
 ## Frozen identity
 
 - Package: `build-intermediates/Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-v18-route-handoff-repair-TEST-ONLY.zip`
-- Package SHA-256: `ea9a70a9110f3aa1bebef92026fc73748d0cc915074e5d5c1622dae8cc550fe2`
-- Writer manifest SHA-256: `57730ef9be1707b34d4397c9d49d85a6db3ff75c1cc546163f9b2e9963bd4d16`
+- Package SHA-256: `387608c01c09db8055040e119da1720f07762d66922ec938357b3e4e90d87f7b`
+- Writer manifest SHA-256: `ed2b5d63263204067587c0b657a8f3f5df193fc112a52fc1d3f464594ec43bb9`
 - Route script SHA-256: `b1ab51f7ec7bde3ccf1144b497176f95bf64e0f3435f7e23c988d58666b76be7`
-- Presentation guard SHA-256: `fe88a8e0380e9fd4985940763cafd571422d87d77ac706430306a8539b13ca72`
+- Presentation guard SHA-256: `9af75122dbaac49617408b1bd4f8c2df0149f9d375ad4fbc2be435a46e01b07e`
+- USB guard SHA-256: `8c4b5f590ab99b1e672c7e5cc0c06aafc7b430c2d3a6f9097b1a13438fdb3b8d`
 - Decoded Android SHA-256: `2a8e20c16c6ca2be37c82a0b6fac96497bac8dda272a1b2a52358a87d18ddbf7` (byte-identical to V17)
-- Approval token: `Y2-V25-V18-ROUTE-HANDOFF-EA9A70A9`
+- Approval token: `Y2-V25-V18-ROUTE-HANDOFF-387608C0`
 
-Focused validation passes 43/43 and binds the decoded/sparse Stock 3.2.0 identities in both active and legacy manifest fields. The offline writer plan permits exactly UBOOT, BOOTIMG, RECOVERY, LOGO, and ANDROID followed by five full readbacks. It writes no preloader, partition table, cache, userdata, FAT/shared storage, MicroSD, or protected device range.
+Focused validation passes 48/48 and binds the decoded/sparse Stock 3.2.0 identities in both active and legacy manifest fields. The offline writer plan permits exactly UBOOT, BOOTIMG, RECOVERY, LOGO, and ANDROID followed by five full readbacks. It writes no preloader, partition table, cache, userdata, FAT/shared storage, MicroSD, or protected device range.
 
 ## Plugged-in diagnostic boot gate
 
