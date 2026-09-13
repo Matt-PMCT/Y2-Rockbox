@@ -2,6 +2,31 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-13 — V13 Runtime Path Passed; V14 Presentation Repair Built
+
+Status: V13 presentation-rejected; V14 test-only candidate awaiting guarded physical flash
+
+- V13 proved the corrected clean-Stock route ordering: live capture showed
+  `sys.boot_completed=1`, `mBootCompleted=true`, User 0 `RUNNING`, responsive
+  Rockbox, working screen timeout and power sleep, an attached USB
+  mass-storage LUN, clean USB-off return, and normal power-off.
+- V13 still showed transient upper-edge artifacts. Its current-boot final title
+  authenticated at uptime 19.22 seconds and presentation released at 19.28,
+  while clean accepted evidence allowed at least about 654 ms of compositor
+  time.
+- V14 changes only `sbin/y2v40routeguard.sh` in boot and recovery. It waits a
+  bounded 750 ms after the authenticated protocol-v3 Rockbox title record,
+  then revalidates the physical route, effective route, dispatch boot ID, and
+  title record before releasing the animation.
+- Exact V14 package SHA-256 is
+  `7008F885D6EE28B2B23F9A413532DD94D78E893BCC02C6E67F13ECD0703030A4`.
+  It rebuilt byte-identically twice; focused validation passes `58/58`.
+- The package is Class A state-preserving, five-target, no-format, and remains
+  explicitly blocked from publication. Stock 3.2, the accepted Beta V2 APK and
+  native runtime, route dispatcher, USB policy, logo, and animation are
+  unchanged from the fully read-back V13 candidate.
+- Handoff: `BETA_V2_5_V14_PHYSICAL_TEST_HANDOFF.md`.
+
 # 2026-09-12 — V7 Clean-State Failure Isolated; V8 Internal Diagnostic Ready
 
 Status: V7 rejected; V8 diagnostic-only image awaits controlled clean-state test
