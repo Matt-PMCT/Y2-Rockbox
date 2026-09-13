@@ -2,6 +2,38 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-13 — V16 Blocked Offline; V17 Bounded Overlay Guard Built
+
+Status: V17 deterministic, independently audited, and qualified for one guarded physical test; publication blocked
+
+- V15's boot/root behavior passed at 28 seconds without boot artifacts, but
+  its two-second absence gate consumed the native Rockbox title and USB media
+  broadcasts exposed the Stock `StateBarService` overlay.
+- V16 was not flashed. Review found an inherited system-broker package
+  force-stop and insufficient disconnect rearm evidence.
+- V17 uses only current-boot-authorized, `/proc`-revalidated exact-PID cleanup
+  in both the 100 ms USB monitor and Stock system broker. It caps suppression
+  at 12 kills per session and rearms after five seconds of continuous physical
+  disconnect. The USB screen requires two Stock-absence observations.
+- The presentation guard now performs two 500 ms absence checks, intended to
+  expose roughly one second of the authenticated native Rockbox title without
+  delaying the root unnecessarily.
+- V17 changes only two ramdisk scripts in boot/recovery and the system broker.
+  It makes no package/component, userdata, shared-storage, or MicroSD mutation.
+- Exact package SHA-256:
+  `b09addf481b2f4adc1f576b31e6fae627d33b9f05b7efa4ee3498b8c1c642531`.
+  Two deterministic builds matched and focused validation passes 46/46.
+- The corrected guarded writer is bound to V17's decoded ANDROID SHA-256
+  `2a8e20c16c6ca2be37c82a0b6fac96497bac8dda272a1b2a52358a87d18ddbf7`.
+  Its offline plan is exactly five writes/five full readbacks, no format,
+  no whole-USER erase, no preloader write, and zero protected overlaps.
+- Independent review passed V17 for one controlled physical test and confirmed
+  the wrong-token path rejects before device access. Remaining timing risks
+  require physical checks of title visibility, USB artifacts/return, and sleep.
+- Physical handoff:
+  `00_project_docs/BETA_V2_5_V17_BOUNDED_OVERLAY_GUARD_PHYSICAL_TEST_HANDOFF.md`.
+- Publication remains blocked.
+
 # 2026-09-13 — V15 Clean Boot Passed; V16 USB-Overlay Guard Built
 
 Status: V15 rejected for USB artifacts; V16 deterministic/offline-qualified and awaiting guarded physical flash
