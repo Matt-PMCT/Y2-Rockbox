@@ -9023,14 +9023,17 @@ Important flashing constraint:
   left bootanimation running indefinitely over a healthy Rockbox activity.
 - The V17 dispatcher wrote that volatile property once without verification;
   the guard did not use the root-owned current-boot route record as fallback.
-- V18 adds bounded set/get verification before route dispatch. Its presentation
-  guard accepts the root-owned route record only when both boot ID and physical
-  route match the current boot, then heals the volatile property.
+- V18 now verifies the completed atomic route record and adds bounded set/get
+  verification before route dispatch. Its presentation guard accepts the
+  root-owned route record only when both boot ID and physical route match the
+  current boot, clears stale in-memory route state before each resolution, and
+  keeps validation/property healing active throughout the Rockbox session.
 - V18 changes only the route and presentation scripts in boot/recovery. The
   complete Stock 3.2.0 system image and all other V17 payloads remain exact.
 - Package SHA-256 is
-  `8ff86514b8ea12c76c6cc5d42ef7ce51e83c0e859a375905c5780d9304591af1`;
-  focused offline validation passes 38/38. The guarded plan remains five
+  `ea9a70a9110f3aa1bebef92026fc73748d0cc915074e5d5c1622dae8cc550fe2`;
+  focused offline validation passes 43/43. Both current and legacy manifest
+  fields now bind the same decoded/sparse Stock 3.2.0 image identities. The guarded plan remains five
   state-preserving writes/readbacks with no preloader, table, cache, userdata,
   FAT/MicroSD, whole-USER erase, format, or protected-range access.
 - V18 remains test-only and unpublished. Next is a plugged-in live ADB boot

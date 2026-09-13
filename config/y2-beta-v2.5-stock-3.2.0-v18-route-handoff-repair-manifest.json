@@ -49,7 +49,7 @@
       "size": 7673
     },
     "boot.img": {
-      "sha256": "529c43f5734972bc824bba7c291e8fbb3e6961fd7e6cc381b1d9a6ef8e734cb0",
+      "sha256": "e1bee2eff0d5b291e485720e933d8f443f651c690a834ba2889e080b6a2d2377",
       "size": 5806080
     },
     "lk.bin": {
@@ -61,7 +61,7 @@
       "size": 114955
     },
     "recovery.img": {
-      "sha256": "b346384b45d53d43da579f0c8d588318329546152117d4408c4409e7704d4624",
+      "sha256": "72eb03d5159abcd3d3ac0fff085c7132a417636f3c2e2abda7fbd119460ac769",
       "size": 5795840
     },
     "system.img": {
@@ -156,10 +156,10 @@
   },
   "format_all": false,
   "image_contract": {
-    "system_decoded_sha256": "bab415841cf4e9b1be91b62c098db84794fd0bbd44510ad5a45cf01011dc0bb1",
+    "system_decoded_sha256": "2a8e20c16c6ca2be37c82a0b6fac96497bac8dda272a1b2a52358a87d18ddbf7",
     "system_decoded_size": 859832320,
     "system_format": "Android sparse without FILL chunks",
-    "system_sparse_sha256": "6dd013b90be3f3ee2c8b5d109f37dbd513c2b68e1ce0fbc72c827c4551bd4098"
+    "system_sparse_sha256": "a65889044be7ae180990408aae0475b5c606ed17bc1fc073936332752656ebb6"
   },
   "isolation_contract": {
     "changed_foundation": "ANDROID filesystem rebased onto official Stock 3.2.0",
@@ -603,28 +603,28 @@
     "changed_entries": {
       "boot.img": {
         "sbin/y2v36route.sh": {
-          "after_sha256": "1e48646a41b18ee1321b2e5650894306c276856ce6c332b28dc40388d04fb3fd",
+          "after_sha256": "b1ab51f7ec7bde3ccf1144b497176f95bf64e0f3435f7e23c988d58666b76be7",
           "before_sha256": "216b922d5a76449cbfae8e27f5d7406e895d9c9ac35d71ba29b83e9622595b38"
         },
         "sbin/y2v40routeguard.sh": {
-          "after_sha256": "688c8d4fc9249b14b2b85fa669b5d3f74d37f64d9fafa058b420cb970774f8b8",
+          "after_sha256": "fe88a8e0380e9fd4985940763cafd571422d87d77ac706430306a8539b13ca72",
           "before_sha256": "7feec7750bde465558e9cbb1234ebd1253d62d8f34354cdc8d97c6fdd10595d5"
         }
       },
       "recovery.img": {
         "sbin/y2v36route.sh": {
-          "after_sha256": "1e48646a41b18ee1321b2e5650894306c276856ce6c332b28dc40388d04fb3fd",
+          "after_sha256": "b1ab51f7ec7bde3ccf1144b497176f95bf64e0f3435f7e23c988d58666b76be7",
           "before_sha256": "216b922d5a76449cbfae8e27f5d7406e895d9c9ac35d71ba29b83e9622595b38"
         },
         "sbin/y2v40routeguard.sh": {
-          "after_sha256": "688c8d4fc9249b14b2b85fa669b5d3f74d37f64d9fafa058b420cb970774f8b8",
+          "after_sha256": "fe88a8e0380e9fd4985940763cafd571422d87d77ac706430306a8539b13ca72",
           "before_sha256": "7feec7750bde465558e9cbb1234ebd1253d62d8f34354cdc8d97c6fdd10595d5"
         }
       }
     },
     "component_state_mutation": false,
-    "dispatcher": "bounded set/get verification before dispatch",
-    "guard": "root-owned current-boot route record fallback with exact boot-ID and physical-route validation plus volatile-property healing",
+    "dispatcher": "verified atomic current-boot route record plus bounded property set/get verification before dispatch",
+    "guard": "non-sticky root-owned current-boot route fallback with exact boot-ID and physical-route validation plus session-long volatile-property healing",
     "observed": "Rockbox resumed and published a current-boot protocol-v3 title record, but y2.firmware.effective_route was blank and bootanimation remained running",
     "system_partition_changed": false,
     "userdata_or_media_mutation": false,

@@ -18,10 +18,10 @@ BUILD = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
 SPEC.loader.exec_module(BUILD)
 
-PACKAGE_SHA256 = "8ff86514b8ea12c76c6cc5d42ef7ce51e83c0e859a375905c5780d9304591af1"
-WRITER_MANIFEST_SHA256 = "bddc0aedd5d8fa28e526e0953014b9505689830ddb222f56b2808c077c3cfbdb"
-ROUTE_SHA256 = "1e48646a41b18ee1321b2e5650894306c276856ce6c332b28dc40388d04fb3fd"
-GUARD_SHA256 = "688c8d4fc9249b14b2b85fa669b5d3f74d37f64d9fafa058b420cb970774f8b8"
+PACKAGE_SHA256 = "ea9a70a9110f3aa1bebef92026fc73748d0cc915074e5d5c1622dae8cc550fe2"
+WRITER_MANIFEST_SHA256 = "57730ef9be1707b34d4397c9d49d85a6db3ff75c1cc546163f9b2e9963bd4d16"
+ROUTE_SHA256 = "b1ab51f7ec7bde3ccf1144b497176f95bf64e0f3435f7e23c988d58666b76be7"
+GUARD_SHA256 = "fe88a8e0380e9fd4985940763cafd571422d87d77ac706430306a8539b13ca72"
 
 
 def file_hash(path: Path) -> str:
@@ -73,6 +73,10 @@ def main() -> None:
               and manifest["publication_authorized"] is False)
         check("build-identity", manifest["build_identity"]["build_id"] == BUILD.BUILD_ID)
         check("stock-320-foundation", manifest["system"]["base"] == "official FM Stock 3.2.0 raw system")
+        check("image-contract-current", manifest["image_contract"]["system_decoded_sha256"]
+              == manifest["system"]["raw_sha256"] == "2a8e20c16c6ca2be37c82a0b6fac96497bac8dda272a1b2a52358a87d18ddbf7"
+              and manifest["image_contract"]["system_sparse_sha256"]
+              == manifest["system"]["sparse_sha256"] == BUILD.digest(archive.read("system.img")))
         check("state-preserving", manifest["whole_user_erase"] is False and manifest["format_all"] is False)
         correction = manifest["v18_route_handoff_correction"]
         check("bounded-durable-handoff-claim", correction["system_partition_changed"] is False
@@ -106,6 +110,12 @@ def main() -> None:
                   and b'OBSERVED_ROUTE=$(getprop "$EFFECTIVE_ROUTE_PROPERTY"' in route
                   and b'[ "$OBSERVED_ROUTE" = "$ROUTE" ]' in route
                   and b"effective-route-publication-timeout" in route)
+            check(f"{image_name}-durable-file-verified-before-property", route.find(b"ROUTE_FILE_DURABLE=0")
+                  < route.find(b"EFFECTIVE_ROUTE_PUBLISHED=0")
+                  and b"effective-route-file-verification-failed" in route
+                  and all(token in route for token in
+                          (b'[ "$FILE_PHYSICAL" = "$PHYSICAL_ROUTE" ]',
+                           b'[ "$FILE_ROUTE" = "$ROUTE" ]', b'[ "$FILE_BOOT_ID" = "$BOOT_ID" ]')))
             check(f"{image_name}-current-boot-file-fallback", all(token in guard for token in
                   (b'ROUTE_FILE="$DATA_ROOT/effective-route-$BOOT_ID.txt"',
                    b'FILE_PHYSICAL=$(read_kv "$ROUTE_FILE" physical_route)',
@@ -115,6 +125,9 @@ def main() -> None:
                    b'[ "$FILE_PHYSICAL" != "$PHYSICAL_ROUTE" ]')))
             check(f"{image_name}-fallback-heals-property", b'setprop "$EFFECTIVE_ROUTE_PROPERTY" "$RESOLVED_ROUTE"' in guard
                   and b'HEALED_ROUTE=$(getprop "$EFFECTIVE_ROUTE_PROPERTY"' in guard)
+            check(f"{image_name}-non-sticky-session-healing", guard.count(b'    ROUTE=""\n') >= 2
+                  and b'if resolve_effective_route; then ROUTE="$RESOLVED_ROUTE"; fi' in guard
+                  and b'never retain an earlier route after resolution fails' in guard)
             check(f"{image_name}-strict-title-authority-retained", all(token in guard for token in
                   (b'[ "$(getprop "$DISPATCH_PROPERTY"', b"read_title_ready",
                    b"stock_process_running", b"pre-reveal-revalidation-passed")))

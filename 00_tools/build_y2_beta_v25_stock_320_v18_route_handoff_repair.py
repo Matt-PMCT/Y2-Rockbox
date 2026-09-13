@@ -66,7 +66,23 @@ def v18_route(data: bytes) -> bytes:
     before = '''setprop "$EFFECTIVE_ROUTE_PROPERTY" "$ROUTE"
 setprop "$DISPATCH_PROPERTY" ""
 '''
-    after = r'''EFFECTIVE_ROUTE_PUBLISHED=0
+    after = r'''ROUTE_FILE_DURABLE=0
+FILE_PHYSICAL=$(read_kv "$ROUTE_FILE" physical_route)
+FILE_ROUTE=$(read_kv "$ROUTE_FILE" route)
+FILE_BOOT_ID=$(read_kv "$ROUTE_FILE" boot_id)
+if [ "$FILE_PHYSICAL" = "$PHYSICAL_ROUTE" ] &&
+   [ "$FILE_ROUTE" = "$ROUTE" ] &&
+   [ "$FILE_BOOT_ID" = "$BOOT_ID" ]; then
+    ROUTE_FILE_DURABLE=1
+fi
+if [ "$ROUTE_FILE_DURABLE" -ne 1 ]; then
+    rm -f "$ROUTE_TMP" 2>/dev/null
+    echo "result=effective-route-file-verification-failed physical=$FILE_PHYSICAL route=$FILE_ROUTE boot_id=$FILE_BOOT_ID uptime=$(cat /proc/uptime 2>/dev/null)" >> "$LOG"
+    chmod 0644 "$LOG"
+    export_log
+    exit 0
+fi
+EFFECTIVE_ROUTE_PUBLISHED=0
 EFFECTIVE_ROUTE_ATTEMPT=0
 while [ "$EFFECTIVE_ROUTE_ATTEMPT" -lt 30 ]; do
     setprop "$EFFECTIVE_ROUTE_PROPERTY" "$ROUTE"
@@ -163,16 +179,39 @@ resolve_effective_route() {
         text,
         '    CANDIDATE=$(getprop "$EFFECTIVE_ROUTE_PROPERTY" 2>/dev/null)\n'
         '    case "$CANDIDATE" in rockbox|stock|settings) ROUTE="$CANDIDATE" ;; esac\n',
+        '    ROUTE=""\n'
         '    CANDIDATE=""\n'
         '    if resolve_effective_route; then CANDIDATE="$RESOLVED_ROUTE"; fi\n'
         '    case "$CANDIDATE" in rockbox|stock|settings) ROUTE="$CANDIDATE" ;; esac\n',
-        "main route resolution",
+        "non-sticky main route resolution",
     )
     text = replace_once(
         text,
         '                || [ "$(getprop "$EFFECTIVE_ROUTE_PROPERTY" 2>/dev/null)" != "rockbox" ] \\\n',
         '                || ! resolve_effective_route || [ "$RESOLVED_ROUTE" != "rockbox" ] \\\n',
         "pre-reveal route revalidation",
+    )
+    text = replace_once(
+        text,
+        '# Preserve the accepted post-title broker used by Boot Settings and USB.\n'
+        'while [ "$(getprop "$ROUTE_PROPERTY" 2>/dev/null)" = "$PHYSICAL_ROUTE" ]; do\n'
+        '    if [ "$ROUTE" = "rockbox" ] || [ "$ROUTE" = "settings" ]; then\n'
+        '        run_system_broker\n'
+        '    fi\n'
+        '    pause_one_second\n'
+        'done\n',
+        '# Preserve the accepted post-title broker used by Boot Settings and USB.\n'
+        '# Revalidate the current-boot durable route and heal the volatile property\n'
+        '# on every session tick; never retain an earlier route after resolution fails.\n'
+        'while [ "$(getprop "$ROUTE_PROPERTY" 2>/dev/null)" = "$PHYSICAL_ROUTE" ]; do\n'
+        '    ROUTE=""\n'
+        '    if resolve_effective_route; then ROUTE="$RESOLVED_ROUTE"; fi\n'
+        '    if [ "$ROUTE" = "rockbox" ] || [ "$ROUTE" = "settings" ]; then\n'
+        '        run_system_broker\n'
+        '    fi\n'
+        '    pause_one_second\n'
+        'done\n',
+        "session-long route revalidation",
     )
     return text.encode("ascii")
 
@@ -230,12 +269,18 @@ def main() -> None:
     manifest["v18_route_handoff_correction"] = {
         "v17_boot_id": "cfe393c6-51f2-4f0d-969a-0ee13fbe7fef",
         "observed": "Rockbox resumed and published a current-boot protocol-v3 title record, but y2.firmware.effective_route was blank and bootanimation remained running",
-        "dispatcher": "bounded set/get verification before dispatch",
-        "guard": "root-owned current-boot route record fallback with exact boot-ID and physical-route validation plus volatile-property healing",
+        "dispatcher": "verified atomic current-boot route record plus bounded property set/get verification before dispatch",
+        "guard": "non-sticky root-owned current-boot route fallback with exact boot-ID and physical-route validation plus session-long volatile-property healing",
         "system_partition_changed": False,
         "component_state_mutation": False,
         "userdata_or_media_mutation": False,
         "changed_entries": reports,
+    }
+    manifest["image_contract"] = {
+        "system_decoded_sha256": manifest["system"]["raw_sha256"],
+        "system_decoded_size": manifest["system"]["raw_bytes"],
+        "system_format": "Android sparse without FILL chunks",
+        "system_sparse_sha256": manifest["system"]["sparse_sha256"],
     }
     manifest["isolation_contract"]["changed_from_v17"] = [
         "boot.img:sbin/y2v36route.sh", "boot.img:sbin/y2v40routeguard.sh",
