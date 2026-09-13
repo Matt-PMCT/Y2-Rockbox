@@ -2,6 +2,40 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-13 — V14 Overlay Cause Proven; V15 Test Candidate Built
+
+Status: V14 physically rejected; V15 deterministic/offline-qualified and awaiting guarded physical flash
+
+- V14 reached responsive Rockbox root in about 25 seconds with working screen
+  timeout and USB, but upper-right artifacts began at the Rockbox title and
+  remained in the root UI.
+- Current-boot evidence is preserved under
+  `build-intermediates/beta-v2.5-v14-physical-artifacts-20260913/`.
+- A simultaneous 480x360 Android screenshot was clean while the panel showed
+  artifacts. Logcat records Stock 3.2 `Y1Application` starting
+  `StateBarService`, and later records its vendor-window death when the USB
+  broker removes `com.innioasis.y2`. This proves a separate Stock overlay,
+  not corrupt Rockbox framebuffer pixels.
+- Binary audit confirms Rockbox APK/native, bootanimation, display/compositor
+  libraries, LK, and logo are unchanged from the accepted Beta V2 equivalents.
+- V14's intended 750 ms `toolbox usleep` measured only about 50 ms; it has been
+  removed rather than extended.
+- V15 changes only `sbin/y2v40routeguard.sh` inside boot and recovery. On the
+  Rockbox route only, it keeps bootanimation visible, kills only exact hidden
+  Stock PIDs if present, requires two consecutive absent observations, and revalidates
+  current-boot route/title authority before revealing Rockbox. It does not
+  set package-stopped state, disable components, clear data, alter the Stock
+  route, or touch user media. Its eight-attempt budget is global and cannot be
+  restarted by the presentation loop.
+- V15 package SHA-256:
+  `80c72963892a4cb747b648554ccd3cd4fc3bc7ff93bae7cb32a6b554c605cdfc`.
+- Two deterministic rebuilds matched. Focused validation passes 61/61. The
+  guarded plan retains exactly five writes/five full readbacks and zero
+  protected overlaps; wrong-token execution is rejected.
+- Physical handoff:
+  `00_project_docs/BETA_V2_5_V15_OVERLAY_QUIESCE_PHYSICAL_TEST_HANDOFF.md`.
+- Publication remains blocked.
+
 # 2026-09-13 — V13 Runtime Path Passed; V14 Presentation Repair Built
 
 Status: V13 presentation-rejected; V14 test-only candidate awaiting guarded physical flash
