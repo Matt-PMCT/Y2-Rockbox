@@ -2,7 +2,30 @@
 
 Date: 2026-09-14 (Australia/Sydney)
 
-Status: **offline pass; local physical test only; publication blocked**
+Status: **physical visual-gate failure; rejected; publication blocked**
+
+## RC0 physical result — rejected
+
+The guarded five-partition write and full byte-for-byte readback completed
+successfully. Stock 3.2.0 then reached its root UI in approximately 28 seconds.
+After the saved boot preference was changed back to Rockbox, Rockbox reached a
+responsive root UI, but persistent upper-screen artifacts were visible.
+
+This is a release-gate failure. RC0 must not be renamed, published, submitted to
+Updater CE, or reused as the Beta V2.5 release payload.
+
+The failure matches the project's previously measured hidden-Stock signature:
+`com.innioasis.y2` remains alive after Rockbox takes foreground and its
+`Y1Application` starts the vendor `StateBarService`, which draws the upper-right
+residue. RC0 deliberately removed the accepted Beta V2 post-title Stock-process
+cleanup; the physical result proves that removal was a regression.
+
+The next candidate must retain RC0's Stock 3.2 first-boot compatibility repairs
+but restore the narrow Beta V2 Rockbox-route cleanup: after current-boot Rockbox
+title authentication, disable the Stock launch/receiver components and
+force-stop only `com.innioasis.y2`. Stock-route dispatch must continue to
+re-enable those components before launching Stock. No V9-V21 supervisor or
+continuous overlay-kill loop should be reintroduced.
 
 ## Objective
 
