@@ -2,6 +2,29 @@
 
 Newest updates go at the top of this file.
 
+# 2026-09-20 — Reset RC1 Functionally Passed; RC2 Targets Title Artifact
+
+Status: RC1 visually rejected; RC2 deterministic/offline-qualified for one guarded physical test; publication blocked
+
+- RC1 reached a responsive Rockbox root in 28 seconds. Screen timeout, centre
+  wake, power sleep/wake, USB mount, USB-off return and unplug behavior passed.
+- Its upper-right artifact appeared only with the Rockbox title and cleared at
+  the root, isolating the remaining failure to transition ordering.
+- RC2 retains the physically tested RC1 payload and changes only
+  `sbin/y2v36route.sh` and `sbin/y2v40routeguard.sh` in boot/recovery.
+- The guard now requests a boot-ID-bound, bounded one-shot Stock cleanup after
+  authenticating the title and reveals it only after the matching acknowledgment
+  and a one-second compositor settle. Independent 45/75-second fail-open bounds
+  remain intact.
+- Exact RC2 package SHA-256:
+  `3b309c2e449bf5426daaacb52c5a9921a4d603b0f8c2241e79211af433872ac2`.
+- Focused validation and the guarded offline five-write/five-full-readback plan
+  pass. There is no format, whole-USER erase, preloader write or protected
+  overlap.
+- Physical handoff:
+  `00_project_docs/P20_20260920_V25_RESET_RC2_PHYSICAL_HANDOFF.md`.
+- Publication remains blocked.
+
 # 2026-09-13 — V16 Blocked Offline; V17 Bounded Overlay Guard Built
 
 Status: V17 deterministic, independently audited, and qualified for one guarded physical test; publication blocked

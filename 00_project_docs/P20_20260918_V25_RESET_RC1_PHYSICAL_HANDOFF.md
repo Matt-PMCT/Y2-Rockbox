@@ -2,7 +2,29 @@
 
 Date: 2026-09-18 (Australia/Sydney)
 
-Status: **offline pass; local physical test only; publication blocked**
+Status: **physically rejected for transient title artifact; functional regression gates passed; publication blocked**
+
+## Physical result — 2026-09-20
+
+The guarded write and all five full readbacks passed. On the normal Rockbox
+route the device reached a responsive Rockbox root in 28 seconds. The
+upper-right artifact appeared only when the Rockbox title became visible and
+cleared when the Rockbox root took the foreground. That visible transition
+defect rejects RC1.
+
+The remaining regression gates passed:
+
+- screen timeout;
+- centre-button wake;
+- power-button sleep and wake;
+- USB-storage screen and macOS mass-storage mount;
+- clean USB-off return to Rockbox; and
+- clean unplug with Rockbox remaining responsive.
+
+Live evidence showed `sys.boot_completed=1`, a current-boot Rockbox dispatch,
+the USB storage activity in the foreground, and successful sharing of
+`/storage/sdcard0`. RC1 therefore remains the tested functional base for RC2;
+it is not a release candidate itself.
 
 ## Purpose
 
