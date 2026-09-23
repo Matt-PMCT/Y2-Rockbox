@@ -9081,3 +9081,21 @@ Important flashing constraint:
   `e2e9203c08893d5ec7c0131e174e1ad3ed7247e77a4f9838dd4880269a1a647a`.
   Focused validation and both guarded-writer offline plans pass. RC3 remains
   local, test-only and unpublished pending one physical title-timing gate.
+
+# 2026-09-23 — Reset RC3 isolates real Package Manager latency; RC4 ready
+
+- RC3 completed the guarded five-target flash with all full readbacks passing.
+  It reached an artifact-free, responsive Rockbox root at 29 seconds; screen
+  timeout, centre wake and power sleep/wake passed. The title was not visible.
+- Live current-boot evidence places dispatch at uptime 18.01, cleanup start at
+  18.07, native title request at 20.23, cleanup ACK at 23.28 and presentation
+  release at 23.35. The five sequential real `pm disable` CLI startups—not an
+  artificial sleep—consumed the remaining title dwell.
+- RC4 preserves the exact fully read-back RC3 candidate and runs only the five
+  independent component disables concurrently. It joins and validates every
+  result before the single force-stop and ACK. All per-command watchdogs,
+  current-boot checks, fail-open bounds and stock-route behavior remain intact.
+- Deterministic RC4 package SHA-256 is
+  `3c154a219b4e44da909ef29446b8aa64e91a12282a29d47dc21c6e65ac9c66a8`.
+  Focused validation and both guarded offline plans pass. RC4 remains local,
+  test-only and unpublished pending one physical title-timing gate.

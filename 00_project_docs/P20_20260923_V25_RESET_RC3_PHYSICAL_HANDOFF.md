@@ -2,7 +2,30 @@
 
 Date: 2026-09-23 (Australia/Sydney)
 
-Status: **offline pass; one local title-timing physical test authorized; publication blocked**
+Status: **physical runtime pass except title visibility; superseded by RC4; publication blocked**
+
+## Physical result
+
+The guarded five-target write and every full readback passed. The cold boot
+reached a responsive, artifact-free Rockbox root at 29 seconds. Screen timeout,
+centre wake and power sleep/wake all passed. The Rockbox title was not visible,
+so RC3 is not a release candidate.
+
+The captured current-boot timeline isolates the remaining issue:
+
+- route start: uptime 4.76;
+- Android boot complete: 15.96;
+- Rockbox dispatch accepted: 18.01;
+- cleanup began: 18.07;
+- authenticated title requested: 20.23;
+- five sequential `pm disable` calls plus force-stop completed: 23.28;
+- presentation release: 23.35.
+
+RC3 removed the artificial polling and compositor delays, but the five real
+Package Manager command startups still consumed about five seconds. The native
+title dwell ended before the isolation ACK. RC4 therefore changes only those
+five independent disables to concurrent execution, joins and validates all
+five results, and retains force-stop last plus ACK-on-total-success.
 
 ## Purpose
 
