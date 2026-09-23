@@ -2,7 +2,39 @@
 
 Date: 2026-09-23 (Australia/Sydney)
 
-Status: **offline pass; local test-only candidate; physical test pending; publication blocked**
+Status: **complete physical gate passed; exact candidate frozen locally; publication blocked pending explicit promotion**
+
+## Physical result
+
+The exact RC5 candidate completed all five guarded writes and byte-for-byte
+full readbacks, including the decoded 820 MiB Stock 3.2 Android image. It then
+passed:
+
+- normal Rockbox boot with clean visible title, normal animation, no upper
+  artifacts and responsive root at 28 seconds;
+- automatic screen timeout, centre wake and power sleep/wake;
+- macOS USB-storage detection, clean USB exit and Rockbox foreground retention
+  after unplug;
+- Stock root with system version 3.2, responsiveness, automatic timeout,
+  centre wake and power sleep/wake;
+- the decisive Stock-to-Rockbox round-trip with clean title, normal animation,
+  no upper artifacts and responsive root at 28 seconds.
+
+Current-boot evidence is captured under
+`build-intermediates/beta-v2.5-stock-3.2.0-reset-rc5/physical-stock-to-rockbox-pass-20260923/`
+for boot ID `992aef99-dbc7-4a47-8771-f2d74626ecb6`. It proves:
+
+- the durable record contained `physical_route=stock`, `route=rockbox` and the
+  current boot ID;
+- RC5 observed a blank volatile property and healed it to `rockbox` at uptime
+  4.83;
+- parallel cleanup began at 18.16, all five disables succeeded, and
+  force-stop/ACK completed at 20.29;
+- the presentation guard observed the ACK and released the authenticated clean
+  title at 21.64, completing at 21.66.
+
+This directly closes the RC4 round-trip failure. The candidate remains local
+and unpublished; physical acceptance does not itself authorize release.
 
 ## Purpose
 
@@ -50,7 +82,7 @@ exact Stock 3.2 identity, read-only filesystem check and the five-target
 state-preserving scope. The pinned writer binding and physical executor both
 pass their offline boundaries.
 
-## Physical gate
+## Physical gate (completed)
 
 Start powered off and unplugged. After all five write/readback pairs pass:
 

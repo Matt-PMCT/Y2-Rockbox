@@ -9136,3 +9136,23 @@ Important flashing constraint:
   Focused validation and both guarded offline plans pass. RC5 remains local,
   test-only and unpublished pending the complete Rockbox, USB, Stock and
   Stock-to-Rockbox physical gates.
+
+# 2026-09-23 — Reset RC5 passes the complete Beta V2.5 physical gate
+
+- The exact RC5 candidate completed its guarded five-target flash and full
+  byte-for-byte readback of UBOOT, BOOTIMG, RECOVERY, LOGO and ANDROID.
+- Normal Rockbox boot showed a clean title and animation, no upper artifacts,
+  and responsive root at 28 seconds. Timeout, centre wake, power sleep/wake,
+  USB detection/exit and unplug foreground persistence passed.
+- Stock reported system version 3.2 and passed responsiveness, timeout, centre
+  wake and power sleep/wake.
+- The decisive Stock-to-Rockbox round-trip also showed a clean title and
+  animation, no upper artifacts, and responsive root at 28 seconds.
+- Boot ID `992aef99-dbc7-4a47-8771-f2d74626ecb6` proves the intended repair:
+  the volatile effective route was blank, RC5 healed it from the valid durable
+  record at uptime 4.83, cleanup/ACK completed at 20.29, and the title released
+  at 21.64 instead of falling through the 75-second bound.
+- Package SHA-256 remains
+  `eaaddacc76e8a07bddbbbc8f87867c28eabbc10b5487dfbead9cb89e77ad8bb9`.
+  The candidate is frozen locally and remains unpublished pending explicit
+  release promotion.
