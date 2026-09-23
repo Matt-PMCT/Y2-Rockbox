@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive byte-identical platform Class A candidates from V7 payloads."""
+"""Derive byte-identical platform Class A candidates from accepted reset RC5."""
 
 from __future__ import annotations
 
@@ -11,16 +11,16 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "build-intermediates/Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-baseline-v7-TEST.zip"
-SOURCE_SHA256 = "70b58cebee84c0c93badfad2a1be1e7ae7d7cfc3fe4d873a936d45503e4d2e34"
-OUT_DIR = ROOT / "build-intermediates/beta-v2.5-class-a-candidate-v7"
+SOURCE = ROOT / "build-intermediates/Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-reset-rc5-TEST-ONLY.zip"
+SOURCE_SHA256 = "eaaddacc76e8a07bddbbbc8f87867c28eabbc10b5487dfbead9cb89e77ad8bb9"
+OUT_DIR = ROOT / "build-intermediates/beta-v2.5-class-a-candidate-rc5"
 MAC_NAME = "Y2-Rockbox-Beta-v0.2.5-UPDATE-ONLY.zip"
 WINDOWS_NAME = "Y2-Rockbox-Beta-v0.2.5-Windows-UPDATE-ONLY.zip"
 PAYLOADS = ("MT6582_Android_scatter.txt", "lk.bin", "boot.img", "recovery.img", "logo.bin", "system.img")
 ORDER = PAYLOADS + ("UPDATE-MANIFEST.json", "SHA256SUMS.txt")
 RAW_SYSTEM_SIZE = 859_832_320
 RAW_SYSTEM_SHA256 = "bab415841cf4e9b1be91b62c098db84794fd0bbd44510ad5a45cf01011dc0bb1"
-FIXED_DATE = (2026, 9, 11, 0, 0, 0)
+FIXED_DATE = (2026, 9, 23, 0, 0, 0)
 
 
 def digest(data: bytes) -> str:
@@ -45,26 +45,26 @@ def zip_info(name: str) -> zipfile.ZipInfo:
 
 def main() -> None:
     if file_hash(SOURCE) != SOURCE_SHA256:
-        raise RuntimeError("V7 source package drifted")
+        raise RuntimeError("accepted reset RC5 source package drifted")
     with zipfile.ZipFile(SOURCE) as archive:
         if archive.testzip() is not None:
-            raise RuntimeError("V7 source CRC failed")
+            raise RuntimeError("accepted reset RC5 source CRC failed")
         members = {name: archive.read(name) for name in PAYLOADS}
     manifest = {
         "schema": 2,
         "status": "PRODUCTION RELEASE - CLASS A UPDATE ONLY",
         "release_gate": "publish these exact bytes only after Windows and macOS physical qualification evidence passes",
-        "build_timestamp_policy": "fixed ZIP timestamp 2026-09-11T00:00:00",
+        "build_timestamp_policy": "fixed ZIP timestamp 2026-09-23T00:00:00",
         "build_identity": {
             "release": "Beta V2.5",
-            "source_commit": "0d902c6",
+            "source_commit": "b74c45ae5c118a65ece5248442347822fc747b64",
             "runtime_baseline": "Beta V2",
             "stock_ui": "3.2.0",
             "rockbox_fm": "not included; deferred to V3",
         },
         "product_identity": {"model": "Y2", "product": "Innioasis Y2",
                              "project": "eastaeon82_wet_kk", "soc": "MT6582"},
-        "source": {"role": "deterministic V7 qualification input", "sha256": SOURCE_SHA256},
+        "source": {"role": "accepted reset RC5 runtime baseline", "sha256": SOURCE_SHA256},
         "supported_baselines": ["Stock 3.2.0"],
         "installer_contract": {
             "class": "state-preserving update-only",

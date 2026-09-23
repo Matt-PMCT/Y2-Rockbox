@@ -9156,3 +9156,35 @@ Important flashing constraint:
   `eaaddacc76e8a07bddbbbc8f87867c28eabbc10b5487dfbead9cb89e77ad8bb9`.
   The candidate is frozen locally and remains unpublished pending explicit
   release promotion.
+
+# 2026-09-23 — Reset RC5 runtime baseline frozen; public delivery gate remains open
+
+- Frozen reset RC5 as the accepted Beta V2.5 runtime baseline in
+  `config/y2-beta-v2.5-current-runtime-baseline.json` without changing its
+  physically tested bytes.
+- Recorded the complete release-safety acknowledgement and upstream Updater CE
+  audit in
+  `00_project_docs/P20_20260923_V25_RELEASE_QUALIFICATION_AND_UPSTREAM_STATUS.md`.
+- The T470 independently reproduced RC5 size and SHA-256 from an isolated
+  checkout. It also exposed that the current RC5 validator is macOS-coupled,
+  so Windows delivery remains a failed gate until a native guarded installer
+  is built and physically qualified.
+- Generic `rom_y2.zip` publication remains blocked: Updater CE 2.0.4's public
+  Windows full-ROM route uses `Format All + Download`, which is incompatible
+  with the five-target state-preserving RC5 contract.
+
+# 2026-09-23 — RC5 release wrapper and both guarded platform routes pass offline
+
+- Derived byte-identical Mac and Windows `UPDATE-ONLY` assets directly from
+  the accepted RC5 payloads. Each is 361,550,344 bytes with SHA-256
+  `7711d46a9ae259bf2d3960fdaabeb2c4e69fb7f450594391969028f3f9de3cf8`.
+- The T470 clean updater checkout at
+  `c3df8abe1c03afebd33313db1f4f85677e6f4d7c` passed Python compilation, all
+  39 updater tests, and explicit validation of the copied release archive.
+- Rebound the Mac Class A launcher from the obsolete V5 candidate to the exact
+  RC5-derived release archive and accepted RC5 five-write/full-readback chain.
+  Its repeatable offline validator passes 8/8 without device access.
+- Public discovery remains intentionally disabled: neither asset is named
+  `rom_y2.zip`, because the public generic route is still unsafe for a Class A
+  update. Next is the clean Stock 3.2 to V2.5 physical test on macOS, followed
+  by the same physical test on Windows.

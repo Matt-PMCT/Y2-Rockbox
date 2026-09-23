@@ -87,7 +87,7 @@ def main() -> None:
             raise RuntimeError("ZIP timestamps are not fixed")
     for name in ASSEMBLER.PAYLOADS:
         if candidate[name] != source[name]:
-            raise RuntimeError(f"V5 payload drifted: {name}")
+            raise RuntimeError(f"reset RC5 payload drifted: {name}")
     size, raw_hash = sparse_identity(candidate["system.img"])
     if (size, raw_hash) != (ASSEMBLER.RAW_SYSTEM_SIZE, ASSEMBLER.RAW_SYSTEM_SHA256):
         raise RuntimeError("decoded system identity drifted")
@@ -111,7 +111,7 @@ def main() -> None:
     report = {
         "status": "PASS-PUBLICATION-BLOCKED", "candidate_sha256": file_hash(mac),
         "candidate_size": mac.stat().st_size, "platform_assets_byte_identical": True,
-        "payloads_exact_v5": True, "system_decoded_size": size,
+        "payloads_exact_reset_rc5": True, "system_decoded_size": size,
         "system_decoded_sha256": raw_hash, "publication_authorized": False,
     }
     REPORT.write_text(json.dumps(report, indent=2) + "\n")

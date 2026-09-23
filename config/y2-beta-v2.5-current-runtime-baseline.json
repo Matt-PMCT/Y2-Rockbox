@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "baseline_id": "y2-beta-v2.5-reset-rc5-accepted-runtime",
+  "recorded_at": "2026-09-23T20:30:00+10:00",
+  "candidate_source_commit": "b74c45ae5c118a65ece5248442347822fc747b64",
+  "evidence_commit": "73407925dda6bfcbb91dbcb5db78c8bc69291e1d",
+  "rockbox_submodule_commit": "5073cc9d380f8d01016ace6dceea89e0684038c1",
+  "safety_gate": {
+    "document": "00_project_docs/BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md",
+    "commit": "eb3af6da5f07e191971e7cd2e2046e0a205cebd5",
+    "sha256": "70ae0ba0f62e603d4324d9df2a271b2baf9b4263e2c2411436c361bcf742963b",
+    "installation_class": "Class A state-preserving Rockbox update"
+  },
+  "archive": {
+    "filename": "Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-reset-rc5-TEST-ONLY.zip",
+    "size": 361557323,
+    "sha256": "eaaddacc76e8a07bddbbbc8f87867c28eabbc10b5487dfbead9cb89e77ad8bb9",
+    "member_count": 8
+  },
+  "enabled_partitions": [
+    "UBOOT",
+    "BOOTIMG",
+    "RECOVERY",
+    "LOGO",
+    "ANDROID"
+  ],
+  "preserved_partitions": [
+    "PRELOADER",
+    "MBR",
+    "EBR1",
+    "SEC_RO",
+    "EBR2",
+    "CACHE",
+    "USRDATA"
+  ],
+  "write_contract": {
+    "format_all": false,
+    "whole_user_erase": false,
+    "auxiliary_runtime_resets": 0,
+    "full_postwrite_readback": true,
+    "system_decoded_size": 859832320,
+    "system_decoded_sha256": "bab415841cf4e9b1be91b62c098db84794fd0bbd44510ad5a45cf01011dc0bb1"
+  },
+  "physical_acceptance": {
+    "platform": "macOS guarded five-target writer",
+    "flash_and_readback": "PASS",
+    "rockbox_cold_boot": "PASS - clean title and animation, responsive root at 28 seconds, no upper artifacts",
+    "rockbox_runtime": "PASS - timeout, centre wake, power sleep/wake, USB enter/exit and unplug foreground persistence",
+    "stock_boot": "PASS - System 3.2, responsive, timeout, centre wake and power sleep/wake",
+    "stock_to_rockbox_round_trip": "PASS - clean title and animation, responsive root at 28 seconds, no upper artifacts",
+    "diagnostic_boot_id": "992aef99-dbc7-4a47-8771-f2d74626ecb6"
+  },
+  "distribution_status": {
+    "runtime_baseline": "ACCEPTED",
+    "release_archive": "BUILT - RC5-derived UPDATE-ONLY bytes at SHA-256 7711d46a9ae259bf2d3960fdaabeb2c4e69fb7f450594391969028f3f9de3cf8",
+    "mac_guarded_updater_path": "OFFLINE PASS - clean Stock 3.2 physical qualification pending",
+    "windows_guarded_updater_path": "OFFLINE PASS - 39 tests plus explicit candidate guard validation; physical qualification pending",
+    "public_updater_ce_2.0.4_path": "BLOCKED - generic route uses Format All + Download",
+    "community_directory": "BLOCKED - current rom_y2.zip discovery contract does not provide the required Class A route",
+    "publication_authorized": false
+  }
+}
