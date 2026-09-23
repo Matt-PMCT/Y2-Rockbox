@@ -2,7 +2,35 @@
 
 Date: 2026-09-23 (Australia/Sydney)
 
-Status: **offline pass; one local physical test authorized; publication blocked**
+Status: **Rockbox physical gate passed; exact-candidate Stock route still pending; publication blocked**
+
+## Rockbox physical result
+
+The guarded writer completed all five target writes and byte-for-byte full
+readbacks. The exact RC4 candidate then passed the complete Rockbox gate:
+
+- Spyce and animation timing were accepted;
+- clean Rockbox title appeared with no upper-right artifacts;
+- responsive Rockbox root appeared at 29 seconds;
+- screen timeout, centre wake and power sleep/wake passed;
+- USB storage entered with no artifact and was detected by macOS;
+- USB-off returned cleanly to Rockbox;
+- unplug retained Rockbox in the foreground.
+
+Current-boot evidence was captured under
+`build-intermediates/beta-v2.5-stock-3.2.0-reset-rc4/physical-boot-20260923/`
+for boot ID `ea7d9a2e-f45f-4c22-8418-ef58d5c5fcb4`. It proves:
+
+- parallel cleanup began at uptime 17.95;
+- all five independent disables returned exit 0 by 19.12;
+- force-stop returned exit 0 and success/ACK was published at 20.03;
+- the authenticated title request arrived at 21.26;
+- ACK was observed at 21.29;
+- presentation released the clean title at 21.33 and completed at 21.36.
+
+This moves cleanup about 3.25 seconds earlier than RC3 and places release
+inside the native title dwell. The remaining exact-candidate gate is one Stock
+route boot confirming Stock UI 3.2.0 and its timeout/wake behavior.
 
 ## Purpose
 

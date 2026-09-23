@@ -9099,3 +9099,19 @@ Important flashing constraint:
   `3c154a219b4e44da909ef29446b8aa64e91a12282a29d47dc21c6e65ac9c66a8`.
   Focused validation and both guarded offline plans pass. RC4 remains local,
   test-only and unpublished pending one physical title-timing gate.
+
+# 2026-09-23 — Reset RC4 passes the complete Rockbox physical gate
+
+- The exact RC4 candidate completed all five guarded writes and byte-for-byte
+  full readbacks, including the 820 MiB decoded Stock 3.2.0 Android image.
+- Cold boot displayed a clean Rockbox title with no upper-right artifacts and
+  reached responsive Rockbox root at 29 seconds. Screen timeout, centre wake,
+  power sleep/wake, artifact-free USB entry, USB exit, clean Rockbox return and
+  unplug foreground persistence all passed.
+- Captured current-boot evidence proves parallel cleanup began at uptime 17.95,
+  all five disables returned exit 0 by 19.12, force-stop/ACK completed at
+  20.03, and the authenticated title released at 21.33. RC4 recovered about
+  3.25 seconds over RC3 and now releases inside the native title dwell.
+- RC4 remains local and unpublished. One exact-candidate Stock-route boot must
+  still confirm Stock UI version 3.2.0 and timeout/wake behavior before the
+  overall Beta V2.5 candidate can be considered physically complete.
