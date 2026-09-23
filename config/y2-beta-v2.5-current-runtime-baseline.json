@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "baseline_id": "y2-beta-v2.5-reset-rc5-accepted-runtime",
-  "recorded_at": "2026-09-23T20:30:00+10:00",
-  "candidate_source_commit": "b74c45ae5c118a65ece5248442347822fc747b64",
-  "evidence_commit": "73407925dda6bfcbb91dbcb5db78c8bc69291e1d",
+  "baseline_id": "y2-beta-v2.5-rc6-offline-qualified-physical-pending",
+  "recorded_at": "2026-09-23T22:00:00+10:00",
+  "candidate_source_commit": "ee669ca726c5d6dc20a8ffbaba818a9a19cfe6ed",
+  "updater_source_commit": "7c400bfe3f1324c1b11e71cfa18d55cac0e82737",
   "rockbox_submodule_commit": "5073cc9d380f8d01016ace6dceea89e0684038c1",
   "safety_gate": {
     "document": "00_project_docs/BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md",
@@ -12,51 +12,57 @@
     "installation_class": "Class A state-preserving Rockbox update"
   },
   "archive": {
-    "filename": "Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-reset-rc5-TEST-ONLY.zip",
-    "size": 361557323,
-    "sha256": "eaaddacc76e8a07bddbbbc8f87867c28eabbc10b5487dfbead9cb89e77ad8bb9",
-    "member_count": 8
+    "mac_filename": "Y2-Rockbox-Beta-v0.2.5-UPDATE-ONLY.zip",
+    "windows_filename": "Y2-Rockbox-Beta-v0.2.5-Windows-UPDATE-ONLY.zip",
+    "size": 361551368,
+    "sha256": "8fe4d258ad70994f89113a873356402712b0c8ef258f4c1f6c6d372e510bfc54",
+    "member_count": 8,
+    "status": "QUALIFICATION CANDIDATE - NOT FOR PUBLICATION",
+    "publication_authorized": false
   },
-  "enabled_partitions": [
-    "UBOOT",
-    "BOOTIMG",
-    "RECOVERY",
-    "LOGO",
-    "ANDROID"
-  ],
-  "preserved_partitions": [
-    "PRELOADER",
-    "MBR",
-    "EBR1",
-    "SEC_RO",
-    "EBR2",
-    "CACHE",
-    "USRDATA"
-  ],
+  "mac_helper": {
+    "filename": "Y2MacClassAHelper",
+    "size": 19378800,
+    "sha256": "01173c70f425a6b4ffe4b4b1ade43edbe7ac4ed03c83804bf4030504f5205c68",
+    "deterministic_rebuilds": 2
+  },
+  "enabled_partitions": ["UBOOT", "BOOTIMG", "RECOVERY", "LOGO", "ANDROID"],
+  "preserved_partitions": ["PRELOADER", "MBR", "EBR1", "SEC_RO", "EBR2", "CACHE", "USRDATA"],
   "write_contract": {
     "format_all": false,
     "whole_user_erase": false,
     "auxiliary_runtime_resets": 0,
     "full_postwrite_readback": true,
+    "effective_legacy_user_bias": "0xb80000",
+    "effective_write_starts": {
+      "UBOOT": "0x28a0000",
+      "BOOTIMG": "0x2900000",
+      "RECOVERY": "0x3900000",
+      "LOGO": "0x4f80000",
+      "ANDROID": "0x5d00000"
+    },
     "system_decoded_size": 859832320,
     "system_decoded_sha256": "bab415841cf4e9b1be91b62c098db84794fd0bbd44510ad5a45cf01011dc0bb1"
   },
+  "offline_acceptance": {
+    "package_independent_review": "PASS",
+    "deterministic_archive_rebuilds": 2,
+    "mac_class_a_validator": "PASS 9/9",
+    "mac_updater_tests": "PASS 20/20",
+    "mac_launcher_preflight": "PASS",
+    "mac_helper_import_check": "PASS - device_accessed=false",
+    "windows_stage_validation": "PASS - exact five-target non-public qualification lane",
+    "device_accessed": false
+  },
   "physical_acceptance": {
-    "platform": "macOS guarded five-target writer",
-    "flash_and_readback": "PASS",
-    "rockbox_cold_boot": "PASS - clean title and animation, responsive root at 28 seconds, no upper artifacts",
-    "rockbox_runtime": "PASS - timeout, centre wake, power sleep/wake, USB enter/exit and unplug foreground persistence",
-    "stock_boot": "PASS - System 3.2, responsive, timeout, centre wake and power sleep/wake",
-    "stock_to_rockbox_round_trip": "PASS - clean title and animation, responsive root at 28 seconds, no upper artifacts",
-    "diagnostic_boot_id": "992aef99-dbc7-4a47-8771-f2d74626ecb6"
+    "mac_clean_stock_3_2_to_rc6": "PENDING",
+    "windows_clean_stock_3_2_to_rc6": "PENDING"
   },
   "distribution_status": {
-    "runtime_baseline": "ACCEPTED",
-    "release_archive": "BUILT - RC5-derived UPDATE-ONLY bytes at SHA-256 7711d46a9ae259bf2d3960fdaabeb2c4e69fb7f450594391969028f3f9de3cf8",
-    "mac_guarded_updater_path": "OFFLINE PASS - clean Stock 3.2 physical qualification pending",
-    "windows_guarded_updater_path": "OFFLINE PASS - 40 tests with exact Windows candidate injected plus explicit candidate guard validation; physical qualification pending",
+    "runtime_baseline": "RC6 offline-qualified; physical qualification pending",
+    "release_archive": "FROZEN QUALIFICATION BYTES; NOT FOR PUBLICATION",
     "public_updater_ce_2.0.4_path": "BLOCKED - generic route uses Format All + Download",
-    "community_directory": "BLOCKED - current rom_y2.zip discovery contract does not provide the required Class A route",
+    "community_directory": "BLOCKED - rom_y2.zip discovery does not provide the required Class A route",
     "publication_authorized": false
   }
 }

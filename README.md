@@ -13,6 +13,13 @@ retaining the stock Y2 interface and its guarded updater/recovery path.
 > hardcode SP Flash Tool `format-download`; it is not a Download Only frontend.
 > It erases the complete player. Do not use the rejected V84 three-partition
 > ZIP with it.
+>
+> **Installer safety update (2026-09-23): there is currently no approved
+> public installer for Beta V2 or Beta V2.5.** Updater CE 2.0.4 does not
+> contain the required guarded Y2 update-only route, and guarded-route PR #45
+> was closed unmerged. Do not rename an update-only archive to `rom_y2.zip`,
+> use the generic Updater CE full-ROM route, or treat a manually selectable ZIP
+> as proof that the updater can install it safely.
 
 ## Supported hardware
 
@@ -32,18 +39,20 @@ from a different MediaTek device.
 ## Current release status
 
 Public beta releases use simple ordinal labels: **Beta V1** is the original V88
-release, **Beta V2** is the current public release, and **Beta V3** is the next
-planned beta. Existing branches and internal artifact names retain their
-historical identifiers so recorded commands and hashes remain valid.
+release, **Beta V2** is the current public runtime release, and **Beta V3** is
+the next planned beta. Beta V2's public firmware files do not currently have a
+supported public installation route; see the warning above. Existing branches
+and internal artifact names retain their historical identifiers so recorded
+commands and hashes remain valid.
 
 Beta V2's exact Innioasis-format package is 362,410,130 bytes at SHA-256
 `B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E`.
 It was reconstructed byte-identically twice, installed through the guarded
 P17 writer, and passed the complete cumulative Rockbox, Stock, Boot Settings,
-USB, playback, sleep/wake and protected-state regression. The separate
-Updater CE asset `rom_y2.zip` is deterministically derived from those same
-payloads at SHA-256
-`22195AB5EF775585D73929C05B2FED28BB497C150705A91CC484A02308EB2A46`.
+USB, playback, sleep/wake and protected-state regression. The former Updater CE
+`rom_y2.zip` derivation at SHA-256
+`22195AB5EF775585D73929C05B2FED28BB497C150705A91CC484A02308EB2A46`
+is retained only as historical evidence. It is not an approved install asset.
 
 ## What is new in Beta V2
 
@@ -132,18 +141,17 @@ copy of music or settings.
 
 ## Flashing
 
-Beta V2 provides two installable ZIPs containing the same accepted runtime:
+There is currently no supported public Beta V2 or Beta V2.5 flashing route.
+The old Innioasis Updater path can format the full eMMC, while public Updater
+CE 2.0.4 has no merged Y2 Class A/update-only implementation. The current
+community manifest also points to the Beta V1 mirror rather than this
+repository.
 
-- `Y2-Rockbox-Beta-v0.2.0-InnioasisUpdater.zip` retains the same sparse-image
-  package type as Beta V1.
-- `rom_y2.zip` is the canonical Updater CE package, with the Android images
-  converted to raw form for the cross-platform path.
-
-Use only one route and verify its published SHA-256. Full instructions are in
-[Y2_ROCKBOX_BETA_V2_INSTALL_GUIDE.md](00_project_docs/Y2_ROCKBOX_BETA_V2_INSTALL_GUIDE.md).
-
-Flashing is a real device write. Back up first, verify the exact SHA-256 above,
-and follow the release guide without improvising retries.
+Do not create or select `rom_y2.zip`, improvise with Browse Files, or follow
+the older installation guide until it is replaced by guidance for a physically
+qualified guarded updater. Current installer research and the blocking
+contract are recorded in
+[P20_20260923_V25_RELEASE_QUALIFICATION_AND_UPSTREAM_STATUS.md](00_project_docs/P20_20260923_V25_RELEASE_QUALIFICATION_AND_UPSTREAM_STATUS.md).
 
 ## Beta V2 release assets
 
@@ -280,6 +288,13 @@ are in
 [PUBLIC_REPOSITORY_CLEANUP_20260726.md](00_project_docs/PUBLIC_REPOSITORY_CLEANUP_20260726.md).
 The current release record is
 [Y2_ROCKBOX_BETA_V2_RELEASE.md](00_project_docs/Y2_ROCKBOX_BETA_V2_RELEASE.md).
+
+Beta V2.5 RC6 is currently an offline-qualified, non-public physical-test
+candidate. Its exact cross-platform UPDATE-ONLY wrapper is 361,551,368 bytes,
+SHA-256 `8fe4d258ad70994f89113a873356402712b0c8ef258f4c1f6c6d372e510bfc54`.
+See
+[the current qualification status](00_project_docs/P20_20260923_V25_RELEASE_QUALIFICATION_AND_UPSTREAM_STATUS.md);
+publication remains blocked pending clean Stock 3.2 tests on macOS and Windows.
 
 ## Repository and licensing status
 

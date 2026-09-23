@@ -2,6 +2,47 @@
 
 Newest updates go at the top of this file.
 
+## 2026-09-23 — RC6 frozen and offline-qualified for dual-platform physical test
+
+RC6 fixes the clean-Stock RC5 artifact failure by isolating exactly seven Stock
+components before Stock can draw on Rockbox/Boot Settings routes, with symmetric
+restoration on the Stock route. Only boot and recovery differ from RC5.
+
+The Mac and Windows qualification wrappers are byte-identical: 361,551,368
+bytes, SHA-256
+`8fe4d258ad70994f89113a873356402712b0c8ef258f4c1f6c6d372e510bfc54`.
+Independent archive review and deterministic rebuild pass. The Mac validator
+passes 9/9, the guarded updater tests pass 20/20, the reproducible helper and
+launcher preflight pass, and the Windows guard accepts the exact non-public
+five-target qualification lane. No device was accessed during these gates.
+
+Firmware source is frozen at `ee669ca726c5d6dc20a8ffbaba818a9a19cfe6ed`;
+updater source is frozen at `7c400bfe3f1324c1b11e71cfa18d55cac0e82737`.
+Publication remains blocked until clean Stock 3.2-to-RC6 physical qualification
+passes on both macOS and Windows.
+
+## 2026-09-23 — Reset RC5 rejected on the clean-Stock distribution path
+
+The exact frozen Beta V2.5 RC5 archive (SHA-256
+`7711d46a9ae259bf2d3960fdaabeb2c4e69fb7f450594391969028f3f9de3cf8`)
+passed guarded macOS writes and full readback for all five permitted targets,
+but failed its first runtime boot after a genuine Stock 3.2.0 restore. Rockbox
+root arrived at about 35 seconds with persistent Stock upper-right artifacts.
+
+Live boot `975db835-e25a-4cf7-9d26-fcf1a756cad3` proved RC5's cleanup request
+and ACK completed, yet RC5 omitted Stock's `UnmountSdcardReceiver` and
+`StateBarService`. USB could therefore relaunch Stock and recreate its status
+surface. More importantly, live PID, WindowManager and SurfaceFlinger absence
+did not clear pixels already retained by the physical panel. Late cleanup and
+elapsed settle are consequently not a redraw guarantee.
+
+RC6 is constrained to boot.img/recovery.img and must perform bounded seven-
+component Stock isolation on non-Stock routes as soon as Package Manager is
+available, before `sys.boot_completed` and before Rockbox dispatch. Stock must
+symmetrically re-enable all seven. See
+`P20_20260923_V25_RC5_CLEAN_STOCK_FAILURE_RC6_PLAN.md`. Publication remains
+blocked pending clean-Stock macOS and Windows qualification.
+
 # 2026-09-20 — Reset RC1 Functionally Passed; RC2 Targets Title Artifact
 
 Status: RC1 visually rejected; RC2 deterministic/offline-qualified for one guarded physical test; publication blocked

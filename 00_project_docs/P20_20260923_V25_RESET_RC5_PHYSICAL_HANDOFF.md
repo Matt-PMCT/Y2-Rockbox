@@ -2,7 +2,14 @@
 
 Date: 2026-09-23 (Australia/Sydney)
 
-Status: **complete physical gate passed; exact candidate frozen locally; publication blocked pending explicit promotion**
+Status: **SUPERSEDED / REJECTED FOR PUBLICATION** — the recorded conditioned-state
+gate passed, but the later mandatory clean-Stock distribution-path test failed.
+See `P20_20260923_V25_RC5_CLEAN_STOCK_FAILURE_RC6_PLAN.md`.
+
+> Historical result only: this handoff records an iterative-device pass. It
+> must not be cited as clean-install or release qualification. A genuine Stock
+> 3.2.0 restore followed by the exact release-wrapper flash produced persistent
+> upper artifacts; RC5 is therefore rejected.
 
 ## Physical result
 
@@ -33,8 +40,9 @@ for boot ID `992aef99-dbc7-4a47-8771-f2d74626ecb6`. It proves:
 - the presentation guard observed the ACK and released the authenticated clean
   title at 21.64, completing at 21.66.
 
-This directly closes the RC4 round-trip failure. The candidate remains local
-and unpublished; physical acceptance does not itself authorize release.
+This closed the RC4 round-trip failure only on the conditioned test device.
+The candidate remains local and unpublished and was later rejected by the
+clean-Stock distribution-path test.
 
 ## Purpose
 
@@ -82,7 +90,7 @@ exact Stock 3.2 identity, read-only filesystem check and the five-target
 state-preserving scope. The pinned writer binding and physical executor both
 pass their offline boundaries.
 
-## Physical gate (completed)
+## Historical conditioned-state physical gate (completed, not release-valid)
 
 Start powered off and unplugged. After all five write/readback pairs pass:
 

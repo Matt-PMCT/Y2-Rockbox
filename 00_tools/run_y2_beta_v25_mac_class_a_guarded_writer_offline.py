@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bind the proven reset RC5 writer to the frozen Mac Class A release asset."""
+"""Bind the proven reset writer to the frozen RC6 Mac Class A candidate."""
 
 from __future__ import annotations
 
@@ -13,10 +13,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE_BINDING = ROOT / "00_tools/run_y2_beta_v25_stock_320_reset_rc5_guarded_writer_offline.py"
 BASE_BINDING_SHA256 = "977f88f398e3421c9ab81a42c23c7f5cf80672eab2a3b4824a5c802aba4b9b83"
-LOCKED_PACKAGE = ROOT / "build-intermediates/beta-v2.5-class-a-candidate-rc5/Y2-Rockbox-Beta-v0.2.5-UPDATE-ONLY.zip"
-LOCKED_PACKAGE_SHA256 = "7711d46a9ae259bf2d3960fdaabeb2c4e69fb7f450594391969028f3f9de3cf8"
-LOCKED_MANIFEST = ROOT / "config/y2-beta-v2.5-mac-class-a-rc5-writer-manifest.json"
-LOCKED_MANIFEST_SHA256 = "ebb8537697ed790e573a93c5e3d70d0227d1824164fc919d223fab4402b901b6"
+LOCKED_PACKAGE = ROOT / "build-intermediates/beta-v2.5-class-a-candidate-rc6/Y2-Rockbox-Beta-v0.2.5-UPDATE-ONLY.zip"
+LOCKED_PACKAGE_SHA256 = "8fe4d258ad70994f89113a873356402712b0c8ef258f4c1f6c6d372e510bfc54"
+LOCKED_MANIFEST = ROOT / "config/y2-beta-v2.5-mac-class-a-rc6-writer-manifest.json"
+LOCKED_MANIFEST_SHA256 = "98ad9cb710a333e7e680f77640b635b272331af087a6077b1f62b3bd67282738"
 
 
 def sha256_file(path: Path) -> str:
@@ -42,7 +42,7 @@ def bind_candidate() -> None:
     rc5.LOCKED_MANIFEST = LOCKED_MANIFEST
     rc5.LOCKED_MANIFEST_SHA256 = LOCKED_MANIFEST_SHA256
     rc5.bind_candidate()
-    rc5.base.base.base.v4.v3.p14.VARIANT_LABEL = "BETA V2.5 MAC CLASS A RC5 STOCK 3.2"
+    rc5.base.base.base.v4.v3.p14.VARIANT_LABEL = "BETA V2.5 MAC CLASS A RC6 STOCK 3.2"
 
 
 def offline_plan() -> dict[str, object]:

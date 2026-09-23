@@ -12,17 +12,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PYTHON = ROOT.parents[1] / "y2-rbox-toolchains/innioasis-readback-venv/bin/python"
-PACKAGE = ROOT / "build-intermediates/beta-v2.5-class-a-candidate-rc5/Y2-Rockbox-Beta-v0.2.5-UPDATE-ONLY.zip"
+PACKAGE = ROOT / "build-intermediates/beta-v2.5-class-a-candidate-rc6/Y2-Rockbox-Beta-v0.2.5-UPDATE-ONLY.zip"
 RAW = ROOT / "build-intermediates/beta-v2.5-stock-3.2.0-baseline-v2/system/system.raw.img"
-MANIFEST = ROOT / "config/y2-beta-v2.5-mac-class-a-rc5-writer-manifest.json"
+MANIFEST = ROOT / "config/y2-beta-v2.5-mac-class-a-rc6-writer-manifest.json"
 BINDING = ROOT / "00_tools/run_y2_beta_v25_mac_class_a_guarded_writer_offline.py"
 WRAPPER = ROOT / "00_tools/run_y2_beta_v25_mac_class_a_guarded_flash.py"
 LAUNCHER = ROOT / "00_tools/Launch Y2 Beta V2.5 Mac Class A Guarded Flash.command"
 REPORT = ROOT / "build-intermediates/beta-v2.5-mac-class-a-validation/validation.json"
 
-PACKAGE_SHA = "7711d46a9ae259bf2d3960fdaabeb2c4e69fb7f450594391969028f3f9de3cf8"
+PACKAGE_SHA = "8fe4d258ad70994f89113a873356402712b0c8ef258f4c1f6c6d372e510bfc54"
 RAW_SHA = "bab415841cf4e9b1be91b62c098db84794fd0bbd44510ad5a45cf01011dc0bb1"
-MANIFEST_SHA = "ebb8537697ed790e573a93c5e3d70d0227d1824164fc919d223fab4402b901b6"
+MANIFEST_SHA = "98ad9cb710a333e7e680f77640b635b272331af087a6077b1f62b3bd67282738"
 ORDER = ["UBOOT", "BOOTIMG", "RECOVERY", "LOGO", "ANDROID"]
 MEMBERS = ["MT6582_Android_scatter.txt", "lk.bin", "boot.img", "recovery.img",
            "logo.bin", "system.img", "UPDATE-MANIFEST.json", "SHA256SUMS.txt"]
