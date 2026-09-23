@@ -9178,9 +9178,11 @@ Important flashing constraint:
 - Derived byte-identical Mac and Windows `UPDATE-ONLY` assets directly from
   the accepted RC5 payloads. Each is 361,550,344 bytes with SHA-256
   `7711d46a9ae259bf2d3960fdaabeb2c4e69fb7f450594391969028f3f9de3cf8`.
-- The T470 clean updater checkout at
-  `c3df8abe1c03afebd33313db1f4f85677e6f4d7c` passed Python compilation, all
-  39 updater tests, and explicit validation of the copied release archive.
+- Independent review caught and repaired a stale baseline selector which made
+  Stock 3.2.0 impossible to confirm. The corrected T470 checkout at
+  `bd5fd6b6446bc7566119ce8b0b1032a9bbab9473` passed Python compilation and all
+  40 updater tests with its exact Windows archive explicitly injected; there
+  was no platform-path skip. The candidate hash was reproduced again.
 - Rebound the Mac Class A launcher from the obsolete V5 candidate to the exact
   RC5-derived release archive and accepted RC5 five-write/full-readback chain.
   Its repeatable offline validator passes 8/8 without device access.

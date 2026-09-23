@@ -54,7 +54,7 @@
     "runtime_baseline": "ACCEPTED",
     "release_archive": "BUILT - RC5-derived UPDATE-ONLY bytes at SHA-256 7711d46a9ae259bf2d3960fdaabeb2c4e69fb7f450594391969028f3f9de3cf8",
     "mac_guarded_updater_path": "OFFLINE PASS - clean Stock 3.2 physical qualification pending",
-    "windows_guarded_updater_path": "OFFLINE PASS - 39 tests plus explicit candidate guard validation; physical qualification pending",
+    "windows_guarded_updater_path": "OFFLINE PASS - 40 tests with exact Windows candidate injected plus explicit candidate guard validation; physical qualification pending",
     "public_updater_ce_2.0.4_path": "BLOCKED - generic route uses Format All + Download",
     "community_directory": "BLOCKED - current rom_y2.zip discovery contract does not provide the required Class A route",
     "publication_authorized": false

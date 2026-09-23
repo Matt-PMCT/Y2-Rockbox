@@ -26,12 +26,12 @@ Installation class: Class A update
 Exact archive filename: Y2-Rockbox-Beta-v0.2.5-beta-v2.5-stock-3.2.0-reset-rc5-TEST-ONLY.zip
 Exact archive size: 361557323
 Exact archive SHA-256: eaaddacc76e8a07bddbbbc8f87867c28eabbc10b5487dfbead9cb89e77ad8bb9
-Updater + exact version: guarded updater source c3df8abe1c03afebd33313db1f4f85677e6f4d7c; public updater pending
+Updater + exact version: guarded updater source bd5fd6b6446bc7566119ce8b0b1032a9bbab9473; public updater pending
 Operating system + version: macOS physical runtime pass; exact OS build to be captured in final delivery evidence
 Actual format/erase/clean plan reviewed: PASS - no Format All, whole-user erase, or auxiliary runtime cleanup
 Actual ordered write plan reviewed: PASS - UBOOT, BOOTIMG, RECOVERY, LOGO, ANDROID
 Protected/runtime regions preserved: PASS
-Offline validator result: PASS on macOS and Windows guarded release routes; 39 updater tests pass on each platform
+Offline validator result: PASS on macOS and Windows guarded release routes; 40 updater tests pass on each platform with the exact candidate injected
 Exact distribution-path physical result: PENDING
 First cold boot result: PASS on guarded development route, Rockbox root at 28 seconds
 Second cold boot result: PASS on guarded development route
@@ -85,10 +85,19 @@ converted LF files to CRLF. A second isolated checkout with
 `core.autocrlf=false` reproduced the pinned partition-table reference hash.
 The old RC5 validator then stopped because it is coupled to macOS-only
 inspected updater bytecode. That portability defect was not waived. A clean
-guarded-updater checkout was built instead at commit
-`c3df8abe1c03afebd33313db1f4f85677e6f4d7c`. Windows byte-compiled the guarded
-modules, passed 39 updater tests, then explicitly validated the copied release
-archive through both the Class A validator and update-only guard.
+guarded-updater checkout was built instead. An independent review then caught a
+stale baseline selector: the release contract required Stock 3.2.0 while the
+GUI still offered Stock 3.1.7 or old Beta V2. Commit
+`bd5fd6b6446bc7566119ce8b0b1032a9bbab9473` removes those impossible choices,
+requires an explicit Stock 3.2.0 confirmation in all three mirrored entry
+sources, and makes the candidate fixture portable through
+`Y2_V25_CANDIDATE`.
+
+Windows byte-compiled the guarded modules, passed all 40 updater tests with its
+own copied archive explicitly injected, then reproduced that archive's exact
+361,550,344-byte size and SHA-256. The earlier Windows skip is no longer part
+of the evidence. The copied archive also passes both the Class A validator and
+update-only guard.
 
 The resulting Mac and Windows release assets are byte-identical:
 
