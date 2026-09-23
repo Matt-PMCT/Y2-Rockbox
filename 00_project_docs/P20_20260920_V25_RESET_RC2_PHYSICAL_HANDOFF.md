@@ -2,7 +2,23 @@
 
 Date: 2026-09-20 (Australia/Sydney)
 
-Status: **offline pass; one local artifact-focused physical test authorized; publication blocked**
+Status: **physically tested; runtime/USB/artifact gates pass, visible-title gate fails; superseded by RC3; publication blocked**
+
+## Physical result (2026-09-23)
+
+The guarded flash and all five full readbacks passed. The Y2 reached responsive
+Rockbox in about 29 seconds with no upper-right artifact. Screen timeout,
+centre wake, power sleep/wake, USB-storage entry/exit, clean unplug and Rockbox
+foreground persistence all passed.
+
+The Rockbox title was not visibly presented, so RC2 is not a release candidate.
+Current-boot logs prove why: dispatch completed at uptime 16.99, title was
+authenticated at 19.21, but RC2's generic bounded-command poller imposed at
+least one second on each of six already-successful cleanup commands. Cleanup
+and its acknowledgment therefore completed only at 26.17, followed by the
+deliberate one-second compositor settle and title-gate release at 27.20. The
+native 2.5-second title dwell had already elapsed. This is a presentation timing
+failure, not a Rockbox, Stock 3.2.0, USB, sleep or compositor-isolation failure.
 
 ## Purpose
 

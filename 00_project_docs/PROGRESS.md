@@ -9063,3 +9063,21 @@ Important flashing constraint:
   FAT/MicroSD, whole-USER erase, format, or protected-range access.
 - V18 remains test-only and unpublished. Next is a plugged-in live ADB boot
   test, followed by one unplugged cold-boot presentation gate if it passes.
+
+# 2026-09-23 — Reset RC2 runtime passes; RC3 repairs consumed title dwell
+
+- RC2 completed its guarded five-target flash and all full readbacks. Physical
+  testing passed roughly 29-second Rockbox root, artifact-free root, timeout,
+  centre wake, sleep/wake, USB entry/exit, clean unplug and foreground
+  persistence. It failed only because the Rockbox title was not visible.
+- Current-boot logs prove six successful cleanup commands each paid RC2's
+  generic one-second polling delay. Cleanup acknowledged at uptime 26.17 and
+  title-gate release followed at 27.20, after the native title dwell expired.
+- RC3 is built from the exact RC2 package. It arms cleanup immediately after
+  current-boot dispatch, uses direct completion waits with independent
+  three-second watchdogs, and removes the extra post-ack settle. Only the route
+  and guard scripts in boot/recovery change.
+- Deterministic RC3 package SHA-256 is
+  `e2e9203c08893d5ec7c0131e174e1ad3ed7247e77a4f9838dd4880269a1a647a`.
+  Focused validation and both guarded-writer offline plans pass. RC3 remains
+  local, test-only and unpublished pending one physical title-timing gate.
