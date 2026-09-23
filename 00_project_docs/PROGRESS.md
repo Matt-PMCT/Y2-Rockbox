@@ -9115,3 +9115,24 @@ Important flashing constraint:
 - RC4 remains local and unpublished. One exact-candidate Stock-route boot must
   still confirm Stock UI version 3.2.0 and timeout/wake behavior before the
   overall Beta V2.5 candidate can be considered physically complete.
+
+# 2026-09-23 — RC4 round-trip failure isolated; RC5 ready for physical test
+
+- RC4 subsequently passed Stock 3.2, responsiveness, timeout, centre wake and
+  power sleep/wake, but failed Stock-to-Rockbox: root appeared only at about 75
+  seconds after the presentation guard's global bound.
+- Captured evidence proves the current-boot root-owned route record remained
+  valid and Rockbox launched at uptime 17.82, while the volatile effective
+  route property disappeared. Cleanup rejected revalidation and held a healthy
+  Rockbox behind the animation.
+- RC5 makes the durable current-boot record authoritative in both the route
+  worker and presentation guard, verifies boot ID and physical route, heals
+  the volatile property, and clears loop-local route state before resolution.
+- RC5 changes only the route and guard scripts inside boot/recovery relative to
+  the read-back RC4 package. Stock 3.2, LK, logo, scatter, kernels and all other
+  content remain exact.
+- Deterministic RC5 package SHA-256 is
+  `eaaddacc76e8a07bddbbbc8f87867c28eabbc10b5487dfbead9cb89e77ad8bb9`.
+  Focused validation and both guarded offline plans pass. RC5 remains local,
+  test-only and unpublished pending the complete Rockbox, USB, Stock and
+  Stock-to-Rockbox physical gates.

@@ -2,7 +2,7 @@
 
 Date: 2026-09-23 (Australia/Sydney)
 
-Status: **Rockbox physical gate passed; exact-candidate Stock route still pending; publication blocked**
+Status: **Rockbox and Stock gates passed individually; Stock-to-Rockbox round-trip failed; RC4 rejected; publication blocked**
 
 ## Rockbox physical result
 
@@ -29,8 +29,24 @@ for boot ID `ea7d9a2e-f45f-4c22-8418-ef58d5c5fcb4`. It proves:
 - presentation released the clean title at 21.33 and completed at 21.36.
 
 This moves cleanup about 3.25 seconds earlier than RC3 and places release
-inside the native title dwell. The remaining exact-candidate gate is one Stock
-route boot confirming Stock UI 3.2.0 and its timeout/wake behavior.
+inside the native title dwell.
+
+## Stock and round-trip result
+
+The exact candidate also booted Stock cleanly, reported system version 3.2,
+and passed responsiveness, screen timeout, centre wake and power sleep/wake.
+It then failed the decisive Stock-to-Rockbox round-trip: after selecting
+Rockbox and Save & Restart, the animation remained foregrounded until Rockbox
+root appeared at about 75 seconds.
+
+Evidence under
+`build-intermediates/beta-v2.5-stock-3.2.0-reset-rc4/physical-stock-to-rockbox-failure-20260923/`
+for boot ID `ab4b77fe-2b84-4fd5-8e6a-2cd928ab8199` proves that the root-owned
+route record was valid and Rockbox dispatch occurred at uptime 17.82, but the
+volatile `y2.firmware.effective_route` property had disappeared. Cleanup
+therefore rejected current-boot revalidation and the presentation guard did
+not release until its 75-second global bound. Rockbox itself was healthy
+behind the animation. RC4 is rejected for this round-trip failure.
 
 ## Purpose
 
@@ -80,7 +96,7 @@ watchdogs, exact Stock 3.2.0 identity, read-only filesystem check and the
 five-target state-preserving scope. Both the pinned writer binding and physical
 executor pass their offline boundary checks.
 
-## Physical gate
+## Historical physical gate
 
 Start powered off and unplugged. After all five write/readback pairs pass,
 unplug, press the pinhole once and cold boot with no buttons held. Require:
