@@ -2,7 +2,13 @@
 
 Date: 2026-09-23 (Australia/Sydney)
 
-Status: **offline qualification complete; macOS and Windows physical qualification pending; publication blocked**
+Status: **SUPERSEDED 2026-09-28 — macOS and Windows physical qualification passed**
+
+> Superseding evidence:
+> `00_project_docs/P20_20260928_V25_RC6_WINDOWS_PHYSICAL_PASS.md`.
+> The exact RC6 archive passed both platform gates. Its embedded qualification
+> manifest remains deliberately publication-disabled, so release disposition
+> must be resolved without treating this older handoff as current status.
 
 ## Resume rule
 
@@ -127,4 +133,3 @@ Do not create or publish `rom_y2.zip` until a physically qualified guarded
 Class A route exists. GitHub prereleases are grouped behind the updater's
 misleading “Show nightly builds” control; a filename change cannot create a
 separate Beta category.
-

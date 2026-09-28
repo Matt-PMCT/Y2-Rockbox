@@ -2,6 +2,32 @@
 
 Newest updates go at the top of this file.
 
+## 2026-09-28 — RC6 passes both platforms; deterministic final wrapper built
+
+The exact RC6 qualification archive passed the complete clean Stock 3.2 to
+Beta V2.5 Class A path on macOS and Windows. Both lanes completed the guarded
+five-target write and mandatory readbacks, clean Rockbox and Stock routes,
+Boot Settings round trips, sleep/wake, USB lifecycle and shutdown.
+
+The deterministic final wrapper changes only `UPDATE-MANIFEST.json` and
+`SHA256SUMS.txt`; all six flashable members are byte-identical to physically
+passed RC6. Two independent builds reproduced the same 361,551,680-byte ZIP at
+SHA-256 `de15535d9eb82fdcfa1215bae5c59ae01142a33b3a8a8e615668b851ae5fc7f2`.
+Release validation passes 23/23. The Mac and Windows aliases are byte-identical
+and use their guarded manual-selection filenames. `rom_y2.zip` remains
+forbidden because the public generic route is not Class A safe.
+
+The final wrapper remains private until this exact new hash is selected and
+verified through the repinned guarded route. No firmware payload was rebuilt
+and no device was accessed while creating it.
+
+Both updater routes are now repinned to that exact wrapper. The final macOS
+helper is 19,378,432 bytes at SHA-256
+`3aee749ed7c2b923ede74163011f04843423a4df62dc18571ae49e1f2f4cece5`;
+its offline validation and runtime import check pass without device access.
+The combined guarded updater regression suite passes 46/46. The only remaining
+gate is a manual-selection flash of the exact final wrapper.
+
 ## 2026-09-23 — RC6 frozen and offline-qualified for dual-platform physical test
 
 RC6 fixes the clean-Stock RC5 artifact failure by isolating exactly seven Stock

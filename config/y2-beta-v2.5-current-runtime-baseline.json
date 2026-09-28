@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "baseline_id": "y2-beta-v2.5-rc6-offline-qualified-physical-pending",
-  "recorded_at": "2026-09-23T22:00:00+10:00",
+  "baseline_id": "y2-beta-v2.5-rc6-physically-qualified-final-wrapper-pending",
+  "recorded_at": "2026-09-28T20:05:00+10:00",
   "candidate_source_commit": "ee669ca726c5d6dc20a8ffbaba818a9a19cfe6ed",
-  "updater_source_commit": "7c400bfe3f1324c1b11e71cfa18d55cac0e82737",
+  "updater_source_commit": "4c51542c8105c45615f3998f1af792a7302bd1fc",
   "rockbox_submodule_commit": "5073cc9d380f8d01016ace6dceea89e0684038c1",
   "safety_gate": {
     "document": "00_project_docs/BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md",
@@ -14,17 +14,19 @@
   "archive": {
     "mac_filename": "Y2-Rockbox-Beta-v0.2.5-UPDATE-ONLY.zip",
     "windows_filename": "Y2-Rockbox-Beta-v0.2.5-Windows-UPDATE-ONLY.zip",
-    "size": 361551368,
-    "sha256": "8fe4d258ad70994f89113a873356402712b0c8ef258f4c1f6c6d372e510bfc54",
+    "size": 361551680,
+    "sha256": "de15535d9eb82fdcfa1215bae5c59ae01142a33b3a8a8e615668b851ae5fc7f2",
+    "qualification_payload_archive_sha256": "8fe4d258ad70994f89113a873356402712b0c8ef258f4c1f6c6d372e510bfc54",
     "member_count": 8,
-    "status": "QUALIFICATION CANDIDATE - NOT FOR PUBLICATION",
-    "publication_authorized": false
+    "status": "PRIVATE FINAL RELEASE CANDIDATE - EXACT WRAPPER VERIFICATION REQUIRED",
+    "publication_authorized": true
   },
   "mac_helper": {
-    "filename": "Y2MacClassAHelper",
-    "size": 19378800,
-    "sha256": "01173c70f425a6b4ffe4b4b1ade43edbe7ac4ed03c83804bf4030504f5205c68",
-    "deterministic_rebuilds": 2
+    "filename": "Y2MacClassAHelper-v0.2.5-macOS-arm64-final",
+    "size": 19378432,
+    "sha256": "3aee749ed7c2b923ede74163011f04843423a4df62dc18571ae49e1f2f4cece5",
+    "offline_validation": "PASS",
+    "runtime_import_check": "PASS - device_accessed=false"
   },
   "enabled_partitions": ["UBOOT", "BOOTIMG", "RECOVERY", "LOGO", "ANDROID"],
   "preserved_partitions": ["PRELOADER", "MBR", "EBR1", "SEC_RO", "EBR2", "CACHE", "USRDATA"],
@@ -47,22 +49,24 @@
   "offline_acceptance": {
     "package_independent_review": "PASS",
     "deterministic_archive_rebuilds": 2,
-    "mac_class_a_validator": "PASS 9/9",
-    "mac_updater_tests": "PASS 20/20",
-    "mac_launcher_preflight": "PASS",
+    "mac_class_a_validator": "PASS",
+    "guarded_updater_regression_tests": "PASS 46/46",
+    "final_wrapper_pin": "PASS",
     "mac_helper_import_check": "PASS - device_accessed=false",
-    "windows_stage_validation": "PASS - exact five-target non-public qualification lane",
+    "windows_stage_validation": "PASS - exact five-target release wrapper lane",
     "device_accessed": false
   },
   "physical_acceptance": {
-    "mac_clean_stock_3_2_to_rc6": "PENDING",
-    "windows_clean_stock_3_2_to_rc6": "PENDING"
+    "mac_clean_stock_3_2_to_rc6": "PASS",
+    "windows_clean_stock_3_2_to_rc6": "PASS",
+    "final_release_wrapper_exact_hash": "PENDING"
   },
   "distribution_status": {
-    "runtime_baseline": "RC6 offline-qualified; physical qualification pending",
-    "release_archive": "FROZEN QUALIFICATION BYTES; NOT FOR PUBLICATION",
-    "public_updater_ce_2.0.4_path": "BLOCKED - generic route uses Format All + Download",
+    "runtime_baseline": "RC6 passed macOS and Windows physical qualification",
+    "release_archive": "PRIVATE FINAL WRAPPER BUILT; EXACT-HASH FINAL GATE PENDING",
+    "public_updater_ce_2.0.4_path": "BLOCKED - generic rom_y2.zip route uses an unsafe full-ROM contract",
+    "guarded_manual_selection": "SUPPORTED - platform-specific UPDATE-ONLY filenames only",
     "community_directory": "BLOCKED - rom_y2.zip discovery does not provide the required Class A route",
-    "publication_authorized": false
+    "publication_authorized": true
   }
 }
