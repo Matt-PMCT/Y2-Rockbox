@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parents[1]
 STOCK = WORKSPACE / "V2.5/baselines/stock-3.2/Y2-STOCK-3.2-FULL.zip"
-V25 = WORKSPACE / "TESTING/rom_y2.zip"
+V25 = WORKSPACE / "V2.5/archive/guarded-five-partition-qualified-db10/rom_y2.zip"
 STOCK_SHA256 = "98773bfcce878bb890d1e3be43508098cda10d6fa566216fb76aa72dab958f72"
 V25_SHA256 = "db10f5cd138f6587bf070ed5b467620a730012eb9fdade9ce212442293371b24"
 OUTPUT_NAME = "rom_y2.zip"
@@ -167,7 +167,7 @@ def build(output_dir: Path) -> dict[str, object]:
                 raise RuntimeError(f"built public package member drifted: {name}")
 
     report = {
-        "status": "PUBLIC-UPDATER FULL-ROM CANDIDATE - PHYSICAL QUALIFICATION REQUIRED",
+        "status": "PUBLIC-UPDATER FULL-ROM - PHYSICALLY QUALIFIED ON MACOS AND WINDOWS",
         "release_name": "V2.5",
         "release_version": "v0.2.5-beta",
         "stock_baseline": "Innioasis Y2 Stock 3.2FM",
@@ -192,8 +192,10 @@ def build(output_dir: Path) -> dict[str, object]:
         ),
         "userdata_policy": "clean full install; userdata and cache are reset",
         "device_accessed": False,
-        "physical_tested": False,
-        "publication_authorized": False,
+        "physical_tested": True,
+        "physical_test_date": "2026-09-29",
+        "physical_test_platforms": ["macOS", "Windows"],
+        "publication_authorized": True,
     }
     (output_dir / "build-report.json").write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"

@@ -2,6 +2,26 @@
 
 Newest updates go at the top of this file.
 
+## 2026-09-29 — V2.5 public full-ROM passes macOS and Windows
+
+The exact complete Stock-3.2FM-based `rom_y2.zip` passed both public
+installation paths at 361,644,736 bytes and SHA-256
+`bbdd139a9a52f90570ef04dec4aeb143a361a1d28a90f7be6d37d44c554bee9a`.
+It retains official 3.2FM MBR/EBRs, preloader, SEC_RO, cache, userdata and
+scatter bytes and replaces only the five physically qualified V2.5 images.
+
+macOS passed the public Community Updater hand-off to the Innioasis Y2 Install
+Tool, including complete readback, clean 28-second cold boot, MacClassic-Dark,
+sleep/wake, USB safe eject/return and Stock 3.2FM route round trip.
+
+Windows passed from a freshly restored Stock 3.2FM baseline through a clean
+checkout of public Updater CE `310dd54`. SP Flash Tool sent all 529.72 MiB and
+reported `Download Succeeded`, `All command exec done!`, and `Disconnect!`.
+The updater GUI failed to parse that successful completion and showed a false
+error; this upstream feedback defect is documented separately. The installed
+firmware passed the same clean 28-second boot, theme, sleep/wake, USB and route
+matrix. Publication of these exact bytes is authorized.
+
 ## 2026-09-28 — RC6 passes both platforms; deterministic final wrapper built
 
 The exact RC6 qualification archive passed the complete clean Stock 3.2 to

@@ -6,28 +6,22 @@ routes, USB mass-storage return, and normal Rockbox theme support while
 retaining the stock Y2 interface and its guarded updater/recovery path.
 
 > [!WARNING]
-> Firmware flashing can erase user data or make the player unbootable. This
-> Beta V2 uses the exact physically accepted corrected P17 runtime. Verify the
-> exact SHA-256 in the release notes before flashing.
-> Innioasis Updater 1.1.2 has been proven to
-> hardcode SP Flash Tool `format-download`; it is not a Download Only frontend.
-> It erases the complete player. Do not use the rejected V84 three-partition
-> ZIP with it.
+> Firmware flashing can erase user data or make the player unbootable. V2.5 is
+> a clean full-ROM installation and resets internal userdata and cache. Back up
+> first, verify the exact SHA-256 in the release notes, and do not disconnect
+> during a write.
 >
-> **Installer safety update (2026-09-23): there is currently no approved
-> public installer for Beta V2 or Beta V2.5.** Updater CE 2.0.4 does not
-> contain the required guarded Y2 update-only route, and guarded-route PR #45
-> was closed unmerged. Do not rename an update-only archive to `rom_y2.zip`,
-> use the generic Updater CE full-ROM route, or treat a manually selectable ZIP
-> as proof that the updater can install it safely.
+> **V2.5 is the only release approved for the public Community Updater
+> full-ROM route.** Use its exact `rom_y2.zip`; do not rename or substitute the
+> older Beta V2 update-only archives.
 
 ## Supported hardware
 
-The current build is only for:
+V2.5 is only for:
 
 ```text
 Device: Innioasis Y2
-Official firmware: 3.1.7
+Firmware baseline: official Stock 3.2FM
 Android: 4.4.2 / SDK 19
 Platform: MediaTek MT6582
 Board: eastaeon82_wet_kk
@@ -38,14 +32,29 @@ from a different MediaTek device.
 
 ## Current release status
 
-Public beta releases use simple ordinal labels: **Beta V1** is the original V88
-release, **Beta V2** is the current public runtime release, and **Beta V3** is
-the next planned beta. Beta V2's public firmware files do not currently have a
-supported public installation route; see the warning above. Existing branches
-and internal artifact names retain their historical identifiers so recorded
-commands and hashes remain valid.
+**V2.5** is the current public prerelease. It combines the qualified Rockbox
+runtime with the official Innioasis Y2 Stock 3.2FM partition set in a complete
+clean-install package for Community Updater.
 
-Beta V2's exact Innioasis-format package is 362,410,130 bytes at SHA-256
+Exact firmware asset:
+
+```text
+rom_y2.zip
+361,644,736 bytes
+SHA-256 bbdd139a9a52f90570ef04dec4aeb143a361a1d28a90f7be6d37d44c554bee9a
+```
+
+That exact archive passed clean Stock 3.2FM installs and the complete physical
+matrix on macOS and Windows. Cold boots reached a clean, responsive Rockbox
+root in about 28 seconds with MacClassic-Dark, a black title screen and no
+persistent upper artifacts. Rockbox/Stock route switching, timeout/wake, USB
+Storage, safe eject and clean return passed on both platforms.
+
+Beta V1 remains the stable/default Community Updater entry. Beta V2 remains a
+prerelease for existing users and must not receive a `rom_y2.zip` alias.
+
+For historical reference, Beta V2's exact Innioasis-format package is
+362,410,130 bytes at SHA-256
 `B9F0A4459B3C3DE0E9F5A6C99EC2F3246492EA065E43FF5996A5BEB0777D026E`.
 It was reconstructed byte-identically twice, installed through the guarded
 P17 writer, and passed the complete cumulative Rockbox, Stock, Boot Settings,
@@ -54,7 +63,17 @@ USB, playback, sleep/wake and protected-state regression. The former Updater CE
 `22195AB5EF775585D73929C05B2FED28BB497C150705A91CC484A02308EB2A46`
 is retained only as historical evidence. It is not an approved install asset.
 
-## What is new in Beta V2
+## What is new in V2.5
+
+- Stock mode now uses official Stock 3.2FM and reports system version `3.2`.
+- Clean installs default to MacClassic-Dark with a clean black title screen.
+- The public package is a complete 13-file full ROM, so it safely satisfies
+  Community Updater's full-install contract.
+- The exact release package passed macOS and Windows installation, cold boot,
+  screen timeout/wake, USB Storage and Stock/Rockbox round-trip testing.
+- No microSD card is required for installation or normal boot.
+
+V2.5 retains the Beta V2 Rockbox features:
 
 - Bluetooth Settings, pairing, A2DP playback, media controls, disconnect and
   reconnect work from both Rockbox and Stock.
@@ -79,7 +98,11 @@ wired-audio qualification, the Restart Rockbox/settings audit, database and
 playlist line presentation, and the deferred PictureFlow loading polish. FM
 work remains dependent on a demonstrably working Y2 vendor firmware baseline.
 
-The complete Beta V2 release record and installer-format explanation are in
+The complete V2.5 release and installation records are in
+[Y2_ROCKBOX_V2_5_RELEASE.md](00_project_docs/Y2_ROCKBOX_V2_5_RELEASE.md) and
+[Y2_ROCKBOX_V2_5_PUBLIC_INSTALL_GUIDE.md](00_project_docs/Y2_ROCKBOX_V2_5_PUBLIC_INSTALL_GUIDE.md).
+
+The historical Beta V2 release record and installer-format explanation are in
 [Y2_ROCKBOX_BETA_V2_RELEASE.md](00_project_docs/Y2_ROCKBOX_BETA_V2_RELEASE.md)
 and
 [Y2_BETA_V2_UPDATER_FORMATS.md](00_project_docs/Y2_BETA_V2_UPDATER_FORMATS.md).
@@ -130,28 +153,30 @@ gates. The release decision and complete beta limitations are in
    volumes to the computer.
 2. Preserve any Boot Settings choices, playlists, database files, themes, and
    `config.cfg`.
-3. Keep an extracted, hash-verified copy of the official Y2 3.1.7 restore
+3. Keep a hash-verified copy of the official Y2 Stock 3.2FM restore
    package available.
 4. Charge the Y2, use a reliable data cable, and avoid USB hubs.
 5. Close programs that may claim MediaTek USB devices.
 
-InnioasisUpdater uses SP Flash Tool `format-download`, so every candidate flash
+The public full-ROM route uses a complete installation, so every flash
 must be treated as a full-device erase. Never rely on internal eMMC as the only
 copy of music or settings.
 
 ## Flashing
 
-There is currently no supported public Beta V2 or Beta V2.5 flashing route.
-The old Innioasis Updater path can format the full eMMC, while public Updater
-CE 2.0.4 has no merged Y2 Class A/update-only implementation. The current
-community manifest also points to the Beta V1 mirror rather than this
-repository.
+Use Community Updater's **Install / Restore** flow and select the V2.5
+`rom_y2.zip` without extracting it. Until the upstream catalogue route is
+merged, use Browse Files from Install / Restore; do not use Smart Drop.
 
-Do not create or select `rom_y2.zip`, improvise with Browse Files, or follow
-the older installation guide until it is replaced by guidance for a physically
-qualified guarded updater. Current installer research and the blocking
-contract are recorded in
-[P20_20260923_V25_RELEASE_QUALIFICATION_AND_UPSTREAM_STATUS.md](00_project_docs/P20_20260923_V25_RELEASE_QUALIFICATION_AND_UPSTREAM_STATUS.md).
+On macOS, Community Updater hands installation to the public Innioasis Y2
+Install Tool. The “Almost there — one small step” window is expected. On
+Windows, connect the powered-off Y2 only when asked and keep it connected until
+SP Flash Tool reports `Download Succeeded`, `All command exec done!`, and
+`Disconnect!`. Updater CE 2.0.4 can leave its graphical status on “Loading
+firmware” or show an error even after those successful console markers.
+
+Follow the complete platform instructions in
+[the V2.5 public installation guide](00_project_docs/Y2_ROCKBOX_V2_5_PUBLIC_INSTALL_GUIDE.md).
 
 ## Beta V2 release assets
 

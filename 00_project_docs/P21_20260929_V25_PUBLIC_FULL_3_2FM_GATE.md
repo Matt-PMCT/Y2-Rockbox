@@ -4,7 +4,7 @@ Date: 2026-09-29
 
 Branch: `release/v2.5-public-full-3.2fm`
 
-Publication status: blocked pending exact-hash macOS and Windows physical gates
+Publication status: **PASSED — exact archive authorized for publication**
 
 ## Why the release wrapper changed
 
@@ -65,12 +65,37 @@ images enabled.
 - Generated write plan contains all 12 expected images: PASS.
 - Critical Y2 indices EBR2=14, ANDROID=16, CACHE=17, USRDATA=18: PASS.
 
-## Remaining gate
+## Physical qualification
 
-Do not publish or update the Community Updater manifest until this exact hash
-passes:
+The exact candidate hash passed both public installation paths on 2026-09-29.
 
-1. macOS public Updater CE hand-off to the Innioasis Y2 Install Tool;
-2. Windows untouched public Updater CE full installation;
-3. Rockbox cold boot/title/theme, sleep/wake, USB, Stock 3.2FM, route switching,
-   and shutdown checks on both paths.
+### macOS
+
+- Untouched Updater CE `310dd54` handed `rom_y2.zip` to the public Innioasis
+  Y2 Install Tool as designed.
+- The complete write and MBR/EBR readbacks passed.
+- A subsequent cold boot reached a clean title at 25 seconds and responsive
+  Rockbox root at 28 seconds with MacClassic-Dark and no upper artifacts.
+- Timeout/wake, USB Storage/safe eject/return, Stock 3.2FM and the complete
+  Stock-to-Rockbox route round trip passed.
+
+### Windows
+
+- A clean checkout of Updater CE `310dd54` performed the full Format All +
+  Download from a freshly restored Stock 3.2FM baseline.
+- SP Flash Tool sent all 529.72 MiB and reported `Download Succeeded`,
+  `All command exec done!`, and `Disconnect!`.
+- The clean public route required one powered-off USB connection. Updater CE
+  2.0.4 failed to recognize the successful transcript and left its graphical
+  status on “Loading firmware” before showing an error; this is an upstream
+  completion-parser/UX defect, not a firmware write failure.
+- Cold boot reached a clean dark title and responsive Rockbox root at 28
+  seconds with MacClassic-Dark and no upper artifacts.
+- Timeout/wake, USB Storage/safe eject/return, Stock 3.2FM and the complete
+  Stock-to-Rockbox route round trip passed.
+
+## Release authorization
+
+Publish only the exact 361,644,736-byte archive at SHA-256
+`bbdd139a9a52f90570ef04dec4aeb143a361a1d28a90f7be6d37d44c554bee9a`
+under the required name `rom_y2.zip`. Do not rebuild or repack it.
