@@ -1,0 +1,76 @@
+# P21 — V2.5 public full-ROM 3.2FM gate
+
+Date: 2026-09-29
+
+Branch: `release/v2.5-public-full-3.2fm`
+
+Publication status: blocked pending exact-hash macOS and Windows physical gates
+
+## Why the release wrapper changed
+
+The five-partition V2.5 archive is safe only with the locally qualified guarded
+update-only writer. The untouched public Updater CE Y2 route at commit
+`310dd54a29952dbfa7b549256bd5f1bd0f74d40b` runs SP Flash Tool Format All +
+Download on Windows, while its macOS flow hands `rom_y2.zip` to the Innioasis
+Y2 Install Tool. Publishing an incomplete five-image archive under that public
+filename would erase partitions for which the package supplies no replacement.
+
+The public package must therefore be a complete full-ROM.
+
+## Inputs
+
+Official Innioasis Y2 Stock 3.2FM baseline:
+
+- `V2.5/baselines/stock-3.2/Y2-STOCK-3.2-FULL.zip`
+- SHA-256 `98773bfcce878bb890d1e3be43508098cda10d6fa566216fb76aa72dab958f72`
+
+Physically qualified V2.5 five-image archive:
+
+- archived as `V2.5/archive/guarded-five-partition-qualified-db10/rom_y2.zip`
+- SHA-256 `db10f5cd138f6587bf070ed5b467620a730012eb9fdade9ce212442293371b24`
+
+## Composition rule
+
+Retain from official Stock 3.2FM:
+
+- MBR, EBR1, EBR2
+- `MT6582_Android_scatter.txt`
+- `preloader_eastaeon82_wet_kk.bin`
+- `secro.img`, `cache.img`, `userdata.img`
+
+Replace with exact V2.5-qualified bytes:
+
+- `lk.bin`, `boot.img`, `recovery.img`, `logo.bin`, `system.img`
+
+The two scatter files have identical indices, filenames, addresses, sizes, and
+regions. Their only differences are seven `is_download` values. The public
+full-ROM deliberately uses the official Stock 3.2FM scatter with all packaged
+images enabled.
+
+## Candidate
+
+- Filename: `rom_y2.zip`
+- Size: 361,644,736 bytes
+- SHA-256: `bbdd139a9a52f90570ef04dec4aeb143a361a1d28a90f7be6d37d44c554bee9a`
+- Build tool: `00_tools/build_y2_v25_public_full_rom.py`
+- Installation class: clean full-ROM; userdata and cache reset
+
+## Offline results
+
+- ZIP CRC and 13-file inventory: PASS.
+- Retained Stock 3.2FM image hashes: PASS.
+- Replaced V2.5 image hashes: PASS.
+- Independent deterministic rebuild hash: PASS.
+- Untouched upstream parser/ROM-list generation: PASS.
+- Generated write plan contains all 12 expected images: PASS.
+- Critical Y2 indices EBR2=14, ANDROID=16, CACHE=17, USRDATA=18: PASS.
+
+## Remaining gate
+
+Do not publish or update the Community Updater manifest until this exact hash
+passes:
+
+1. macOS public Updater CE hand-off to the Innioasis Y2 Install Tool;
+2. Windows untouched public Updater CE full installation;
+3. Rockbox cold boot/title/theme, sleep/wake, USB, Stock 3.2FM, route switching,
+   and shutdown checks on both paths.
