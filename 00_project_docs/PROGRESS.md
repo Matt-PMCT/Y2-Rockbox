@@ -2,6 +2,21 @@
 
 Newest updates go at the top of this file.
 
+## 2026-09-29 — V2.5 published and public assets anonymously verified
+
+The exact qualified V2.5 release is public at
+https://github.com/SPYCEMAGIC/Y2-Rockbox/releases/tag/v0.2.5-beta. An anonymous
+GitHub re-download reproduced firmware SHA-256
+`bbdd139a9a52f90570ef04dec4aeb143a361a1d28a90f7be6d37d44c554bee9a`
+and corresponding-source SHA-256
+`3873095f72f7be3925f9d538cd63e9e3fae060fc8b76020345fa68b5548bca41`.
+
+V1 now retains its original firmware bytes under the canonical `rom_y2.zip`
+asset name and is marked stable. V2 remains prerelease-only without a generic
+full-ROM alias. The direct Y2 Rockbox catalogue change is a one-line manifest
+update in upstream PR https://github.com/y1-community/Innioasis-Updater/pull/48;
+no updater code is modified.
+
 ## 2026-09-29 — V2.5 public full-ROM passes macOS and Windows
 
 The exact complete Stock-3.2FM-based `rom_y2.zip` passed both public

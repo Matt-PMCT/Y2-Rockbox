@@ -294,7 +294,7 @@ Rockbox is actively using the volume.
 
 ## Recovery and troubleshooting
 
-- Keep the official Y2 3.1.7 package and its original flashing instructions.
+- Keep the official Y2 3.2FM package and its original flashing instructions.
 - Restore with the official complete Y2 package and its InnioasisUpdater
   instructions. The bottom reset/pinhole is the proven powered-off detection
   aid.
@@ -312,14 +312,16 @@ the engineering and distribution rules. The concrete pre-publication findings
 are in
 [PUBLIC_REPOSITORY_CLEANUP_20260726.md](00_project_docs/PUBLIC_REPOSITORY_CLEANUP_20260726.md).
 The current release record is
-[Y2_ROCKBOX_BETA_V2_RELEASE.md](00_project_docs/Y2_ROCKBOX_BETA_V2_RELEASE.md).
+[Y2_ROCKBOX_V2_5_RELEASE.md](00_project_docs/Y2_ROCKBOX_V2_5_RELEASE.md).
 
-Beta V2.5 RC6 is currently an offline-qualified, non-public physical-test
-candidate. Its exact cross-platform UPDATE-ONLY wrapper is 361,551,368 bytes,
-SHA-256 `8fe4d258ad70994f89113a873356402712b0c8ef258f4c1f6c6d372e510bfc54`.
-See
-[the current qualification status](00_project_docs/P20_20260923_V25_RELEASE_QUALIFICATION_AND_UPSTREAM_STATUS.md);
-publication remains blocked pending clean Stock 3.2 tests on macOS and Windows.
+V2.5 is public at
+https://github.com/SPYCEMAGIC/Y2-Rockbox/releases/tag/v0.2.5-beta. Its exact
+Stock-3.2FM-based full-ROM `rom_y2.zip` is 361,644,736 bytes, SHA-256
+`bbdd139a9a52f90570ef04dec4aeb143a361a1d28a90f7be6d37d44c554bee9a`.
+The package passed the full clean-install matrix on macOS and Windows and the
+public download was independently re-hashed after publication. Community
+Updater discovery will point directly to this repository after upstream
+manifest PR https://github.com/y1-community/Innioasis-Updater/pull/48 is merged.
 
 ## Repository and licensing status
 

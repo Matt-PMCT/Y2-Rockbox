@@ -3,6 +3,12 @@
 V2.5 updates the Y2 dual-boot firmware to the official Innioasis **Stock 3.2FM**
 baseline while retaining Rockbox and Stock boot routes.
 
+Public release: https://github.com/SPYCEMAGIC/Y2-Rockbox/releases/tag/v0.2.5-beta
+
+The Community Updater catalogue switch is submitted as the manifest-only
+upstream PR https://github.com/y1-community/Innioasis-Updater/pull/48. Until it
+is merged, use the installation guide attached to the GitHub release.
+
 ## What changed from V2
 
 - Stock mode is updated to version `3.2` from the 3.2FM firmware release.
@@ -33,6 +39,10 @@ complete functional matrix on both macOS and Windows.
 | Asset | Bytes | SHA-256 |
 |---|---:|---|
 | `rom_y2.zip` | 361,644,736 | `bbdd139a9a52f90570ef04dec4aeb143a361a1d28a90f7be6d37d44c554bee9a` |
+| `Y2-Rockbox-V2.5-Source.zip` | 72,256,082 | `3873095f72f7be3925f9d538cd63e9e3fae060fc8b76020345fa68b5548bca41` |
+
+Both public archives passed a fresh anonymous GitHub re-download and SHA-256
+verification after publication.
 
 This archive contains the complete official Stock 3.2FM support set. UBOOT,
 BOOTIMG, RECOVERY, LOGO, and ANDROID are the exact V2.5 images already qualified
