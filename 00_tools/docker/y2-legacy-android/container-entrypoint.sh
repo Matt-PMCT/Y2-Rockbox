@@ -389,6 +389,11 @@ build_beta2_p17_centre_context_v1_apk() {
     bash "$ROOT/00_tools/build_rockbox_y2_beta2_p17_centre_context_v1_wsl.sh"
 }
 
+build_beta_v25_stock_320_dark_default_rc1_apk() {
+    prepare_v99_build_tree
+    bash "$ROOT/00_tools/build_rockbox_y2_beta_v25_stock_320_dark_default_rc1_wsl.sh"
+}
+
 build_beta_v25_fm_stock_v1_apk() {
     prepare_v99_build_tree
     bash "$ROOT/00_tools/build_rockbox_y2_beta_v25_fm_stock_v1_wsl.sh"
@@ -591,6 +596,10 @@ case "${1:-preflight}" in
     build-beta2-p17-centre-context-v1-apk)
         preflight
         build_beta2_p17_centre_context_v1_apk
+        ;;
+    build-beta-v2-5-stock-320-dark-default-rc1-apk)
+        preflight
+        build_beta_v25_stock_320_dark_default_rc1_apk
         ;;
     build-beta-v2-5-fm-stock-v1-apk)
         preflight

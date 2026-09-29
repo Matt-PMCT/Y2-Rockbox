@@ -1,0 +1,210 @@
+{
+  "build_identity": {
+    "build_id": "beta-v2.5-stock-3.2.0-dark-default-rc1",
+    "firmware_source_commit": "ee669ca726c5d6dc20a8ffbaba818a9a19cfe6ed",
+    "frozen_runtime_base_sha256": "e704f01b6fc9c6a7f6fcb555308a6c889affee9d1e0b0c8cc01277af2c75e3c4",
+    "release": "Beta V2.5",
+    "release_version": "v0.2.5-beta",
+    "rockbox_fm": "not included; deferred to V3",
+    "rockbox_source_commit": "5073cc9d380f8d01016ace6dceea89e0684038c1",
+    "runtime_baseline": "Beta V2",
+    "runtime_candidate": "reset RC6 early seven-component Stock isolation",
+    "source_commit": "ee669ca726c5d6dc20a8ffbaba818a9a19cfe6ed",
+    "stage": "dark-default-focused-retest",
+    "stock_ui": "3.2.0"
+  },
+  "build_timestamp_policy": "fixed ZIP timestamp 2026-09-28T00:00:00",
+  "dark_default_rc1": {
+    "boot_route_changed": false,
+    "changed_system_files": [
+      "/app/Rockbox.apk",
+      "/lib/librockbox.so"
+    ],
+    "config_version_changed": false,
+    "existing_user_config_overwritten": false,
+    "partition_layout_changed": false,
+    "reason": "make clean-install presentation identical on macOS and Windows",
+    "repair": "RockboxService missing-config default selects MacClassic-Dark and its black backdrop",
+    "source_delta": {
+      "android/AndroidManifest.xml": {
+        "version_code": 137,
+        "version_name": "1.0-beta-v2.5-stock-3.2.0-dark-default-rc1"
+      },
+      "android/src/org/rockbox/RockboxService.java": {
+        "backdrop": "MacClassic480-Dark.bmp",
+        "clean_install_theme": "MacClassic-Dark",
+        "colors": "white on black"
+      },
+      "android/src/org/rockbox/Y2Marker.java": {
+        "build_version": "beta-v2.5-stock-3.2.0-dark-default-rc1"
+      }
+    }
+  },
+  "enabled_partitions": {
+    "ANDROID": {
+      "effective_partition_end_exclusive": "0x39100000",
+      "effective_write_start_addr": "0x5d00000",
+      "file_name": "system.img",
+      "linear_start_addr": "0x6580000",
+      "partition_size": "0x33400000",
+      "region": "EMMC_USER",
+      "scatter_physical_start_addr": "0x5180000"
+    },
+    "BOOTIMG": {
+      "effective_partition_end_exclusive": "0x3900000",
+      "effective_write_start_addr": "0x2900000",
+      "file_name": "boot.img",
+      "linear_start_addr": "0x3180000",
+      "partition_size": "0x1000000",
+      "region": "EMMC_USER",
+      "scatter_physical_start_addr": "0x1d80000"
+    },
+    "LOGO": {
+      "effective_partition_end_exclusive": "0x5280000",
+      "effective_write_start_addr": "0x4f80000",
+      "file_name": "logo.bin",
+      "linear_start_addr": "0x5800000",
+      "partition_size": "0x300000",
+      "region": "EMMC_USER",
+      "scatter_physical_start_addr": "0x4400000"
+    },
+    "RECOVERY": {
+      "effective_partition_end_exclusive": "0x4900000",
+      "effective_write_start_addr": "0x3900000",
+      "file_name": "recovery.img",
+      "linear_start_addr": "0x4180000",
+      "partition_size": "0x1000000",
+      "region": "EMMC_USER",
+      "scatter_physical_start_addr": "0x2d80000"
+    },
+    "UBOOT": {
+      "effective_partition_end_exclusive": "0x2900000",
+      "effective_write_start_addr": "0x28a0000",
+      "file_name": "lk.bin",
+      "linear_start_addr": "0x3120000",
+      "partition_size": "0x60000",
+      "region": "EMMC_USER",
+      "scatter_physical_start_addr": "0x1d20000"
+    }
+  },
+  "files": {
+    "MT6582_Android_scatter.txt": {
+      "sha256": "dc2f0769ed4697fe16846fab092a2d7fd91f6ea117957c9ec4b8ef5eca83e658",
+      "size": 7673
+    },
+    "boot.img": {
+      "sha256": "c223594c18619d78ff9b4ce89851444ad86399e6fe5e3bbc793c47dc23dab70c",
+      "size": 5806080
+    },
+    "lk.bin": {
+      "sha256": "bd001af26174188ab34bb908b5b99e2bc128aa71299905c27353c67bb84d9664",
+      "size": 242440
+    },
+    "logo.bin": {
+      "sha256": "b1d37ff6c4b4868fe62fb97e662fba768699d0c27219e2199ee816bf643a1a2d",
+      "size": 114955
+    },
+    "recovery.img": {
+      "sha256": "f209a491400aa33fc928c45c0644a3cee55c25386bc3f027dff9c27e97d500b4",
+      "size": 5795840
+    },
+    "system.img": {
+      "sha256": "9fbc0c9b0eb1a5f766aeb888cf16ce2b266fcc3a6df8c89b2bbfbf078f69c6fa",
+      "size": 521750884
+    }
+  },
+  "image_contract": {
+    "system_decoded_sha256": "0ce35f6b18a7a4df9559db77684bcf6b6736ae8b2c678ff3c01aff3795593a5d",
+    "system_decoded_size": 859832320,
+    "system_format": "Android sparse without FILL chunks",
+    "system_sparse_sha256": "9fbc0c9b0eb1a5f766aeb888cf16ce2b266fcc3a6df8c89b2bbfbf078f69c6fa"
+  },
+  "installer_contract": {
+    "class": "state-preserving update-only",
+    "clean_omitted_partitions_permitted": false,
+    "erase_omitted_partitions_permitted": false,
+    "format_all_permitted": false,
+    "post_write_verification_required": true,
+    "whole_user_erase_permitted": false
+  },
+  "physical_evidence": {
+    "macos_clean_stock_3.2_to_rc6": "PASS",
+    "qualification_archive_sha256": "8fe4d258ad70994f89113a873356402712b0c8ef258f4c1f6c6d372e510bfc54",
+    "required_references": [
+      "00_project_docs/P20_20260923_V25_RELEASE_QUALIFICATION_AND_UPSTREAM_STATUS.md",
+      "00_project_docs/P20_20260928_V25_RC6_WINDOWS_PHYSICAL_PASS.md"
+    ],
+    "status": "pending dark-default focused retest",
+    "windows_clean_stock_3.2_to_rc6": "PASS"
+  },
+  "product_identity": {
+    "model": "Y2",
+    "product": "Innioasis Y2",
+    "project": "eastaeon82_wet_kk",
+    "soc": "MT6582"
+  },
+  "publication_authorized": false,
+  "qualified_base_delta": {
+    "changed_partitions": [
+      "ANDROID"
+    ],
+    "changed_system_files": [
+      "/app/Rockbox.apk",
+      "/lib/librockbox.so"
+    ],
+    "unchanged_partitions": [
+      "UBOOT",
+      "BOOTIMG",
+      "RECOVERY",
+      "LOGO"
+    ]
+  },
+  "release_gate": "keep private until this exact wrapper hash passes final manual-selection verification; then publish these exact bytes without rebuilding",
+  "safety_gate_acknowledgement": {
+    "commit": "eb3af6da5f07e191971e7cd2e2046e0a205cebd5",
+    "document": "00_project_docs/BETA_RELEASE_UPDATER_PACKAGE_SAFETY_GATE.md",
+    "installation_class": "Class A state-preserving Rockbox update",
+    "package_approval": "RC6 payload passed macOS and Windows; exact release wrapper requires final exact-hash confirmation",
+    "sha256": "70ae0ba0f62e603d4324d9df2a271b2baf9b4263e2c2411436c361bcf742963b"
+  },
+  "schema": 2,
+  "source": {
+    "official_stock_3.2.0_archive_sha256": "a9e04111fc8b87c54324e7bc111f1a75d0080de3ea07fa48c82ec30933d833c0",
+    "official_stock_3.2.0_raw_system_sha256": "1dae7a2a47a921243359ec255f0a65a0a7722687d30742fce628929f8432dc84",
+    "qualification_archive_sha256": "8fe4d258ad70994f89113a873356402712b0c8ef258f4c1f6c6d372e510bfc54",
+    "reproduction_model": "deterministic metadata-only rewrap of exact physically passed RC6 payloads",
+    "rockbox_source_commit": "5073cc9d380f8d01016ace6dceea89e0684038c1",
+    "role": "physically qualified RC6 firmware payload wrapped for Beta V2.5 release",
+    "sha256": "6b7ae6e082c6f66548d3480e6c83bdf8f14e493cd2e7095c431f238c65784535"
+  },
+  "status": "QUALIFICATION CANDIDATE - NOT FOR PUBLICATION",
+  "supported_baselines": [
+    "Stock 3.2.0"
+  ],
+  "updater_contract": {
+    "archive_binding": "exact filename, size, SHA-256 and eight-member inventory",
+    "binary_hash_record": "external qualification evidence; excluded here to avoid circular archive/writer hashing",
+    "community_rom_y2_name_permitted": false,
+    "compatible_filenames": [
+      "Y2-v2.5-MAC.zip",
+      "Y2-v2.5-WINDOWS.zip"
+    ],
+    "contract_id": "y2-class-a-five-target-full-readback-v1",
+    "mac_application": "RockBox Y2 Beta V2.5 GUARDED TEST",
+    "mac_helper_release": "Y2MacClassAHelper-v0.2.5-macOS-arm64-rc6-final",
+    "route_version": "beta-v2.5-release-class-a-v1",
+    "selection_mode": "manual exact UPDATE-ONLY ZIP selection",
+    "success_receipt": "one ready receipt followed by exactly five full readbacks",
+    "windows_application": "Innioasis Updater CE guarded Y2 Class A route"
+  },
+  "verification_contract": {
+    "automatic_retry": false,
+    "postwrite": "five-range readback; exact four payloads and sparse-aware ANDROID filesystem/content verification",
+    "prewrite": "logical EMMC_USER MBR at 0x01400000 length 0x200"
+  },
+  "writer_address_model": {
+    "effective_start_formula": "scatter physical_start_addr + legacy_user_address_bias",
+    "legacy_user_address_bias": "0xb80000",
+    "storage_region": "EMMC_USER"
+  }
+}
