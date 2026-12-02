@@ -1,0 +1,32 @@
+--- a/tools/database/database.c	2026-12-02 15:01:53.701056978 -0800
++++ b/tools/database/database.c	2026-12-02 15:01:53.702056986 -0800
+@@ -14,10 +14,13 @@
+ /* This is meant to be run on the root of the dap. it'll put the db files into
+  * a .rockbox subdir */
+ 
++/* TEST HARNESS ONLY: check_dir() reads global_settings (playlist copy on
++ * scan), which the host tool does not otherwise provide. Zeroed = feature off. */
++#include "settings.h"
++struct user_settings global_settings;
++
+ int main(int argc, char **argv)
+ {
+-    (void)argc;
+-    (void)argv;
+ 
+     fprintf(stderr, "Rockbox database tool for '%s'\n\n", TARGET_NAME);
+ 
+@@ -29,9 +32,10 @@
+     }
+     closedir(rbdir);
+ 
+-    /* / is actually ., will get translated in io.c
+-     * (with the help of sim_root_dir below */
+-    const char *paths[] = { "/", NULL };
++    /* TEST HARNESS ONLY (not for commit): scan roots come from argv,
++     * e.g. ./database /storage/sdcard1/Music /storage/sdcard0/Music */
++    const char *defpaths[] = { "/", NULL };
++    const char **paths = argc > 1 ? (const char **)&argv[1] : defpaths;
+     tagcache_init();
+ 
+     fprintf(stderr, "Scanning files (make take some time)...");

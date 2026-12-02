@@ -135,6 +135,7 @@ Flashing-tutorial-y2_v3.1.7-20260601.pdf
 !00_tools/build_y2_rockbox_v89_system.sh
 !00_tools/build_y2_v89_innioasis_updater_full.py
 !00_tools/validate_y2_v89_usb_display_restore.py
+!00_tools/tagcache_scan_roots_test/
 13_external_tools/
 hwparam.json
 
